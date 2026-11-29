@@ -251,10 +251,11 @@ footer a:hover,footer button:hover{text-decoration:underline;text-underline-offs
 .ghost .gl{position:absolute;left:0;top:32px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--ink);font:600 14px/1 var(--sans);padding:8px 13px;border-radius:999px;box-shadow:0 3px 10px var(--warm)} /* taste-skill-ignore: app UI replica */
 body.has-pins .ghost,body.sample .ghost{opacity:0}
 .ghost .ring{transition:scale .2s;scale:calc(1 + max(var(--drag),0)*.3)}
-.toast{position:fixed;z-index:8;left:var(--tx);top:calc(var(--ty) - 38px);transform:translate(-50%,-100%);display:flex;align-items:center;gap:7px;padding:9px 14px 9px 11px;border-radius:999px;background:#fff;color:var(--ink);font:600 14px/1 var(--sans);white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 8px 20px var(--warm)} /* taste-skill-ignore: app UI replica */
+.toast{position:fixed;z-index:8;left:var(--qx,var(--tx));top:var(--qy,calc(var(--ty) - 72px));transform:translate(var(--qax,-50%),var(--qay,0%));display:flex;align-items:center;gap:7px;padding:9px 14px 9px 11px;border-radius:999px;background:#fff;color:var(--ink);font:600 14px/1 var(--sans);white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 8px 20px var(--warm)} /* taste-skill-ignore: app UI replica */
 .toast svg{width:16px;height:16px;color:var(--accent)}
 .toast.on{animation:toast 2.1s var(--ease) both}
-@keyframes toast{0%{opacity:0;transform:translate(-50%,-70%) scale(.85)}14%{opacity:1;transform:translate(-50%,-100%) scale(1)}78%{opacity:1;transform:translate(-50%,-100%)}100%{opacity:0;transform:translate(-50%,-115%)}}
+@keyframes toast{0%{opacity:0;transform:translate(var(--qax,-50%),calc(var(--qay,0%) + 30%)) scale(.85)}14%{opacity:1;transform:translate(var(--qax,-50%),var(--qay,0%)) scale(1)}78%{opacity:1;transform:translate(var(--qax,-50%),var(--qay,0%))}100%{opacity:0;transform:translate(var(--qax,-50%),calc(var(--qay,0%) - 15%))}}
+.toast.short .tl{display:none} /* beside the pin on a narrow screen: "Saved" */
 /* mini card: floats beside the pin on computers, a bottom sheet over the card on phones */
 .mini{position:fixed;z-index:9;left:8px;right:8px;bottom:var(--sheetb);display:flex;gap:11px;align-items:center;padding:9px 40px 9px 9px;border-radius:24px;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 28px rgba(58,42,20,.38);opacity:0;transform:translateY(14px);pointer-events:none;visibility:hidden;transition:opacity .22s,transform .3s var(--ease),visibility 0s .3s} /* taste-skill-ignore: app UI replica */
 .mini.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .22s,transform .3s var(--ease)}
@@ -282,7 +283,7 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
 @media (min-width:600px){
   :root{--m:24px;--rb:64px;--bh:56px}
   .intro,.slot{text-align:center}.intro h1 .ln{white-space:normal}
-  .intro h1{font-size:clamp(34px,min(5.4vw,calc(6.4*var(--vh))),52px)}
+  .intro h1{font-size:clamp(34px,min(7vw,calc(6*var(--vh)),(100vw - 2*var(--m))/10.5),60px)}
   .slot{justify-content:center}.trips{justify-content:center}
   .kept{display:flex;justify-content:center}.list{width:min(100%,560px)}
   .row{height:44px}.kept{height:44px}
@@ -312,7 +313,7 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
   .brand img{height:clamp(30px,calc(4.2*var(--vh)),38px)}
   main{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;align-content:start;row-gap:clamp(12px,calc(2*var(--vh)),26px);column-gap:28px} /* narrow: text, install row, then card block with the map row beside it */
   .intro{grid-column:1/-1;grid-row:1}
-  .intro h1{font-size:clamp(34px,min(4.1vw,calc(6.5*var(--vh))),72px);line-height:1.04;letter-spacing:-.8px}
+  .intro h1{font-size:clamp(34px,min(4.1vw,calc(6.5*var(--vh)),100cqw/10.5),72px);line-height:1.04;letter-spacing:-.8px}
   .intro h1 .ln{white-space:nowrap;display:block}
   .intro,.slot{text-align:left;justify-content:flex-start}
   .slot{margin-top:clamp(8px,calc(1.6*var(--vh)),18px);min-height:0}
@@ -393,7 +394,7 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
 }
 /* ---- phones: one vertical rhythm. Gaps 8 and 16, side gutter 16 (14 under 381). The globe band is the strip between the chips and the card. ---- */
 @media (max-width:599px){
-  :root{--m:16px;--hd:40px;--foot:40px;--lede:0px;--f1:clamp(24px,calc(3*var(--vh)),30px);
+  :root{--m:16px;--hd:40px;--foot:40px;--lede:0px;--f1:min(clamp(26px,calc(4.6*var(--vh)),42px),calc((100vw - 2*var(--m))/10.5),max(24px,calc((calc(100*var(--vh)) - var(--hd) - var(--lede) - 74px - var(--band) - var(--rb) - var(--bh) - var(--foot) - 230px)/2.1))); /* the longer line is 10.2em: the headline fills the width; it grows only while the card (--avail) stays above its 200px-wide floor, so a short phone keeps the pin's room */
     --band:calc(max(70px + (calc(100*var(--vh)) - 640px)*.3, min(88px + (calc(100*var(--vh)) - 700px)*.5, 150px + (calc(100*var(--vh)) - 844px)*.4)))} /* visible globe band per screen height (390x844: 150px, 360x640: 70px) */
   header{height:var(--hd)}
   .count{top:5px;padding:8px 13px}
@@ -418,6 +419,7 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
 }
 @media (min-width:900px) and (max-aspect-ratio:149/100){ /* landscape tablets: the headline on one line gives the card its height */
   .intro h1 .ln{display:inline}
+  .intro h1{font-size:min(clamp(34px,min(5.4vw,calc(6.4*var(--vh))),52px),(100vw - 2*var(--m))/21)} /* both lines, 20.6em, on one line */
 }
 @media (min-width:900px) and (min-aspect-ratio:3/2){
   .demo{margin:0;grid-column:1;grid-row:3;justify-self:start}
@@ -430,6 +432,7 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
 .shell.side .list{flex-direction:row;flex-wrap:wrap}
 @media (min-width:600px) and (not ((min-width:900px) and (min-aspect-ratio:3/2))){
   .kept{display:none}
+  .intro h1{margin-top:10px} /* the full-width headline runs under the "Your map" pill: air below the logo row */
   #globe{-webkit-mask-image:linear-gradient(to bottom,transparent calc(var(--gt) - 4px),#000 calc(var(--gt) + 96px));mask-image:linear-gradient(to bottom,transparent calc(var(--gt) - 4px),#000 calc(var(--gt) + 96px))} /* taste-skill-ignore: an edge fade mask, not a fill */
 }
 @media (prefers-reduced-motion:reduce){
@@ -474,9 +477,9 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
 </header>
 <main>
   <section class="intro">
-    <h1><span class="ln e" style="--i:1">Keep a place.</span> <span class="ln e" style="--i:2">See it on your map.</span></h1>
+    <h1><span class="ln e" style="--i:1">Swipe to plan your trip.</span> <span class="ln e" style="--i:2">Watch it build on a map.</span></h1>
     <div class="slot">
-      <p class="lede e" style="--i:3"><span class="lg">A simple itinerary app for Android. Swipe real places in any city and watch your trip build on one map.</span><span class="sm">A simple itinerary app for Android.</span></p>
+      <p class="lede e" style="--i:3"><span class="lg">A simple itinerary app for Android. Swipe right to keep a real place in any city, left to skip it.</span><span class="sm">A simple itinerary app for Android.</span></p>
     </div>
   </section>
 
@@ -529,7 +532,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
   <span class="ring"><svg class="ps" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.2l2.1 4.5 4.9.6-3.6 3.4.9 4.9L8 12.2 3.7 14.6l.9-4.9L1 6.3l4.9-.6z"/></svg></span>
   <span class="gl">Places you keep land here</span>
 </div>
-<div class="toast" id="toast" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saved to your map</div>
+<div class="toast" id="toast" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Saved<span class="tl"> to your map</span></span></div>
 <div class="mini" id="mini" role="dialog" aria-label="Saved place"></div>
 <div id="fl-layer"></div>
 
@@ -622,6 +625,14 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     }
     root.style.setProperty("--ex", W * A.x + "px"); root.style.setProperty("--ey", H * A.y + "px"); root.style.setProperty("--D", D + "px");
     root.style.setProperty("--tx", GEO.T.x + "px"); root.style.setProperty("--ty", GEO.T.y + "px");
+    // the save toast: over the landing point when the chips leave room, else under it; a strip too shallow for either puts it
+    // left of the pin (its label is on the right), shortened to "Saved" when the whole line does not fit. Never on the chips or the card.
+    var t = $("toast"), tq = t.offsetHeight || 34, lo = R($("trips")).bottom + 10, hi = desk.matches ? H - 8 : R($("stack")).top - 8;
+    var qx = GEO.T.x, qy = GEO.T.y - 34 - tq, side = false;
+    if (qy < lo) { if (GEO.T.y + 30 + tq <= hi) qy = GEO.T.y + 30; else { side = true; qx = GEO.T.x - 30; qy = GEO.T.y; } }
+    t.classList.remove("short"); t.classList.toggle("short", side && qx - t.offsetWidth < 12);
+    root.style.setProperty("--qx", Math.round(qx) + "px"); root.style.setProperty("--qy", Math.round(qy) + "px");
+    root.style.setProperty("--qax", side ? "-100%" : "-50%"); root.style.setProperty("--qay", side ? "-50%" : "0%");
     calcAvoid(); return fill;
   }
 
