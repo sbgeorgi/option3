@@ -44,7 +44,7 @@
         render: function (p, i) { if (i === 0 && first) { var f = first; first = null; return f; } return card(p); },
         onSave: function () {
           mine("keep");
-          if (++keeps === 2) { if (msg) msg.textContent = MSG; if (ask) ask.classList.add("ns-ask--done"); ev("demo_done"); over = 1; d.pause(); d.auto(false); }
+          if (d.interacted() && ++keeps === 2) { if (msg) msg.textContent = MSG; if (ask) ask.classList.add("ns-ask--done"); ev("demo_done"); over = 1; d.pause(); d.auto(false); }
         },
         onSkip: function () { mine("skip"); }
       });

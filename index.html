@@ -293,8 +293,8 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
   .qr{display:flex;align-items:center;gap:10px;text-align:left;padding:5px 14px 5px 5px;border-radius:16px;background:rgba(0,40,66,.82)}
   .qrbox{flex:none;width:72px;aspect-ratio:1;padding:0;border-radius:12px;background:#F5F3EF;color:#20201E;overflow:hidden}
   .qrbox .qrsvg{display:block;width:100%;height:100%}
-  .qr p{font:500 13px/1.3 var(--sans);max-width:7.6em}
-  .qr a{display:block;margin-top:4px;font:500 13px/1.3 var(--sans);max-width:7.6em;text-underline-offset:3px}
+  .qr p{font:500 13px/1.3 var(--sans);white-space:nowrap}
+  .qr a{display:block;margin-top:4px;font:500 13px/1.3 var(--sans);white-space:nowrap;text-underline-offset:3px} /* two lines: the sentence, then the email link */
   footer{position:relative}
   footer::before{content:"";position:absolute;z-index:-1;left:calc(var(--m)*-1);right:calc(var(--m)*-1);top:-30px;bottom:0;pointer-events:none;background:linear-gradient(to top,rgba(0,40,66,.84),rgba(0,40,66,0))} /* taste-skill-ignore: a scrim under the footer links */
 }
@@ -323,6 +323,13 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
   .pl{gap:12px;justify-content:flex-start}
   .qr{padding:0;background:none}
   .qrbox{width:clamp(60px,calc(8.4*var(--vh)),104px)}
+  /* card under the text, 800px+ tall: the QR leaves the install row for the free space under the map row, beside the card, big enough to scan from across a desk; shorter screens keep it in the install row (at 1280x760 the stacked places push it onto the footer) */
+  @media (min-height:800px){
+  .shell:not(.side) .action{display:contents}
+  .shell:not(.side) .pl{grid-column:1/-1;grid-row:2}
+  .shell:not(.side) .qr{grid-column:2;grid-row:4;align-self:end;justify-self:start;flex-direction:column;align-items:flex-start;gap:10px}
+  .shell:not(.side) .qrbox{width:clamp(88px,min(calc(15*var(--vh)),100cqw - var(--cw) - 36px,var(--cw)*1.28 - 240px),200px)}
+  }
   #globe .g2-pin{--s:50px}
   .e.fill{display:none}
   .fill{display:none}
@@ -424,6 +431,20 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
 @media (min-width:900px) and (min-aspect-ratio:3/2){
   .demo{margin:0;grid-column:1;grid-row:3;justify-self:start}
 }
+@media (min-width:900px) and (min-aspect-ratio:3/2) and (min-height:800px){
+  .demo{grid-row:3/5} /* card spans the map row and the QR row beside it */
+}
+@media (min-width:1600px) and (min-height:1000px) and (min-aspect-ratio:3/2){ /* tall desktops: fixed 13-15px UI text and a 360px card read small next to a 900px+ globe */
+  :root{--rowh:clamp(46px,calc(4.6*var(--vh)),62px);--foot:clamp(34px,calc(3.6*var(--vh)),46px);--bh:clamp(64px,calc(6.2*var(--vh)),88px)}
+  .intro h1{font-size:clamp(34px,min(4.1vw,calc(7.2*var(--vh)),100cqw/10.5),104px)}
+  .lede{font-size:clamp(20px,calc(2.1*var(--vh)),28px)}
+  .qrbox{width:clamp(60px,calc(8.4*var(--vh)),124px)}
+  .qr p,.qr a{font-size:clamp(14px,calc(1.45*var(--vh)),20px)}
+  .trips button{font-size:clamp(15px,calc(1.5*var(--vh)),20px);padding:0 20px}
+  .count{font-size:clamp(16px,calc(1.55*var(--vh)),21px)}
+  footer a,footer button{font-size:clamp(15px,calc(1.45*var(--vh)),19px)}
+  .toast{font-size:clamp(15px,calc(1.5*var(--vh)),19px)}
+}
 /* .side (set by fitCard): too short for the card under the text, wide enough for it beside the text */
 .shell.side main{grid-template-columns:minmax(0,1fr) auto}
 .shell.side .intro,.shell.side .action{grid-column:1}
@@ -433,7 +454,8 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
 @media (min-width:600px) and (not ((min-width:900px) and (min-aspect-ratio:3/2))){
   .kept{display:none}
   .intro h1{margin-top:10px} /* the full-width headline runs under the "Your map" pill: air below the logo row */
-  #globe{-webkit-mask-image:linear-gradient(to bottom,transparent calc(var(--gt) - 4px),#000 calc(var(--gt) + 96px));mask-image:linear-gradient(to bottom,transparent calc(var(--gt) - 4px),#000 calc(var(--gt) + 96px))} /* taste-skill-ignore: an edge fade mask, not a fill */
+  footer nav{justify-content:center;gap:clamp(4px,2.6vw,28px)} /* grouped, not spread edge to edge */
+  #globe{-webkit-mask-image:linear-gradient(to bottom,transparent calc(var(--gt) - 4px),#000 calc(var(--gt) + 32px));mask-image:linear-gradient(to bottom,transparent calc(var(--gt) - 4px),#000 calc(var(--gt) + 32px))} /* taste-skill-ignore: an edge fade mask, not a fill */
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -592,8 +614,8 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     if (!desk.matches) { put(Math.max(140, Math.min(300, 150 + (R(document.querySelector(".fill")).height - 70) / 1.15))); return; } // tablets: what the filler keeps after a 70px strip of globe for the pins
     var m = document.querySelector("main"), mh = m.clientHeight, sh = document.querySelector(".shell"), sw = R(sh).width;
     sh.classList.remove("side");
-    var gap = parseFloat(getComputedStyle(m).rowGap) || 16, used = R(document.querySelector(".action")).bottom - R(document.querySelector(".intro")).top; // card under the text: it takes what the text and install rows leave; the map row sits beside it
-    var w = Math.min(360, (mh - used - gap - 16 - rb) / 1.15, sw - 28 - 230);
+    var gap = parseFloat(getComputedStyle(m).rowGap) || 16, act = document.querySelector(".action"), used = R(getComputedStyle(act).display === "contents" ? document.querySelector(".pl") : act).bottom - R(document.querySelector(".intro")).top; // card under the text: it takes what the text and install rows leave (the whole install row while the QR stays in it, under 800px tall); the map row sits beside it
+    var w = Math.min(Math.max(360, nsH() / 3), (mh - used - gap - 16 - rb) / 1.15, sw - 28 - 230);
     if (sw >= 700 && w < 250) { // too short for that: the card beside the text, its width is what the headline leaves
       sh.classList.add("side");
       var hw = 0; document.querySelectorAll(".intro h1 .ln").forEach(function (s) { var r = document.createRange(); r.selectNodeContents(s); hw = Math.max(hw, r.getBoundingClientRect().width); });
@@ -687,7 +709,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     if (!openIt) return; var q = g.project(openIt.place.lat, openIt.place.lon);
     var mw = 290, mh = m.offsetHeight, W = innerWidth, H = nsH(), gap = 34, x, y, mg = 16;
     m.style.right = "auto"; m.style.bottom = "auto"; m.style.width = mw + "px"; m.style.left = "0"; m.style.top = "0";
-    var bad = [".stack", "#skip", "#save", ".kept", ".mapbar", ".action", ".trips", ".count", "header", ".intro"].map(function (s) { var e = document.querySelector(s); return shown(e) ? R(e) : null; }).filter(Boolean);
+    var bad = [".stack", "#skip", "#save", ".kept", ".mapbar", ".action", ".pl", ".qr", ".trips", ".count", "header", ".intro"].map(function (s) { var e = document.querySelector(s); return shown(e) ? R(e) : null; }).filter(Boolean);
     document.querySelectorAll("#globe .g2-pin,#globe .g2-label").forEach(function (e) { // the neighbours' pins and labels stay readable too
       if (!shown(e)) return; var r = e.getBoundingClientRect();
       if (q.x > r.left - 6 && q.x < r.right + 6 && q.y > r.top - 6 && q.y < r.bottom + 6) return; bad.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
@@ -962,9 +984,9 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
   function ev(n, p) { try { window.gtag && gtag("event", n, Object.assign({ transport_type: "beacon", page_slug: "home" }, p || {})); } catch (e) {} }
   function track(n, p) { ev(n, fromSlug ? Object.assign({ from_slug: fromSlug }, p || {}) : p); }
   function playUrl(campaign) {
-    var m = "landing";
-    return "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=" + m + "&utm_campaign=" + campaign +
-      "&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3D" + m + "%26utm_campaign%3D" + campaign;
+    var m = "landing", c = fromSlug ? "&utm_content=" + fromSlug : "", rc = fromSlug ? "%26utm_content%3D" + fromSlug : "";  // 2026-11-29 bridge: a bridged install keeps its article
+    return "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=" + m + "&utm_campaign=" + campaign + c +
+      "&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3D" + m + "%26utm_campaign%3D" + campaign + rc;
   }
   var campaigns = { play: fromSlug ? "hero-art" : "hero" };
   Object.keys(campaigns).forEach(function (id) {
@@ -974,6 +996,20 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     a.addEventListener("click", function () { track("play_click", { placement: "landing", campaign: a.dataset.c }); });
   });
   $("#handoff").addEventListener("click", function () { track("handoff_click", { method: "email" }); });
+  if (fromSlug) {
+    /* 2026-11-29 bridge: arrival from an article's live-map link, and the Guides link becomes the way back (text and href only: no new DOM for the layout code) */
+    var via = (/[?&]via=(early|close)(?=&|#|$)/.exec(location.search) || [])[1] || "";
+    track("from_article", via ? { via: via } : {});
+    var g = document.querySelector('footer a[href="/alternatives/"]');
+    if (g) {
+      g.textContent = "Back to the guide";
+      g.href = fromSlug === "alternatives-hub" ? "/alternatives/" : "/alternatives/" + fromSlug + ".html";
+      g.addEventListener("click", function (e) {
+        track("back_to_guide");
+        if (document.referrer.indexOf(location.origin + "/alternatives/") === 0 && history.length > 1) { e.preventDefault(); history.back(); }
+      });
+    }
+  }
 
   /* the More sheet */
   var sheet = $("#sheet");
