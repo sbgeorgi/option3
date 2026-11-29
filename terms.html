@@ -7,262 +7,138 @@
   <meta name="description" content="The rules for using the NomadSwipe trip planner app and website: eligibility, accounts, content, reporting, Premium purchases, liability, governing law and contact." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" href="https://nomadswipe.com/terms.html" />
-  <meta name="theme-color" content="#1D1D1F" />
+  <meta name="theme-color" content="#00456B" />
   <link rel="icon" type="image/png" href="static/adaptive-icon.png" />
   <link rel="apple-touch-icon" href="static/adaptive-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      /* Unified NomadSwipe palette — Apple/Airbnb aesthetic */
-      --bg: #FFFFFF;
-      --surface: #FFFFFF;
-      --surface-alt: #F5F5F7;
-      --ink: #1D1D1F;
-      --muted: #6E6E73;
-      --tertiary: #86868B;
-      --line: #D2D2D7;
-      --brand: #1D1D1F;
-      --deep: #1D1D1F;
-      --white: #FFFFFF;
-      --radius: 18px;
-      --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04);
-      --shadow-soft: 0 1px 2px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.05);
-      --transition: 200ms ease;
-
-      /* Typography — Apple system stack first */
-      --font-heading: 'SF Pro Display', -apple-system, 'Space Grotesk', 'Inter', sans-serif;
-      --font-body: 'SF Pro Text', -apple-system, 'Inter', sans-serif;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { color-scheme: light; scroll-behavior: smooth; }
-    body { font-family: var(--font-body); background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-    a { color: inherit; text-decoration: underline; text-decoration-color: rgba(29,29,31,0.25); text-underline-offset: 3px; transition: color var(--transition), text-decoration-color var(--transition); }
-    a:hover { text-decoration-color: var(--ink); }
-    :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 10px; }
-    .shell { width: min(1080px, calc(100% - 2rem)); margin: 0 auto; }
-    /* Frosted glass header */
-    .topbar { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, 0.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
-    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
-    .logo { display: inline-flex; align-items: center; gap: 0.7rem; font-family: var(--font-heading); font-weight: 700; font-size: 1.18rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
-    .logo:hover { text-decoration: none; }
-    /* Monochrome logo mark — solid ink rounded square, white route glyph implied */
-    .logo-mark { width: 34px; height: 34px; border-radius: 11px; background: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04); }
-    .nav-links { display: flex; align-items: center; gap: 1.1rem; color: var(--ink); font-weight: 500; font-size: 0.95rem; }
-    .nav-links a { opacity: 0.7; text-decoration: none; transition: opacity var(--transition); }
-    .nav-links a:hover { opacity: 1; text-decoration: none; }
-    /* Restrained pill — hairline border, off-white surface, muted ink, subtle tracking */
-    .pill { display: inline-flex; align-items: center; border: 1px solid var(--line); color: var(--muted); background: var(--surface-alt); border-radius: 999px; padding: 0.42rem 0.8rem; font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    main { padding: clamp(3.5rem, 7vw, 6rem) 0; }
-    .hero { max-width: 760px; margin-bottom: 3rem; }
-    h1, h2 { font-family: var(--font-heading); line-height: 1.1; letter-spacing: -0.03em; }
-    h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); margin: 1rem 0 1.2rem; font-weight: 700; }
-    h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 0.8rem; font-weight: 700; letter-spacing: -0.02em; }
-    p { color: var(--muted); max-width: 68ch; }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); }
-    .card strong { display: block; margin-bottom: 0.35rem; font-weight: 600; color: var(--ink); }
-    .section { margin-top: 2.5rem; display: grid; gap: 1rem; }
-    /* Primary button — solid ink, pill, weight 500, no shadow */
-    .button { display: inline-flex; width: fit-content; align-items: center; justify-content: center; margin-top: 1rem; padding: 0.7rem 1.4rem; border-radius: 980px; background: var(--ink); color: #fff; font-weight: 500; text-decoration: none; transition: background-color var(--transition); }
-    .button:hover { background: #000000; color: #fff; text-decoration: none; }
-    /* Deep ink footer with white text — unified across all pages */
-    footer { background: var(--deep); padding: 2rem 0; color: rgba(255, 255, 255, 0.8); border-top: 1px solid rgba(255, 255, 255, 0.1); }
-    footer a { color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color var(--transition), opacity var(--transition); }
-    footer a:hover { color: #fff; opacity: 1; text-decoration: none; }
-    .footer-row { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .card ul, .card ol { padding-left: 1.3rem; margin-top: 0.6rem; color: var(--muted); max-width: 68ch; }
-    .card li { margin-top: 0.3rem; }
-    .card p + p { margin-top: 0.7rem; }
-    .hero p + p { margin-top: 0.7rem; }
-    @media (max-width: 760px) { .nav { height: auto; padding: 1rem 0; align-items: flex-start; flex-direction: column; } .nav-links { flex-wrap: wrap; } .grid { grid-template-columns: 1fr; } }
-  </style>
 <script src="/static/consent.js"></script>
+<!-- ns-skin:start -->
+<link rel="preload" href="/static/ns/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/ns/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url(/static/ns/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url(/static/ns/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:"Newsreader";font-style:normal;font-weight:500 600;font-display:swap;src:url(/static/ns/fonts/newsreader-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:"Newsreader";font-style:normal;font-weight:500 600;font-display:swap;src:url(/static/ns/fonts/newsreader-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}:root{--ink:#20201E;--paper:#F5F3EF;--white:#fff;--line:#DDD7CC;--tint:#F9EDEF;--sub:#625E56;--go:#B82845;--go-d:#8C1932;--ground:#00456B;--ground-hi:#005884;--ground-lo:#003252;--sea:#0072A6;--soft:var(--sub);--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--gx:max(16px,calc((100% - 720px)/2))}.ns-g0,.ns-g3,.ns-g6{--ground:#00456B}.ns-g1,.ns-g4,.ns-g7{--ground:#005884}.ns-g2,.ns-g5{--ground:#0072A6}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:400 16px/1.65 var(--sans);color:var(--ink);background:var(--paper)}@media(min-width:700px){body{font-size:17px}}img{max-width:100%;height:auto}a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--go);text-decoration-thickness:2px;text-underline-offset:3px}a:hover{background:var(--tint)}a:focus-visible,button:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}header.top a:focus-visible,footer a:focus-visible,.cta a:focus-visible,.cta button:focus-visible,th a:focus-visible,.ns-mast a:focus-visible{outline-color:#fff}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:var(--paper);color:var(--ink);padding:10px 14px;border-radius:8px}header.top{background:var(--ground-lo);color:var(--paper)}header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin:0;padding:0 var(--gx)}header.top a{color:var(--paper);text-decoration-color:rgb(245 243 239/.6)}header.top a:hover{background:rgb(255 255 255/.16)}.brand{display:inline-flex;align-items:center;min-height:44px;font:600 22px/1 var(--serif);letter-spacing:-.2px;text-decoration:none!important}header.top .all{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:15px;font-weight:500}header.top .wrap>a.all{margin-left:auto}@media(max-width:479px){header.top .wrap>a.all{display:none}}main{display:block;padding-bottom:16px}main.wrap{max-width:none;margin:0;padding:0}main>*{margin-inline:var(--gx)}main,main p,main li,main figcaption,summary,ul.sources{overflow-wrap:anywhere}th,td,caption{overflow-wrap:break-word}main>.ns-mast{margin:0;padding:6px 16px 36px var(--gx);background:var(--ground);color:var(--paper)}.ns-mast a{color:var(--paper);text-decoration-color:rgb(245 243 239/.6)}.ns-mast a:hover{background:rgb(255 255 255/.16)}nav.crumbs{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;font-size:15px;padding:6px 0 0}nav.crumbs a,.ns-mast p>a:only-child,td>a:only-child,th>a:only-child{display:inline-flex;align-items:center;min-height:44px;min-width:44px}.ns-mast p:only-of-type{margin:0}h1{max-width:1000px;margin:6px 0 0;font:500 clamp(32px,5.6vw,58px)/1.06 var(--serif);letter-spacing:-.01em;text-wrap:balance}h2{position:relative;margin-block:56px 14px;padding-top:19px;font:500 28px/1.18 var(--serif);letter-spacing:-.005em}h2::before{content:"";position:absolute;left:0;top:0;width:48px;height:3px;border-radius:2px;background:var(--go)}@media(min-width:700px){h2{font-size:32px}}h3{margin-block:32px 8px;font:600 22px/1.25 var(--serif)}p,ul,ol{margin-block:0 16px}ul,ol{padding-left:24px}li{margin-block:6px}p.lead{margin-block:32px 20px;font-size:18px;line-height:1.55}@media(min-width:700px){p.lead{font-size:20px}}.meta{font-size:15px}p.meta{margin-block:16px;padding:10px 14px;background:var(--white);border:1px solid var(--line);border-radius:10px;color:var(--sub)}.actions .meta{padding:0;background:none;border:0}ul.sources,ul.tips,ul.findings,ul.short,ul.stops,ul.tools,ul.gaps,ol.stops,ol.walk{margin-block:12px}ul.sources{font-size:15px;color:var(--soft)}ul.sources a{color:inherit}ul.tools{font-size:16px}ol.steps{padding-left:24px}ol.steps>li{margin-block:22px}ol.steps h3{display:inline;font-size:22px}.hi{font-weight:600}.yes{font-weight:600}.no{color:var(--sub)}th.no,td.no{font-weight:400}.pro{display:inline-block;margin-left:8px;padding:0 9px;vertical-align:2px;border-radius:999px;background:var(--go);color:#fff;font:600 12px/20px var(--sans);letter-spacing:.05em;text-transform:uppercase}.pros,.cons{margin-block:6px;padding-left:22px}.pros li::marker{content:"+ ";font-weight:600;color:var(--go)}.cons li::marker{content:"\2212 ";font-weight:600}.tablewrap{overflow-x:auto;margin-block:24px;border:1px solid var(--line);border-radius:12px;background:var(--white)}.tablewrap:has(table.wide,table.t6){margin-inline:max(16px,calc((100% - 1040px)/2))}table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}th,td{padding:10px 14px;text-align:left;vertical-align:top}th{font-weight:600}thead th,th[scope=col]{background:var(--ground);color:#fff}thead th a,th[scope=col] a{color:#fff}tbody tr:nth-child(even) td,tbody tr:nth-child(even) th[scope=row]{background:var(--paper)}caption{padding:8px 14px;text-align:left}.tablewrap table.wide{min-width:880px}.tablewrap table.matrix{min-width:560px}.tablewrap table.t6{min-width:700px}table.t6 th,table.t6 td,table.tpl th,table.tpl td,table.cmp th,table.cmp td{padding:8px 8px}table.t6 tbody th{white-space:nowrap}.tablewrap table.tpl,.tablewrap table.cmp,table.glance{min-width:0}table.tpl td:first-child{font-weight:600}.scrollhint{display:none;margin-block:16px 0;font-size:15px}@media(max-width:760px){.scrollhint{display:block}}details{margin-block:0 8px;background:var(--white);border:1px solid var(--line);border-left:3px solid var(--go);border-radius:0 10px 10px 0}details[open]{background:var(--white)}details>:not(summary){margin-inline:14px}summary{position:relative;display:block;min-height:44px;padding:12px 48px 12px 14px;list-style:none;font-weight:600;cursor:pointer}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:16px;top:50%;translate:0 -50%;font-size:26px;line-height:1;color:var(--go)}details[open]>summary::after{content:"\2212"}details.method{margin-block:28px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-block:8px;padding:0 24px;border:0;border-radius:999px;background:var(--go);color:#fff;font:600 16px/1.2 var(--sans);text-decoration:none;cursor:pointer}.btn:hover{background:var(--go-d);color:#fff}.cta{margin-block:40px;padding:24px;border-radius:16px;background:var(--ground);color:#fff}.cta h2{margin-block-start:0;padding-top:19px;color:#fff}.cta h2::before{background:#fff}.cta a{color:#fff}.cta a:hover{background:rgb(255 255 255/.16)}.cta .btn{border:2px solid #fff;background:transparent}.cta .btn:hover{background:rgb(255 255 255/.16);color:#fff}.cta .btn[href*="play.google.com"]{border-color:var(--go);background:var(--go);color:#fff}.cta .btn[href*="play.google.com"]:hover{background:var(--go-d);border-color:var(--go-d);color:#fff}.card,.twocol>div,.note,.bottom,.step,.method{border-radius:14px;background:var(--white);border:1px solid var(--line)}.card{margin-block:20px;padding:4px 20px 18px}.card.me{background:var(--ground);border-color:var(--ground);color:var(--paper)}.card.me a{color:inherit;text-decoration-color:rgb(245 243 239/.6)}.card.me a:hover{background:rgb(255 255 255/.16)}.bottom{margin-block:28px;padding:4px 20px 8px;border-left:3px solid var(--go);border-radius:0 14px 14px 0}div.note{margin-block:20px;padding:12px 18px}p.note,.src{font-size:15px;color:var(--soft)}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-block:20px}.twocol>div{padding:4px 18px 12px}.twocol h3{margin-top:12px}@media(max-width:700px){.twocol{grid-template-columns:1fr}}ul.glance,.glance:not(table){display:flex;flex-wrap:wrap;gap:8px;margin-block:16px 0;padding:0;list-style:none}ul.glance li{margin:0;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-weight:600}ul.check{padding-left:0;list-style:none}ul.check li{position:relative;padding-left:34px}ul.check li::before{content:"";position:absolute;left:2px;top:6px;width:18px;height:18px;border:3px solid var(--go);border-radius:5px}pre.plain{margin-block:12px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--white);font:400 15px/1.55 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere}.actions{display:none;flex-wrap:wrap;gap:10px;align-items:center;margin-block:12px}.js .actions{display:flex}.actions .btn{margin-block:0}#status{margin:0}.shots{display:flex;flex-wrap:wrap;gap:16px;margin-block:20px}.shots figure{flex:1 1 220px;max-width:340px;margin:0}figure{margin-block:20px}.shots img,.step figure img,main figure img{display:block;width:100%;padding:10px;border-radius:14px;background:var(--ground)}figcaption{margin-top:8px;font-size:15px;color:var(--soft)}@media(max-width:768px){figcaption,.shots figcaption{font-size:16px}}.step{display:grid;grid-template-columns:1fr 240px;gap:24px;align-items:center;margin-block:32px;padding:22px}.step:nth-of-type(even){grid-template-columns:240px 1fr}.step:nth-of-type(even) figure{order:-1}.step figure{margin:0}.step figcaption{text-align:center}.step h2{margin-block:6px 8px}.step p{margin-block:8px}.step-wide{display:block}.step-text{min-width:0}.steps-intro{margin-block:6px 0}@media(max-width:700px){.step,.step:nth-of-type(even){grid-template-columns:1fr;padding:16px}.step figure{order:2;max-width:260px;margin:4px auto 0}}.num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--go);color:#fff;font:600 21px/1 var(--serif)}footer{margin-top:56px;padding:36px 0 44px;background:var(--ground-lo);color:#fff}footer .wrap{max-width:752px;margin:0 auto;padding:0 16px}footer p{margin-block:0 12px;font-size:15px;color:rgb(255 255 255/.8)}footer a{color:#fff;text-decoration-color:rgb(255 255 255/.55)}footer a:hover{background:rgb(255 255 255/.16)}footer p.ns-foot{display:flex;flex-wrap:wrap;gap:0 22px;margin:16px 0 0;font-size:15px;font-weight:500;color:#fff}.ns-foot a{display:inline-flex;align-items:center;min-height:44px}main:not(.wrap) ul>li{margin-block:2px}main:not(.wrap) ul>li>a{display:inline-flex;align-items:center;min-height:44px}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}@media print{header.top,footer{background:none;color:var(--ink)}header.top a,footer a,footer p{color:var(--ink)}main>.ns-mast{background:none;color:var(--ink)}.ns-mast a{color:var(--ink)}}</style>
+<!-- ns-skin:end -->
 </head>
-<body>
-  <header class="topbar">
-    <div class="shell nav">
-      <a class="logo" href="index.html" aria-label="NomadSwipe home"><span class="logo-mark" aria-hidden="true"></span>NomadSwipe</a>
-      <nav class="nav-links" aria-label="Terms navigation">
-        <a href="support.html">Support</a>
-        <a href="privacypolicy.html">Privacy</a>
-        <a href="account-deletion.html">Account deletion</a>
-      </nav>
-    </div>
-  </header>
-  <main class="shell">
-    <section class="hero">
-      <span class="pill">Terms</span>
-      <h1>NomadSwipe Terms of Use</h1>
-      <p>These Terms of Use set the rules for using the NomadSwipe mobile apps and this website. By using NomadSwipe you accept them. If you do not agree, do not use NomadSwipe.</p>
-      <p>Last updated: November 27, 2026</p>
-    </section>
-    <section class="stack">
-      <article class="card" id="who">
-        <h2>Who we are</h2>
-        <p>NomadSwipe is operated by NomadSwipe LLC, 75 E 3rd St, Ste 7, Sheridan, WY 82801, United States. In these terms, "we", "us" and "NomadSwipe" mean NomadSwipe LLC. You can reach us at <a href="mailto:support@nomadswipe.com">support@nomadswipe.com</a> or <a href="mailto:privacy@nomadswipe.com">privacy@nomadswipe.com</a>.</p>
-      </article>
-      <article class="card">
-        <h2>What these terms cover</h2>
-        <p>NomadSwipe is a travel planner: you swipe through real places in a city, save the ones you like into a trip and see them on a map. You are responsible for your travel decisions, reservations, transportation, safety, and compliance with local rules.</p>
-      </article>
-      <article class="card" id="eligibility">
-        <h2>Eligibility</h2>
-        <p>You must be at least 16 years old to use NomadSwipe. If you are younger than 16, do not create an account or use the app. If we learn that someone under 16 has an account, we may close it and delete its data.</p>
-      </article>
-      <article class="card" id="accounts">
-        <h2>Accounts and acceptable use</h2>
-        <ul>
-          <li>Provide accurate information when using account-based features.</li>
-          <li>Keep your sign-in details safe. You are responsible for activity on your account.</li>
-          <li>Do not misuse, interfere with, copy, reverse engineer, or attempt unauthorized access to NomadSwipe systems.</li>
-          <li>Do not use NomadSwipe to violate laws, rights, or the safety of other people.</li>
-          <li>Do not collect data from NomadSwipe with bots or scrapers.</li>
-        </ul>
-      </article>
-      <article class="card" id="prohibited">
-        <h2>Prohibited content</h2>
-        <p>Do not post, upload, send or share any of the following in NomadSwipe, including in trips, notes, reviews, photos, chat and business listings:</p>
-        <ul>
-          <li>Illegal content, or content that encourages illegal acts.</li>
-          <li>Harassment, threats, bullying or abuse.</li>
-          <li>Hate speech, or content that attacks people for who they are.</li>
-          <li>Sexual content involving minors. We have zero tolerance for this.</li>
-          <li>Intimate images of a person shared without that person's consent.</li>
-          <li>Impersonation of another person, business or organization.</li>
-          <li>Spam, scams, fake reviews, and paid or incentivized reviews.</li>
-          <li>Content that infringes someone else's copyright, trademark or other rights.</li>
-        </ul>
-      </article>
-      <article class="card" id="your-content">
-        <h2>Your content</h2>
-        <p>You keep ownership of the content you create in NomadSwipe, such as trips, notes, reviews and photos.</p>
-        <p>You give NomadSwipe a worldwide, non-exclusive, royalty-free license to host, store, resize, back up and display your content to the people you share it with, and to operate the service. This license ends when you delete the content. It continues for copies that other people already received through sharing, and for backups until they are replaced. If you delete your account, we delete your content as described in the <a href="privacypolicy.html">Privacy Policy</a> and on the <a href="account-deletion.html">account deletion page</a>.</p>
-        <p>You promise that you have the right to post your content and that it follows these terms.</p>
-      </article>
-      <article class="card" id="community">
-        <h2>Community content and sharing</h2>
-        <ul>
-          <li>Shared (collaborative) trips, and the trip chat on them, are visible to the people invited to them.</li>
-          <li>Chat is between friends only.</li>
-          <li>Users can report chat messages, conversations and place listings in the app, and can block other users.</li>
-        </ul>
-      </article>
-      <article class="card" id="moderation">
-        <h2>Moderation and how we handle reports</h2>
-        <ul>
-          <li>A person reviews every report. Before a chat message or review is posted, the app checks it against a list of banned words; if it matches, nothing is sent and you are asked to reword it. Apart from that check, we do not use automated tools to remove content or restrict accounts.</li>
-          <li>If we remove your content or restrict your account, we tell you what we did and why (a statement of reasons).</li>
-          <li>You can appeal by replying to that message or by emailing <a href="mailto:support@nomadswipe.com">support@nomadswipe.com</a> within 6 months.</li>
-          <li>We may suspend or close the accounts of people who repeatedly break these terms.</li>
-          <li>If you live in the European Union, you can also choose an out-of-court dispute settlement body certified under Article 21 of the Digital Services Act to resolve a dispute about one of our moderation decisions. Going to such a body does not stop you from going to court.</li>
-        </ul>
-        <p>Until we appoint an EU legal representative, EU users, authorities and the European Commission can contact us at <a href="mailto:support@nomadswipe.com">support@nomadswipe.com</a>.</p>
-      </article>
-      <article class="card" id="report-illegal-content">
-        <h2>Report illegal content (notice and action)</h2>
-        <p>To tell us about content you believe is illegal, email <a href="mailto:support@nomadswipe.com">support@nomadswipe.com</a> with:</p>
-        <ul>
-          <li>what is illegal and why;</li>
-          <li>the exact place name, trip, user or message;</li>
-          <li>your name and email address; and</li>
-          <li>the statement "I believe in good faith that the information in this notice is accurate and complete."</li>
-        </ul>
-        <p>We confirm that we received your notice and tell you our decision. You can also report content inside the app. See the <a href="support.html#report-illegal">Support page</a> for details.</p>
-      </article>
-      <article class="card" id="copyright">
-        <h2>Copyright complaints (DMCA)</h2>
-        <p>We respond to notices of alleged copyright infringement under the U.S. Digital Millennium Copyright Act (DMCA). Send your notice to our copyright agent:</p>
-        <p>Copyright Agent, NomadSwipe LLC<br>75 E 3rd St, Ste 7<br>Sheridan, WY 82801<br>United States<br>Email: <a href="mailto:legal@nomadswipe.com">legal@nomadswipe.com</a></p>
-        <p>A notice must include:</p>
-        <ul>
-          <li>your physical or electronic signature;</li>
-          <li>a description of the copyrighted work you say was infringed;</li>
-          <li>a description of the material you say infringes, and where we can find it (for example the place name, trip or link);</li>
-          <li>your name, postal address, phone number and email address;</li>
-          <li>a statement that you have a good-faith belief that the use is not authorized by the copyright owner, its agent or the law; and</li>
-          <li>a statement, under penalty of perjury, that the information in the notice is accurate and that you are the owner of the right or authorized to act for the owner.</li>
-        </ul>
-        <p>Counter-notice: if we remove your content and you believe that was a mistake, send a counter-notice to the same address. It must include your signature, a description of the removed material and where it appeared, a statement under penalty of perjury that you have a good-faith belief it was removed by mistake or misidentification, your name, address and phone number, and a statement that you consent to the jurisdiction of the federal court for your address (or, if you are outside the United States, any judicial district where we can be found) and will accept service from the person who sent the original notice. We may send your counter-notice to that person. We may restore the material in 10 to 14 business days unless that person tells us they have filed a court action.</p>
-        <p>Repeat infringers: we close the accounts of users who repeatedly infringe copyright. Knowingly sending a false notice or counter-notice can make you liable for damages.</p>
-      </article>
-      <article class="card" id="business-listings">
-        <h2>Business listings</h2>
-        <p>A business owner can claim a place listing. If you submit a claim, you promise that you are authorized to act for the business and that everything you give us is true. Do not claim a business that is not yours or pretend to be someone else. We may check your claim, ask for more proof, and remove a claim or listing at any time. For this check you give us your legal name, business phone number and a proof photo. Only our moderators can see them. Read more in the <a href="privacypolicy.html">Privacy Policy</a>.</p>
-      </article>
-      <article class="card" id="places">
-        <h2>Place information and third-party services</h2>
-        <p>Places, opening hours, photos and ratings shown in NomadSwipe come from public sources and from users. They can be wrong, incomplete or out of date. Confirm details with the venue before you go.</p>
-        <p>NomadSwipe may refer to places, maps, listings, or services operated by third parties. We do not control those businesses, locations, hours, availability, pricing, or policies, and we are not responsible for them. On Android, the map is provided by Google Maps and is also subject to Google's terms.</p>
-      </article>
-      <article class="card" id="premium">
-        <h2>Free plan and Premium</h2>
-        <p>The free plan has limits on things like trips, destination searches and custom pins. The current limits are shown in the app. Premium is optional and is offered as a Monthly plan or a Lifetime purchase. There is no free trial at this time.</p>
-        <ul>
-          <li><strong>Monthly</strong> is an auto-renewing subscription. The price is shown in the store before you buy. It renews automatically each month until you cancel. To avoid the next charge, cancel at least 24 hours before the end of the current period. Your store account is charged for the renewal within 24 hours before the period ends.</li>
-          <li><strong>Lifetime</strong> is a one-time purchase that does not renew. It gives your account Premium with no renewals, for as long as your account exists and we operate NomadSwipe.</li>
-        </ul>
-        <p>To plan a shared trip together, you and the friend you invite both need Premium, because collaborators can edit the trip's destinations. Trip chat on shared trips is part of Premium.</p>
-        <p>Premium is sold only through Google Play and the Apple App Store, and you pay the store, not us. To cancel, use Google Play (Play Store, then Payments &amp; subscriptions, then Subscriptions) or your iPhone (Settings, your name, Subscriptions). Cancelling stops future renewals, and you keep Premium until the end of the period you paid for. Deleting the app or your NomadSwipe account does not cancel a subscription.</p>
-        <p>Refunds are handled by Google or Apple under their policies. Ask Google at <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener noreferrer">support.google.com/googleplay/answer/2479637</a> or Apple at <a href="https://reportaproblem.apple.com" rel="noopener noreferrer">reportaproblem.apple.com</a>. We cannot refund store purchases ourselves.</p>
-        <p>If you live in the EU or UK, you normally have a 14-day right to withdraw from a digital purchase. Purchases are made through Google Play or the App Store, and each store handles withdrawal and cancellation requests under its own terms: Google Play under its refund policy, and Apple lets EU and UK customers cancel within 14 days through reportaproblem.apple.com. This does not affect your legal rights as a consumer.</p>
-        <p>If the price of Monthly changes, Apple or Google tells you as their rules require, and you can cancel before the new price applies.</p>
-      </article>
-      <article class="card" id="stores">
-        <h2>App Store and Google Play terms</h2>
-        <p>NomadSwipe is distributed for Android through Google Play. If you download NomadSwipe through the Apple App Store, use of the app is also subject to Apple's applicable App Store terms, including Apple's standard end user license agreement unless a custom license agreement is configured in App Store Connect. Purchases on Google Play are subject to Google Play's terms.</p>
-      </article>
-      <article class="card" id="disclaimers">
-        <h2>Disclaimers</h2>
-        <p>NomadSwipe is provided "as is" and "as available". We do not promise that the service will always work, be free of errors, or be available without interruption, or that place information is accurate. To the extent the law allows, we disclaim all warranties, including implied warranties of merchantability, fitness for a particular purpose and non-infringement. Nothing here limits warranties or rights that you have by law as a consumer.</p>
-      </article>
-      <article class="card" id="liability">
-        <h2>Limitation of liability</h2>
-        <p>To the extent the law allows, NomadSwipe LLC is not liable for indirect, incidental, special, consequential or punitive damages, or for lost profits, data or goodwill. Our total liability to you for any claim related to NomadSwipe is limited to the greater of the amount you paid us in the 12 months before the claim arose or USD 50.</p>
-        <p>This does not limit liability that cannot be limited by law, such as liability for death or personal injury caused by negligence, for fraud, or for intentional misconduct. If you are a consumer in the EU or UK, your mandatory consumer rights are not affected.</p>
-      </article>
-      <article class="card" id="indemnity">
-        <h2>Indemnity</h2>
-        <p>If you claim a business listing, or if you misuse NomadSwipe, you agree to defend and compensate NomadSwipe LLC against claims, losses and costs that come from your claim, your content, your misuse of the service or your breach of these terms. This does not apply to consumers where the law does not allow it.</p>
-      </article>
-      <article class="card" id="termination">
-        <h2>Ending your use</h2>
-        <p>You can stop using NomadSwipe at any time and delete your account in the app (Profile, then Account actions, then Delete account) or by emailing <a href="mailto:privacy@nomadswipe.com">privacy@nomadswipe.com</a>. See the <a href="account-deletion.html">account deletion page</a>. Deleting your account does not cancel a store subscription.</p>
-        <p>We may suspend or close your account, or remove content, if you break these terms, break the law, harm other users, or if we must do so by law. We tell you why when we do, as described under "Moderation and how we handle reports" above. Sections that by their nature should continue after your use ends (such as ownership, disclaimers, liability and governing law) continue.</p>
-      </article>
-      <article class="card" id="law">
-        <h2>Governing law and disputes</h2>
-        <p>These terms are governed by the laws of the State of Wyoming, United States, without regard to its conflict-of-law rules. Courts in Wyoming have jurisdiction over disputes about NomadSwipe.</p>
-        <p>If you are a consumer, you keep the mandatory consumer protections of the country where you live, and you can also bring a claim in the courts of that country.</p>
-      </article>
-      <article class="card" id="changes">
-        <h2>Changes to these terms</h2>
-        <p>We may update these terms. For material changes, we email the address on your account or post a notice on this site before the change takes effect. The "Last updated" date at the top shows the current version. If you keep using NomadSwipe after a change takes effect, you accept the new terms. If you do not accept them, stop using NomadSwipe and delete your account.</p>
-      </article>
-      <article class="card">
-        <h2>Privacy and deletion</h2>
-        <p>Privacy practices are described in the <a href="privacypolicy.html">Privacy Policy</a>. Account and data deletion request instructions are available on the <a href="account-deletion.html">account deletion page</a>.</p>
-      </article>
-      <article class="card" id="contact">
-        <h2>Contact</h2>
-        <p>For support or reports, email <a href="mailto:support@nomadswipe.com">support@nomadswipe.com</a>. For privacy or account requests, email <a href="mailto:privacy@nomadswipe.com">privacy@nomadswipe.com</a>. By post: NomadSwipe LLC, 75 E 3rd St, Ste 7, Sheridan, WY 82801, United States.</p>
-      </article>
-    </section>
-  </main>
-  <footer>
-    <div class="shell footer-row">
-      <span>&copy; 2026 NomadSwipe.</span>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="support.html">Support</a>
-        <a href="privacypolicy.html">Privacy</a>
-        <a href="accessibility.html">Accessibility</a>
-        <a href="/licenses.html">Open-source licenses</a>
-        <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a>
-      </div>
-    </div>
-  </footer>
+<body class="ns-g1">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">NomadSwipe</a>
+  <a class="all" href="/alternatives/">All guides</a>
+</div></header>
+<main id="main" class="wrap">
+<div class="ns-mast"><p>Terms</p>
+  <h1>NomadSwipe Terms of Use</h1></div>
+  <p class="lead">These Terms of Use set the rules for using the NomadSwipe mobile apps and this website. By using NomadSwipe you accept them. If you do not agree, do not use NomadSwipe.</p>
+  <p class="meta">Last updated: November 27, 2026</p>
+  <h2 id="who">Who we are</h2>
+  <p>NomadSwipe is operated by NomadSwipe LLC, 75 E 3rd St, Ste 7, Sheridan, WY 82801, United States. In these terms, "we", "us" and "NomadSwipe" mean NomadSwipe LLC. You can reach us at <a href="mailto:support@nomadswipe.com">support@nomadswipe.com</a> or <a href="mailto:privacy@nomadswipe.com">privacy@nomadswipe.com</a>.</p>
+  <h2>What these terms cover</h2>
+  <p>NomadSwipe is a travel planner: you swipe through real places in a city, save the ones you like into a trip and see them on a map. You are responsible for your travel decisions, reservations, transportation, safety, and compliance with local rules.</p>
+  <h2 id="eligibility">Eligibility</h2>
+  <p>You must be at least 16 years old to use NomadSwipe. If you are younger than 16, do not create an account or use the app. If we learn that someone under 16 has an account, we may close it and delete its data.</p>
+  <h2 id="accounts">Accounts and acceptable use</h2>
+  <ul>
+    <li>Provide accurate information when using account-based features.</li>
+    <li>Keep your sign-in details safe. You are responsible for activity on your account.</li>
+    <li>Do not misuse, interfere with, copy, reverse engineer, or attempt unauthorized access to NomadSwipe systems.</li>
+    <li>Do not use NomadSwipe to violate laws, rights, or the safety of other people.</li>
+    <li>Do not collect data from NomadSwipe with bots or scrapers.</li>
+  </ul>
+  <h2 id="prohibited">Prohibited content</h2>
+  <p>Do not post, upload, send or share any of the following in NomadSwipe, including in trips, notes, reviews, photos, chat and business listings:</p>
+  <ul>
+    <li>Illegal content, or content that encourages illegal acts.</li>
+    <li>Harassment, threats, bullying or abuse.</li>
+    <li>Hate speech, or content that attacks people for who they are.</li>
+    <li>Sexual content involving minors. We have zero tolerance for this.</li>
+    <li>Intimate images of a person shared without that person's consent.</li>
+    <li>Impersonation of another person, business or organization.</li>
+    <li>Spam, scams, fake reviews, and paid or incentivized reviews.</li>
+    <li>Content that infringes someone else's copyright, trademark or other rights.</li>
+  </ul>
+  <h2 id="your-content">Your content</h2>
+  <p>You keep ownership of the content you create in NomadSwipe, such as trips, notes, reviews and photos.</p>
+  <p>You give NomadSwipe a worldwide, non-exclusive, royalty-free license to host, store, resize, back up and display your content to the people you share it with, and to operate the service. This license ends when you delete the content. It continues for copies that other people already received through sharing, and for backups until they are replaced. If you delete your account, we delete your content as described in the <a href="privacypolicy.html">Privacy Policy</a> and on the <a href="account-deletion.html">account deletion page</a>.</p>
+  <p>You promise that you have the right to post your content and that it follows these terms.</p>
+  <h2 id="community">Community content and sharing</h2>
+  <ul>
+    <li>Shared (collaborative) trips, and the trip chat on them, are visible to the people invited to them.</li>
+    <li>Chat is between friends only.</li>
+    <li>Users can report chat messages, conversations and place listings in the app, and can block other users.</li>
+  </ul>
+  <h2 id="moderation">Moderation and how we handle reports</h2>
+  <ul>
+    <li>A person reviews every report. Before a chat message or review is posted, the app checks it against a list of banned words; if it matches, nothing is sent and you are asked to reword it. Apart from that check, we do not use automated tools to remove content or restrict accounts.</li>
+    <li>If we remove your content or restrict your account, we tell you what we did and why (a statement of reasons).</li>
+    <li>You can appeal by replying to that message or by emailing <a href="mailto:support@nomadswipe.com">support@nomadswipe.com</a> within 6 months.</li>
+    <li>We may suspend or close the accounts of people who repeatedly break these terms.</li>
+    <li>If you live in the European Union, you can also choose an out-of-court dispute settlement body certified under Article 21 of the Digital Services Act to resolve a dispute about one of our moderation decisions. Going to such a body does not stop you from going to court.</li>
+  </ul>
+  <p>Until we appoint an EU legal representative, EU users, authorities and the European Commission can contact us at <a href="mailto:support@nomadswipe.com">support@nomadswipe.com</a>.</p>
+  <h2 id="report-illegal-content">Report illegal content (notice and action)</h2>
+  <p>To tell us about content you believe is illegal, email <a href="mailto:support@nomadswipe.com">support@nomadswipe.com</a> with:</p>
+  <ul>
+    <li>what is illegal and why;</li>
+    <li>the exact place name, trip, user or message;</li>
+    <li>your name and email address; and</li>
+    <li>the statement "I believe in good faith that the information in this notice is accurate and complete."</li>
+  </ul>
+  <p>We confirm that we received your notice and tell you our decision. You can also report content inside the app. See the <a href="support.html#report-illegal">Support page</a> for details.</p>
+  <h2 id="copyright">Copyright complaints (DMCA)</h2>
+  <p>We respond to notices of alleged copyright infringement under the U.S. Digital Millennium Copyright Act (DMCA). Send your notice to our copyright agent:</p>
+  <p>Copyright Agent, NomadSwipe LLC<br>75 E 3rd St, Ste 7<br>Sheridan, WY 82801<br>United States<br>Email: <a href="mailto:legal@nomadswipe.com">legal@nomadswipe.com</a></p>
+  <p>A notice must include:</p>
+  <ul>
+    <li>your physical or electronic signature;</li>
+    <li>a description of the copyrighted work you say was infringed;</li>
+    <li>a description of the material you say infringes, and where we can find it (for example the place name, trip or link);</li>
+    <li>your name, postal address, phone number and email address;</li>
+    <li>a statement that you have a good-faith belief that the use is not authorized by the copyright owner, its agent or the law; and</li>
+    <li>a statement, under penalty of perjury, that the information in the notice is accurate and that you are the owner of the right or authorized to act for the owner.</li>
+  </ul>
+  <p>Counter-notice: if we remove your content and you believe that was a mistake, send a counter-notice to the same address. It must include your signature, a description of the removed material and where it appeared, a statement under penalty of perjury that you have a good-faith belief it was removed by mistake or misidentification, your name, address and phone number, and a statement that you consent to the jurisdiction of the federal court for your address (or, if you are outside the United States, any judicial district where we can be found) and will accept service from the person who sent the original notice. We may send your counter-notice to that person. We may restore the material in 10 to 14 business days unless that person tells us they have filed a court action.</p>
+  <p>Repeat infringers: we close the accounts of users who repeatedly infringe copyright. Knowingly sending a false notice or counter-notice can make you liable for damages.</p>
+  <h2 id="business-listings">Business listings</h2>
+  <p>A business owner can claim a place listing. If you submit a claim, you promise that you are authorized to act for the business and that everything you give us is true. Do not claim a business that is not yours or pretend to be someone else. We may check your claim, ask for more proof, and remove a claim or listing at any time. For this check you give us your legal name, business phone number and a proof photo. Only our moderators can see them. Read more in the <a href="privacypolicy.html">Privacy Policy</a>.</p>
+  <h2 id="places">Place information and third-party services</h2>
+  <p>Places, opening hours, photos and ratings shown in NomadSwipe come from public sources and from users. They can be wrong, incomplete or out of date. Confirm details with the venue before you go.</p>
+  <p>NomadSwipe may refer to places, maps, listings, or services operated by third parties. We do not control those businesses, locations, hours, availability, pricing, or policies, and we are not responsible for them. On Android, the map is provided by Google Maps and is also subject to Google's terms.</p>
+  <h2 id="premium">Free plan and Premium</h2>
+  <p>The free plan has limits on things like trips, destination searches and custom pins. The current limits are shown in the app. Premium is optional and is offered as a Monthly plan or a Lifetime purchase. There is no free trial at this time.</p>
+  <ul>
+    <li><strong>Monthly</strong> is an auto-renewing subscription. The price is shown in the store before you buy. It renews automatically each month until you cancel. To avoid the next charge, cancel at least 24 hours before the end of the current period. Your store account is charged for the renewal within 24 hours before the period ends.</li>
+    <li><strong>Lifetime</strong> is a one-time purchase that does not renew. It gives your account Premium with no renewals, for as long as your account exists and we operate NomadSwipe.</li>
+  </ul>
+  <p>To plan a shared trip together, you and the friend you invite both need Premium, because collaborators can edit the trip's destinations. Trip chat on shared trips is part of Premium.</p>
+  <p>Premium is sold only through Google Play and the Apple App Store, and you pay the store, not us. To cancel, use Google Play (Play Store, then Payments &amp; subscriptions, then Subscriptions) or your iPhone (Settings, your name, Subscriptions). Cancelling stops future renewals, and you keep Premium until the end of the period you paid for. Deleting the app or your NomadSwipe account does not cancel a subscription.</p>
+  <p>Refunds are handled by Google or Apple under their policies. Ask Google at <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener noreferrer">support.google.com/googleplay/answer/2479637</a> or Apple at <a href="https://reportaproblem.apple.com" rel="noopener noreferrer">reportaproblem.apple.com</a>. We cannot refund store purchases ourselves.</p>
+  <p>If you live in the EU or UK, you normally have a 14-day right to withdraw from a digital purchase. Purchases are made through Google Play or the App Store, and each store handles withdrawal and cancellation requests under its own terms: Google Play under its refund policy, and Apple lets EU and UK customers cancel within 14 days through reportaproblem.apple.com. This does not affect your legal rights as a consumer.</p>
+  <p>If the price of Monthly changes, Apple or Google tells you as their rules require, and you can cancel before the new price applies.</p>
+  <h2 id="stores">App Store and Google Play terms</h2>
+  <p>NomadSwipe is distributed for Android through Google Play. If you download NomadSwipe through the Apple App Store, use of the app is also subject to Apple's applicable App Store terms, including Apple's standard end user license agreement unless a custom license agreement is configured in App Store Connect. Purchases on Google Play are subject to Google Play's terms.</p>
+  <h2 id="disclaimers">Disclaimers</h2>
+  <p>NomadSwipe is provided "as is" and "as available". We do not promise that the service will always work, be free of errors, or be available without interruption, or that place information is accurate. To the extent the law allows, we disclaim all warranties, including implied warranties of merchantability, fitness for a particular purpose and non-infringement. Nothing here limits warranties or rights that you have by law as a consumer.</p>
+  <h2 id="liability">Limitation of liability</h2>
+  <p>To the extent the law allows, NomadSwipe LLC is not liable for indirect, incidental, special, consequential or punitive damages, or for lost profits, data or goodwill. Our total liability to you for any claim related to NomadSwipe is limited to the greater of the amount you paid us in the 12 months before the claim arose or USD 50.</p>
+  <p>This does not limit liability that cannot be limited by law, such as liability for death or personal injury caused by negligence, for fraud, or for intentional misconduct. If you are a consumer in the EU or UK, your mandatory consumer rights are not affected.</p>
+  <h2 id="indemnity">Indemnity</h2>
+  <p>If you claim a business listing, or if you misuse NomadSwipe, you agree to defend and compensate NomadSwipe LLC against claims, losses and costs that come from your claim, your content, your misuse of the service or your breach of these terms. This does not apply to consumers where the law does not allow it.</p>
+  <h2 id="termination">Ending your use</h2>
+  <p>You can stop using NomadSwipe at any time and delete your account in the app (Profile, then Account actions, then Delete account) or by emailing <a href="mailto:privacy@nomadswipe.com">privacy@nomadswipe.com</a>. See the <a href="account-deletion.html">account deletion page</a>. Deleting your account does not cancel a store subscription.</p>
+  <p>We may suspend or close your account, or remove content, if you break these terms, break the law, harm other users, or if we must do so by law. We tell you why when we do, as described under "Moderation and how we handle reports" above. Sections that by their nature should continue after your use ends (such as ownership, disclaimers, liability and governing law) continue.</p>
+  <h2 id="law">Governing law and disputes</h2>
+  <p>These terms are governed by the laws of the State of Wyoming, United States, without regard to its conflict-of-law rules. Courts in Wyoming have jurisdiction over disputes about NomadSwipe.</p>
+  <p>If you are a consumer, you keep the mandatory consumer protections of the country where you live, and you can also bring a claim in the courts of that country.</p>
+  <h2 id="changes">Changes to these terms</h2>
+  <p>We may update these terms. For material changes, we email the address on your account or post a notice on this site before the change takes effect. The "Last updated" date at the top shows the current version. If you keep using NomadSwipe after a change takes effect, you accept the new terms. If you do not accept them, stop using NomadSwipe and delete your account.</p>
+  <h2>Privacy and deletion</h2>
+  <p>Privacy practices are described in the <a href="privacypolicy.html">Privacy Policy</a>. Account and data deletion request instructions are available on the <a href="account-deletion.html">account deletion page</a>.</p>
+  <h2 id="contact">Contact</h2>
+  <p>For support or reports, email <a href="mailto:support@nomadswipe.com">support@nomadswipe.com</a>. For privacy or account requests, email <a href="mailto:privacy@nomadswipe.com">privacy@nomadswipe.com</a>. By post: NomadSwipe LLC, 75 E 3rd St, Ste 7, Sheridan, WY 82801, United States.</p>
+  
+</main>
+<footer><div class="wrap">
+  <p>&copy; 2026 NomadSwipe.</p>
+  <p><a href="accessibility.html">Accessibility</a> <a href="/licenses.html">Open-source licenses</a></p>
+  <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
+</div></footer>
 </body>
 </html>

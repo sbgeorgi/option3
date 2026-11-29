@@ -5,7 +5,7 @@
 Get the app: https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=utm_source%3Dllms-txt%26utm_medium%3Dgeo%26utm_campaign%3Dllms
 
 ## Pages
-- [Home](https://nomadswipe.com/): what the app does, screenshots, FAQ
+- [Home](https://nomadswipe.com/): what the app does on one screen, with a swipe demo you can try and the Google Play link
 - [Travel itinerary template](https://nomadswipe.com/itinerary-template.html): free printable day-by-day template with copy-as-text and a Markdown download, no sign-up
 - [Alternatives hub](https://nomadswipe.com/alternatives/): honest comparisons with other trip planners
 - [Best App to Keep Track of Places Visited: 8 Compared](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html): Best app to keep track of places visited: Visited, Been, Polarsteps, Google Maps Timeline and more, compared from pages read 22 Nov 2026.

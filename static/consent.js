@@ -1,7 +1,7 @@
 /* NomadSwipe analytics consent. Google Analytics loads only after the visitor clicks Accept. */
 (function () {
   if (window.nsConsent) return;
-  var ID = 'G-H8B30WDTWF', KEY = 'ns_consent', loaded = false, box = null;
+  var ID = 'G-H8B30WDTWF', KEY = 'ns_consent', loaded = false, box = null, ro = null, root = document.documentElement;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   var gtag = window.gtag;
@@ -22,7 +22,17 @@
     document.head.appendChild(s);
   }
 
-  function hide() { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; }
+  // Pages offset themselves by --ns-consent-h while the strip is up (class ns-consent-on).
+  function sync() { if (box) root.style.setProperty('--ns-consent-h', box.offsetHeight + 'px'); }
+  if (!window.ResizeObserver) window.addEventListener('resize', sync);
+
+  function hide() {
+    if (ro) ro.disconnect();
+    if (box && box.parentNode) box.parentNode.removeChild(box);
+    box = ro = null;
+    root.style.removeProperty('--ns-consent-h');
+    root.classList.remove('ns-consent-on');
+  }
 
   // Withdrawal must also remove what GA already stored: _ga and _ga_<id> on this host and the parent domain.
   function clearGa() {
@@ -45,11 +55,19 @@
   function css() {
     var s = document.createElement('style');
     s.id = 'ns-consent-style';
-    s.textContent = '.ns-consent{position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483000;max-width:520px;margin:0 auto;padding:12px 14px;background:#111;color:#fff;border:1px solid #fff;border-radius:10px;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.4);box-sizing:border-box}' +
-      '.ns-consent p{margin:0 0 10px;color:#fff}.ns-consent a{color:#fff;text-decoration:underline}' +
-      '.ns-consent-row{display:flex;gap:8px}' +
-      '.ns-consent-btn{flex:1 1 0;min-height:40px;padding:8px 12px;background:#fff;color:#111;border:2px solid #fff;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}' +
-      '.ns-consent-btn:focus{outline:3px solid #ffd54a;outline-offset:2px}';
+    s.textContent = '.ns-consent{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:#F5F3EF;border-top:1px solid #DDD7CC;color:#20201E;font:15px/1.35 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box}' +
+      '.ns-consent p{margin:0;flex:1 1 100%;max-width:960px}.ns-consent a{color:#20201E;text-decoration:underline;text-underline-offset:3px}' +
+      '.ns-consent-row{display:flex;gap:8px;flex:1 1 100%;max-width:960px}' +
+      '.ns-consent-btn{flex:1 1 0;min-width:88px;min-height:44px;padding:0 14px;background:#20201E;color:#fff;border:0;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}' +
+      '.ns-consent-btn:focus-visible,.ns-consent a:focus-visible{outline:3px solid #20201E;outline-offset:2px}' +
+      '.ns-consent-short{display:none}' +
+      '@media(min-width:601px){.ns-consent p,.ns-consent-row{flex:0 1 auto}.ns-consent-btn{flex:0 0 auto;min-height:40px}}' +
+      // phone: one row, text left, equal buttons right; the long sentence stays for screen readers only
+      '@media(max-width:600px){.ns-consent{flex-wrap:nowrap;justify-content:space-between;gap:8px;font-size:14px;line-height:1.2}' +
+      '.ns-consent p{flex:1 1 auto;min-width:0}.ns-consent-short{display:block}' +
+      '.ns-consent-long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
+      '.ns-consent a{display:block;padding:2px 0}' +
+      '.ns-consent-row{flex:0 0 auto}.ns-consent-btn{flex:0 0 auto;min-width:72px;padding:0 10px}}';
     document.head.appendChild(s);
   }
 
@@ -70,7 +88,15 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'Cookie consent');
     var p = document.createElement('p');
-    p.appendChild(document.createTextNode('We use Google Analytics cookies to see which pages help travelers, only if you allow it. '));
+    var long = document.createElement('span');
+    long.className = 'ns-consent-long';
+    long.textContent = 'Cookies for Google Analytics, only if you allow it. ';
+    var short = document.createElement('span');
+    short.className = 'ns-consent-short';
+    short.setAttribute('aria-hidden', 'true');
+    short.textContent = 'Google Analytics cookies?';
+    p.appendChild(long);
+    p.appendChild(short);
     var a = document.createElement('a');
     a.href = '/privacypolicy.html#cookies';
     a.textContent = 'Learn more';
@@ -83,6 +109,9 @@
     box.appendChild(p);
     box.appendChild(row);
     document.body.appendChild(box);
+    root.classList.add('ns-consent-on');
+    sync();
+    if (window.ResizeObserver) (ro = new ResizeObserver(sync)).observe(box);
     return reject;
   }
 

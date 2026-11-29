@@ -1,0 +1,162 @@
+[
+ {
+  "slug": "oceanario",
+  "title": "Oceanário de Lisboa",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Aquarium",
+  "rating": 4.5,
+  "lat": 38.7635,
+  "lon": -9.0937,
+  "photo1200": "photos/oceanario-1200.webp",
+  "photo600": "photos/oceanario-600.webp",
+  "tone": "#276797",
+  "credit": {
+   "title": "Lisbon Oceanarium (39808601264)",
+   "creator": "Enrico Strocchi from Forlì, Italy",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Lisbon_Oceanarium_(39808601264).jpg"
+  }
+ },
+ {
+  "slug": "high-line",
+  "title": "The High Line",
+  "city": "New York",
+  "country": "USA",
+  "category": "Park",
+  "rating": 4.5,
+  "lat": 40.748,
+  "lon": -74.0048,
+  "photo1200": "photos/high-line-1200.webp",
+  "photo600": "photos/high-line-600.webp",
+  "tone": "#7c6845",
+  "credit": {
+   "title": "High Line, New York City, 20231001 1806 1489",
+   "creator": "Jakub Hałun",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:High_Line,_New_York_City,_20231001_1806_1489.jpg"
+  }
+ },
+ {
+  "slug": "british-museum",
+  "title": "The British Museum",
+  "city": "London",
+  "country": "UK",
+  "category": "Museum",
+  "rating": 4.6,
+  "lat": 51.5194,
+  "lon": -0.127,
+  "photo1200": "photos/british-museum-1200.webp",
+  "photo600": "photos/british-museum-600.webp",
+  "tone": "#c5ae93",
+  "credit": {
+   "title": "British Museum Great Court, London, UK - Diliff",
+   "creator": "Diliff",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source_url": "https://commons.wikimedia.org/w/index.php?curid=29904221"
+  }
+ },
+ {
+  "slug": "botanic-garden-sydney",
+  "title": "Royal Botanic Garden",
+  "city": "Sydney",
+  "country": "Australia",
+  "category": "Botanical garden",
+  "rating": 4.7,
+  "lat": -33.864,
+  "lon": 151.217,
+  "photo1200": "photos/botanic-garden-sydney-1200.webp",
+  "photo600": "photos/botanic-garden-sydney-600.webp",
+  "tone": "#7396ac",
+  "credit": {
+   "title": "Palm Trees (Royal Botanical Gardens, Sydney) - panoramio",
+   "creator": "David Edwards",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Palm_Trees_(Royal_Botanical_Gardens,_Sydney)_-_panoramio.jpg"
+  }
+ },
+ {
+  "slug": "malba",
+  "title": "MALBA",
+  "city": "Buenos Aires",
+  "country": "Argentina",
+  "category": "Museum",
+  "rating": 4.5,
+  "lat": -34.577,
+  "lon": -58.404,
+  "photo1200": "photos/malba-1200.webp",
+  "photo600": "photos/malba-600.webp",
+  "tone": "#4e7cbb",
+  "credit": {
+   "title": "Malba - Milla Museos",
+   "creator": "Gobierno de la Ciudad de Buenos Aires",
+   "licence": "CC BY 2.5",
+   "licence_url": "https://creativecommons.org/licenses/by/2.5/ar/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Malba_-_Milla_Museos.jpg"
+  }
+ },
+ {
+  "slug": "pier-39",
+  "title": "PIER 39",
+  "city": "San Francisco",
+  "country": "USA",
+  "category": "Attraction",
+  "rating": 4.2,
+  "lat": 37.809,
+  "lon": -122.41,
+  "photo1200": "photos/pier-39-1200.webp",
+  "photo600": "photos/pier-39-600.webp",
+  "tone": "#8badc7",
+  "credit": {
+   "title": "Sea lions at Pier 39 in San Francisco (TK2)",
+   "creator": "Tobias Kleinlercher / Wikipedia",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source_url": "https://commons.wikimedia.org/w/index.php?curid=52433659"
+  }
+ },
+ {
+  "slug": "acropolis-museum",
+  "title": "Acropolis Museum",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "History museum",
+  "rating": 4.7,
+  "lat": 37.9684,
+  "lon": 23.7285,
+  "photo1200": "photos/acropolis-museum-1200.webp",
+  "photo600": "photos/acropolis-museum-600.webp",
+  "tone": "#71a1d4",
+  "credit": {
+   "title": "Acropolis Museum in Athens with Acropolis View",
+   "creator": "Pinterpandai.com",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Acropolis_Museum_in_Athens_with_Acropolis_View.jpg"
+  }
+ },
+ {
+  "slug": "livraria-lello",
+  "title": "Livraria Lello",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Bookstore",
+  "rating": 3.8,
+  "lat": 41.1468,
+  "lon": -8.6149,
+  "photo1200": "photos/livraria-lello-1200.webp",
+  "photo600": "photos/livraria-lello-600.webp",
+  "tone": "#8f4f21",
+  "credit": {
+   "title": "Central staircase of the Lello Bookstore - Apr 2011",
+   "creator": "Ken & Nyetta",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Central_staircase_of_the_Lello_Bookstore_-_Apr_2011.jpg"
+  }
+ }
+]
