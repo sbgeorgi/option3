@@ -16,12 +16,7 @@
     ".ns-demo__card::after{content:'Saved';position:absolute;left:4.6cqw;top:calc(4.6cqw + 34px);display:flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;background:var(--go,#B82845);color:#fff;font:700 14px/1 var(--cs,Inter,sans-serif);opacity:0;pointer-events:none}" +
     ".ns-demo__card[data-out=left]::after,.ns-demo__stage[data-drag=left] [data-depth='0']::after{content:'Skipped';left:auto;right:4.6cqw;background:rgb(24 20 16/.78)}" +
     ".ns-demo__card[data-out]::after,.ns-demo__stage[data-drag=left] [data-depth='0']::after,.ns-demo__stage[data-drag=right] [data-depth='0']::after{opacity:1}" +
-    "@media (prefers-reduced-motion:reduce){.ns-demo .ns-demo__stage>.ns-demo__card{transition:none}}" +
-    ".ns-demo .ns-demo__ctl[hidden]{display:none}" +
-    ".ns-demo .ns-demo__msg{width:0;min-width:100%}" +
-    ".ns-demo--live .ns-demo__msg{min-height:4.05em}" +
-    // phone: the message runs under the narrow card column, so it takes one wide line instead of three short ones
-    "@media (max-width:768px){.ns-ask .ns-demo--live .ns-demo__msg{width:max-content;max-width:calc(100vw - 2 * var(--gx,16px));min-height:1.4em}}";
+    "@media (prefers-reduced-motion:reduce){.ns-demo .ns-demo__stage>.ns-demo__card{transition:none}}";
 
   function ev(n, p) { if (window.NS && window.NS.ev) window.NS.ev(n, p); }
   function card(p) {
@@ -49,7 +44,7 @@
         onSkip: function () { mine("skip"); }
       });
     } catch (e) { stage.textContent = ""; stage.appendChild(root._fig); return; }
-    stage.tabIndex = 0; stage.setAttribute("role", "group"); stage.setAttribute("aria-label", "Swipe the places");
+    stage.tabIndex = 0; stage.setAttribute("role", "group"); stage.setAttribute("aria-label", "Swipe the places. The left and right arrow keys work too.");
     ctl.hidden = false; root.classList.add("ns-demo--live");
     ctl.addEventListener("click", function (e) { var b = e.target.closest("button[data-dir]"); if (b) d.swipe(b.dataset.dir === "keep" ? "right" : "left"); });
     if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;

@@ -1,23 +1,32 @@
-/* NomadSwipe install asks: events (play_click, home_click, handoff_click), iPhone switch, QR row for authored .cta blocks, lazy demo loader. data-slug on the tag = page slug. */
+/* NomadSwipe install asks: events (play_click, handoff_click, home_click, ios_waitlist), reader device classes, QR row for authored .cta blocks, iPhone notify form, lazy demo loader. data-slug on the tag = page slug.
+   /go/ links are plain links: this file never prevents their default and never navigates by script, so the tap itself is the navigation (the redirect counts it and keeps the Play hand-off). */
 (function () {
   var d = document, de = d.documentElement, sc = d.currentScript || d.querySelector("script[data-slug]"), slug = (sc && sc.getAttribute("data-slug")) || "";
   var PK = "com.gchertkov.SwipeNomad", q = function (s) { return d.querySelectorAll(s); };
   function ev(name, p) { p = p || {}; p.page_slug = slug; p.transport_type = "beacon"; if (typeof gtag === "function") try { gtag("event", name, p); } catch (e) {} }
   window.NS = { slug: slug, ev: ev };
-  var ua = navigator.userAgent;
-  if (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) de.classList.add("ns-ios");
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+  if (ios) de.classList.add("ns-ios"); else if (/Macintosh/.test(ua)) de.classList.add("ns-mac"); else if (android) de.classList.add("ns-android");
+  // CSS cannot open a details element: iPhone and Mac readers get the notify form already open
+  if (de.classList.contains("ns-ios") || de.classList.contains("ns-mac")) [].forEach.call(q("details.ns-wait"), function (w) { w.open = true; });
   d.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="play.google.com"],[data-handoff],[data-home]');
+    var a = e.target.closest && e.target.closest('a[href*="play.google.com"],a[href^="/go/"],[data-handoff],[data-home]');
     if (!a) return;
     if (a.getAttribute("data-home")) return ev("home_click", { placement: a.getAttribute("data-home") });
     if (a.getAttribute("data-handoff")) return ev("handoff_click", { method: a.getAttribute("data-handoff") });
-    var h = a.href, own = h.indexOf(PK) > -1, m = /[?&]utm_medium=([^&]+)/.exec(h), c = /[?&]utm_campaign=([^&]+)/.exec(h);
+    var h = a.getAttribute("href"), g = /^\/go\/(play|app|ios)\/([a-z0-9]+)\/([a-z0-9-]+)/.exec(h);
+    if (g) {
+      if (g[1] === "play" || (g[1] === "app" && android)) return ev("play_click", { placement: g[2], campaign: g[3] });
+      return ev("handoff_click", { method: (g[1] === "ios" ? "as-" : ios ? "wl-" : "get-") + g[2] });
+    }
+    if (h.charAt(0) === "/") return;
+    var own = h.indexOf(PK) > -1, m = /[?&]utm_medium=([^&]+)/.exec(h), c = /[?&]utm_campaign=([^&]+)/.exec(h);
     ev("play_click", { placement: own ? (m ? decodeURIComponent(m[1]) : "inline") : "competitor", campaign: own && c ? decodeURIComponent(c[1]) : "" });
   }, true);
   // computers: QR + email row after the button of every authored .cta block
   if (matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine)").matches) {
     [].forEach.call(q(".cta"), function (b) {
-      var btn = b.querySelector('a.btn[href*="' + PK + '"]');
+      var btn = b.querySelector('a.btn[href*="' + PK + '"],a.btn[href^="/go/play/"]');
       if (!btn || b.querySelector(".ns-desk")) return;
       var r = d.createElement("p"), ref = btn.nextElementSibling && btn.nextElementSibling.classList.contains("ns-ios") ? btn.nextElementSibling : btn;
       r.className = "ns-desk";
@@ -25,6 +34,32 @@
       ref.insertAdjacentElement("afterend", r);
     });
   }
+  // iPhone notify form: /iphone.html?src=<page> tells the list where the reader came from; the fetch answer fills the status line
+  var SRC = /^[a-z0-9-]{1,80}$/, MSG = {
+    ok: "You are on the list. One email on launch day.", left: "Your address is removed.", invalid: "That address does not look right.",
+    full: "The list is full for today. Try again tomorrow.", error: "That did not go through. Try again in a minute."
+  };
+  var sm = /[?&]src=([^&#]*)/.exec(location.search);
+  if (sm && SRC.test(sm[1])) [].forEach.call(q('form[action="/api/ios-waitlist"] input[name=src]'), function (i) { i.value = sm[1]; });
+  d.addEventListener("submit", function (e) {
+    var f = e.target;
+    if (!f.matches || !f.matches('form[action="/api/ios-waitlist"]') || !window.fetch || !window.URLSearchParams) return;
+    e.preventDefault();
+    var msg = f.querySelector(".ns-wait__msg"), go = f.querySelector('button[type=submit]'), box = f.closest("[data-wait]"), place = box ? box.getAttribute("data-wait") : "page";
+    if (!msg) { msg = d.createElement("p"); msg.className = "ns-wait__msg"; msg.setAttribute("role", "status"); f.appendChild(msg); }
+    if (go) go.disabled = true;
+    fetch(f.getAttribute("action"), { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(f)), credentials: "same-origin" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.status === "live") { location.href = "/iphone.html"; return; }
+        var s = j && MSG[j.status] ? j.status : "error";
+        msg.textContent = MSG[s]; msg.setAttribute("data-s", s === "ok" || s === "left" ? "ok" : "bad");
+        if (s === "ok" || s === "left") f.querySelector("input[type=email]").value = "";
+        ev("ios_waitlist", { placement: place, status: s });
+      })
+      .catch(function () { HTMLFormElement.prototype.submit.call(f); })  // the call itself failed: send the form the old way, the page shows the answer
+      .then(function () { if (go) go.disabled = false; });
+  });
   // demo: load the deck script once the card is near the screen
   var demo = d.querySelector("[data-ns-demo]");
   if (demo && "IntersectionObserver" in window) {
