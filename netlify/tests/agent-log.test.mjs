@@ -55,3 +55,74 @@ test("handler returns undefined and never throws", async () => {
     assert.equal(await handler({ headers: null }, {}), undefined); // malformed request
   } finally { globalThis.fetch = real; }
 });
+
+// --- article view counts (C6) ---
+const NAVH = { "sec-fetch-mode": "navigate", "sec-fetch-dest": "document" };
+async function views(path, { referer, headers = {}, ua = CHROME, method = "GET", ctx = true, host = "https://nomadswipe.com" } = {}) {
+  const real = globalThis.fetch, sent = [], pending = [];
+  globalThis.fetch = async (url, opts) => { sent.push({ url: String(url), body: JSON.parse(opts.body) }); return { status: 204 }; };
+  try {
+    const h = { "user-agent": ua, ...NAVH, ...headers };
+    if (referer) h.referer = referer;
+    assert.equal(await handler(new Request(host + path, { method, headers: h }), ctx ? { waitUntil: (p) => pending.push(p) } : {}), undefined);
+    await Promise.all(pending);
+    return sent.filter((s) => s.url.endsWith("/rpc/ns_count")).map((s) => s.body);
+  } finally { globalThis.fetch = real; }
+}
+
+test("view slug and source mapping", async () => {
+  const one = async (path, referer, what, slug, extra) => assert.deepEqual(await views(path, { referer, ...extra }), [{ p_slug: slug, p_what: what, p_device: "windows" }], path + " " + referer);
+  await one("/alternatives/x-y.html", "https://gemini.google.com/", "view-ai", "x-y");
+  await one("/alternatives/x-y.html", "https://www.perplexity.ai/search?q=a", "view-ai", "x-y");
+  await one("/alternatives/x-y.html?utm_source=chatgpt.com", "https://example.org/", "view-ai", "x-y");
+  await one("/alternatives/x-y.html?utm_source=chatgpt.com", undefined, "view-ai", "x-y"); // C6: AI utm_source beats a missing Referer
+  await one("/alternatives/x-y.html?utm_source=newsletter", undefined, "view-direct", "x-y"); // no Referer, no AI utm_source: still direct
+  await one("/alternatives/x-y.html", "https://www.google.com/", "view-search", "x-y");
+  await one("/alternatives/x-y.html", "https://www.google.co.uk/", "view-search", "x-y");
+  await one("/alternatives/x-y.html", "https://duckduckgo.com/", "view-search", "x-y");
+  await one("/alternatives/x-y.html", "android-app://com.google.android.googlequicksearchbox/", "view-search", "x-y");
+  await one("/alternatives/x-y.html", "https://www.nomadswipe.com/alternatives/", "view-internal", "x-y");
+  await one("/alternatives/x-y.html", undefined, "view-direct", "x-y");
+  await one("/alternatives/x-y.html", "https://evilbing.com/", "view-other", "x-y");
+  await one("/alternatives/x-y.html", "https://reddit.com/r/travel", "view-other", "x-y");
+  await one("/alternatives/", "https://google.com/", "view-search", "alternatives-hub");
+  await one("/alternatives/index.html", "https://google.com/", "view-search", "alternatives-hub");
+  await one("/", undefined, "view-direct", "home");
+  await one("/get", "https://google.com/", "view-search", "get");
+  await one("/get.html", undefined, "view-direct", "get");
+  await one("/iphone.html", undefined, "view-direct", "iphone");
+  await one("/alternatives/x-y.html", undefined, "view-direct", "x-y", { ctx: false }); // no waitUntil: still counted
+});
+
+test("extension-less article path is not a view", async () => {
+  for (const p of ["/alternatives/x-y", "/alternatives/index", "/alternatives/x_y.html", "/alternatives/a/b.html", "/support.html", "/go/play/early/x-y", "/api/ios-waitlist", "/privacypolicy.html"])
+    assert.deepEqual(await views(p, { referer: "https://google.com/" }), [], p);
+});
+
+test("a human request with no agent match still counts a view", async () => {
+  const real = globalThis.fetch, sent = [];
+  globalThis.fetch = async (url, opts) => { sent.push(String(url)); return { status: 204 }; };
+  try {
+    assert.equal(classify(CHROME, "https://google.com/", U), null);
+    const pending = [];
+    await handler(new Request(U, { headers: { "user-agent": CHROME, referer: "https://google.com/", ...NAVH } }), { waitUntil: (p) => pending.push(p) });
+    await Promise.all(pending);
+    assert.deepEqual(sent.map((s) => s.split("/rpc/")[1]), ["ns_count"]);
+  } finally { globalThis.fetch = real; }
+});
+
+test("views are not counted for bots, prefetch, non-navigation, GPC or DNT; agents still log", async () => {
+  assert.deepEqual(await views("/alternatives/x.html", { ua: "Googlebot/2.1 (+http://www.google.com/bot.html)" }), []);
+  assert.deepEqual(await views("/alternatives/x.html", { ua: "short" }), []);
+  for (const headers of [{ purpose: "prefetch" }, { "sec-purpose": "prefetch" }, { "sec-fetch-mode": "cors" }, { "sec-fetch-dest": "iframe" }, { "sec-gpc": "1" }, { dnt: "1" }])
+    assert.deepEqual(await views("/alternatives/x.html", { headers }), [], JSON.stringify(headers));
+  assert.deepEqual(await views("/alternatives/x.html", { method: "HEAD" }), []);
+  // agent referral on a navigation: logged as agent hit AND counted as an ai view
+  const real = globalThis.fetch, sent = [], pending = [];
+  globalThis.fetch = async (url) => { sent.push(String(url)); return { status: 204 }; };
+  try {
+    await handler(new Request(U, { headers: { "user-agent": CHROME, referer: "https://perplexity.ai/", ...NAVH } }), { waitUntil: (p) => pending.push(p) });
+    await Promise.all(pending);
+    assert.deepEqual(sent.map((s) => s.split("/rpc/")[1]).sort(), ["ns_agent_hit", "ns_count"]);
+  } finally { globalThis.fetch = real; }
+});

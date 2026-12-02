@@ -1,6 +1,7 @@
 // Logs AI-agent fetches/referrals to Supabase (aggregates only, no IPs stored). Never alters or delays the response.
 const RPC = "https://ysmejdqyteqmjbtljwnh.supabase.co/rest/v1/rpc/ns_agent_hit";
 const KEY = "sb_publishable_UyBnWalImBRPccaDZ0i__A_V9RBSA-P"; // public by design
+import { device, isHuman, optedOut, prefetched, count, later } from "../lib/ns-count.js";
 const BOTS = ["ChatGPT-User", "OAI-SearchBot", "GPTBot", "PerplexityBot", "Perplexity-User", "Claude-User", "Claude-SearchBot", "ClaudeBot", "DuckAssistBot", "MistralAI-User", "meta-externalagent", "Amazonbot", "Google-CloudVertexBot", "Bytespider", "CCBot"];
 const REFS = ["chatgpt.com", "chat.openai.com", "perplexity.ai", "claude.ai", "gemini.google.com", "copilot.microsoft.com"];
 const OAI = "https://openai.com/", PPX = "https://www.perplexity.ai/", ANT = "https://claude.com/crawling/bots.json";
@@ -45,12 +46,37 @@ async function send({ agent, kind, path }, ip) {
   } catch {}
 }
 
+// Article view counts (C6): one aggregate row per human page view, no cookie, no IP. Not exported: tests drive it through the handler.
+const SEARCH = [/(^|\.)(google|yandex)\.[a-z.]{2,6}$/, /(^|\.)(bing\.com|duckduckgo\.com|search\.yahoo\.com|ecosia\.org|search\.brave\.com|startpage\.com|qwant\.com|baidu\.com)$/];
+const SLUG = /^[a-z0-9-]{1,80}$/;
+function viewOf(h, url, method) {
+  if (method !== "GET" || h.get("sec-fetch-mode") !== "navigate" || h.get("sec-fetch-dest") !== "document") return null;
+  if (prefetched(h) || !isHuman(h.get("user-agent")) || optedOut(h)) return null;
+  const u = new URL(url), p = u.pathname, m = p.match(/^\/alternatives\/([a-z0-9-]{1,80})\.html$/);
+  const slug = { "/": "home", "/get": "get", "/get.html": "get", "/iphone.html": "iphone", "/alternatives/": "alternatives-hub", "/alternatives/index.html": "alternatives-hub" }[p]
+    || (m && m[1] !== "index" && SLUG.test(m[1]) ? m[1] : null);
+  if (!slug) return null;
+  let host = "";
+  try { host = new URL(h.get("referer")).hostname.toLowerCase().replace(/^www\./, ""); } catch {}
+  const utm = (u.searchParams.get("utm_source") || "").toLowerCase().replace(/^www\./, "");
+  // C6 order, first match wins: AI links often arrive with utm_source and no Referer
+  const src = REFS.includes(host) || REFS.includes(utm) ? "ai"
+    : !host ? "direct"
+    : host === u.hostname.toLowerCase().replace(/^www\./, "") ? "internal"
+    : SEARCH.some((r) => r.test(host)) || host === "com.google.android.googlequicksearchbox" ? "search" : "other";
+  return { slug, what: "view-" + src };
+}
+
 export default async (request, context) => {
   try {
-    const hit = classify(request.headers.get("user-agent"), request.headers.get("referer"), request.url);
-    if (!hit) return;
-    if (context.waitUntil) context.waitUntil(send(hit, context.ip));
-    else await send(hit, context.ip);
+    const ua = request.headers.get("user-agent");
+    const hit = classify(ua, request.headers.get("referer"), request.url);
+    if (hit) {
+      if (context.waitUntil) context.waitUntil(send(hit, context.ip));
+      else await send(hit, context.ip);
+    }
+    const v = viewOf(request.headers, request.url, request.method);
+    if (v) { const job = later(context, count(v.slug, v.what, device(ua))); if (job) await job; }
   } catch {}
 };
 

@@ -1,0 +1,123 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import handler, { config } from "../edge-functions/go.js";
+
+// python -c "import sys; sys.path.insert(0,'tools'); import brandcheck; print(brandcheck.link('nomadswipe.com','x-y','early'))"
+const PLAY_EARLY = "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=early&utm_campaign=x-y&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dearly%26utm_campaign%3Dx-y";
+// brandcheck.link('nomadswipe.com','x-y','top') and ('nomadswipe.com','unknown','go')
+const PLAY_TOP = "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=top&utm_campaign=x-y&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dtop%26utm_campaign%3Dx-y";
+const PLAY_UNKNOWN = "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=go&utm_campaign=unknown&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dgo%26utm_campaign%3Dunknown";
+const APPSTORE = "https://apps.apple.com/app/id6825559595";
+const NAV = { "sec-fetch-user": "?1", "sec-fetch-mode": "navigate" };
+const ANDROID = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36";
+const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1";
+const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/17.0 Safari/605.1.15";
+
+// Runs the handler with a faked fetch; returns the response and the ns_count bodies sent.
+async function run(path, { ua = ANDROID, headers = NAV, method = "GET" } = {}) {
+  const real = globalThis.fetch, sent = [], pending = [];
+  globalThis.fetch = async (url, opts) => { sent.push({ url: String(url), body: JSON.parse(opts.body) }); return { ok: true }; };
+  try {
+    const req = new Request("https://nomadswipe.com" + path, { method, headers: { "user-agent": ua, ...headers } });
+    const res = await handler(req, { waitUntil: (p) => pending.push(p) });
+    await Promise.all(pending);
+    return { res, sent };
+  } finally { globalThis.fetch = real; }
+}
+
+test("play link equals brandcheck.link output", async () => {
+  const { res, sent } = await run("/go/play/early/x-y");
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get("location"), PLAY_EARLY);
+  assert.equal(res.headers.get("cache-control"), "no-store");
+  assert.deepEqual(sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "early", p_device: "android" }]);
+  assert.ok(sent[0].url.endsWith("/rpc/ns_count"));
+});
+
+test("counts only with sec-fetch-user ?1", async () => {
+  const bad = [{}, { "sec-fetch-mode": "navigate" }, { "sec-fetch-user": "?1", "sec-fetch-mode": "no-cors" }, { ...NAV, purpose: "prefetch" }, { ...NAV, "sec-purpose": "prefetch;prerender" }];
+  for (const headers of bad) {
+    const { res, sent } = await run("/go/play/early/x-y", { headers });
+    assert.equal(res.headers.get("location"), PLAY_EARLY);
+    assert.equal(sent.length, 0, JSON.stringify(headers));
+  }
+  assert.equal((await run("/go/play/early/x-y", { method: "HEAD" })).sent.length, 0);
+  assert.equal((await run("/go/play/early/x-y", { ua: "Googlebot/2.1 (+http://www.google.com/bot.html) more text" })).sent.length, 0);
+  assert.equal((await run("/go/play/early/x-y", { ua: "short" })).sent.length, 0);
+});
+
+test("GPC and DNT are not counted", async () => {
+  for (const h of [{ "sec-gpc": "1" }, { dnt: "1" }]) {
+    const { res, sent } = await run("/go/play/early/x-y", { headers: { ...NAV, ...h } });
+    assert.equal(res.status, 302);
+    assert.equal(sent.length, 0);
+  }
+  assert.equal((await run("/go/play/early/x-y", { headers: { ...NAV, "sec-gpc": "0", dnt: "0" } })).sent.length, 1);
+});
+
+test("bad segments still redirect and never count", async () => {
+  const cases = [
+    ["/go/play/EARLY/x-y", PLAY_UNKNOWN], ["/go/play/early/X_Y", PLAY_UNKNOWN], ["/go/play/early", PLAY_UNKNOWN], ["/go/play", PLAY_UNKNOWN],
+    ["/go/play/early/x-y/extra", PLAY_UNKNOWN], ["/go/play/early/" + "a".repeat(81), PLAY_UNKNOWN], ["/go/play/a/x", PLAY_UNKNOWN],
+    ["/go/app/e/x/y", PLAY_UNKNOWN], ["/go/app/early", PLAY_UNKNOWN],
+    ["/go/ios/bad_place/x", APPSTORE], ["/go/ios", APPSTORE],
+    ["/go/other/early/x", "/"], ["/go/", "/"], ["/go", "/"],
+  ];
+  for (const [path, loc] of cases) {
+    const { res, sent } = await run(path);
+    assert.equal(res.status, 302, path);
+    assert.equal(res.headers.get("location"), loc, path);
+    assert.equal(sent.length, 0, path);
+  }
+});
+
+test("placement with a hyphen never counts", async () => {
+  const { res, sent } = await run("/go/play/wl-top/x-y");
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get("location"), PLAY_UNKNOWN);
+  assert.equal(sent.length, 0);
+});
+
+test("app routes android/ios/other with relative Location for site targets", async () => {
+  let r = await run("/go/app/top/x-y", { ua: ANDROID });
+  assert.equal(r.res.headers.get("location"), PLAY_TOP);
+  assert.equal(r.sent[0].body.p_what, "top");
+  r = await run("/go/app/mid/x-y", { ua: IPHONE });
+  assert.equal(r.res.headers.get("location"), "/iphone.html?src=x-y");
+  assert.deepEqual(r.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "wl-mid", p_device: "ios" }]);
+  r = await run("/go/app/top/x-y", { ua: MAC });
+  assert.equal(r.res.headers.get("location"), "/get?s=x-y");
+  assert.deepEqual(r.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "get-top", p_device: "mac" }]);
+});
+
+test("ios link goes to the App Store and counts as-<placement>", async () => {
+  const { res, sent } = await run("/go/ios/page/iphone", { ua: IPHONE });
+  assert.equal(res.headers.get("location"), APPSTORE);
+  assert.deepEqual(sent.map((s) => s.body), [{ p_slug: "iphone", p_what: "as-page", p_device: "ios" }]);
+});
+
+test("a throwing fetch, a throwing context or a malformed request still redirects", async () => {
+  const real = globalThis.fetch;
+  const req = () => new Request("https://nomadswipe.com/go/play/early/x-y", { headers: { "user-agent": ANDROID, ...NAV } });
+  try {
+    globalThis.fetch = async () => { throw new Error("boom"); };
+    const pending = [];
+    let res = await handler(req(), { waitUntil: (p) => pending.push(p) });
+    await Promise.all(pending);
+    assert.equal(res.headers.get("location"), PLAY_EARLY);
+    res = await handler(req(), { waitUntil() { throw new Error("ctx"); } });
+    assert.equal(res.status, 302);
+    assert.equal(res.headers.get("location"), PLAY_EARLY);
+    res = await handler({ url: "nope", headers: null }, {});
+    assert.equal(res.status, 302);
+    assert.match(res.headers.get("location"), /^https:\/\/play\.google\.com\/.*utm_campaign=fallback/);
+    // no waitUntil: the redirect waits at most about 1 s for a stuck count
+    globalThis.fetch = () => new Promise(() => {});
+    const t = Date.now();
+    res = await handler(req(), {});
+    assert.equal(res.headers.get("location"), PLAY_EARLY);
+    assert.ok(Date.now() - t < 2500);
+  } finally { globalThis.fetch = real; }
+});
+
+test("config", () => { assert.deepEqual(config, { path: "/go/*", onError: "bypass" }); });

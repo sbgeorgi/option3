@@ -1,0 +1,34 @@
+// Shared by go.js, ios-waitlist.js and agent-log.js: first-party aggregate counts (no IP, no cookie, no identifier).
+// Kept outside netlify/edge-functions/ so Netlify does not deploy it as a function.
+export const RPC = "https://ysmejdqyteqmjbtljwnh.supabase.co/rest/v1/rpc/";
+export const KEY = "sb_publishable_UyBnWalImBRPccaDZ0i__A_V9RBSA-P"; // public by design, same constant as agent-log.js
+export const HEADERS = { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" };
+
+export function device(ua) {
+  ua = ua || "";
+  if (/Android/i.test(ua)) return "android"; // before Linux: Android UAs say Linux too
+  if (/iPhone|iPad|iPod/.test(ua)) return "ios";
+  if (/Macintosh/.test(ua)) return "mac";
+  if (/Windows/.test(ua)) return "windows";
+  if (/Linux|CrOS/.test(ua)) return "linux";
+  return "other";
+}
+
+const BOT = /bot|crawl|spider|slurp|fetch|preview|headless|lighthouse|pingdom|monitor|curl|wget|python|http-?client|scrapy|facebookexternalhit|whatsapp|telegram|slack|discord|embed/i;
+export const isHuman = (ua) => !!ua && ua.length >= 20 && !BOT.test(ua);
+
+export const optedOut = (h) => h.get("sec-gpc") === "1" || h.get("dnt") === "1";
+
+export const prefetched = (h) => /prefetch|prerender/i.test((h.get("purpose") || "") + " " + (h.get("sec-purpose") || ""));
+
+export async function count(slug, what, dev) {
+  try {
+    await fetch(RPC + "ns_count", { method: "POST", signal: AbortSignal.timeout(3000), headers: HEADERS, body: JSON.stringify({ p_slug: slug, p_what: what, p_device: dev }) });
+  } catch {}
+}
+
+// Runs a count without making the response wait for it; waitUntil when the platform has it, else at most 1 s.
+export function later(context, p) {
+  if (context && context.waitUntil) context.waitUntil(p);
+  else return Promise.race([p, new Promise((r) => setTimeout(r, 1000))]);
+}
