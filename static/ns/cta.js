@@ -32,13 +32,13 @@
   }, true);
   // computers: QR to /go/app/qr/site (placement=qr, counted by device) + copy link (/go/app/copy/<page slug>, counted when a phone opens it) + email row after the button of every authored .cta block; phones keep the direct Play link. cta.css decides the width (900px+); this gate decides the device
   var cs = /^[a-z0-9-]{1,80}$/.test(slug) ? slug : "site";
-  if (!android && !/iPhone|iPad|iPod/.test(ua) && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  if (!android && !ios && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     [].forEach.call(q(".cta"), function (b) {
       var btn = b.querySelector('a.btn[href*="' + PK + '"],a.btn[href^="/go/play/"]');
       if (!btn || b.querySelector(".ns-desk")) return;
       var r = d.createElement("p"), ref = btn.nextElementSibling && btn.nextElementSibling.classList.contains("ns-ios") ? btn.nextElementSibling : btn;
       r.className = "ns-desk";
-      r.innerHTML = '<img src="/static/ns/qr-go-app.svg" width="96" height="96" alt="QR code that opens NomadSwipe in Google Play on your phone"><span>Or scan with your phone</span> <a href="#" data-copy="https://nomadswipe.com/go/app/copy/' + cs + '">Copy link</a> <a data-handoff="email"href="mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20Android%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a>';
+      r.innerHTML = '<img src="/static/ns/qr-go-app.svg" width="96" height="96" alt="QR code that opens NomadSwipe in Google Play on your phone"><span>Or scan with your phone</span> <a href="#" data-copy="https://nomadswipe.com/go/app/copy/' + cs + '">Copy link</a> <a data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20Android%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a>';
       ref.insertAdjacentElement("afterend", r);
     });
   }
