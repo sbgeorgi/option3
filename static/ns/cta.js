@@ -16,6 +16,13 @@
     window.addEventListener("beforeinstallprompt", function (e) { ev("install_prompt", { placement: "chrome" }); if (e.userChoice) e.userChoice.then(function (c) { ev("install_prompt_choice", { outcome: c.outcome }); }); });
   }
   d.addEventListener("click", function (e) {
+    var cp = e.target.closest && e.target.closest("[data-copy]");
+    if (cp) {
+      e.preventDefault();
+      var done = function (ok) { cp.textContent = ok ? "Copied" : "Copy failed"; if (ok) ev("copy_link_click", { placement: "qr" }); };
+      if (navigator.clipboard) navigator.clipboard.writeText(cp.getAttribute("data-copy")).then(function () { done(true); }, function () { done(false); }); else done(false);
+      return;
+    }
     var a = e.target.closest && e.target.closest('a[href*="play.google.com"],a[href^="/go/"],[data-handoff],[data-home]');
     if (!a) return;
     if (a.getAttribute("data-home")) return ev("home_click", { placement: a.getAttribute("data-home") });
@@ -29,14 +36,15 @@
     var own = h.indexOf(PK) > -1, m = /[?&]utm_medium=([^&]+)/.exec(h), c = /[?&]utm_campaign=([^&]+)/.exec(h);
     ev("play_click", { placement: own ? (m ? decodeURIComponent(m[1]) : "inline") : "competitor", campaign: own && c ? decodeURIComponent(c[1]) : "" });
   }, true);
-  // computers: QR + email row after the button of every authored .cta block
-  if (matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine)").matches) {
+  // computers: QR to /go/app/qr/site (placement=qr, counted by device) + copy link (/go/app/copy/site, not counted as a scan) + email row after the button of every authored .cta block; phones keep the direct Play link
+  if (!android && (!ios || matchMedia("(min-width:900px) and (pointer:fine)").matches)) {
     [].forEach.call(q(".cta"), function (b) {
       var btn = b.querySelector('a.btn[href*="' + PK + '"],a.btn[href^="/go/play/"]');
       if (!btn || b.querySelector(".ns-desk")) return;
       var r = d.createElement("p"), ref = btn.nextElementSibling && btn.nextElementSibling.classList.contains("ns-ios") ? btn.nextElementSibling : btn;
       r.className = "ns-desk";
-      r.innerHTML = '<img src="/static/ns/qr-get.svg" width="96" height="96" alt="QR code that opens nomadswipe.com/get on your phone"><span>Or scan with your phone</span> <a data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a>';
+      r.style.display = "grid"; // cta.css shows .ns-desk only at 900px+ with hover; a desktop UA at any width gets the row
+      r.innerHTML = '<img src="/static/ns/qr-go-app.svg" width="96" height="96" alt="QR code that opens NomadSwipe in Google Play on your phone"><span>Or scan with your phone</span> <a href="#" data-copy="https://nomadswipe.com/go/app/copy/site">Copy link</a> <a data-handoff="email"href="mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20Android%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a>';
       ref.insertAdjacentElement("afterend", r);
     });
     // WhatsApp under the email link, own grid row in column 2 (the end card's .ns-desk has a fixed-height stack, so it is left out)
