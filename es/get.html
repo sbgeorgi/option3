@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Descarga NomadSwipe</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nomadswipe.com/get">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#00456B">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icon-180.png">
+<link rel="stylesheet" href="/static/ns/fonts/fonts.css">
+<script src="/static/consent.js"></script>
+<style>
+:root{--ink:#20201E;--paper:#F5F3EF;--go:#B82845;--ground:#00456B;--ground-lo:#003252}
+*{box-sizing:border-box}
+html{background:var(--ground)}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--ground);color:#fff;font:400 clamp(17px,2.2vh,20px)/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:var(--ns-consent-h,0px)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vh,32px) 20px}
+.panel{display:none;width:100%;max-width:880px}
+#computer{display:block}
+[data-p=android] #computer,[data-p=ios] #computer{display:none}
+[data-p=android] #android,[data-p=ios] #iphone{display:block}
+h1{margin:0 0 clamp(14px,3vh,28px);font:500 clamp(34px,min(8vh,12vw),72px)/1.04 Newsreader,Georgia,serif;letter-spacing:-.02em}
+p{margin:0 0 .6em;max-width:34em}
+a{color:#fff;text-underline-offset:3px;text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.row{display:flex;gap:clamp(20px,4vw,48px);align-items:center}
+.qr{flex:none;text-align:center}
+.tile{display:block;background:var(--paper);padding:12px;width:clamp(130px,26vh,204px);margin:0 auto}
+.tile img{display:block;width:100%;height:auto}
+.cap{margin:8px 0 0;font-weight:600}
+.act{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(10px,2vh,18px)}
+.pad{display:inline-block;line-height:0}
+.pad img{height:64px;width:auto;display:block}
+.act span{font-weight:600}
+.mail{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+footer{background:var(--ground-lo);padding:6px 20px}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(16px,4vw,36px)}
+footer a{color:var(--paper);display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer a:focus-visible{outline-color:var(--paper)}
+@media (max-width:640px){.row{flex-direction:column;align-items:flex-start;gap:12px}.qr{text-align:left}.tile{margin:0}.pad img{height:56px}}
+@media (max-width:640px) and (max-height:720px){.qr{display:none}}
+@media (max-height:700px) and (min-width:641px){h1{font-size:clamp(36px,8vh,60px)}}
+</style>
+</head>
+<body>
+<script>
+(function(){
+  var q=(location.search.match(/[?&]s=([^&#]*)/)||[])[1]||"",ua=navigator.userAgent||"",
+      s=/^[a-z0-9-]{1,40}$/.test(q)?q:"direct",
+      f=(location.search.match(/[?&]as=(android|ios|computer)(?:&|#|$)/)||[])[1],
+      d=f||(/Android/.test(ua)?"android":/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":"computer");
+  window.NSGet={s:s,d:d,play:"/go/play/get/es"};
+  document.documentElement.setAttribute("data-p",d);
+  if(d==="android"&&!f)location.replace(NSGet.play);
+})();
+</script>
+<main>
+  <section class="panel" id="computer">
+    <h1>Descarga NomadSwipe<br>en tu tel&eacute;fono.</h1>
+    <div class="row">
+      <div class="qr">
+        <span class="tile"><img src="/static/ns/qr-get.svg" width="180" height="180" alt="C&oacute;digo QR que abre nomadswipe.com/get"></span>
+        <p class="cap">Escanea con tu tel&eacute;fono</p>
+      </div>
+      <div>
+        <div class="act">
+          <a class="pad" data-play href="/go/play/get/es"><img src="/static/ns/play-badge.png" width="215" height="64" alt="Disponible en Google Play"></a>
+          <span>Se abre en Google Play</span>
+        </div>
+        <p>&iquest;Con la sesi&oacute;n de Google iniciada? Google Play puede instalarla en tu tel&eacute;fono Android desde este ordenador.</p>
+        <a class="mail" data-handoff href="mailto:?subject=NomadSwipe%20para%20mi%20tel%C3%A9fono&amp;body=Abre%20esto%20en%20tu%20tel%C3%A9fono%20Android%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Env&iacute;ame el enlace por correo</a>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="android">
+    <h1>Abriendo Google Play.</h1>
+    <a class="pad" data-play href="/go/play/get/es"><img src="/static/ns/play-badge.png" width="215" height="64" alt="Disponible en Google Play"></a>
+  </section>
+  <section class="panel" id="iphone">
+    <h1>El iPhone llega pronto.</h1>
+    <p>NomadSwipe ya est&aacute; disponible en Android.</p>
+    <p><a class="mail" href="/iphone.html?src=get">Av&iacute;same por correo cuando salga</a></p>
+    <p>&iquest;Tienes tambi&eacute;n un tel&eacute;fono Android? Abre nomadswipe.com/get en &eacute;l.</p>
+  </section>
+</main>
+<footer>
+  <nav aria-label="Site">
+    <a href="/">NomadSwipe</a><a href="/support.html">Ayuda</a><a href="/privacypolicy.html">Privacidad</a><a href="/terms.html">T&eacute;rminos</a>
+  </nav>
+</footer>
+<script>
+(function(){
+  var g=window.NSGet,t=function(n,p){if(window.gtag)try{window.gtag("event",n,p)}catch(e){}};
+  document.querySelectorAll("[data-play]").forEach(function(a){
+    a.href=g.play;
+    a.addEventListener("click",function(){t("play_click",{placement:"get",campaign:g.s,page_slug:"get",transport_type:"beacon"})});
+  });
+  var h=document.querySelector("[data-handoff]");
+  h.addEventListener("click",function(){t("handoff_click",{method:"email",page_slug:"get"})});
+  t("get_open",{s:g.s,device:g.d});
+})();
+</script>
+</body>
+</html>
