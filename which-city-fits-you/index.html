@@ -34,6 +34,7 @@
   .cities ul { padding-left: 20px; margin: 4px 0; }
   footer { margin-top: 32px; font-size: 0.9rem; color: #475569; }
   footer a { color: #1d4ed8; }
+  html.ns-consent-on body { padding-bottom: var(--ns-consent-h); }
 </style>
 </head>
 <body>
@@ -41,9 +42,9 @@
   <h1>Which city fits you?</h1>
   <p class="intro">Answer four quick questions. We match you to one city and show three sights from NomadSwipe place data.</p>
 
-  <div id="quiz">
+  <div id="quiz" aria-live="polite">
     <div class="cities">
-      <p>Two cities are covered so far:</p>
+      <p>NomadSwipe works in any city worldwide.</p>
       <section aria-labelledby="c-porto">
         <h2 id="c-porto">Porto</h2>
         <p class="line">Bridges over the Douro, port-wine cellars and a slower daily rhythm.</p>

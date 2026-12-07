@@ -77,16 +77,18 @@
   }
   function restart() {
     answers = {};
-    render();
+    started = false;
+    render(true);
   }
 
-  function render() {
+  // focus: the root was replaced on click, so move focus to the new first answer or the result heading.
+  function render(focus) {
     root.textContent = "";
     var step = 0;
     while (step < QUESTIONS.length && answers[QUESTIONS[step].id]) step++;
 
     if (step < QUESTIONS.length) {
-      var q = QUESTIONS[step];
+      var q = QUESTIONS[step], first = null;
       root.appendChild(el("p", "progress", "Question " + (step + 1) + " of " + QUESTIONS.length));
       var fs = el("fieldset", "q");
       fs.appendChild(el("legend", null, q.text));
@@ -98,16 +100,20 @@
           answers[q.id] = o.v;
           var city = Object.keys(answers).length === QUESTIONS.length ? pickCity(answers) : null;
           if (city) track("quiz_done", { city: city });
-          render();
+          render(true);
         });
         fs.appendChild(b);
+        if (!first) first = b;
       });
       root.appendChild(fs);
+      if (focus) first.focus();
       return;
     }
 
     var key = pickCity(answers), c = CITIES[key];
-    root.appendChild(el("h2", null, "Your city: " + c.name));
+    var h = el("h2", null, "Your city: " + c.name);
+    h.setAttribute("tabindex", "-1");
+    root.appendChild(h);
     root.appendChild(el("p", "line", c.line));
     root.appendChild(el("p", "sample", c.sample));
     var ul = el("ul", "places");
@@ -123,6 +129,7 @@
     again.type = "button";
     again.addEventListener("click", restart);
     root.appendChild(again);
+    if (focus) h.focus();
   }
 
   render();
