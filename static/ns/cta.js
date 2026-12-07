@@ -15,6 +15,9 @@
     navigator.serviceWorker.register("/sw.js").catch(function () {});
     window.addEventListener("beforeinstallprompt", function (e) { ev("install_prompt", { placement: "chrome" }); if (e.userChoice) e.userChoice.then(function (c) { ev("install_prompt_choice", { outcome: c.outcome }); }); });
   }
+  // install-state memory: an Android reader who tapped Play in the last 14 d sees "Open NomadSwipe" on the header and mid-article asks (same /go/ link; Play shows Open once installed)
+  var PM = "ns_play", played = function () { try { localStorage.setItem(PM, String(Date.now())); } catch (e) {} };
+  try { var pt = +localStorage.getItem(PM) || 0; if (android && pt && Date.now() - pt < 12096e5) { de.classList.add("ns-played"); [].forEach.call(q('a.get[href^="/go/app/"],a.ns-mid__go'), function (a) { a.textContent = "Open NomadSwipe"; }); } } catch (e) {}
   d.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href*="play.google.com"],a[href^="/go/"],[data-handoff],[data-home]');
     if (!a) return;
@@ -22,11 +25,12 @@
     if (a.getAttribute("data-handoff")) return ev("handoff_click", { method: a.getAttribute("data-handoff") });
     var h = a.getAttribute("href"), g = /^\/go\/(play|app|ios)\/([a-z0-9]+)\/([a-z0-9-]+)/.exec(h);
     if (g) {
-      if (g[1] === "play" || (g[1] === "app" && android)) return ev("play_click", { placement: g[2], campaign: g[3] });
+      if (g[1] === "play" || (g[1] === "app" && android)) { if (android) played(); return ev("play_click", { placement: g[2], campaign: g[3], repeat: de.classList.contains("ns-played") ? 1 : 0 }); }
       return ev("handoff_click", { method: (g[1] === "ios" || ios ? "as-" : "get-") + g[2] });
     }
     if (h.charAt(0) === "/") return;
     var own = h.indexOf(PK) > -1, m = /[?&]utm_medium=([^&]+)/.exec(h), c = /[?&]utm_campaign=([^&]+)/.exec(h);
+    if (own && android) played();
     ev("play_click", { placement: own ? (m ? decodeURIComponent(m[1]) : "inline") : "competitor", campaign: own && c ? decodeURIComponent(c[1]) : "" });
   }, true);
   // computers: QR + email row after the button of every authored .cta block
