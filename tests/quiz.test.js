@@ -50,20 +50,22 @@ test("each city has three places and the Play link carries utm_content=quiz", ()
 
 test("static page: canonical, robots, Play link and sitemap entry are present", () => {
   const root = path.join(__dirname, "..");
-  const html = fs.readFileSync(path.join(root, "which-city-fits-you/index.html"), "utf8");
-  assert.match(html, /<link rel="canonical" href="https:\/\/nomadswipe\.com\/which-city-fits-you\/">/);
-  assert.match(html, /utm_content=quiz/);
+  const html = fs.readFileSync(path.join(root, "alternatives/which-city-fits-you.html"), "utf8");
+  assert.match(html, /<link rel="canonical" href="https:\/\/nomadswipe\.com\/alternatives\/which-city-fits-you\.html">/);
+  assert.match(html, /\/go\/play\/inline\/which-city-fits-you/);
   assert.doesNotMatch(html, /I built|my app/i);
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
-  assert.match(sitemap, /<loc>https:\/\/nomadswipe\.com\/which-city-fits-you\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/nomadswipe\.com\/alternatives\/which-city-fits-you\.html<\/loc>/);
 });
 
 test("static page: no coverage wording, live region and consent padding are present", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../which-city-fits-you/index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../alternatives/which-city-fits-you.html"), "utf8");
   assert.doesNotMatch(html, /covered so far/i);
   assert.match(html, /NomadSwipe works in any city worldwide\./);
   assert.match(html, /<div id="quiz" aria-live="polite">/);
-  assert.match(html, /html\.ns-consent-on body \{ padding-bottom: var\(--ns-consent-h\); \}/);
+  assert.match(html, /<link rel="stylesheet" href="\/static\/quiz\.css">/);
+  const css = fs.readFileSync(path.join(__dirname, "../static/quiz.css"), "utf8");
+  assert.match(css, /html\.ns-consent-on body \{ padding-bottom: var\(--ns-consent-h\); \}/);
 });
 
 // Minimal DOM stub: enough for render(), click and focus in static/quiz.js. Runs the real script in a vm
