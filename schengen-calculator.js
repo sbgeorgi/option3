@@ -94,7 +94,11 @@
           var plan = r.violation
             ? '<p class="err">Your planned trips go over 90 days in a 180-day window on ' + r.violation + '. Shorten a trip or move its dates.</p>'
             : '<p class="ok">Your planned trips stay within 90 days in every 180-day window.</p>';
-          out.innerHTML = "<p><strong>Used in the 180 days up to " + asOf.value + ":</strong> " + r.used + " of 90</p>" + free + plan;
+          // Play ask only when the plan is valid; same referrer format as the other own-app links, cta.js fires play_click on tap.
+          var q = "utm_source=nomadswipe.com&utm_medium=inline&utm_campaign=schengen-calculator&utm_content=schengen-calc";
+          var ask = r.violation ? "" : '<p class="play">' + (r.remaining > 0 ? r.remaining + " day" + (r.remaining === 1 ? "" : "s") + " left: plan where to spend them" : "0 days left: plan your next trip for when days free up") +
+            ' <a class="btn" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;' + q.replace(/&/g, "&amp;") + '&amp;referrer=' + encodeURIComponent(q) + '">Get NomadSwipe on Google Play</a></p>';
+          out.innerHTML = "<p><strong>Used in the 180 days up to " + asOf.value + ":</strong> " + r.used + " of 90</p>" + free + plan + ask;
         } catch (e) {
           out.innerHTML = "";
           out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: e.message }));
