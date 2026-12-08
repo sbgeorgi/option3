@@ -335,6 +335,23 @@
     <p><button type="submit">Send request</button></p>
   </form>
 </section>
+<section class="ns-claim" aria-label="Claim this place" style="max-width:640px;margin:0 auto 32px;padding:0 16px;font-family:Inter,system-ui,sans-serif">
+  <details>
+    <summary><strong>Claim this place</strong> &mdash; is one of the places above yours?</summary>
+    <p>Free, no card. Tell us which place is yours and where its card should link, and we will check it by email before changing anything.</p>
+    <form name="claim-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks-claim-place.html">
+      <input type="hidden" name="form-name" value="claim-place">
+      <input type="hidden" name="google_email" value="">
+      <p hidden><label>Do not fill this out <input name="bot-field"></label></p>
+      <p><label>Place name<br><input name="place_name" required maxlength="120"></label></p>
+      <p><label>City<br><input name="city" required value="Amsterdam"></label></p>
+      <p><label>Business email<br><input type="email" name="business_email" required autocomplete="email"></label></p>
+      <p><label>Your role<br><select name="role"><option value="owner">Owner</option><option value="manager">Manager</option><option value="marketing">Marketing</option><option value="other">Other</option></select></label></p>
+      <p><label>Link for the card (your site, or a Get-the-app link)<br><input type="url" name="card_link" required placeholder="https://"></label></p>
+      <p><button type="submit">Send claim</button></p>
+    </form>
+  </details>
+</section>
 <!-- ns-cta:start -->
 <section class="ns-close" data-ask="closing" aria-label="Get NomadSwipe">
   <p class="ns-close__h">Swipe the world.</p>
