@@ -9,6 +9,12 @@
   if (ios) de.classList.add("ns-ios"); else if (/Macintosh/.test(ua)) de.classList.add("ns-mac"); else if (android) de.classList.add("ns-android");
   // CSS cannot open a details element: iPhone and Mac readers get the notify form already open
   if (de.classList.contains("ns-ios") || de.classList.contains("ns-mac")) [].forEach.call(q("details.ns-wait"), function (w) { w.open = true; });
+  // Chrome's own install prompt for the Play app: the manifest names it (related_applications); the worker makes the page eligible
+  if (android && "serviceWorker" in navigator) {
+    if (!d.querySelector('link[rel="manifest"]')) { var mf = d.createElement("link"); mf.rel = "manifest"; mf.href = "/site.webmanifest"; d.head.appendChild(mf); }
+    navigator.serviceWorker.register("/sw.js").catch(function () {});
+    window.addEventListener("beforeinstallprompt", function (e) { ev("install_prompt", { placement: "chrome" }); if (e.userChoice) e.userChoice.then(function (c) { ev("install_prompt_choice", { outcome: c.outcome }); }); });
+  }
   d.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href*="play.google.com"],a[href^="/go/"],[data-handoff],[data-home]');
     if (!a) return;

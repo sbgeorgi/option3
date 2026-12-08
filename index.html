@@ -990,6 +990,11 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
   var fromSlug = fromMatch ? fromMatch[1] : "";
   function ev(n, p) { try { window.gtag && gtag("event", n, Object.assign({ transport_type: "beacon", page_slug: "home" }, p || {})); } catch (e) {} }
   function track(n, p) { ev(n, fromSlug ? Object.assign({ from_slug: fromSlug }, p || {}) : p); }
+  // Chrome's own install prompt for the Play app (site.webmanifest related_applications); same as static/ns/cta.js
+  if (/Android/.test(navigator.userAgent) && "serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(function () {});
+    window.addEventListener("beforeinstallprompt", function (e) { ev("install_prompt", { placement: "chrome" }); if (e.userChoice) e.userChoice.then(function (c) { ev("install_prompt_choice", { outcome: c.outcome }); }); });
+  }
   function playUrl(campaign) {
     var m = "landing", c = fromSlug ? "&utm_content=" + fromSlug : "", rc = fromSlug ? "%26utm_content%3D" + fromSlug : "";  // 2026-11-29 bridge: a bridged install keeps its article
     return "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=" + m + "&utm_campaign=" + campaign + c +
