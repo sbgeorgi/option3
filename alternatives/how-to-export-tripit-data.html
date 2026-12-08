@@ -166,6 +166,7 @@
   </aside>
 <!-- ns-cta:end -->
 
+  <p>Different need: <a href="/go/play/early/how-to-export-tripit-data" rel="nofollow">NomadSwipe on Google Play</a> (Android) is not an export route. It does not read or import TripIt bookings; you swipe real places in a city, save them and see them on a map.</p>
   <p class="meta">Disclosure: NomadSwipe (Android) is our app. Facts about TripIt and the third-party tools come from their public pages, listed under Sources.</p>
 
   <h2>Every export route at a glance</h2>
@@ -174,6 +175,7 @@
     <caption class="meta">What you can get out of TripIt, in what format, and which plan the page says it needs (read 20 November 2026)</caption>
     <thead><tr><th scope="col">What comes out</th><th scope="col">Format</th><th scope="col">Where</th><th scope="col">Plan needed</th></tr></thead>
     <tbody>
+      <tr><th scope="row">NomadSwipe (Android). Different need: swiping real places, not exporting bookings</th><td>Nothing comes out of TripIt and nothing goes in. You swipe real places in a city, save them and see them on a map</td><td>Android app, on Google Play</td><td>The base plan covers 3 trips; Premium (monthly or lifetime) is optional</td></tr>
       <tr><th scope="row">All trips, kept up to date</th><td>Calendar feed URL (read-only), trips from the last 90 days</td><td>App or website, in Settings</td><td>None named in the help article; the pricing page lists calendar sync on the free plan</td></tr>
       <tr><th scope="row">One trip, one time</th><td>.ics calendar file</td><td>Website only: Trips page, More Options, Export trip to calendar</td><td>None named</td></tr>
       <tr><th scope="row">One trip on paper</th><td>Print dialog, with options to hide maps and directions or show all details</td><td>Website only: More Options, Print Trip (not in the app)</td><td>None named</td></tr>
@@ -205,7 +207,7 @@
     </li>
     <li>
       <h3>5. For CSV or JSON, use a third-party tool built on the API.</h3>
-      <p>I found no CSV or JSON export on TripIt's help pages. Two kinds of tool fill the gap. Trip Exporter (tripexporter.com) says it lets you view, export and download your TripIt data to an Excel or CSV file and that it fetches your data from the TripIt API without collecting or storing it. It describes itself as a hobby project that may go down, and says it is not endorsed or certified by TripIt. The second kind is open-source scripts: jschnurr's tripit-export on GitHub exports a list of trips to JSON or CSV, but the repository was archived in 2026 and is read-only.</p>
+      <p>I found no CSV or JSON export on TripIt's help pages. Two kinds of tool fill the gap. Trip Exporter (tripexporter.com) says it lets you view, export and download your TripIt data to an Excel or CSV file and that it fetches your data from the TripIt API without collecting or storing it. It describes itself as a hobby project that may go down, and says it is not endorsed or certified by TripIt. The second kind is open-source scripts: jschnurr's tripit-export on GitHub exports a list of trips to JSON or CSV, but the repository was archived in 2026 and is read-only. See also: <a href="polarsteps-export-gps.html">how Polarsteps handles exporting your route</a>.</p>
       <p>Scripts need API access. TripIt's API documentation says its simple username-and-password login is for testing and development, is off by default for every user, and is turned on by emailing support@tripit.com. Production apps are meant to use OAuth. That login sends your TripIt email and password with each request, so treat any tool that asks for it as a risk and do not hand it to code you have not read. The API also returns flight status data for TripIt Pro subscribers.</p>
     </li>
   </ol>
@@ -215,7 +217,7 @@
     <li><strong>You get itineraries, not a full backup.</strong> The calendar routes give you events for each trip, such as flights and hotel stays.</li>
     <li><strong>Confirmation numbers are not on the public link.</strong> If you need them for a record, use a private invitation with edit permission, or keep the original confirmation emails.</li>
     <li><strong>Old trips fall off the feed.</strong> Only the last 90 days appear, so export older trips one by one.</li>
-    <li><strong>Saved places are not in there.</strong> TripIt builds trips from bookings in confirmation emails and manual entries, and I found no saved-places list on the pages I read, so there is no such data to export. TripIt's pricing page does list finding places near your hotel, but that is a feature of the app, not a file you can download.</li>
+    <li><strong>Saved places are not in there.</strong> <a href="how-does-tripit-app-work.html">TripIt builds trips from bookings in confirmation emails</a> and manual entries, and I found no saved-places list on the pages I read, so there is no such data to export. TripIt's pricing page does list finding places near your hotel, but that is a feature of the app, not a file you can download.</li>
     <li><strong>Exporting changes nothing in your account.</strong> Your trips stay in TripIt.</li>
   </ul>
 
@@ -274,6 +276,7 @@
     <li>Not confirmed, so not a step: the README of one third-party viewer says a JSON copy of your data can be requested from TripIt support. I found no TripIt page that says so.</li>
   </ul>
   <p>Limits: TripIt changes its menus and plans, so check its site before you rely on a step. Third-party tools can break or disappear, and a tool that asks for your TripIt password deserves a second thought.</p>
+  <p>If what you need is places for the city rather than a copy of your bookings, <a href="/go/play/closing/how-to-export-tripit-data" rel="nofollow">NomadSwipe on Google Play</a> (Android) lets you swipe real places, save them and see them on a map.</p>
 
   <h3>Sources (read 20 Nov 2026)</h3>
   <ul class="sources">
