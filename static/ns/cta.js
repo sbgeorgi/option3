@@ -33,6 +33,26 @@
       r.innerHTML = '<img src="/static/ns/qr-get.svg" width="96" height="96" alt="QR code that opens nomadswipe.com/get on your phone"><span>Or scan with your phone</span> <a data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20Android%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a>';
       ref.insertAdjacentElement("afterend", r);
     });
+    // WhatsApp under the email link, own grid row in column 2 (the end card's .ns-desk has a fixed-height stack, so it is left out)
+    [].forEach.call(q(".cta .ns-desk,.ns-ask .ns-desk"), function (r) {
+      if (r.querySelector('[data-handoff="whatsapp"]')) return;
+      var w = d.createElement("a");
+      w.setAttribute("data-handoff", "whatsapp");
+      w.href = "https://wa.me/?text=NomadSwipe%20for%20my%20Android%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Dwa";
+      w.target = "_blank"; w.rel = "noopener";
+      w.style.cssText = "grid-column:2;margin-top:8px";
+      w.textContent = "Send it to my phone on WhatsApp";
+      r.appendChild(w);
+    });
+  }
+  // visitors sent by an AI answer: a fixed one-line Play strip (fixed, so no layout shift), counted as placement "ai" via /go/
+  if (!ios && /^https?:\/\/([a-z0-9-]+\.)*(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai)\//.test(d.referrer)) {
+    var ai = d.createElement("p");
+    ai.className = "ns-ai";
+    ai.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:640px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:0 4px 0 18px;background:#20201E;color:#fff;border-radius:999px;font:600 15px/1.3 Inter,system-ui,sans-serif;box-shadow:0 4px 16px rgb(0 0 0/.25)";
+    ai.innerHTML = '<a style="flex:1;display:flex;align-items:center;min-height:48px;color:#fff;text-decoration:none" href="/go/app/ai/' + (/^[a-z0-9-]{1,80}$/.test(slug) ? slug : "home") + '">Free on Android: turn this into a swipeable shortlist in NomadSwipe</a><button type="button" aria-label="Close" style="min-width:44px;min-height:44px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer">&times;</button>';
+    ai.querySelector("button").addEventListener("click", function () { ai.remove(); });
+    d.body.appendChild(ai);
   }
   // iPhone notify form: /iphone.html?src=<page> tells the list where the reader came from; the fetch answer fills the status line
   var SRC = /^[a-z0-9-]{1,80}$/, MSG = {

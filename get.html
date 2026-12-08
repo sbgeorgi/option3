@@ -71,7 +71,8 @@ footer a:focus-visible{outline-color:var(--paper)}
           <span>Opens Google Play</span>
         </div>
         <p>Signed in to Google? Play can install it on your Android phone from this computer.</p>
-        <a class="mail" data-handoff href="mailto:?subject=NomadSwipe%20for%20my%20phone&amp;body=Open%20this%20on%20your%20Android%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a>
+        <a class="mail" data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&amp;body=Open%20this%20on%20your%20Android%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a><br>
+        <a class="mail" data-handoff="whatsapp" href="https://wa.me/?text=NomadSwipe%20for%20my%20Android%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Dwa" target="_blank" rel="noopener">Send it to my phone on WhatsApp</a>
       </div>
     </div>
   </section>
@@ -98,8 +99,9 @@ footer a:focus-visible{outline-color:var(--paper)}
     a.href=g.play;
     a.addEventListener("click",function(){t("play_click",{placement:"get",campaign:g.s,page_slug:"get",transport_type:"beacon"})});
   });
-  var h=document.querySelector("[data-handoff]");
-  h.addEventListener("click",function(){t("handoff_click",{method:"email",page_slug:"get"})});
+  document.querySelectorAll("[data-handoff]").forEach(function(h){
+    h.addEventListener("click",function(){t("handoff_click",{method:h.getAttribute("data-handoff"),page_slug:"get"})});
+  });
   t("get_open",{s:g.s,device:g.d});
 })();
 </script>
