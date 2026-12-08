@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NomadSwipe MCP server: search city places from your AI assistant</title>
+  <meta name="description" content="Free, read-only MCP endpoint at nomadswipe.com/mcp. Search NomadSwipe city place cards from Claude, ChatGPT or Cursor. No sign-in." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://nomadswipe.com/mcp-docs.html" />
+  <link rel="icon" type="image/png" href="static/adaptive-icon.png" />
+  <style>body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:720px;margin:0 auto;padding:24px;color:#14232e}pre{background:#f1f5f8;padding:12px;overflow:auto;border-radius:6px}a{color:#00456B}</style>
+</head>
+<body>
+<main>
+<p><a href="/">NomadSwipe</a></p>
+<h1>NomadSwipe MCP server</h1>
+<p>A free, read-only <a href="https://modelcontextprotocol.io">Model Context Protocol</a> endpoint for NomadSwipe city decks. No sign-in, no write tools. Endpoint: <code>https://nomadswipe.com/mcp</code> (Streamable HTTP, POST only).</p>
+<h2>Tools</h2>
+<ul>
+<li><code>search_city_places(city, query?, limit&le;20)</code>: places in a city, each with id, name, city, category, short description and a Google Play link.</li>
+<li><code>get_place(id)</code>: one place card by an id from the search.</li>
+</ul>
+<h2>Install</h2>
+<h3>Claude</h3>
+<p>Settings, Connectors, Add custom connector, URL <code>https://nomadswipe.com/mcp</code>. With Claude Code: <code>claude mcp add --transport http nomadswipe https://nomadswipe.com/mcp</code></p>
+<h3>ChatGPT</h3>
+<p>Settings, Connectors, Advanced, enable developer mode, then create a connector with the URL <code>https://nomadswipe.com/mcp</code> and no authentication.</p>
+<h3>Cursor</h3>
+<p>Add to <code>~/.cursor/mcp.json</code>:</p>
+<pre>{ "mcpServers": { "nomadswipe": { "url": "https://nomadswipe.com/mcp" } } }</pre>
+<h2>Try it</h2>
+<pre>curl -s https://nomadswipe.com/mcp -H "content-type: application/json" -H "accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_city_places","arguments":{"city":"Lisbon","limit":5}}}'</pre>
+<p>Limits: 30 requests a minute per IP. Place data comes from the NomadSwipe app's city decks; check opening hours before you go. Get the app on <a href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dmcp%26utm_content%3Dmcp">Google Play</a> (Android).</p>
+</main>
+</body>
+</html>

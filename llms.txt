@@ -6,6 +6,7 @@ Get the app: https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNo
 
 ## Pages
 - [Home](https://nomadswipe.com/): what the app does on one screen, with a swipe demo you can try and the Google Play link
+- [MCP server](https://nomadswipe.com/mcp-docs.html): free read-only MCP endpoint at https://nomadswipe.com/mcp to search NomadSwipe city place cards from Claude, ChatGPT or Cursor
 - [Travel itinerary template](https://nomadswipe.com/itinerary-template.html): free printable day-by-day template with copy-as-text and a Markdown download, no sign-up
 - [Alternatives hub](https://nomadswipe.com/alternatives/): honest comparisons with other trip planners
 - [Best App to Keep Track of Places Visited: 8 Compared](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html): Best app to keep track of places visited: Visited, Been, Polarsteps, Google Maps Timeline and more, compared from pages read 22 Nov 2026.
