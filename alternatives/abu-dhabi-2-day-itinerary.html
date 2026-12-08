@@ -118,8 +118,8 @@
       <p class="ns-demo__msg" aria-live="polite"></p>
     </div>
     <div class="ns-ask__body">
-      <p class="ns-ask__say">Pick your own places for this trip by swiping real ones and watch them land on a map.</p>
-      <div class="ns-ask__get"><a class="ns-ask__play" href="/go/play/early/abu-dhabi-2-day-itinerary" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a><details class="ns-wait" data-wait="early">
+      <p class="ns-ask__say">Get the Abu Dhabi deck on Android: swipe real places for this trip and watch them land on a map.</p>
+      <div class="ns-ask__get"><a class="ns-ask__play" href="/go/play/early/abu-dhabi-2-day-itinerary" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get the Abu Dhabi deck on Android, on Google Play"></a><details class="ns-wait" data-wait="early">
     <summary class="ns-wait__sum"><svg viewBox="0 0 22 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="1.5" width="18" height="29" rx="4.5"/><path d="M8.5 26h5"/></svg><span>iPhone<small>Tell me when it is out</small></span></summary>
     <form class="ns-wait__form" method="post" action="/api/ios-waitlist">
       <input type="hidden" name="src" value="abu-dhabi-2-day-itinerary">
@@ -246,14 +246,7 @@
   </table>
   </div>
 
-  
-<!-- ns-cta:start -->
-<aside class="ns-mid" data-ask="mid" aria-label="Get NomadSwipe">
-  <p class="ns-mid__say">Build this trip your way: swipe real places and keep the ones you like.</p>
-  <a class="ns-mid__go" href="/go/app/mid/abu-dhabi-2-day-itinerary" rel="nofollow">Get the app</a>
-</aside>
-<!-- ns-cta:end -->
-<h2>Notes on the data</h2>
+  <h2>Notes on the data</h2>
   <p>A few cards are off in ways that affect the plan, and I would rather say so than hide them.</p>
   <ul class="tips">
     <li><strong>A hotel filed as a park.</strong> The Anantara Eastern Mangroves Hotel &amp; Spa card is stored as a park with the same 4.5 rating and 484 reviews as Mangrove National Park and the same street address, 0.9 km away by coordinates. It looks like one listing's numbers on two cards. I counted both in the 12 that pass my line and used only the national park.</li>
@@ -263,7 +256,14 @@
     <li><strong>Hours that look wrong.</strong> Al Bateen Beach (3.9 from 169 reviews) is stored as closed every day except 5 PM to 6 PM on Tuesday, and I left it out.</li>
   </ul>
 
-  <h2>What I left out, and why</h2>
+  
+<!-- ns-cta:start -->
+<aside class="ns-mid" data-ask="mid" aria-label="Get NomadSwipe">
+  <p class="ns-mid__say">Build this trip your way: swipe real places and keep the ones you like.</p>
+  <a class="ns-mid__go" href="/go/app/mid/abu-dhabi-2-day-itinerary" rel="nofollow">Get the app</a>
+</aside>
+<!-- ns-cta:end -->
+<h2>What I left out, and why</h2>
   <ul class="tips">
     <li><strong>Cards outside the city.</strong> 44 of the 459 cards fall outside my coordinate box. 12 have a Dubai address, and the rest include the US, the Maldives and other places, among them three New York and Washington botanic gardens that carry high ratings.</li>
     <li><strong>SeaWorld Abu Dhabi.</strong> It passes my line (4.8 from 2,082 reviews, stored as open 10 AM to 8 PM every day) and is 1.09 km from MADCAP by straight line. I left it out because I sourced no visit length and day two is already full. It can replace Yas Beach and MADCAP if it is why you came.</li>
@@ -334,6 +334,23 @@
     <p><label>Message (optional)<br><textarea name="message" rows="3"></textarea></label></p>
     <p><button type="submit">Send request</button></p>
   </form>
+</section>
+<section class="ns-claim" aria-label="Claim this place" style="max-width:640px;margin:0 auto 32px;padding:0 16px;font-family:Inter,system-ui,sans-serif">
+  <details>
+    <summary><strong>Claim this place</strong> &mdash; is one of the places above yours?</summary>
+    <p>Free, no card. Tell us which place is yours and where its card should link, and we will check it by email before changing anything.</p>
+    <form name="claim-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks-claim-place.html">
+      <input type="hidden" name="form-name" value="claim-place">
+      <input type="hidden" name="google_email" value="">
+      <p hidden><label>Do not fill this out <input name="bot-field"></label></p>
+      <p><label>Place name<br><input name="place_name" required maxlength="120"></label></p>
+      <p><label>City<br><input name="city" required value="Abu Dhabi"></label></p>
+      <p><label>Business email<br><input type="email" name="business_email" required autocomplete="email"></label></p>
+      <p><label>Your role<br><select name="role"><option value="owner">Owner</option><option value="manager">Manager</option><option value="marketing">Marketing</option><option value="other">Other</option></select></label></p>
+      <p><label>Link for the card (your site, or a Get-the-app link)<br><input type="url" name="card_link" required placeholder="https://"></label></p>
+      <p><button type="submit">Send claim</button></p>
+    </form>
+  </details>
 </section>
 <!-- ns-cta:start -->
 <section class="ns-close" data-ask="closing" aria-label="Get NomadSwipe">
