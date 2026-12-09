@@ -1,0 +1,168 @@
+{
+ "as_of": "2026-12-07",
+ "refresh": "monthly",
+ "radius_km": 10,
+ "suppression": "counts under 5 omitted",
+ "cities": [
+  {
+   "city": "Porto",
+   "country": "PRT",
+   "places": 878,
+   "with_photo": 878,
+   "with_hours": 530,
+   "photo_pct": 100.0,
+   "hours_pct": 60.4
+  },
+  {
+   "city": "Athens",
+   "country": "GRC",
+   "places": 462,
+   "with_photo": 462,
+   "with_hours": 240,
+   "photo_pct": 100.0,
+   "hours_pct": 51.9
+  },
+  {
+   "city": "Chiang Mai",
+   "country": "THA",
+   "places": 410,
+   "with_photo": 410,
+   "with_hours": 285,
+   "photo_pct": 100.0,
+   "hours_pct": 69.5
+  },
+  {
+   "city": "New York City",
+   "country": "USA",
+   "places": 336,
+   "with_photo": 336,
+   "with_hours": 229,
+   "photo_pct": 100.0,
+   "hours_pct": 68.2
+  },
+  {
+   "city": "Chicago",
+   "country": "USA",
+   "places": 313,
+   "with_photo": 313,
+   "with_hours": 226,
+   "photo_pct": 100.0,
+   "hours_pct": 72.2
+  },
+  {
+   "city": "Lisbon",
+   "country": "PRT",
+   "places": 290,
+   "with_photo": 290,
+   "with_hours": 207,
+   "photo_pct": 100.0,
+   "hours_pct": 71.4
+  },
+  {
+   "city": "Tucson",
+   "country": "USA",
+   "places": 285,
+   "with_photo": 285,
+   "with_hours": 195,
+   "photo_pct": 100.0,
+   "hours_pct": 68.4
+  },
+  {
+   "city": "Buenos Aires",
+   "country": "ARG",
+   "places": 236,
+   "with_photo": 215,
+   "with_hours": 94,
+   "photo_pct": 91.1,
+   "hours_pct": 39.8
+  },
+  {
+   "city": "Mexico City",
+   "country": "MEX",
+   "places": 183,
+   "with_photo": 183,
+   "with_hours": 164,
+   "photo_pct": 100.0,
+   "hours_pct": 89.6
+  },
+  {
+   "city": "Barcelona",
+   "country": "ESP",
+   "places": 127,
+   "with_photo": 127,
+   "with_hours": 89,
+   "photo_pct": 100.0,
+   "hours_pct": 70.1
+  },
+  {
+   "city": "Vienna",
+   "country": "AUT",
+   "places": 26,
+   "with_photo": 26,
+   "with_hours": 11,
+   "photo_pct": 100.0,
+   "hours_pct": 42.3
+  },
+  {
+   "city": "Brussels",
+   "country": "BEL",
+   "places": 17,
+   "with_photo": 17,
+   "with_hours": 0,
+   "photo_pct": 100.0,
+   "hours_pct": 0.0
+  },
+  {
+   "city": "Mobile, Alabama",
+   "country": "USA",
+   "places": 10,
+   "with_photo": 10,
+   "with_hours": 0,
+   "photo_pct": 100.0,
+   "hours_pct": 0.0
+  },
+  {
+   "city": "Las Vegas",
+   "country": "USA",
+   "places": 5,
+   "with_photo": 5,
+   "with_hours": 2,
+   "photo_pct": 100.0,
+   "hours_pct": 40.0
+  }
+ ],
+ "top_saved_places": [
+  {
+   "place": "Sundowners",
+   "users_saved": 11
+  },
+  {
+   "place": "Cafe314",
+   "users_saved": 7
+  },
+  {
+   "place": "Ginger's Caribbean Grill",
+   "users_saved": 7
+  },
+  {
+   "place": "Roatan Oasis",
+   "users_saved": 6
+  },
+  {
+   "place": "The Beach House Boutique Hotel",
+   "users_saved": 5
+  },
+  {
+   "place": "Cafe Escondido",
+   "users_saved": 5
+  },
+  {
+   "place": "Sun Divers",
+   "users_saved": 5
+  },
+  {
+   "place": "Beachers Bar & Grill Roatan",
+   "users_saved": 5
+  }
+ ]
+}
