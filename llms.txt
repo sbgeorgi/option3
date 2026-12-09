@@ -102,6 +102,7 @@ Get the app: https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNo
 - [Stippl alternatives](https://nomadswipe.com/alternatives/stippl-alternatives.html)
 - [KDE Itinerary alternatives](https://nomadswipe.com/alternatives/kde-itinerary-alternatives.html)
 - [GPSmyCity alternatives](https://nomadswipe.com/alternatives/gpsmycity-alternatives.html)
+- [About NomadSwipe](https://nomadswipe.com/about.html)
 - [Support](https://nomadswipe.com/support.html)
 - [Privacy policy](https://nomadswipe.com/privacypolicy.html)
 - [Terms](https://nomadswipe.com/terms.html)
