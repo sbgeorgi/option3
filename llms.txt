@@ -9,6 +9,7 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 ## Pages
 - [Home](https://nomadswipe.com/): what the app does on one screen, with a swipe demo you can try and the Google Play link
 - [Travel itinerary template](https://nomadswipe.com/itinerary-template.html): free printable day-by-day template with copy-as-text and a Markdown download, no sign-up
+- [Travel Planning Statistics 2026: 25 Sourced Figures](https://nomadswipe.com/data/travel-planning-statistics.html): 25 travel planning statistics from Google, Booking.com, Expedia, UN Tourism, Eurostat and more, each with its year and source link, plus our own app data.
 - [Alternatives hub](https://nomadswipe.com/alternatives/): honest comparisons with other trip planners
 - [Best App to Keep Track of Places Visited: 8 Compared](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html): Best app to keep track of places visited: Visited, Been, Polarsteps, Google Maps Timeline and more, compared from pages read 22 Nov 2026.
 - [Apps Like HappyCow: 5 Vegan Finders Compared (2026)](https://nomadswipe.com/alternatives/happycow-alternatives.html): Apps like HappyCow for vegan and vegetarian food, compared from pages read 22 Nov 2026, plus where the NomadSwipe trip planner fits and where it does not.
