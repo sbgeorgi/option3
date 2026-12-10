@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trip card: Abu Dhabi in 2 days | NomadSwipe</title>
-<meta name="description" content="One trip card from the NomadSwipe app: a 2-day Abu Dhabi plan of 15 stops, with the Google Play link to swipe your own.">
+<meta name="description" content="One trip card from the NomadSwipe app: a 2-day Abu Dhabi plan of 15 stops, with the Google Play and App Store links to swipe your own.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://nomadswipe.com/trip-card/">
 <meta name="theme-color" content="#00456B">
@@ -13,13 +13,13 @@
 <meta property="og:site_name" content="NomadSwipe">
 <meta property="og:url" content="https://nomadswipe.com/trip-card/">
 <meta property="og:title" content="Trip card: Abu Dhabi in 2 days | NomadSwipe">
-<meta property="og:description" content="One trip card from the NomadSwipe app: a 2-day Abu Dhabi plan of 15 stops, with the Google Play link to swipe your own.">
+<meta property="og:description" content="One trip card from the NomadSwipe app: a 2-day Abu Dhabi plan of 15 stops, with the Google Play and App Store links to swipe your own.">
 <meta property="og:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Trip card: Abu Dhabi in 2 days | NomadSwipe">
-<meta name="twitter:description" content="One trip card from the NomadSwipe app: a 2-day Abu Dhabi plan of 15 stops, with the Google Play link to swipe your own.">
+<meta name="twitter:description" content="One trip card from the NomadSwipe app: a 2-day Abu Dhabi plan of 15 stops, with the Google Play and App Store links to swipe your own.">
 <meta name="twitter:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
 <script type="application/ld+json">
 {
@@ -44,6 +44,7 @@
 }
 </script>
 <script src="/static/consent.js"></script>
+<script>if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.documentElement.classList.add("ios");</script>
 <style>
 :root{--ink:#10222e;--blue:#00456B;--bg:#f4f8fb}
 *{box-sizing:border-box}
@@ -56,6 +57,10 @@ h1{font-size:1.7rem;line-height:1.2;margin:.2em 0 .4em}
 .card p{margin:.3em 0}
 .play{display:inline-block;margin:8px 0}
 .play img{display:block;height:auto;max-width:100%}
+.pair{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:8px 0}
+.pair a{display:block;border-radius:8px}
+.pair img{display:block;width:auto;height:56px;max-width:100%}
+.ios .as{order:-1}
 a{color:var(--blue)}
 a:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
 footer{font-size:.9rem;color:#46606f}
@@ -66,7 +71,7 @@ footer{font-size:.9rem;color:#46606f}
 <main class="wrap">
 <p><a href="/">NomadSwipe</a></p>
 <h1>Abu Dhabi in 2 days: one trip card</h1>
-<p>A 2-day Abu Dhabi plan of 15 stops, taken from the NomadSwipe app's place data. Link to this page to share the card; the button below opens the app on Google Play.</p>
+<p>A 2-day Abu Dhabi plan of 15 stops, taken from the NomadSwipe app's place data. Link to this page to share the card; the buttons below open the app on Google Play and the App Store.</p>
 
 <article class="card" aria-labelledby="card-title">
 <h2 id="card-title">Abu Dhabi, 2 days, 15 stops</h2>
@@ -80,11 +85,13 @@ footer{font-size:.9rem;color:#46606f}
 </article>
 
 <p>Swipe real places in any city, save the ones you like, and see them land on a map.</p>
+<div class="pair">
 <a class="play" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=creator&amp;utm_medium=referral&amp;utm_campaign=trip-card&amp;utm_content=trip-card&amp;referrer=utm_source%3Dcreator%26utm_medium%3Dreferral%26utm_campaign%3Dtrip-card%26utm_content%3Dtrip-card" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get NomadSwipe on Google Play"></a>
-<p>Android only for now.</p>
+<a class="as" href="https://apps.apple.com/app/id6825559595"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
+</div>
 </main>
 <footer><div class="wrap">
-  <p>Disclosure: NomadSwipe (Android) is our app. The place data comes from the app's Abu Dhabi data, read on 7 November 2026. Hours change, so check each place before you go.</p>
+  <p>Disclosure: NomadSwipe (iPhone and Android) is our app. The place data comes from the app's Abu Dhabi data, read on 7 November 2026. Hours change, so check each place before you go.</p>
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
 </div></footer>
 </body>

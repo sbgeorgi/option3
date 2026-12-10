@@ -30,6 +30,10 @@ p.lead{font-size:17px}
 .btn-line{border:1px solid rgba(241,243,240,.3);color:var(--paper)}
 .btn:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
 .note{font-size:14px;color:var(--muted)}
+.pair{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.pair a{display:block;border-radius:8px}
+.pair img{display:block;width:auto;height:56px}
+html.ios #ios{order:-1}
 .skeleton{height:30px;border-radius:8px;background:rgba(241,243,240,.08)}
 </style>
 </head>
@@ -43,8 +47,10 @@ p.lead{font-size:17px}
     <div class="dests" id="dests"></div>
   </section>
   <p class="lead" id="lead">Install NomadSwipe and sign up. The trip is waiting in your Trips, with every place already saved.</p>
-  <a class="btn btn-coral" id="play" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad">Get it on Google Play</a>
-  <a class="btn btn-line" id="ios" href="https://apps.apple.com/us/search?term=NomadSwipe">Download on the App Store</a>
+  <div class="pair">
+    <a id="play" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
+    <a id="ios" href="https://apps.apple.com/app/id6825559595"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
+  </div>
   <a class="btn btn-line" id="open" href="nomadswipe://">Already have the app? Open the trip</a>
   <p class="note">On iPhone, come back to this page after installing and tap “Open the trip” so it lands in your Trips.</p>
 </main>
@@ -55,6 +61,7 @@ p.lead{font-size:17px}
   var m = location.pathname.match(/^\/t\/([A-Za-z0-9_-]{8,32})\/?$/);
   var token = m && m[1];
   var $ = function (id) { return document.getElementById(id); };
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.documentElement.classList.add('ios');  // App Store badge first on iPhone
   function notFound() {
     $('kicker').textContent = 'Link not found';
     $('title').textContent = 'This trip link has expired';

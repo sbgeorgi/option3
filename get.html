@@ -32,7 +32,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cap{margin:8px 0 0;font-weight:600}
 .act{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(10px,2vh,18px)}
 .pad{display:inline-block;line-height:0}
-.pad img{height:64px;width:auto;display:block}
+.pad img{height:56px;width:auto;display:block}
 .act span{font-weight:600}
 .mail{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 footer{background:var(--ground-lo);padding:6px 20px}
@@ -41,7 +41,7 @@ footer a{color:var(--paper);display:inline-flex;align-items:center;min-height:44
 footer a:hover{text-decoration:underline}
 footer a:focus-visible{outline-color:var(--paper)}
 .ask{margin:clamp(8px,1.6vh,14px) 0 0;padding:0;border:0}.ask legend{font-weight:600;margin-bottom:6px}.ask button{font:inherit;min-height:44px;margin:0 6px 6px 0;padding:0 12px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}.ask .skip{border-color:transparent;text-decoration:underline}.ask[data-done] button{display:none}
-@media (max-width:640px){.row{flex-direction:column;align-items:flex-start;gap:12px}.qr{text-align:left}.tile{margin:0}.pad img{height:56px}}
+@media (max-width:640px){.row{flex-direction:column;align-items:flex-start;gap:12px}.qr{text-align:left}.tile{margin:0}}
 @media (max-width:640px) and (max-height:720px){.qr{display:none}}
 @media (max-height:700px) and (min-width:641px){h1{font-size:clamp(36px,8vh,60px)}}
 </style>
@@ -68,26 +68,32 @@ footer a:focus-visible{outline-color:var(--paper)}
       </div>
       <div>
         <div class="act">
-          <a class="pad" data-play href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=get&amp;utm_campaign=direct&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3Ddirect"><img src="/static/ns/play-badge.png" width="215" height="64" alt="Get it on Google Play"></a>
-          <span>Opens Google Play</span>
+          <a class="pad" data-play href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=get&amp;utm_campaign=direct&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3Ddirect"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
+          <a class="pad as" href="/go/ios/get/get" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
+          <span>Opens Google Play or the App Store</span>
         </div>
         <p>Signed in to Google? Play can install it on your Android phone from this computer.</p>
         <fieldset class="ask" data-ask><legend>What would make you install?</legend><button type="button" data-a="not_sure_fit">Not sure it fits my trip</button><button type="button" data-a="offline_maps">I need offline maps</button><button type="button" data-a="language">I need pt-BR or es</button><button type="button" data-a="other">Other</button><button type="button" class="skip" data-a="skip">Skip</button><p data-thanks hidden>Thanks, noted.</p></fieldset>
-        <a class="mail" data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&amp;body=Open%20this%20on%20your%20Android%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a><br>
-        <a class="mail" data-handoff="whatsapp" href="https://wa.me/?text=NomadSwipe%20for%20my%20Android%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Dwa" target="_blank" rel="noopener">Send it to my phone on WhatsApp</a>
+        <a class="mail" data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&amp;body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a><br>
+        <a class="mail" data-handoff="whatsapp" href="https://wa.me/?text=NomadSwipe%20for%20my%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Dwa" target="_blank" rel="noopener">Send it to my phone on WhatsApp</a>
       </div>
     </div>
   </section>
   <section class="panel" id="android">
     <h1>Opening Google Play.</h1>
-    <a class="pad" data-play href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=get&amp;utm_campaign=direct&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3Ddirect"><img src="/static/ns/play-badge.png" width="215" height="64" alt="Get it on Google Play"></a>
+    <div class="act">
+      <a class="pad" data-play href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=get&amp;utm_campaign=direct&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3Ddirect"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
+      <a class="pad as" href="/go/ios/get/get" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
+    </div>
     <fieldset class="ask" data-ask><legend>What would make you install?</legend><button type="button" data-a="not_sure_fit">Not sure it fits my trip</button><button type="button" data-a="offline_maps">I need offline maps</button><button type="button" data-a="language">I need pt-BR or es</button><button type="button" data-a="other">Other</button><button type="button" class="skip" data-a="skip">Skip</button><p data-thanks hidden>Thanks, noted.</p></fieldset>
   </section>
   <section class="panel" id="iphone">
-    <h1>iPhone is coming soon.</h1>
-    <p>NomadSwipe is on Android today.</p>
-    <p><a class="mail" href="/iphone.html?src=get">Email me when it is out</a></p>
-    <p>Have an Android phone too? Open nomadswipe.com/get on it.</p>
+    <h1>Get NomadSwipe<br>on your iPhone.</h1>
+    <p>NomadSwipe is on the App Store for iPhone, and on Google Play for Android.</p>
+    <div class="act">
+      <a class="pad as" href="/go/ios/get/get" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
+      <a class="pad" data-play href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=get&amp;utm_campaign=direct&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3Ddirect"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
+    </div>
   </section>
 </main>
 <footer>

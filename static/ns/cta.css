@@ -6,7 +6,7 @@
 .ns-close{--fo:#fff}
 /* early card, phone: demo | say / buttons | store, then the iPhone control and the demo message across */
 .ns-ask{display:grid;grid-template-columns:clamp(112px,38vw,148px) minmax(0,1fr);column-gap:16px;align-items:start;margin:32px 0;padding:20px var(--gx,16px) 24px;background:var(--t);color:var(--i);border-block:1px solid var(--ln);clear:both}
-.ns-ask .ns-demo,.ns-ask__body,.ns-ask :where(.ns-ask__get){display:contents}
+.ns-ask .ns-demo,.ns-ask__body{display:contents}
 .ns-demo__stage{grid-column:1;grid-row:1;position:relative;container-type:inline-size;width:100%;aspect-ratio:4/5;overflow:hidden;background:var(--i);border-radius:16px;box-shadow:0 10px 24px rgb(58 42 20/.28)}
 .ns-demo__card{position:absolute;inset:0;margin:0;color:#fff}
 .ns-demo__card::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgb(24 20 16/0) 0,rgb(24 20 16/0) 50%,rgb(24 20 16/.4) 72%,rgb(24 20 16/.58) 86%,rgb(24 20 16/.76) 100%)}
@@ -28,15 +28,20 @@
 .ns-demo__ctl button:active{transform:scale(.94)}
 .ns-demo__msg{grid-column:1/-1;grid-row:3;min-height:1.4em;margin:10px 0 0;font:400 14px/1.4 var(--cs);color:var(--sb)}
 .ns-ask .ns-ask__say{grid-column:2;grid-row:1;margin:0;font:500 20px/1.3 var(--cd);letter-spacing:-.01em;color:var(--i);text-wrap:pretty}
-.ns-ask__play{grid-column:2;grid-row:2;align-self:center;display:block;width:min(100%,161px);padding:0;background:none;border-radius:8px;line-height:0;text-decoration:none}
-.ns-ask__play img{display:block;width:100%;height:auto;margin:0}
-.ns-ask .ns-wait,.ns-ask .ns-ask__ios{grid-column:1/-1;grid-row:4;margin-top:16px}
-/* iPhone notify control: details.ns-wait (summary pill, then the form); the live-store link .ns-ask__ios wears the same pill */
-.ns-wait__sum,.ns-ask__ios{position:static;display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:48px;padding:0 16px;border:1.5px solid var(--nv);border-radius:11px;background:none;color:var(--nv);font:600 16px/1.1 var(--cs);text-decoration:none;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
+/* store pair: Play badge and App Store badge in one row (wraps when narrow), both 56px tall. html.ns-ios puts the App Store badge first */
+.ns-ask__get{grid-column:1/-1;grid-row:4;margin-top:16px}
+.ns-ask__get,.ns-close__get{display:flex;flex-wrap:nowrap;align-items:center;gap:12px;max-width:100%}
+/* basis = natural width, so both shrink by the same fraction and stay one row at equal height down to 320px */
+.ns-ask__play{flex:0 1 188px}.ns-ask__as{flex:0 1 168px}
+.ns-ask__play,.ns-ask__as{display:block;min-width:0;padding:0;border-radius:8px;line-height:0;text-decoration:none;background:none}
+.ns-ask__play img,.ns-ask__as img{display:block;width:100%;height:auto;margin:0}
+html.ns-ios .ns-ask__as{order:-1}
+/* iPhone notify control (not live): details.ns-wait, a summary pill, then the form */
+.ns-wait__sum{position:static;display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:48px;padding:0 16px;border:1.5px solid var(--nv);border-radius:11px;background:none;color:var(--nv);font:600 16px/1.1 var(--cs);text-decoration:none;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
 .ns-wait__sum::-webkit-details-marker{display:none}
-.ns-wait__sum svg,.ns-ask__ios svg{width:19px;height:27px;flex:none}
-.ns-wait__sum>span,.ns-ask__ios>span{display:flex;flex-direction:column}
-.ns-wait__sum small,.ns-ask__ios small{margin-top:3px;font:500 13px/1.1 var(--cs)}
+.ns-wait__sum svg{width:19px;height:27px;flex:none}
+.ns-wait__sum>span{display:flex;flex-direction:column}
+.ns-wait__sum small{margin-top:3px;font:500 13px/1.1 var(--cs)}
 details.ns-wait{margin-block:0;background:none;border:0;border-radius:0}
 .ns-wait__sum::after{content:"";color:inherit;position:static;translate:none;width:16px;height:16px;margin-left:auto;background:currentColor;-webkit-mask:var(--cv) center/contain no-repeat;mask:var(--cv) center/contain no-repeat}
 .ns-wait[open]>.ns-wait__sum::after{content:"";transform:rotate(180deg)}
@@ -57,6 +62,7 @@ details.ns-wait{margin-block:0;background:none;border:0;border-radius:0}
 .ns-wait__res{display:none;margin-block:16px;padding:14px 16px;border-left:3px solid var(--g);background:#fff;font:500 18px/1.4 var(--cs);color:#20201E}
 .ns-wait__res:target{display:block}
 main>.ns-wait{margin-block:24px}main>.ns-ask__get{margin-top:32px}
+a.ns-ask__play:focus-visible,a.ns-ask__as:focus-visible{outline:3px solid var(--fo,#0098D8);outline-offset:2px}
 /* /iphone.html "Remove my address": a quieter second form, set apart from the sign-up */
 .ns-wait__leave{margin-block:40px 0;padding-top:24px;border-top:1px solid var(--ln)}
 .ns-wait__leave .ns-wait__go{background:none;color:var(--nv);box-shadow:inset 0 0 0 1.5px var(--nv)}
@@ -69,13 +75,11 @@ main>.ns-wait{margin-block:24px}main>.ns-ask__get{margin-top:32px}
 .ns-close+footer{margin-top:0}
 .ns-close .ns-close__h{margin:0 0 14px;font:500 clamp(36px,7vw,64px)/1.04 var(--cd);letter-spacing:-.02em;color:#fff;text-wrap:balance}
 .ns-close .ns-close__say{max-width:30em;margin:0 0 28px;font:400 18px/1.55 var(--cs);color:#fff}
-.ns-close__get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
-.ns-close a.ns-ask__play{width:auto}
-.ns-close a.ns-ask__play img{width:auto;height:48px}
+.ns-close__get{display:flex;flex-wrap:nowrap;align-items:center;gap:12px}
 .ns-close .ns-ask__note{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ns-close .ns-ios{color:#fff}
 .ns-close .ns-wait,.ns-close .ns-wait__form{--nv:#fff;--i:#fff;--sb:#fff;--gd:#fff}
-.ns-close .ns-wait__sum,.ns-close .ns-ask__ios{border-color:rgb(255 255 255/.7);color:#fff}
+.ns-close .ns-wait__sum{border-color:rgb(255 255 255/.7);color:#fff}
 .ns-close .ns-wait__go{background:#fff;color:#00456B}
 .ns-close .ns-wait__msg{color:#fff}.ns-close .ns-wait__fine a{text-decoration-color:rgb(255 255 255/.55)}
 .ns-close .ns-close__map{margin:20px 0 0;font:400 17px/1.5 var(--cs)}
@@ -87,9 +91,9 @@ body .ns-ios{display:none}
 body .ns-ios a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 html.ns-ios body .ns-ios{display:block;margin:12px 0 0;font:400 17px/1.5 var(--cs)}
 html.ns-ios body .ns-ios a{display:inline-flex;align-items:center;min-height:44px}
-/* readers on iPhone/iPad: no Play button, no QR; the notify control opens (cta.js). Safari gets the same before the script runs. */
-html.ns-ios .ns-ask__play,html.ns-ios .ns-ask__note,html.ns-ios .ns-desk,html.ns-ios a.btn[href*="com.gchertkov.SwipeNomad"],html.ns-ios a.btn[href^="/go/play/"]{display:none!important}
-@supports (-webkit-touch-callout:none){.ns-ask__play,.ns-ask__note,.ns-desk,a.btn[href*="com.gchertkov.SwipeNomad"],a.btn[href^="/go/play/"]{display:none!important}body .ns-ios{display:block;margin:12px 0 0;font:400 17px/1.5 var(--cs)}body .ns-ios a{display:inline-flex;align-items:center;min-height:44px}}
+/* readers on iPhone/iPad: no QR, and the App Store badge leads the pair (cta.js sets html.ns-ios; Safari gets the order before the script runs). */
+html.ns-ios .ns-ask__note,html.ns-ios .ns-desk,html.ns-ios a.btn[href*="com.gchertkov.SwipeNomad"],html.ns-ios a.btn[href^="/go/play/"]{display:none!important}
+@supports (-webkit-touch-callout:none){.ns-ask__as{order:-1}.ns-ask__note,.ns-desk,a.btn[href*="com.gchertkov.SwipeNomad"],a.btn[href^="/go/play/"]{display:none!important}body .ns-ios{display:block;margin:12px 0 0;font:400 17px/1.5 var(--cs)}body .ns-ios a{display:inline-flex;align-items:center;min-height:44px}}
 /* header "Get the app" pill: iPhone and Mac readers are sent to the notify page or the phone hand-off, so it steps back to an outline */
 html.ns-android .ns-ask .ns-wait,html.ns-android .ns-close .ns-wait{display:none}
 html.ns-ios header.top a.get,html.ns-mac header.top a.get{background:none;color:var(--paper,#F5F3EF);box-shadow:inset 0 0 0 1.5px rgb(245 243 239/.6)}
@@ -107,9 +111,9 @@ html.ns-ios header.top a.get,html.ns-mac header.top a.get{background:none;color:
 @media (hover:hover){
 .ns-demo__ctl button:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgb(58 42 20/.3)}
 .ns-demo__ctl button[data-dir=keep]:hover{background:var(--gd)}
-.ns-ask a.ns-ask__play:hover,.ns-close a.ns-ask__play:hover{background:none;opacity:.88}
-.ns-wait__sum:hover,.ns-ask a.ns-ask__ios:hover{background:var(--nv);color:#fff}
-.ns-close .ns-wait__sum:hover,.ns-close .ns-ask__ios:hover{background:#fff;color:#00456B}
+a.ns-ask__play:hover,a.ns-ask__as:hover{opacity:.88}
+.ns-wait__sum:hover{background:var(--nv);color:#fff}
+.ns-close .ns-wait__sum:hover{background:#fff;color:#00456B}
 .ns-wait__go:hover{background:var(--gd);color:#fff}
 .ns-wait__leave .ns-wait__go:hover{background:var(--nv);color:#fff}
 .ns-close .ns-wait__go:hover{background:rgb(255 255 255/.86);color:#00456B}
@@ -121,16 +125,14 @@ html.ns-ios header.top a.get,html.ns-mac header.top a.get{background:none;color:
 .ns-ask{grid-template-columns:auto minmax(0,1fr);column-gap:44px;align-items:start;padding:40px var(--gx,24px)}
 .ns-ask .ns-demo{display:block;grid-column:1;grid-row:1}
 .ns-ask__body{display:flex;flex-direction:column;align-items:flex-start;grid-column:2;grid-row:1}
-.ns-ask__get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;order:3;margin-top:22px}
+.ns-ask__get{display:flex;flex-wrap:nowrap;align-items:center;gap:12px;order:3;margin-top:22px}
 .ns-demo__stage{width:224px;border-radius:20px}
 .ns-demo__ctl,.ns-demo__msg{width:0;min-width:100%}
 .ns-demo__ctl button{width:60px;height:60px}
 .ns-demo__ctl{gap:16px}
 .ns-demo__msg{min-height:4.2em}
 .ns-ask .ns-ask__say{font-size:28px;line-height:1.25;max-width:18em;margin-bottom:6px}
-.ns-ask__play{width:auto;align-self:auto}
-.ns-ask__play img,.ns-close a.ns-ask__play img{width:188px;height:56px}
-.ns-ask .ns-wait,.ns-ask .ns-ask__ios{margin-top:0}
+.ns-ask .ns-wait{margin-top:0}
 .ns-wait{flex:0 1 auto;max-width:none}
 .ns-wait[open]{flex-basis:100%;max-width:460px}
 .ns-wait__sum,.ns-ask__ios{min-height:56px}
@@ -155,6 +157,6 @@ html.ns-ios header.top a.get,html.ns-mac header.top a.get{background:none;color:
 .ns-close .ns-close__say{grid-row:2}
 .ns-close .ns-close__map{grid-row:3;margin:0}
 /* right column is one stack in one cell: the QR row, then the stores 24px under it. shortcut: 144px = the QR row's fixed height (8 + 112) + 24; a wrapper round both in the markup would remove the number */.ns-close>.ns-desk{grid-column:2;grid-row:1/-1;margin:8px 0 0}
-.ns-close>.ns-close__get{grid-column:2;grid-row:1/-1;margin-top:144px;flex-direction:column;align-items:flex-start}
+.ns-close>.ns-close__get{grid-column:2;grid-row:1/-1;margin-top:144px;align-items:flex-start}
 html.ns-ios .ns-close>.ns-close__get{grid-row:1/-1;margin-top:8px}
 }

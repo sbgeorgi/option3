@@ -18,9 +18,9 @@ export default async (request, context) => {
     if (kind === "play") { loc = ok ? PLAY(place, slug) : PLAY("go", "unknown"); what = place; }
     else if (kind === "app") {
       const dev = device(ua);
-      if (!ok) loc = PLAY("go", "unknown");
+      if (dev === "ios") { loc = APPSTORE; what = "as-" + place; }  // iPhone readers never get a Play link, even on a bad path
+      else if (!ok) loc = PLAY("go", "unknown");
       else if (dev === "android") { loc = PLAY(place, slug); what = place; }
-      else if (dev === "ios") { loc = `/iphone.html?src=${slug}`; what = "wl-" + place; }
       else { loc = `/get?s=${slug}`; what = "get-" + place; }
     } else if (kind === "ios") { loc = APPSTORE; what = "as-" + place; }
     else loc = "/";
