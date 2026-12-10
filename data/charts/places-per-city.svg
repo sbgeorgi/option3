@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 534" width="640" height="534" role="img" aria-label="Places per city in NomadSwipe">
+<rect width="640" height="534" fill="#fff"/>
+<text x="20" y="32" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#20201E">Places per city in NomadSwipe</text>
+<text x="20" y="54" font-family="Inter,Arial,sans-serif" font-size="13" fill="#625E56">Places within 10 km of each city centre, 2026-12-07</text>
+<text x="180" y="93" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Porto</text>
+<rect x="190" y="79" width="380" height="20" rx="2" fill="#00456B"/>
+<text x="576" y="93" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">878</text>
+<text x="180" y="123" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Athens</text>
+<rect x="190" y="109" width="200" height="20" rx="2" fill="#00456B"/>
+<text x="396" y="123" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">462</text>
+<text x="180" y="153" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Chiang Mai</text>
+<rect x="190" y="139" width="177" height="20" rx="2" fill="#00456B"/>
+<text x="373" y="153" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">410</text>
+<text x="180" y="183" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">New York City</text>
+<rect x="190" y="169" width="145" height="20" rx="2" fill="#00456B"/>
+<text x="341" y="183" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">336</text>
+<text x="180" y="213" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Chicago</text>
+<rect x="190" y="199" width="135" height="20" rx="2" fill="#00456B"/>
+<text x="331" y="213" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">313</text>
+<text x="180" y="243" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Lisbon</text>
+<rect x="190" y="229" width="126" height="20" rx="2" fill="#00456B"/>
+<text x="322" y="243" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">290</text>
+<text x="180" y="273" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Tucson</text>
+<rect x="190" y="259" width="123" height="20" rx="2" fill="#00456B"/>
+<text x="319" y="273" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">285</text>
+<text x="180" y="303" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Buenos Aires</text>
+<rect x="190" y="289" width="102" height="20" rx="2" fill="#00456B"/>
+<text x="298" y="303" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">236</text>
+<text x="180" y="333" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Mexico City</text>
+<rect x="190" y="319" width="79" height="20" rx="2" fill="#00456B"/>
+<text x="275" y="333" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">183</text>
+<text x="180" y="363" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Barcelona</text>
+<rect x="190" y="349" width="55" height="20" rx="2" fill="#00456B"/>
+<text x="251" y="363" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">127</text>
+<text x="180" y="393" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Vienna</text>
+<rect x="190" y="379" width="11" height="20" rx="2" fill="#00456B"/>
+<text x="207" y="393" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">26</text>
+<text x="180" y="423" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Brussels</text>
+<rect x="190" y="409" width="7" height="20" rx="2" fill="#00456B"/>
+<text x="203" y="423" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">17</text>
+<text x="180" y="453" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Mobile, Alabama</text>
+<rect x="190" y="439" width="4" height="20" rx="2" fill="#00456B"/>
+<text x="200" y="453" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">10</text>
+<text x="180" y="483" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Las Vegas</text>
+<rect x="190" y="469" width="2" height="20" rx="2" fill="#00456B"/>
+<text x="198" y="483" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">5</text>
+<line x1="20" x2="620" y1="506" y2="506" stroke="#DDD7CC"/>
+<text x="20" y="524" font-family="Inter,Arial,sans-serif" font-size="12" fill="#625E56">Source: NomadSwipe · nomadswipe.com/data/charts/ · CC BY 4.0</text>
+</svg>
