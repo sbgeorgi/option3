@@ -83,8 +83,8 @@ test("app routes android/ios/other with relative Location for site targets", asy
   assert.equal(r.res.headers.get("location"), PLAY_TOP);
   assert.equal(r.sent[0].body.p_what, "top");
   r = await run("/go/app/mid/x-y", { ua: IPHONE });
-  assert.equal(r.res.headers.get("location"), "/iphone.html?src=x-y");
-  assert.deepEqual(r.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "wl-mid", p_device: "ios" }]);
+  assert.equal(r.res.headers.get("location"), APPSTORE);  // iPhone launch (c6bed0c): straight to the App Store
+  assert.deepEqual(r.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "as-mid", p_device: "ios" }]);
   r = await run("/go/app/top/x-y", { ua: MAC });
   assert.equal(r.res.headers.get("location"), "/get?s=x-y");
   assert.deepEqual(r.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "get-top", p_device: "mac" }]);

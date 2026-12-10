@@ -32,7 +32,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cap{margin:8px 0 0;font-weight:600}
 .act{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(10px,2vh,18px)}
 .pad{display:inline-block;line-height:0}
-.pad img{height:64px;width:auto;display:block}
+.pad img{height:56px;width:auto;display:block}
 .act span{font-weight:600}
 .mail{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 footer{background:var(--ground-lo);padding:6px 20px}
@@ -40,7 +40,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(16px,4
 footer a{color:var(--paper);display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 footer a:hover{text-decoration:underline}
 footer a:focus-visible{outline-color:var(--paper)}
-@media (max-width:640px){.row{flex-direction:column;align-items:flex-start;gap:12px}.qr{text-align:left}.tile{margin:0}.pad img{height:56px}}
+@media (max-width:640px){.row{flex-direction:column;align-items:flex-start;gap:12px}.qr{text-align:left}.tile{margin:0}}
 @media (max-width:640px) and (max-height:720px){.qr{display:none}}
 @media (max-height:700px) and (min-width:641px){h1{font-size:clamp(36px,8vh,60px)}}
 </style>
@@ -67,8 +67,9 @@ footer a:focus-visible{outline-color:var(--paper)}
       </div>
       <div>
         <div class="act">
-          <a class="pad" data-play href="/go/play/get/pt"><img src="/static/ns/play-badge.png" width="215" height="64" alt="Disponível no Google Play"></a>
-          <span>Abre o Google Play</span>
+          <a class="pad" data-play href="/go/play/get/pt"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Disponível no Google Play"></a>
+          <a class="pad as" href="/go/ios/get/pt" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Baixar na App Store"></a>
+          <span>Abre o Google Play ou a App Store</span>
         </div>
         <p>Conectado ao Google? O Google Play pode instalar o app no seu celular Android direto deste computador.</p>
         <a class="mail" data-handoff href="mailto:?subject=NomadSwipe%20no%20meu%20celular&amp;body=Abra%20isto%20no%20seu%20celular%20Android%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Enviar o link para o meu e-mail</a>
@@ -77,13 +78,18 @@ footer a:focus-visible{outline-color:var(--paper)}
   </section>
   <section class="panel" id="android">
     <h1>Abrindo o Google Play.</h1>
-    <a class="pad" data-play href="/go/play/get/pt"><img src="/static/ns/play-badge.png" width="215" height="64" alt="Disponível no Google Play"></a>
+    <div class="act">
+      <a class="pad" data-play href="/go/play/get/pt"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Disponível no Google Play"></a>
+      <a class="pad as" href="/go/ios/get/pt" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Baixar na App Store"></a>
+    </div>
   </section>
   <section class="panel" id="iphone">
-    <h1>O iPhone chega em breve.</h1>
-    <p>O NomadSwipe j&aacute; est&aacute; dispon&iacute;vel no Android.</p>
-    <p><a class="mail" href="/iphone.html?src=get">Avise-me por e-mail quando sair</a></p>
-    <p>Tem tamb&eacute;m um celular Android? Abra nomadswipe.com/get nele.</p>
+    <h1>Baixe o NomadSwipe<br>no seu iPhone.</h1>
+    <p>O NomadSwipe est&aacute; na App Store para iPhone e no Google Play para Android.</p>
+    <div class="act">
+      <a class="pad as" href="/go/ios/get/pt" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Baixar na App Store"></a>
+      <a class="pad" data-play href="/go/play/get/pt"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Disponível no Google Play"></a>
+    </div>
   </section>
 </main>
 <footer>
