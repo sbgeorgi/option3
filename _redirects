@@ -15,6 +15,11 @@
 /t/*  hl=pt  /pt/t/index.html  200
 /t/*  hl=es  /es/t/index.html  200
 /t/*  hl=en  /t/index.html  200
+# app links carry utm (and join) too; Netlify matches a query rule only when the URL has exactly its keys
+/t/*  hl=pt  utm_source=:s  utm_medium=:m  utm_campaign=:c  /pt/t/index.html  200
+/t/*  hl=es  utm_source=:s  utm_medium=:m  utm_campaign=:c  /es/t/index.html  200
+/t/*  join=:j  hl=pt  utm_source=:s  utm_medium=:m  utm_campaign=:c  /pt/t/index.html  200
+/t/*  join=:j  hl=es  utm_source=:s  utm_medium=:m  utm_campaign=:c  /es/t/index.html  200
 /t/*  /pt/t/index.html  200  Language=pt
 /t/*  /es/t/index.html  200  Language=es
 /t/*  /t/index.html  200
