@@ -33,6 +33,11 @@
   try { var pt = +localStorage.getItem(PM) || 0; if (android && pt && Date.now() - pt < 12096e5) { de.classList.add("ns-played"); [].forEach.call(q('a.get[href^="/go/app/"],a.ns-mid__go'), function (a) { a.textContent = T("Open NomadSwipe"); }); } } catch (e) {}
   // B140eb8 hop-loss: the sticky header pill is the one placement every Android phone sees on the first screen (6 of 9 taps); name the store on it so it reads as the Play install, not a generic ask. English pages only.
   if (android && /Mobile/.test(ua) && !TR["Open NomadSwipe"] && !de.classList.contains("ns-played")) [].forEach.call(q('header.top a.get[href^="/go/app/"]'), function (a) { a.textContent = "Get it on Google Play"; });
+  // iPhone hand-off: the App Store passes nothing, so the tap itself copies the city for the app's first-open paste button (user gesture, no IP/UA matching).
+  // shortcut: the city is data-city on this script tag or "<city>-N-day-itinerary" in the slug; other pages copy nothing. Upgrade by adding data-city when more page types name a city.
+  function cityToken() { var c = (sc && sc.getAttribute("data-city")) || ((/^([a-z0-9]+(?:-[a-z0-9]+)*?)-\d+-days?-itinerary$/.exec(slug) || [])[1]); return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c || "") ? "nomadswipe:city=" + c : ""; }
+  function copyCity() { var t = cityToken(); if (t && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(function () {}); }
+  window.NS.cityToken = cityToken;
   d.addEventListener("click", function (e) {
     var cp = e.target.closest && e.target.closest("[data-copy]");
     if (cp) {
@@ -50,6 +55,7 @@
     var h = a.getAttribute("href"), g = /^\/go\/(play|app|ios)\/([a-z0-9]+)\/([a-z0-9-]+)/.exec(h);
     if (g) {
       if (g[1] === "play" || (g[1] === "app" && android)) { if (android) played(); return ev("play_click", { placement: g[2], campaign: g[3], repeat: de.classList.contains("ns-played") ? 1 : 0 }); }
+      if (g[1] === "ios" || (g[1] === "app" && ios)) copyCity();
       return ev("handoff_click", { method: (g[1] === "ios" || ios ? "as-" : "get-") + g[2] });
     }
     if (h.charAt(0) === "/") return;
