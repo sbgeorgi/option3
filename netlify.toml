@@ -17,3 +17,11 @@
   for = "/data/*.json"
   [headers.values]
     Access-Control-Allow-Origin = "*"
+
+# app feature flags (Bf010a7): data only, fetched once at app launch
+[[headers]]
+  for = "/config/app.json"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
+    Access-Control-Allow-Origin = "*"
+    Content-Type = "application/json; charset=utf-8"
