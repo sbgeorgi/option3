@@ -2,6 +2,18 @@
 // email to the address the submitter typed: a thank-you with the city deck link and the venue's own install (QR) link.
 // Needs env RESEND_API_KEY and RESEND_FROM (a sender on a domain verified in Resend; none is verified for nomadswipe.com
 // as of 2026-12-11). Either missing: log and return 200 without sending. Never cc/bcc, never a list.
+//
+// Fields read from the Netlify payload (payload.form_name, payload.data.*):
+//   form_name    "add-place" or "claim-place"; any other form is ignored
+//   email        recipient on add-place
+//   business_email  recipient on claim-place
+//   place_name   venue name (max 120 chars)
+//   city         venue city (max 60 chars)
+//   referrer     page the form was sent from; Netlify records it
+//   bot-field    honeypot; any value means no email
+// shortcut: field names assumed until the add-place/claim-place forms land; match them then (no form markup on main
+// has business_email or referrer yet).
+// Slug = slugify(place + " " + city), the same value tools/venue_card.py --slug must use for the venue QR link.
 const VENUE_FORMS = { "add-place": "email", "claim-place": "business_email" }; // form name -> its email field
 const EMAIL = /^[^\s@<>"',;]{1,64}@[^\s@<>"',;]{1,255}$/;
 const SITE = "https://nomadswipe.com";
@@ -9,21 +21,22 @@ const str = (v, n = 120) => (typeof v === "string" ? v.replace(/[\r\n\t]+/g, " "
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const slug = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 
-// The deck page is the city guide the form was sent from (Netlify records its address as data.referrer); else the site home.
-function deckUrl(referrer) {
+// The city guide page the form was sent from (Netlify records its address as data.referrer), else "".
+// shortcut: any on-site page other than home and the thanks pages counts as a city guide, tighten when the guide URLs are fixed.
+function guideUrl(referrer) {
   try {
     const u = new URL(referrer);
-    if (u.origin === SITE && u.pathname !== "/thanks-add-place.html" && u.pathname !== "/thanks-claim-place.html") return SITE + u.pathname;
+    if (u.origin === SITE && !["/", "/index.html", "/thanks-add-place.html", "/thanks-claim-place.html"].includes(u.pathname)) return SITE + u.pathname;
   } catch {}
-  return SITE + "/";
+  return "";
 }
 
 exports.handler = async (event) => {
   const ok = { statusCode: 200, body: "" };
   try {
     const p = JSON.parse(event.body || "{}").payload || {};
+    if (!Object.hasOwn(VENUE_FORMS, p.form_name)) return ok;
     const field = VENUE_FORMS[p.form_name];
-    if (!field) return ok;
     const d = p.data || {};
     if (str(d["bot-field"])) return ok;
     const to = str(d[field], 254);
@@ -31,27 +44,28 @@ exports.handler = async (event) => {
     const key = process.env.RESEND_API_KEY, from = process.env.RESEND_FROM;
     if (!key || !from) { console.log("submission-created: RESEND_API_KEY or RESEND_FROM not set, no email sent"); return ok; }
 
-    const place = str(d.place_name) || "your place", city = str(d.city, 60) || "your city";
-    const deck = deckUrl(d.referrer);
-    const id = slug(`${place} ${city}`);
+    const place = str(d.place_name), city = str(d.city, 60), named = !!(place && city);
+    const guide = guideUrl(d.referrer);
+    const link = guide ? `The ${city || "city"} deck: ${guide}` : `NomadSwipe: ${SITE}/`;
+    const id = named ? slug(`${place} ${city}`) : "";
     const qr = id.length >= 3 ? `${SITE}/go/play/venue/${id}` : "";
-    const lines = [
-      `Hi,`,
-      `Thanks for sending ${place} (${city}) to NomadSwipe. We review each request by hand and will write again if we need anything.`,
-      `The ${city} deck: ${deck}`,
-    ];
-    if (qr) lines.push(`Your own install link, for a QR code on a table card or a menu: ${qr}\nInstalls through it are counted for ${place}. The printable A6 card with this QR is made on request: reply to this email.`);
-    lines.push(`If this was not you, ignore this email: nothing is published and your address is not added to any list.`, `NomadSwipe`);
-    const html = `<p>Hi,</p><p>Thanks for sending ${esc(place)} (${esc(city)}) to NomadSwipe. We review each request by hand and will write again if we need anything.</p>`
-      + `<p>The ${esc(city)} deck: <a href="${esc(deck)}">${esc(deck)}</a></p>`
-      + (qr ? `<p>Your own install link, for a QR code on a table card or a menu: <a href="${esc(qr)}">${esc(qr)}</a><br>Installs through it are counted for ${esc(place)}. The printable A6 card with this QR is made on request: reply to this email.</p>` : "")
-      + `<p>If this was not you, ignore this email: nothing is published and your address is not added to any list.</p><p>NomadSwipe</p>`;
+    const thanks = named ? `Thanks for sending ${place} (${city}) to NomadSwipe.` : "Thanks for your request on NomadSwipe.";
+    const qrText = "Your own install link, for a QR code on a table card or a menu: ";
+    const qrNote = "The link opens NomadSwipe on Google Play. The printable A6 card with this QR is made on request: reply to this email.";
+    const foot = "This is a one-time reply to your request.";
+    const lines = [`Hi,`, thanks, link];
+    if (qr) lines.push(`${qrText}${qr}\n${qrNote}`);
+    lines.push(foot, `NomadSwipe`);
+    const linkHtml = guide ? `The ${esc(city || "city")} deck: <a href="${esc(guide)}">${esc(guide)}</a>` : `NomadSwipe: <a href="${SITE}/">${SITE}/</a>`;
+    const html = `<p>Hi,</p><p>${esc(thanks)}</p><p>${linkHtml}</p>`
+      + (qr ? `<p>${qrText}<a href="${esc(qr)}">${esc(qr)}</a><br>${qrNote}</p>` : "")
+      + `<p>${foot}</p><p>NomadSwipe</p>`;
 
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       signal: AbortSignal.timeout(8000),
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [to], subject: `Your ${city} request for ${place} on NomadSwipe`, text: lines.join("\n\n"), html }),
+      body: JSON.stringify({ from, to: [to], subject: named ? `Your ${city} request for ${place} on NomadSwipe` : "Thanks for your request on NomadSwipe", text: lines.join("\n\n"), html }),
     });
     if (!r.ok) console.log("submission-created: Resend answered", r.status);
   } catch (e) { console.log("submission-created: failed", e && e.message); }

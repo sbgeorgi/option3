@@ -40,11 +40,36 @@ test("claim-place uses business_email", async () => {
 
 test("foreign referrer falls back to the site home", async () => {
   const { calls } = await run(ev("add-place", { ...VENUE, referrer: "https://evil.example/x" }));
-  assert.match(calls[0].body.text, /The Lisbon deck: https:\/\/nomadswipe\.com\/\n/);
+  const t = calls[0].body.text;
+  assert.match(t, /NomadSwipe: https:\/\/nomadswipe\.com\/\n/);
+  assert.ok(!/deck/.test(t));
 });
 
 test("other form names send nothing", async () => {
   assert.equal((await run(ev("contact", VENUE))).calls.length, 0);
+});
+
+test("inherited object keys as form_name send nothing", async () => {
+  for (const name of ["__proto__", "constructor", "hasOwnProperty"])
+    assert.equal((await run(ev(name, { ...VENUE, [String({}[name])]: "owner@example.com" }))).calls.length, 0, name); // key the old lookup would read
+});
+
+test("missing place or city: no fallbacks, no QR block, neutral wording", async () => {
+  for (const miss of [{ place_name: "" }, { city: "" }, { place_name: "  ", city: "" }]) {
+    const { calls } = await run(ev("add-place", { ...VENUE, ...miss }));
+    const { subject, text, html } = calls[0].body;
+    assert.equal(subject, "Thanks for your request on NomadSwipe");
+    assert.match(text, /Thanks for your request on NomadSwipe\./);
+    for (const s of [subject, text, html]) assert.ok(!/your place|your city|\/venue\//i.test(s), s);
+  }
+});
+
+test("copy says deck only for a guide page, makes no unsourced claims, one-time footer", async () => {
+  const { text } = (await run(ev("add-place", VENUE))).calls[0].body;
+  assert.match(text, /The Lisbon deck: https:\/\/nomadswipe\.com\/alternatives\//);
+  assert.match(text, /The link opens NomadSwipe on Google Play\./);
+  assert.match(text, /This is a one-time reply to your request\./);
+  assert.ok(!/by hand|counted|any list/.test(text));
 });
 
 test("missing, bad or multi-address emails send nothing", async () => {
