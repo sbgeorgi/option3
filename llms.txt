@@ -79,6 +79,7 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Jet lag planner](https://nomadswipe.com/jet-lag.html): 3-day bedtime shift before a flight between two cities, daylight timing on arrival, daylight saving aware
 - [Public holidays during your trip](https://nomadswipe.com/holidays.html): pick a country and trip dates and see the public holidays that fall on them, with a note that banks, offices and some shops may close; dates from Nager.Date
 - [183-day tax residency counter](https://nomadswipe.com/day-count.html): unique days in one country per calendar year or rolling 365 days, days left and the date you reach 183; not tax advice
+- [Packing list by city and month](https://nomadswipe.com/packing-list.html): checklist sized to trip length, weather items from three years of Open-Meteo daily data
 - [Las Vegas in 2 Days: Stops by Opening Days](https://nomadswipe.com/alternatives/las-vegas-2-day-itinerary.html): two-day Las Vegas (Nevada) plan of 17 stops from the NomadSwipe app data, checked against opening hours on all seven weekdays
 - [Chicago in 2 Days: Stops Matched to Opening Days](https://nomadswipe.com/alternatives/chicago-2-day-itinerary.html): two-day Chicago plan of 16 places from the NomadSwipe app data, matched to the weekdays each is open
 - [Buenos Aires in 2 Days: Stops Matched to Opening Days](https://nomadswipe.com/alternatives/buenos-aires-2-day-itinerary.html): two-day Buenos Aires plan of 16 places from the NomadSwipe app data, matched to the weekdays each is open
