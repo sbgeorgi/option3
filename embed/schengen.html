@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schengen 90/180-Day Calculator (embed) | NomadSwipe</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://nomadswipe.com/schengen-calculator.html">
+<style>
+body{margin:0;padding:12px;font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;color:#10222e;background:#fff}
+h1{font-size:18px;margin:0 0 8px}
+.trip{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-block:8px}
+label{display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:600}
+.trip label{flex:1 1 130px}
+input[type=date]{min-height:40px;padding:6px 8px;border:1px solid #10222e;border-radius:2px;font:inherit}
+button{min-height:40px;padding:6px 12px;border:1px solid #00456B;border-radius:2px;background:#fff;color:#00456B;font:inherit;cursor:pointer}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #10222e;outline-offset:2px}
+.err{color:#9b1c1c}.ok{color:#0b6b2f}.meta{color:#4a5b66}
+.pow{margin:12px 0 0;font-size:13px}.pow a{color:#00456B}
+</style>
+</head>
+<body>
+<h1>Schengen 90/180-Day Calculator</h1>
+<div id="trips"></div>
+<p><button type="button" id="add-trip">Add trip</button></p>
+<p><label>Check as of <input type="date" id="asof"></label></p>
+<div id="result" aria-live="polite"></div>
+<p class="pow"><a href="https://nomadswipe.com/schengen-calculator.html?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">Powered by NomadSwipe</a>. Planning aid, not legal advice.</p>
+<script src="/schengen-calculator.js" defer></script>
+</body>
+</html>
