@@ -25,3 +25,9 @@
     Cache-Control = "public, max-age=300"
     Access-Control-Allow-Origin = "*"
     Content-Type = "application/json; charset=utf-8"
+
+# iOS universal links (Bea24d2): extensionless file must be served as JSON, no redirect
+[[headers]]
+  for = "/.well-known/apple-app-site-association"
+  [headers.values]
+    Content-Type = "application/json"
