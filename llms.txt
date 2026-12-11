@@ -175,3 +175,24 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Pocket Earth Alternative for Android: 7 Apps (2026)](https://nomadswipe.com/alternatives/pocket-earth-alternatives.html): Pocket Earth alternative for Android, read 13 Dec 2026: Organic Maps, OsmAnd, Maps.me, Gaia GPS and Komoot compared, plus where NomadSwipe fits.
 - [Is Sygic Maps free? Free tier vs Premium+, Dec 2026](https://nomadswipe.com/alternatives/is-sygic-maps-free.html): Is Sygic Maps free? Yes to download, 0 €. Voice navigation needs Premium+: 11.99 € for 3 months or 15.99 € a year. Read 13 Dec 2026.
 - [Best App for Vacation Itinerary: 7 Compared (Dec 2026)](https://nomadswipe.com/alternatives/best-app-for-vacation-itinerary.html): Best app for a vacation itinerary: Wanderlog, NomadSwipe, Google Maps, Stippl, Tripomatic, TripIt and Tripsy, compared from pages read 13 Dec 2026.
+
+## City place lists
+- [Rome](https://nomadswipe.com/cities/rome.md): 1579 places in the deck, top 10 as Markdown
+- [Osaka](https://nomadswipe.com/cities/osaka.md): 615 places in the deck, top 10 as Markdown
+- [Bologna](https://nomadswipe.com/cities/bologna.md): 544 places in the deck, top 10 as Markdown
+- [Athens](https://nomadswipe.com/cities/athens.md): 531 places in the deck, top 10 as Markdown
+- [Chicago](https://nomadswipe.com/cities/chicago.md): 504 places in the deck, top 10 as Markdown
+- [Cape Town](https://nomadswipe.com/cities/cape-town.md): 324 places in the deck, top 10 as Markdown
+- [New York City](https://nomadswipe.com/cities/new-york-city.md): 320 places in the deck, top 10 as Markdown
+- [Mumbai](https://nomadswipe.com/cities/mumbai.md): 319 places in the deck, top 10 as Markdown
+- [Tokyo](https://nomadswipe.com/cities/tokyo.md): 310 places in the deck, top 10 as Markdown
+- [Naples](https://nomadswipe.com/cities/naples.md): 305 places in the deck, top 10 as Markdown
+- [Lisbon](https://nomadswipe.com/cities/lisbon.md): 285 places in the deck, top 10 as Markdown
+- [Turin](https://nomadswipe.com/cities/turin.md): 248 places in the deck, top 10 as Markdown
+- [Mexico City](https://nomadswipe.com/cities/mexico-city.md): 184 places in the deck, top 10 as Markdown
+- [Florianópolis](https://nomadswipe.com/cities/florianopolis.md): 166 places in the deck, top 10 as Markdown
+- [San Francisco](https://nomadswipe.com/cities/san-francisco.md): 161 places in the deck, top 10 as Markdown
+- [Rio de Janeiro](https://nomadswipe.com/cities/rio-de-janeiro.md): 154 places in the deck, top 10 as Markdown
+- [Sydney](https://nomadswipe.com/cities/sydney.md): 138 places in the deck, top 10 as Markdown
+- [Barcelona](https://nomadswipe.com/cities/barcelona.md): 136 places in the deck, top 10 as Markdown
+- [Buenos Aires](https://nomadswipe.com/cities/buenos-aires.md): 76 places in the deck, top 10 as Markdown
