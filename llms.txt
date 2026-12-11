@@ -7,6 +7,7 @@ Get the app on the App Store: https://apps.apple.com/app/id6825559595?ct=llms-tx
 Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=utm_source%3Dllms-txt%26utm_medium%3Dgeo%26utm_campaign%3Dllms
 
 ## Pages
+- [Full text](https://nomadswipe.com/llms-full.txt): every sitemap page as Markdown in one file, plus the Google Play link.
 - [Home](https://nomadswipe.com/): what the app does on one screen, with a swipe demo you can try and the Google Play link
 - [Travel itinerary template](https://nomadswipe.com/itinerary-template.html): free printable day-by-day template with copy-as-text and a Markdown download, no sign-up
 - [Travel Planning Statistics 2026: 25 Sourced Figures](https://nomadswipe.com/data/travel-planning-statistics.html): 25 travel planning statistics from Google, Booking.com, Expedia, UN Tourism, Eurostat and more, each with its year and source link, plus our own app data.
