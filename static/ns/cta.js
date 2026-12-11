@@ -60,6 +60,18 @@
     ai.querySelector("button").addEventListener("click", function () { ai.remove(); });
     d.body.appendChild(ai);
   }
+  // Android phones: fixed bottom Play bar (fixed, so no layout shift), counted as placement "bar" via /go/; dismissal lasts the session; the AI strip wins when both apply
+  var barOff = false; try { barOff = sessionStorage.getItem("ns-bar-off") === "1"; } catch (e) {}
+  if (android && /Mobile/.test(ua) && !d.querySelector(".ns-ai") && !barOff && /^[a-z0-9-]{1,80}$/.test(slug) && slug !== "home" && slug !== "iphone") {
+    var bar = d.createElement("div");
+    bar.className = "ns-bar";
+    bar.innerHTML = '<a class="ns-bar__go" href="/go/play/bar/' + slug + '" rel="nofollow"><b>Free on Google Play</b><span>Swipe this into a trip plan</span><i>Get</i></a><button type="button" aria-label="Close">&times;</button>';
+    bar.querySelector("button").addEventListener("click", function () { bar.remove(); d.body.style.paddingBottom = pb; try { sessionStorage.setItem("ns-bar-off", "1"); } catch (e) {} });
+    var st = d.createElement("style"); st.textContent = ".ns-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:4px;padding:8px 4px calc(8px + env(safe-area-inset-bottom)) 12px;background:#20201E;color:#fff;font:600 15px/1.25 Inter,system-ui,sans-serif;box-shadow:0 -2px 12px rgb(0 0 0/.25)}.ns-bar__go{flex:1;min-height:48px;display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;color:#fff;text-decoration:none}.ns-bar__go b,.ns-bar__go span{grid-column:1}.ns-bar__go span{font-weight:400;font-size:13px;opacity:.85}.ns-bar__go i{grid-column:2;grid-row:1/3;font-style:normal;background:#fff;color:#20201E;border-radius:999px;padding:0 18px;min-height:44px;display:flex;align-items:center}.ns-bar button{min-width:44px;min-height:44px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}"; d.head.appendChild(st); // styles live here, not in cta.css: that file is inlined into every page by conversion_fix.py
+    var pb = d.body.style.paddingBottom;
+    d.body.appendChild(bar);
+    d.body.style.paddingBottom = "calc(" + (pb || "0px") + " + 72px + env(safe-area-inset-bottom))"; // keeps the page end clear of the bar
+  }
   // iPhone notify form: /iphone.html?src=<page> tells the list where the reader came from; the fetch answer fills the status line
   var SRC = /^[a-z0-9-]{1,80}$/, MSG = {
     ok: "You are on the list. One email on launch day.", left: "Your address is removed.", invalid: "That address does not look right.",
