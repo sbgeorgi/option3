@@ -8,6 +8,7 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 
 ## Pages
 - [Home](https://nomadswipe.com/): what the app does on one screen, with a swipe demo you can try and the Google Play link
+- [MCP server](https://nomadswipe.com/mcp-docs.html): free read-only MCP endpoint at https://nomadswipe.com/mcp to search NomadSwipe city place cards from Claude, ChatGPT or Cursor
 - [Travel itinerary template](https://nomadswipe.com/itinerary-template.html): free printable day-by-day template with copy-as-text and a Markdown download, no sign-up
 - [Travel Planning Statistics 2026: 25 Sourced Figures](https://nomadswipe.com/data/travel-planning-statistics.html): 25 travel planning statistics from Google, Booking.com, Expedia, UN Tourism, Eurostat and more, each with its year and source link, plus our own app data.
 - [Alternatives hub](https://nomadswipe.com/alternatives/): honest comparisons with other trip planners
