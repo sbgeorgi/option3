@@ -76,6 +76,7 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Swipe Travel Apps for Places to Visit in a City, Compared](https://nomadswipe.com/alternatives/swipe-travel-apps.html): swipe apps for restaurants and things to do in a city compared: NomadSwipe (Android), Swipe to Discover, Tabical, stuff2do and Honua
 - [Schengen 90/180-day calculator](https://nomadswipe.com/schengen-calculator.html): counts Schengen stay days in any 180-day window; planning aid, not legal advice
 - [Travel currency converter](https://nomadswipe.com/currency.html): daily European Central Bank rates for 31 currencies, travel-city presets and a per-day budget for a trip
+- [Jet lag planner](https://nomadswipe.com/jet-lag.html): 3-day bedtime shift before a flight between two cities, daylight timing on arrival, daylight saving aware
 - [Las Vegas in 2 Days: Stops by Opening Days](https://nomadswipe.com/alternatives/las-vegas-2-day-itinerary.html): two-day Las Vegas (Nevada) plan of 17 stops from the NomadSwipe app data, checked against opening hours on all seven weekdays
 - [Chicago in 2 Days: Stops Matched to Opening Days](https://nomadswipe.com/alternatives/chicago-2-day-itinerary.html): two-day Chicago plan of 16 places from the NomadSwipe app data, matched to the weekdays each is open
 - [Buenos Aires in 2 Days: Stops Matched to Opening Days](https://nomadswipe.com/alternatives/buenos-aires-2-day-itinerary.html): two-day Buenos Aires plan of 16 places from the NomadSwipe app data, matched to the weekdays each is open
