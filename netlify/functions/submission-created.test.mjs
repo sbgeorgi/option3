@@ -1,0 +1,77 @@
+// node --test netlify/functions/submission-created.test.mjs
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const { handler } = createRequire(import.meta.url)("./submission-created.js");
+
+const ev = (form_name, data) => ({ body: JSON.stringify({ payload: { form_name, data } }) });
+const VENUE = { place_name: "Cafe <Sol>", city: "Lisbon", email: "owner@example.com", referrer: "https://nomadswipe.com/alternatives/lisbon-2-day-itinerary.html" };
+
+// Runs the handler with a stubbed fetch and env; returns the result and the Resend calls made.
+async function run(event, env = { RESEND_API_KEY: "k", RESEND_FROM: "NomadSwipe <hello@example.org>" }) {
+  const realFetch = globalThis.fetch, saved = { ...process.env }, calls = [];
+  delete process.env.RESEND_API_KEY; delete process.env.RESEND_FROM; Object.assign(process.env, env);
+  globalThis.fetch = async (url, opts) => { calls.push({ url: String(url), opts, body: JSON.parse(opts.body) }); return { ok: true, status: 200 }; };
+  const log = console.log; console.log = () => {};
+  try { return { res: await handler(event), calls }; }
+  finally { globalThis.fetch = realFetch; console.log = log; process.env = saved; }
+}
+
+test("add-place with a valid email sends one mail to that address only", async () => {
+  const { res, calls } = await run(ev("add-place", VENUE));
+  assert.equal(res.statusCode, 200);
+  assert.equal(calls.length, 1);
+  const c = calls[0];
+  assert.equal(c.url, "https://api.resend.com/emails");
+  assert.equal(c.opts.headers.Authorization, "Bearer k");
+  assert.deepEqual(c.body.to, ["owner@example.com"]);
+  assert.ok(!("cc" in c.body) && !("bcc" in c.body));
+  assert.equal(c.body.from, "NomadSwipe <hello@example.org>");
+  assert.match(c.body.subject, /Lisbon/);
+  assert.match(c.body.text, /https:\/\/nomadswipe\.com\/alternatives\/lisbon-2-day-itinerary\.html/);
+  assert.match(c.body.text, /https:\/\/nomadswipe\.com\/go\/play\/venue\/cafe-sol-lisbon/);
+  assert.ok(c.body.html.includes("Cafe &lt;Sol&gt;") && !c.body.html.includes("<Sol>"));
+});
+
+test("claim-place uses business_email", async () => {
+  const { calls } = await run(ev("claim-place", { place_name: "Hostel X", city: "Amsterdam", business_email: "b@example.com", email: "wrong@example.com" }));
+  assert.deepEqual(calls[0].body.to, ["b@example.com"]);
+});
+
+test("foreign referrer falls back to the site home", async () => {
+  const { calls } = await run(ev("add-place", { ...VENUE, referrer: "https://evil.example/x" }));
+  assert.match(calls[0].body.text, /The Lisbon deck: https:\/\/nomadswipe\.com\/\n/);
+});
+
+test("other form names send nothing", async () => {
+  assert.equal((await run(ev("contact", VENUE))).calls.length, 0);
+});
+
+test("missing, bad or multi-address emails send nothing", async () => {
+  for (const email of ["", "nope", "a@b.com, c@d.com", "a b@c.com", "x@y.com\nBcc: z@y.com"])
+    assert.equal((await run(ev("add-place", { ...VENUE, email }))).calls.length, 0, email);
+  const { email, ...noEmail } = VENUE;
+  assert.equal((await run(ev("add-place", noEmail))).calls.length, 0);
+});
+
+test("filled honeypot sends nothing", async () => {
+  assert.equal((await run(ev("add-place", { ...VENUE, "bot-field": "x" }))).calls.length, 0);
+});
+
+test("no key or no sender: 200 and no call", async () => {
+  for (const env of [{}, { RESEND_API_KEY: "k" }, { RESEND_FROM: "a@b.org" }]) {
+    const { res, calls } = await run(ev("add-place", VENUE), env);
+    assert.equal(res.statusCode, 200);
+    assert.equal(calls.length, 0);
+  }
+});
+
+test("garbage body and Resend failure still answer 200", async () => {
+  assert.equal((await run({ body: "{not json" })).res.statusCode, 200);
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error("down"); };
+  process.env.RESEND_API_KEY = "k"; process.env.RESEND_FROM = "a@b.org";
+  const log = console.log; console.log = () => {};
+  try { assert.equal((await handler(ev("add-place", VENUE))).statusCode, 200); }
+  finally { globalThis.fetch = realFetch; console.log = log; delete process.env.RESEND_API_KEY; delete process.env.RESEND_FROM; }
+});
