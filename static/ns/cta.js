@@ -15,6 +15,11 @@
     navigator.serviceWorker.register("/sw.js").catch(function () {});
     window.addEventListener("beforeinstallprompt", function (e) { ev("install_prompt", { placement: "chrome" }); if (e.userChoice) e.userChoice.then(function (c) { ev("install_prompt_choice", { outcome: c.outcome }); }); });
   }
+  // iPhone hand-off: the App Store passes nothing, so the tap itself copies the city for the app's first-open paste button (user gesture, no IP/UA matching).
+  // shortcut: the city is data-city on this script tag or "<city>-N-day-itinerary" in the slug; other pages copy nothing. Upgrade by adding data-city when more page types name a city.
+  function cityToken() { var c = (sc && sc.getAttribute("data-city")) || ((/^([a-z0-9]+(?:-[a-z0-9]+)*?)-\d+-days?-itinerary$/.exec(slug) || [])[1]); return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c || "") ? "nomadswipe:city=" + c : ""; }
+  function copyCity() { var t = cityToken(); if (t && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(function () {}); }
+  window.NS.cityToken = cityToken;
   d.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href*="play.google.com"],a[href^="/go/"],[data-handoff],[data-home]');
     if (!a) return;
@@ -22,6 +27,7 @@
     if (a.getAttribute("data-handoff")) return ev("handoff_click", { method: a.getAttribute("data-handoff") });
     var h = a.getAttribute("href"), g = /^\/go\/(play|app|ios)\/([a-z0-9]+)\/([a-z0-9-]+)/.exec(h);
     if (g) {
+      if (g[1] === "ios" || (g[1] === "app" && ios)) copyCity();
       if (g[1] === "play" || (g[1] === "app" && android)) return ev("play_click", { placement: g[2], campaign: g[3] });
       return ev("handoff_click", { method: (g[1] === "ios" || ios ? "as-" : "get-") + g[2] });
     }
