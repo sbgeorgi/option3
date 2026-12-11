@@ -28,6 +28,35 @@
     return out;
   }
 
+  // Wanderlog (web compact view, one place per line under day titles): drop day titles and travel-time rows, then the generic rules.
+  // shortcut: Wanderlog's copied text format is not documented; this relies on the compact view's list shape, upgrade if a real paste differs.
+  function parseWanderlog(text, max) {
+    var keep = String(text || "").split(/\r?\n/).filter(function (raw) {
+      var s = raw.replace(/[*_`#>~|]+/g, " ").trim();
+      if (/^\W*(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?,?\s+[a-z]*\.?\s*\d{1,2}\b/i.test(s)) return false;   // "Mon, Jan 5"
+      if (/^\W*\d+(?:\.\d+)?\s*(?:min|mins|minutes|hr|hrs|hour|hours|km|mi|miles)\b[\w\s.]*$/i.test(s)) return false; // "15 min drive"
+      return true;
+    });
+    return splitLines(keep.join("\n"), max);
+  }
+
+  // TripIt: the .ics file from "Export trip to calendar" (RFC 5545). Place = LOCATION, else SUMMARY without its "Hotel:" style prefix.
+  function parseTripIt(text, max) {
+    var unfolded = String(text || "").replace(/\r?\n[ \t]/g, ""), seen = {}, out = [];
+    unfolded.split(/BEGIN:VEVENT/i).slice(1).forEach(function (ev) {
+      if (out.length >= (max || MAX_LINES)) return;
+      var get = function (prop) {
+        var m = ev.match(new RegExp("^" + prop + "(?:;[^:\\r\\n]*)?:(.*)$", "im"));
+        return m ? m[1].replace(/\\([,;\\])/g, "$1").replace(/\\n/gi, " ").trim() : "";
+      };
+      var s = get("LOCATION") || get("SUMMARY").replace(/^[^:]{1,40}:\s*/, "");
+      if (s.length < 2 || s.length > 200 || seen[s.toLowerCase()]) return;
+      seen[s.toLowerCase()] = 1;
+      out.push(s);
+    });
+    return out;
+  }
+
   // Open-Meteo knows towns and big sights, not every venue: if the full line finds nothing, retry the last comma part (usually the city).
   function queriesFor(line) {
     var parts = line.split(",").map(function (p) { return p.trim(); }).filter(Boolean);
@@ -60,7 +89,7 @@
     })).join("\r\n") + "\r\n";
   }
 
-  var api = { splitLines: splitLines, queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, MAX_LINES: MAX_LINES };
+  var api = { splitLines: splitLines, parseWanderlog: parseWanderlog, parseTripIt: parseTripIt, queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, MAX_LINES: MAX_LINES };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var $ = function (id) { return document.getElementById(id); };
@@ -98,7 +127,8 @@
 
   async function run() {
     var status = $("status"), list = $("results"), go = $("go");
-    var lines = splitLines($("text").value);
+    var mode = $("preset") ? $("preset").value : "list", text = $("text").value;
+    var lines = mode === "tripit" ? parseTripIt(text) : mode === "wanderlog" ? parseWanderlog(text) : splitLines(text);
     list.innerHTML = ""; found = [];
     $("exports").hidden = true;
     if (!lines.length) { status.textContent = "Paste some text with place names first."; return; }
@@ -132,6 +162,8 @@
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", function () {
       $("go").onclick = run;
+      var fmt = new URLSearchParams(location.search).get("format");
+      if ($("preset") && fmt) $("preset").value = fmt; // landing pages link here as ?format=wanderlog
       draw();
       $("kml").onclick = function () { download("itinerary.kml", "application/vnd.google-earth.kml+xml", buildKml(found)); };
       $("csv").onclick = function () { download("itinerary.csv", "text/csv", buildCsv(found)); };
