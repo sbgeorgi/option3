@@ -35,6 +35,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .pad img{height:56px;width:auto;display:block}
 .act span{font-weight:600}
 .mail{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.bm{margin-top:12px;font-size:.9em}.bm a{cursor:grab}
 footer{background:var(--ground-lo);padding:6px 20px}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(16px,4vw,36px)}
 footer a{color:var(--paper);display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
@@ -77,6 +78,9 @@ footer a:focus-visible{outline-color:var(--paper)}
         <fieldset class="ask" data-ask><legend>What would make you install?</legend><button type="button" data-a="not_sure_fit">Not sure it fits my trip</button><button type="button" data-a="offline_maps">I need offline maps</button><button type="button" data-a="language">I need pt-BR or es</button><button type="button" data-a="other">Other</button><button type="button" class="skip" data-a="skip">Skip</button><p data-thanks hidden>Thanks, noted.</p></fieldset>
         <a class="mail" data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&amp;body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a><br>
         <a class="mail" data-handoff="whatsapp" href="https://wa.me/?text=NomadSwipe%20for%20my%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Dwa" target="_blank" rel="noopener">Send it to my phone on WhatsApp</a>
+        <a class="mail" data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&amp;body=Open%20this%20on%20your%20Android%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a><br>
+        <a class="mail" data-handoff="whatsapp" href="https://wa.me/?text=NomadSwipe%20for%20my%20Android%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Dwa" target="_blank" rel="noopener">Send it to my phone on WhatsApp</a>
+        <p class="bm"><a class="mail" id="bm" data-handoff="bookmarklet" href="/add">Save to NomadSwipe</a><br>Drag this link to your bookmarks bar. On a Booking, Airbnb, Tripadvisor or Google Maps place page, click it to send that place to your phone.</p>
       </div>
     </div>
   </section>
@@ -119,6 +123,9 @@ footer a:focus-visible{outline-color:var(--paper)}
       t("install_reason",{answer:b.getAttribute("data-a"),page_slug:"get",campaign:g.s,device:g.d})});
   });
   t("get_open",{s:g.s,device:g.d});
+  var bm=document.getElementById("bm");
+  bm.href="javascript:"+encodeURIComponent("(function(){var d=document,n='',a='',t=(d.querySelector('meta[property=\"og:title\"]')||{}).content||d.title;d.querySelectorAll('script[type=\"application/ld+json\"]').forEach(function(s){try{[].concat(JSON.parse(s.textContent)).forEach(function(o){if(!o||!o.address||a)return;var x=o.address;n=n||o.name||'';a=typeof x=='string'?x:[x.streetAddress,x.addressLocality,x.addressCountry&&(x.addressCountry.name||x.addressCountry)].filter(Boolean).join(', ')})}catch(e){}});var p=t.split(/ [\\u00b7|\\u2013-] /);n=n||(/google\\./.test(location.host)&&d.querySelector('h1')||{}).textContent||p[0];if(!a&&/google\\./.test(location.host)&&p[1])a=p[1];var e=d.querySelector('[data-item-id=address]');if(!a&&e)a=(e.getAttribute('aria-label')||e.textContent).replace(/^Address: /,'');window.open('https://nomadswipe.com/add?name='+encodeURIComponent(String(n).trim().slice(0,120))+'&addr='+encodeURIComponent(String(a).trim().slice(0,200))+'&from='+encodeURIComponent(location.hostname),'_blank')})()");
+  bm.addEventListener("click",function(e){e.preventDefault();bm.textContent="Drag me to your bookmarks bar"});
 })();
 </script>
 </body>
