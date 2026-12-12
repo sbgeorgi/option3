@@ -1,0 +1,14 @@
+const fs = require("fs"), path = require("path"), assert = require("assert");
+const r = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+const e = r("embed/schengen.html");
+assert(/<script src="\/schengen-calculator\.js"/.test(e), "embed loads calculator script");
+assert(fs.existsSync(path.join(__dirname, "..", "schengen-calculator.js")));
+for (const id of ["trips", "result", "asof", "add-trip"]) assert(e.includes('id="' + id + '"'), id);
+assert(/noindex/.test(e) && e.includes('rel="canonical" href="https://nomadswipe.com/schengen-calculator.html"'));
+assert(e.includes("https://nomadswipe.com/schengen-calculator.html?utm_source=embed&amp;utm_medium=widget"));
+const m = /<textarea id="embed-code"[^>]*>([^<]*)<\/textarea>/.exec(r("schengen-calculator.html"));
+assert(m, "snippet box");
+assert(/src="https:\/\/nomadswipe\.com\/embed\/schengen\.html"/.test(m[1].replace(/&lt;/g, "<").replace(/&gt;/g, ">")));
+assert(!r("sitemap.xml").includes("/embed/"));
+assert(/for = "\/embed\/\*"[\s\S]*frame-ancestors \*/.test(r("netlify.toml")));
+console.log("schengen embed OK");
