@@ -5,7 +5,7 @@
   var PK = "com.gchertkov.SwipeNomad", q = function (s) { return d.querySelectorAll(s); };
   function ev(name, p) { p = p || {}; p.page_slug = slug; p.transport_type = "beacon"; if (typeof gtag === "function") try { gtag("event", name, p); } catch (e) {} }
   window.NS = { slug: slug, ev: ev };
-  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), android = /Android|CrOS/.test(ua);
   if (ios) de.classList.add("ns-ios"); else if (/Macintosh/.test(ua)) de.classList.add("ns-mac"); else if (android) de.classList.add("ns-android");
   // CSS cannot open a details element: iPhone and Mac readers get the notify form already open
   if (de.classList.contains("ns-ios") || de.classList.contains("ns-mac")) [].forEach.call(q("details.ns-wait"), function (w) { w.open = true; });

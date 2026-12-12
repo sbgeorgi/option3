@@ -25,6 +25,7 @@ export default async (request, context) => {
       if (dev === "ios") { loc = APPSTORE; what = "as-" + place; }  // iPhone readers never get a Play link, even on a bad path
       else if (!ok) loc = PLAY("go", "unknown");
       else if (dev === "android") { loc = PLAY(place, slug); what = place; }
+      else if (/CrOS/.test(ua)) { loc = PLAY("chromeos", slug); what = place; }  // Chromebooks run Play apps (B68c345)
       else { loc = `/get?s=${slug}`; what = "get-" + place; }
     } else if (kind === "ios") { loc = APPSTORE; what = "as-" + place; }
     else loc = "/";

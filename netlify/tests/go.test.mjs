@@ -135,4 +135,10 @@ test("android in-app browsers get an intent:// link with the https link as fallb
   assert.equal((await run("/go/app/top/x-y", { ua: MAC })).res.headers.get("location"), "/get?s=x-y");
 });
 
+test("chromebooks on /go/app get Play with utm_medium=chromeos, not the QR page", async () => {
+  const CROS = "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 Chrome/124.0 Safari/537.36";
+  const loc = (await run("/go/app/early/x-y", { ua: CROS })).res.headers.get("location");
+  assert.ok(loc.startsWith("https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=chromeos&utm_campaign=x-y"));
+});
+
 test("config", () => { assert.deepEqual(config, { path: "/go/*", onError: "bypass" }); });
