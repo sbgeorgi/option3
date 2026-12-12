@@ -60,6 +60,7 @@
     var cc = sel.value, from = $('hl-from').value, to = $('hl-to').value;
     if (!cc) { say('<p role="alert">Choose a country first.</p>'); return; }
     say('<p>Checking holidays&hellip;</p>');
+    datedLinks(from, to);
     inTrip(cc, from, to, fetchJSON, store).then(function (list) {
       var name = sel.options[sel.selectedIndex].text, span = nice(from) + ' to ' + nice(to);
       if (!list.length) { say('<h3>No public holidays in ' + esc(name) + '</h3><p>None fall between ' + esc(span) + '.</p>'); return; }
@@ -74,6 +75,13 @@
     }).catch(function (e) {
       var known = /^(Pick|The last|Keep)/.test(e.message);
       say('<p role="alert"><strong>' + (known ? esc(e.message) : 'The holidays could not be loaded.') + '</strong>' + (known ? '' : ' The data service did not answer. Check your connection and try again in a minute.') + '</p>');
+    });
+  }
+  // The store links carry the trip dates; /go/play puts them in the Play install referrer, so the app's first trip arrives dated.
+  function datedLinks(from, to) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || !/^\d{4}-\d{2}-\d{2}$/.test(to)) return;
+    document.querySelectorAll('a[href^="/go/play/"],a[href^="/go/app/"]').forEach(function (a) {
+      a.setAttribute('href', a.getAttribute('href').split('?')[0] + '?nsdates=' + from + '..' + to);
     });
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); run(); });

@@ -1,10 +1,12 @@
 // Counted store links: /go/play|app|ios/<placement>/<slug>. Always answers a 302, even on bad input or an internal error.
 import { device, isHuman, optedOut, prefetched, count, later } from "../lib/ns-count.js";
 
-const PLAY = (medium, campaign) => {
+// extra rides only in the install referrer: the app reads nsdates there to date the first trip (lib/tripShareLinks.ts, B6ec232).
+const PLAY = (medium, campaign, extra = "") => {
   const q = `utm_source=nomadswipe.com&utm_medium=${medium}&utm_campaign=${campaign}`;
-  return `https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&${q}&referrer=${encodeURIComponent(q)}`;
+  return `https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&${q}&referrer=${encodeURIComponent(q + extra)}`;
 };
+const DATES = /^\d{4}-\d{2}-\d{2}(?:\.\.\d{4}-\d{2}-\d{2})?$/;
 // Android in-app browsers (WebView "; wv)", Facebook, Instagram, Google app) often open https Play links as a web page
 // instead of the Play app; an intent:// link hands off to Play, and Chrome falls back to the https link (Be843d8).
 const IN_APP = /; wv\)|FBAN|FBAV|Instagram|GSA\/|Line\//;
@@ -16,16 +18,18 @@ export default async (request, context) => {
   let loc = PLAY("go", "fallback"), job;
   try {
     const h = request.headers, ua = h.get("user-agent") || "";
-    const [kind, place, slug, ...extra] = new URL(request.url).pathname.replace(/^\/go\/?/, "").split("/");
+    const url = new URL(request.url), dates = url.searchParams.get("nsdates") || "";
+    const [kind, place, slug, ...extra] = url.pathname.replace(/^\/go\/?/, "").split("/");
+    const ref = DATES.test(dates) ? "&nsdates=" + dates : "";
     const ok = PLACE.test(place || "") && SLUG.test(slug || "") && !extra.length;
     let what = null;
-    if (kind === "play") { loc = ok ? PLAY(place, slug) : PLAY("go", "unknown"); what = place; }
+    if (kind === "play") { loc = ok ? PLAY(place, slug, ref) : PLAY("go", "unknown"); what = place; }
     else if (kind === "app") {
       const dev = device(ua);
       if (dev === "ios") { loc = APPSTORE; what = "as-" + place; }  // iPhone readers never get a Play link, even on a bad path
       else if (!ok) loc = PLAY("go", "unknown");
-      else if (dev === "android") { loc = PLAY(place, slug); what = place; }
-      else if (/CrOS/.test(ua)) { loc = PLAY("chromeos", slug); what = place; }  // Chromebooks run Play apps (B68c345)
+      else if (dev === "android") { loc = PLAY(place, slug, ref); what = place; }
+      else if (/CrOS/.test(ua)) { loc = PLAY("chromeos", slug, ref); what = place; }  // Chromebooks run Play apps (B68c345)
       else { loc = `/get?s=${slug}`; what = "get-" + place; }
     } else if (kind === "ios") { loc = APPSTORE; what = "as-" + place; }
     else loc = "/";
