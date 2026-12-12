@@ -120,4 +120,19 @@ test("a throwing fetch, a throwing context or a malformed request still redirect
   } finally { globalThis.fetch = real; }
 });
 
+test("android in-app browsers get an intent:// link with the https link as fallback; Chrome and other devices do not", async () => {
+  const WV = "Mozilla/5.0 (Linux; Android 14; Pixel 8; wv) AppleWebKit/537.36 Version/4.0 Chrome/120 Mobile Safari/537.36";
+  const FB = ANDROID + " [FBAN/EMA;FBLC/en_US;FBAV/400.0]";
+  const want = "intent://details?" + PLAY_EARLY.split("?")[1] + "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(PLAY_EARLY) + ";end";
+  for (const ua of [WV, FB]) {
+    const { res, sent } = await run("/go/play/early/x-y", { ua });
+    assert.equal(res.headers.get("location"), want);
+    assert.equal(sent.length <= 1, true);
+  }
+  assert.equal((await run("/go/play/early/x-y", { ua: ANDROID })).res.headers.get("location"), PLAY_EARLY);
+  assert.equal((await run("/go/play/early/x-y", { ua: IPHONE + " FBAN/FBIOS" })).res.headers.get("location"), PLAY_EARLY);
+  assert.equal((await run("/go/app/top/x-y", { ua: WV })).res.headers.get("location").startsWith("intent://details?"), true);
+  assert.equal((await run("/go/app/top/x-y", { ua: MAC })).res.headers.get("location"), "/get?s=x-y");
+});
+
 test("config", () => { assert.deepEqual(config, { path: "/go/*", onError: "bypass" }); });
