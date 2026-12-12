@@ -104,6 +104,12 @@
 
   <section class="tool" aria-labelledby="t-h">
     <h2 id="t-h">Your itinerary</h2>
+    <label for="preset">Where the text comes from</label>
+    <select id="preset">
+      <option value="list">A list or a ChatGPT plan</option>
+      <option value="wanderlog">Wanderlog (day and place lines, compact view)</option>
+      <option value="tripit">TripIt (the .ics file, opened in a text editor)</option>
+    </select>
     <label for="text">Paste your itinerary (up to 40 place lines are used)
       <textarea id="text" rows="8" placeholder="Day 1&#10;- Sagrada Fam&iacute;lia&#10;- Park G&uuml;ell, Barcelona&#10;- Gothic Quarter"></textarea>
     </label>
