@@ -55,11 +55,30 @@
     return r;
   }
 
-  var api = { toNum: toNum, toIso: toIso, stayDays: stayDays, countWindow: countWindow, firstViolation: firstViolation, check: check };
+  // Share card: 1200x630 on a canvas, brand colours of the page. Only the count and the 180-day window up to the check date are drawn, never trip dates.
+  function windowStart(asOf) { return toIso(toNum(asOf) - WINDOW + 1); }
+  function drawCard(canvas, left, asOf) {
+    canvas.width = 1200; canvas.height = 630;
+    var c = canvas.getContext("2d"), serif = "Newsreader, Georgia, serif", sans = "Inter, system-ui, sans-serif";
+    c.fillStyle = "#00456B"; c.fillRect(0, 0, 1200, 630);
+    c.fillStyle = "#B82845"; c.fillRect(0, 0, 16, 630);
+    c.textBaseline = "alphabetic"; c.textAlign = "left";
+    c.fillStyle = "#F5F3EF"; c.font = "600 34px " + sans; c.fillText("SCHENGEN 90/180 DAY CALCULATOR", 80, 100);
+    c.font = "700 300px " + serif; c.fillText(String(left), 80, 400);
+    var w = c.measureText(String(left)).width;
+    c.font = "600 56px " + serif; c.fillText(left === 1 ? "day left" : "days left", 80 + w + 36, 400);
+    c.font = "400 34px " + sans; c.fillText("of 90 in the 180 days from " + windowStart(asOf) + " to " + asOf, 80, 470);
+    c.font = "600 40px " + sans; c.fillText("nomadswipe.com/schengen-calculator", 80, 560);
+    return canvas;
+  }
+
+  var api = { toNum: toNum, toIso: toIso, stayDays: stayDays, countWindow: countWindow, firstViolation: firstViolation, check: check, drawCard: drawCard };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", function () {
+      var shared = /[?&]left=(\d{1,2})(&|$)/.exec(location.search), box = document.getElementById("shared");
+      if (shared && +shared[1] <= LIMIT && box) { box.textContent = "A shared result: " + shared[1] + " of 90 days left. Add your own trips below to check yours."; box.hidden = false; }
       var list = document.getElementById("trips"), out = document.getElementById("result"), asOf = document.getElementById("asof");
       var pad = function (n) { return (n < 10 ? "0" : "") + n; }, now = new Date();
       asOf.value = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
@@ -74,6 +93,26 @@
         div.querySelector(".out").value = exit || "";
         div.querySelector(".rm").onclick = function () { div.remove(); update(); };
         list.appendChild(div);
+      }
+
+      // Native share sheet with the PNG where the browser can send files, else save the PNG and copy the link.
+      function shareCard(btn, left, date) {
+        var url = location.origin + location.pathname + "?left=" + left, text = "I have " + left + " of 90 Schengen days left.";
+        if (window.NS && NS.ev) NS.ev("share_tap", { share_kind: "schengen_card" });
+        var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("700 100px Newsreader"), document.fonts.load("600 30px Inter")]).catch(function () {}) : Promise.resolve();
+        ready.then(function () {
+          var canvas = drawCard(document.createElement("canvas"), left, date);
+          canvas.toBlob(function (blob) {
+            if (!blob) return;
+            var file = new File([blob], "schengen-days-left.png", { type: "image/png" });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: "Schengen days left", text: text, url: url }).catch(function () {}); return; }
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+            if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
+            btn.textContent = "Image saved, link copied";
+          }, "image/png");
+        });
       }
 
       function update() {
@@ -94,7 +133,9 @@
           var plan = r.violation
             ? '<p class="err">Your planned trips go over 90 days in a 180-day window on ' + r.violation + '. Shorten a trip or move its dates.</p>'
             : '<p class="ok">Your planned trips stay within 90 days in every 180-day window.</p>';
-          out.innerHTML = "<p><strong>Used in the 180 days up to " + asOf.value + ":</strong> " + r.used + " of 90</p>" + free + plan;
+          out.innerHTML = "<p><strong>Used in the 180 days up to " + asOf.value + ":</strong> " + r.used + " of 90</p>" + free + plan +
+            '<p><button type="button" class="btn sec" id="share-card">Share this result</button></p>';
+          document.getElementById("share-card").onclick = function () { shareCard(this, r.remaining, asOf.value); };
         } catch (e) {
           out.innerHTML = "";
           out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: e.message }));
