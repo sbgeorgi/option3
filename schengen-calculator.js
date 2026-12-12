@@ -120,6 +120,7 @@
             ' <a class="btn" href="' + T.href + '">' + T.cta + '</a></p>';
           out.innerHTML = T.used(asOf.value, r.used) + free + plan + ask +
             aiRow(aiSentence(r, asOf.value, location.origin + location.pathname));
+          document.dispatchEvent(new CustomEvent("schengen:result", { detail: { trips: trips, asOf: asOf.value, result: r } }));
         } catch (e) {
           out.innerHTML = "";
           out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: (T.errs || {})[e.message] || e.message }));
