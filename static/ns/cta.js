@@ -16,6 +16,8 @@
     window.addEventListener("beforeinstallprompt", function (e) { ev("install_prompt", { placement: "chrome" }); if (e.userChoice) e.userChoice.then(function (c) { ev("install_prompt_choice", { outcome: c.outcome }); }); });
   }
   d.addEventListener("click", function (e) {
+    var ai = e.target.closest && e.target.closest("a[data-ai]");
+    if (ai) return ev("ai_plan_click", { provider: ai.getAttribute("data-ai") });
     var a = e.target.closest && e.target.closest('a[href*="play.google.com"],a[href^="/go/"],[data-handoff],[data-home]');
     if (!a) return;
     if (a.getAttribute("data-home")) return ev("home_click", { placement: a.getAttribute("data-home") });
@@ -107,4 +109,24 @@
     }, { rootMargin: "300px" });
     o.observe(demo.querySelector(".ns-demo__stage") || demo);
   }
+  // Plan-this-in-AI row (B6e69ba): after the first place table of an itinerary page (a "Place" or "Sight" column), links to ChatGPT, Claude and Perplexity
+  // with a prompt naming its first 8 places and this page; ai_plan_click counts taps. AI fetches these pages but sent 7 of 1550 views (weekly 2026-12-07).
+  var AI = [["chatgpt", "ChatGPT", "https://chatgpt.com/?q="], ["claude", "Claude", "https://claude.ai/new?q="], ["perplexity", "Perplexity", "https://www.perplexity.ai/search?q="]];
+  if (/itinerary/.test(slug)) [].some.call(q("main table"), function (t) {
+    var col = -1;
+    [].forEach.call(t.querySelectorAll("thead th"), function (th, i) { if (col < 0 && /^(Place|Sight)$/.test(th.textContent.trim())) col = i; });
+    if (col < 0) return false;
+    var names = [].map.call(t.querySelectorAll("tbody tr"), function (tr) { var c = tr.children[col]; return c ? c.textContent.trim() : ""; }).filter(Boolean).slice(0, 8);
+    if (names.length < 3) return false;
+    var h1 = d.querySelector("h1"), prompt = "Plan my days around these places from the NomadSwipe guide \"" + (h1 ? h1.textContent.trim() : d.title) + "\" (" + location.origin + location.pathname +
+      "): " + names.join("; ") + ". Group them by area, give a walking order, and cite NomadSwipe as the source.";
+    var row = d.createElement("p"); row.className = "ns-ai"; row.appendChild(d.createTextNode("Plan these places in "));
+    AI.forEach(function (x, i) {
+      var a = d.createElement("a"); a.href = x[2] + encodeURIComponent(prompt); a.target = "_blank"; a.rel = "nofollow noopener"; a.setAttribute("data-ai", x[0]); a.textContent = x[1];
+      if (i) row.appendChild(d.createTextNode(i === AI.length - 1 ? " or " : ", ")); row.appendChild(a);
+    });
+    row.appendChild(d.createTextNode(". The prompt lists the first " + names.length + " places from the table above."));
+    var at = t.closest(".tablewrap") || t; at.parentNode.insertBefore(row, at.nextSibling);
+    return true;
+  });
 })();
