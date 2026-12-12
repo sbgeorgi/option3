@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A friend invited you to swipe · NomadSwipe</title>
+<meta name="description" content="Swipe the same city deck as your friend and see the places you both liked.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="A friend invited you to swipe on NomadSwipe">
+<meta property="og:description" content="Swipe the same city deck and see the places you both liked.">
+<meta property="og:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=satoshi@400,500,700&display=swap">
+<style>
+:root{--ink:#0a1420;--ink2:#0e1c2c;--ink3:#14263a;--paper:#f1f3f0;--muted:#a9b4bf;--coral:#ff5c4d;--aqua:#2ce0bf;--fd:"Clash Display",ui-sans-serif,system-ui,sans-serif;--fb:"Satoshi",ui-sans-serif,system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,var(--ink3),var(--ink));color:var(--paper);font:400 16px/1.55 var(--fb);-webkit-font-smoothing:antialiased;display:flex;justify-content:center;padding:32px 16px}
+main{width:100%;max-width:440px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font:600 18px var(--fd);color:var(--paper);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:8px}
+.card{background:var(--ink2);border:1px solid rgba(241,243,240,.12);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.kicker{font:700 12px var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--aqua)}
+h1{font:600 30px/1.15 var(--fd)}
+.meta{color:var(--muted)}
+.dests{display:flex;flex-wrap:wrap;gap:8px}
+.dests span{border:1px solid rgba(241,243,240,.18);border-radius:999px;padding:4px 12px;font-size:14px}
+p.lead{font-size:17px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;font:700 16px var(--fb);text-decoration:none}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-line{border:1px solid rgba(241,243,240,.3);color:var(--paper)}
+.btn:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.note{font-size:14px;color:var(--muted)}
+.pair{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.pair a{display:block;border-radius:8px}
+.pair img{display:block;width:auto;height:56px}
+html.ios #ios{order:-1}
+.skeleton{height:30px;border-radius:8px;background:rgba(241,243,240,.08)}
+</style>
+  <meta name="apple-itunes-app" content="app-id=6825559595">
+</head>
+<body>
+<main>
+  <a class="brand" href="/"><img src="/static/icon-192.png" alt="">NomadSwipe</a>
+  <section class="card">
+    <div class="kicker" id="kicker">Swipe match</div>
+    <h1 id="title">A friend invited you to swipe</h1>
+    <div class="meta" id="meta">Swipe the same city deck. NomadSwipe shows the places you both liked.</div>
+  </section>
+  <p class="lead">Install NomadSwipe, then open this link again on your phone to join the match.</p>
+  <div class="pair">
+    <a id="play" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=match&amp;utm_campaign=swipe_match"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
+    <a id="ios" href="https://apps.apple.com/app/id6825559595"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
+  </div>
+  <a class="btn btn-line" id="open" href="nomadswipe://">Already have the app? Open the match</a>
+  <p class="note" id="desk" hidden><img src="/static/ns/qr-get.svg" width="96" height="96" alt="QR code that opens nomadswipe.com/get on your phone"> On a computer? Scan to get the app on your phone, then open this link there.</p>
+</main>
+<script>
+(function () {
+  // /m/<code>: codes are 10 hex chars (lib/matchSession.ts CODE); the app reads the same link
+  var m = location.pathname.match(/^\/m\/([0-9a-fA-F]{10})\/?$/);
+  var $ = function (id) { return document.getElementById(id); };
+  var ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua)) document.documentElement.classList.add('ios');
+  if (!/Android|iPhone|iPad|iPod|Mobile/.test(ua)) $('desk').hidden = false;
+  if (!m) {
+    $('kicker').textContent = 'Link not found';
+    $('title').textContent = 'This match link is not valid';
+    $('meta').textContent = 'Ask your friend to send it again, or start swiping a city on your own.';
+    return;
+  }
+  $('open').href = 'nomadswipe://m/' + m[1].toLowerCase();
+})();
+</script>
+</body>
+</html>
