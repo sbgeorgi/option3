@@ -311,6 +311,21 @@
   </ul>
 </main>
 
+<section class="ns-addplace" aria-label="Add your place" style="max-width:640px;margin:32px auto;padding:20px 16px;border-top:1px solid #DDD7CC;font-family:Inter,system-ui,sans-serif">
+  <h2>Run a place in Abu Dhabi? Add it to the deck &mdash; free</h2>
+  <p>Own or manage a cafe, coworking space, hostel, restaurant or tourism office? Send it in and we will review it for the Abu Dhabi deck. No payment, no account.</p>
+  <form name="add-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks-add-place.html">
+    <input type="hidden" name="form-name" value="add-place">
+    <p hidden><label>Do not fill this out <input name="bot-field"></label></p>
+    <p><label>Place name<br><input name="place_name" required></label></p>
+    <p><label>City<br><input name="city" required value="Abu Dhabi"></label></p>
+    <p><label>Type<br><select name="venue_type"><option value="cafe">Cafe</option><option value="coworking">Coworking</option><option value="hostel">Hostel</option><option value="restaurant">Restaurant</option><option value="tourism-office">Tourism office</option><option value="other">Other</option></select></label></p>
+    <p><label>Google Maps link (optional)<br><input type="url" name="maps_url"></label></p>
+    <p><label>Email (optional)<br><input type="email" name="email"></label></p>
+    <p><label>Message (optional)<br><textarea name="message" rows="3"></textarea></label></p>
+    <p><button type="submit">Send request</button></p>
+  </form>
+</section>
 <!-- ns-cta:start -->
 <section class="ns-close" data-ask="closing" aria-label="Get NomadSwipe">
   <p class="ns-close__h">Pick your own places.</p>
