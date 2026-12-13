@@ -107,6 +107,12 @@
       document.getElementById("add-trip").onclick = function () { row(); update(); };
       list.addEventListener("input", update);
       asOf.addEventListener("input", update);
+      var copy = document.getElementById("copy-formula"), code = document.getElementById("count-formula");
+      copy.onclick = function () {
+        var done = function (msg) { copy.textContent = msg; };
+        if (!navigator.clipboard) { var r = document.createRange(); r.selectNodeContents(code); window.getSelection().removeAllRanges(); window.getSelection().addRange(r); return done("Select and copy (Ctrl+C)"); }
+        navigator.clipboard.writeText(code.textContent).then(function () { done("Copied"); }, function () { done("Copy failed: select the formula"); });
+      };
       row(); update();
     });
   }
