@@ -12,6 +12,8 @@
 /data/city-places.json  /data/city-places-2026-12.json  200
 # trip-share receiver page (B98c320): /t/<token> serves t/index.html with the token in the URL
 # B9d7510: ?hl= (set by the app, read by link-preview bots) wins over the browser language
+# embed mode (?embed=1, Bb74c76) is English-only and must beat the Language=pt/es rules below
+/t/*  embed=1  /t/index.html  200
 /t/*  hl=pt  /pt/t/index.html  200
 /t/*  hl=es  /es/t/index.html  200
 /t/*  hl=en  /t/index.html  200
