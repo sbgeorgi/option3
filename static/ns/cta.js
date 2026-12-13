@@ -5,6 +5,7 @@
   var PK = "com.gchertkov.SwipeNomad", q = function (s) { return d.querySelectorAll(s); };
   function ev(name, p) { p = p || {}; p.page_slug = slug; p.transport_type = "beacon"; if (typeof gtag === "function") try { gtag("event", name, p); } catch (e) {} }
   window.NS = { slug: slug, ev: ev };
+  var QS = /^[a-z0-9-]{1,80}$/.test(slug) ? slug : ""; // article QR and handoffs carry the slug (/go/app/qr/SLUG); other pages keep /get
   var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
   if (ios) de.classList.add("ns-ios"); else if (/Macintosh/.test(ua)) de.classList.add("ns-mac"); else if (android) de.classList.add("ns-android");
   // CSS cannot open a details element: iPhone and Mac readers get the notify form already open
@@ -36,7 +37,7 @@
       if (!btn || b.querySelector(".ns-desk")) return;
       var r = d.createElement("p"), ref = btn.nextElementSibling && btn.nextElementSibling.classList.contains("ns-ios") ? btn.nextElementSibling : btn;
       r.className = "ns-desk";
-      r.innerHTML = '<img src="/static/ns/qr-get.svg" width="96" height="96" alt="QR code that opens nomadswipe.com/get on your phone"><span>Or scan with your phone</span> <a data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a>';
+      r.innerHTML = '<img src="' + (QS ? "/static/ns/qr/" + QS + ".svg" : "/static/ns/qr-get.svg") + '" width="96" height="96" alt="QR code that opens nomadswipe.com/get on your phone"><span>Or scan with your phone</span> <a data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2F' + (QS ? "go%2Fapp%2Fqr%2F" + QS : "get%3Fs%3Demail") + '">Email myself the link</a>';
       ref.insertAdjacentElement("afterend", r);
     });
     // WhatsApp under the email link, own grid row in column 2 (the end card's .ns-desk has a fixed-height stack, so it is left out)
@@ -44,7 +45,7 @@
       if (r.querySelector('[data-handoff="whatsapp"]')) return;
       var w = d.createElement("a");
       w.setAttribute("data-handoff", "whatsapp");
-      w.href = "https://wa.me/?text=NomadSwipe%20for%20my%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Dwa";
+      w.href = "https://wa.me/?text=NomadSwipe%20for%20my%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2F" + (QS ? "go%2Fapp%2Fqr%2F" + QS : "get%3Fs%3Dwa");
       w.target = "_blank"; w.rel = "noopener";
       w.style.cssText = "grid-column:2;margin-top:8px";
       w.textContent = "Send it to my phone on WhatsApp";
