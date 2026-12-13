@@ -33,6 +33,25 @@ test("add-place with a valid email sends one mail to that address only", async (
   assert.ok(c.body.html.includes("Cafe &lt;Sol&gt;") && !c.body.html.includes("<Sol>"));
 });
 
+test("reply carries a 3-line guest welcome and a <=300-char Google post, both with the venue code and QR link", async () => {
+  const { calls } = await run(ev("add-place", VENUE));
+  const t = calls[0].body.text, qr = "https://nomadswipe.com/go/play/venue/cafe-sol-lisbon";
+  const welcome = t.split("Paste this at your check-in desk or in your house manual:\n")[1].split("\n\n")[0].split("\n");
+  assert.equal(welcome.length, 3);
+  assert.equal(welcome[0], "Welcome to Cafe <Sol>!");
+  assert.ok(welcome[2].includes(qr) && welcome[2].includes("venue code: cafe-sol-lisbon"));
+  const gbp = t.split("Paste this into a Google Business Profile post:\n")[1].split("\n\n")[0];
+  assert.ok(gbp.length <= 300 && gbp.includes(qr) && gbp.includes("code cafe-sol-lisbon"));
+  assert.ok(calls[0].body.html.includes("Welcome to Cafe &lt;Sol&gt;!<br>"));
+  // worst-case field lengths stay within 300
+  const big = await run(ev("add-place", { ...VENUE, place_name: "P".repeat(120), city: "C".repeat(60) }));
+  const g = big.calls[0].body.text.split("Paste this into a Google Business Profile post:\n")[1].split("\n\n")[0];
+  assert.ok(g.length <= 300 && g.includes("/venue/" + "p".repeat(60)));
+  // no QR link, no blocks
+  const none = await run(ev("add-place", { email: "o@example.com" }));
+  assert.ok(!/Paste this/.test(none.calls[0].body.text));
+});
+
 test("claim-place uses business_email", async () => {
   const { calls } = await run(ev("claim-place", { place_name: "Hostel X", city: "Amsterdam", business_email: "b@example.com", email: "wrong@example.com" }));
   assert.deepEqual(calls[0].body.to, ["b@example.com"]);

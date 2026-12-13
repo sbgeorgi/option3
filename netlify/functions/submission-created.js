@@ -53,12 +53,18 @@ exports.handler = async (event) => {
     const qrText = "Your own install link, for a QR code on a table card or a menu: ";
     const qrNote = "The link opens NomadSwipe on Google Play. The printable A6 card with this QR is made on request: reply to this email.";
     const foot = "This is a one-time reply to your request.";
+    // Paste-ready text, only with a QR link: a 3-line guest welcome and a Google Business Profile post (<= 300 chars).
+    const welcome = qr ? [`Welcome to ${place}!`, `Planning what to do in ${city}? NomadSwipe helps you find places to go.`, `Install it on Google Play: ${qr} (venue code: ${id})`].join("\n") : "";
+    const gbpCore = `Plan your stay in ${city} with NomadSwipe on Google Play: ${qr} (code ${id})`;
+    const gbp = qr ? (`${place}: ${gbpCore}`.length <= 300 ? `${place}: ${gbpCore}` : gbpCore) : "";
+    const wHead = "Paste this at your check-in desk or in your house manual:", gHead = "Paste this into a Google Business Profile post:";
     const lines = [`Hi,`, thanks, link];
-    if (qr) lines.push(`${qrText}${qr}\n${qrNote}`);
+    if (qr) lines.push(`${qrText}${qr}\n${qrNote}`, `${wHead}\n${welcome}`, `${gHead}\n${gbp}`);
     lines.push(foot, `NomadSwipe`);
     const linkHtml = guide ? `The ${esc(city || "city")} deck: <a href="${esc(guide)}">${esc(guide)}</a>` : `NomadSwipe: <a href="${SITE}/">${SITE}/</a>`;
     const html = `<p>Hi,</p><p>${esc(thanks)}</p><p>${linkHtml}</p>`
       + (qr ? `<p>${qrText}<a href="${esc(qr)}">${esc(qr)}</a><br>${qrNote}</p>` : "")
+      + (qr ? `<p>${wHead}<br>${esc(welcome).replace(/\n/g, "<br>")}</p><p>${gHead}<br>${esc(gbp)}</p>` : "")
       + `<p>${foot}</p><p>NomadSwipe</p>`;
 
     const r = await fetch("https://api.resend.com/emails", {
