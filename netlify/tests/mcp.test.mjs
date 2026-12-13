@@ -12,6 +12,8 @@ test("initialize", async () => { const r = await post(rpc("initialize", { protoc
   assert.equal(j.result.protocolVersion, "2025-06-18"); assert.equal(r.headers.get("access-control-allow-origin"), "*"); });
 test("tools/list has only the 2 read tools", async () => { const j = await (await post(rpc("tools/list"))).json();
   assert.deepEqual(j.result.tools.map((t) => t.name), ["search_city_places", "get_place"]); });
+test("every tool has a title and readOnlyHint (directory requirement)", async () => { const j = await (await post(rpc("tools/list"))).json();
+  for (const t of j.result.tools) { assert.ok(t.title && t.annotations.title === t.title, t.name); assert.equal(t.annotations.readOnlyHint, true); } });
 test("search Lisbon", async () => { const j = await (await post(rpc("tools/call", { name: "search_city_places", arguments: { city: "Lisbon", limit: 5 } }))).json();
   const d = JSON.parse(j.result.content[0].text); assert.equal(d.places[0].city, "Lisbon");
   assert.match(d.places[0].play_link, /id=com\.gchertkov\.SwipeNomad&referrer=utm_source%3Dmcp%26utm_content%3Dmcp$/); });
