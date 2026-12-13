@@ -153,5 +153,7 @@ footer p.ns-foot{display:flex;flex-wrap:wrap;gap:0 22px;margin:16px 0 0;font-siz
 .ns-foot a{display:inline-flex;align-items:center;min-height:44px}
 main:not(.wrap) ul>li{margin-block:2px}
 main:not(.wrap) ul>li>a{display:inline-flex;align-items:center;min-height:44px}
+.jump-toc{display:flex;flex-wrap:wrap;gap:0 14px;margin:0 0 20px;font-size:14px;line-height:1.5;color:var(--sub)}
+.jump-toc a{display:inline-flex;align-items:center;min-height:28px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{header.top,footer{background:none;color:var(--ink)}header.top a,footer a,footer p{color:var(--ink)}main>.ns-mast{background:none;color:var(--ink)}.ns-mast a{color:var(--ink)}}
