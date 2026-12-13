@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#00456B">
 <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png">
 <link rel="apple-touch-icon" href="/static/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/static/ns/fonts/fonts.css">
 <script src="/static/consent.js"></script>
 <style>
@@ -46,9 +47,12 @@ footer a:focus-visible{outline-color:var(--paper)}
 @media (max-width:640px){.row{flex-direction:column;align-items:flex-start;gap:12px}.qr{text-align:left}.tile{margin:0}}
 @media (max-width:640px) and (max-height:720px){.qr{display:none}}
 @media (max-height:700px) and (min-width:641px){h1{font-size:clamp(36px,8vh,60px)}}
+.ns-note{margin:0;padding:8px 20px;text-align:center;font-size:.9rem;line-height:1.35;background:var(--ground-lo)}
 </style>
 </head>
 <body>
+<p class="ns-note" id="ns-inapp" hidden>Install from Safari: tap ... then Open in Safari.</p>
+<p class="ns-note" id="ns-mac" hidden>On a Mac? In Safari choose File &gt; Add to Dock.</p>
 <script>
 (function(){
   var q=(location.search.match(/[?&]s=([^&#]*)/)||[])[1]||"",ua=navigator.userAgent||"",
@@ -58,6 +62,10 @@ footer a:focus-visible{outline-color:var(--paper)}
   window.NSGet={s:s,d:d,play:"https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=get&utm_campaign="+s+"&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3D"+s};
   document.documentElement.setAttribute("data-p",d);
   if(d==="android"&&!f)location.replace(NSGet.play);
+  /* nsNotice:start */
+  function nsNotice(ua){return /iPhone/.test(ua)&&(/FBAN|FBAV|Instagram|WhatsApp|GSA|Line|Twitter|LinkedInApp/.test(ua)||!/Safari\//.test(ua))?"inapp":/Macintosh/.test(ua)&&/Safari\//.test(ua)&&!/Chrome\/|Edg\//.test(ua)?"mac":"";}
+  /* nsNotice:end */
+  var nt=nsNotice(ua);document.getElementById("ns-inapp").hidden=nt!=="inapp";document.getElementById("ns-mac").hidden=nt!=="mac";
 })();
 </script>
 <main>

@@ -10,6 +10,10 @@
   if (ios) de.classList.add("ns-ios"); else if (/Macintosh/.test(ua)) de.classList.add("ns-mac"); else if (android) de.classList.add("ns-android");
   // CSS cannot open a details element: iPhone and Mac readers get the notify form already open
   if (de.classList.contains("ns-ios") || de.classList.contains("ns-mac")) [].forEach.call(q("details.ns-wait"), function (w) { w.open = true; });
+  /* nsNotice:start */
+  function nsNotice(ua){return /iPhone/.test(ua)&&(/FBAN|FBAV|Instagram|WhatsApp|GSA|Line|Twitter|LinkedInApp/.test(ua)||!/Safari\//.test(ua))?"inapp":/Macintosh/.test(ua)&&/Safari\//.test(ua)&&!/Chrome\/|Edg\//.test(ua)?"mac":"";}
+  /* nsNotice:end */
+  if (nsNotice(ua) === "inapp") { var nt = d.createElement("p"), show = function () { nt.textContent = "Install from Safari: tap ... then Open in Safari."; nt.style.cssText = "margin:0;padding:8px 20px;text-align:center;font:600 14px/1.35 Inter,system-ui,sans-serif;background:#20201E;color:#fff"; d.body.insertBefore(nt, d.body.firstChild); }; if (d.body) show(); else d.addEventListener("DOMContentLoaded", show); }
   // Chrome's own install prompt for the Play app: the manifest names it (related_applications); the worker makes the page eligible
   if (android && "serviceWorker" in navigator) {
     if (!d.querySelector('link[rel="manifest"]')) { var mf = d.createElement("link"); mf.rel = "manifest"; mf.href = "/site.webmanifest"; d.head.appendChild(mf); }
