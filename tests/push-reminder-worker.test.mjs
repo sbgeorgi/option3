@@ -6,8 +6,9 @@ import worker, { validate, isFridayEvening, encryptPayload, vapidHeader, fetchHa
 
 const b64u = (b) => Buffer.from(b).toString("base64url");
 const kv = () => { const m = new Map(); return { m,
-  put: async (k, v) => m.set(k, v), get: async (k) => m.get(k) ?? null, delete: async (k) => m.delete(k),
-  list: async () => ({ keys: [...m.keys()].map((name) => ({ name })), list_complete: true }) }; };
+  meta: new Map(), gets: 0,
+  put: async function (k, v, o) { m.set(k, v); this.meta.set(k, o?.metadata); }, get: async function (k) { this.gets++; return m.get(k) ?? null; }, delete: async (k) => m.delete(k),
+  list: async function () { return { keys: [...m.keys()].map((name) => ({ name, metadata: this.meta.get(name) })), list_complete: true }; } }; };
 
 async function subscriber() {
   const k = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
@@ -24,6 +25,7 @@ test("validate accepts a good body and rejects SSRF endpoints, foreign links, ba
   assert.equal(validate(body(s, { url: "https://evil.example/x" })), null);
   assert.equal(validate(body(s, { url: "https://nomadswipe.com.evil.example/go/play/a/b" })), null);
   assert.equal(validate(body(s, { tz: "Mars/Base" })), null);
+  for (const tz of [undefined, "", 5, null, {}]) assert.equal(validate(body(s, { tz })), null, String(tz));
   assert.equal(validate(body({ sub: { ...s.sub, endpoint: "https://internal.example/x" } })), null);
   assert.equal(validate(body({ sub: { ...s.sub, endpoint: "http://fcm.googleapis.com/x" } })), null);
   assert.equal(validate(body({ sub: { endpoint: s.sub.endpoint, keys: { p256dh: "AAAA", auth: s.sub.keys.auth } } })), null);
@@ -33,7 +35,9 @@ test("validate accepts a good body and rejects SSRF endpoints, foreign links, ba
 test("Friday 18:xx local, once per zone per week", () => {
   // 2026-12-11 is a Friday. 18:00 UTC = 18:00 Lisbon (winter) = 23:30 Kolkata.
   assert.equal(isFridayEvening("Europe/Lisbon", new Date("2026-12-11T18:00:00Z")), true);
-  assert.equal(isFridayEvening("Europe/Lisbon", new Date("2026-12-11T19:00:00Z")), false);
+  assert.equal(isFridayEvening("Europe/Lisbon", new Date("2026-12-11T19:00:00Z")), true); // later hours retry a capped or failed run
+  assert.equal(isFridayEvening("Europe/Lisbon", new Date("2026-12-11T17:00:00Z")), false);
+  assert.equal(isFridayEvening("Europe/Lisbon", new Date("2026-12-12T00:00:00Z")), false); // Saturday
   assert.equal(isFridayEvening("Asia/Kolkata", new Date("2026-12-11T12:00:00Z")), false); // 17:30 IST
   assert.equal(isFridayEvening("Asia/Kolkata", new Date("2026-12-11T13:00:00Z")), true); // 18:30 IST
   assert.equal(isFridayEvening("America/Los_Angeles", new Date("2026-12-12T02:00:00Z")), true); // Fri 18:00 PST
@@ -90,13 +94,29 @@ test("subscribe stores; cron sends on Friday evening once and deletes; other zon
   assert.equal(await scheduledHandler(env, fri, sender), 1);
   assert.equal(sent.length, 1); assert.equal(sent[0].tz, "Europe/Lisbon"); assert.equal(sent[0].url, URL_OK);
   assert.equal(env.SUBS.m.size, 1);                  // the sent one is gone
+  assert.equal(env.SUBS.gets, 1);                    // the other-zone key was skipped on its metadata, no get
   assert.equal(await scheduledHandler(env, fri, sender), 0); // a second run sends nothing
 });
 
-test("a push-service failure still deletes (no second reminder) and the default export has both handlers", async () => {
+test("a failed send keeps the key for the next run, a 410 drops it, and the default export has both handlers", async () => {
   const env = { SUBS: kv() }, s = await subscriber();
   await fetchHandler(new Request("https://w.example/subscribe", { method: "POST", headers: { Origin: "https://nomadswipe.com" }, body: JSON.stringify(body(s)) }), env);
-  await scheduledHandler(env, new Date("2026-12-11T18:00:00Z"), async () => { throw new Error("push down"); });
+  const fri = new Date("2026-12-11T18:00:00Z");
+  await scheduledHandler(env, fri, async () => { throw new Error("push down"); });
+  assert.equal(env.SUBS.m.size, 1);
+  assert.equal(await scheduledHandler(env, fri, async () => ({ ok: false, status: 503 })), 0);
+  assert.equal(env.SUBS.m.size, 1);
+  assert.equal(await scheduledHandler(env, new Date("2026-12-11T19:00:00Z"), async () => ({ ok: false, status: 410 })), 0);
   assert.equal(env.SUBS.m.size, 0);
   assert.equal(typeof worker.fetch, "function"); assert.equal(typeof worker.scheduled, "function");
+});
+
+test("a run sends at most 40 and leaves the rest for the next hourly run", async () => {
+  const env = { SUBS: kv() };
+  for (let i = 0; i < 45; i++) { const k = "k" + i; env.SUBS.m.set(k, JSON.stringify({ tz: "Europe/Lisbon", url: URL_OK, sub: { endpoint: "e" + i } })); env.SUBS.meta.set(k, { tz: "Europe/Lisbon" }); }
+  const sender = async () => ({ ok: true });
+  assert.equal(await scheduledHandler(env, new Date("2026-12-11T18:00:00Z"), sender), 40);
+  assert.equal(env.SUBS.m.size, 5);
+  assert.equal(await scheduledHandler(env, new Date("2026-12-11T19:00:00Z"), sender), 5);
+  assert.equal(env.SUBS.m.size, 0);
 });

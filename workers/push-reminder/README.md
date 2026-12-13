@@ -16,6 +16,6 @@ Sender for the "Remind me Friday to open this on my phone" button (`static/push-
 ## Behaviour
 
 - `POST /subscribe` `{subscription, url, tz}`: accepts only Chrome's push host (`fcm.googleapis.com`), a nomadswipe.com `/go/play/` link or the NomadSwipe Play listing link, and a real IANA zone. Origin must be nomadswipe.com. Body max 4 KB. Stored 14 days, keyed by a hash of the endpoint (a second tap overwrites).
-- Cron `0 * * * *`: for each subscription, if it is Friday 18:xx in its zone, delete it, then send one encrypted push. A failed send is not retried (once means once).
+- Cron `0 * * * *`: for each subscription, if it is Friday 18:00 or later in its zone, send one encrypted push (at most 40 per run, the rest on the next hourly run), then delete it. A failed send is retried by later runs until the key expires; a 404/410 deletes it.
 - Tests: `node --test tests/push-reminder-worker.test.mjs tests/push-remind.test.js`.
 - `workers/` is inside the Netlify publish root, so the source is served as static files. It holds no secrets; add a `_redirects` 404 for `/workers/*` if that is unwanted.

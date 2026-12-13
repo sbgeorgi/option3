@@ -21,16 +21,17 @@ export function validate(b) {
     if (new URL(s.endpoint).protocol !== "https:" || new URL(s.endpoint).hostname !== PUSH_HOST) return null;
     if (typeof k.p256dh !== "string" || typeof k.auth !== "string" || unb64u(k.p256dh).length !== 65 || unb64u(k.auth).length !== 16) return null;
     if (typeof b.url !== "string" || !LINK.test(b.url)) return null;
+    if (typeof b.tz !== "string" || !b.tz) return null; // an undefined zone would pass the Intl check as "no zone"
     new Intl.DateTimeFormat("en-US", { timeZone: b.tz }); // throws on an unknown zone
     return { sub: { endpoint: s.endpoint, keys: { p256dh: k.p256dh, auth: k.auth } }, url: b.url, tz: b.tz };
   } catch { return null; }
 }
 
-// True when it is Friday 18:xx in tz. The cron runs at minute 0 each hour, so each zone matches exactly once a week.
+// True from Friday 18:00 to midnight in tz: a run that hits the send cap, or a failed push, is retried by the next hourly runs.
 export function isFridayEvening(tz, now) {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", hour: "numeric", hourCycle: "h23" })
     .formatToParts(now).map((x) => [x.type, x.value]));
-  return p.weekday === "Fri" && Number(p.hour) === 18;
+  return p.weekday === "Fri" && Number(p.hour) >= 18;
 }
 
 // ---- Web Push: RFC 8291 payload encryption (aes128gcm) + RFC 8292 VAPID ----
@@ -83,21 +84,26 @@ export async function fetchHandler(request, env) {
   if (text.length <= 4096) { try { rec = validate(JSON.parse(text)); } catch {} }
   if (!rec) return new Response("bad request", { status: 400, headers: h });
   // 14 days: a Friday always falls inside it, and a subscription that never gets sent cleans itself up
-  await env.SUBS.put(await subKey(rec.sub.endpoint), JSON.stringify(rec), { expirationTtl: 14 * 86400 });
+  await env.SUBS.put(await subKey(rec.sub.endpoint), JSON.stringify(rec), { expirationTtl: 14 * 86400, metadata: { tz: rec.tz } });
   return new Response(null, { status: 204, headers: h });
 }
 
+const MAX_SENDS = 40; // per run: stays under the Workers subrequest limit; the rest wait for the next hourly run
 export async function scheduledHandler(env, now = new Date(), sender = send) {
-  let cursor, sent = 0;
+  let cursor, sent = 0, tried = 0;
   do {
     const page = await env.SUBS.list({ cursor });
-    for (const { name } of page.keys) {
+    for (const { name, metadata } of page.keys) { // tz rides in the key metadata, so only due keys cost a get
+      if (!metadata || !isFridayEvening(metadata.tz, now)) continue;
+      if (tried >= MAX_SENDS) return sent;
       const rec = JSON.parse((await env.SUBS.get(name)) || "null");
       if (!rec) continue;
-      if (!isFridayEvening(rec.tz, now)) continue;
-      // Once only: delete first, so a crash or a push-service error never produces a second reminder.
-      await env.SUBS.delete(name);
-      try { const r = await sender(env, rec); if (r.ok) sent++; } catch {}
+      tried++;
+      try {
+        const r = await sender(env, rec);
+        if (r.ok) sent++;
+        if (r.ok || r.status === 404 || r.status === 410) await env.SUBS.delete(name); // dead subscription: drop; other failures retry next hour
+      } catch {}
     }
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);

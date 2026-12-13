@@ -38,6 +38,7 @@ test("the script is on the quiz, holidays and the four result tools", () => {
   for (const [f, t] of Object.entries(pages)) {
     const html = fs.readFileSync(__dirname + "/../" + f, "utf8");
     assert.ok(html.includes(`<script defer src="/static/push-remind.js" data-target="${t}"`), f);
+    if (t === "#result") assert.ok(/data-target="#result" data-when='[^']+'>/.test(html), f + " waits for a real result");
     assert.ok(html.includes(`id="${t.slice(1)}"`), f + " has the target container");
   }
 });
