@@ -12,6 +12,13 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
     X-Frame-Options = "SAMEORIGIN"
 
+# embeddable widget: framing allowed from any site. Netlify merges every matching [[headers]] rule, so "/*" above still
+# sends X-Frame-Options SAMEORIGIN here; browsers ignore X-Frame-Options when CSP frame-ancestors is present (CSP wins).
+[[headers]]
+  for = "/embed/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors *"
+
 # open dataset: readable from any origin (no auth)
 [[headers]]
   for = "/data/*.json"
