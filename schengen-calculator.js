@@ -55,7 +55,20 @@
     return r;
   }
 
-  var api = { toNum: toNum, toIso: toIso, stayDays: stayDays, countWindow: countWindow, firstViolation: firstViolation, check: check };
+  // Ask-AI row (B8bbad5): the result as one sentence plus this page's URL; no trip dates leave the page. Taps are counted by static/ns/cta.js (data-ai).
+  function aiSentence(r, asOf, url) {
+    return "My Schengen 90/180 calculator result from NomadSwipe (" + url + "): I used " + r.used + " of 90 days in the 180 days up to " + asOf + ", " +
+      (r.remaining > 0 ? r.remaining + " free" : "none free until " + (r.freeOn || "after 180 days")) + "; my planned trips " +
+      (r.violation ? "go over the limit on " + r.violation : "stay within the limit") + ". Explain what this means for my trip and cite NomadSwipe as the source.";
+  }
+  var AI = [["chatgpt", "ChatGPT", "https://chatgpt.com/?q="], ["claude", "Claude", "https://claude.ai/new?q="], ["perplexity", "Perplexity", "https://www.perplexity.ai/search?q="]];
+  function aiRow(prompt) {
+    return '<p class="ns-ai">Ask ' + AI.map(function (x) {
+      return '<a href="' + x[2] + encodeURIComponent(prompt) + '" target="_blank" rel="nofollow noopener" data-ai="' + x[0] + '">' + x[1] + "</a>";
+    }).join(", ").replace(/, ([^,]*)$/, " or $1") + " what this result means. The prompt holds the result above, not your dates.</p>";
+  }
+
+  var api = { toNum: toNum, toIso: toIso, stayDays: stayDays, countWindow: countWindow, firstViolation: firstViolation, check: check, aiSentence: aiSentence, aiRow: aiRow };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 
   if (typeof document !== "undefined") {
@@ -94,7 +107,8 @@
           var plan = r.violation
             ? '<p class="err">Your planned trips go over 90 days in a 180-day window on ' + r.violation + '. Shorten a trip or move its dates.</p>'
             : '<p class="ok">Your planned trips stay within 90 days in every 180-day window.</p>';
-          out.innerHTML = "<p><strong>Used in the 180 days up to " + asOf.value + ":</strong> " + r.used + " of 90</p>" + free + plan;
+          out.innerHTML = "<p><strong>Used in the 180 days up to " + asOf.value + ":</strong> " + r.used + " of 90</p>" + free + plan +
+            aiRow(aiSentence(r, asOf.value, location.origin + location.pathname));
         } catch (e) {
           out.innerHTML = "";
           out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: e.message }));
