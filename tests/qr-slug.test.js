@@ -32,3 +32,10 @@ test("article QR img and email handoff carry the page slug", () => {
   }
   assert.ok(imgs > 300, "expected 300+ article QR images, got " + imgs);
 });
+
+test("every page that loads cta.js with a slug has its QR svg (cta.js renders /static/ns/qr/<slug>.svg)", () => {
+  for (const p of htmlPages) {
+    const m = /cta\.js" data-slug="([a-z0-9-]{1,80})"/.exec(fs.readFileSync(p, "utf8"));
+    if (m) assert.ok(fs.existsSync(path.join(root, "static/ns/qr", m[1] + ".svg")), p + " -> " + m[1]);
+  }
+});
