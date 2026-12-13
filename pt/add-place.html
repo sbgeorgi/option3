@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Envie seu lugar ao NomadSwipe</title>
+  <meta name="description" content="Peça para incluir seu café, coworking, hostel ou restaurante no NomadSwipe. Grátis, sem conta." />
+  <meta name="robots" content="noindex,follow" />
+  <link rel="canonical" href="https://nomadswipe.com/pt/add-place.html" />
+  <link rel="icon" type="image/png" href="/static/adaptive-icon.png" />
+</head>
+<body style="font-family:Inter,system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 16px">
+  <h1>Tem um lugar no Rio de Janeiro ou em Florianópolis? Envie ao NomadSwipe, grátis</h1>
+  <p>Você é dono ou gerente de um café, coworking, hostel, restaurante ou posto de turismo? Envie e vamos avaliar para incluir no guia da cidade. Sem pagamento e sem conta.</p>
+  <form name="add-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/pt/thanks-add-place.html">
+    <input type="hidden" name="form-name" value="add-place">
+    <input type="hidden" name="locale" value="pt-BR">
+    <p hidden><label>Não preencha isto <input name="bot-field"></label></p>
+    <p><label>Nome do lugar<br><input name="place_name" required maxlength="120"></label></p>
+    <p><label>Cidade<br><input name="city" required maxlength="60" list="cities"></label><datalist id="cities"><option value="Rio de Janeiro"><option value="Florianópolis"></datalist></p>
+    <p><label>Tipo<br><select name="venue_type"><option value="cafe">Café</option><option value="coworking">Coworking</option><option value="hostel">Hostel</option><option value="restaurant">Restaurante</option><option value="tourism-office">Posto de turismo</option><option value="other">Outro</option></select></label></p>
+    <p><label>Link do Google Maps (opcional)<br><input type="url" name="maps_url"></label></p>
+    <p><label>E-mail (opcional)<br><input type="email" name="email" autocomplete="email"></label></p>
+    <p><label>Mensagem (opcional)<br><textarea name="message" rows="3"></textarea></label></p>
+    <p><button type="submit">Enviar pedido</button></p>
+  </form>
+  <details>
+    <summary><strong>Reivindicar este lugar</strong> &mdash; já está no NomadSwipe e é seu?</summary>
+    <p>Grátis, sem cartão. Diga qual lugar é seu e para onde o cartão dele deve apontar. Vamos confirmar por e-mail antes de mudar qualquer coisa.</p>
+    <form name="claim-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/pt/thanks-claim-place.html">
+      <input type="hidden" name="form-name" value="claim-place">
+      <input type="hidden" name="locale" value="pt-BR">
+      <input type="hidden" name="google_email" value="">
+      <p hidden><label>Não preencha isto <input name="bot-field"></label></p>
+      <p><label>Nome do lugar<br><input name="place_name" required maxlength="120"></label></p>
+      <p><label>Cidade<br><input name="city" required maxlength="60" list="cities"></label></p>
+      <p><label>E-mail comercial<br><input type="email" name="business_email" required autocomplete="email"></label></p>
+      <p><label>Sua função<br><select name="role"><option value="owner">Proprietário</option><option value="manager">Gerente</option><option value="marketing">Marketing</option><option value="other">Outro</option></select></label></p>
+      <p><label>Link do cartão (seu site ou um link Baixe o app)<br><input type="url" name="card_link" required placeholder="https://"></label></p>
+      <p><button type="submit">Enviar reivindicação</button></p>
+    </form>
+  </details>
+</body>
+</html>

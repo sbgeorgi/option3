@@ -1,5 +1,6 @@
 // Netlify runs this on every verified (non-spam) form submission. For venue requests it sends ONE transactional
 // email to the address the submitter typed: a thank-you with the city deck link and the venue's own install (QR) link.
+// Language (B95829d): English, pt-BR or es-419, see localeOf. English output is the original text unchanged.
 // Needs env RESEND_API_KEY and RESEND_FROM (a sender on a domain verified in Resend; none is verified for nomadswipe.com
 // as of 2026-12-11). Either missing: log and return 200 without sending. Never cc/bcc, never a list.
 //
@@ -9,6 +10,7 @@
 //   business_email  recipient on claim-place
 //   place_name   venue name (max 120 chars)
 //   city         venue city (max 60 chars)
+//   locale       optional hidden field, "pt-BR" or "es-419" (set by /pt/add-place.html and /es/add-place.html)
 //   referrer     page the form was sent from; Netlify records it
 //   bot-field    honeypot; any value means no email
 // shortcut: field names assumed until the add-place/claim-place forms land; match them then (no form markup on main
@@ -19,16 +21,62 @@ const EMAIL = /^[^\s@<>"',;]{1,64}@[^\s@<>"',;]{1,255}$/;
 const SITE = "https://nomadswipe.com";
 const str = (v, n = 120) => (typeof v === "string" ? v.replace(/[\r\n\t]+/g, " ").trim().slice(0, n) : "");
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const slug = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+const slug = (s) => s.toLowerCase().normalize("NFKD").replace(/\p{M}+/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 
+// Reply copy per language. subject/thanks take (place, city) when the venue is named, else the neutral line.
+const COPY = {
+  en: {
+    hi: "Hi,", sign: "NomadSwipe", city: "city",
+    thanks: (p, c) => `Thanks for sending ${p} (${c}) to NomadSwipe.`, thanksNeutral: "Thanks for your request on NomadSwipe.",
+    deck: (c) => `The ${c} deck: `,
+    qr: "Your own install link, for a QR code on a table card or a menu: ",
+    qrNote: "The link opens NomadSwipe on Google Play. The printable A6 card with this QR is made on request: reply to this email.",
+    foot: "This is a one-time reply to your request.",
+    subject: (p, c) => `Your ${c} request for ${p} on NomadSwipe`, subjectNeutral: "Thanks for your request on NomadSwipe",
+  },
+  "pt-BR": {
+    hi: "Olá,", sign: "NomadSwipe", city: "cidade",
+    thanks: (p, c) => `Obrigado por enviar ${p} (${c}) ao NomadSwipe.`, thanksNeutral: "Obrigado pelo seu pedido no NomadSwipe.",
+    deck: (c) => `O guia de ${c} no NomadSwipe: `,
+    qr: "Seu link de instalação próprio, para um QR code em um cartão de mesa ou cardápio: ",
+    qrNote: "O link abre o NomadSwipe no Google Play. O cartão A6 para imprimir com este QR é feito sob pedido: responda a este e-mail.",
+    foot: "Esta é uma resposta única ao seu pedido.",
+    subject: (p, c) => `Seu pedido de ${c} para ${p} no NomadSwipe`, subjectNeutral: "Obrigado pelo seu pedido no NomadSwipe",
+  },
+  "es-419": {
+    hi: "Hola,", sign: "NomadSwipe", city: "la ciudad",
+    thanks: (p, c) => `Gracias por enviar ${p} (${c}) a NomadSwipe.`, thanksNeutral: "Gracias por tu solicitud en NomadSwipe.",
+    deck: (c) => `La guía de ${c} en NomadSwipe: `,
+    qr: "Tu propio enlace de instalación, para un código QR en una tarjeta de mesa o en el menú: ",
+    qrNote: "El enlace abre NomadSwipe en Google Play. La tarjeta A6 para imprimir con este QR se hace por pedido: responde a este correo.",
+    foot: "Esta es una respuesta única a tu solicitud.",
+    subject: (p, c) => `Tu solicitud de ${c} para ${p} en NomadSwipe`, subjectNeutral: "Gracias por tu solicitud en NomadSwipe",
+  },
+};
+// City -> language, used only when the form came from no on-site page (no guide, no /pt/ or /es/ form).
+const CITY_LOCALE = { "rio-de-janeiro": "pt-BR", rio: "pt-BR", florianopolis: "pt-BR", "ciudad-de-mexico": "es-419", cdmx: "es-419", "mexico-city": "es-419" };
+// shortcut: three deck cities mapped by hand, add a city here when its deck language is not English.
+
+// Pages that are request forms or thank-you pages, never a city guide to link.
+const NOT_GUIDES = ["/", "/index.html", "/thanks-add-place.html", "/thanks-claim-place.html", "/pt/add-place.html", "/es/add-place.html", "/pt/thanks-add-place.html", "/es/thanks-add-place.html"];
+function sitePath(referrer) {
+  try { const u = new URL(referrer); return u.origin === SITE ? u.pathname : ""; } catch { return ""; }
+}
 // The city guide page the form was sent from (Netlify records its address as data.referrer), else "".
-// shortcut: any on-site page other than home and the thanks pages counts as a city guide, tighten when the guide URLs are fixed.
+// shortcut: any on-site page other than home and the form/thanks pages counts as a city guide, tighten when the guide URLs are fixed.
 function guideUrl(referrer) {
-  try {
-    const u = new URL(referrer);
-    if (u.origin === SITE && !["/", "/index.html", "/thanks-add-place.html", "/thanks-claim-place.html"].includes(u.pathname)) return SITE + u.pathname;
-  } catch {}
-  return "";
+  const p = sitePath(referrer);
+  return p && !NOT_GUIDES.includes(p) ? SITE + p : "";
+}
+// Reply language: the form's own locale field, else the /pt/ or /es/ page it was sent from, else (no on-site page) the city.
+function localeOf(d, guide) {
+  const own = str(d.locale, 10);
+  if (Object.hasOwn(COPY, own)) return own;
+  const p = sitePath(d.referrer);
+  if (p.startsWith("/pt/")) return "pt-BR";
+  if (p.startsWith("/es/")) return "es-419";
+  const c = slug(str(d.city, 60));
+  return !p && !guide && Object.hasOwn(CITY_LOCALE, c) ? CITY_LOCALE[c] : "en";
 }
 
 exports.handler = async (event) => {
@@ -46,26 +94,24 @@ exports.handler = async (event) => {
 
     const place = str(d.place_name), city = str(d.city, 60), named = !!(place && city);
     const guide = guideUrl(d.referrer);
-    const link = guide ? `The ${city || "city"} deck: ${guide}` : `NomadSwipe: ${SITE}/`;
+    const t = COPY[localeOf(d, guide)];
+    const link = guide ? `${t.deck(city || t.city)}${guide}` : `NomadSwipe: ${SITE}/`;
     const id = named ? slug(`${place} ${city}`) : "";
     const qr = id.length >= 3 ? `${SITE}/go/play/venue/${id}` : "";
-    const thanks = named ? `Thanks for sending ${place} (${city}) to NomadSwipe.` : "Thanks for your request on NomadSwipe.";
-    const qrText = "Your own install link, for a QR code on a table card or a menu: ";
-    const qrNote = "The link opens NomadSwipe on Google Play. The printable A6 card with this QR is made on request: reply to this email.";
-    const foot = "This is a one-time reply to your request.";
-    const lines = [`Hi,`, thanks, link];
-    if (qr) lines.push(`${qrText}${qr}\n${qrNote}`);
-    lines.push(foot, `NomadSwipe`);
-    const linkHtml = guide ? `The ${esc(city || "city")} deck: <a href="${esc(guide)}">${esc(guide)}</a>` : `NomadSwipe: <a href="${SITE}/">${SITE}/</a>`;
-    const html = `<p>Hi,</p><p>${esc(thanks)}</p><p>${linkHtml}</p>`
-      + (qr ? `<p>${qrText}<a href="${esc(qr)}">${esc(qr)}</a><br>${qrNote}</p>` : "")
-      + `<p>${foot}</p><p>NomadSwipe</p>`;
+    const thanks = named ? t.thanks(place, city) : t.thanksNeutral;
+    const lines = [t.hi, thanks, link];
+    if (qr) lines.push(`${t.qr}${qr}\n${t.qrNote}`);
+    lines.push(t.foot, t.sign);
+    const linkHtml = guide ? `${esc(t.deck(city || t.city))}<a href="${esc(guide)}">${esc(guide)}</a>` : `NomadSwipe: <a href="${SITE}/">${SITE}/</a>`;
+    const html = `<p>${t.hi}</p><p>${esc(thanks)}</p><p>${linkHtml}</p>`
+      + (qr ? `<p>${t.qr}<a href="${esc(qr)}">${esc(qr)}</a><br>${t.qrNote}</p>` : "")
+      + `<p>${t.foot}</p><p>${t.sign}</p>`;
 
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       signal: AbortSignal.timeout(8000),
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [to], subject: named ? `Your ${city} request for ${place} on NomadSwipe` : "Thanks for your request on NomadSwipe", text: lines.join("\n\n"), html }),
+      body: JSON.stringify({ from, to: [to], subject: named ? t.subject(place, city) : t.subjectNeutral, text: lines.join("\n\n"), html }),
     });
     if (!r.ok) console.log("submission-created: Resend answered", r.status);
   } catch (e) { console.log("submission-created: failed", e && e.message); }
