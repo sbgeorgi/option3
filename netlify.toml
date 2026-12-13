@@ -25,3 +25,10 @@
     Cache-Control = "public, max-age=300"
     Access-Control-Allow-Origin = "*"
     Content-Type = "application/json; charset=utf-8"
+
+# Markdown twins of the top alternatives pages (Bb5a28f): readable text for AI fetchers, kept out of the search index
+[[headers]]
+  for = "/alternatives/*.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Robots-Tag = "noindex"
