@@ -142,3 +142,9 @@ test("chromebooks on /go/app get Play with utm_medium=chromeos, not the QR page"
 });
 
 test("config", () => { assert.deepEqual(config, { path: "/go/*", onError: "bypass" }); });
+
+test("?d=<city slug> adds nsdest to the Play referrer; a bad slug is dropped", async () => {
+  const loc = (await run("/go/play/inline/x-y?d=new-york-city")).res.headers.get("location");
+  assert.equal(new URL(loc).searchParams.get("referrer"), "utm_source=nomadswipe.com&utm_medium=inline&utm_campaign=x-y&nsdest=new-york-city");
+  for (const d of ["a%26b", "-x", "x--y", "a".repeat(65), ""]) assert.equal((await run("/go/play/inline/x-y?d=" + d)).res.headers.get("location"), (await run("/go/play/inline/x-y")).res.headers.get("location"));
+});

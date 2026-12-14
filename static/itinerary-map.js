@@ -217,6 +217,7 @@
     var sd = $("start-day").value, stops = parseStops($("text").value, MAX_LINES, sd === "" ? null : +sd);
     var lines = stops.map(function (x) { return x.name; }), flagged = 0, snap = await loadDeck();
     var cities = snap ? citiesIn($("text").value, snap.places) : null;
+    if (window.nsListDest) nsListDest.tag($("text").value); // Play links carry the city the list names (nsdest)
     list.innerHTML = ""; found = [];
     $("exports").hidden = true; $("fix").hidden = true;
     if (!lines.length) { status.textContent = "Paste some text with place names first."; return; }
