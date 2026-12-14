@@ -1,0 +1,46 @@
+{
+  "title": "EU border systems status: EES and ETIAS",
+  "url": "https://nomadswipe.com/data/eu-border-status.html",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "last_checked": "2026-12-13",
+  "systems": {
+    "EES": {
+      "name": "Entry/Exit System",
+      "status": "fully operational",
+      "since": "2026-04-10",
+      "source": "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en"
+    },
+    "ETIAS": {
+      "name": "European Travel Information and Authorisation System",
+      "status": "not in operation; no start date announced",
+      "since": null,
+      "source": "https://travel-europe.europa.eu/etias_en"
+    }
+  },
+  "changes": [
+    {
+      "date": "2026-12-13",
+      "system": "ETIAS",
+      "change": "Checked: ETIAS is not in operation and no applications are collected. No start date is set; the EU says it will announce one several months before launch.",
+      "source": "https://travel-europe.europa.eu/etias_en"
+    },
+    {
+      "date": "2026-04-10",
+      "system": "EES",
+      "change": "EES fully operational. It replaces passport stamping and allows automatic detection of overstayers.",
+      "source": "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en"
+    },
+    {
+      "date": "2025-10-12",
+      "system": "EES",
+      "change": "Launch date of the progressive start of EES operations, as set by the Commission on 30 July 2025.",
+      "source": "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en"
+    },
+    {
+      "date": "2025-07-26",
+      "system": "EES",
+      "change": "Regulation (EU) 2025/1534 on the progressive start of EES operations enters into force (adopted 18 July 2025).",
+      "source": "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en"
+    }
+  ]
+}
