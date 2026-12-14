@@ -1,0 +1,389 @@
+[
+ {
+  "countryCode": "IN",
+  "name": "India",
+  "years": [
+   2027
+  ],
+  "source": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435",
+  "sourceName": "Government of India, Department of Posts letter of 8 Sep 2026 forwarding DoPT Office Memorandum 12/2/2023-JCA of 16 Jul 2026 (Annexure I, gazetted holidays)",
+  "note": "Central-government gazetted list for offices in Delhi/New Delhi. States add their own holidays. Id-ul-Fitr, Id-ul-Zuha, Muharram and Id-e-Milad may move by a day with the moon.",
+  "holidays": [
+   {
+    "date": "2027-01-26",
+    "localName": "Republic Day",
+    "name": "Republic Day"
+   },
+   {
+    "date": "2027-03-10",
+    "localName": "Id-ul-Fitr",
+    "name": "Id-ul-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-23",
+    "localName": "Holi",
+    "name": "Holi"
+   },
+   {
+    "date": "2027-03-26",
+    "localName": "Good Friday",
+    "name": "Good Friday"
+   },
+   {
+    "date": "2027-04-15",
+    "localName": "Ram Navami",
+    "name": "Ram Navami"
+   },
+   {
+    "date": "2027-04-19",
+    "localName": "Mahavir Jayanti",
+    "name": "Mahavir Jayanti"
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Id-ul-Zuha (Bakrid)",
+    "name": "Id-ul-Zuha (Bakrid)",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-20",
+    "localName": "Buddha Purnima",
+    "name": "Buddha Purnima"
+   },
+   {
+    "date": "2027-06-16",
+    "localName": "Muharram",
+    "name": "Muharram",
+    "tentative": true
+   },
+   {
+    "date": "2027-08-15",
+    "localName": "Independence Day",
+    "name": "Independence Day"
+   },
+   {
+    "date": "2027-08-15",
+    "localName": "Milad-un-Nabi (Id-e-Milad)",
+    "name": "Milad-un-Nabi (Id-e-Milad)",
+    "tentative": true
+   },
+   {
+    "date": "2027-08-25",
+    "localName": "Janmashtami (Vaishnav)",
+    "name": "Janmashtami (Vaishnav)"
+   },
+   {
+    "date": "2027-10-02",
+    "localName": "Mahatma Gandhi's Birthday",
+    "name": "Mahatma Gandhi's Birthday"
+   },
+   {
+    "date": "2027-10-09",
+    "localName": "Dussehra (Vijaya Dashmi)",
+    "name": "Dussehra (Vijaya Dashmi)"
+   },
+   {
+    "date": "2027-10-29",
+    "localName": "Diwali (Deepavali)",
+    "name": "Diwali (Deepavali)"
+   },
+   {
+    "date": "2027-11-14",
+    "localName": "Guru Nanak's Birthday",
+    "name": "Guru Nanak's Birthday"
+   },
+   {
+    "date": "2027-12-25",
+    "localName": "Christmas Day",
+    "name": "Christmas Day"
+   }
+  ]
+ },
+ {
+  "countryCode": "MY",
+  "name": "Malaysia",
+  "years": [
+   2027
+  ],
+  "source": "https://www.fmm.org.my/uploads/files/fmm/20260828_144306_GI15%20-%202027%20Public%20Holiday%20National%20&%20State%20-%2027%20Aug.pdf",
+  "sourceName": "Public Holidays in Malaysia for Year 2027 (Cabinet, Constitution and Inter-Governmental Relations Division, Prime Minister's Department, announced 27 Aug 2026; copy published by the Federation of Malaysian Manufacturers)",
+  "note": "Federal holidays (marked N for Kuala Lumpur). Each state adds its own, including New Year's Day in most states. A holiday on a Sunday (7 Feb, 6 Jun, 15 Aug) is replaced by the next day, not shown here. Islamic dates and Deepavali may change.",
+  "holidays": [
+   {
+    "date": "2027-02-06",
+    "localName": "Chinese New Year",
+    "name": "Chinese New Year"
+   },
+   {
+    "date": "2027-02-07",
+    "localName": "Chinese New Year (2nd day)",
+    "name": "Chinese New Year (2nd day)"
+   },
+   {
+    "date": "2027-03-10",
+    "localName": "Hari Raya Puasa",
+    "name": "Hari Raya Puasa",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-11",
+    "localName": "Hari Raya Puasa (2nd day)",
+    "name": "Hari Raya Puasa (2nd day)",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-01",
+    "localName": "Workers' Day",
+    "name": "Workers' Day"
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Hari Raya Qurban",
+    "name": "Hari Raya Qurban",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-20",
+    "localName": "Wesak Day",
+    "name": "Wesak Day"
+   },
+   {
+    "date": "2027-06-06",
+    "localName": "Awal Muharam (Maal Hijrah)",
+    "name": "Awal Muharam (Maal Hijrah)",
+    "tentative": true
+   },
+   {
+    "date": "2027-06-07",
+    "localName": "SPB Yang di-Pertuan Agong's Birthday",
+    "name": "SPB Yang di-Pertuan Agong's Birthday"
+   },
+   {
+    "date": "2027-08-15",
+    "localName": "Prophet Muhammad's Birthday",
+    "name": "Prophet Muhammad's Birthday",
+    "tentative": true
+   },
+   {
+    "date": "2027-08-31",
+    "localName": "National Day",
+    "name": "National Day"
+   },
+   {
+    "date": "2027-09-16",
+    "localName": "Malaysia Day",
+    "name": "Malaysia Day"
+   },
+   {
+    "date": "2027-10-28",
+    "localName": "Deepavali",
+    "name": "Deepavali",
+    "tentative": true
+   },
+   {
+    "date": "2027-12-25",
+    "localName": "Christmas",
+    "name": "Christmas"
+   }
+  ]
+ },
+ {
+  "countryCode": "TH",
+  "name": "Thailand",
+  "years": [
+   2027
+  ],
+  "source": "https://www.bot.or.th/content/dam/bot/fipcs/documents/FPG/2569/EngPDF/25690175.pdf",
+  "sourceName": "Bank of Thailand Notification No. 37/2569, financial institutions' holidays for 2027 (18 days, announced 17 Aug 2026)",
+  "note": "Bank of Thailand list of financial-institution holidays, which also shows the days banks and most offices close. Branches in the far south add Eid and Chinese New Year.",
+  "holidays": [
+   {
+    "date": "2027-01-01",
+    "localName": "New Year's Day",
+    "name": "New Year's Day"
+   },
+   {
+    "date": "2027-02-22",
+    "localName": "Substitution for Makha Bucha Day (Sunday 21 February 2027)",
+    "name": "Substitution for Makha Bucha Day (Sunday 21 February 2027)"
+   },
+   {
+    "date": "2027-04-06",
+    "localName": "Chakri Memorial Day",
+    "name": "Chakri Memorial Day"
+   },
+   {
+    "date": "2027-04-13",
+    "localName": "Songkran Festival",
+    "name": "Songkran Festival"
+   },
+   {
+    "date": "2027-04-14",
+    "localName": "Songkran Festival",
+    "name": "Songkran Festival"
+   },
+   {
+    "date": "2027-04-15",
+    "localName": "Songkran Festival",
+    "name": "Songkran Festival"
+   },
+   {
+    "date": "2027-05-03",
+    "localName": "Substitution for National Labour Day (Saturday 1 May 2027)",
+    "name": "Substitution for National Labour Day (Saturday 1 May 2027)"
+   },
+   {
+    "date": "2027-05-04",
+    "localName": "Coronation Day",
+    "name": "Coronation Day"
+   },
+   {
+    "date": "2027-05-20",
+    "localName": "Visakha Bucha Day",
+    "name": "Visakha Bucha Day"
+   },
+   {
+    "date": "2027-06-03",
+    "localName": "H.M. Queen Suthida Bajrasudhabimalalakshana's Birthday",
+    "name": "H.M. Queen Suthida Bajrasudhabimalalakshana's Birthday"
+   },
+   {
+    "date": "2027-07-19",
+    "localName": "Substitution for Asarnha Bucha Day (Sunday 18 July 2027)",
+    "name": "Substitution for Asarnha Bucha Day (Sunday 18 July 2027)"
+   },
+   {
+    "date": "2027-07-28",
+    "localName": "H.M. King Maha Vajiralongkorn Phra Vajiraklaochaoyuhua's Birthday",
+    "name": "H.M. King Maha Vajiralongkorn Phra Vajiraklaochaoyuhua's Birthday"
+   },
+   {
+    "date": "2027-08-12",
+    "localName": "H.M. Queen Sirikit the Queen Mother's Birthday Anniversary and National Mother's Day",
+    "name": "H.M. Queen Sirikit the Queen Mother's Birthday Anniversary and National Mother's Day"
+   },
+   {
+    "date": "2027-10-13",
+    "localName": "H.M. King Bhumibol Adulyadej the Great Memorial Day",
+    "name": "H.M. King Bhumibol Adulyadej the Great Memorial Day"
+   },
+   {
+    "date": "2027-10-25",
+    "localName": "Substitution for H.M. King Chulalongkorn the Great Memorial Day (Saturday 23 October 2027)",
+    "name": "Substitution for H.M. King Chulalongkorn the Great Memorial Day (Saturday 23 October 2027)"
+   },
+   {
+    "date": "2027-12-06",
+    "localName": "Substitution for H.M. King Bhumibol Adulyadej the Great's Birthday, National Day and Father's Day (Sunday 5 December 2027)",
+    "name": "Substitution for H.M. King Bhumibol Adulyadej the Great's Birthday, National Day and Father's Day (Sunday 5 December 2027)"
+   },
+   {
+    "date": "2027-12-10",
+    "localName": "Constitution Day",
+    "name": "Constitution Day"
+   },
+   {
+    "date": "2027-12-31",
+    "localName": "New Year's Eve",
+    "name": "New Year's Eve"
+   }
+  ]
+ },
+ {
+  "countryCode": "PK",
+  "name": "Pakistan",
+  "years": [
+   2027
+  ],
+  "source": "https://cabinet.gov.pk/",
+  "sourceName": "Cabinet Division, Government of Pakistan: yearly circular on public and optional holidays",
+  "note": "The 2027 Cabinet Division circular was not out on 14 Dec 2026 (the 2026 one came on 19 Jan 2026). Fixed national days follow the annual circular; Eid, Ashura and Milad-un-Nabi dates are estimates and the government confirms them after the moon is sighted.",
+  "holidays": [
+   {
+    "date": "2027-02-05",
+    "localName": "Kashmir Solidarity Day",
+    "name": "Kashmir Solidarity Day"
+   },
+   {
+    "date": "2027-03-10",
+    "localName": "Eid ul-Fitr (1st day)",
+    "name": "Eid ul-Fitr (1st day)",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-11",
+    "localName": "Eid ul-Fitr (2nd day)",
+    "name": "Eid ul-Fitr (2nd day)",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-12",
+    "localName": "Eid ul-Fitr (3rd day)",
+    "name": "Eid ul-Fitr (3rd day)",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-23",
+    "localName": "Pakistan Day",
+    "name": "Pakistan Day"
+   },
+   {
+    "date": "2027-05-01",
+    "localName": "Labour Day",
+    "name": "Labour Day"
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid ul-Azha (1st day)",
+    "name": "Eid ul-Azha (1st day)",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-18",
+    "localName": "Eid ul-Azha (2nd day)",
+    "name": "Eid ul-Azha (2nd day)",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-19",
+    "localName": "Eid ul-Azha (3rd day)",
+    "name": "Eid ul-Azha (3rd day)",
+    "tentative": true
+   },
+   {
+    "date": "2027-06-14",
+    "localName": "Ashura (9th Muharram)",
+    "name": "Ashura (9th Muharram)",
+    "tentative": true
+   },
+   {
+    "date": "2027-06-15",
+    "localName": "Ashura (10th Muharram)",
+    "name": "Ashura (10th Muharram)",
+    "tentative": true
+   },
+   {
+    "date": "2027-08-14",
+    "localName": "Independence Day",
+    "name": "Independence Day"
+   },
+   {
+    "date": "2027-08-15",
+    "localName": "Eid Milad-un-Nabi",
+    "name": "Eid Milad-un-Nabi",
+    "tentative": true
+   },
+   {
+    "date": "2027-11-09",
+    "localName": "Allama Iqbal Day",
+    "name": "Allama Iqbal Day"
+   },
+   {
+    "date": "2027-12-25",
+    "localName": "Quaid-e-Azam Day and Christmas Day",
+    "name": "Quaid-e-Azam Day and Christmas Day"
+   }
+  ]
+ }
+]
