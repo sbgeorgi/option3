@@ -75,7 +75,7 @@
     <div class="ns-ask__body">
       <p class="ns-ask__say">NomadSwipe plans by swiping. Try a few real places and watch them land on a map.</p>
       <div class="ns-ask__get"><a class="ns-ask__play" href="/go/play/early/coworking-spaces-by-city" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a><a class="ns-ask__as" href="/go/ios/early/coworking-spaces-by-city" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a></div>
-      <p class="ns-desk"><img src="/static/ns/qr-get.svg" width="96" height="96" alt="QR code that opens nomadswipe.com/get on your phone"><span>Scan with your phone</span> <a data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&amp;body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a></p>
+      <p class="ns-desk"><img src="/static/ns/qr/coworking-spaces-by-city.svg" width="96" height="96" alt="QR code that opens nomadswipe.com/get on your phone"><span>Scan with your phone</span> <a data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&amp;body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fcoworking-spaces-by-city">Email myself the link</a></p>
     </div>
   </aside>
 <!-- ns-cta:end -->
@@ -105,7 +105,14 @@
 <!-- ns-cta:end -->
 <h2>Method</h2>
   <p>Source: OpenStreetMap, read through the public Overpass API on 2026-12-12 (<code>nwr["amenity"="coworking_space"]</code> inside the area of each city's administrative boundary relation; nodes, ways and relations each counted once). Boundary relations were found by Wikidata ID where a relation carries it, and by name for Athens (Wikidata Q1524 is on no OSM relation, so the Municipality of Athens relation was found by its Greek name). The relation ID and admin level are in the table and the CSV. Population is the official figure for the same boundary, with the source and year per city in the CSV; per 100,000 = spaces / residents &times; 100,000.</p>
-  <h2>Caveats</h2>
+  
+<!-- ns-cta:start -->
+<aside class="ns-mid" data-ask="mid" aria-label="Get NomadSwipe">
+  <p class="ns-mid__say">Prefer picking places by swiping? Keep the ones you like and see them on one map.</p>
+  <a class="ns-mid__go" href="/go/app/mid/coworking-spaces-by-city" rel="nofollow">Get the app</a>
+</aside>
+<!-- ns-cta:end -->
+<h2>Caveats</h2>
   <ul>
     <li>OpenStreetMap coverage depends on local mappers. A low count can mean few mapped spaces, not few spaces: Mexico City and Chicago show 2 each. The ratios say how well a city is mapped as much as how many spaces it has.</li>
     <li>Spaces tagged another way (<code>office=coworking</code>, <code>amenity=coworking</code>) are not in the headline count. The CSV holds the <code>office=coworking</code> count as a separate column (for example Chicago 17, Lisbon 34, Barcelona 55), so the two tags together give a very different ranking.</li>
@@ -124,7 +131,7 @@
   <p class="ns-close__say">Real places in any city. Keep the ones you like and see your trip on one map.</p>
   <div class="ns-close__get"><a class="ns-ask__play" href="/go/play/closing/coworking-spaces-by-city" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a><a class="ns-ask__as" href="/go/ios/closing/coworking-spaces-by-city" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a></div>
   <p class="ns-ask__note">Opens Google Play or the App Store.</p>
-  <p class="ns-desk"><img src="/static/ns/qr-get.svg" width="96" height="96" alt="QR code that opens nomadswipe.com/get on your phone"><span>Scan with your phone</span> <a data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&amp;body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a></p>
+  <p class="ns-desk"><img src="/static/ns/qr/coworking-spaces-by-city.svg" width="96" height="96" alt="QR code that opens nomadswipe.com/get on your phone"><span>Scan with your phone</span> <a data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&amp;body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fcoworking-spaces-by-city">Email myself the link</a></p>
   <p class="ns-close__map"><a href="/?from=coworking-spaces-by-city&amp;via=close" data-home="close">Try the live map first</a></p>
 </section>
 <!-- ns-cta:end -->
