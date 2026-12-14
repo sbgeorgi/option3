@@ -10,6 +10,7 @@
 /go/*  https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=go&utm_campaign=fallback&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dgo%26utm_campaign%3Dfallback  302
 # stable no-auth path for the city-places dataset (Bae7219 public-apis row); points at the current monthly file
 /data/city-places.json  /data/city-places-2026-12.json  200
+/data/travel-app-ratings  /data/travel-app-ratings.html  301!
 # trip-share receiver page (B98c320): /t/<token> serves t/index.html with the token in the URL
 # B9d7510: ?hl= (set by the app, read by link-preview bots) wins over the browser language
 /t/*  hl=pt  /pt/t/index.html  200
