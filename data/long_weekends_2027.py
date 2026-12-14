@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""Rebuild data/long-weekends-2027.{html,csv,ics} from the free Nager.Date API (nationwide holidays only).
+
+Run from anywhere: python data/long_weekends_2027.py   (stdlib only; 10 countries fetched in parallel)
+Self-check at the end asserts HTML rows == CSV rows == ICS VEVENTs and that the JSON-LD parses.
+"""
+import csv, html, io, json, re, sys, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
+from pathlib import Path
+
+YEAR = 2027
+ALL = COUNTRIES = [("PT", "Portugal"), ("ES", "Spain"), ("GR", "Greece"), ("AR", "Argentina"), ("MX", "Mexico"),
+             ("AT", "Austria"), ("BE", "Belgium"), ("TH", "Thailand"), ("US", "United States"), ("GB", "United Kingdom")]
+API = "https://date.nager.at/api/v3/PublicHolidays/%d/%s"
+DATA = Path(__file__).resolve().parent
+PAGE, CSV, ICS = (DATA / ("long-weekends-2027." + e) for e in ("html", "csv", "ics"))
+URL = "https://nomadswipe.com/data/long-weekends-2027"
+ALL = list(ALL)  # full brief list; COUNTRIES shrinks to the covered ones at run time
+MISSING = []
+DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+
+def fetch(code):
+    req = urllib.request.Request(API % (YEAR, code), headers={"User-Agent": "NomadSwipe-data-build/1.0 (support@nomadswipe.com)"})
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                body = r.read()
+                return code, (json.loads(body) if body.strip() else None)  # 204/empty = country not covered by Nager.Date
+        except Exception as e:  # retry with backoff; Nager is a free service
+            if attempt == 5:
+                raise RuntimeError(f"{code}: {e}")
+            time.sleep(1.5 * (attempt + 1))
+
+
+def rows_for(code, name, holidays):
+    nat = [h for h in holidays if h["global"] is True]  # nationwide only
+    byday = {}
+    for h in nat:
+        d = date.fromisoformat(h["date"])
+        cur = byday.setdefault(d, {"name": [], "local": []})
+        if h["name"] not in cur["name"]:
+            cur["name"].append(h["name"])
+            cur["local"].append(h["localName"])
+    off = lambda d: d.weekday() >= 5 or d in byday
+    out = []
+    for d in sorted(byday):
+        wd = d.weekday()
+        if wd not in (0, 1, 3, 4):  # Mon/Fri = 3-day weekend, Tue/Thu = bridge day, Wed and weekends skipped
+            continue
+        win = {d}
+        pto = 0
+        bridge = d - timedelta(days=1) if wd == 1 else d + timedelta(days=1) if wd == 3 else None
+        if bridge and not off(bridge):
+            win.add(bridge)
+            pto = 1
+        s, e = min(win), max(win)
+        while off(s - timedelta(days=1)):
+            s -= timedelta(days=1)
+        while off(e + timedelta(days=1)):
+            e += timedelta(days=1)
+        nm, lc = " / ".join(byday[d]["name"]), " / ".join(byday[d]["local"])
+        out.append(dict(code=code, country=name, date=d, weekday=DAYS[wd], name=nm, local=lc,
+                        type="Bridge day (1 PTO day)" if pto else "Long weekend (no PTO)",
+                        days_off=(e - s).days + 1, pto=pto, start=s, end=e,
+                        bridge=bridge if pto else None))
+    return out, len(nat), len(holidays)
+
+
+def fmt(d):
+    return f"{d.strftime('%a')} {d.day} {d.strftime('%b')}"
+
+
+def table_html(rows):
+    h = ['<div class="tablewrap"><table>',
+         '<thead><tr><th scope="col">Date</th><th scope="col">Holiday</th><th scope="col">Type</th><th scope="col">Days off</th>'
+         '<th scope="col">PTO</th><th scope="col">Time off</th></tr></thead>', '<tbody>']
+    for r in rows:
+        loc = f' <span class="sub">({html.escape(r["local"])})</span>' if r["local"] != r["name"] else ""
+        win = f'{fmt(r["start"])} to {fmt(r["end"])}'
+        if r["bridge"]:
+            win += f' (take {r["bridge"].strftime("%a")} {r["bridge"].day} {r["bridge"].strftime("%b")})'
+        h.append(f'<tr><th scope="row"><time datetime="{r["date"]}">{fmt(r["date"])}</time></th>'
+                 f'<td>{html.escape(r["name"])}{loc}</td><td>{r["type"]}</td><td>{r["days_off"]}</td><td>{r["pto"]}</td><td>{win}</td></tr>')
+    h += ['</tbody>', '</table></div>']
+    return "\n".join(h)
+
+
+def build_section(results, retrieved):
+    parts, glance = [], []
+    for code, name in COUNTRIES:
+        rows, nat, total = results[code]
+        long_n = sum(1 for r in rows if not r["pto"])
+        glance.append(f'<li><a href="#{code.lower()}">{name}</a>: {long_n} long weekend{"" if long_n == 1 else "s"} and '
+                      f'{len(rows) - long_n} bridge day{"" if len(rows) - long_n == 1 else "s"} ({nat} nationwide holidays)</li>')
+        parts.append(f'<h2 id="{code.lower()}">{name} ({code}) long weekends 2027</h2>\n' + table_html(rows))
+    n = sum(len(v[0]) for v in results.values())
+    return n, "\n".join([
+        f'<p>Dated {retrieved}. {n} long weekends and bridge days across {len(COUNTRIES)} countries.</p>',
+        '<h2>At a glance</h2>', '<ul>', *glance, '</ul>', *parts])
+
+
+def csv_text(results):
+    b = io.StringIO()
+    w = csv.writer(b, lineterminator="\r\n")
+    w.writerow(["country_code", "country", "holiday_date", "weekday", "holiday_name", "local_name", "type",
+                "days_off", "pto_days", "time_off_start", "time_off_end"])
+    for code, _ in COUNTRIES:
+        for r in results[code][0]:
+            w.writerow([r["code"], r["country"], r["date"], r["weekday"], r["name"], r["local"], r["type"],
+                        r["days_off"], r["pto"], r["start"], r["end"]])
+    return b.getvalue()
+
+
+def esc_ics(s):
+    return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,")
+
+
+def ics_text(results, stamp):
+    L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NomadSwipe//Long weekends 2027//EN", "CALSCALE:GREGORIAN",
+         "X-WR-CALNAME:Long weekends and bridge days 2027",
+         "X-WR-CALDESC:Nationwide public holidays on Mon/Tue/Thu/Fri. CC BY 4.0 NomadSwipe. Source: Nager.Date."]
+    for code, _ in COUNTRIES:
+        for r in results[code][0]:
+            kind = "bridge day, 1 PTO day" if r["pto"] else "long weekend"
+            L += ["BEGIN:VEVENT", f"UID:{code}-{r['date']}@long-weekends-2027.nomadswipe.com", f"DTSTAMP:{stamp}",
+                  f"DTSTART;VALUE=DATE:{r['start']:%Y%m%d}", f"DTEND;VALUE=DATE:{r['end'] + timedelta(days=1):%Y%m%d}",
+                  f"SUMMARY:{esc_ics(code + ': ' + str(r['days_off']) + ' days off, ' + r['name'])}",
+                  f"DESCRIPTION:{esc_ics(r['country'] + ' ' + kind + ' around ' + r['name'] + ' on ' + r['date'].isoformat() + '.')}",
+                  "TRANSP:TRANSPARENT", "END:VEVENT"]
+    L.append("END:VCALENDAR")
+    return "\r\n".join(L) + "\r\n"  # RFC 5545 needs CRLF; .gitattributes marks *.ics -text
+
+
+def blocks_from_existing():
+    """Reuse the site skin and CTA style blocks (kept in sync by the site-wide tools) from this page, else city-places."""
+    src = (PAGE if PAGE.exists() else DATA / "city-places.html").read_text(encoding="utf-8")
+    g = lambda tag: re.search(rf"<!-- ns-{tag}:start -->.*?<!-- ns-{tag}:end -->", src, re.S).group(0)
+    skin = g("skin")
+    cta_style = re.search(r"<!-- ns-cta:start -->\s*(<style>.*?</style>)\s*<!-- ns-cta:end -->", src, re.S).group(1)
+    return skin, cta_style
+
+
+def names_list():
+    n = [{"United States": "the US", "United Kingdom": "the UK"}.get(x, x) for _, x in COUNTRIES]
+    return ", ".join(n[:-1]) + " and " + n[-1]
+
+
+def page(section, skin, cta_style, today, n, ncountries):
+    k = len(COUNTRIES)
+    TITLE = f"Long Weekends and Bridge Days 2027: Free Tables for {k} Countries (CSV, ICS)"
+    DESC = (f"2027 long weekends and bridge days for {names_list()}: every nationwide holiday on a Monday to Friday, "
+            "with the PTO day to take. Free CSV and ICS, CC BY 4.0.")
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Dataset", "@id": URL + ".html#dataset", "name": f"Long weekends and bridge days 2027, {k} countries",
+         "description": DESC, "url": URL + ".html", "dateModified": today, "inLanguage": "en",
+         "temporalCoverage": f"{YEAR}-01-01/{YEAR}-12-31", "license": "https://creativecommons.org/licenses/by/4.0/",
+         "isBasedOn": "https://date.nager.at/",
+         "creator": {"@type": "Organization", "name": "NomadSwipe", "url": "https://nomadswipe.com/"},
+         "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": URL + ".csv"},
+                          {"@type": "DataDownload", "encodingFormat": "text/calendar", "contentUrl": URL + ".ics"}]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "NomadSwipe", "item": "https://nomadswipe.com/"},
+            {"@type": "ListItem", "position": 2, "name": "Data", "item": "https://nomadswipe.com/data/"},
+            {"@type": "ListItem", "position": 3, "name": "Long weekends 2027", "item": URL + ".html"}]}]}
+    ldj = json.dumps(ld, indent=1, ensure_ascii=False).replace("</", "<\\/")
+    e = html.escape
+    missing_note = (f" Not included: {', '.join(MISSING)}, because Nager.Date returns no {YEAR} data for "
+                    f"{'it' if len(MISSING) == 1 else 'them'}.") if MISSING else ""
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(TITLE)}</title>
+<meta name="description" content="{e(DESC)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="{URL}.html">
+  <meta name="apple-itunes-app" content="app-id=6825559595, app-argument={URL}.html">
+<meta name="theme-color" content="#00456B">
+<link rel="icon" type="image/png" sizes="192x192" href="../static/icon-192.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NomadSwipe">
+<meta property="og:url" content="{URL}.html">
+<meta property="og:title" content="{e(TITLE)}">
+<meta property="og:description" content="{e(DESC)}">
+<meta property="og:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{ldj}
+</script>
+<script src="/static/consent.js"></script>
+{skin}
+
+<!-- ns-cta:start -->
+{cta_style}
+<!-- ns-cta:end -->
+</head>
+<body class="ns-g6">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">NomadSwipe</a>
+  <a class="all" href="/alternatives/">All guides</a>
+  <a class="get" href="/go/app/data/data-hub" rel="nofollow">Get the app</a>
+</div></header>
+<main id="main" class="wrap">
+  <div class="ns-mast"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">NomadSwipe</a> &rsaquo; <a href="/data/">Data</a> &rsaquo; Long weekends 2027</nav>
+  <h1>Long Weekends and Bridge Days 2027: {k} Countries</h1></div>
+  <p>Every nationwide public holiday in 2027 that falls on a Monday, Tuesday, Thursday or Friday, for {names_list()}. A Monday or Friday holiday gives a 3-day weekend with no leave. A Tuesday or Thursday holiday gives a 4-day weekend if you take the one day in between (the PTO day). Download the tables as <a href="/data/long-weekends-2027.csv">CSV</a> or add them to your calendar as <a href="/data/long-weekends-2027.ics">ICS</a>.</p>
+<!-- lw:section:start -->
+{section}
+<!-- lw:section:end -->
+  <h2>Method and source</h2>
+  <p>Source: <a href="https://date.nager.at/">Nager.Date</a> public holiday API, <code>https://date.nager.at/api/v3/PublicHolidays/{YEAR}/XX</code>, retrieved {today}. We keep only nationwide holidays (<code>global = true</code>), so holidays that apply to some regions, states or counties only are left out. Holidays on a Wednesday, Saturday or Sunday are not listed. The time-off window counts adjoining weekends and other nationwide holidays, and uses {YEAR} holidays only, so a window at either end of the year may run longer than shown. Dates are as the API lists them: a country that moves a holiday to another day (for example a substitute Monday) may differ, so check your employer's calendar before you book. Employers' own extra days are not counted.{missing_note}</p>
+  <h2>Licence and reuse</h2>
+  <p>Free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: credit "NomadSwipe" with a link to this page. Underlying holiday data: Nager.Date. Datasets on one page: <a href="/data/">NomadSwipe data</a>.</p>
+  <h2>Corrections</h2>
+  <p>Spotted a wrong date? Email <a href="mailto:support@nomadswipe.com?subject=Long%20weekends%202027">support@nomadswipe.com</a> with the official source. We fix confirmed errors and update the date at the top of the page. Last built {today}.</p>
+</main>
+
+<!-- ns-cta:start -->
+<section class="ns-close" data-ask="closing" aria-label="Get NomadSwipe">
+  <p class="ns-close__h">Swipe the world.</p>
+  <p class="ns-close__say">Real places in any city. Keep the ones you like and see your trip on one map.</p>
+  <div class="ns-close__get"><a class="ns-ask__play" href="/go/play/closing/data-hub" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a><a class="ns-ask__as" href="/go/ios/closing/data-hub" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a></div>
+  <p class="ns-ask__note">Opens Google Play or the App Store.</p>
+  <p class="ns-desk"><img src="/static/ns/qr/data-hub.svg" width="96" height="96" alt="QR code that opens nomadswipe.com/get on your phone"><span>Scan with your phone</span> <a data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&amp;body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fdata-hub">Email myself the link</a></p>
+  <p class="ns-close__map"><a href="/?from=data-hub&amp;via=close" data-home="close">Try the live map first</a></p>
+</section>
+<!-- ns-cta:end -->
+<footer><div class="wrap">
+  <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
+</div></footer>
+
+<!-- ns-cta:start -->
+<script defer src="/static/ns/cta.js" data-slug="data-hub"></script>
+<!-- ns-cta:end -->
+</body>
+</html>
+"""
+
+
+def selfcheck():
+    from html.parser import HTMLParser
+    src = PAGE.read_text(encoding="utf-8")
+
+    class P(HTMLParser):
+        rows = 0
+        ld = None
+        _in = False
+        _body = False
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "tbody":
+                self._body = True
+            if tag == "tr" and self._body:
+                self.rows += 1
+            if tag == "script" and ("type", "application/ld+json") in attrs:
+                self._in = True
+
+        def handle_endtag(self, tag):
+            if tag == "tbody":
+                self._body = False
+            if tag == "script":
+                self._in = False
+
+        def handle_data(self, data):
+            if self._in:
+                self.ld = json.loads(data)
+
+    p = P()
+    p.feed(src)
+    csv_rows = len(list(csv.DictReader(io.StringIO(CSV.read_text(encoding="utf-8")))))
+    vevents = ICS.read_bytes().count(b"BEGIN:VEVENT")
+    assert p.rows == csv_rows == vevents > 0, (p.rows, csv_rows, vevents)
+    assert p.ld and p.ld["@graph"][0]["@type"] == "Dataset"
+    print(f"selfcheck ok: html rows={p.rows} csv rows={csv_rows} ics VEVENT={vevents} json-ld parsed")
+
+
+def main():
+    with ThreadPoolExecutor(len(COUNTRIES)) as ex:
+        raw = dict(ex.map(fetch, [c for c, _ in COUNTRIES]))
+    missing = [c for c, _ in COUNTRIES if not raw[c]]
+    for c in missing:
+        print(f"WARNING {c}: Nager.Date has no {YEAR} data (empty answer); left out of the page, CSV and ICS")
+    COUNTRIES[:] = [(c, n) for c, n in COUNTRIES if c not in missing]
+    MISSING[:] = [n for c, n in ALL if c in missing]
+    results = {c: rows_for(c, n, raw[c]) for c, n in COUNTRIES}
+    today = date.today().isoformat()
+    n, section = build_section(results, today)
+    skin, cta_style = blocks_from_existing()
+    PAGE.write_text(page(section, skin, cta_style, today, n, len(COUNTRIES)), encoding="utf-8", newline="\n")
+    CSV.write_text(csv_text(results), encoding="utf-8", newline="")
+    ICS.write_bytes(ics_text(results, today.replace("-", "") + "T000000Z").encode("utf-8"))
+    for c, nme in COUNTRIES:
+        r, nat, tot = results[c]
+        print(f"{c}: {tot} listed, {nat} nationwide, {len(r)} rows")
+    selfcheck()
+
+
+if __name__ == "__main__":
+    main()
