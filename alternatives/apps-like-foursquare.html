@@ -108,6 +108,14 @@
             "@type": "Answer",
             "text": "Only in part. NomadSwipe (Android and iPhone) is our app. It is not a check-in app: there are no check-ins, no friends feed and no badges. It is for choosing places in a city: swipe real restaurants, sights, bars and stays, save the ones you like and see them pinned on a trip map."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Is NomadSwipe a Foursquare Pilgrim alternative?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Foursquare Pilgrim is a location SDK that developers build into their own apps, and Foursquare's pages say access is by application. NomadSwipe is a consumer Android app for swiping and saving places on a trip map, not an SDK. For developer-side options, see the section on Pilgrim SDK alternatives above."
+          }
         }
       ]
     }
@@ -226,14 +234,7 @@
   <h3 id="tripadvisor">Tripadvisor: reviews and booking, with saves</h3>
   <p>The Play listing for "Tripadvisor: Plan &amp; Book Trips" says you can save favorite experiences, hotels and restaurants, get an itinerary planner with an AI trip builder based on your saves, book places to stay, and read traveler reviews. It shows "Contains ads", 4.5 from 1.47M reviews and 100M+ downloads. Its saves help page returned an error, so how saving works is taken from the listing alone. It is the nearest thing here to City Guide's tips and reviews, with booking added. See <a href="tripadvisor-alternatives.html">Tripadvisor alternatives</a>.</p>
 
-  
-<!-- ns-cta:start -->
-<aside class="ns-mid" data-ask="mid" aria-label="Get NomadSwipe">
-  <p class="ns-mid__say">Prefer picking places by swiping? Keep the ones you like and see them on one map.</p>
-  <a class="ns-mid__go" href="/go/app/mid/apps-like-foursquare" rel="nofollow">Get the app</a>
-</aside>
-<!-- ns-cta:end -->
-<h2>Taking your Foursquare and Swarm places with you</h2>
+  <h2>Taking your Foursquare and Swarm places with you</h2>
   <p>This was the most useful thing I found. Two pages describe it, and I followed neither, so treat both as what the companies say.</p>
   <ol>
     <li><strong>Request your data from Foursquare.</strong> The City Guide Sunset page gives these steps on the web: log in at foursquare.com, open Settings from your name, choose Privacy Settings, click Initiate Data Download Request, confirm the email, then use the link in the second email. It says the export covers both City Guide and Swarm data, and that the option stays after the shutdown. There is a similar path inside the City Guide app, which no longer exists.</li>
@@ -241,7 +242,14 @@
   </ol>
   <p>The same Foursquare page says your City Guide lists "will remain available" and that you can still edit them on the web, while its first answer says City Guide as a whole will not be available after early 2025. I flag that under the disagreements below. The practical step is the same: export now.</p>
 
-  <h2>Where the sources disagree</h2>
+  
+<!-- ns-cta:start -->
+<aside class="ns-mid" data-ask="mid" aria-label="Get NomadSwipe">
+  <p class="ns-mid__say">Prefer picking places by swiping? Keep the ones you like and see them on one map.</p>
+  <a class="ns-mid__go" href="/go/app/mid/apps-like-foursquare" rel="nofollow">Get the app</a>
+</aside>
+<!-- ns-cta:end -->
+<h2>Where the sources disagree</h2>
   <ol>
     <li><strong>Swarm's review count on one page.</strong> On 20 November the Play header shows 4.2 from 420K reviews; the ratings block further down the same page shows 4.2 from 410K. I quote the header and say Play showed it.</li>
     <li><strong>City Guide on the web.</strong> Foursquare's sunset page says the web version stays until "early in the 2025 New Year" and that after that City Guide "in its entirety" will be unavailable, yet it also says lists can be accessed and edited on the web after the sunset. The page is marked as updated a year ago, so it is unclear which statement is current.</li>
@@ -271,11 +279,24 @@
 
   <p class="meta">Related comparisons: finding things to do in a new city.</p>
 
+  <h2 id="pilgrim">Foursquare Pilgrim alternative: what Pilgrim is</h2>
+  <p>Foursquare Pilgrim is a location SDK for developers, not an app you install to find places. Foursquare's developer docs, read on 14 December 2026, list Pilgrim SDK versions for Android, iOS and React Native, described as a way to "build powerful location-aware app experiences", with integrations such as Amazon S3 and Salesforce Marketing Cloud. Foursquare's old Pilgrim product address now opens its Movement SDK page, which says the SDK turns location signals into labels such as "at a restaurant" or "at home" using Foursquare's place data, and that you apply for SDK access first. I found no page that says outright that Movement SDK is Pilgrim's new name, so I treat them as closely related, not identical. NomadSwipe is a consumer Android app for swiping and saving places on a trip map. It is not an SDK and it is not a Pilgrim alternative. If you came here as a traveller, the apps compared above are the alternatives.</p>
+
+  <h2 id="pilgrim-sdk-alternatives">Foursquare Pilgrim SDK alternatives for developers</h2>
+  <p>The right swap depends on which part of Pilgrim you need. I compared only what each documentation page says, not how well any of them works.</p>
+  <ul>
+    <li><strong>Entering and leaving a place:</strong> Android's <a href="https://developer.android.com/develop/sensors-and-location/location/geofencing">geofencing guide</a> defines a fence by latitude, longitude and radius, sends enter, exit and dwell events, allows 100 geofences per app per device user, and needs fine location plus background location on Android 10 and higher.</li>
+    <li><strong>Visits on iPhone:</strong> Apple's <a href="https://developer.apple.com/documentation/corelocation/clvisit">CLVisit</a> describes places the user has been, delivered by the system with arrival and departure times. The page mentions a location and times, not a venue name or category.</li>
+    <li><strong>Place data:</strong> Google's <a href="https://developers.google.com/maps/documentation/places/web-service/overview">Places API (New)</a> offers text and nearby search and place details such as hours, reviews and photos, after you set up billing.</li>
+  </ul>
+  <p>Those three pages do not show the Movement SDK's "at a restaurant" labels or its marketing integrations. NomadSwipe is not part of this list: it is the consumer app described above.</p>
+
   <h2>FAQ</h2>
   <details><summary>Is the Foursquare City Guide app still available?</summary><p>No. Foursquare's <a href="https://support.foursquare.com/hc/en-us/articles/17402902423708-City-Guide-Sunset">support page</a> says the City Guide app was available until 15 December 2024 and that the web version would follow in early 2025. On 16 November 2026 Apple's store address for City Guide and its Google Play address both returned a not-found page. Foursquare says it closed City Guide to focus on Swarm.</p></details>
   <details><summary>What is the closest app to Foursquare today?</summary><p>For check-ins, Swarm, which is still made by Foursquare and is on Google Play and Apple's store. For finding places and keeping lists, the closest matches in this comparison are <a href="#google-maps">Google Maps</a>, <a href="#yelp">Yelp</a>, which has Been Here and Want to Go lists, and <a href="#mapstr">Mapstr</a>, which says it can import places saved on Foursquare and Swarm.</p></details>
   <details><summary>Can I move my Foursquare or Swarm places to another app?</summary><p>You can request your data from Foursquare: Settings, Privacy Settings, then Initiate Data Download Request, and Foursquare says the export covers City Guide and Swarm data. Mapstr's <a href="https://www.mapstr.com/fonctionnalites/importer-des-adresses">French feature page</a> says you can import places from Foursquare or Swarm into Mapstr.</p></details>
   <details><summary>Is NomadSwipe like Foursquare?</summary><p>Only in part. NomadSwipe (Android and iPhone) is our app. It is not a check-in app: there are no check-ins, no friends feed and no badges. It is for choosing places in a city: swipe real restaurants, sights, bars and stays, save the ones you like and see them pinned on a trip map.</p></details>
+  <details><summary>Is NomadSwipe a Foursquare Pilgrim alternative?</summary><p>No. Foursquare Pilgrim is a location SDK that developers build into their own apps, and Foursquare's pages say access is by application. NomadSwipe is a consumer Android app for swiping and saving places on a trip map, not an SDK. For developer-side options, see the section on Pilgrim SDK alternatives above.</p></details>
 
   <div class="cta">
     <p><strong>Choose the next places.</strong> NomadSwipe is on Google Play for Android and on the App Store for iPhone.</p>
@@ -297,6 +318,7 @@
     <li>Beli on Apple's store: <a href="https://apps.apple.com/app/id1478375386">https://apps.apple.com/app/id1478375386</a> and on Google Play: https://play.google.com/store/apps/details?id=com.beliapp.myapp</li>
     <li>Apple iPhone User Guide, custom guides: <a href="https://support.apple.com/guide/iphone/organize-places-with-custom-guides-iph0a53d4d7f/ios">https://support.apple.com/guide/iphone/organize-places-with-custom-guides-iph0a53d4d7f/ios</a> and Places and notes: <a href="https://support.apple.com/guide/iphone/add-places-and-notes-to-your-places-iph6838243e8/ios">https://support.apple.com/guide/iphone/add-places-and-notes-to-your-places-iph6838243e8/ios</a></li>
     <li>Tripadvisor on Google Play: https://play.google.com/store/apps/details?id=com.tripadvisor.tripadvisor (its saves help page returned an error)</li>
+    <li>Read on 14 December 2026 for the Pilgrim sections: <a href="https://docs.foursquare.com/developer/docs/pilgrim-sdk-overview">Foursquare Pilgrim SDK overview</a>, <a href="https://docs.foursquare.com/developer/docs/movement-sdk-overview">Movement SDK overview</a>, <a href="https://location.foursquare.com/products/pilgrim-sdk/">Pilgrim product address</a> (opened the Movement SDK page), <a href="https://developer.android.com/develop/sensors-and-location/location/geofencing">Android geofencing</a>, <a href="https://developer.apple.com/documentation/corelocation/clvisit">Apple CLVisit</a> and <a href="https://developers.google.com/maps/documentation/places/web-service/overview">Google Places API (New)</a></li>
     <li>NomadSwipe on Google Play: its Google Play listing, id com.gchertkov.SwipeNomad (what the app does, 50+ downloads, the sample trip)</li>
     <li>Comparison lists read on 20 November 2026 only to see which apps they name, not for facts: <a href="https://alternative.me/foursquare">alternative.me</a> (Yelp, Tripadvisor, Swarm), <a href="https://alternativeto.net/software/foursquare/">AlternativeTo</a> (Tripadvisor, Apple Maps, Yelp, Swarm, Mapstr) and <a href="https://appmus.com/alternatives-to/foursquare">Appmus</a> (Yelp, Tripadvisor)</li>
   </ul>
