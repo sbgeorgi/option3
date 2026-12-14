@@ -121,7 +121,7 @@
     <ol id="results" aria-label="Lookup results"></ol>
     <div class="fix" id="fix" hidden>
       <p><strong>Fix this trip in the app.</strong> Swap the flagged stops in NomadSwipe: swipe real places in the city, save the ones you like and see the trip on one map.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=inline&amp;utm_campaign=itinerary-to-map&amp;utm_content=itinerary-check&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dinline%26utm_campaign%3Ditinerary-to-map%26utm_content%3Ditinerary-check"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
+      <a href="/go/play/inline/itinerary-to-map" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
     </div>
     <p class="acts" id="exports" hidden>
       <button type="button" class="btn sec" id="kml">Download KML (Google My Maps)</button>
@@ -131,8 +131,6 @@
   <h2>What the reality check covers</h2>
   <p>The check uses a snapshot of the NomadSwipe deck, with hours as of 2026-12-14: 2,303 places with stored hours in Porto, Athens, Chiang Mai, New York City, Chicago, Lisbon, Tucson, Buenos Aires, Mexico City and Barcelona. A stop is flagged when its stored hours show it closed at the time you planned, or closed all day on the weekday you planned. Put a time on the line (&ldquo;8:00 PM: ...&rdquo;) and a weekday on the day heading, or pick the weekday of Day 1; with a time but no weekday, a stop is flagged only if it is open on no day at that time.</p>
   <p>Stored hours can be out of date, so confirm before you go. The deck holds no closed or moved reports yet, so the check cannot say a place has shut down or moved. Places that are not in the deck are mapped but not checked.</p>
-  <h2>How to use the KML in Google My Maps</h2>
-  <p>Open <a href="https://www.google.com/maps/d/" rel="noopener">Google My Maps</a>, create a map, choose Import and pick the KML file. Each place becomes a pin.</p>
   
 <!-- ns-cta:start -->
 <aside class="ns-mid" data-ask="mid" aria-label="Get NomadSwipe">
@@ -140,7 +138,9 @@
   <a class="ns-mid__go" href="/go/app/mid/itinerary-to-map" rel="nofollow">Get the app</a>
 </aside>
 <!-- ns-cta:end -->
-<h2>What it can find</h2>
+<h2>How to use the KML in Google My Maps</h2>
+  <p>Open <a href="https://www.google.com/maps/d/" rel="noopener">Google My Maps</a>, create a map, choose Import and pick the KML file. Each place becomes a pin.</p>
+  <h2>What it can find</h2>
   <p>Places are looked up in the free Open-Meteo geocoding service, which knows cities, towns and some well-known sights but not every restaurant or shop. If a line is not found and ends with a city (&ldquo;Park G&uuml;ell, Barcelona&rdquo;), the pin goes to that city and is marked approximate. Check the pins before you rely on them.</p>
   <aside aria-label="NomadSwipe app">
     <h2>Pick the places by swiping</h2>
