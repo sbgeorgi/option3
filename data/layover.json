@@ -1,0 +1,1000 @@
+{
+ "as_of": "2026-12-14",
+ "places_as_of": "2026-12-07",
+ "buffer_min": 180,
+ "min_window_min": 60,
+ "hop_min_per_km": 5,
+ "min_hop_min": 5,
+ "cities": {
+  "Athens": {
+   "airport": "ATH",
+   "airport_name": "Athens International Airport",
+   "country": "GR",
+   "lat": 37.98,
+   "lon": 23.73,
+   "minutes": 40,
+   "basis": "guide",
+   "arrive": "Syntagma",
+   "source": "Athens Transport guide: metro from the airport to Syntagma",
+   "url": "https://www.athenstransport.com/english/airport/",
+   "note": "The STASY Line 3 timetable page did not show the minutes when read; the 40 minutes is the guide's figure.",
+   "places": [
+    [
+     "Allou Fun Park",
+     37.97444,
+     23.67557,
+     "activity",
+     90
+    ],
+    [
+     "Acropolis Museum",
+     37.96844,
+     23.72853,
+     "museum",
+     75
+    ],
+    [
+     "Dionysos Zonar's",
+     37.96945,
+     23.72243,
+     "food and drink",
+     60
+    ],
+    [
+     "360 Cocktail Bar",
+     37.97625,
+     23.72557,
+     "food and drink",
+     60
+    ],
+    [
+     "Parthenon",
+     37.97152,
+     23.72672,
+     "landmark",
+     45
+    ],
+    [
+     "Fish Market",
+     37.98325,
+     23.75571,
+     "food and drink",
+     60
+    ],
+    [
+     "Tazza",
+     37.97552,
+     23.73181,
+     "food and drink",
+     60
+    ],
+    [
+     "Palmie Bistro Village Park Renti",
+     37.97561,
+     23.66729,
+     "food and drink",
+     60
+    ],
+    [
+     "Avocado",
+     37.97393,
+     23.733,
+     "food and drink",
+     60
+    ],
+    [
+     "Indian Haveli (Indian Reastaurant&Bar)",
+     37.96852,
+     23.73144,
+     "food and drink",
+     60
+    ],
+    [
+     "Temple of Olympian Zeus",
+     37.96929,
+     23.7331,
+     "landmark",
+     45
+    ],
+    [
+     "Kotili Cafe - Restaurant",
+     37.97578,
+     23.72507,
+     "food and drink",
+     60
+    ]
+   ]
+  },
+  "Barcelona": {
+   "airport": "BCN",
+   "airport_name": "Josep Tarradellas Barcelona-El Prat",
+   "country": "ES",
+   "lat": 41.39,
+   "lon": 2.17,
+   "minutes": 35,
+   "basis": "official",
+   "arrive": "Plaça de Catalunya",
+   "source": "Barcelona Turisme: Aerobús, journey time around 35 minutes",
+   "url": "https://www.barcelonaturisme.com/wv3/en/page/199/aerobus.html",
+   "note": "",
+   "places": [
+    [
+     "La Pedrera - Casa Milà",
+     41.39521,
+     2.16186,
+     "landmark",
+     45
+    ],
+    [
+     "Picasso Museum Barcelona",
+     41.38515,
+     2.18083,
+     "museum",
+     75
+    ],
+    [
+     "Ciutadella Park",
+     41.38813,
+     2.186,
+     "park",
+     60
+    ],
+    [
+     "Arcano Restaurant cave",
+     41.38498,
+     2.17865,
+     "food and drink",
+     60
+    ],
+    [
+     "Estruch Cafe-Restaurant",
+     41.38464,
+     2.17537,
+     "food and drink",
+     60
+    ],
+    [
+     "Palau de la Música Catalana",
+     41.38757,
+     2.17531,
+     "landmark",
+     45
+    ],
+    [
+     "Museu Nacional d'Art de Catalunya",
+     41.36847,
+     2.15354,
+     "museum",
+     75
+    ],
+    [
+     "Billy Brunch & Park",
+     41.3879,
+     2.17881,
+     "food and drink",
+     60
+    ],
+    [
+     "Viana Barcelona",
+     41.37981,
+     2.17625,
+     "food and drink",
+     60
+    ],
+    [
+     "Bellesguard",
+     41.40955,
+     2.12679,
+     "landmark",
+     45
+    ],
+    [
+     "Right Side Coffee Bar",
+     41.3826,
+     2.17525,
+     "food and drink",
+     60
+    ],
+    [
+     "Moco Museum Barcelona",
+     41.38469,
+     2.18154,
+     "museum",
+     75
+    ]
+   ]
+  },
+  "Buenos Aires": {
+   "airport": "EZE",
+   "airport_name": "Ministro Pistarini (Ezeiza)",
+   "country": "AR",
+   "lat": -34.6,
+   "lon": -58.38,
+   "minutes": 60,
+   "basis": "official",
+   "arrive": "downtown",
+   "source": "argentina.travel: by car 45 minutes to an hour (upper end used), longer in heavy traffic or rain",
+   "url": "https://www.argentina.travel/en/news/how-to-get-from-ezeiza-international-airport-to-downtown-buenos-aires",
+   "note": "Heavy traffic or rain can stretch the ride to 90 minutes.",
+   "places": [
+    [
+     "Café Tortoni",
+     -34.60875,
+     -58.37824,
+     "food and drink",
+     60
+    ],
+    [
+     "Museo Nacional De Bellas Artes",
+     -34.58385,
+     -58.39284,
+     "museum",
+     75
+    ],
+    [
+     "Parque Lezama",
+     -34.62651,
+     -58.36963,
+     "park",
+     60
+    ],
+    [
+     "D'Oro Italian Bar",
+     -34.60972,
+     -58.375,
+     "food and drink",
+     60
+    ],
+    [
+     "Trade Skybar",
+     -34.60331,
+     -58.37053,
+     "food and drink",
+     60
+    ],
+    [
+     "MALBA",
+     -34.5773,
+     -58.40389,
+     "museum",
+     75
+    ],
+    [
+     "Restaurante Palacio Espanol",
+     -34.61037,
+     -58.38048,
+     "food and drink",
+     60
+    ],
+    [
+     "Buque Museo Fragata ARA Presidente Sarmiento",
+     -34.60895,
+     -58.36577,
+     "museum",
+     75
+    ],
+    [
+     "Maria Fedele",
+     -34.61115,
+     -58.38699,
+     "food and drink",
+     60
+    ],
+    [
+     "Pony Line",
+     -34.59021,
+     -58.38254,
+     "food and drink",
+     60
+    ],
+    [
+     "Museo de los Niños",
+     -34.60354,
+     -58.41088,
+     "museum",
+     75
+    ],
+    [
+     "O'live",
+     -34.61271,
+     -58.37904,
+     "food and drink",
+     60
+    ]
+   ]
+  },
+  "Chicago": {
+   "airport": "ORD",
+   "airport_name": "O'Hare International Airport",
+   "country": "US",
+   "lat": 41.85003,
+   "lon": -87.65005,
+   "minutes": 45,
+   "basis": "official",
+   "arrive": "the Loop",
+   "source": "Chicago Transit Authority: Blue Line, O'Hare to downtown, 45 min",
+   "url": "https://www.transitchicago.com/airports/",
+   "note": "",
+   "places": [
+    [
+     "The Art Institute of Chicago",
+     41.8796,
+     -87.62234,
+     "museum",
+     75
+    ],
+    [
+     "Maggie Daley Park Climbing Wall",
+     41.88353,
+     -87.61926,
+     "activity",
+     90
+    ],
+    [
+     "Cafe Ba-Ba-Reeba!",
+     41.91897,
+     -87.6488,
+     "food and drink",
+     60
+    ],
+    [
+     "Three Dots and a Dash",
+     41.89029,
+     -87.63078,
+     "food and drink",
+     60
+    ],
+    [
+     "Landmark's Century Centre Cinema",
+     41.93338,
+     -87.64558,
+     "activity",
+     90
+    ],
+    [
+     "Haymarket Pub & Brewery",
+     41.88407,
+     -87.64717,
+     "food and drink",
+     60
+    ],
+    [
+     "Field Museum",
+     41.86625,
+     -87.61698,
+     "museum",
+     75
+    ],
+    [
+     "Fatpour Wicker Park: Ultimate Chicago Sports Bar",
+     41.90294,
+     -87.67763,
+     "food and drink",
+     60
+    ],
+    [
+     "Sunda New Asian - River North",
+     41.89096,
+     -87.63174,
+     "food and drink",
+     60
+    ],
+    [
+     "BITES Asian Kitchen + Bar",
+     41.94222,
+     -87.65227,
+     "food and drink",
+     60
+    ],
+    [
+     "Tuscan Market & Wine Shop",
+     42.08351,
+     -87.98547,
+     "food and drink",
+     60
+    ],
+    [
+     "Cafecito",
+     41.92529,
+     -87.63967,
+     "food and drink",
+     60
+    ]
+   ]
+  },
+  "Lisbon": {
+   "airport": "LIS",
+   "airport_name": "Humberto Delgado Airport",
+   "country": "PT",
+   "lat": 38.72,
+   "lon": -9.14,
+   "minutes": 18,
+   "basis": "official",
+   "arrive": "Saldanha",
+   "source": "Metro de Lisboa: Aeroporto to Saldanha (city centre), 18 min",
+   "url": "https://www.metrolisboa.pt/en/lisboa-by-metro-from-airport/",
+   "note": "Saldanha is the stop the Metro calls the city centre; Rossio and Baixa need a change.",
+   "places": [
+    [
+     "Oceanário de Lisboa",
+     38.76354,
+     -9.09373,
+     "museum",
+     75
+    ],
+    [
+     "Calouste Gulbenkian Museum",
+     38.7378,
+     -9.15355,
+     "museum",
+     75
+    ],
+    [
+     "Eduardo VII Park",
+     38.7283,
+     -9.15268,
+     "park",
+     60
+    ],
+    [
+     "Restaurant - Cervejaria Ramiro",
+     38.72026,
+     -9.1357,
+     "food and drink",
+     60
+    ],
+    [
+     "Jam Club",
+     38.71272,
+     -9.14623,
+     "food and drink",
+     60
+    ],
+    [
+     "Praça Dom Pedro IV",
+     38.71379,
+     -9.13934,
+     "landmark",
+     45
+    ],
+    [
+     "Gelato Davvero Time Out Market",
+     38.70704,
+     -9.14581,
+     "food and drink",
+     60
+    ],
+    [
+     "Copenhagen Coffee Lab & Bakery",
+     38.71474,
+     -9.15195,
+     "food and drink",
+     60
+    ],
+    [
+     "Belém Tower",
+     38.69158,
+     -9.21594,
+     "landmark",
+     45
+    ],
+    [
+     "Museu Nacional do Azulejo",
+     38.72503,
+     -9.11351,
+     "museum",
+     75
+    ],
+    [
+     "Jardim da Estrela",
+     38.71477,
+     -9.15926,
+     "park",
+     60
+    ],
+    [
+     "Las Gringas",
+     38.73178,
+     -9.10534,
+     "food and drink",
+     60
+    ]
+   ]
+  },
+  "Mexico City": {
+   "airport": "MEX",
+   "airport_name": "Benito Juárez International Airport (AICM)",
+   "country": "MX",
+   "lat": 19.43,
+   "lon": -99.13,
+   "minutes": 50,
+   "basis": "estimate",
+   "arrive": "the centre",
+   "source": "Our planning figure. AICM and CDMX pages name the Metro (Line 5) and Metrobús (Line 4) but give no minutes",
+   "url": "https://aicm.com.mx/transportation/metro",
+   "note": "Traffic and Metro transfers vary a lot; treat as a rough figure.",
+   "places": [
+    [
+     "La casa de Toño en Vista Norte",
+     19.50215,
+     -99.12137,
+     "food and drink",
+     60
+    ],
+    [
+     "Palacio Postal",
+     19.43557,
+     -99.14021,
+     "museum",
+     75
+    ],
+    [
+     "Parker & Lenox",
+     19.43089,
+     -99.15653,
+     "food and drink",
+     60
+    ],
+    [
+     "Sushi Roll Xola",
+     19.39788,
+     -99.1371,
+     "food and drink",
+     60
+    ],
+    [
+     "Estatua Ecuestre de Carlos IV",
+     19.43623,
+     -99.13964,
+     "landmark",
+     45
+    ],
+    [
+     "Mora Mora Market Roma Norte",
+     19.41942,
+     -99.16254,
+     "food and drink",
+     60
+    ],
+    [
+     "Ripley's Believe It or Not!",
+     19.42872,
+     -99.15686,
+     "museum",
+     75
+    ],
+    [
+     "Taquería Brasil Copacabana (Vértiz)",
+     19.36796,
+     -99.15589,
+     "food and drink",
+     60
+    ],
+    [
+     "Monumento, Acueducto de Chapultepec",
+     19.42265,
+     -99.16758,
+     "landmark",
+     45
+    ],
+    [
+     "Interactive Museum of Economics, MIDE",
+     19.43565,
+     -99.13823,
+     "museum",
+     75
+    ],
+    [
+     "El Califa",
+     19.37679,
+     -99.1607,
+     "food and drink",
+     60
+    ],
+    [
+     "Mr. Sushi Tezontle",
+     19.38434,
+     -99.08272,
+     "food and drink",
+     60
+    ]
+   ]
+  },
+  "New York City": {
+   "airport": "JFK",
+   "airport_name": "John F. Kennedy International Airport",
+   "country": "US",
+   "lat": 40.71,
+   "lon": -74.01,
+   "minutes": 60,
+   "basis": "estimate",
+   "arrive": "Manhattan",
+   "source": "Our planning figure. jfkairport.com gives only 'just 20 minutes from NY Penn or Grand Central Madison to the AirTrain'",
+   "url": "https://www.jfkairport.com/transportation/public-transport",
+   "note": "Add the AirTrain leg and the walk; subway routes are slower than the Long Island Rail Road.",
+   "places": [
+    [
+     "Thai Villa",
+     40.73901,
+     -73.99065,
+     "food and drink",
+     60
+    ],
+    [
+     "MoMA PS1",
+     40.74559,
+     -73.94695,
+     "museum",
+     75
+    ],
+    [
+     "Luke's Lobster Brooklyn Bridge Park",
+     40.70348,
+     -73.99413,
+     "food and drink",
+     60
+    ],
+    [
+     "Carmine's - 44th Street - NYC",
+     40.75743,
+     -73.98669,
+     "food and drink",
+     60
+    ],
+    [
+     "At Nine Restaurant & Bar",
+     40.75874,
+     -73.99211,
+     "food and drink",
+     60
+    ],
+    [
+     "Time Out Market New York",
+     40.70345,
+     -73.9921,
+     "landmark",
+     45
+    ],
+    [
+     "Cafe Grumpy - Financial District",
+     40.70395,
+     -74.01196,
+     "food and drink",
+     60
+    ],
+    [
+     "Up Thai",
+     40.76994,
+     -73.95792,
+     "food and drink",
+     60
+    ],
+    [
+     "Ramen DANBO Park Slope",
+     40.67615,
+     -73.97459,
+     "food and drink",
+     60
+    ],
+    [
+     "THEP Thai Restaurant",
+     40.77078,
+     -73.95723,
+     "food and drink",
+     60
+    ],
+    [
+     "Adrienne's Pizzabar",
+     40.70425,
+     -74.01012,
+     "food and drink",
+     60
+    ],
+    [
+     "BK Seafood Market",
+     40.63235,
+     -74.01099,
+     "food and drink",
+     60
+    ]
+   ]
+  },
+  "Porto": {
+   "airport": "OPO",
+   "airport_name": "Francisco Sá Carneiro Airport",
+   "country": "PT",
+   "lat": 41.15,
+   "lon": -8.61,
+   "minutes": 30,
+   "basis": "guide",
+   "arrive": "Trindade",
+   "source": "Visit Porto: Metro line E to Trindade, about 30 minutes (seen in a search result; the page text was not re-read)",
+   "url": "https://visitporto.travel/en-GB/plan-your-trip-essential",
+   "note": "",
+   "places": [
+    [
+     "Luís I Bridge",
+     41.13995,
+     -8.60945,
+     "landmark",
+     45
+    ],
+    [
+     "MMIPO - Museu da Misericórdia do Porto",
+     41.14357,
+     -8.61442,
+     "museum",
+     75
+    ],
+    [
+     "Buga Ramen Clérigos",
+     41.14547,
+     -8.61344,
+     "food and drink",
+     60
+    ],
+    [
+     "Bar of Soap - Porto",
+     41.1514,
+     -8.6071,
+     "food and drink",
+     60
+    ],
+    [
+     "Palácio da Bolsa",
+     41.14133,
+     -8.61546,
+     "landmark",
+     45
+    ],
+    [
+     "Livraria Lello",
+     41.14682,
+     -8.61488,
+     "landmark",
+     45
+    ],
+    [
+     "3D Fun Art Museum Porto",
+     41.16349,
+     -8.60639,
+     "museum",
+     75
+    ],
+    [
+     "Ramen Kuma Bento São Bento",
+     41.14596,
+     -8.60983,
+     "food and drink",
+     60
+    ],
+    [
+     "Bar Américain",
+     41.14841,
+     -8.61147,
+     "food and drink",
+     60
+    ],
+    [
+     "Praça da Liberdade",
+     41.14639,
+     -8.61134,
+     "landmark",
+     45
+    ],
+    [
+     "O Grande Museu das Casinhas de Bonecas- Experiência Turística no Porto",
+     41.15236,
+     -8.61077,
+     "museum",
+     75
+    ],
+    [
+     "Muu Steakhouse",
+     41.14759,
+     -8.6122,
+     "food and drink",
+     60
+    ]
+   ]
+  },
+  "Tucson": {
+   "airport": "TUS",
+   "airport_name": "Tucson International Airport",
+   "country": "US",
+   "lat": 32.3252,
+   "lon": -110.87337,
+   "minutes": 40,
+   "basis": "official",
+   "arrive": "6th Avenue and Pennington Street",
+   "source": "Tucson Airport Authority: Sun Tran Route 25 to 6th Ave and Pennington St downtown, 40 min",
+   "url": "https://flytucson.com/parking_transportation/public_transit.php",
+   "note": "A car or taxi is quicker, but the figure is the bus.",
+   "places": [
+    [
+     "Arizona-Sonora Desert Museum",
+     32.24271,
+     -111.16755,
+     "museum",
+     75
+    ],
+    [
+     "Sabino Canyon Recreation Area",
+     32.31515,
+     -110.82288,
+     "park",
+     60
+    ],
+    [
+     "Prep & Pastry",
+     32.25555,
+     -110.9435,
+     "food and drink",
+     60
+    ],
+    [
+     "RA Sushi - Tucson",
+     32.32548,
+     -110.92892,
+     "food and drink",
+     60
+    ],
+    [
+     "Midtown Vegan Deli & Market",
+     32.22925,
+     -110.88437,
+     "food and drink",
+     60
+    ],
+    [
+     "Cup Cafe",
+     32.22228,
+     -110.96665,
+     "food and drink",
+     60
+    ],
+    [
+     "The Mini Time Machine Museum of Miniatures",
+     32.26543,
+     -110.89552,
+     "museum",
+     75
+    ],
+    [
+     "Tucson Mountain Park",
+     32.21348,
+     -111.08834,
+     "park",
+     60
+    ],
+    [
+     "El Charro Café Downtown",
+     32.2257,
+     -110.97456,
+     "food and drink",
+     60
+    ],
+    [
+     "Guadalajara's Grill & Tequila Bar",
+     32.23056,
+     -110.84045,
+     "food and drink",
+     60
+    ],
+    [
+     "Savaya Coffee Market - Synergy Plaza",
+     32.26121,
+     -110.89281,
+     "food and drink",
+     60
+    ],
+    [
+     "Franklin Auto Museum",
+     32.26944,
+     -110.94997,
+     "museum",
+     75
+    ]
+   ]
+  },
+  "Vienna": {
+   "airport": "VIE",
+   "airport_name": "Vienna Airport",
+   "country": "AT",
+   "lat": 48.21,
+   "lon": 16.37,
+   "minutes": 21,
+   "basis": "official",
+   "arrive": "Wien Mitte",
+   "source": "City Airport Train: 21 minutes non-stop to Wien Mitte (premium buses from 7 September 2026)",
+   "url": "https://cityairporttrain.com/en/home",
+   "note": "Wien Mitte is a 12-minute walk from Stephansplatz.",
+   "places": [
+    [
+     "Sisi Museum",
+     48.20769,
+     16.3659,
+     "museum",
+     75
+    ],
+    [
+     "Restaurant Meissl & Schadn Wien",
+     48.20225,
+     16.37493,
+     "food and drink",
+     60
+    ],
+    [
+     "Bojito",
+     48.21025,
+     16.37557,
+     "food and drink",
+     60
+    ],
+    [
+     "Museum der Illusionen",
+     48.20962,
+     16.36702,
+     "museum",
+     75
+    ],
+    [
+     "ENZO | Pizzeria - Café - Bar",
+     48.21348,
+     16.36227,
+     "food and drink",
+     60
+    ],
+    [
+     "Museum of Applied Arts",
+     48.20767,
+     16.38138,
+     "museum",
+     75
+    ],
+    [
+     "Classical Concerts in St Anne’s Church(Annakirche) in Vienna",
+     48.20433,
+     16.3721,
+     "landmark",
+     45
+    ],
+    [
+     "Jewish Museum of the City of Vienna",
+     48.2072,
+     16.36934,
+     "museum",
+     75
+    ],
+    [
+     "Wien Museum Römermuseum",
+     48.21072,
+     16.37269,
+     "museum",
+     75
+    ],
+    [
+     "Globe Museum",
+     48.2093,
+     16.3654,
+     "museum",
+     75
+    ],
+    [
+     "Dom Museum",
+     48.20869,
+     16.37408,
+     "museum",
+     75
+    ],
+    [
+     "Belvedere Palace",
+     48.19147,
+     16.38092,
+     "museum",
+     75
+    ]
+   ]
+  }
+ }
+}
