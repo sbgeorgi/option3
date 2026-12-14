@@ -60,6 +60,7 @@ test("bad segments still redirect and never count", async () => {
     ["/go/play/EARLY/x-y", PLAY_UNKNOWN], ["/go/play/early/X_Y", PLAY_UNKNOWN], ["/go/play/early", PLAY_UNKNOWN], ["/go/play", PLAY_UNKNOWN],
     ["/go/play/early/x-y/extra", PLAY_UNKNOWN], ["/go/play/early/" + "a".repeat(81), PLAY_UNKNOWN], ["/go/play/a/x", PLAY_UNKNOWN],
     ["/go/app/e/x/y", PLAY_UNKNOWN], ["/go/app/early", PLAY_UNKNOWN],
+    ["/go/app", PLAY_UNKNOWN],
     ["/go/ios/bad_place/x", APPSTORE], ["/go/ios", APPSTORE],
     ["/go/other/early/x", "/"], ["/go/", "/"], ["/go", "/"],
   ];
@@ -88,6 +89,17 @@ test("app routes android/ios/other with relative Location for site targets", asy
   r = await run("/go/app/top/x-y", { ua: MAC });
   assert.equal(r.res.headers.get("location"), "/get?s=x-y");
   assert.deepEqual(r.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "get-top", p_device: "mac" }]);
+});
+
+test("bare or bad /go/app sends Macintosh (incl. iPadOS Safari) and other desktops to /get, never Play", async () => {
+  for (const path of ["/go/app", "/go/app/early", "/go/app/e/x/y"]) {
+    const { res, sent } = await run(path, { ua: MAC });
+    assert.equal(res.headers.get("location"), "/get", path);
+    assert.equal(sent.length, 0, path);
+  }
+  const win = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36";
+  assert.equal((await run("/go/app", { ua: win })).res.headers.get("location"), "/get");
+  assert.equal((await run("/go/app", { ua: IPHONE })).res.headers.get("location"), APPSTORE);
 });
 
 test("ios link goes to the App Store and counts as-<placement>", async () => {
