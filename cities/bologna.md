@@ -16,3 +16,5 @@
 Source: NomadSwipe place deck, https://nomadswipe.com/cities/bologna.md
 
 Swipe all 544 Bologna places in the app on Google Play: https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=utm_source%3Dllms-full%26utm_medium%3Dgeo%26utm_campaign%3Dcity-md
+
+Follow new and closed places in Bologna in any feed reader: https://nomadswipe.com/feeds/bologna.xml

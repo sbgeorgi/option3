@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>San Francisco: new and closed places in the NomadSwipe deck</title>
+  <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feeds/san-francisco.xml"/>
+  <link rel="alternate" type="text/html" href="https://nomadswipe.com/cities/san-francisco.md"/>
+  <id>https://nomadswipe.com/feeds/san-francisco.xml</id>
+  <updated>2026-11-22T02:21:27Z</updated>
+  <author><name>NomadSwipe</name></author>
+  <entry>
+    <title>New in San Francisco: Philz Coffee</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-bd6703da-8e16-5b23-b6b8-b9aee47bbeef</id>
+    <updated>2026-11-22T02:21:27Z</updated>
+    <summary>Coffee. Cafe. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: Union Square</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-dd6706e6-544a-5f5c-8538-bc499179f396</id>
+    <updated>2026-11-22T02:21:27Z</updated>
+    <summary>Historical landmark. Historical landmark. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: San Francisco Brewing Co.</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-746d0b39</id>
+    <updated>2026-10-04T20:12:44Z</updated>
+    <summary>Brewery. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: Barebottle Brewing Company</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-9a21b7b2</id>
+    <updated>2026-10-02T01:02:36Z</updated>
+    <summary>Brewery. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: Shizen</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-56673b84</id>
+    <updated>2026-10-02T01:02:36Z</updated>
+    <summary>Vegetarian. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: Baiano SF Pizza Hayes Valley</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-3021bf73-110f-50d7-a0bb-a890e8b177d5</id>
+    <updated>2026-10-02T00:05:25Z</updated>
+    <summary>Pizza. Pizza restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: Birba</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-049c84a1-ead7-5c09-b3c6-636403e3a47c</id>
+    <updated>2026-10-02T00:05:25Z</updated>
+    <summary>Wine bar. Wine bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: Compton’s Coffee House</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-21f39f6f-0703-52a7-a525-a6ea6e009d35</id>
+    <updated>2026-10-02T00:05:25Z</updated>
+    <summary>Coffee. Cafe. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: Dumpling Home</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-50ddf633-7f42-5d54-b813-4f278eaf10c9</id>
+    <updated>2026-10-02T00:05:25Z</updated>
+    <summary>Chinese. Chinese restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: Harlan Records</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-6cf1ca7e-2529-5c10-864e-d4861b51ba11</id>
+    <updated>2026-10-02T00:05:25Z</updated>
+    <summary>Cocktail. Cocktail bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: KAIYŌ Rooftop</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-9878336a-a798-5533-ba51-202dbbef26d6</id>
+    <updated>2026-10-02T00:05:25Z</updated>
+    <summary>Rooftop bar. Bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: Long Bridge Pizza Company</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-971015a0-723a-5326-ae82-657819738e42</id>
+    <updated>2026-10-02T00:05:25Z</updated>
+    <summary>Pizza. Pizza restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: Pacific Catch</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-0706e7b1-763f-55c4-b8cc-547a112c82b4</id>
+    <updated>2026-10-02T00:05:25Z</updated>
+    <summary>Seafood. Seafood restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: PIER 39</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-b7772a15-108a-500b-af66-3b73c81885f3</id>
+    <updated>2026-10-02T00:05:25Z</updated>
+    <summary>Tourist attraction. Attractions &amp; activities. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: Scoma's Restaurant</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-f184b418-6da0-5adf-8963-5bbfbd11caf6</id>
+    <updated>2026-10-02T00:05:25Z</updated>
+    <summary>Seafood. Seafood restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: Seven Hills</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-2fa35cf6-5282-5196-9f6f-e306ea2b04ba</id>
+    <updated>2026-10-02T00:05:25Z</updated>
+    <summary>Italian. Italian restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: Waterbar Restaurant</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-583b9bbf-f62d-5dad-808d-7fa8e6b5e42b</id>
+    <updated>2026-10-02T00:05:25Z</updated>
+    <summary>Seafood. Seafood restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: Zitouna</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-200ce993-ac81-5d2c-b133-d4aebf10e992</id>
+    <updated>2026-10-02T00:05:25Z</updated>
+    <summary>Greek. Mediterranean restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: Parker Guest House</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-8c0f1d19-65d7-5446-abf4-83a331061cdc</id>
+    <updated>2026-10-02T00:05:22Z</updated>
+    <summary>Cottage. Hotel. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in San Francisco: ROOFTOP 25</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dsan-francisco"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-90d2ad79-7d2d-5736-8a3d-739eaa19cb73</id>
+    <updated>2026-10-02T00:05:22Z</updated>
+    <summary>Rooftop bar. American (new) restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+</feed>

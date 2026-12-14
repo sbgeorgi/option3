@@ -16,3 +16,5 @@
 Source: NomadSwipe place deck, https://nomadswipe.com/cities/sydney.md
 
 Swipe all 138 Sydney places in the app on Google Play: https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=utm_source%3Dllms-full%26utm_medium%3Dgeo%26utm_campaign%3Dcity-md
+
+Follow new and closed places in Sydney in any feed reader: https://nomadswipe.com/feeds/sydney.xml

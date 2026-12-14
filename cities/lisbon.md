@@ -17,3 +17,5 @@ Two-day plan for Lisbon: https://nomadswipe.com/alternatives/lisbon-2-day-itiner
 Source: NomadSwipe place deck, https://nomadswipe.com/cities/lisbon.md
 
 Swipe all 285 Lisbon places in the app on Google Play: https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=utm_source%3Dllms-full%26utm_medium%3Dgeo%26utm_campaign%3Dcity-md
+
+Follow new and closed places in Lisbon in any feed reader: https://nomadswipe.com/feeds/lisbon.xml
