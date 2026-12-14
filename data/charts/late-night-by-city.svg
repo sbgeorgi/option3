@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 414" width="640" height="414" role="img" aria-label="Places open after 22:00, by city">
+<rect width="640" height="414" fill="#fff"/>
+<text x="20" y="32" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#20201E">Places open after 22:00, by city</text>
+<text x="20" y="54" font-family="Inter,Arial,sans-serif" font-size="13" fill="#625E56">Share of places with stored hours that close after 22:00 on at least one day, 2026-12-14</text>
+<text x="180" y="93" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Athens (n=240)</text>
+<rect x="190" y="79" width="304" height="20" rx="2" fill="#00456B"/>
+<text x="500" y="93" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">80%</text>
+<text x="180" y="123" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Buenos Aires (n=94)</text>
+<rect x="190" y="109" width="271" height="20" rx="2" fill="#00456B"/>
+<text x="467" y="123" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">71%</text>
+<text x="180" y="153" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">New York City (n=229)</text>
+<rect x="190" y="139" width="242" height="20" rx="2" fill="#00456B"/>
+<text x="438" y="153" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">64%</text>
+<text x="180" y="183" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Lisbon (n=202)</text>
+<rect x="190" y="169" width="235" height="20" rx="2" fill="#00456B"/>
+<text x="431" y="183" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">62%</text>
+<text x="180" y="213" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Porto (n=525)</text>
+<rect x="190" y="199" width="215" height="20" rx="2" fill="#00456B"/>
+<text x="411" y="213" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">57%</text>
+<text x="180" y="243" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Mexico City (n=164)</text>
+<rect x="190" y="229" width="204" height="20" rx="2" fill="#00456B"/>
+<text x="400" y="243" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">54%</text>
+<text x="180" y="273" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Barcelona (n=159)</text>
+<rect x="190" y="259" width="198" height="20" rx="2" fill="#00456B"/>
+<text x="394" y="273" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">52%</text>
+<text x="180" y="303" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Chicago (n=186)</text>
+<rect x="190" y="289" width="165" height="20" rx="2" fill="#00456B"/>
+<text x="361" y="303" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">44%</text>
+<text x="180" y="333" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Tucson (n=244)</text>
+<rect x="190" y="319" width="123" height="20" rx="2" fill="#00456B"/>
+<text x="319" y="333" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">32%</text>
+<text x="180" y="363" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Chiang Mai (n=284)</text>
+<rect x="190" y="349" width="115" height="20" rx="2" fill="#00456B"/>
+<text x="311" y="363" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">30%</text>
+<line x1="20" x2="620" y1="386" y2="386" stroke="#DDD7CC"/>
+<text x="20" y="404" font-family="Inter,Arial,sans-serif" font-size="12" fill="#625E56">Source: NomadSwipe · nomadswipe.com/data/late-night.html · CC BY 4.0</text>
+</svg>
