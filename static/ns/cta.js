@@ -103,6 +103,8 @@
       .catch(function () { HTMLFormElement.prototype.submit.call(f); })  // the call itself failed: send the form the old way, the page shows the answer
       .then(function () { if (go) go.disabled = false; });
   });
+  // send-to-phone form under the email link (B7a92b2): a separate small file, only where the link exists
+  if (q('a[data-handoff="email"]').length) { var hf = d.createElement("script"); hf.src = "/static/ns/handoff.js"; d.head.appendChild(hf); }
   // demo: load the deck script once the card is near the screen
   var demo = d.querySelector("[data-ns-demo]");
   if (demo && "IntersectionObserver" in window) {
