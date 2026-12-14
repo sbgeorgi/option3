@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embed a NomadSwipe city card | NomadSwipe</title>
+<meta name="robots" content="noindex,follow">
+<style>
+body{max-width:640px;margin:0 auto;padding:20px;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#10222e}
+textarea{width:100%;box-sizing:border-box;font:13px/1.4 ui-monospace,Consolas,monospace;height:5.5em}
+a{color:#00456B}
+</style>
+</head>
+<body>
+<h1>Embed a NomadSwipe city card</h1>
+<p>Five of the most-reviewed places in a city, with a Get the app link. Free to use on blogs and city sites. Paste this where the card should appear, and change <code>lisbon</code> to your city.</p>
+<textarea id="embed-code" readonly onclick="this.select()">&lt;iframe src="https://nomadswipe.com/embed/city.html?city=lisbon" title="NomadSwipe top 5 places" width="100%" height="400" style="border:0;max-width:420px" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+<h2>Cities</h2>
+<p id="cities">Loading...</p>
+<p>Live preview: <a href="/embed/test.html">three cities</a>. A WordPress shortcode version is the NomadSwipe City Card plugin.</p>
+<script>
+fetch("/data/host-card-places.json").then(function (r) { return r.json(); }).then(function (d) {
+  document.getElementById("cities").textContent = Object.keys(d.cities).map(function (c) {
+    return c + " (" + c.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ")";
+  }).join(", ");
+}, function () { document.getElementById("cities").textContent = "The list did not load."; });
+</script>
+</body>
+</html>
