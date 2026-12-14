@@ -1,0 +1,313 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//City holidays 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Chiang Mai holidays and closures 2027 (NomadSwipe)
+X-WR-CALDESC:National public holidays in Thailand for Chiang Mai\, 25 Decem
+ ber 2026 to 31 December 2027. Source: OfficeHolidays Thailand 2027 (office
+ holidays.com)\, National Holiday rows\, read 14 December 2026.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:chiang-mai-2027-01-01-0@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Chiang Mai: New Year's Day
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . In NomadSwipe's stored hours for Chiang Mai\, 3 of 284 places are listed
+  as closed on Fridays (9 December 2026). Plan Chiang Mai by swiping real p
+ laces: https://nomadswipe.com/go/app/ics/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-02-21-1@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Chiang Mai: Makha Bucha
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-02-22-2@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:Chiang Mai: Makha Bucha (in lieu)
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-04-06-3@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:Chiang Mai: Chakri Day
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-04-13-4@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:Chiang Mai: Songkran
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-04-14-5@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:Chiang Mai: Songkran
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-04-15-6@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Chiang Mai: Songkran
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-05-01-7@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Chiang Mai: Labour Day
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-05-03-8@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Chiang Mai: Labour Day (in lieu)
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-05-04-9@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:Chiang Mai: Coronation Day
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-05-20-10@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Chiang Mai: Visakha Bucha Day
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-06-03-11@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270603
+DTEND;VALUE=DATE:20270604
+SUMMARY:Chiang Mai: H.M. Queen's Birthday
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-07-19-12@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270719
+DTEND;VALUE=DATE:20270720
+SUMMARY:Chiang Mai: Asahna Bucha Day
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-07-28-13@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270729
+SUMMARY:Chiang Mai: H.M. King's Birthday
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-08-12-14@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270812
+DTEND;VALUE=DATE:20270813
+SUMMARY:Chiang Mai: H.M. Queen Mother's Birthday
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-10-13-15@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271013
+DTEND;VALUE=DATE:20271014
+SUMMARY:Chiang Mai: The Passing of King Bhumibol
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-10-25-16@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271025
+DTEND;VALUE=DATE:20271026
+SUMMARY:Chiang Mai: Chulalongkorn Day
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-12-06-17@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+SUMMARY:Chiang Mai: King Bhumibol's Birthday
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-12-10-18@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271210
+DTEND;VALUE=DATE:20271211
+SUMMARY:Chiang Mai: Constitution Day
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chiang-mai-2027-12-31-19@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Chiang Mai: New Year's Eve
+DESCRIPTION:National public holiday in Thailand: banks\, offices and many s
+ hops close\, and opening hours can change. Source: OfficeHolidays Thailand
+  2027 (officeholidays.com)\, National Holiday rows\, read 14 December 2026
+ . Plan Chiang Mai by swiping real places: https://nomadswipe.com/go/app/ic
+ s/chiang-mai
+URL:https://nomadswipe.com/go/app/ics/chiang-mai
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

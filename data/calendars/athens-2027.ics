@@ -1,0 +1,240 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//City holidays 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Athens holidays and closures 2027 (NomadSwipe)
+X-WR-CALDESC:National public holidays in Greece for Athens\, 25 December 20
+ 26 to 31 December 2027. Source: Nager.Date (date.nager.at)\, national holi
+ days\, read 14 December 2026.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:athens-2026-12-25-0@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Athens: Christmas Day
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. In NomadSwipe's stored hour
+ s for Athens\, 1 of 240 places are listed as closed on Fridays (9 December
+  2026). Plan Athens by swiping real places: https://nomadswipe.com/go/app/
+ ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:athens-2027-01-01-1@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Athens: New Year's Day
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. In NomadSwipe's stored hour
+ s for Athens\, 1 of 240 places are listed as closed on Fridays (9 December
+  2026). Plan Athens by swiping real places: https://nomadswipe.com/go/app/
+ ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:athens-2027-01-06-2@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Athens: Epiphany
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Athens by swiping real
+  places: https://nomadswipe.com/go/app/ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:athens-2027-03-15-3@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Athens: Clean Monday
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Athens by swiping real
+  places: https://nomadswipe.com/go/app/ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:athens-2027-03-25-4@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Athens: Annunciation
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Athens by swiping real
+  places: https://nomadswipe.com/go/app/ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:athens-2027-03-25-5@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Athens: Independence Day
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Athens by swiping real
+  places: https://nomadswipe.com/go/app/ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:athens-2027-04-30-6@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Athens: Good Friday
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Athens by swiping real
+  places: https://nomadswipe.com/go/app/ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:athens-2027-05-01-7@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Athens: Labour Day
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Athens by swiping real
+  places: https://nomadswipe.com/go/app/ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:athens-2027-05-02-8@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Athens: Easter Sunday
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Athens by swiping real
+  places: https://nomadswipe.com/go/app/ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:athens-2027-05-03-9@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Athens: Easter Monday
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Athens by swiping real
+  places: https://nomadswipe.com/go/app/ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:athens-2027-06-20-10@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:Athens: Pentecost
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Athens by swiping real
+  places: https://nomadswipe.com/go/app/ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:athens-2027-06-21-11@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270622
+SUMMARY:Athens: Whit Monday
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Athens by swiping real
+  places: https://nomadswipe.com/go/app/ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:athens-2027-08-15-12@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Athens: Assumption Day
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Athens by swiping real
+  places: https://nomadswipe.com/go/app/ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:athens-2027-10-28-13@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271029
+SUMMARY:Athens: Ochi Day
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Athens by swiping real
+  places: https://nomadswipe.com/go/app/ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:athens-2027-12-25-14@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Athens: Christmas Day
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Athens by swiping real
+  places: https://nomadswipe.com/go/app/ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:athens-2027-12-26-15@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271226
+DTEND;VALUE=DATE:20271227
+SUMMARY:Athens: St. Stephen's Day
+DESCRIPTION:National public holiday in Greece: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Athens by swiping real
+  places: https://nomadswipe.com/go/app/ics/athens
+URL:https://nomadswipe.com/go/app/ics/athens
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

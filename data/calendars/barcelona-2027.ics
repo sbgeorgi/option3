@@ -1,0 +1,170 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//City holidays 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Barcelona holidays and closures 2027 (NomadSwipe)
+X-WR-CALDESC:National public holidays in Spain for Barcelona\, 25 December 
+ 2026 to 31 December 2027. Source: Nager.Date (date.nager.at)\, national ho
+ lidays\, read 14 December 2026.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:barcelona-2026-12-25-0@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Barcelona: Christmas Day
+DESCRIPTION:National public holiday in Spain: banks\, offices and many shop
+ s close\, and opening hours can change. Source: Nager.Date (date.nager.at)
+ \, national holidays\, read 14 December 2026. In NomadSwipe's stored hours
+  for Barcelona\, 2 of 89 places are listed as closed on Fridays (9 Decembe
+ r 2026). Plan Barcelona by swiping real places: https://nomadswipe.com/go/
+ app/ics/barcelona
+URL:https://nomadswipe.com/go/app/ics/barcelona
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barcelona-2027-01-01-1@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Barcelona: New Year's Day
+DESCRIPTION:National public holiday in Spain: banks\, offices and many shop
+ s close\, and opening hours can change. Source: Nager.Date (date.nager.at)
+ \, national holidays\, read 14 December 2026. In NomadSwipe's stored hours
+  for Barcelona\, 2 of 89 places are listed as closed on Fridays (9 Decembe
+ r 2026). Plan Barcelona by swiping real places: https://nomadswipe.com/go/
+ app/ics/barcelona
+URL:https://nomadswipe.com/go/app/ics/barcelona
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barcelona-2027-01-06-2@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Barcelona: Epiphany
+DESCRIPTION:National public holiday in Spain: banks\, offices and many shop
+ s close\, and opening hours can change. Source: Nager.Date (date.nager.at)
+ \, national holidays\, read 14 December 2026. Plan Barcelona by swiping re
+ al places: https://nomadswipe.com/go/app/ics/barcelona
+URL:https://nomadswipe.com/go/app/ics/barcelona
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barcelona-2027-03-26-3@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Barcelona: Good Friday
+DESCRIPTION:National public holiday in Spain: banks\, offices and many shop
+ s close\, and opening hours can change. Source: Nager.Date (date.nager.at)
+ \, national holidays\, read 14 December 2026. Plan Barcelona by swiping re
+ al places: https://nomadswipe.com/go/app/ics/barcelona
+URL:https://nomadswipe.com/go/app/ics/barcelona
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barcelona-2027-05-01-4@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Barcelona: Labour Day
+DESCRIPTION:National public holiday in Spain: banks\, offices and many shop
+ s close\, and opening hours can change. Source: Nager.Date (date.nager.at)
+ \, national holidays\, read 14 December 2026. Plan Barcelona by swiping re
+ al places: https://nomadswipe.com/go/app/ics/barcelona
+URL:https://nomadswipe.com/go/app/ics/barcelona
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barcelona-2027-08-15-5@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Barcelona: Assumption
+DESCRIPTION:National public holiday in Spain: banks\, offices and many shop
+ s close\, and opening hours can change. Source: Nager.Date (date.nager.at)
+ \, national holidays\, read 14 December 2026. Plan Barcelona by swiping re
+ al places: https://nomadswipe.com/go/app/ics/barcelona
+URL:https://nomadswipe.com/go/app/ics/barcelona
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barcelona-2027-10-12-6@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+SUMMARY:Barcelona: National Day of Spain
+DESCRIPTION:National public holiday in Spain: banks\, offices and many shop
+ s close\, and opening hours can change. Source: Nager.Date (date.nager.at)
+ \, national holidays\, read 14 December 2026. Plan Barcelona by swiping re
+ al places: https://nomadswipe.com/go/app/ics/barcelona
+URL:https://nomadswipe.com/go/app/ics/barcelona
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barcelona-2027-11-01-7@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Barcelona: All Saints Day
+DESCRIPTION:National public holiday in Spain: banks\, offices and many shop
+ s close\, and opening hours can change. Source: Nager.Date (date.nager.at)
+ \, national holidays\, read 14 December 2026. Plan Barcelona by swiping re
+ al places: https://nomadswipe.com/go/app/ics/barcelona
+URL:https://nomadswipe.com/go/app/ics/barcelona
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barcelona-2027-12-06-8@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+SUMMARY:Barcelona: Constitution Day
+DESCRIPTION:National public holiday in Spain: banks\, offices and many shop
+ s close\, and opening hours can change. Source: Nager.Date (date.nager.at)
+ \, national holidays\, read 14 December 2026. Plan Barcelona by swiping re
+ al places: https://nomadswipe.com/go/app/ics/barcelona
+URL:https://nomadswipe.com/go/app/ics/barcelona
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barcelona-2027-12-08-9@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271208
+DTEND;VALUE=DATE:20271209
+SUMMARY:Barcelona: Immaculate Conception
+DESCRIPTION:National public holiday in Spain: banks\, offices and many shop
+ s close\, and opening hours can change. Source: Nager.Date (date.nager.at)
+ \, national holidays\, read 14 December 2026. Plan Barcelona by swiping re
+ al places: https://nomadswipe.com/go/app/ics/barcelona
+URL:https://nomadswipe.com/go/app/ics/barcelona
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barcelona-2027-12-25-10@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Barcelona: Christmas Day
+DESCRIPTION:National public holiday in Spain: banks\, offices and many shop
+ s close\, and opening hours can change. Source: Nager.Date (date.nager.at)
+ \, national holidays\, read 14 December 2026. Plan Barcelona by swiping re
+ al places: https://nomadswipe.com/go/app/ics/barcelona
+URL:https://nomadswipe.com/go/app/ics/barcelona
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

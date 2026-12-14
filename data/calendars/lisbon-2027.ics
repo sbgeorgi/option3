@@ -1,0 +1,226 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//City holidays 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Lisbon holidays and closures 2027 (NomadSwipe)
+X-WR-CALDESC:National public holidays in Portugal for Lisbon\, 25 December 
+ 2026 to 31 December 2027. Source: Nager.Date (date.nager.at)\, national ho
+ lidays\, read 14 December 2026.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:lisbon-2026-12-25-0@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Lisbon: Christmas Day
+DESCRIPTION:National public holiday in Portugal: banks\, offices and many s
+ hops close\, and opening hours can change. Source: Nager.Date (date.nager.
+ at)\, national holidays\, read 14 December 2026. In NomadSwipe's stored ho
+ urs for Lisbon\, 0 of 202 places are listed as closed on Fridays (9 Decemb
+ er 2026). Plan Lisbon by swiping real places: https://nomadswipe.com/go/ap
+ p/ics/lisbon
+URL:https://nomadswipe.com/go/app/ics/lisbon
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lisbon-2027-01-01-1@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Lisbon: New Year's Day
+DESCRIPTION:National public holiday in Portugal: banks\, offices and many s
+ hops close\, and opening hours can change. Source: Nager.Date (date.nager.
+ at)\, national holidays\, read 14 December 2026. In NomadSwipe's stored ho
+ urs for Lisbon\, 0 of 202 places are listed as closed on Fridays (9 Decemb
+ er 2026). Plan Lisbon by swiping real places: https://nomadswipe.com/go/ap
+ p/ics/lisbon
+URL:https://nomadswipe.com/go/app/ics/lisbon
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lisbon-2027-02-09-2@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:Lisbon: Carnival
+DESCRIPTION:National public holiday in Portugal: banks\, offices and many s
+ hops close\, and opening hours can change. Source: Nager.Date (date.nager.
+ at)\, national holidays\, read 14 December 2026. Plan Lisbon by swiping re
+ al places: https://nomadswipe.com/go/app/ics/lisbon
+URL:https://nomadswipe.com/go/app/ics/lisbon
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lisbon-2027-03-26-3@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Lisbon: Good Friday
+DESCRIPTION:National public holiday in Portugal: banks\, offices and many s
+ hops close\, and opening hours can change. Source: Nager.Date (date.nager.
+ at)\, national holidays\, read 14 December 2026. Plan Lisbon by swiping re
+ al places: https://nomadswipe.com/go/app/ics/lisbon
+URL:https://nomadswipe.com/go/app/ics/lisbon
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lisbon-2027-03-28-4@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Lisbon: Easter Sunday
+DESCRIPTION:National public holiday in Portugal: banks\, offices and many s
+ hops close\, and opening hours can change. Source: Nager.Date (date.nager.
+ at)\, national holidays\, read 14 December 2026. Plan Lisbon by swiping re
+ al places: https://nomadswipe.com/go/app/ics/lisbon
+URL:https://nomadswipe.com/go/app/ics/lisbon
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lisbon-2027-04-25-5@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Lisbon: Freedom Day
+DESCRIPTION:National public holiday in Portugal: banks\, offices and many s
+ hops close\, and opening hours can change. Source: Nager.Date (date.nager.
+ at)\, national holidays\, read 14 December 2026. Plan Lisbon by swiping re
+ al places: https://nomadswipe.com/go/app/ics/lisbon
+URL:https://nomadswipe.com/go/app/ics/lisbon
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lisbon-2027-05-01-6@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Lisbon: Labour Day
+DESCRIPTION:National public holiday in Portugal: banks\, offices and many s
+ hops close\, and opening hours can change. Source: Nager.Date (date.nager.
+ at)\, national holidays\, read 14 December 2026. Plan Lisbon by swiping re
+ al places: https://nomadswipe.com/go/app/ics/lisbon
+URL:https://nomadswipe.com/go/app/ics/lisbon
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lisbon-2027-05-27-7@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:Lisbon: Corpus Christi
+DESCRIPTION:National public holiday in Portugal: banks\, offices and many s
+ hops close\, and opening hours can change. Source: Nager.Date (date.nager.
+ at)\, national holidays\, read 14 December 2026. Plan Lisbon by swiping re
+ al places: https://nomadswipe.com/go/app/ics/lisbon
+URL:https://nomadswipe.com/go/app/ics/lisbon
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lisbon-2027-06-10-8@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+SUMMARY:Lisbon: National Day
+DESCRIPTION:National public holiday in Portugal: banks\, offices and many s
+ hops close\, and opening hours can change. Source: Nager.Date (date.nager.
+ at)\, national holidays\, read 14 December 2026. Plan Lisbon by swiping re
+ al places: https://nomadswipe.com/go/app/ics/lisbon
+URL:https://nomadswipe.com/go/app/ics/lisbon
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lisbon-2027-08-15-9@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Lisbon: Assumption Day
+DESCRIPTION:National public holiday in Portugal: banks\, offices and many s
+ hops close\, and opening hours can change. Source: Nager.Date (date.nager.
+ at)\, national holidays\, read 14 December 2026. Plan Lisbon by swiping re
+ al places: https://nomadswipe.com/go/app/ics/lisbon
+URL:https://nomadswipe.com/go/app/ics/lisbon
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lisbon-2027-10-05-10@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271006
+SUMMARY:Lisbon: Republic Day
+DESCRIPTION:National public holiday in Portugal: banks\, offices and many s
+ hops close\, and opening hours can change. Source: Nager.Date (date.nager.
+ at)\, national holidays\, read 14 December 2026. Plan Lisbon by swiping re
+ al places: https://nomadswipe.com/go/app/ics/lisbon
+URL:https://nomadswipe.com/go/app/ics/lisbon
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lisbon-2027-11-01-11@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Lisbon: All Saints Day
+DESCRIPTION:National public holiday in Portugal: banks\, offices and many s
+ hops close\, and opening hours can change. Source: Nager.Date (date.nager.
+ at)\, national holidays\, read 14 December 2026. Plan Lisbon by swiping re
+ al places: https://nomadswipe.com/go/app/ics/lisbon
+URL:https://nomadswipe.com/go/app/ics/lisbon
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lisbon-2027-12-01-12@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:Lisbon: Restoration of Independence
+DESCRIPTION:National public holiday in Portugal: banks\, offices and many s
+ hops close\, and opening hours can change. Source: Nager.Date (date.nager.
+ at)\, national holidays\, read 14 December 2026. Plan Lisbon by swiping re
+ al places: https://nomadswipe.com/go/app/ics/lisbon
+URL:https://nomadswipe.com/go/app/ics/lisbon
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lisbon-2027-12-08-13@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271208
+DTEND;VALUE=DATE:20271209
+SUMMARY:Lisbon: Immaculate Conception
+DESCRIPTION:National public holiday in Portugal: banks\, offices and many s
+ hops close\, and opening hours can change. Source: Nager.Date (date.nager.
+ at)\, national holidays\, read 14 December 2026. Plan Lisbon by swiping re
+ al places: https://nomadswipe.com/go/app/ics/lisbon
+URL:https://nomadswipe.com/go/app/ics/lisbon
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lisbon-2027-12-25-14@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Lisbon: Christmas Day
+DESCRIPTION:National public holiday in Portugal: banks\, offices and many s
+ hops close\, and opening hours can change. Source: Nager.Date (date.nager.
+ at)\, national holidays\, read 14 December 2026. Plan Lisbon by swiping re
+ al places: https://nomadswipe.com/go/app/ics/lisbon
+URL:https://nomadswipe.com/go/app/ics/lisbon
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
