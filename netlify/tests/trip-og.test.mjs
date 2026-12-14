@@ -25,6 +25,7 @@ test("known token gets its own title, description and twitter:title", async () =
   const { html } = await run("/t/" + TOKEN, ok(PREVIEW));
   assert.match(html, /og:title" content="Lisbon · 12 places">/);
   assert.match(html, /twitter:title" content="Lisbon · 12 places">/);
+  assert.match(html, /<title>Lisbon · 12 places · NomadSwipe<\/title>/);
   assert.match(html, /og:description" content="From maya · Alfama, Belém, Chiado, Graça\. Install NomadSwipe/);
   assert.equal(html.length > PAGE("en").length, true);
 });

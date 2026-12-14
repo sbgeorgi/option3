@@ -29,7 +29,8 @@ export default async (request, context) => {
     const lead = esc(clip([who, dests].filter(Boolean).join(" · "), 120));
     const out = html
       .replace(/(<meta property="og:title" content=")[^"]*(">)/, (_, a, b) => `${a}${title}${b}\n<meta name="twitter:title" content="${title}">`)
-      .replace(/(<meta property="og:description" content=")([^"]*)(">)/, (_, a, d, b) => `${a}${lead ? lead + ". " : ""}${d}${b}`);
+      .replace(/(<meta property="og:description" content=")([^"]*)(">)/, (_, a, d, b) => `${a}${lead ? lead + ". " : ""}${d}${b}`)
+      .replace(/<title>[^<]*<\/title>/, `<title>${title} · NomadSwipe</title>`); // chat apps that skip og read <title>
     if (out === html) return res;
     const headers = new Headers(res.headers);
     headers.delete("content-length");
