@@ -1,0 +1,330 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//Best time to visit//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:NomadSwipe: cities at their best this month
+X-WR-CALDESC:On the 1st of each month: the cities with highs of 21-27 °C 
+ and the fewest rainy days that month.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:best-time-01@nomadswipe.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+RRULE:FREQ=YEARLY
+SUMMARY:Best this month: Mexico City\, Dubai\, Marrakech\, Cape Town\, Chi
+ ang Mai
+DESCRIPTION:January at its best\, 3-year averages (Open-Meteo):\nMexico Ci
+ ty: highs 23 °C\, 1 rainy days. Packing list: https://nomadswipe.com/pack
+ ing-list.html?city=mexico-city&month=1&nights=7&utm_source=calendar&utm_me
+ dium=ics&utm_content=best-time-01\nDubai: highs 24 °C\, 2 rainy days. Pac
+ king list: https://nomadswipe.com/packing-list.html?city=dubai&month=1&nig
+ hts=7&utm_source=calendar&utm_medium=ics&utm_content=best-time-01\nMarrake
+ ch: highs 21 °C\, 2 rainy days. Packing list: https://nomadswipe.com/pack
+ ing-list.html?city=marrakech&month=1&nights=7&utm_source=calendar&utm_medi
+ um=ics&utm_content=best-time-01\nCape Town: highs 26 °C\, 3 rainy days. P
+ acking list: https://nomadswipe.com/packing-list.html?city=cape-town&month
+ =1&nights=7&utm_source=calendar&utm_medium=ics&utm_content=best-time-01\nC
+ hiang Mai: highs 27 °C\, 3 rainy days. Packing list: https://nomadswipe.c
+ om/packing-list.html?city=chiang-mai&month=1&nights=7&utm_source=calendar&
+ utm_medium=ics&utm_content=best-time-01\nPlan what to see by swiping real 
+ places: https://nomadswipe.com/go/play/ics/best-time
+URL:https://nomadswipe.com/packing-list.html?city=mexico-city&month=1&nigh
+ ts=7&utm_source=calendar&utm_medium=ics&utm_content=best-time-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:best-time-02@nomadswipe.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260201
+DTEND;VALUE=DATE:20260202
+RRULE:FREQ=YEARLY
+SUMMARY:Best this month: Mexico City\, Dubai\, Cape Town\, Marrakech\, Chi
+ ang Mai
+DESCRIPTION:February at its best\, 3-year averages (Open-Meteo):\nMexico C
+ ity: highs 25 °C\, 2 rainy days. Packing list: https://nomadswipe.com/pac
+ king-list.html?city=mexico-city&month=2&nights=7&utm_source=calendar&utm_m
+ edium=ics&utm_content=best-time-02\nDubai: highs 25 °C\, 2 rainy days. Pa
+ cking list: https://nomadswipe.com/packing-list.html?city=dubai&month=2&ni
+ ghts=7&utm_source=calendar&utm_medium=ics&utm_content=best-time-02\nCape T
+ own: highs 26 °C\, 2 rainy days. Packing list: https://nomadswipe.com/pac
+ king-list.html?city=cape-town&month=2&nights=7&utm_source=calendar&utm_med
+ ium=ics&utm_content=best-time-02\nMarrakech: highs 22 °C\, 4 rainy days. 
+ Packing list: https://nomadswipe.com/packing-list.html?city=marrakech&mont
+ h=2&nights=7&utm_source=calendar&utm_medium=ics&utm_content=best-time-02\n
+ Chiang Mai: highs 30 °C\, 2 rainy days. Packing list: https://nomadswipe.
+ com/packing-list.html?city=chiang-mai&month=2&nights=7&utm_source=calendar
+ &utm_medium=ics&utm_content=best-time-02\nPlan what to see by swiping real
+  places: https://nomadswipe.com/go/play/ics/best-time
+URL:https://nomadswipe.com/packing-list.html?city=mexico-city&month=2&nigh
+ ts=7&utm_source=calendar&utm_medium=ics&utm_content=best-time-02
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:best-time-03@nomadswipe.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260301
+DTEND;VALUE=DATE:20260302
+RRULE:FREQ=YEARLY
+SUMMARY:Best this month: Dubai\, Mexico City\, Cape Town\, Marrakech\, Han
+ oi
+DESCRIPTION:March at its best\, 3-year averages (Open-Meteo):\nDubai: high
+ s 28 °C\, 2 rainy days. Packing list: https://nomadswipe.com/packing-list
+ .html?city=dubai&month=3&nights=7&utm_source=calendar&utm_medium=ics&utm_c
+ ontent=best-time-03\nMexico City: highs 28 °C\, 3 rainy days. Packing lis
+ t: https://nomadswipe.com/packing-list.html?city=mexico-city&month=3&night
+ s=7&utm_source=calendar&utm_medium=ics&utm_content=best-time-03\nCape Town
+ : highs 24 °C\, 7 rainy days. Packing list: https://nomadswipe.com/packin
+ g-list.html?city=cape-town&month=3&nights=7&utm_source=calendar&utm_medium
+ =ics&utm_content=best-time-03\nMarrakech: highs 25 °C\, 7 rainy days. Pac
+ king list: https://nomadswipe.com/packing-list.html?city=marrakech&month=3
+ &nights=7&utm_source=calendar&utm_medium=ics&utm_content=best-time-03\nHan
+ oi: highs 26 °C\, 8 rainy days. Packing list: https://nomadswipe.com/pack
+ ing-list.html?city=hanoi&month=3&nights=7&utm_source=calendar&utm_medium=i
+ cs&utm_content=best-time-03\nPlan what to see by swiping real places: http
+ s://nomadswipe.com/go/play/ics/best-time
+URL:https://nomadswipe.com/packing-list.html?city=dubai&month=3&nights=7&u
+ tm_source=calendar&utm_medium=ics&utm_content=best-time-03
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:best-time-04@nomadswipe.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260401
+DTEND;VALUE=DATE:20260402
+RRULE:FREQ=YEARLY
+SUMMARY:Best this month: Valencia\, Cape Town\, Madrid\, Mexico City\, Mar
+ rakech
+DESCRIPTION:April at its best\, 3-year averages (Open-Meteo):\nValencia: h
+ ighs 22 °C\, 3 rainy days. Packing list: https://nomadswipe.com/packing-l
+ ist.html?city=valencia&month=4&nights=7&utm_source=calendar&utm_medium=ics
+ &utm_content=best-time-04\nCape Town: highs 22 °C\, 5 rainy days. Packing
+  list: https://nomadswipe.com/packing-list.html?city=cape-town&month=4&nig
+ hts=7&utm_source=calendar&utm_medium=ics&utm_content=best-time-04\nMadrid:
+  highs 21 °C\, 6 rainy days. Packing list: https://nomadswipe.com/packing
+ -list.html?city=madrid&month=4&nights=7&utm_source=calendar&utm_medium=ics
+ &utm_content=best-time-04\nMexico City: highs 28 °C\, 3 rainy days. Packi
+ ng list: https://nomadswipe.com/packing-list.html?city=mexico-city&month=4
+ &nights=7&utm_source=calendar&utm_medium=ics&utm_content=best-time-04\nMar
+ rakech: highs 29 °C\, 4 rainy days. Packing list: https://nomadswipe.com/
+ packing-list.html?city=marrakech&month=4&nights=7&utm_source=calendar&utm_
+ medium=ics&utm_content=best-time-04\nPlan what to see by swiping real plac
+ es: https://nomadswipe.com/go/play/ics/best-time
+URL:https://nomadswipe.com/packing-list.html?city=valencia&month=4&nights=
+ 7&utm_source=calendar&utm_medium=ics&utm_content=best-time-04
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:best-time-05@nomadswipe.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+RRULE:FREQ=YEARLY
+SUMMARY:Best this month: Lisbon\, Valencia\, Athens\, Seoul\, Madrid
+DESCRIPTION:May at its best\, 3-year averages (Open-Meteo):\nLisbon: highs
+  23 °C\, 3 rainy days. Packing list: https://nomadswipe.com/packing-list.
+ html?city=lisbon&month=5&nights=7&utm_source=calendar&utm_medium=ics&utm_c
+ ontent=best-time-05\nValencia: highs 24 °C\, 6 rainy days. Packing list: 
+ https://nomadswipe.com/packing-list.html?city=valencia&month=5&nights=7&ut
+ m_source=calendar&utm_medium=ics&utm_content=best-time-05\nAthens: highs 2
+ 5 °C\, 7 rainy days. Packing list: https://nomadswipe.com/packing-list.ht
+ ml?city=athens&month=5&nights=7&utm_source=calendar&utm_medium=ics&utm_con
+ tent=best-time-05\nSeoul: highs 22 °C\, 8 rainy days. Packing list: https
+ ://nomadswipe.com/packing-list.html?city=seoul&month=5&nights=7&utm_source
+ =calendar&utm_medium=ics&utm_content=best-time-05\nMadrid: highs 24 °C\, 
+ 8 rainy days. Packing list: https://nomadswipe.com/packing-list.html?city=
+ madrid&month=5&nights=7&utm_source=calendar&utm_medium=ics&utm_content=bes
+ t-time-05\nPlan what to see by swiping real places: https://nomadswipe.com
+ /go/play/ics/best-time
+URL:https://nomadswipe.com/packing-list.html?city=lisbon&month=5&nights=7&
+ utm_source=calendar&utm_medium=ics&utm_content=best-time-05
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:best-time-06@nomadswipe.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260601
+DTEND;VALUE=DATE:20260602
+RRULE:FREQ=YEARLY
+SUMMARY:Best this month: Lisbon\, Istanbul\, Barcelona\, Valencia\, London
+DESCRIPTION:June at its best\, 3-year averages (Open-Meteo):\nLisbon: high
+ s 27 °C\, 4 rainy days. Packing list: https://nomadswipe.com/packing-list
+ .html?city=lisbon&month=6&nights=7&utm_source=calendar&utm_medium=ics&utm_
+ content=best-time-06\nIstanbul: highs 28 °C\, 4 rainy days. Packing list:
+  https://nomadswipe.com/packing-list.html?city=istanbul&month=6&nights=7&u
+ tm_source=calendar&utm_medium=ics&utm_content=best-time-06\nBarcelona: hig
+ hs 27 °C\, 7 rainy days. Packing list: https://nomadswipe.com/packing-lis
+ t.html?city=barcelona&month=6&nights=7&utm_source=calendar&utm_medium=ics&
+ utm_content=best-time-06\nValencia: highs 28 °C\, 4 rainy days. Packing l
+ ist: https://nomadswipe.com/packing-list.html?city=valencia&month=6&nights
+ =7&utm_source=calendar&utm_medium=ics&utm_content=best-time-06\nLondon: hi
+ ghs 23 °C\, 7 rainy days. Packing list: https://nomadswipe.com/packing-li
+ st.html?city=london&month=6&nights=7&utm_source=calendar&utm_medium=ics&ut
+ m_content=best-time-06\nPlan what to see by swiping real places: https://n
+ omadswipe.com/go/play/ics/best-time
+URL:https://nomadswipe.com/packing-list.html?city=lisbon&month=6&nights=7&
+ utm_source=calendar&utm_medium=ics&utm_content=best-time-06
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:best-time-07@nomadswipe.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260701
+DTEND;VALUE=DATE:20260702
+RRULE:FREQ=YEARLY
+SUMMARY:Best this month: Porto\, Lisbon\, London\, Barcelona\, Vienna
+DESCRIPTION:July at its best\, 3-year averages (Open-Meteo):\nPorto: highs
+  25 °C\, 4 rainy days. Packing list: https://nomadswipe.com/packing-list.
+ html?city=porto&month=7&nights=7&utm_source=calendar&utm_medium=ics&utm_co
+ ntent=best-time-07\nLisbon: highs 29 °C\, 1 rainy days. Packing list: htt
+ ps://nomadswipe.com/packing-list.html?city=lisbon&month=7&nights=7&utm_sou
+ rce=calendar&utm_medium=ics&utm_content=best-time-07\nLondon: highs 22 °C
+ \, 11 rainy days. Packing list: https://nomadswipe.com/packing-list.html?c
+ ity=london&month=7&nights=7&utm_source=calendar&utm_medium=ics&utm_content
+ =best-time-07\nBarcelona: highs 29 °C\, 7 rainy days. Packing list: https
+ ://nomadswipe.com/packing-list.html?city=barcelona&month=7&nights=7&utm_so
+ urce=calendar&utm_medium=ics&utm_content=best-time-07\nVienna: highs 28 °
+ C\, 11 rainy days. Packing list: https://nomadswipe.com/packing-list.html?
+ city=vienna&month=7&nights=7&utm_source=calendar&utm_medium=ics&utm_conten
+ t=best-time-07\nPlan what to see by swiping real places: https://nomadswip
+ e.com/go/play/ics/best-time
+URL:https://nomadswipe.com/packing-list.html?city=porto&month=7&nights=7&u
+ tm_source=calendar&utm_medium=ics&utm_content=best-time-07
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:best-time-08@nomadswipe.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260801
+DTEND;VALUE=DATE:20260802
+RRULE:FREQ=YEARLY
+SUMMARY:Best this month: Porto\, London\, Lisbon\, Berlin\, Vienna
+DESCRIPTION:August at its best\, 3-year averages (Open-Meteo):\nPorto: hig
+ hs 25 °C\, 2 rainy days. Packing list: https://nomadswipe.com/packing-lis
+ t.html?city=porto&month=8&nights=7&utm_source=calendar&utm_medium=ics&utm_
+ content=best-time-08\nLondon: highs 23 °C\, 7 rainy days. Packing list: h
+ ttps://nomadswipe.com/packing-list.html?city=london&month=8&nights=7&utm_s
+ ource=calendar&utm_medium=ics&utm_content=best-time-08\nLisbon: highs 30 
+ °C\, 0 rainy days. Packing list: https://nomadswipe.com/packing-list.html
+ ?city=lisbon&month=8&nights=7&utm_source=calendar&utm_medium=ics&utm_conte
+ nt=best-time-08\nBerlin: highs 25 °C\, 9 rainy days. Packing list: https:
+ //nomadswipe.com/packing-list.html?city=berlin&month=8&nights=7&utm_source
+ =calendar&utm_medium=ics&utm_content=best-time-08\nVienna: highs 28 °C\, 
+ 9 rainy days. Packing list: https://nomadswipe.com/packing-list.html?city=
+ vienna&month=8&nights=7&utm_source=calendar&utm_medium=ics&utm_content=bes
+ t-time-08\nPlan what to see by swiping real places: https://nomadswipe.com
+ /go/play/ics/best-time
+URL:https://nomadswipe.com/packing-list.html?city=porto&month=8&nights=7&u
+ tm_source=calendar&utm_medium=ics&utm_content=best-time-08
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:best-time-09@nomadswipe.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260901
+DTEND;VALUE=DATE:20260902
+RRULE:FREQ=YEARLY
+SUMMARY:Best this month: Sydney\, Madrid\, Lisbon\, Berlin\, Istanbul
+DESCRIPTION:September at its best\, 3-year averages (Open-Meteo):\nSydney:
+  highs 22 °C\, 5 rainy days. Packing list: https://nomadswipe.com/packing
+ -list.html?city=sydney&month=9&nights=7&utm_source=calendar&utm_medium=ics
+ &utm_content=best-time-09\nMadrid: highs 27 °C\, 5 rainy days. Packing li
+ st: https://nomadswipe.com/packing-list.html?city=madrid&month=9&nights=7&
+ utm_source=calendar&utm_medium=ics&utm_content=best-time-09\nLisbon: highs
+  26 °C\, 6 rainy days. Packing list: https://nomadswipe.com/packing-list.
+ html?city=lisbon&month=9&nights=7&utm_source=calendar&utm_medium=ics&utm_c
+ ontent=best-time-09\nBerlin: highs 22 °C\, 6 rainy days. Packing list: ht
+ tps://nomadswipe.com/packing-list.html?city=berlin&month=9&nights=7&utm_so
+ urce=calendar&utm_medium=ics&utm_content=best-time-09\nIstanbul: highs 26 
+ °C\, 7 rainy days. Packing list: https://nomadswipe.com/packing-list.html
+ ?city=istanbul&month=9&nights=7&utm_source=calendar&utm_medium=ics&utm_con
+ tent=best-time-09\nPlan what to see by swiping real places: https://nomads
+ wipe.com/go/play/ics/best-time
+URL:https://nomadswipe.com/packing-list.html?city=sydney&month=9&nights=7&
+ utm_source=calendar&utm_medium=ics&utm_content=best-time-09
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:best-time-10@nomadswipe.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261001
+DTEND;VALUE=DATE:20261002
+RRULE:FREQ=YEARLY
+SUMMARY:Best this month: Athens\, Cape Town\, Valencia\, Buenos Aires\, Is
+ tanbul
+DESCRIPTION:October at its best\, 3-year averages (Open-Meteo):\nAthens: h
+ ighs 24 °C\, 3 rainy days. Packing list: https://nomadswipe.com/packing-l
+ ist.html?city=athens&month=10&nights=7&utm_source=calendar&utm_medium=ics&
+ utm_content=best-time-10\nCape Town: highs 23 °C\, 5 rainy days. Packing 
+ list: https://nomadswipe.com/packing-list.html?city=cape-town&month=10&nig
+ hts=7&utm_source=calendar&utm_medium=ics&utm_content=best-time-10\nValenci
+ a: highs 25 °C\, 7 rainy days. Packing list: https://nomadswipe.com/packi
+ ng-list.html?city=valencia&month=10&nights=7&utm_source=calendar&utm_mediu
+ m=ics&utm_content=best-time-10\nBuenos Aires: highs 23 °C\, 7 rainy days.
+  Packing list: https://nomadswipe.com/packing-list.html?city=buenos-aires&
+ month=10&nights=7&utm_source=calendar&utm_medium=ics&utm_content=best-time
+ -10\nIstanbul: highs 21 °C\, 7 rainy days. Packing list: https://nomadswi
+ pe.com/packing-list.html?city=istanbul&month=10&nights=7&utm_source=calend
+ ar&utm_medium=ics&utm_content=best-time-10\nPlan what to see by swiping re
+ al places: https://nomadswipe.com/go/play/ics/best-time
+URL:https://nomadswipe.com/packing-list.html?city=athens&month=10&nights=7
+ &utm_source=calendar&utm_medium=ics&utm_content=best-time-10
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:best-time-11@nomadswipe.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+RRULE:FREQ=YEARLY
+SUMMARY:Best this month: Marrakech\, Mexico City\, Valencia\, Cape Town\, 
+ Hanoi
+DESCRIPTION:November at its best\, 3-year averages (Open-Meteo):\nMarrakec
+ h: highs 26 °C\, 3 rainy days. Packing list: https://nomadswipe.com/packi
+ ng-list.html?city=marrakech&month=11&nights=7&utm_source=calendar&utm_medi
+ um=ics&utm_content=best-time-11\nMexico City: highs 24 °C\, 3 rainy days.
+  Packing list: https://nomadswipe.com/packing-list.html?city=mexico-city&m
+ onth=11&nights=7&utm_source=calendar&utm_medium=ics&utm_content=best-time-
+ 11\nValencia: highs 21 °C\, 4 rainy days. Packing list: https://nomadswip
+ e.com/packing-list.html?city=valencia&month=11&nights=7&utm_source=calenda
+ r&utm_medium=ics&utm_content=best-time-11\nCape Town: highs 24 °C\, 5 rai
+ ny days. Packing list: https://nomadswipe.com/packing-list.html?city=cape-
+ town&month=11&nights=7&utm_source=calendar&utm_medium=ics&utm_content=best
+ -time-11\nHanoi: highs 26 °C\, 6 rainy days. Packing list: https://nomads
+ wipe.com/packing-list.html?city=hanoi&month=11&nights=7&utm_source=calenda
+ r&utm_medium=ics&utm_content=best-time-11\nPlan what to see by swiping rea
+ l places: https://nomadswipe.com/go/play/ics/best-time
+URL:https://nomadswipe.com/packing-list.html?city=marrakech&month=11&night
+ s=7&utm_source=calendar&utm_medium=ics&utm_content=best-time-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:best-time-12@nomadswipe.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+RRULE:FREQ=YEARLY
+SUMMARY:Best this month: Dubai\, Cape Town\, Mexico City\, Chiang Mai\, Ha
+ noi
+DESCRIPTION:December at its best\, 3-year averages (Open-Meteo):\nDubai: h
+ ighs 27 °C\, 1 rainy days. Packing list: https://nomadswipe.com/packing-l
+ ist.html?city=dubai&month=12&nights=7&utm_source=calendar&utm_medium=ics&u
+ tm_content=best-time-12\nCape Town: highs 25 °C\, 4 rainy days. Packing l
+ ist: https://nomadswipe.com/packing-list.html?city=cape-town&month=12&nigh
+ ts=7&utm_source=calendar&utm_medium=ics&utm_content=best-time-12\nMexico C
+ ity: highs 21 °C\, 4 rainy days. Packing list: https://nomadswipe.com/pac
+ king-list.html?city=mexico-city&month=12&nights=7&utm_source=calendar&utm_
+ medium=ics&utm_content=best-time-12\nChiang Mai: highs 28 °C\, 3 rainy da
+ ys. Packing list: https://nomadswipe.com/packing-list.html?city=chiang-mai
+ &month=12&nights=7&utm_source=calendar&utm_medium=ics&utm_content=best-tim
+ e-12\nHanoi: highs 23 °C\, 6 rainy days. Packing list: https://nomadswipe
+ .com/packing-list.html?city=hanoi&month=12&nights=7&utm_source=calendar&ut
+ m_medium=ics&utm_content=best-time-12\nPlan what to see by swiping real pl
+ aces: https://nomadswipe.com/go/play/ics/best-time
+URL:https://nomadswipe.com/packing-list.html?city=dubai&month=12&nights=7&
+ utm_source=calendar&utm_medium=ics&utm_content=best-time-12
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

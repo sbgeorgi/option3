@@ -83,8 +83,8 @@ test("app routes android/ios/other with relative Location for site targets", asy
   assert.equal(r.res.headers.get("location"), PLAY_TOP);
   assert.equal(r.sent[0].body.p_what, "top");
   r = await run("/go/app/mid/x-y", { ua: IPHONE });
-  assert.equal(r.res.headers.get("location"), "/iphone.html?src=x-y");
-  assert.deepEqual(r.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "wl-mid", p_device: "ios" }]);
+  assert.equal(r.res.headers.get("location"), APPSTORE);  // iPhone launch (c6bed0c): straight to the App Store
+  assert.deepEqual(r.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "as-mid", p_device: "ios" }]);
   r = await run("/go/app/top/x-y", { ua: MAC });
   assert.equal(r.res.headers.get("location"), "/get?s=x-y");
   assert.deepEqual(r.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "get-top", p_device: "mac" }]);
@@ -118,6 +118,27 @@ test("a throwing fetch, a throwing context or a malformed request still redirect
     assert.equal(res.headers.get("location"), PLAY_EARLY);
     assert.ok(Date.now() - t < 2500);
   } finally { globalThis.fetch = real; }
+});
+
+test("android in-app browsers get an intent:// link with the https link as fallback; Chrome and other devices do not", async () => {
+  const WV = "Mozilla/5.0 (Linux; Android 14; Pixel 8; wv) AppleWebKit/537.36 Version/4.0 Chrome/120 Mobile Safari/537.36";
+  const FB = ANDROID + " [FBAN/EMA;FBLC/en_US;FBAV/400.0]";
+  const want = "intent://details?" + PLAY_EARLY.split("?")[1] + "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(PLAY_EARLY) + ";end";
+  for (const ua of [WV, FB]) {
+    const { res, sent } = await run("/go/play/early/x-y", { ua });
+    assert.equal(res.headers.get("location"), want);
+    assert.equal(sent.length <= 1, true);
+  }
+  assert.equal((await run("/go/play/early/x-y", { ua: ANDROID })).res.headers.get("location"), PLAY_EARLY);
+  assert.equal((await run("/go/play/early/x-y", { ua: IPHONE + " FBAN/FBIOS" })).res.headers.get("location"), PLAY_EARLY);
+  assert.equal((await run("/go/app/top/x-y", { ua: WV })).res.headers.get("location").startsWith("intent://details?"), true);
+  assert.equal((await run("/go/app/top/x-y", { ua: MAC })).res.headers.get("location"), "/get?s=x-y");
+});
+
+test("chromebooks on /go/app get Play with utm_medium=chromeos, not the QR page", async () => {
+  const CROS = "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 Chrome/124.0 Safari/537.36";
+  const loc = (await run("/go/app/early/x-y", { ua: CROS })).res.headers.get("location");
+  assert.ok(loc.startsWith("https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=chromeos&utm_campaign=x-y"));
 });
 
 test("config", () => { assert.deepEqual(config, { path: "/go/*", onError: "bypass" }); });

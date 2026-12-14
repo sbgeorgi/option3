@@ -5,6 +5,10 @@ const PLAY = (medium, campaign) => {
   const q = `utm_source=nomadswipe.com&utm_medium=${medium}&utm_campaign=${campaign}`;
   return `https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&${q}&referrer=${encodeURIComponent(q)}`;
 };
+// Android in-app browsers (WebView "; wv)", Facebook, Instagram, Google app) often open https Play links as a web page
+// instead of the Play app; an intent:// link hands off to Play, and Chrome falls back to the https link (Be843d8).
+const IN_APP = /; wv\)|FBAN|FBAV|Instagram|GSA\/|Line\//;
+const INTENT = (https) => `intent://details?${https.split("?")[1]}#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(https)};end`;
 const APPSTORE = "https://apps.apple.com/app/id6825559595";
 const PLACE = /^[a-z0-9]{2,12}$/, SLUG = /^[a-z0-9-]{1,80}$/;
 
@@ -18,15 +22,17 @@ export default async (request, context) => {
     if (kind === "play") { loc = ok ? PLAY(place, slug) : PLAY("go", "unknown"); what = place; }
     else if (kind === "app") {
       const dev = device(ua);
-      if (!ok) loc = PLAY("go", "unknown");
+      if (dev === "ios") { loc = APPSTORE; what = "as-" + place; }  // iPhone readers never get a Play link, even on a bad path
+      else if (!ok) loc = PLAY("go", "unknown");
       else if (dev === "android") { loc = PLAY(place, slug); what = place; }
-      else if (dev === "ios") { loc = `/iphone.html?src=${slug}`; what = "wl-" + place; }
+      else if (/CrOS/.test(ua)) { loc = PLAY("chromeos", slug); what = place; }  // Chromebooks run Play apps (B68c345)
       else { loc = `/get?s=${slug}`; what = "get-" + place; }
     } else if (kind === "ios") { loc = APPSTORE; what = "as-" + place; }
     else loc = "/";
     const real = request.method === "GET" && h.get("sec-fetch-user") === "?1" && h.get("sec-fetch-mode") === "navigate"
       && !prefetched(h) && isHuman(ua) && !optedOut(h);
     if (ok && what && real) job = later(context, count(slug, what, device(ua)));
+    if (loc.startsWith("https://play.google.com/") && device(ua) === "android" && IN_APP.test(ua)) loc = INTENT(loc);
   } catch {}
   try { if (job) await job; } catch {}
   return new Response(null, { status: 302, headers: { Location: loc, "Cache-Control": "no-store" } });

@@ -1,0 +1,94 @@
+// 183-day counter: unique days present in one country, per calendar year or any rolling 365 days. Runs in the browser only.
+(function () {
+  'use strict';
+  var DAY = 864e5, LIMIT = 183;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function dn(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? Math.floor(Date.parse(s + 'T00:00:00Z') / DAY) : null; } // UTC day number
+  function iso(n) { return new Date(n * DAY).toISOString().slice(0, 10); }
+  function nice(n) { return new Date(n * DAY).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); }
+
+  // Pure count, also used by the self-check: stays [[a,b],...] in day numbers (both ends counted), window [lo,hi].
+  function present(stays) { var s = {}; stays.forEach(function (r) { for (var d = r[0]; d <= r[1]; d++) s[d] = 1; }); return s; }
+  function count(set, lo, hi) { var n = 0; for (var d = lo; d <= hi; d++) if (set[d]) n++; return n; }
+  function win(mode, year, at) {
+    return mode === 'rolling' ? [at - 364, at] : [dn(year + '-01-01'), dn(year + '-12-31')];
+  }
+  // First day >= from where staying every day from `from` on brings the window count to the limit, or null within 400 days.
+  function reach(set, mode, year, from) {
+    var s = Object.assign({}, set);
+    for (var d = from; d < from + 400; d++) {
+      s[d] = 1;
+      var w = win(mode, year, d);
+      if (mode !== 'rolling' && d > w[1]) return null;
+      if (count(s, w[0], w[1]) >= LIMIT) return d;
+    }
+    return null;
+  }
+
+  var form = $('dc-form'), rows = $('dc-rows'), out = $('result'), modeSel = $('dc-mode'), yearSel = $('dc-year'), countryIn = $('dc-country');
+  var today = Math.floor(Date.now() / DAY), thisYear = new Date().getUTCFullYear();
+  for (var y = thisYear + 1; y >= thisYear - 2; y--) yearSel.add(new Option(String(y), String(y)));
+  function addRow(a, b) {
+    var li = document.createElement('li');
+    li.className = 'pk-row';
+    li.innerHTML = '<label>Arrived <input type="date" class="dc-a" required></label><label>Left (or expected) <input type="date" class="dc-b" required></label>' +
+      '<button type="button" class="btn sec dc-x" aria-label="Remove this stay">Remove</button>';
+    li.querySelector('.dc-a').value = a || '';
+    li.querySelector('.dc-b').value = b || '';
+    li.querySelector('.dc-x').onclick = function () { if (rows.children.length > 1) li.remove(); };
+    rows.appendChild(li);
+  }
+  $('dc-add').onclick = function () { addRow(); };
+
+  var q = new URLSearchParams(location.search), init = (q.get('s') || '').split(',').map(function (p) { return p.split('_'); })
+    .filter(function (p) { return dn(p[0]) !== null && dn(p[1]) !== null; });
+  if (!init.length) init = [[iso(dn(thisYear + '-01-06')), iso(dn(thisYear + '-03-28'))], [iso(dn(thisYear + '-06-01')), iso(dn(thisYear + '-07-15'))]];
+  init.slice(0, 30).forEach(function (p) { addRow(p[0], p[1]); });
+  modeSel.value = q.get('w') === 'rolling' ? 'rolling' : 'year';
+  yearSel.value = /^\d{4}$/.test(q.get('y') || '') && +q.get('y') >= thisYear - 2 && +q.get('y') <= thisYear + 1 ? q.get('y') : String(thisYear);
+  countryIn.value = (q.get('c') || '').slice(0, 60);
+
+  function run() {
+    var stays = [], bad = 0;
+    Array.prototype.forEach.call(rows.children, function (li) {
+      var a = dn(li.querySelector('.dc-a').value), b = dn(li.querySelector('.dc-b').value);
+      if (a === null || b === null) return;
+      if (b < a) { bad++; return; }
+      stays.push([a, Math.min(b, a + 3660)]);
+    });
+    var mode = modeSel.value, year = +yearSel.value, place = countryIn.value.trim().slice(0, 60) || 'this country';
+    yearSel.disabled = mode === 'rolling';
+    history.replaceState(null, '', '?s=' + stays.map(function (r) { return iso(r[0]) + '_' + iso(r[1]); }).join(',') + '&w=' + mode + '&y=' + year +
+      (countryIn.value.trim() ? '&c=' + encodeURIComponent(countryIn.value.trim().slice(0, 60)) : ''));
+    var set = present(stays), w = win(mode, year, today), n = count(set, w[0], w[1]), left = LIMIT - n;
+    var span = mode === 'rolling' ? 'the 365 days ending today (' + nice(w[0]) + ' to ' + nice(w[1]) + ')' : year;
+    var html = bad ? '<p>' + bad + (bad === 1 ? ' stay ends' : ' stays end') + ' before it starts, so it is not counted.</p>' : '';
+    html += '<p class="dc-big"><strong>' + n + '</strong> of ' + LIMIT + ' days in ' + esc(place) + ' in ' + span + '.</p>';
+    if (left > 0) {
+      html += '<p>You have <strong>' + left + (left === 1 ? ' day' : ' days') + '</strong> left before 183.';
+      var r = (mode === 'rolling' || year === thisYear) ? reach(set, mode, year, today) : null;
+      if (r !== null) html += ' If you stay from today without leaving, day 183 falls on <strong>' + nice(r) + '</strong>.';
+      html += '</p>';
+    } else {
+      html += '<p><strong>You have reached 183 days.</strong> In many countries this makes you tax resident for that year. Talk to a tax adviser before you file.</p>';
+    }
+    html += '<p class="meta">Counts every day you were in the country, arrival and departure days included. Not tax advice: countries count days differently, some use a tax year that is not the calendar year, and most also look at your home, family and income.</p>';
+    html += '<p class="pk-act"><button type="button" class="btn sec" id="dc-share">Share this count</button></p>';
+    html += '<p><a class="btn" href="/go/play/result/day-count" rel="nofollow">Plan your next stop on NomadSwipe</a></p>';
+    out.innerHTML = html;
+    $('dc-share').onclick = function () {
+      if (navigator.share) { navigator.share({ title: '183-day count', url: location.href }).catch(function () {}); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { $('dc-share').textContent = 'Link copied'; });
+    };
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  modeSel.onchange = run;
+  run();
+
+  // Self-check (silent unless wrong): overlapping stays count once; both ends count; calendar window clips at year end.
+  var s = present([[dn('2026-01-01'), dn('2026-01-10')], [dn('2026-01-05'), dn('2026-01-20')], [dn('2026-12-30'), dn('2027-01-02')]]);
+  console.assert(count(s, dn('2026-01-01'), dn('2026-12-31')) === 22, 'day-count overlap/clip');
+  console.assert(reach({}, 'year', 2026, dn('2026-01-01')) === dn('2026-07-02'), 'day-count reach calendar');
+  console.assert(reach({}, 'year', 2026, dn('2026-08-01')) === null, 'day-count reach none');
+})();

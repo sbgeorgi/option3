@@ -1,4 +1,4 @@
-/* Makes [data-ns-demo] a live deck of four places (deck.js). Card and button look live in cta.css; this file adds the swipe stamps and behaviour. */
+/* Makes [data-ns-demo] a live deck of seven places then a Play card (deck.js, no loop). Card and button look live in cta.css; this file adds the swipe stamps and behaviour. Place facts match index.html PLACES. */
 (function () {
   "use strict";
   var MSG = "That is the idea. Pick any city in the app.";
@@ -6,8 +6,13 @@
     ["oceanario", "Oceanário de Lisboa", "Aquarium", "Lisbon", "4.5"],
     ["high-line", "The High Line", "Park", "New York", "4.5"],
     ["british-museum", "The British Museum", "Museum", "London", "4.6"],
-    ["livraria-lello", "Livraria Lello", "Bookstore", "Porto", "3.8"]
+    ["livraria-lello", "Livraria Lello", "Bookstore", "Porto", "3.8"],
+    ["acropolis-museum", "Acropolis Museum", "History museum", "Athens", "4.7"],
+    ["botanic-garden-sydney", "Royal Botanic Garden", "Botanical garden", "Sydney", "4.7"],
+    ["malba", "MALBA", "Museum", "Buenos Aires", "4.5"]
   ].map(function (a) { return { slug: a[0], title: a[1], cat: a[2], city: a[3], rate: a[4] }; });
+  var END = { end: true };
+  P.push(END);
   var CSS = ".ns-demo .ns-demo__stage{position:relative;overflow:hidden}" +
     ".ns-demo .ns-demo__stage:focus-visible{outline:3px solid var(--ink,#20201E);outline-offset:3px}" +
     ".ns-demo .ns-demo__stage>.ns-demo__card{position:absolute;inset:0;margin:0;overflow:hidden;cursor:grab;user-select:none;transition:transform .3s ease}" +
@@ -16,11 +21,18 @@
     ".ns-demo__card::after{content:'Saved';position:absolute;left:4.6cqw;top:calc(4.6cqw + 34px);display:flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;background:var(--go,#B82845);color:#fff;font:700 14px/1 var(--cs,Inter,sans-serif);opacity:0;pointer-events:none}" +
     ".ns-demo__card[data-out=left]::after,.ns-demo__stage[data-drag=left] [data-depth='0']::after{content:'Skipped';left:auto;right:4.6cqw;background:rgb(24 20 16/.78)}" +
     ".ns-demo__card[data-out]::after,.ns-demo__stage[data-drag=left] [data-depth='0']::after,.ns-demo__stage[data-drag=right] [data-depth='0']::after{opacity:1}" +
+    ".ns-demo__end{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:8cqw;background:var(--i,#20201E);text-align:center}" +
+    ".ns-demo__end::before{display:none}.ns-demo__end p{margin:0;font:500 clamp(17px,8cqw,24px)/1.2 var(--cd,Georgia,serif)}.ns-demo__end img{width:188px;height:56px;object-fit:contain;pointer-events:auto}" +
     "@media (prefers-reduced-motion:reduce){.ns-demo .ns-demo__stage>.ns-demo__card{transition:none}}";
 
   function ev(n, p) { if (window.NS && window.NS.ev) window.NS.ev(n, p); }
-  function card(p) {
+  function card(p, href) {
     var f = document.createElement("figure"); f.className = "ns-demo__card";
+    if (p.end) {
+      f.className += " ns-demo__end";
+      f.innerHTML = '<p>Keep swiping in the app. Every save lands on your map.</p><a href="' + href + '" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get NomadSwipe on Google Play"></a>';
+      return f;
+    }
     f.innerHTML = '<img src="/static/ns/photos/' + p.slug + '-600.webp" alt="' + p.title + " in " + p.city + '" decoding="async"><span class="ns-demo__cat">' + p.cat +
       '</span><figcaption><b>' + p.title + '</b><span class="ns-demo__row"><em>' + p.rate + "</em><i>" + p.city + "</i></span></figcaption>";
     return f;
@@ -31,12 +43,15 @@
       ctl = root.querySelector(".ns-demo__ctl"), msg = root.querySelector(".ns-demo__msg"), ask = root.closest(".ns-ask");
     if (!first || !ctl || root.dataset.nsLive || typeof window.NSDeck !== "function") return;
     root.dataset.nsLive = "1";
-    var d, keeps = 0, swiped = 0, over = 0, started = 0;
+    var d, keeps = 0, swiped = 0, over = 0, started = 0, hero = ask && ask.querySelector(".ns-ask__play"),
+      me = document.querySelector("script[data-slug]"),
+      href = hero ? hero.getAttribute("href") : "/go/play/demo/" + ((me && me.getAttribute("data-slug")) || "page");
     function mine(dir) { if (d.interacted() && !swiped) { swiped = 1; ev("demo_swipe", { dir: dir }); } }
     try {
       d = window.NSDeck(stage, P, {
-        visible: 2, autoMs: 2200, autoPattern: "rlr",
-        render: function (p, i) { if (i === 0 && first) { var f = first; first = null; return f; } return card(p); },
+        visible: 2, autoMs: 2200, autoPattern: "rlr", loop: false,
+        render: function (p, i) { if (i === 0 && first) { var f = first; first = null; return f; } return card(p, href); },
+        onTop: function (p) { if (p === END && d) { over = 1; ctl.hidden = true; d.pause(); d.auto(false); ev("demo_end", { auto: d.interacted() ? 0 : 1 }); } },
         onSave: function () {
           mine("keep");
           if (d.interacted() && ++keeps === 2) { if (msg) msg.textContent = MSG; if (ask) ask.classList.add("ns-ask--done"); ev("demo_done"); over = 1; d.pause(); d.auto(false); }

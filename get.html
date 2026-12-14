@@ -5,10 +5,12 @@
 <title>Get NomadSwipe</title>
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://nomadswipe.com/get">
+  <meta name="apple-itunes-app" content="app-id=6825559595, app-argument=https://nomadswipe.com/get">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#00456B">
 <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png">
 <link rel="apple-touch-icon" href="/static/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/static/ns/fonts/fonts.css">
 <script src="/static/consent.js"></script>
 <style>
@@ -32,30 +34,38 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cap{margin:8px 0 0;font-weight:600}
 .act{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(10px,2vh,18px)}
 .pad{display:inline-block;line-height:0}
-.pad img{height:64px;width:auto;display:block}
+.pad img{height:56px;width:auto;display:block}
 .act span{font-weight:600}
 .mail{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.bm{margin-top:12px;font-size:.9em}.bm a{cursor:grab}
 footer{background:var(--ground-lo);padding:6px 20px}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(16px,4vw,36px)}
 footer a{color:var(--paper);display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 footer a:hover{text-decoration:underline}
 footer a:focus-visible{outline-color:var(--paper)}
 .ask{margin:clamp(8px,1.6vh,14px) 0 0;padding:0;border:0}.ask legend{font-weight:600;margin-bottom:6px}.ask button{font:inherit;min-height:44px;margin:0 6px 6px 0;padding:0 12px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}.ask .skip{border-color:transparent;text-decoration:underline}.ask[data-done] button{display:none}
-@media (max-width:640px){.row{flex-direction:column;align-items:flex-start;gap:12px}.qr{text-align:left}.tile{margin:0}.pad img{height:56px}}
+@media (max-width:640px){.row{flex-direction:column;align-items:flex-start;gap:12px}.qr{text-align:left}.tile{margin:0}}
 @media (max-width:640px) and (max-height:720px){.qr{display:none}}
 @media (max-height:700px) and (min-width:641px){h1{font-size:clamp(36px,8vh,60px)}}
+.ns-note{margin:0;padding:8px 20px;text-align:center;font-size:.9rem;line-height:1.35;background:var(--ground-lo)}
 </style>
 </head>
 <body>
+<p class="ns-note" id="ns-inapp" hidden>Install from Safari: tap ... then Open in Safari.</p>
+<p class="ns-note" id="ns-mac" hidden>On a Mac? In Safari choose File &gt; Add to Dock.</p>
 <script>
 (function(){
   var q=(location.search.match(/[?&]s=([^&#]*)/)||[])[1]||"",ua=navigator.userAgent||"",
       s=/^[a-z0-9-]{1,40}$/.test(q)?q:"direct",
       f=(location.search.match(/[?&]as=(android|ios|computer)(?:&|#|$)/)||[])[1],
-      d=f||(/Android/.test(ua)?"android":/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":"computer");
+      d=f||(/Android|CrOS/.test(ua)?"android":/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":"computer");
   window.NSGet={s:s,d:d,play:"https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=get&utm_campaign="+s+"&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3D"+s};
   document.documentElement.setAttribute("data-p",d);
   if(d==="android"&&!f)location.replace(NSGet.play);
+  /* nsNotice:start */
+  function nsNotice(ua){return /iPhone/.test(ua)&&(/FBAN|FBAV|Instagram|WhatsApp|GSA|Line|Twitter|LinkedInApp/.test(ua)||!/Safari\//.test(ua))?"inapp":/Macintosh/.test(ua)&&/Safari\//.test(ua)&&!/Chrome\/|Edg\//.test(ua)?"mac":"";}
+  /* nsNotice:end */
+  var nt=nsNotice(ua);document.getElementById("ns-inapp").hidden=nt!=="inapp";document.getElementById("ns-mac").hidden=nt!=="mac";
 })();
 </script>
 <main>
@@ -68,26 +78,35 @@ footer a:focus-visible{outline-color:var(--paper)}
       </div>
       <div>
         <div class="act">
-          <a class="pad" data-play href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=get&amp;utm_campaign=direct&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3Ddirect"><img src="/static/ns/play-badge.png" width="215" height="64" alt="Get it on Google Play"></a>
-          <span>Opens Google Play</span>
+          <a class="pad" data-play href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=get&amp;utm_campaign=direct&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3Ddirect"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
+          <a class="pad as" href="/go/ios/get/get" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
+          <span>Opens Google Play or the App Store</span>
         </div>
+        <div class="fm" aria-label="Your first minute in NomadSwipe"><style>.fm{margin:14px 0 4px}.fm ol{display:flex;gap:10px;list-style:none;margin:0;padding:0;max-width:440px}.fm li{flex:1;min-width:0;font-size:.85rem;line-height:1.3}.fm img{display:block;width:100%;height:auto;aspect-ratio:300/420;object-fit:cover;object-position:top;border-radius:10px;border:1px solid rgba(0,0,0,.12);margin-bottom:6px}.fm p{margin:8px 0 0;font-weight:600}</style><ol><li><img src="/static/ns/shots/swipe.webp" width="300" height="420" alt="NomadSwipe card for a Lisbon place with Skip and Save buttons" loading="lazy" decoding="async">1. Swipe a city&#39;s places</li><li><img src="/static/ns/shots/place.webp" width="300" height="420" alt="A saved place with rating, address and Directions" loading="lazy" decoding="async">2. Open any place</li><li><img src="/static/ns/shots/map.webp" width="300" height="420" alt="Saved places pinned on one map of Lisbon" loading="lazy" decoding="async">3. See your trip on one map</li></ol><p>Free, no card, one minute to your first deck.</p></div>
         <p>Signed in to Google? Play can install it on your Android phone from this computer.</p>
         <fieldset class="ask" data-ask><legend>What would make you install?</legend><button type="button" data-a="not_sure_fit">Not sure it fits my trip</button><button type="button" data-a="offline_maps">I need offline maps</button><button type="button" data-a="language">I need pt-BR or es</button><button type="button" data-a="other">Other</button><button type="button" class="skip" data-a="skip">Skip</button><p data-thanks hidden>Thanks, noted.</p></fieldset>
-        <a class="mail" data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&amp;body=Open%20this%20on%20your%20Android%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a><br>
-        <a class="mail" data-handoff="whatsapp" href="https://wa.me/?text=NomadSwipe%20for%20my%20Android%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Dwa" target="_blank" rel="noopener">Send it to my phone on WhatsApp</a>
+        <a class="mail" data-handoff="email" href="mailto:?subject=NomadSwipe%20for%20my%20phone&amp;body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail">Email myself the link</a><br>
+        <a class="mail" data-handoff="whatsapp" href="https://wa.me/?text=NomadSwipe%20for%20my%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Dwa" target="_blank" rel="noopener">Send it to my phone on WhatsApp</a>
+        <p class="bm"><a class="mail" id="bm" data-handoff="bookmarklet" href="/add">Save to NomadSwipe</a><br>Drag this link to your bookmarks bar. On a Booking, Airbnb, Tripadvisor or Google Maps place page, click it to send that place to your phone.</p>
       </div>
     </div>
   </section>
   <section class="panel" id="android">
     <h1>Opening Google Play.</h1>
-    <a class="pad" data-play href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=get&amp;utm_campaign=direct&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3Ddirect"><img src="/static/ns/play-badge.png" width="215" height="64" alt="Get it on Google Play"></a>
+    <div class="act">
+      <a class="pad" data-play href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=get&amp;utm_campaign=direct&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3Ddirect"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
+      <a class="pad as" href="/go/ios/get/get" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
+    </div>
+        <div class="fm" aria-label="Your first minute in NomadSwipe"><style>.fm{margin:14px 0 4px}.fm ol{display:flex;gap:10px;list-style:none;margin:0;padding:0;max-width:440px}.fm li{flex:1;min-width:0;font-size:.85rem;line-height:1.3}.fm img{display:block;width:100%;height:auto;aspect-ratio:300/420;object-fit:cover;object-position:top;border-radius:10px;border:1px solid rgba(0,0,0,.12);margin-bottom:6px}.fm p{margin:8px 0 0;font-weight:600}</style><ol><li><img src="/static/ns/shots/swipe.webp" width="300" height="420" alt="NomadSwipe card for a Lisbon place with Skip and Save buttons" loading="lazy" decoding="async">1. Swipe a city&#39;s places</li><li><img src="/static/ns/shots/place.webp" width="300" height="420" alt="A saved place with rating, address and Directions" loading="lazy" decoding="async">2. Open any place</li><li><img src="/static/ns/shots/map.webp" width="300" height="420" alt="Saved places pinned on one map of Lisbon" loading="lazy" decoding="async">3. See your trip on one map</li></ol><p>Free, no card, one minute to your first deck.</p></div>
     <fieldset class="ask" data-ask><legend>What would make you install?</legend><button type="button" data-a="not_sure_fit">Not sure it fits my trip</button><button type="button" data-a="offline_maps">I need offline maps</button><button type="button" data-a="language">I need pt-BR or es</button><button type="button" data-a="other">Other</button><button type="button" class="skip" data-a="skip">Skip</button><p data-thanks hidden>Thanks, noted.</p></fieldset>
   </section>
   <section class="panel" id="iphone">
-    <h1>iPhone is coming soon.</h1>
-    <p>NomadSwipe is on Android today.</p>
-    <p><a class="mail" href="/iphone.html?src=get">Email me when it is out</a></p>
-    <p>Have an Android phone too? Open nomadswipe.com/get on it.</p>
+    <h1>Get NomadSwipe<br>on your iPhone.</h1>
+    <p>NomadSwipe is on the App Store for iPhone, and on Google Play for Android.</p>
+    <div class="act">
+      <a class="pad as" href="/go/ios/get/get" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
+      <a class="pad" data-play href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=get&amp;utm_campaign=direct&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3Ddirect"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
+    </div>
   </section>
 </main>
 <footer>
@@ -111,6 +130,9 @@ footer a:focus-visible{outline-color:var(--paper)}
       t("install_reason",{answer:b.getAttribute("data-a"),page_slug:"get",campaign:g.s,device:g.d})});
   });
   t("get_open",{s:g.s,device:g.d});
+  var bm=document.getElementById("bm");
+  bm.href="javascript:"+encodeURIComponent("(function(){var d=document,n='',a='',t=(d.querySelector('meta[property=\"og:title\"]')||{}).content||d.title;d.querySelectorAll('script[type=\"application/ld+json\"]').forEach(function(s){try{[].concat(JSON.parse(s.textContent)).forEach(function(o){if(!o||!o.address||a)return;var x=o.address;n=n||o.name||'';a=typeof x=='string'?x:[x.streetAddress,x.addressLocality,x.addressCountry&&(x.addressCountry.name||x.addressCountry)].filter(Boolean).join(', ')})}catch(e){}});var p=t.split(/ [\\u00b7|\\u2013-] /);n=n||(/google\\./.test(location.host)&&d.querySelector('h1')||{}).textContent||p[0];if(!a&&/google\\./.test(location.host)&&p[1])a=p[1];var e=d.querySelector('[data-item-id=address]');if(!a&&e)a=(e.getAttribute('aria-label')||e.textContent).replace(/^Address: /,'');window.open('https://nomadswipe.com/add?name='+encodeURIComponent(String(n).trim().slice(0,120))+'&addr='+encodeURIComponent(String(a).trim().slice(0,200))+'&from='+encodeURIComponent(location.hostname),'_blank')})()");
+  bm.addEventListener("click",function(e){e.preventDefault();bm.textContent="Drag me to your bookmarks bar"});
 })();
 </script>
 </body>

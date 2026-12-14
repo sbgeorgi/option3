@@ -1,0 +1,30 @@
+// Run: node --test tests/for-travel-agents.test.js
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const { agentSlug, agentLink, BASE } = require("../for-travel-agents.js");
+const SLUG = /^[a-z0-9-]{1,80}$/; // go.js
+
+test("agent slugs always pass go.js SLUG, so the tap is counted", () => {
+  for (const [c, t] of [["Lisbon", ""], ["São Paulo", "Acme Travel!"], ["New York City", "client #4"], ["x".repeat(70), "y".repeat(30)], ["Zürich", "--"]]) {
+    const s = agentSlug(c, t);
+    assert.match(s, SLUG, `${c}|${t} -> ${s}`);
+  }
+  assert.equal(agentSlug("São Paulo", "Acme Travel!"), "sao-paulo-acme-travel");
+  assert.equal(agentLink("!!!", ""), "");
+  assert.ok("agent".match(/^[a-z0-9]{2,12}$/) && BASE === "https://nomadswipe.com/go/app/agent/"); // go.js PLACE
+});
+
+test("every link carries src and utm_source travel-agent", () => {
+  const u = new URL(agentLink("Lisbon", ""));
+  assert.equal(u.pathname, "/go/app/agent/lisbon");
+  assert.equal(u.searchParams.get("src"), "travel-agent");
+  assert.equal(u.searchParams.get("utm_source"), "travel-agent");
+});
+
+test("the page lists a link for every host-card city and has no em dash", () => {
+  const html = fs.readFileSync(__dirname + "/../for-travel-agents.html", "utf8");
+  const d = JSON.parse(fs.readFileSync(__dirname + "/../data/host-card-places.json", "utf8"));
+  for (const c of Object.keys(d.cities)) assert.ok(html.includes(agentLink(c, "").replace(/&/g, "&amp;")), c);
+  assert.ok(!/—/.test(html + fs.readFileSync(__dirname + "/../for-travel-agents.js", "utf8")));
+});

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 554" width="640" height="554" role="img" aria-label="Places closed on Sunday and Monday, by city">
+<rect width="640" height="554" fill="#fff"/>
+<text x="20" y="32" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#20201E">Places closed on Sunday and Monday, by city</text>
+<text x="20" y="54" font-family="Inter,Arial,sans-serif" font-size="13" fill="#625E56">Sunday (blue) and Monday (red), cities with 20+ places with hours, 14 Dec 2026</text>
+<text x="180" y="100" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Chicago (n=186)</text>
+<rect x="190" y="79" width="271" height="14" rx="2" fill="#00456B"/>
+<text x="467" y="91" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">28%</text>
+<rect x="190" y="95" width="230" height="14" rx="2" fill="#B82845"/>
+<text x="426" y="107" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">24%</text>
+<text x="180" y="144" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Buenos Aires (n=94)</text>
+<rect x="190" y="123" width="222" height="14" rx="2" fill="#00456B"/>
+<text x="418" y="135" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">23%</text>
+<rect x="190" y="139" width="192" height="14" rx="2" fill="#B82845"/>
+<text x="388" y="151" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">20%</text>
+<text x="180" y="188" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Porto (n=525)</text>
+<rect x="190" y="167" width="190" height="14" rx="2" fill="#00456B"/>
+<text x="386" y="179" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">20%</text>
+<rect x="190" y="183" width="174" height="14" rx="2" fill="#B82845"/>
+<text x="370" y="195" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">18%</text>
+<text x="180" y="232" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Barcelona (n=159)</text>
+<rect x="190" y="211" width="167" height="14" rx="2" fill="#00456B"/>
+<text x="363" y="223" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">18%</text>
+<rect x="190" y="227" width="167" height="14" rx="2" fill="#B82845"/>
+<text x="363" y="239" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">18%</text>
+<text x="180" y="276" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Athens (n=240)</text>
+<rect x="190" y="255" width="154" height="14" rx="2" fill="#00456B"/>
+<text x="350" y="267" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">16%</text>
+<rect x="190" y="271" width="194" height="14" rx="2" fill="#B82845"/>
+<text x="390" y="283" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">20%</text>
+<text x="180" y="320" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Tucson (n=244)</text>
+<rect x="190" y="299" width="144" height="14" rx="2" fill="#00456B"/>
+<text x="340" y="311" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">15%</text>
+<rect x="190" y="315" width="241" height="14" rx="2" fill="#B82845"/>
+<text x="437" y="327" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">25%</text>
+<text x="180" y="364" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Mexico City (n=164)</text>
+<rect x="190" y="343" width="133" height="14" rx="2" fill="#00456B"/>
+<text x="329" y="355" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">14%</text>
+<rect x="190" y="359" width="127" height="14" rx="2" fill="#B82845"/>
+<text x="323" y="371" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">13%</text>
+<text x="180" y="408" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Lisbon (n=202)</text>
+<rect x="190" y="387" width="127" height="14" rx="2" fill="#00456B"/>
+<text x="323" y="399" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">13%</text>
+<rect x="190" y="403" width="164" height="14" rx="2" fill="#B82845"/>
+<text x="360" y="415" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">17%</text>
+<text x="180" y="452" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Chiang Mai (n=284)</text>
+<rect x="190" y="431" width="64" height="14" rx="2" fill="#00456B"/>
+<text x="260" y="443" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">7%</text>
+<rect x="190" y="447" width="94" height="14" rx="2" fill="#B82845"/>
+<text x="290" y="459" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">10%</text>
+<text x="180" y="496" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">New York City (n=229)</text>
+<rect x="190" y="475" width="37" height="14" rx="2" fill="#00456B"/>
+<text x="233" y="487" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">4%</text>
+<rect x="190" y="491" width="79" height="14" rx="2" fill="#B82845"/>
+<text x="275" y="503" font-family="Inter,Arial,sans-serif" font-size="12" fill="#20201E">8%</text>
+<line x1="20" x2="620" y1="526" y2="526" stroke="#DDD7CC"/>
+<text x="20" y="544" font-family="Inter,Arial,sans-serif" font-size="12" fill="#625E56">Source: NomadSwipe · nomadswipe.com/data/charts/ · CC BY 4.0</text>
+</svg>

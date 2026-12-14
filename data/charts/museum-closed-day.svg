@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 324" width="640" height="324" role="img" aria-label="Which day are museums closed?">
+<rect width="640" height="324" fill="#fff"/>
+<text x="20" y="32" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#20201E">Which day are museums closed?</text>
+<text x="20" y="54" font-family="Inter,Arial,sans-serif" font-size="13" fill="#625E56">Museums and galleries closed per weekday, n = 369, 17 city decks, read 8 Nov 2026</text>
+<text x="180" y="93" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Mon</text>
+<rect x="190" y="79" width="380" height="20" rx="2" fill="#00456B"/>
+<text x="576" y="93" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">171 (46%)</text>
+<text x="180" y="123" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Tue</text>
+<rect x="190" y="109" width="198" height="20" rx="2" fill="#00456B"/>
+<text x="394" y="123" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">89 (24%)</text>
+<text x="180" y="153" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Wed</text>
+<rect x="190" y="139" width="111" height="20" rx="2" fill="#00456B"/>
+<text x="307" y="153" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">50 (14%)</text>
+<text x="180" y="183" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Thu</text>
+<rect x="190" y="169" width="56" height="20" rx="2" fill="#00456B"/>
+<text x="252" y="183" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">25 (7%)</text>
+<text x="180" y="213" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Fri</text>
+<rect x="190" y="199" width="58" height="20" rx="2" fill="#00456B"/>
+<text x="254" y="213" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">26 (7%)</text>
+<text x="180" y="243" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Sat</text>
+<rect x="190" y="229" width="71" height="20" rx="2" fill="#00456B"/>
+<text x="267" y="243" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">32 (9%)</text>
+<text x="180" y="273" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">Sun</text>
+<rect x="190" y="259" width="302" height="20" rx="2" fill="#00456B"/>
+<text x="498" y="273" font-family="Inter,Arial,sans-serif" font-size="13" fill="#20201E">136 (37%)</text>
+<line x1="20" x2="620" y1="296" y2="296" stroke="#DDD7CC"/>
+<text x="20" y="314" font-family="Inter,Arial,sans-serif" font-size="12" fill="#625E56">Source: NomadSwipe · nomadswipe.com/data/charts/ · CC BY 4.0</text>
+</svg>

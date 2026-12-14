@@ -1,0 +1,109 @@
+// Jet lag plan between two cities: shift sleep before the flight, then time daylight on arrival. Offsets from the browser's own time zone data.
+(function () {
+  'use strict';
+  var CITIES = {
+    lisbon: ['Lisbon', 'Europe/Lisbon'], porto: ['Porto', 'Europe/Lisbon'], barcelona: ['Barcelona', 'Europe/Madrid'],
+    madrid: ['Madrid', 'Europe/Madrid'], valencia: ['Valencia', 'Europe/Madrid'], paris: ['Paris', 'Europe/Paris'],
+    london: ['London', 'Europe/London'], amsterdam: ['Amsterdam', 'Europe/Amsterdam'], berlin: ['Berlin', 'Europe/Berlin'],
+    prague: ['Prague', 'Europe/Prague'], budapest: ['Budapest', 'Europe/Budapest'], vienna: ['Vienna', 'Europe/Vienna'],
+    rome: ['Rome', 'Europe/Rome'], athens: ['Athens', 'Europe/Athens'], istanbul: ['Istanbul', 'Europe/Istanbul'],
+    tbilisi: ['Tbilisi', 'Asia/Tbilisi'], dubai: ['Dubai', 'Asia/Dubai'], delhi: ['Delhi', 'Asia/Kolkata'],
+    'cape-town': ['Cape Town', 'Africa/Johannesburg'], marrakech: ['Marrakech', 'Africa/Casablanca'],
+    bangkok: ['Bangkok', 'Asia/Bangkok'], 'chiang-mai': ['Chiang Mai', 'Asia/Bangkok'], bali: ['Bali', 'Asia/Makassar'],
+    hanoi: ['Hanoi', 'Asia/Ho_Chi_Minh'], 'ho-chi-minh-city': ['Ho Chi Minh City', 'Asia/Ho_Chi_Minh'],
+    'kuala-lumpur': ['Kuala Lumpur', 'Asia/Kuala_Lumpur'], singapore: ['Singapore', 'Asia/Singapore'],
+    tokyo: ['Tokyo', 'Asia/Tokyo'], seoul: ['Seoul', 'Asia/Seoul'], sydney: ['Sydney', 'Australia/Sydney'],
+    'mexico-city': ['Mexico City', 'America/Mexico_City'], medellin: ['Medellín', 'America/Bogota'],
+    'sao-paulo': ['São Paulo', 'America/Sao_Paulo'], 'buenos-aires': ['Buenos Aires', 'America/Argentina/Buenos_Aires'],
+    'new-york': ['New York', 'America/New_York'], toronto: ['Toronto', 'America/Toronto'], chicago: ['Chicago', 'America/Chicago'],
+    'los-angeles': ['Los Angeles', 'America/Los_Angeles']
+  };
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // Minutes the zone is ahead of UTC at instant d.
+  function offsetMin(tz, d) {
+    var p = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' })
+      .formatToParts(d).forEach(function (x) { p[x.type] = +x.value; });
+    return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute) - d.getTime()) / 60000);
+  }
+  function hm(m) { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+  function mins(s) { var t = /^(\d{1,2}):(\d{2})$/.exec(s || ''); return t && +t[1] < 24 && +t[2] < 60 ? +t[1] * 60 + +t[2] : null; }
+
+  // Pure plan, also used by the self-check below. diff: destination minus home, minutes.
+  function plan(diff, bed, wake) {
+    if (diff > 720) diff -= 1440;
+    if (diff < -720) diff += 1440;
+    var east = diff > 0, gap = Math.abs(diff), pre = [], s = east ? -1 : 1;
+    for (var i = 1; i <= 3; i++) { var sh = Math.min(i * 60, gap); pre.push({ bed: bed + s * sh, wake: wake + s * sh, shift: sh }); }
+    var left = gap - Math.min(180, gap), rate = east ? 60 : 90;
+    return { east: east, gap: gap, pre: pre, left: left, days: Math.ceil(left / rate) };
+  }
+
+  var form = $('jl-form'), fromSel = $('jl-from'), toSel = $('jl-to'), bedIn = $('jl-bed'), wakeIn = $('jl-wake'), dateIn = $('jl-date'), out = $('result');
+  Object.keys(CITIES).forEach(function (k) {
+    fromSel.add(new Option(CITIES[k][0], k));
+    toSel.add(new Option(CITIES[k][0], k));
+  });
+  var q = new URLSearchParams(location.search), soon = new Date(Date.now() + 14 * 864e5);
+  fromSel.value = CITIES[q.get('from')] ? q.get('from') : 'new-york';
+  toSel.value = CITIES[q.get('to')] ? q.get('to') : 'lisbon';
+  bedIn.value = mins(q.get('bed')) !== null ? q.get('bed') : '23:00';
+  wakeIn.value = mins(q.get('wake')) !== null ? q.get('wake') : '07:00';
+  dateIn.value = /^\d{4}-\d{2}-\d{2}$/.test(q.get('date') || '') ? q.get('date') : soon.toISOString().slice(0, 10);
+
+  function run() {
+    var a = CITIES[fromSel.value], b = CITIES[toSel.value], bed = mins(bedIn.value), wake = mins(wakeIn.value);
+    if (bed === null) bed = 1380;
+    if (wake === null) wake = 420;
+    var day = new Date(dateIn.value + 'T12:00:00Z');
+    if (isNaN(day)) day = soon;
+    history.replaceState(null, '', '?from=' + fromSel.value + '&to=' + toSel.value + '&bed=' + hm(bed) + '&wake=' + hm(wake) + '&date=' + day.toISOString().slice(0, 10));
+    var raw = offsetMin(b[1], day) - offsetMin(a[1], day), p = plan(raw, bed, wake);
+    if (p.gap < 60) {
+      out.innerHTML = '<p><strong>' + esc(a[0]) + ' and ' + esc(b[0]) + (p.gap ? ' are less than an hour apart' : ' share the same clock') +
+        ' on that date.</strong> No sleep shift needed: keep your usual ' + hm(bed) + ' to ' + hm(wake) + '.</p>' + play(b[0]);
+      return;
+    }
+    var html = '<p><strong>' + esc(b[0]) + ' is ' + hours(Math.abs(raw)) + (raw > 0 ? ' ahead of ' : ' behind ') + esc(a[0]) + ' on that date.</strong> ' +
+      (Math.abs(raw) > 720 ? 'Your body clock takes the shorter way round: ' + hours(p.gap) + ' ' + (p.east ? 'earlier' : 'later') + '.' :
+        'Your body clock has to move ' + (p.east ? 'earlier' : 'later') + '.') + '</p>';
+    html += '<table class="jl-t"><caption>Your sleep plan</caption><thead><tr><th scope="col">Day</th><th scope="col">Bed</th><th scope="col">Wake</th><th scope="col">Clock</th></tr></thead><tbody>';
+    var names = ['3 days before', '2 days before', 'Day before you fly'];
+    p.pre.forEach(function (r, i) {
+      html += '<tr><td>' + names[i] + '</td><td>' + hm(r.bed) + '</td><td>' + hm(r.wake) + '</td><td>' + esc(a[0]) + ' time</td></tr>';
+    });
+    html += '<tr><td>Arrival day and after</td><td>' + hm(bed) + '</td><td>' + hm(wake) + '</td><td>' + esc(b[0]) + ' time</td></tr></tbody></table>';
+    var tips = [];
+    tips.push(p.pre[2].shift >= p.gap ? 'Three days of shifting covers the whole gap, so you should land close to local time.' :
+      'After three days of shifting, a gap of ' + hours(p.left) + ' remains. Expect about ' + p.days + (p.days === 1 ? ' day' : ' days') + ' in ' + esc(b[0]) + ' to feel normal.');
+    if (p.east && p.gap >= 480) tips.push('For the first two mornings in ' + esc(b[0]) + ', keep out of bright light before about 10:00, then get outside in late morning. Early light this far east can push your clock the wrong way.');
+    else if (p.east) tips.push('In ' + esc(b[0]) + ', get outdoor light in the morning and keep evenings dim.');
+    else tips.push('In ' + esc(b[0]) + ', get outdoor light in the late afternoon and evening, and keep early mornings dim.');
+    tips.push('Stay up until ' + hm(bed) + ' local time on arrival day. If you must nap, keep it under 30 minutes and before 15:00.');
+    tips.push('Skip caffeine after 14:00 local time and alcohol on the flight.');
+    html += '<ul>' + tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+    html += '<p class="meta">A general guide, not medical advice. Ask a doctor before using sleep aids or melatonin.</p>';
+    out.innerHTML = html + play(b[0]);
+    $('jl-print').onclick = function () { window.print(); };
+    $('jl-share').onclick = function () {
+      if (navigator.share) { navigator.share({ title: 'Jet lag plan', url: location.href }).catch(function () {}); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { $('jl-share').textContent = 'Link copied'; });
+    };
+  }
+  function hours(m) { var h = Math.floor(m / 60), r = m % 60; return h + (h === 1 ? ' hour' : ' hours') + (r ? ' ' + r + ' minutes' : ''); }
+  function play(city) {
+    return '<p class="pk-act"><button type="button" class="btn sec" id="jl-print">Print</button> <button type="button" class="btn sec" id="jl-share">Share this plan</button></p>' +
+      '<p><a class="btn" href="/go/play/result/jet-lag" rel="nofollow">Plan what to see in ' + esc(city) + ' on NomadSwipe</a></p>';
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  run();
+
+  // Self-check (runs once, silent unless wrong): east 5 h from 23:00 shifts bed to 20:00 by the day before; 2 h left at 1 h/day.
+  var t = plan(300, 1380, 420);
+  console.assert(t.east && hm(t.pre[2].bed) === '20:00' && t.left === 120 && t.days === 2, 'jet-lag plan east');
+  t = plan(-1260, 1380, 420); // 21 h behind wraps to 3 h ahead
+  console.assert(t.east && t.gap === 180 && t.left === 0, 'jet-lag plan wrap');
+  t = plan(-540, 1380, 420); // 9 h west: 6 h left at 1.5 h/day
+  console.assert(!t.east && hm(t.pre[0].bed) === '00:00' && t.days === 4, 'jet-lag plan west');
+})();

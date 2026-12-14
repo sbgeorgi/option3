@@ -1,0 +1,213 @@
+{
+ "as_of": "2026-12-14",
+ "radius_km": 10,
+ "suppression": "counts under 5 omitted",
+ "cap_per_interest": 10,
+ "places_a_day": {
+  "slow": 3,
+  "normal": 5,
+  "fast": 7
+ },
+ "rule": "days = max(1, ceil(sum of min(count, 10) over the chosen interests / places a day)); an interest with an omitted count adds 0 places",
+ "buckets": "first match on the lower-cased category_name; unmatched categories (lodging, spas, pools, services) are left out",
+ "interests": [
+  {
+   "id": "landmarks",
+   "label": "landmarks and history",
+   "category_patterns": [
+    "touristattraction|tourist_attraction|historicalsite|historical_landmark|landmark|monument|castle|church|sculpture|plaza|bridge|fountain|lookout|visitor_center|sightseeing|memorial_park|^tours$|food tours"
+   ]
+  },
+  {
+   "id": "museums",
+   "label": "museums and galleries",
+   "category_patterns": [
+    "museum|art_?gallery|gallery|cultural_center"
+   ]
+  },
+  {
+   "id": "food",
+   "label": "restaurants",
+   "category_patterns": [
+    "sushi_bar|tapas_bar",
+    "restaurant|pizza|taco|thai|sushi|ramen|steakhouse|mexican|fast_food|seafood|vegetarian|vegan|indian|chinese|bbq|barbecue|japanese|italian|bistro|portuguese|korean|greek|asian|mediterranean|burgers|chicken|catalan|food|vietnamese|pan_asian|french|american|brazilian|health_food|spanish|tex-mex|hawaiian|buffet|basque|gluten|diner|colombian|polish|syrian|lebanese|meat|turkish|filipino|north_indian|fish_and_chips|latin_american|fine_dining|asian_fusion|food_court"
+   ]
+  },
+  {
+   "id": "cafes",
+   "label": "cafes and bakeries",
+   "category_patterns": [
+    "^coffee$|^cafe$|bakery|breakfast|brunch|ice_cream|dessert|cafeteria"
+   ]
+  },
+  {
+   "id": "nightlife",
+   "label": "bars and nightlife",
+   "category_patterns": [
+    "^bars?$|_bar$|^pub$|irish_pub|brewery|taproom|nightclub|night_club|dance_club|karaoke|lounge|winery|beer_garden|cocktail|nightlife|gay_bar|adult"
+   ]
+  },
+  {
+   "id": "outdoors",
+   "label": "parks and outdoors",
+   "category_patterns": [
+    "^park$|garden|beach|zoo|aquarium|hiking|trail|forest|outdoor|marina|amusementplace|amusement_park"
+   ]
+  },
+  {
+   "id": "shows",
+   "label": "shows and sport",
+   "category_patterns": [
+    "theater|theatre|entertainment|movietheater|sportsandrecreation|comedy_club|live_music|jazz_and_blues"
+   ]
+  }
+ ],
+ "cities": [
+  {
+   "city": "Porto",
+   "slug": "porto",
+   "country": "PRT",
+   "places": 873,
+   "left_out": 291,
+   "counts": {
+    "cafes": 158,
+    "nightlife": 61,
+    "food": 273,
+    "museums": 45,
+    "landmarks": 19,
+    "outdoors": 5,
+    "shows": 21
+   }
+  },
+  {
+   "city": "Athens",
+   "slug": "athens",
+   "country": "GRC",
+   "places": 459,
+   "left_out": 104,
+   "counts": {
+    "outdoors": 27,
+    "museums": 45,
+    "nightlife": 66,
+    "landmarks": 23,
+    "cafes": 23,
+    "food": 171
+   }
+  },
+  {
+   "city": "Chiang Mai",
+   "slug": "chiang-mai",
+   "country": "THA",
+   "places": 409,
+   "left_out": 105,
+   "counts": {
+    "cafes": 84,
+    "food": 172,
+    "nightlife": 30,
+    "museums": 16
+   }
+  },
+  {
+   "city": "Tucson",
+   "slug": "tucson",
+   "country": "USA",
+   "places": 351,
+   "left_out": 26,
+   "counts": {
+    "cafes": 45,
+    "nightlife": 66,
+    "food": 146,
+    "outdoors": 6,
+    "museums": 36,
+    "shows": 21,
+    "landmarks": 5
+   }
+  },
+  {
+   "city": "New York City",
+   "slug": "new-york-city",
+   "country": "USA",
+   "places": 336,
+   "left_out": 19,
+   "counts": {
+    "cafes": 24,
+    "nightlife": 100,
+    "food": 183,
+    "museums": 7
+   }
+  },
+  {
+   "city": "Chicago",
+   "slug": "chicago",
+   "country": "USA",
+   "places": 313,
+   "left_out": 61,
+   "counts": {
+    "museums": 43,
+    "outdoors": 10,
+    "food": 29,
+    "shows": 64,
+    "nightlife": 51,
+    "landmarks": 50,
+    "cafes": 5
+   }
+  },
+  {
+   "city": "Lisbon",
+   "slug": "lisbon",
+   "country": "PRT",
+   "places": 285,
+   "left_out": 24,
+   "counts": {
+    "landmarks": 20,
+    "outdoors": 12,
+    "museums": 25,
+    "food": 78,
+    "cafes": 56,
+    "shows": 27,
+    "nightlife": 43
+   }
+  },
+  {
+   "city": "Buenos Aires",
+   "slug": "buenos-aires",
+   "country": "ARG",
+   "places": 236,
+   "left_out": 53,
+   "counts": {
+    "food": 58,
+    "cafes": 39,
+    "nightlife": 47,
+    "museums": 32
+   }
+  },
+  {
+   "city": "Barcelona",
+   "slug": "barcelona",
+   "country": "ESP",
+   "places": 202,
+   "left_out": 16,
+   "counts": {
+    "food": 43,
+    "museums": 21,
+    "landmarks": 18,
+    "shows": 7,
+    "outdoors": 10,
+    "nightlife": 49,
+    "cafes": 38
+   }
+  },
+  {
+   "city": "Mexico City",
+   "slug": "mexico-city",
+   "country": "MEX",
+   "places": 183,
+   "left_out": 9,
+   "counts": {
+    "nightlife": 15,
+    "food": 144,
+    "museums": 6
+   }
+  }
+ ]
+}

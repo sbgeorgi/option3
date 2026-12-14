@@ -1,0 +1,47 @@
+{
+  "serverInfo": {
+    "name": "nomadswipe",
+    "title": "NomadSwipe city places",
+    "version": "1.0.0"
+  },
+  "description": "Free, read-only search of NomadSwipe city place cards (restaurants, sights, bars). No sign-in, no write tools.",
+  "documentationUrl": "https://nomadswipe.com/mcp-docs.html",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://nomadswipe.com/mcp",
+    "methods": ["POST"]
+  },
+  "authentication": {
+    "required": false
+  },
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "tools": [
+    {
+      "name": "search_city_places",
+      "description": "Search NomadSwipe city decks for places (restaurants, sights, bars) in a city. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": { "type": "string", "description": "City name, e.g. Lisbon" },
+          "query": { "type": "string", "description": "Optional text to match in name, category or description" },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 20, "description": "Max results, default 10" }
+        },
+        "required": ["city"]
+      }
+    },
+    {
+      "name": "get_place",
+      "description": "Get one NomadSwipe place card by id (an id returned by search_city_places). Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" }
+        },
+        "required": ["id"]
+      }
+    }
+  ],
+  "rateLimit": "30 requests a minute per IP"
+}

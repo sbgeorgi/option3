@@ -5,17 +5,39 @@
   // Verbs and meal words that start an itinerary line but are not part of the place name.
   var LEAD = /^(?:(?:morning|afternoon|evening|lunch|dinner|breakfast|brunch)\s*[:\-–—]\s*|(?:visit|explore|see|walk to|walk through|stop at|check out|check in at|lunch at|dinner at|breakfast at|drinks at|head to|go to|arrive in|arrive at|tour|stroll through|stroll along)\s+)/i;
 
-  // Candidate place names, one per useful line, in order, de-duplicated, at most `max`. Free text is a guess: the user can edit the box and rerun.
-  function splitLines(text, max) {
-    var seen = {}, out = [];
+  var WEEK = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+  var WD = /\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday)s?\b/i;
+  var dayOf = function (s) { var m = WD.exec(s); return m ? WEEK.indexOf(m[1].toLowerCase()) : null; };
+
+  // Clock time to minutes after midnight. shortcut: a bare "2:00" reads as afternoon (1-6 -> PM), 13+ as 24h; upgrade if real plans say otherwise.
+  function toMin(h, m, ap) {
+    h = +h; m = +(m || 0);
+    if (h > 24 || m > 59) return null;
+    if (ap) h = h % 12 + (/p/i.test(ap) ? 12 : 0);
+    else if (h >= 1 && h <= 6) h += 12;
+    return h * 60 + m;
+  }
+  function timeOf(s) {
+    var m = /^\s*(\d{1,2})(?::(\d{2})\s*(am|pm)?|\s*(am|pm))\b/i.exec(s) || /\b(?:at|@)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i.exec(s);
+    return m ? toMin(m[1], m[2], m[3] || m[4]) : null;
+  }
+
+  // One entry per useful line, in order, de-duplicated, at most `max`: {name, weekday (0=Sunday), min (minutes after midnight)}; weekday and min are null when the plan gives none.
+  // Free text is a guess: the user can edit the box and rerun. `start` is the weekday of Day 1 when the user knows it.
+  function scan(text, max, start) {
+    var seen = {}, out = [], day = null, headWd = null;
     String(text || "").split(/\r?\n/).forEach(function (raw) {
       if (out.length >= (max || MAX_LINES)) return;
-      if (/^\W*(?:day|week)\s*\d+/i.test(raw)) return; // "Day 2: ..." lines are headings, not places
+      var dm = /^\W*day\s*(\d+)/i.exec(raw);
+      if (dm) { day = +dm[1]; headWd = dayOf(raw); return; } // "Day 2: ..." lines are headings, not places
+      if (/^\W*week\s*\d+/i.test(raw)) return;
+      if (/^[\W_]*(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday)[\W_]*$/i.test(raw)) { headWd = dayOf(raw); return; }
       var s = raw
         .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")      // markdown links keep their text
         .replace(/[*_`#>~]+/g, " ")
-        .replace(/^\s*(?:[-•·+]|\d+[.)])\s+/, "")
-        .replace(/^\s*\d{1,2}(?::\d{2}\s*(?:am|pm)?|\s*(?:am|pm))(?:\s*(?:-|–|—|to)\s*\d{1,2}(?::\d{2})?\s*(?:am|pm)?)?\s*[:\-–—]?\s*/i, "")
+        .replace(/^\s*(?:[-•·+]|\d+[.)])\s+/, "");
+      var min = timeOf(s);
+      s = s.replace(/^\s*\d{1,2}(?::\d{2}\s*(?:am|pm)?|\s*(?:am|pm))(?:\s*(?:-|–|—|to)\s*\d{1,2}(?::\d{2})?\s*(?:am|pm)?)?\s*[:\-–—]?\s*/i, "")
         .trim();
       s = s.replace(LEAD, "").replace(LEAD, "").replace(/^the\s+/i, "");
       s = s.split(/\s[-–—]\s|:|\(|\.\s/)[0].replace(/[\s,;]+$/, "").trim();
@@ -23,9 +45,92 @@
       var key = s.toLowerCase();
       if (seen[key]) return;
       seen[key] = 1;
-      out.push(s);
+      var wd = dayOf(raw);
+      if (wd == null) wd = headWd != null ? headWd : (day != null && start != null ? (start + day - 1) % 7 : null);
+      out.push({ name: s, weekday: wd, min: min });
     });
     return out;
+  }
+  function splitLines(text, max) { return scan(text, max).map(function (x) { return x.name; }); }
+  function parseStops(text, max, start) { return scan(text, max, start); }
+
+  // ---- Reality check: match stops to the deck snapshot (data/place-status-*.json) and test stored hours against the planned day and time.
+  var norm = function (s) {
+    return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(?:the|a|an) /, "");
+  };
+  var ALIAS = { "new york": "New York City", nyc: "New York City" };
+
+  // Cities of the snapshot that the pasted text names; null when none, so every city is searched.
+  function citiesIn(text, places) {
+    var t = " " + norm(text) + " ", seen = {}, out = [];
+    places.forEach(function (p) { seen[p.k] = 1; });
+    Object.keys(seen).concat(Object.keys(ALIAS)).forEach(function (c) {
+      if (t.indexOf(" " + norm(c) + " ") > -1) out.push(ALIAS[c] || c);
+    });
+    return out.length ? out : null;
+  }
+
+  // Exact name wins; otherwise the shortest deck name that contains the whole query as words (query at least 60% of it, so "Sagrada Família" does not land on a café named after it). shortcut: no fuzzy spelling, upgrade if misses pile up.
+  function matchPlace(name, places, cities) {
+    var q = norm(String(name).split(",")[0]);
+    if (q.length < 5) return null;
+    var best = null, bs = 0;
+    for (var i = 0; i < places.length; i++) {
+      var p = places[i];
+      if (cities && cities.indexOf(p.k) < 0) continue;
+      var n = p._n || (p._n = norm(p.n));
+      if (n === q) return p;
+      if ((" " + n + " ").indexOf(" " + q + " ") > -1 && q.length / n.length >= 0.6 && q.length / n.length > bs) { best = p; bs = q.length / n.length; }
+    }
+    return best;
+  }
+
+  // Stored hours "Mo 9 AM - 5 PM;Tu Closed;We Noon - 2:30 PM 7 PM - 10:30 PM" -> {0..6: {r: [[start, end]], text, ok}}; end past 1440 spills into the next day.
+  var D2 = { su: 0, mo: 1, tu: 2, we: 3, th: 4, fr: 5, sa: 6 };
+  var CLK = "(noon|midnight|\\d{1,2}(?::\\d{2})?\\s*[ap]m)";
+  function clock(t) {
+    t = t.toLowerCase();
+    if (t === "noon") return 720;
+    if (t === "midnight") return 0;
+    var m = /(\d+)(?::(\d+))?\s*([ap]m)/.exec(t);
+    return toMin(m[1], m[2], m[3]);
+  }
+  function parseHours(h) {
+    var out = {};
+    String(h || "").split(";").forEach(function (e) {
+      var d = D2[e.slice(0, 2).toLowerCase()];
+      if (d == null) return;
+      var body = e.slice(3), r = [], m, re = new RegExp(CLK + "\\s*-\\s*" + CLK, "gi");
+      if (/24 hours/i.test(body)) r = [[0, 1440]];
+      else while ((m = re.exec(body))) { var a = clock(m[1]), b = clock(m[2]); r.push([a, b <= a ? b + 1440 : b]); }
+      out[d] = { r: r, text: body, ok: r.length > 0 || /closed/i.test(body) };
+    });
+    return out;
+  }
+  function openAt(H, d, min) { // true, false, or null when the stored text cannot be read
+    var y = H[(d + 6) % 7], t = H[d];
+    if (y && y.r.some(function (r) { return r[1] > 1440 && min < r[1] - 1440; })) return true;
+    if (!t || !t.ok) return null;
+    return t.r.some(function (r) { return min >= r[0] && min < r[1]; });
+  }
+  var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+  function fmt(min) { var h = Math.floor(min / 60) % 24; return (h % 12 || 12) + ":" + ("0" + (min % 60)).slice(-2) + (h < 12 ? " AM" : " PM"); }
+
+  // null: nothing to check. {flag:false}: hours fit. {flag:true, kind, reason}: one line for the page.
+  function checkStop(stop, place) {
+    if (place.c) return { flag: true, kind: "closed", reason: "Reported closed in the deck." };
+    var H = parseHours(place.h), wd = stop.weekday, min = stop.min;
+    if (wd == null && min == null) return null;
+    if (min == null) {
+      var t = H[wd];
+      return t && t.ok && !t.r.length ? { flag: true, kind: "hours", reason: "Closed on " + cap(WEEK[wd]) + "s in its stored hours." } : t && t.ok ? { flag: false } : null;
+    }
+    var days = wd != null ? [wd] : [0, 1, 2, 3, 4, 5, 6], res = days.map(function (d) { return openAt(H, d, min); });
+    if (res.indexOf(true) > -1) return { flag: false };
+    if (res.indexOf(null) > -1) return null;
+    return { flag: true, kind: "hours", reason: wd != null
+      ? "Stored hours for " + cap(WEEK[wd]) + ": " + (H[wd] ? H[wd].text : "none") + ". You planned " + fmt(min) + "."
+      : "Not open at " + fmt(min) + " on any day in its stored hours." };
   }
 
   // Open-Meteo knows towns and big sights, not every venue: if the full line finds nothing, retry the last comma part (usually the city).
@@ -63,12 +168,20 @@
   // #text=<encoded places> prefills the box (the "Send places" browser add-on); a hash never reaches the server.
   function textFromHash(h) { return new URLSearchParams(String(h).replace(/^#/, "")).get("text") || ""; }
 
-  var api = { textFromHash: textFromHash, splitLines: splitLines, queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, MAX_LINES: MAX_LINES };
+  var api = { textFromHash: textFromHash, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
+    queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, MAX_LINES: MAX_LINES };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  var found = [], map, layer;
+  var found = [], map, layer, deck;
+  var SRC = "Source: NomadSwipe deck, hours as of ";
+
+  // The snapshot is fetched once; a failure only turns the reality check off.
+  function loadDeck() {
+    deck = deck || fetch("/data/place-status-2026-12.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return null; });
+    return deck;
+  }
 
   function lookup(q) {
     return fetch(GEO + encodeURIComponent(q)).then(function (r) {
@@ -101,9 +214,11 @@
 
   async function run() {
     var status = $("status"), list = $("results"), go = $("go");
-    var lines = splitLines($("text").value);
+    var sd = $("start-day").value, stops = parseStops($("text").value, MAX_LINES, sd === "" ? null : +sd);
+    var lines = stops.map(function (x) { return x.name; }), flagged = 0, snap = await loadDeck();
+    var cities = snap ? citiesIn($("text").value, snap.places) : null;
     list.innerHTML = ""; found = [];
-    $("exports").hidden = true;
+    $("exports").hidden = true; $("fix").hidden = true;
     if (!lines.length) { status.textContent = "Paste some text with place names first."; return; }
     go.disabled = true;
     try {
@@ -121,9 +236,22 @@
           found.push({ name: lines[i], lat: hit.latitude, lon: hit.longitude, note: note });
           li.textContent = lines[i] + " → " + hit.name + (where ? ", " + where : "") + (approx ? " (approximate)" : "");
         } else li.textContent = lines[i] + " → not found";
+        var deckHit = snap && matchPlace(lines[i], snap.places, cities), chk = deckHit && checkStop(stops[i], deckHit);
+        if (chk) {
+          var fl = document.createElement("span");
+          fl.className = "flag";
+          fl.innerHTML = "<strong></strong> <span></span><small></small>";
+          fl.firstChild.textContent = chk.flag ? "Check this stop:" : "Hours fit:";
+          fl.children[1].textContent = chk.flag ? chk.reason : "matched \"" + deckHit.n + "\" in the deck.";
+          fl.lastChild.textContent = SRC + snap.as_of;
+          li.appendChild(fl);
+          if (chk.flag) flagged++;
+        }
         list.appendChild(li);
       }
       status.textContent = found.length + " of " + lines.length + " lines placed on the map." + (lines.length >= MAX_LINES ? " Only the first " + MAX_LINES + " lines are used." : "");
+      if (flagged) status.textContent += " " + flagged + " stop" + (flagged > 1 ? "s" : "") + " to check against stored opening hours.";
+      $("fix").hidden = !flagged;
       $("exports").hidden = !found.length;
       draw();
     } catch (e) {

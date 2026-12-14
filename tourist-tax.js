@@ -1,0 +1,171 @@
+// Tourist tax by city. Every rate below was read from the linked official page on 2026-12-14 (AS_OF); none is from memory.
+// Money is integer cents; percentages are basis points (1250 = 12.5%). Per night = total / nights entered.
+(function () {
+  var AS_OF = "2026-12-14";
+
+  // kind: "pct" = share of the stay price, "person" = per taxed guest per night, "room" = per room per night.
+  // cap = most nights taxed per stay. Texts are shown on the page and in the raw-HTML rules table.
+  var CITIES = {
+    amsterdam: {
+      name: "Amsterdam", kind: "pct", bp: 1250, priceLabel: "Price per night for the whole booking, excl. VAT (EUR)",
+      rule: "12.5% of the overnight price, excluding VAT, whatever the number of guests.",
+      notes: ["The city page lists no night cap and no 2027 change."],
+      source: "https://www.amsterdam.nl/en/municipal-taxes/tourist-tax/", sourceLabel: "City of Amsterdam: Tourist tax"
+    },
+    barcelona: {
+      name: "Barcelona", kind: "person", cap: 7, guestsLabel: "Guests",
+      bands: [
+        { id: "h5", label: "5-star or luxury hotel", cents: 1200 },
+        { id: "h4", label: "4-star or 4-star superior hotel", cents: 840 },
+        { id: "tu", label: "Tourist-use dwelling", cents: 950 },
+        { id: "hostel", label: "Youth hostel", cents: 600 },
+        { id: "other", label: "Other campsite or establishment", cents: 700 }
+      ],
+      rule: "Per person per night (day or part of a day): the Catalan tax plus the Barcelona city surcharge, for up to 7 nights in a row in the same accommodation. Rates for stays from 1 April 2026 to 31 March 2027.",
+      notes: ["From 1 April 2027 the city surcharge rises (6.00 for 5-star hotels, 6.40 for 4-star, 6.00 for the other types listed here). The page does not give the 2027-28 general rate, so this calculator covers stays up to 31 March 2027.", "Exemptions are not covered here; check the Catalan Tax Agency."],
+      source: "https://atc.gencat.cat/web/.content/atc_tributs/ieet/documents/IEET-info-rates-en.pdf", sourceLabel: "Catalan Tax Agency: rates from 1 April 2026"
+    },
+    brussels: {
+      name: "Brussels", kind: "room", exemptOverNights: 90,
+      bands: [
+        { id: "std", label: "Hotel or other standard establishment", cents: 500 },
+        { id: "home", label: "Homestay", cents: 400 }
+      ],
+      rule: "Per accommodation unit (a bedroom or a space arranged for sleeping) per overnight stay, municipal surcharges included, from tax year 2026. The tax is on the unit, not on the number of guests.",
+      notes: ["No tax is due for stays of more than 90 days.", "Campsites are left out: the two official pages disagree on their 2026 rate."],
+      source: "https://be.brussels/en/taxes-finances/taxes/taxes-businesses-and-professional-activities/regional-tax-tourist-accommodation-establishments", sourceLabel: "Brussels-Capital Region: Regional tax on tourist accommodation establishments"
+    },
+    lisbon: {
+      name: "Lisbon", kind: "person", cap: 7, cents: 400, guestsLabel: "Guests over 13",
+      rule: "4.00 per guest over the age of 13 per overnight stay, for up to 7 nights per stay. In force from 1 September 2024.",
+      notes: ["The city notice states no 2027 change."],
+      source: "https://www.lisboa.pt/en/cidade-informa/news/detail/tourist-tax-on-overnight-stays-rises-to-4-euros", sourceLabel: "Lisbon City Council: Tourist tax on overnight stays rises to 4 euros"
+    },
+    paris: {
+      name: "Paris", kind: "person", guestsLabel: "Adults (18 and over)",
+      bands: [
+        { id: "palace", label: "Palace", cents: 1593 },
+        { id: "s5", label: "5 stars", cents: 1170 },
+        { id: "s4", label: "4 stars", cents: 845 },
+        { id: "s3", label: "3 stars", cents: 553 },
+        { id: "s2", label: "2 stars", cents: 325 },
+        { id: "s1", label: "1 star (also holiday villages, B&B, hostels)", cents: 260 },
+        { id: "unclass", label: "Unclassified or awaiting classification", pctBp: 1625, capCents: 1593 }
+      ],
+      priceLabel: "Price per night for the whole booking, excl. VAT (EUR)",
+      rule: "Per adult per night, all parts included (city, department, Grand Paris, Ile-de-France Mobilites). Unclassified lodging: 5% of the per-person nightly price plus the additional parts (16.25% in all), capped at 15.93.",
+      notes: ["Unclassified: the per-person price is the booking price divided by all travellers, children included. Here it is divided by the adults you enter, so with children the result can run high.", "The City of Paris states that the 2027 grid is identical to 2026, subject to later legislation."],
+      source: "https://taxedesejour.paris.fr/includes/download/rv3R1V-Les-tarifs-en-vigueur-a-partir-du-1er-janvier-2026.pdf?lang=en", sourceLabel: "Ville de Paris: rates from 1 January 2026"
+    },
+    porto: {
+      name: "Porto", kind: "person", cap: 7, cents: 300, guestsLabel: "Guests aged 13 and over",
+      rule: "3.00 per guest per night, up to 7 consecutive nights (21 at most). Guests aged 12 and under are exempt.",
+      notes: ["Further exemptions (medical stays, disability of 60% or more and others) need proof; see the city page."],
+      source: "https://atividadeseconomicas.cm-porto.pt/alojamento-local/taxa-municipal-turistica-do-porto", sourceLabel: "Porto City Council: Taxa Municipal Turistica"
+    },
+    rome: {
+      name: "Rome", kind: "person", cap: 10, guestsLabel: "Guests aged 10 and over",
+      bands: [
+        { id: "h1", label: "1-star hotel", cents: 400 },
+        { id: "h2", label: "2-star hotel", cents: 500 },
+        { id: "h3", label: "3-star hotel", cents: 600 },
+        { id: "h4", label: "4-star hotel", cents: 750 },
+        { id: "h5", label: "5-star hotel", cents: 1000 },
+        { id: "bb", label: "Bed and breakfast", cents: 600 },
+        { id: "rent", label: "Short-term rental (locazione breve)", cents: 600 },
+        { id: "hostel", label: "Hostel", cents: 350 }
+      ],
+      rule: "Per person per night by type of lodging, for up to 10 nights. Tariff table of the Giunta Capitolina decision of 17 July 2023, in force since 1 October 2023. Children under 10 are exempt.",
+      notes: ["The tariff table counts 10 consecutive nights in the calendar year in the same property; the 2024 regulation says up to 10 nights in all in a calendar year.", "Other lodging types (farm stays, guest houses, campsites) are not offered here."],
+      source: "https://www.comune.roma.it/web-resources/cms/documents/Nuove_tariffe_contributo_di_soggiorno_dal_01.10.2023_logo.pdf", sourceLabel: "Roma Capitale: new tariffs from 1 October 2023"
+    },
+    vienna: {
+      name: "Vienna", kind: "pct", priceLabel: "Price per night for the whole booking, excl. VAT and breakfast (EUR)",
+      periods: [
+        { id: "p1", label: "Stay from 1 July 2026 to 30 June 2027 (5%)", bp: 500 },
+        { id: "p2", label: "Stay from 1 July 2027 (8%)", bp: 800 }
+      ],
+      rule: "5% of the stay price for stays from 1 July 2026 to 30 June 2027, 8% from 1 July 2027, both excluding VAT and breakfast. The 11% lump-sum deduction of the old 3.2% rate no longer applies.",
+      notes: ["Exempt: minors on school trips, in vocational training or in youth hostels; students at Vienna universities; people living in the lodging for more than 3 months without a break."],
+      source: "https://www.wien.gv.at/amtswege/ortstaxe", sourceLabel: "City of Vienna: Ortstaxe"
+    }
+  };
+
+  function whole(n, label, min, max) {
+    if (typeof n !== "number" || !isFinite(n) || Math.floor(n) !== n || n < min || n > max) throw new Error(label + " must be a whole number from " + min + " to " + max + ".");
+    return n;
+  }
+
+  // calc("paris", { nights: 3, guests: 2, band: "s4" }) -> { totalCents, perNightCents, taxedNights, detail }
+  function calc(id, o) {
+    var c = CITIES[id];
+    if (!c) throw new Error("Choose a city.");
+    var nights = whole(o.nights, "Nights", 1, 365), total, taxed = nights, detail, band;
+    if (c.kind === "pct") {
+      var p = c.periods ? c.periods.filter(function (x) { return x.id === o.period; })[0] || c.periods[0] : null, bp = p ? p.bp : c.bp;
+      var price = Math.round(o.priceCents);
+      if (!isFinite(price) || price < 0) throw new Error("Enter the nightly price as a number, 0 or more.");
+      total = Math.round(price * nights * bp / 10000);
+      detail = (bp / 100) + "% of " + eur(price * nights);
+    } else {
+      band = c.bands ? c.bands.filter(function (x) { return x.id === o.band; })[0] : null;
+      if (c.bands && !band) throw new Error("Choose the type of lodging.");
+      var unit = c.kind === "room" ? whole(o.rooms, "Rooms", 1, 50) : whole(o.guests, "Guests", 1, 50);
+      if (c.exemptOverNights && nights > c.exemptOverNights) { taxed = 0; total = 0; detail = "stays of more than " + c.exemptOverNights + " nights pay no tax"; }
+      else {
+        if (c.cap) taxed = Math.min(nights, c.cap);
+        var per = band ? band.cents : c.cents;
+        if (band && band.pctBp) {
+          var pp = Math.round(o.priceCents);
+          if (!isFinite(pp) || pp < 0) throw new Error("Enter the nightly price as a number, 0 or more.");
+          per = Math.min(band.capCents, Math.round(pp / unit * band.pctBp / 10000));
+        }
+        total = per * unit * taxed;
+        detail = unit + (c.kind === "room" ? " room" : " guest") + (unit > 1 ? "s" : "") + " x " + taxed + " night" + (taxed > 1 ? "s" : "") + " x " + eur(per);
+      }
+    }
+    return { totalCents: total, perNightCents: Math.round(total / nights), taxedNights: taxed, detail: detail };
+  }
+
+  function eur(cents) { return "€" + (cents / 100).toFixed(2); }
+
+  var api = { AS_OF: AS_OF, CITIES: CITIES, calc: calc, eur: eur };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+
+  if (typeof document !== "undefined") {
+    document.addEventListener("DOMContentLoaded", function () {
+      var $ = function (i) { return document.getElementById(i); };
+      var city = $("city"), nights = $("nights"), guests = $("guests"), rooms = $("rooms"), price = $("price"), band = $("band"), period = $("period"), out = $("result");
+      var order = Object.keys(CITIES);
+      city.innerHTML = order.map(function (k) { return '<option value="' + k + '">' + CITIES[k].name + "</option>"; }).join("");
+
+      function show(el, on) { el.closest("label").hidden = !on; }
+      function sync() {
+        var c = CITIES[city.value];
+        show(band, !!c.bands); show(period, !!c.periods); show(rooms, c.kind === "room"); show(guests, c.kind === "person");
+        show(price, c.kind === "pct" || (c.bands || []).some(function (b) { return b.pctBp; }));
+        if (c.bands) band.innerHTML = c.bands.map(function (b) { return '<option value="' + b.id + '">' + b.label + "</option>"; }).join("");
+        if (c.periods) period.innerHTML = c.periods.map(function (b) { return '<option value="' + b.id + '">' + b.label + "</option>"; }).join("");
+        guests.closest("label").firstChild.nodeValue = (c.guestsLabel || "Guests") + " ";
+        price.closest("label").firstChild.nodeValue = (c.priceLabel || "Price per night (EUR)") + " ";
+        update();
+      }
+      function update() {
+        var c = CITIES[city.value];
+        out.innerHTML = "";
+        var p = document.createElement("p");
+        try {
+          var needPrice = c.kind === "pct" || (c.bands && c.bands.some(function (b) { return b.id === band.value && b.pctBp; }));
+          var r = calc(city.value, { nights: +nights.value, guests: +guests.value, rooms: +rooms.value, band: band.value, period: period.value, priceCents: needPrice ? Math.round(parseFloat(price.value) * 100) : 0 });
+          p.className = "ok";
+          p.textContent = "Total tourist tax: " + eur(r.totalCents) + ". Per night: " + eur(r.perNightCents) + " (total divided by the " + (+nights.value) + " nights entered).";
+          out.appendChild(p);
+          var d = document.createElement("p"); d.className = "meta"; d.textContent = r.detail + ". Rates as of " + AS_OF + "."; out.appendChild(d);
+        } catch (e) { p.className = "err"; p.textContent = e.message; out.appendChild(p); }
+      }
+      [nights, guests, rooms, price, band, period].forEach(function (el) { el.addEventListener("input", update); });
+      city.addEventListener("change", sync);
+      sync();
+    });
+  }
+})();

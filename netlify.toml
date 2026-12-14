@@ -11,3 +11,30 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
     X-Frame-Options = "SAMEORIGIN"
+
+# embeddable widget: framing allowed from any site. Netlify merges every matching [[headers]] rule, so "/*" above still
+# sends X-Frame-Options SAMEORIGIN here; browsers ignore X-Frame-Options when CSP frame-ancestors is present (CSP wins).
+[[headers]]
+  for = "/embed/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors *"
+
+# open dataset: readable from any origin (no auth)
+[[headers]]
+  for = "/data/*.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
+# app feature flags (Bf010a7): data only, fetched once at app launch
+[[headers]]
+  for = "/config/app.json"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
+    Access-Control-Allow-Origin = "*"
+    Content-Type = "application/json; charset=utf-8"
+
+# iOS universal links (Bea24d2): extensionless file must be served as JSON, no redirect
+[[headers]]
+  for = "/.well-known/apple-app-site-association"
+  [headers.values]
+    Content-Type = "application/json"

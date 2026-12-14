@@ -1,0 +1,82 @@
+// Travel currency converter: ECB reference rates via the Frankfurter API, cached a day in localStorage. Runs in the browser only.
+(function () {
+  'use strict';
+  var API = 'https://api.frankfurter.dev/v1/latest?base=EUR', KEY = 'ns-fx-eur', TTL = 864e5;
+  // Popular NomadSwipe travel cities whose currency the ECB publishes (VND, COP, ARS, GEL are not published).
+  var CITIES = [['Lisbon', 'EUR'], ['Barcelona', 'EUR'], ['Paris', 'EUR'], ['Rome', 'EUR'], ['Berlin', 'EUR'], ['London', 'GBP'],
+    ['Prague', 'CZK'], ['Budapest', 'HUF'], ['Kraków', 'PLN'], ['Istanbul', 'TRY'], ['Bangkok', 'THB'], ['Chiang Mai', 'THB'],
+    ['Bali', 'IDR'], ['Kuala Lumpur', 'MYR'], ['Singapore', 'SGD'], ['Tokyo', 'JPY'], ['Seoul', 'KRW'], ['Mexico City', 'MXN'],
+    ['Rio de Janeiro', 'BRL'], ['Cape Town', 'ZAR']];
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // Pure conversion via EUR, also used by the self-check: rates are units per 1 EUR.
+  function conv(amt, from, to, rates) {
+    var r = Object.assign({ EUR: 1 }, rates);
+    if (!(from in r) || !(to in r)) return null;
+    return amt / r[from] * r[to];
+  }
+  function money(v, cur) {
+    try { return new Intl.NumberFormat('en', { style: 'currency', currency: cur, maximumFractionDigits: v >= 1000 ? 0 : 2 }).format(v); }
+    catch (e) { return v.toFixed(2) + ' ' + cur; }
+  }
+
+  var form = $('cx-form'), out = $('result'), citySel = $('cx-city'), fromSel = $('cx-from'), toSel = $('cx-to'), amtIn = $('cx-amt'), daysIn = $('cx-days');
+  var data = null;
+  citySel.add(new Option('Any city (pick currencies below)', ''));
+  CITIES.forEach(function (c) { citySel.add(new Option(c[0] + ' (' + c[1] + ')', c[0])); });
+
+  function fill(rates) {
+    var cur = Object.keys(Object.assign({ EUR: 1 }, rates)).sort();
+    [fromSel, toSel].forEach(function (s) { s.innerHTML = ''; cur.forEach(function (c) { s.add(new Option(c, c)); }); });
+    var q = new URLSearchParams(location.search), city = CITIES.filter(function (c) { return c[0] === q.get('c'); })[0];
+    fromSel.value = cur.indexOf(q.get('f')) >= 0 ? q.get('f') : 'USD';
+    toSel.value = cur.indexOf(q.get('t')) >= 0 ? q.get('t') : (city ? city[1] : 'EUR');
+    if (city) citySel.value = city[0];
+    if (+q.get('a') >= 0 && q.get('a')) amtIn.value = q.get('a');
+    if (+q.get('d') >= 1) daysIn.value = Math.min(3650, Math.floor(+q.get('d')));
+  }
+
+  function run() {
+    if (!data) return;
+    var amt = Math.max(0, +amtIn.value || 0), from = fromSel.value, to = toSel.value, days = Math.floor(+daysIn.value || 0), city = citySel.value;
+    var v = conv(amt, from, to, data.rates);
+    history.replaceState(null, '', '?a=' + amt + '&f=' + from + '&t=' + to + (city ? '&c=' + encodeURIComponent(city) : '') + (days >= 1 ? '&d=' + days : ''));
+    if (v === null) { out.innerHTML = '<p>That currency is not in today\'s rates.</p>'; return; }
+    var html = '<p class="dc-big"><strong>' + esc(money(amt, from)) + ' = ' + esc(money(v, to)) + '</strong></p>';
+    html += '<p class="meta">1 ' + from + ' = ' + esc(conv(1, from, to, data.rates).toPrecision(5)) + ' ' + to + ' &middot; European Central Bank rate of ' + esc(data.date) + '. Cards and exchange desks add their own margin.</p>';
+    if (days >= 1 && amt > 0) {
+      html += '<p>Your per-day budget' + (city ? ' in ' + esc(city) : '') + ': <strong>' + esc(money(v / days, to)) + '</strong> a day for ' + days + (days === 1 ? ' day' : ' days') + '.</p>';
+    }
+    html += '<p class="pk-act"><button type="button" class="btn sec" id="cx-share">Share this conversion</button></p>';
+    html += '<p><a class="btn" href="/go/play/result/currency" rel="nofollow">See what to do' + (city ? ' in ' + esc(city) : ' there') + ' on NomadSwipe</a></p>';
+    out.innerHTML = html;
+    $('cx-share').onclick = function () {
+      if (navigator.share) { navigator.share({ title: 'Currency conversion', url: location.href }).catch(function () {}); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { $('cx-share').textContent = 'Link copied'; });
+    };
+  }
+
+  function ready(d) { data = d; fill(d.rates); run(); }
+  var cached = null;
+  try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (cached && cached.rates && Date.now() - cached.at < TTL) ready(cached);
+  else fetch(API).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+    var d = { rates: j.rates, date: j.date, at: Date.now() };
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+    ready(d);
+  }).catch(function () {
+    if (cached && cached.rates) { ready(cached); return; } // stale rates beat none
+    out.innerHTML = '<p>Today\'s rates could not be loaded. Check your connection and reload the page.</p>';
+  });
+
+  citySel.onchange = function () { var c = CITIES.filter(function (x) { return x[0] === citySel.value; })[0]; if (c && data) toSel.value = c[1]; run(); };
+  $('cx-swap').onclick = function () { var f = fromSel.value; fromSel.value = toSel.value; toSel.value = f; run(); };
+  [fromSel, toSel].forEach(function (s) { s.onchange = run; });
+  amtIn.oninput = daysIn.oninput = run;
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+
+  // Self-check (silent unless wrong): cross rate goes through EUR; EUR itself is 1; unknown currency is null.
+  console.assert(Math.abs(conv(100, 'USD', 'GBP', { USD: 2, GBP: 1 }) - 50) < 1e-9, 'fx cross');
+  console.assert(conv(10, 'EUR', 'EUR', {}) === 10, 'fx eur');
+  console.assert(conv(1, 'XXX', 'EUR', {}) === null, 'fx unknown');
+})();
