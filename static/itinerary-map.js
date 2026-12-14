@@ -60,7 +60,10 @@
     })).join("\r\n") + "\r\n";
   }
 
-  var api = { splitLines: splitLines, queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, MAX_LINES: MAX_LINES };
+  // #text=<encoded places> prefills the box (the "Send places" browser add-on); a hash never reaches the server.
+  function textFromHash(h) { return new URLSearchParams(String(h).replace(/^#/, "")).get("text") || ""; }
+
+  var api = { textFromHash: textFromHash, splitLines: splitLines, queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, MAX_LINES: MAX_LINES };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var $ = function (id) { return document.getElementById(id); };
@@ -132,6 +135,8 @@
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", function () {
       $("go").onclick = run;
+      var pre = textFromHash(location.hash);
+      if (pre) { $("text").value = pre.slice(0, 4000); run(); }
       draw();
       $("kml").onclick = function () { download("itinerary.kml", "application/vnd.google-earth.kml+xml", buildKml(found)); };
       $("csv").onclick = function () { download("itinerary.csv", "text/csv", buildCsv(found)); };

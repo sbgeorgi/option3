@@ -1,7 +1,7 @@
 // Run: node --test tests/itinerary-map.test.js
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { splitLines, queriesFor, buildKml, buildCsv, MAX_LINES } = require("../static/itinerary-map.js");
+const { textFromHash, splitLines, queriesFor, buildKml, buildCsv, MAX_LINES } = require("../static/itinerary-map.js");
 
 const SAMPLE = `**Day 1: Arrival in Barcelona**
 - 9:00 AM: Visit Sagrada Família (book tickets ahead)
@@ -42,4 +42,9 @@ test("KML escapes XML and writes lon,lat", () => {
 test("CSV quotes cells and neutralises formulas", () => {
   const csv = buildCsv([{ name: '=HYPERLINK("x")', lat: 1, lon: 2, note: "a,b" }]);
   assert.equal(csv, "name,latitude,longitude,note\r\n\"'=HYPERLINK(\"\"x\"\")\",1,2,\"a,b\"\r\n");
+});
+
+test("reads prefilled text from the URL hash", () => {
+  assert.equal(textFromHash("#text=Sagrada%20Fam%C3%ADlia%0APark%20G%C3%BCell%2B"), "Sagrada Família\nPark Güell+");
+  assert.equal(textFromHash(""), "");
 });
