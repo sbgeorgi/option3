@@ -186,6 +186,7 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Pocket Earth Alternative for Android: 7 Apps (2026)](https://nomadswipe.com/alternatives/pocket-earth-alternatives.html): Pocket Earth alternative for Android, read 13 Dec 2026: Organic Maps, OsmAnd, Maps.me, Gaia GPS and Komoot compared, plus where NomadSwipe fits.
 - [Is Sygic Maps free? Free tier vs Premium+, Dec 2026](https://nomadswipe.com/alternatives/is-sygic-maps-free.html): Is Sygic Maps free? Yes to download, 0 €. Voice navigation needs Premium+: 11.99 € for 3 months or 15.99 € a year. Read 13 Dec 2026.
 - [Best App for Vacation Itinerary: 7 Compared (Dec 2026)](https://nomadswipe.com/alternatives/best-app-for-vacation-itinerary.html): Best app for a vacation itinerary: Wanderlog, NomadSwipe, Google Maps, Stippl, Tripomatic, TripIt and Tripsy, compared from pages read 13 Dec 2026.
+- [Tripstone, Mappr, Atlist and Stippl Tested: Free, Map, Export (Dec 2026)](https://nomadswipe.com/alternatives/tripstone-mappr-atlist-stippl-tested.html): Four trip-planning sites AI answers cite, opened signed out on 14 Dec 2026: price, map, export and store listing, plus Travel Swipe.
 
 ## City place lists
 - [Rome](https://nomadswipe.com/cities/rome.md): 1579 places in the deck, top 10 as Markdown
