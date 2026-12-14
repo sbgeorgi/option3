@@ -1,0 +1,91 @@
+{
+ "title": "Share of places closed on Sunday and on Monday, by city",
+ "as_of": "2026-12-14",
+ "source": "NomadSwipe place data (cards.weekly_hours), read-only query closing-days-by-city.sql",
+ "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), credit NomadSwipe",
+ "radius_km": 10,
+ "min_places_with_hours": 20,
+ "closed_rule": "a stored weekly-hours entry that reads exactly 'Sunday: Closed' / 'Monday: Closed'; places with no stored hours are not counted",
+ "cities": [
+  {
+   "city": "Chicago",
+   "places_with_hours": 186,
+   "closed_sunday": 53,
+   "closed_monday": 45,
+   "closed_sunday_pct": 28.5,
+   "closed_monday_pct": 24.2
+  },
+  {
+   "city": "Buenos Aires",
+   "places_with_hours": 94,
+   "closed_sunday": 22,
+   "closed_monday": 19,
+   "closed_sunday_pct": 23.4,
+   "closed_monday_pct": 20.2
+  },
+  {
+   "city": "Porto",
+   "places_with_hours": 525,
+   "closed_sunday": 105,
+   "closed_monday": 96,
+   "closed_sunday_pct": 20.0,
+   "closed_monday_pct": 18.3
+  },
+  {
+   "city": "Barcelona",
+   "places_with_hours": 159,
+   "closed_sunday": 28,
+   "closed_monday": 28,
+   "closed_sunday_pct": 17.6,
+   "closed_monday_pct": 17.6
+  },
+  {
+   "city": "Athens",
+   "places_with_hours": 240,
+   "closed_sunday": 39,
+   "closed_monday": 49,
+   "closed_sunday_pct": 16.2,
+   "closed_monday_pct": 20.4
+  },
+  {
+   "city": "Tucson",
+   "places_with_hours": 244,
+   "closed_sunday": 37,
+   "closed_monday": 62,
+   "closed_sunday_pct": 15.2,
+   "closed_monday_pct": 25.4
+  },
+  {
+   "city": "Mexico City",
+   "places_with_hours": 164,
+   "closed_sunday": 23,
+   "closed_monday": 22,
+   "closed_sunday_pct": 14.0,
+   "closed_monday_pct": 13.4
+  },
+  {
+   "city": "Lisbon",
+   "places_with_hours": 202,
+   "closed_sunday": 27,
+   "closed_monday": 35,
+   "closed_sunday_pct": 13.4,
+   "closed_monday_pct": 17.3
+  },
+  {
+   "city": "Chiang Mai",
+   "places_with_hours": 284,
+   "closed_sunday": 19,
+   "closed_monday": 28,
+   "closed_sunday_pct": 6.7,
+   "closed_monday_pct": 9.9
+  },
+  {
+   "city": "New York City",
+   "places_with_hours": 229,
+   "closed_sunday": 9,
+   "closed_monday": 19,
+   "closed_sunday_pct": 3.9,
+   "closed_monday_pct": 8.3
+  }
+ ]
+}

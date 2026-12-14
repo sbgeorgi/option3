@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NomadSwipe Travel Data Charts: Free to Embed (CC BY, 2026-12)</title>
-<meta name="description" content="Four free travel data charts from NomadSwipe: places per city, opening-hours coverage, which day museums close, most saved places. SVG with embed code.">
+<meta name="description" content="Five free travel data charts from NomadSwipe: places per city, opening-hours coverage, which day museums close, places closed on Sunday and Monday by city, most saved places. SVG with embed code.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://nomadswipe.com/data/charts/">
   <meta name="apple-itunes-app" content="app-id=6825559595, app-argument=https://nomadswipe.com/data/charts/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="NomadSwipe">
 <meta property="og:url" content="https://nomadswipe.com/data/charts/">
 <meta property="og:title" content="NomadSwipe Travel Data Charts: Free to Embed (CC BY, 2026-12)">
-<meta property="og:description" content="Four free travel data charts from NomadSwipe: places per city, opening-hours coverage, which day museums close, most saved places. SVG with embed code.">
+<meta property="og:description" content="Five free travel data charts from NomadSwipe: places per city, opening-hours coverage, which day museums close, places closed on Sunday and Monday by city, most saved places. SVG with embed code.">
 <meta property="og:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -24,7 +24,7 @@
   {
    "@type": "Dataset",
    "name": "Travel Data Charts You Can Embed",
-   "description": "Four free travel data charts from NomadSwipe: places per city, opening-hours coverage, which day museums close, most saved places. SVG with embed code.",
+   "description": "Five free travel data charts from NomadSwipe: places per city, opening-hours coverage, which day museums close, places closed on Sunday and Monday by city, most saved places. SVG with embed code.",
    "url": "https://nomadswipe.com/data/charts/",
    "dateModified": "2026-12-10",
    "inLanguage": "en",
@@ -54,6 +54,11 @@
      "@type": "DataDownload",
      "encodingFormat": "image/svg+xml",
      "contentUrl": "https://nomadswipe.com/data/charts/top-saved-places.svg"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "image/svg+xml",
+     "contentUrl": "https://nomadswipe.com/data/charts/closed-sunday-monday-by-city.svg"
     }
    ]
   },
@@ -99,7 +104,7 @@
 <main id="main" class="wrap">
   <div class="ns-mast"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">NomadSwipe</a> &rsaquo; Data charts</nav>
   <h1>Travel Data Charts You Can Embed</h1></div>
-  <p class="lead">Four charts drawn from NomadSwipe's own place data (as of 2026-12-07; the museum chart uses opening hours read on 8 November 2026). Free to reuse in articles, slides and posts under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: credit "NomadSwipe" with a link to this page. The numbers behind them are in the <a href="/data/city-places.html">city places dataset</a> and the <a href="/alternatives/which-day-are-museums-closed.html">museum closing-day study</a>.</p>
+  <p class="lead">Five charts drawn from NomadSwipe's own place data (as of 2026-12-07; the museum chart uses opening hours read on 8 November 2026 and the closing-day chart hours read on 14 December 2026). Free to reuse in articles, slides and posts under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: credit "NomadSwipe" with a link to this page. The numbers behind them are in the <a href="/data/city-places.html">city places dataset</a> and the <a href="/alternatives/which-day-are-museums-closed.html">museum closing-day study</a>.</p>
 <!-- ns-cta:start -->
 <aside class="ns-ask" data-ask="early" aria-label="Try NomadSwipe">
     <div class="ns-demo" data-ns-demo>
@@ -148,8 +153,14 @@
   <p><a href="/data/charts/top-saved-places.svg" download>Download SVG</a></p>
   <label for="embed-top-saved-places">Embed code (copy and paste; keep the credit link)</label>
   <textarea id="embed-top-saved-places" readonly rows="3" style="display:block;width:100%;max-width:calc(100vw - 32px);box-sizing:border-box;font:13px/1.4 monospace" onclick="this.select()">&lt;a href=&quot;https://nomadswipe.com/data/charts/&quot;&gt;&lt;img src=&quot;https://nomadswipe.com/data/charts/top-saved-places.svg&quot; alt=&quot;Most saved places in NomadSwipe (NomadSwipe data, CC BY 4.0)&quot; width=&quot;640&quot;&gt;&lt;/a&gt;</textarea>
+  <h2 id="closed-sunday-monday-by-city">Places closed on Sunday and Monday, by city</h2>
+  <p>Sunday (blue) and Monday (red), cities with 20+ places with hours, 14 Dec 2026.</p>
+  <p><img src="/data/charts/closed-sunday-monday-by-city.svg" alt="Places closed on Sunday and Monday, by city: bar chart" width="640" height="554" style="max-width:100%;height:auto;border:1px solid var(--line)"></p>
+  <p><a href="/data/charts/closed-sunday-monday-by-city.svg" download>Download SVG</a></p>
+  <label for="embed-closed-sunday-monday-by-city">Embed code (copy and paste; keep the credit link)</label>
+  <textarea id="embed-closed-sunday-monday-by-city" readonly rows="3" style="display:block;width:100%;max-width:calc(100vw - 32px);box-sizing:border-box;font:13px/1.4 monospace" onclick="this.select()">&lt;a href=&quot;https://nomadswipe.com/data/charts/&quot;&gt;&lt;img src=&quot;https://nomadswipe.com/data/charts/closed-sunday-monday-by-city.svg&quot; alt=&quot;Places closed on Sunday and Monday, by city (NomadSwipe data, CC BY 4.0)&quot; width=&quot;640&quot;&gt;&lt;/a&gt;</textarea>
   <h2>Method</h2>
-  <p>The places, opening-hours and saved-places charts are generated from <a href="/data/city-places-2026-12.json">city-places-2026-12.json</a> (the opening-hours chart leaves out cities with fewer than 20 places); the museum chart comes from the closing-day study. They are redrawn when the data is refreshed each month. Counts are aggregates; no user is identifiable.</p>
+  <p>The places, opening-hours and saved-places charts are generated from <a href="/data/city-places-2026-12.json">city-places-2026-12.json</a> (the opening-hours chart leaves out cities with fewer than 20 places); the museum chart comes from the closing-day study. The Sunday and Monday chart comes from <a href="/data/charts/closed-sunday-monday-by-city.json">closed-sunday-monday-by-city.json</a>: for each city, places within 10 km of the centre, one row per Google place ID, counting only places with stored weekly hours (cities with fewer than 20 are left out). A day counts as closed only when the stored entry reads exactly "Closed" for that day; a place with no stored hours is not counted as open. Holidays and seasonal hours are not modelled, and stored hours are a snapshot, not live opening times. They are redrawn when the data is refreshed each month. Counts are aggregates; no user is identifiable.</p>
 </main>
 
 <!-- ns-cta:start -->
