@@ -1,0 +1,54 @@
+// Run: node --test tests/tourist-tax.test.js
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { calc, CITIES } = require("../tourist-tax.js");
+
+test("Amsterdam: 12.5% of price excl. VAT (200 x 3 nights = 75.00)", () => {
+  const r = calc("amsterdam", { nights: 3, guests: 2, priceCents: 20000 });
+  assert.equal(r.totalCents, 7500);
+  assert.equal(r.perNightCents, 2500);
+});
+
+test("Paris: 4-star is 8.45 per adult per night (2 adults x 3 nights = 50.70)", () => {
+  const r = calc("paris", { nights: 3, guests: 2, band: "s4" });
+  assert.equal(r.totalCents, 5070);
+  assert.equal(r.perNightCents, 1690);
+});
+
+test("Paris unclassified: 16.25% of the per-person price, capped at 15.93", () => {
+  assert.equal(calc("paris", { nights: 1, guests: 1, band: "unclass", priceCents: 10000 }).totalCents, 1593);
+  assert.equal(calc("paris", { nights: 1, guests: 1, band: "unclass", priceCents: 4000 }).totalCents, 650);
+});
+
+test("Porto: 3.00 per guest, 7-night cap (10 nights, 2 guests = 42.00)", () => {
+  const r = calc("porto", { nights: 10, guests: 2 });
+  assert.equal(r.totalCents, 4200);
+  assert.equal(r.taxedNights, 7);
+  assert.equal(r.perNightCents, 420);
+});
+
+test("Brussels: per room; stays over 90 nights pay nothing", () => {
+  assert.equal(calc("brussels", { nights: 4, rooms: 2, band: "std" }).totalCents, 4000);
+  assert.equal(calc("brussels", { nights: 91, rooms: 1, band: "std" }).totalCents, 0);
+});
+
+test("Vienna: 5% to June 2027, 8% after", () => {
+  assert.equal(calc("vienna", { nights: 2, priceCents: 10000, period: "p1" }).totalCents, 1000);
+  assert.equal(calc("vienna", { nights: 2, priceCents: 10000, period: "p2" }).totalCents, 1600);
+});
+
+test("invalid input throws a message the page can show", () => {
+  assert.throws(() => calc("rome", { nights: 0, guests: 2, band: "h3" }), /Nights/);
+  assert.throws(() => calc("rome", { nights: 2, guests: 2, band: "x" }), /type of lodging/);
+  assert.throws(() => calc("nowhere", { nights: 2 }), /city/);
+});
+
+test("page lists every city with its official source in raw HTML", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "tourist-tax.html"), "utf8");
+  assert.equal(Object.keys(CITIES).length, 8);
+  for (const c of Object.values(CITIES)) assert.ok(html.includes('href="' + c.source + '"'), c.name);
+  assert.ok(html.includes(">Add these nights as a trip</a>"));
+  assert.ok(/href="\/go\/play\/inline\/tourist-tax"/.test(html));
+});
