@@ -1,0 +1,738 @@
+{
+ "verified": "2026-12-14",
+ "sources": "Each airline's own site, read 2026-12-14. Airlines whose page could not be read were left out.",
+ "airlines": [
+  {
+   "id": "aircanada",
+   "name": "Air Canada",
+   "url": "https://www.aircanada.com/ca/en/aco/home/plan/baggage/carry-on.html",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     55,
+     40,
+     23
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "No weight limit; you must lift it into the bin yourself",
+    "match": [
+     "23 x 40 x 55 cm"
+    ]
+   },
+   "personal": {
+    "d": [
+     43,
+     33,
+     16
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "",
+    "match": [
+     "33 x 43 x 16 cm"
+    ]
+   }
+  },
+  {
+   "id": "airnz",
+   "name": "Air New Zealand",
+   "url": "https://www.airnewzealand.co.nz/carry-on-baggage",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     55,
+     40,
+     23
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 7,
+    "wu": "kg",
+    "note": "Economy; Premium Economy and Business may carry 2 bags",
+    "match": [
+     "55 cm (L) x 40 cm (H) x 23cm (D)",
+     "7kg"
+    ]
+   },
+   "personal": {
+    "d": [
+     35,
+     30,
+     15
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "",
+    "match": [
+     "35 cm (L) × 30 cm (H) × 15 cm (D)"
+    ]
+   }
+  },
+  {
+   "id": "airbaltic",
+   "name": "airBaltic",
+   "url": "https://www.airbaltic.com/en/hand-baggage",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     55,
+     40,
+     23
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 8,
+    "wu": "kg",
+    "note": "8 kg is the total with the personal item (Economy Basic); extra weight is a paid upgrade",
+    "match": [
+     "55 × 40 × 23 cm",
+     "8 kg"
+    ]
+   },
+   "personal": {
+    "d": [
+     40,
+     30,
+     15
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "",
+    "match": [
+     "40 × 30 × 15 cm"
+    ]
+   }
+  },
+  {
+   "id": "american",
+   "name": "American Airlines",
+   "url": "https://www.aa.com/i18n/travel-info/baggage/carry-on-baggage.jsp",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     22,
+     14,
+     9
+    ],
+    "u": "in",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "No weight limit stated",
+    "match": [
+     "22 x 14 x 9 inches",
+     "56 x 36 x 23 cm"
+    ],
+    "alt": [
+     56,
+     36,
+     23
+    ]
+   },
+   "personal": {
+    "d": [
+     18,
+     14,
+     8
+    ],
+    "u": "in",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "",
+    "match": [
+     "18 x 14 x 8 inches",
+     "45 x 35 x 20 cm"
+    ],
+    "alt": [
+     45,
+     35,
+     20
+    ]
+   }
+  },
+  {
+   "id": "ba",
+   "name": "British Airways",
+   "url": "https://www.britishairways.com/content/information/baggage-essentials",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     56,
+     45,
+     25
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "No cabin weight limit stated; you must lift it into the bin unaided",
+    "match": [
+     "56 x 45 x 25cm"
+    ]
+   },
+   "personal": {
+    "d": [
+     40,
+     30,
+     15
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "Some fares list 45 x 36 x 20 cm",
+    "match": [
+     "40 x 30 x 15cm"
+    ]
+   }
+  },
+  {
+   "id": "delta",
+   "name": "Delta Air Lines",
+   "url": "https://www.delta.com/us/en/baggage/carry-on-baggage",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     22,
+     14,
+     9
+    ],
+    "u": "in",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "No weight limit stated; Delta Connection flights may allow a personal item only",
+    "match": [
+     "22” x 14” x 9”",
+     "56 cm x 35 cm x 23 cm"
+    ],
+    "alt": [
+     56,
+     35,
+     23
+    ]
+   },
+   "personal": null
+  },
+  {
+   "id": "easyjet",
+   "name": "easyJet",
+   "url": "https://www.easyjet.com/en/help/baggage/cabin-bags",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     56,
+     45,
+     25
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 15,
+    "wu": "kg",
+    "note": "Large cabin bag, paid add-on",
+    "match": [
+     "56 x 45 x 25 cm",
+     "15kg"
+    ]
+   },
+   "personal": {
+    "d": [
+     45,
+     36,
+     20
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 15,
+    "wu": "kg",
+    "note": "Included, goes under the seat",
+    "match": [
+     "45 x 36 x 20 cm"
+    ]
+   }
+  },
+  {
+   "id": "emirates",
+   "name": "Emirates",
+   "url": "https://www.emirates.com/english/before-you-fly/baggage/cabin-baggage-rules/",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     55,
+     38,
+     22
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 7,
+    "wu": "kg",
+    "note": "Economy; Premium Economy 10 kg",
+    "match": [
+     "55 by 38 by 22 cm",
+     "7kg"
+    ]
+   },
+   "personal": null
+  },
+  {
+   "id": "eurowings",
+   "name": "Eurowings",
+   "url": "https://www.eurowings.com/en/information/baggage/hand-baggage.html",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     55,
+     40,
+     23
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 8,
+    "wu": "kg",
+    "note": "Large hand luggage, not in every fare",
+    "match": [
+     "55 x 40 x 23 cm",
+     "8 kg"
+    ]
+   },
+   "personal": {
+    "d": [
+     40,
+     30,
+     25
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "Small underseat bag",
+    "match": [
+     "40 x 30 x 25 cm"
+    ]
+   }
+  },
+  {
+   "id": "finnair",
+   "name": "Finnair",
+   "url": "https://www.finnair.com/us-en/baggage-on-finnair-flights/carry-on-baggage",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     55,
+     40,
+     23
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 8,
+    "wu": "kg",
+    "note": "8 kg is the total with the small bag (Economy); Superlight has a small bag only",
+    "match": [
+     "55 x 40 x 23 cm",
+     "8/12 kg"
+    ]
+   },
+   "personal": {
+    "d": [
+     40,
+     30,
+     15
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "",
+    "match": [
+     "40 x 30 x 15 cm"
+    ]
+   }
+  },
+  {
+   "id": "frontier",
+   "name": "Frontier Airlines",
+   "url": "https://www.flyfrontier.com/travel/travel-info/bag-options/",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     24,
+     16,
+     10
+    ],
+    "u": "in",
+    "sum": null,
+    "w": 35,
+    "wu": "lb",
+    "note": "Carry-on bag, paid",
+    "match": [
+     "24in by 16in by 10in",
+     "35 pounds"
+    ]
+   },
+   "personal": {
+    "d": [
+     18,
+     14,
+     8
+    ],
+    "u": "in",
+    "sum": null,
+    "w": 35,
+    "wu": "lb",
+    "note": "Included",
+    "match": [
+     "18in by 14in by 8in"
+    ]
+   }
+  },
+  {
+   "id": "jetblue",
+   "name": "JetBlue",
+   "url": "https://www.jetblue.com/at-the-airport/baggage-information",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     22,
+     14,
+     9
+    ],
+    "u": "in",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "No weight limit stated",
+    "match": [
+     "55.88 cm",
+     "35.56 cm"
+    ]
+   },
+   "personal": {
+    "d": [
+     17,
+     13,
+     8
+    ],
+    "u": "in",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "",
+    "match": [
+     "43.2 cm",
+     "20.32 cm"
+    ]
+   }
+  },
+  {
+   "id": "lufthansa",
+   "name": "Lufthansa",
+   "url": "https://www.lufthansa.com/us/en/carry-on-baggage.html",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     55,
+     40,
+     23
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 8,
+    "wu": "kg",
+    "note": "Not included in Economy Basic on short and medium-haul",
+    "match": [
+     "55 x 40 x 23 cm",
+     "8 kg"
+    ]
+   },
+   "personal": {
+    "d": [
+     40,
+     30,
+     15
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "",
+    "match": [
+     "40 x 30 x 15 cm"
+    ]
+   }
+  },
+  {
+   "id": "qatar",
+   "name": "Qatar Airways",
+   "url": "https://www.qatarairways.com/en/baggage/allowance.html",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     50,
+     37,
+     25
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 7,
+    "wu": "kg",
+    "note": "Economy",
+    "match": [
+     "50cm (length) x 37cm (width) x 25cm (depth)",
+     "7kg"
+    ]
+   },
+   "personal": null
+  },
+  {
+   "id": "ryanair",
+   "name": "Ryanair",
+   "url": "https://help.ryanair.com/hc/en-us/articles/12888036565521-Ryanair-s-Bag-Policy",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     55,
+     40,
+     20
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 10,
+    "wu": "kg",
+    "note": "Paid: Priority & 2 Cabin Bags",
+    "match": [
+     "55x40x20cm",
+     "10kg"
+    ]
+   },
+   "personal": {
+    "d": [
+     40,
+     30,
+     20
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "Included, goes under the seat",
+    "match": [
+     "40 x 30 x 20 cm"
+    ]
+   }
+  },
+  {
+   "id": "sas",
+   "name": "SAS",
+   "url": "https://www.flysas.com/en/travel-info/baggage/carry-on",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     55,
+     40,
+     23
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 8,
+    "wu": "kg",
+    "note": "Not included in Light fares within Europe",
+    "match": [
+     "55 x 40 x 23 cm",
+     "8 kg"
+    ]
+   },
+   "personal": {
+    "d": [
+     40,
+     30,
+     15
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "",
+    "match": [
+     "40 x 30 x 15 cm"
+    ]
+   }
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore Airlines",
+   "url": "https://www.singaporeair.com/en_UK/us/travel-info/baggage/cabin-baggage/",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": null,
+    "u": "cm",
+    "sum": 115,
+    "w": 7,
+    "wu": "kg",
+    "note": "Economy; the three sides added together",
+    "match": [
+     "115cm",
+     "7kg"
+    ]
+   },
+   "personal": null
+  },
+  {
+   "id": "swiss",
+   "name": "SWISS",
+   "url": "https://www.swiss.com/us/en/prepare/baggage/hand-baggage",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     55,
+     40,
+     23
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 8,
+    "wu": "kg",
+    "note": "Not included in Economy Basic on short and medium-haul",
+    "match": [
+     "55 × 40 × 23 cm",
+     "8 kg"
+    ]
+   },
+   "personal": {
+    "d": [
+     40,
+     30,
+     15
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "",
+    "match": [
+     "40 × 30 × 15 cm"
+    ]
+   }
+  },
+  {
+   "id": "tap",
+   "name": "TAP Air Portugal",
+   "url": "https://www.flytap.com/en-gb/baggage/hand-baggage",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     55,
+     40,
+     25
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 10,
+    "wu": "kg",
+    "note": "",
+    "match": [
+     "55 x 40 x 25 cm",
+     "10 kg"
+    ]
+   },
+   "personal": {
+    "d": [
+     40,
+     30,
+     15
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 2,
+    "wu": "kg",
+    "note": "",
+    "match": [
+     "40 x 30 x 15 cm",
+     "2 kg"
+    ]
+   }
+  },
+  {
+   "id": "westjet",
+   "name": "WestJet",
+   "url": "https://www.westjet.com/en-ca/baggage/carry-on",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     56,
+     36,
+     23
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "No weight limit stated",
+    "match": [
+     "56 cm x 23 cm x 36 cm"
+    ]
+   },
+   "personal": {
+    "d": [
+     41,
+     33,
+     15
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "",
+    "match": [
+     "41 cm x 15 cm x 33 cm"
+    ]
+   }
+  },
+  {
+   "id": "wizz",
+   "name": "Wizz Air",
+   "url": "https://www.wizzair.com/en-gb/help-centre/booking-information-and-services/baggage/baggage-allowance/cabin-baggage",
+   "verified": "2026-12-14",
+   "cabin": {
+    "d": [
+     55,
+     40,
+     23
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 10,
+    "wu": "kg",
+    "note": "Trolley bag, only with WIZZ Priority",
+    "match": [
+     "55 x 40 x 23 cm",
+     "10 kg"
+    ]
+   },
+   "personal": {
+    "d": [
+     40,
+     30,
+     20
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": 10,
+    "wu": "kg",
+    "note": "Included, goes under the seat",
+    "match": [
+     "40 x 30 x 20 cm"
+    ]
+   }
+  }
+ ]
+}
