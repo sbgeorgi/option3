@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Mumbai: new and closed places in the NomadSwipe deck</title>
+  <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feeds/mumbai.xml"/>
+  <link rel="alternate" type="text/html" href="https://nomadswipe.com/cities/mumbai.md"/>
+  <id>https://nomadswipe.com/feeds/mumbai.xml</id>
+  <updated>2026-08-27T16:43:05Z</updated>
+  <author><name>NomadSwipe</name></author>
+  <entry>
+    <title>New in Mumbai: H&amp;Charlie The Steak House</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-174111f7</id>
+    <updated>2026-08-27T16:43:05Z</updated>
+    <summary>Steakhouse. steakhouse. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: Art and Charlie</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-df9ed089</id>
+    <updated>2026-08-27T16:43:04Z</updated>
+    <summary>Art gallery. art_gallery. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: Shiv Sagar</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-568c0467</id>
+    <updated>2026-08-27T16:43:04Z</updated>
+    <summary>Vegetarian. vegetarian. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: Atsui Ramen</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-2051249e</id>
+    <updated>2026-08-27T16:43:03Z</updated>
+    <summary>Ramen. ramen. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: Lubss Spa Luxuries Juhu</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-33bc6ede</id>
+    <updated>2026-08-27T16:43:03Z</updated>
+    <summary>Spa. spa. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: Red Orchid Spa</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-f5c760c5</id>
+    <updated>2026-08-27T16:43:03Z</updated>
+    <summary>Spa. spa. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: The Bread Bar</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-69e18518</id>
+    <updated>2026-08-27T16:43:03Z</updated>
+    <summary>Breakfast. breakfast. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: Third Wave Coffee</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-9b7ab2d6</id>
+    <updated>2026-08-27T16:43:03Z</updated>
+    <summary>Cafe. cafe. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: Aromas Cafe &amp; Bistro</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-c820fc47</id>
+    <updated>2026-08-27T16:43:01Z</updated>
+    <summary>Bistro. bistro. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: INOX Raghuleela Mall</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-4896a29c</id>
+    <updated>2026-08-27T16:43:01Z</updated>
+    <summary>Theater. theater. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: IOSIS SPA &amp; Wellness – Skin, Salon &amp; Slimming centre</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-8dfd9c63</id>
+    <updated>2026-08-27T16:43:01Z</updated>
+    <summary>Spa. spa. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: Ode Spa Mumbai</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-cb655468</id>
+    <updated>2026-08-27T16:43:01Z</updated>
+    <summary>Spa. spa. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: Smaaash Utopia City</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-92945efc</id>
+    <updated>2026-08-27T16:43:01Z</updated>
+    <summary>Entertainment. entertainment. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: Spa Ceylon Luxury Ayurveda</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-dd3b1738</id>
+    <updated>2026-08-27T16:43:01Z</updated>
+    <summary>Spa. spa. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: 266 - The Wine Room and Bar</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-c99134ac</id>
+    <updated>2026-08-27T16:42:59Z</updated>
+    <summary>Wine bar. wine_bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: Jammy’s fast food cornner food truck</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-98f28f68</id>
+    <updated>2026-08-27T16:42:59Z</updated>
+    <summary>Food truck. food_truck. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: Naturals Ice Cream</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-2f0a0b5f</id>
+    <updated>2026-08-27T16:42:59Z</updated>
+    <summary>Ice cream. ice_cream. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: Naturals Now</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-d144e51f</id>
+    <updated>2026-08-27T16:42:59Z</updated>
+    <summary>Ice cream. ice_cream. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: Patil Food Truck</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-2ca04201</id>
+    <updated>2026-08-27T16:42:59Z</updated>
+    <summary>Food truck. food_truck. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Mumbai: Al Ladeed The Food Truck</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dmumbai"/>
+    <id>tag:nomadswipe.com,2026:new:poi-360accdb</id>
+    <updated>2026-08-27T16:42:56Z</updated>
+    <summary>Food truck. food_truck. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+</feed>

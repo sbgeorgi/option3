@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>New York City: new and closed places in the NomadSwipe deck</title>
+  <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feeds/new-york-city.xml"/>
+  <link rel="alternate" type="text/html" href="https://nomadswipe.com/cities/new-york-city.md"/>
+  <id>https://nomadswipe.com/feeds/new-york-city.xml</id>
+  <updated>2026-12-11T04:33:36Z</updated>
+  <author><name>NomadSwipe</name></author>
+  <entry>
+    <title>New in New York City: Bar Belly</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-970b6269</id>
+    <updated>2026-12-11T04:33:36Z</updated>
+    <summary>Bar. bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Other Half Brewing Domino Park</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-2083bf1d</id>
+    <updated>2026-12-11T04:33:36Z</updated>
+    <summary>Brewery. brewery. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Ruffian</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-d045c1a0</id>
+    <updated>2026-12-11T04:33:36Z</updated>
+    <summary>Wine bar. Wine bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Skinos</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-6b762933</id>
+    <updated>2026-12-11T04:33:36Z</updated>
+    <summary>Greek. greek. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: The Original Buddha Bodai Kosher Vegetarian Restaurant 佛菩提</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-f32ef4f5</id>
+    <updated>2026-12-11T04:33:36Z</updated>
+    <summary>Vegan. vegetarian. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Suited NYC</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-495d2f9b</id>
+    <updated>2026-12-11T04:33:31Z</updated>
+    <summary>Coffee. coffee. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Au Cheval</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-d48a31fc</id>
+    <updated>2026-12-11T04:33:31Z</updated>
+    <summary>Restaurant. restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Boho Karaoke Orchard</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-c26bd833</id>
+    <updated>2026-12-11T04:33:31Z</updated>
+    <summary>Karaoke. karaoke. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: schmuck.</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-e34eefa8</id>
+    <updated>2026-12-11T04:33:31Z</updated>
+    <summary>Pub. bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Lan Larb Chiang Mai, Soho</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-8eff0c2d</id>
+    <updated>2026-12-11T04:33:27Z</updated>
+    <summary>Thai. thai. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Joe’s Pizza</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-2b07a70f</id>
+    <updated>2026-12-11T04:33:26Z</updated>
+    <summary>Pizza. pizza. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: MoMA PS1</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-2f4cfc61</id>
+    <updated>2026-12-11T04:33:26Z</updated>
+    <summary>Museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Monk McGinns</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-0b8a7479</id>
+    <updated>2026-12-11T04:33:26Z</updated>
+    <summary>Bar. bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Subject: A Cocktail Bar</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-3287fd5f</id>
+    <updated>2026-12-11T04:33:26Z</updated>
+    <summary>Cocktail bar. Cocktail bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Time Out Market New York</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-07ad6816</id>
+    <updated>2026-12-11T04:33:26Z</updated>
+    <summary>Tourist attraction. restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Giardini Pizza</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-4aac92f7</id>
+    <updated>2026-09-28T20:07:44Z</updated>
+    <summary>Pizza. pizza. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Opera House</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-6d07db91</id>
+    <updated>2026-09-28T20:07:44Z</updated>
+    <summary>Cocktail bar. Cocktail bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Village Taverna</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-02d98be1</id>
+    <updated>2026-09-28T20:07:44Z</updated>
+    <summary>Greek. greek. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Cafe Grumpy - Financial District</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-af69b6a5</id>
+    <updated>2026-09-28T20:07:42Z</updated>
+    <summary>Coffee. coffee. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in New York City: Brickyard Craft Kitchen &amp; Bar</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dnew-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-e9fadd4d</id>
+    <updated>2026-09-28T20:07:40Z</updated>
+    <summary>Pub. bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+</feed>
