@@ -52,6 +52,15 @@
     </div>
   </aside>
 <!-- ns-cta:end -->
+<!-- ns-gf:start -->
+<style>.gf{margin:1rem 0 .5rem}.gf input{display:block;width:100%;box-sizing:border-box;min-height:44px;padding:.6rem .9rem;font:inherit;font-size:16px;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:10px}.gf__c{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 0;padding:0}.gf__c button{min-height:40px;padding:.35rem .9rem;font:inherit;font-size:15px;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:999px;cursor:pointer}.gf__c button[aria-pressed=true]{color:var(--white);background:var(--ground);border-color:var(--ground)}.gf__n{margin:.5rem 0 0}[data-gf][hidden],.gf-h[hidden]{display:none!important}</style>
+  <form class="gf" role="search" onsubmit="return false">
+    <input type="search" id="gf-q" placeholder="Filter guides: type an app, city or question" aria-label="Filter guides" autocomplete="off" enterkeyhint="search">
+    <p class="gf__c" role="group" aria-label="Guide types"><button type="button" data-k="cities" aria-pressed="false">Cities</button><button type="button" data-k="rivals" aria-pressed="false">Rivals</button><button type="button" data-k="howto" aria-pressed="false">How-to</button><button type="button" data-k="data" aria-pressed="false">Data</button><button type="button" data-k="tools" aria-pressed="false">Free tools</button><button type="button" data-k="iphone" aria-pressed="false">iPhone</button></p>
+    <p class="meta gf__n" id="gf-n" role="status" aria-live="polite" hidden></p>
+  </form>
+  <script>(function(){var R={cities:/\b\d+[- ]days?\b|\bdays? in\b|trip to|for amsterdam|cities|museum|attraction/,rivals:/alternatives?|(apps?|sites?|websites?) like|replacement|\bvs\b|compared|better/,howto:/\bhow (to|does|do)\b|\bsteps?\b|not working|\bfix|what happened|does .* work/,data:/price|cost|pricing|premium|export|\bgps\b|most visited|average|closed|verdict|worth/,tools:/template|calculator|checker|\btracker|\btools?\b|\bfree\b/,iphone:/iphone|\bios\b|\bapple\b|\bipad\b|app store/};var q=document.getElementById("gf-q"),n=document.getElementById("gf-n"),b=document.querySelectorAll(".gf__c button"),k="",it,hd,i;function init(){it=[].slice.call(document.querySelectorAll("main li, main p[data-gf]"));hd=[].slice.call(document.querySelectorAll("main h2"));for(i=0;i<it.length;i++){var a=it[i].querySelector("a");it[i].setAttribute("data-gf","");it[i].gfT=((a?a.getAttribute("href"):"")+" "+it[i].textContent).toLowerCase()}for(i=0;i<hd.length;i++){hd[i].setAttribute("data-gf","");hd[i].nextElementSibling.setAttribute("data-gf","")}}function run(){if(!it)init();var t=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),c=0,j,m,w,u;for(j=0;j<it.length;j++){m=!k||R[k].test(it[j].gfT);for(w=0;m&&w<t.length;w++)m=it[j].gfT.indexOf(t[w])>-1;it[j].hidden=!m;if(m)c++}for(j=0;j<hd.length;j++){u=hd[j].nextElementSibling;hd[j].hidden=!!u&&u.tagName=="UL"&&!u.querySelector("li:not([hidden])")}for(j=0;j<hd.length;j++)if(hd[j].nextElementSibling&&hd[j].nextElementSibling.tagName=="UL")hd[j].nextElementSibling.hidden=hd[j].hidden;n.hidden=!(k||t.length);n.textContent=c?c+(c==1?" guide":" guides")+" shown":"No guides match. Clear the filter to see all."}q.addEventListener("input",run);for(i=0;i<b.length;i++)b[i].addEventListener("click",function(){var on=this.getAttribute("aria-pressed")=="true",j;for(j=0;j<b.length;j++)b[j].setAttribute("aria-pressed","false");if(!on)this.setAttribute("aria-pressed","true");k=on?"":this.getAttribute("data-k");run()})})()</script>
+<!-- ns-gf:end -->
 
   <h2>Newest guides</h2>
   <ul>
@@ -184,7 +193,7 @@
     <li><a href="tripit-alternatives.html">6 Best TripIt Alternatives in 2026</a> <span class="meta">&middot; 23 Oct 2026</span></li>
     <li><a href="wanderlog-alternatives.html">5 Best Wanderlog Alternatives in 2026</a> <span class="meta">&middot; 22 Oct 2026</span></li>
   </ul>
-  <p class="meta">Also on the site: <a href="../schengen-calculator.html">Schengen 90/180-day calculator</a>, a planning aid for Europe trips.</p>
+  <p class="meta" data-gf>Also on the site: <a href="../schengen-calculator.html">Schengen 90/180-day calculator</a>, a planning aid for Europe trips.</p>
 </main>
 
 <!-- ns-cta:start -->
