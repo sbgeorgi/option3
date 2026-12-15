@@ -34,18 +34,26 @@
 
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", function () {
+      // Optional per-language strings: the pt-BR page sets window.POWERBANK_I18N before this script runs.
+      var T = Object.assign({
+        labels: { ok: "Carry-on OK", approval: "Needs airline approval", no: "Not allowed as passenger baggage" },
+        msg: MSG,
+        errs: {},
+        empty: "Enter a Wh rating, or mAh and volts, to check it.",
+        fmt: function (n) { return n; }
+      }, window.POWERBANK_I18N || {});
       var wh = document.getElementById("wh"), mah = document.getElementById("mah"), volt = document.getElementById("volt"), out = document.getElementById("result");
 
       function update() {
         try {
           var w = toWh(wh.value, mah.value, volt.value);
-          if (w === null) { out.innerHTML = '<p class="meta">Enter a Wh rating, or mAh and volts, to check it.</p>'; return; }
+          if (w === null) { out.innerHTML = '<p class="meta">' + T.empty + '</p>'; return; }
           var r = verdict(w);
-          out.innerHTML = '<p class="verdict' + (r.tier === "ok" ? " ok" : r.tier === "no" ? " err" : "") + '"><strong>' + r.label + '</strong></p>' +
-            "<p>" + (Math.round(w * 100) / 100) + " Wh. " + MSG[r.tier] + "</p>";
+          out.innerHTML = '<p class="verdict' + (r.tier === "ok" ? " ok" : r.tier === "no" ? " err" : "") + '"><strong>' + (T.labels[r.tier] || r.label) + '</strong></p>' +
+            "<p>" + T.fmt(Math.round(w * 100) / 100) + " Wh. " + T.msg[r.tier] + "</p>";
         } catch (e) {
           out.innerHTML = "";
-          out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: e.message }));
+          out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: T.errs[e.message] || e.message }));
         }
       }
 

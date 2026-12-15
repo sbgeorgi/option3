@@ -15,19 +15,25 @@
   function init() {
     var form = document.getElementById("esim-form"), out = document.getElementById("days"), box = document.getElementById("result");
     if (!form || !out || !box) return;
+    // Optional per-language strings: the pt-BR page sets window.ESIM_I18N before this script runs. English is the default.
+    var T = Object.assign({
+      errs: {},
+      buy: function (r) { return "Buy at least " + r.buy + " GB"; },
+      detail: function (r) { return r.days + " days x " + r.rate + " GB a day = " + r.total + " GB needed"; }
+    }, (typeof window !== "undefined" && window.ESIM_I18N) || {});
     function render() {
       var picked = form.querySelector("input[name=profile]:checked"), p = document.createElement("p");
       box.textContent = "";
       try {
         var r = need(out.value, picked ? picked.value : "");
         p.className = "ok";
-        p.textContent = "Buy at least " + r.buy + " GB";
+        p.textContent = T.buy(r);
         var detail = document.createElement("p");
-        detail.textContent = r.days + " days x " + r.rate + " GB a day = " + r.total + " GB needed";
+        detail.textContent = T.detail(r);
         box.append(p, detail);
       } catch (e) {
         p.className = "err";
-        p.textContent = e.message;
+        p.textContent = T.errs[e.message] || e.message;
         box.append(p);
       }
     }
