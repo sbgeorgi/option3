@@ -194,6 +194,8 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Is Sygic Maps free? Free tier vs Premium+, Dec 2026](https://nomadswipe.com/alternatives/is-sygic-maps-free.html): Is Sygic Maps free? Yes to download, 0 €. Voice navigation needs Premium+: 11.99 € for 3 months or 15.99 € a year. Read 13 Dec 2026.
 - [Best App for Vacation Itinerary: 7 Compared (Dec 2026)](https://nomadswipe.com/alternatives/best-app-for-vacation-itinerary.html): Best app for a vacation itinerary: Wanderlog, NomadSwipe, Google Maps, Stippl, Tripomatic, TripIt and Tripsy, compared from pages read 13 Dec 2026.
 - [Carnaval 2027: datas por cidade, folga e roteiro (pt-BR)](https://nomadswipe.com/pt/carnaval-2027.html): Carnaval 2027 de 6 a 9 de fevereiro (terça-feira 9/2, Páscoa 28/3): datas de Rio, Salvador, Olinda e São Paulo com fonte, e o que é ponto facultativo, lido em 14 dez 2026.
+- [Feriados prolongados e emendas em 2027: Brasil (pt-BR)](https://nomadswipe.com/pt/data/feriados-prolongados-2027.html): feriados nacionais de 2027 de segunda a sexta no Brasil, com a emenda e o dia de folga a tirar; Carnaval como ponto facultativo (CC BY 4.0, fonte Nager.Date)
+- [Puentes y fines de semana largos 2027: México, Colombia, Chile, Perú y Argentina (es-419)](https://nomadswipe.com/es/data/puentes-2027.html): feriados nacionales de 2027 de lunes a viernes, con el día a pedir en los puentes (CC BY 4.0, fuente Nager.Date)
 
 ## City place lists
 - [Rome](https://nomadswipe.com/cities/rome.md): 1579 places in the deck, top 10 as Markdown

@@ -198,6 +198,10 @@ def page(section, skin, cta_style, today, n, ncountries):
 <meta name="description" content="{e(DESC)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{URL}.html">
+<link rel="alternate" hreflang="x-default" href="{URL}.html">
+<link rel="alternate" hreflang="en" href="{URL}.html">
+<link rel="alternate" hreflang="pt-BR" href="https://nomadswipe.com/pt/data/feriados-prolongados-2027.html">
+<link rel="alternate" hreflang="es-419" href="https://nomadswipe.com/es/data/puentes-2027.html">
   <meta name="apple-itunes-app" content="app-id=6825559595, app-argument={URL}.html">
 <meta name="theme-color" content="#00456B">
 <link rel="icon" type="image/png" sizes="192x192" href="../static/icon-192.png">
@@ -251,7 +255,7 @@ def page(section, skin, cta_style, today, n, ncountries):
 </section>
 <!-- ns-cta:end -->
 <footer><div class="wrap">
-  <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
+  <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/pt/data/feriados-prolongados-2027.html" hreflang="pt-BR" lang="pt-BR">Em português</a> <a href="/es/data/puentes-2027.html" hreflang="es-419" lang="es-419">En español</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
 </div></footer>
 
 <!-- ns-cta:start -->
