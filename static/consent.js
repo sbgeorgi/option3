@@ -117,29 +117,42 @@
 
   window.nsConsent = { open: function () { hide(); var b = show(); if (b) b.focus(); } };
 
-  // Portuguese-browser visitors on other pages get one dismissible line to the /pt/ app page; it sits in normal flow at the top of body.
-  function ptBar() {
-    var k = 'ns_pt_bar';
-    if (!/^pt/i.test(navigator.language || '') || location.pathname.indexOf('/pt/') === 0) return;
-    try { if (localStorage.getItem(k)) return; } catch (e) {}
+  // Portuguese/Spanish-browser visitors on other pages get one dismissible line to that page's twin (hreflang alternate), else the language's app page; it sits in normal flow at the top of body.
+  var LANGS = [
+    { code: 'pt', key: 'ns_pt_bar', label: 'Portuguese version', hub: '/pt/get.html?from=banner', text: 'Ver em portugu\u00eas - baixar o app' },
+    { code: 'es', key: 'ns_es_bar', label: 'Spanish version', hub: '/es/get.html?from=banner', text: 'Ver en espa\u00f1ol - descargar la app' }
+  ];
+  function twin(code) {
+    var links = document.querySelectorAll('link[rel="alternate"][hreflang]'), re = new RegExp('^' + code + '(-|$)', 'i');
+    for (var i = 0; i < links.length; i++) {
+      var h = links[i].getAttribute('href') || '';
+      if (re.test(links[i].getAttribute('hreflang') || '') && h) return h.replace(/^https?:\/\/[^\/]+/i, '') || '/'; // same-site path only
+    }
+    return null;
+  }
+  function langBar() {
+    var lang = (navigator.language || '').toLowerCase(), c = null;
+    for (var i = 0; i < LANGS.length; i++) if (lang.indexOf(LANGS[i].code) === 0) c = LANGS[i];
+    if (!c || location.pathname.indexOf('/' + c.code + '/') === 0) return;
+    try { if (localStorage.getItem(c.key)) return; } catch (e) {}
     var bar = document.createElement('div'), a = document.createElement('a'), x = document.createElement('button');
     bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', 'Portuguese version');
+    bar.setAttribute('aria-label', c.label);
     bar.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:12px;position:relative;padding:8px 48px;background:#20201E;color:#fff;font:600 14px/1.35 Inter,system-ui,sans-serif;text-align:center;box-sizing:border-box';
-    a.href = '/pt/get.html?from=banner';
-    a.textContent = 'Ver em português - baixar o app';
+    a.href = twin(c.code) || c.hub;
+    a.textContent = c.text;
     a.style.cssText = 'color:#fff;text-decoration:underline;text-underline-offset:3px';
     x.type = 'button';
     x.setAttribute('aria-label', 'Dismiss');
-    x.textContent = '×';
+    x.textContent = '\u00d7';
     x.style.cssText = 'position:absolute;right:4px;top:50%;transform:translateY(-50%);min-width:44px;min-height:44px;padding:0;background:none;border:0;color:#fff;font:inherit;font-size:22px;cursor:pointer';
-    x.onclick = function () { try { localStorage.setItem(k, '1'); } catch (e) {} if (bar.parentNode) bar.parentNode.removeChild(bar); };
+    x.onclick = function () { try { localStorage.setItem(c.key, '1'); } catch (e) {} if (bar.parentNode) bar.parentNode.removeChild(bar); };
     bar.appendChild(a);
     bar.appendChild(x);
     document.body.insertBefore(bar, document.body.firstChild);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ptBar);
-  else ptBar();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', langBar);
+  else langBar();
 
   var stored = get();
   if (stored === 'granted') load();
