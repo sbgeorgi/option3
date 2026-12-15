@@ -19,7 +19,10 @@ export default async (request, context) => {
     const [kind, place, slug, ...extra] = new URL(request.url).pathname.replace(/^\/go\/?/, "").split("/");
     const ok = PLACE.test(place || "") && SLUG.test(slug || "") && !extra.length;
     let what = null;
-    if (kind === "play") { loc = ok ? PLAY(place, slug) : PLAY("go", "unknown"); what = place; }
+    if (kind === "play") {
+      loc = ok ? PLAY(place, slug) : PLAY("go", "unknown"); what = place;
+      if (device(ua) === "ios") { loc = APPSTORE; what = "as-" + place; }  // iPhone readers on a Play link get the App Store (B09a022)
+    }
     else if (kind === "app") {
       const dev = device(ua);
       if (dev === "ios") { loc = APPSTORE; what = "as-" + place; }  // iPhone readers never get a Play link, even on a bad path
@@ -27,7 +30,10 @@ export default async (request, context) => {
       else if (dev === "android") { loc = PLAY(place, slug); what = place; }
       else if (/CrOS/.test(ua)) { loc = PLAY("chromeos", slug); what = place; }  // Chromebooks run Play apps (B68c345)
       else { loc = `/get?s=${slug}`; what = "get-" + place; }
-    } else if (kind === "ios") { loc = APPSTORE; what = "as-" + place; }
+    } else if (kind === "ios") {
+      loc = APPSTORE; what = "as-" + place;
+      if (device(ua) === "android") { loc = ok ? PLAY(place, slug) : PLAY("go", "unknown"); what = ok ? place : null; }  // Android readers on an App Store link get Play (B09a022)
+    }
     else loc = "/";
     const real = request.method === "GET" && h.get("sec-fetch-user") === "?1" && h.get("sec-fetch-mode") === "navigate"
       && !prefetched(h) && isHuman(ua) && !optedOut(h);
