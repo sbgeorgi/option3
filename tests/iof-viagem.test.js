@@ -1,0 +1,60 @@
+// Run: node --test tests/iof-viagem.test.js
+// pt-BR IOF travel calculator: math, input parsing, dated source, head tags, sitemap and internal links.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.join(__dirname, "..");
+const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
+const html = read("pt/calculadora-iof-viagem.html");
+const PAGE = "https://nomadswipe.com/pt/calculadora-iof-viagem.html";
+
+// Run the inline calculator with no DOM (its wiring bails out when the form is missing).
+const mod = { exports: {} };
+vm.runInNewContext(html.match(/<script id="iof-calc">([\s\S]*?)<\/script>/)[1], { module: mod, document: { getElementById: () => null }, Intl });
+const { parseBRL, iofCalc, IOF_BP } = mod.exports;
+
+test("IOF is 3.5% on every method, in cents", () => {
+  assert.equal(JSON.stringify(iofCalc(1000, "cartao")), '{"rate":3.5,"iof":35,"total":1035}');
+  assert.equal(iofCalc(2000, "especie").iof, 70);
+  assert.equal(iofCalc(0.01, "saque").iof, 0);
+  assert.equal(iofCalc(33.33, "prepago").iof, 1.17);
+  assert.equal(iofCalc(100, "nope"), null);
+  assert.equal(iofCalc(0, "cartao"), null);
+  assert.equal(Object.values(IOF_BP).join(), "350,350,350,350");
+});
+
+test("pt-BR amounts parse; junk is rejected", () => {
+  assert.equal(parseBRL("1.234,56"), 1234.56);
+  assert.equal(parseBRL("R$ 1.000"), 1000);
+  assert.equal(parseBRL("1000,5"), 1000.5);
+  assert.equal(parseBRL("12.5"), 12.5);
+  for (const bad of ["", "abc", "-5", "0", "1,2,3x"]) assert.equal(parseBRL(bad), null, bad);
+});
+
+test("page cites the dated source for the rate and the table matches the code", () => {
+  assert.ok(html.includes("lidas em 15 de dezembro de 2026"));
+  assert.ok(html.includes("https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306.htm"));
+  assert.equal((html.match(/<td>3,5%<\/td>/g) || []).length, 4);
+});
+
+test("head: pt-BR, canonical, no twin hreflang, JSON-LD parses, FAQ matches visible text", () => {
+  assert.match(html, /<html lang="pt-BR">/);
+  assert.ok(html.includes(`<link rel="canonical" href="${PAGE}">`));
+  assert.equal((html.match(/hreflang=/g) || []).length, 1);
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const faq = ld["@graph"].find((n) => n["@type"] === "FAQPage").mainEntity;
+  assert.ok(faq.length >= 5);
+  for (const q of faq) assert.ok(html.includes(`<h3>${q.name}</h3>`) && html.includes(`<p>${q.acceptedAnswer.text}</p>`), q.name);
+  const title = html.match(/<title>(.*?) \| NomadSwipe<\/title>/)[1];
+  assert.ok(title.length < 60, title);
+});
+
+test("Play CTA goes through /pt/get.html; sitemap and internal links list the page", () => {
+  assert.ok(html.includes('href="/pt/get.html"'));
+  assert.ok(read("sitemap.xml").includes(`<loc>${PAGE}</loc>`));
+  assert.ok(read("pt/calculadora-esim.html").includes('href="/pt/calculadora-iof-viagem.html"'));
+  assert.ok(read("llms.txt").includes(PAGE));
+});
