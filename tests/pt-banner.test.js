@@ -20,7 +20,7 @@ function el(tag) {
   };
 }
 
-function run(lang, pathname, store) {
+function run(lang, pathname, store, alternates = []) {
   const body = el("body");
   const sandbox = {
     navigator: { language: lang }, location: { pathname, hostname: "nomadswipe.com" },
@@ -28,6 +28,7 @@ function run(lang, pathname, store) {
     document: {
       readyState: "complete", body, head: el("head"), documentElement: el("html"), cookie: "",
       createElement: el, addEventListener() {}, getElementById() { return null; },
+      querySelectorAll: () => alternates.map(([hreflang, href]) => ({ getAttribute: (k) => (k === "hreflang" ? hreflang : href) })),
     },
     console,
   };
@@ -38,7 +39,7 @@ function run(lang, pathname, store) {
   return body;
 }
 
-const findBar = (body) => body.children.find((c) => c.attributes["aria-label"] === "Portuguese version");
+const findBar = (body, label = "Portuguese version") => body.children.find((c) => c.attributes["aria-label"] === label);
 
 test("pt-BR visitor on an English page gets the bar with the /pt/ link", () => {
   const bar = findBar(run("pt-BR", "/", {}));
@@ -65,4 +66,42 @@ test("dismiss removes the bar and stays dismissed on the next visit", () => {
   assert.equal(findBar(body), undefined);
   assert.equal(store.ns_pt_bar, "1");
   assert.equal(findBar(run("pt-BR", "/", store)), undefined);
+});
+
+const ALT = [
+  ["x-default", "https://nomadswipe.com/schengen-calculator.html"],
+  ["en", "https://nomadswipe.com/schengen-calculator.html"],
+  ["pt-BR", "https://nomadswipe.com/pt/calculadora-schengen.html"],
+  ["es-419", "https://nomadswipe.com/es/calculadora-schengen.html"],
+];
+
+test("pt bar links the page's pt twin as a same-site path", () => {
+  const [a] = findBar(run("pt-BR", "/schengen-calculator.html", {}, ALT)).children;
+  assert.equal(a.href, "/pt/calculadora-schengen.html");
+});
+
+test("es-MX visitor gets the Spanish bar with the es twin", () => {
+  const body = run("es-MX", "/schengen-calculator.html", {}, ALT);
+  const [a] = findBar(body, "Spanish version").children;
+  assert.equal(a.href, "/es/calculadora-schengen.html");
+  assert.equal(a.textContent, "Ver en español - descargar la app");
+  assert.equal(findBar(body), undefined);
+});
+
+test("es visitor with no twin falls back to the /es/ hub; dismissal is separate from pt", () => {
+  const store = {};
+  const body = run("es", "/", store, [["en", "https://nomadswipe.com/"]]);
+  const bar = findBar(body, "Spanish version");
+  assert.equal(bar.children[0].href, "/es/get.html?from=banner");
+  bar.children[1].onclick();
+  assert.equal(store.ns_es_bar, "1");
+  assert.equal(store.ns_pt_bar, undefined);
+  assert.equal(findBar(run("es", "/", store), "Spanish version"), undefined);
+});
+
+test("es visitor on an /es/ page gets no bar; en visitor gets neither", () => {
+  assert.equal(findBar(run("es-ES", "/es/get.html", {}, ALT), "Spanish version"), undefined);
+  const body = run("en-US", "/", {}, ALT);
+  assert.equal(findBar(body), undefined);
+  assert.equal(findBar(body, "Spanish version"), undefined);
 });
