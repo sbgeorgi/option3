@@ -1,0 +1,58 @@
+// Carry-on tiers from IATA Passengers Travelling with Lithium Batteries (revised for the 2026 Regulations):
+// up to 100 Wh carry-on; over 100 up to 160 Wh needs operator approval; over 160 Wh is not passenger baggage.
+(function () {
+  var LIMIT_OK = 100, LIMIT_APPROVAL = 160;
+
+  // Wh from the Wh field when filled, else mAh x V / 1000. Returns null when nothing is entered.
+  // shortcut: the Wh field overrides mAh and volts without a warning, reconsider if users mix them.
+  function toWh(wh, mah, volt) {
+    if (wh !== "") {
+      var w = Number(wh);
+      if (!(isFinite(w) && w > 0)) throw new Error("Enter a Wh rating above 0.");
+      return w;
+    }
+    if (mah === "" && volt === "") return null;
+    var m = Number(mah), v = Number(volt);
+    if (!(m > 0 && v > 0 && isFinite(m) && isFinite(v))) throw new Error("Enter both mAh and volts above 0, or enter Wh.");
+    return m * v / 1000;
+  }
+
+  function verdict(wh) {
+    if (wh <= LIMIT_OK) return { tier: "ok", label: "Carry-on OK" };
+    if (wh <= LIMIT_APPROVAL) return { tier: "approval", label: "Needs airline approval" };
+    return { tier: "no", label: "Not allowed as passenger baggage" };
+  }
+
+  var MSG = {
+    ok: "For power banks, IATA limits you to two not exceeding 100 Wh. Do not recharge them from the aircraft.",
+    approval: "Spare batteries in this range are carry-on only, two per device, with operator approval. IATA lists power banks in this range as forbidden, so check with your airline.",
+    no: "Over 160 Wh must be prepared and carried as cargo under the IATA Dangerous Goods Regulations."
+  };
+
+  var api = { toWh: toWh, verdict: verdict };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+
+  if (typeof document !== "undefined") {
+    document.addEventListener("DOMContentLoaded", function () {
+      var wh = document.getElementById("wh"), mah = document.getElementById("mah"), volt = document.getElementById("volt"), out = document.getElementById("result");
+
+      function update() {
+        try {
+          var w = toWh(wh.value, mah.value, volt.value);
+          if (w === null) { out.innerHTML = '<p class="meta">Enter a Wh rating, or mAh and volts, to check it.</p>'; return; }
+          var r = verdict(w);
+          out.innerHTML = '<p class="verdict' + (r.tier === "ok" ? " ok" : r.tier === "no" ? " err" : "") + '"><strong>' + r.label + '</strong></p>' +
+            "<p>" + (Math.round(w * 100) / 100) + " Wh. " + MSG[r.tier] + "</p>";
+        } catch (e) {
+          out.innerHTML = "";
+          out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: e.message }));
+        }
+      }
+
+      wh.addEventListener("input", update);
+      mah.addEventListener("input", update);
+      volt.addEventListener("input", update);
+      update();
+    });
+  }
+})();
