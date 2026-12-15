@@ -1,8 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://nomadswipe.com/</loc>
     <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nomadswipe.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nomadswipe.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nomadswipe.com/"/>
+  </url>
+  <url>
+    <loc>https://nomadswipe.com/pt/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nomadswipe.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nomadswipe.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nomadswipe.com/"/>
   </url>
   <url>
     <loc>https://nomadswipe.com/privacypolicy.html</loc>
