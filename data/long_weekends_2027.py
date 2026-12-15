@@ -11,7 +11,8 @@ from pathlib import Path
 
 YEAR = 2027
 ALL = COUNTRIES = [("PT", "Portugal"), ("ES", "Spain"), ("GR", "Greece"), ("AR", "Argentina"), ("MX", "Mexico"),
-             ("AT", "Austria"), ("BE", "Belgium"), ("TH", "Thailand"), ("US", "United States"), ("GB", "United Kingdom")]
+             ("AT", "Austria"), ("BE", "Belgium"), ("TH", "Thailand"), ("US", "United States"), ("GB", "United Kingdom"),
+             ("BR", "Brazil"), ("CO", "Colombia"), ("CL", "Chile"), ("PE", "Peru")]
 API = "https://date.nager.at/api/v3/PublicHolidays/%d/%s"
 DATA = Path(__file__).resolve().parent
 PAGE, CSV, ICS = (DATA / ("long-weekends-2027." + e) for e in ("html", "csv", "ics"))
@@ -40,9 +41,10 @@ def rows_for(code, name, holidays):
     for h in nat:
         d = date.fromisoformat(h["date"])
         cur = byday.setdefault(d, {"name": [], "local": []})
-        if h["name"] not in cur["name"]:
-            cur["name"].append(h["name"])
-            cur["local"].append(h["localName"])
+        opt = " (optional day off)" if "Optional" in (h.get("types") or []) else ""  # e.g. Brazil's Carnaval: ponto facultativo
+        if h["name"] + opt not in cur["name"]:
+            cur["name"].append(h["name"] + opt)
+            cur["local"].append(h["localName"] + (" (ponto facultativo)" if opt and code == "BR" else opt))
     off = lambda d: d.weekday() >= 5 or d in byday
     out = []
     for d in sorted(byday):
@@ -140,6 +142,25 @@ def blocks_from_existing():
     skin = g("skin")
     cta_style = re.search(r"<!-- ns-cta:start -->\s*(<style>.*?</style>)\s*<!-- ns-cta:end -->", src, re.S).group(1)
     return skin, cta_style
+
+
+def asides_from_existing():
+    """The early and mid CTA asides are placed by site-wide tools, not here: carry them over on a rebuild."""
+    src = PAGE.read_text(encoding="utf-8") if PAGE.exists() else ""
+    return re.findall(r"<!-- ns-cta:start -->\s*<aside.*?<!-- ns-cta:end -->\n*", src, re.S)
+
+
+def place_asides(html, asides, old):
+    # the closing section and cta.js tag are also tuned site-wide (per-page slug, QR): keep the live ones
+    for tag in ("section", "script"):
+        pat = rf"<!-- ns-cta:start -->\s*<{tag}\b.*?<!-- ns-cta:end -->"
+        keep = re.search(pat, old, re.S)
+        if keep:
+            html = re.sub(pat, lambda m: keep.group(0), html, count=1, flags=re.S)
+    for block, anchor in zip(asides, ("<!-- lw:section:start -->", '<h2 id="at">')):
+        assert html.count(anchor) == 1, anchor
+        html = html.replace(anchor, block + anchor)
+    return html
 
 
 def names_list():
@@ -290,7 +311,8 @@ def main():
     today = date.today().isoformat()
     n, section = build_section(results, today)
     skin, cta_style = blocks_from_existing()
-    PAGE.write_text(page(section, skin, cta_style, today, n, len(COUNTRIES)), encoding="utf-8", newline="\n")
+    asides, old = asides_from_existing(), PAGE.read_text(encoding="utf-8") if PAGE.exists() else ""
+    PAGE.write_text(place_asides(page(section, skin, cta_style, today, n, len(COUNTRIES)), asides, old), encoding="utf-8", newline="\n")
     CSV.write_text(csv_text(results), encoding="utf-8", newline="")
     ICS.write_bytes(ics_text(results, today.replace("-", "") + "T000000Z").encode("utf-8"))
     for c, nme in COUNTRIES:

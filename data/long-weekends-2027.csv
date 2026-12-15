@@ -1,6 +1,6 @@
 country_code,country,holiday_date,weekday,holiday_name,local_name,type,days_off,pto_days,time_off_start,time_off_end
 PT,Portugal,2027-01-01,Friday,New Year's Day,Ano Novo,Long weekend (no PTO),3,0,2027-01-01,2027-01-03
-PT,Portugal,2027-02-09,Tuesday,Carnival,Carnaval,Bridge day (1 PTO day),4,1,2027-02-06,2027-02-09
+PT,Portugal,2027-02-09,Tuesday,Carnival (optional day off),Carnaval (optional day off),Bridge day (1 PTO day),4,1,2027-02-06,2027-02-09
 PT,Portugal,2027-03-26,Friday,Good Friday,Sexta-feira Santa,Long weekend (no PTO),3,0,2027-03-26,2027-03-28
 PT,Portugal,2027-05-27,Thursday,Corpus Christi,Corpo de Deus,Bridge day (1 PTO day),4,1,2027-05-27,2027-05-30
 PT,Portugal,2027-06-10,Thursday,National Day,"Dia de Portugal, de Camões e das Comunidades Portuguesas",Bridge day (1 PTO day),4,1,2027-06-10,2027-06-13
@@ -67,3 +67,48 @@ GB,United Kingdom,2027-05-03,Monday,Early May Bank Holiday,Early May Bank Holida
 GB,United Kingdom,2027-05-31,Monday,Spring Bank Holiday,Spring Bank Holiday,Long weekend (no PTO),3,0,2027-05-29,2027-05-31
 GB,United Kingdom,2027-12-27,Monday,Christmas Day,Christmas Day,Long weekend (no PTO),4,0,2027-12-25,2027-12-28
 GB,United Kingdom,2027-12-28,Tuesday,St. Stephen's Day,Boxing Day,Long weekend (no PTO),4,0,2027-12-25,2027-12-28
+BR,Brazil,2027-01-01,Friday,New Year's Day,Confraternização Universal,Long weekend (no PTO),3,0,2027-01-01,2027-01-03
+BR,Brazil,2027-02-08,Monday,Carnival (optional day off),Carnaval (ponto facultativo),Long weekend (no PTO),4,0,2027-02-06,2027-02-09
+BR,Brazil,2027-02-09,Tuesday,Carnival (optional day off),Carnaval (ponto facultativo),Long weekend (no PTO),4,0,2027-02-06,2027-02-09
+BR,Brazil,2027-03-26,Friday,Good Friday,Sexta-feira Santa,Long weekend (no PTO),3,0,2027-03-26,2027-03-28
+BR,Brazil,2027-05-27,Thursday,Corpus Christi,Corpus Christi,Bridge day (1 PTO day),4,1,2027-05-27,2027-05-30
+BR,Brazil,2027-09-07,Tuesday,Independence Day,Dia da Independência,Bridge day (1 PTO day),4,1,2027-09-04,2027-09-07
+BR,Brazil,2027-10-12,Tuesday,Our Lady of Aparecida,Nossa Senhora Aparecida,Bridge day (1 PTO day),4,1,2027-10-09,2027-10-12
+BR,Brazil,2027-11-02,Tuesday,All Souls' Day,Dia de Finados,Bridge day (1 PTO day),4,1,2027-10-30,2027-11-02
+BR,Brazil,2027-11-15,Monday,Republic Proclamation Day,Proclamação da República,Long weekend (no PTO),3,0,2027-11-13,2027-11-15
+CO,Colombia,2027-01-01,Friday,New Year's Day,Año Nuevo,Long weekend (no PTO),3,0,2027-01-01,2027-01-03
+CO,Colombia,2027-01-11,Monday,Epiphany,Día de los Reyes Magos,Long weekend (no PTO),3,0,2027-01-09,2027-01-11
+CO,Colombia,2027-03-22,Monday,Saint Joseph's Day,Día de San José,Long weekend (no PTO),3,0,2027-03-20,2027-03-22
+CO,Colombia,2027-03-25,Thursday,Maundy Thursday,Jueves Santo,Long weekend (no PTO),4,0,2027-03-25,2027-03-28
+CO,Colombia,2027-03-26,Friday,Good Friday,Viernes Santo,Long weekend (no PTO),4,0,2027-03-25,2027-03-28
+CO,Colombia,2027-05-10,Monday,Ascension Day,Ascensión del señor,Long weekend (no PTO),3,0,2027-05-08,2027-05-10
+CO,Colombia,2027-05-31,Monday,Corpus Christi,Corpus Christi,Long weekend (no PTO),3,0,2027-05-29,2027-05-31
+CO,Colombia,2027-06-07,Monday,Sacred Heart,Sagrado Corazón,Long weekend (no PTO),3,0,2027-06-05,2027-06-07
+CO,Colombia,2027-07-05,Monday,Saint Peter and Saint Paul,San Pedro y San Pablo,Long weekend (no PTO),3,0,2027-07-03,2027-07-05
+CO,Colombia,2027-07-12,Monday,Our Lady of Chiquinquirá Day,Día de la Virgen de Chiquinquirá,Long weekend (no PTO),3,0,2027-07-10,2027-07-12
+CO,Colombia,2027-07-20,Tuesday,Declaration of Independence,Declaracion de la Independencia de Colombia,Bridge day (1 PTO day),4,1,2027-07-17,2027-07-20
+CO,Colombia,2027-08-16,Monday,Assumption of Mary,La Asunción,Long weekend (no PTO),3,0,2027-08-14,2027-08-16
+CO,Colombia,2027-10-18,Monday,Columbus Day,Día de la Raza,Long weekend (no PTO),3,0,2027-10-16,2027-10-18
+CO,Colombia,2027-11-01,Monday,All Saints’ Day,Dia de los Santos,Long weekend (no PTO),3,0,2027-10-30,2027-11-01
+CO,Colombia,2027-11-15,Monday,Independence of Cartagena,Independencia de Cartagena,Long weekend (no PTO),3,0,2027-11-13,2027-11-15
+CL,Chile,2027-01-01,Friday,New Year's Day,Año Nuevo,Long weekend (no PTO),3,0,2027-01-01,2027-01-03
+CL,Chile,2027-03-26,Friday,Good Friday,Viernes Santo,Long weekend (no PTO),3,0,2027-03-26,2027-03-28
+CL,Chile,2027-05-21,Friday,Navy Day,Día de las Glorias Navales,Long weekend (no PTO),3,0,2027-05-21,2027-05-23
+CL,Chile,2027-06-21,Monday,National Day of Indigenous Peoples,Día Nacional de los Pueblos Indígenas,Long weekend (no PTO),3,0,2027-06-19,2027-06-21
+CL,Chile,2027-06-28,Monday,Saint Peter and Saint Paul,San Pedro y San Pablo,Long weekend (no PTO),3,0,2027-06-26,2027-06-28
+CL,Chile,2027-07-16,Friday,Our Lady of Mount Carmel,Día de la Virgen del Carmen,Long weekend (no PTO),3,0,2027-07-16,2027-07-18
+CL,Chile,2027-09-17,Friday,Additional National Holiday,Feriado adicional de Fiestas Patrias,Long weekend (no PTO),3,0,2027-09-17,2027-09-19
+CL,Chile,2027-10-11,Monday,Columbus Day,Encuentro de Dos Mundos,Long weekend (no PTO),3,0,2027-10-09,2027-10-11
+CL,Chile,2027-11-01,Monday,All Saints Day,Día de Todos los Santos,Long weekend (no PTO),3,0,2027-10-30,2027-11-01
+PE,Peru,2027-01-01,Friday,New Year's Day,Año Nuevo,Long weekend (no PTO),3,0,2027-01-01,2027-01-03
+PE,Peru,2027-03-25,Thursday,Maundy Thursday,Jueves Santo,Long weekend (no PTO),4,0,2027-03-25,2027-03-28
+PE,Peru,2027-03-26,Friday,Good Friday,Viernes Santo,Long weekend (no PTO),4,0,2027-03-25,2027-03-28
+PE,Peru,2027-06-07,Monday,Battle of Arica and Flag Day,Batalla de Arica y Día de la Bandera,Long weekend (no PTO),3,0,2027-06-05,2027-06-07
+PE,Peru,2027-06-29,Tuesday,Saint Peter and Saint Paul,Día de San Pedro y San Pablo,Bridge day (1 PTO day),4,1,2027-06-26,2027-06-29
+PE,Peru,2027-07-23,Friday,Air Force Day,Día de la Fuerza Aérea,Long weekend (no PTO),3,0,2027-07-23,2027-07-25
+PE,Peru,2027-07-29,Thursday,Independence Day,Fiestas Patrias,Bridge day (1 PTO day),5,1,2027-07-28,2027-08-01
+PE,Peru,2027-08-06,Friday,Battle of Junin,Batalla de Junin,Long weekend (no PTO),3,0,2027-08-06,2027-08-08
+PE,Peru,2027-08-30,Monday,Santa Rosa de Lima,Santa Rosa de Lima,Long weekend (no PTO),3,0,2027-08-28,2027-08-30
+PE,Peru,2027-10-08,Friday,Battle of Angamos,Combate de Angamos,Long weekend (no PTO),3,0,2027-10-08,2027-10-10
+PE,Peru,2027-11-01,Monday,All Saints Day,Día de Todos los Santos,Long weekend (no PTO),3,0,2027-10-30,2027-11-01
+PE,Peru,2027-12-09,Thursday,Battle of Ayacucho,Batalla de Ayacucho,Bridge day (1 PTO day),5,1,2027-12-08,2027-12-12
