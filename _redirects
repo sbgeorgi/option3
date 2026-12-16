@@ -8,6 +8,11 @@
 /get  /pt/get.html  200!  Language=pt
 /get  /es/get.html  200!  Language=es
 /get  /get.html  200
+# bare language roots have no index page (404 until Bcc8a91): send them to the localized get page
+/pt  /pt/get.html  301!
+/pt/  /pt/get.html  301!
+/es  /es/get.html  301!
+/es/  /es/get.html  301!
 # counted store links: go.js answers first; these lines only apply if the edge function is bypassed
 /go/ios/*  https://apps.apple.com/app/id6825559595  302
 /go/*  https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=go&utm_campaign=fallback&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dgo%26utm_campaign%3Dfallback  302
