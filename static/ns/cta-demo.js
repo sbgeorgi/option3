@@ -1,7 +1,8 @@
 /* Makes [data-ns-demo] a live deck of seven places then a Play card (deck.js, no loop). Card and button look live in cta.css; this file adds the swipe stamps and behaviour. Place facts match index.html PLACES. */
 (function () {
   "use strict";
-  var MSG = "That is the idea. Pick any city in the app.";
+  var T = (window.NS && window.NS.t) || function (s) { return s; }; // page language, from cta.js
+  var MSG = T("That is the idea. Pick any city in the app.");
   var P = [
     ["oceanario", "Oceanário de Lisboa", "Aquarium", "Lisbon", "4.5"],
     ["high-line", "The High Line", "Park", "New York", "4.5"],
@@ -10,7 +11,7 @@
     ["acropolis-museum", "Acropolis Museum", "History museum", "Athens", "4.7"],
     ["botanic-garden-sydney", "Royal Botanic Garden", "Botanical garden", "Sydney", "4.7"],
     ["malba", "MALBA", "Museum", "Buenos Aires", "4.5"]
-  ].map(function (a) { return { slug: a[0], title: a[1], cat: a[2], city: a[3], rate: a[4] }; });
+  ].map(function (a) { return { slug: a[0], title: a[1], cat: T(a[2]), city: T(a[3]), rate: a[4] }; });
   var END = { end: true };
   P.push(END);
   var CSS = ".ns-demo .ns-demo__stage{position:relative;overflow:hidden}" +
@@ -18,8 +19,8 @@
     ".ns-demo .ns-demo__stage>.ns-demo__card{position:absolute;inset:0;margin:0;overflow:hidden;cursor:grab;user-select:none;transition:transform .3s ease}" +
     ".ns-demo .ns-demo__stage>.ns-demo__card[data-depth='1']{transform:translateY(4%) scale(.94)}" +
     ".ns-demo .ns-demo__card img{pointer-events:none}" +
-    ".ns-demo__card::after{content:'Saved';position:absolute;left:4.6cqw;top:calc(4.6cqw + 34px);display:flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;background:var(--go,#B82845);color:#fff;font:700 14px/1 var(--cs,Inter,sans-serif);opacity:0;pointer-events:none}" +
-    ".ns-demo__card[data-out=left]::after,.ns-demo__stage[data-drag=left] [data-depth='0']::after{content:'Skipped';left:auto;right:4.6cqw;background:rgb(24 20 16/.78)}" +
+    ".ns-demo__card::after{content:'" + T("Saved") + "';position:absolute;left:4.6cqw;top:calc(4.6cqw + 34px);display:flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;background:var(--go,#B82845);color:#fff;font:700 14px/1 var(--cs,Inter,sans-serif);opacity:0;pointer-events:none}" +
+    ".ns-demo__card[data-out=left]::after,.ns-demo__stage[data-drag=left] [data-depth='0']::after{content:'" + T("Skipped") + "';left:auto;right:4.6cqw;background:rgb(24 20 16/.78)}" +
     ".ns-demo__card[data-out]::after,.ns-demo__stage[data-drag=left] [data-depth='0']::after,.ns-demo__stage[data-drag=right] [data-depth='0']::after{opacity:1}" +
     ".ns-demo__end{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:8cqw;background:var(--i,#20201E);text-align:center}" +
     ".ns-demo__end::before{display:none}.ns-demo__end p{margin:0;font:500 clamp(17px,8cqw,24px)/1.2 var(--cd,Georgia,serif)}.ns-demo__end img{width:188px;height:56px;object-fit:contain;pointer-events:auto}" +
@@ -30,10 +31,10 @@
     var f = document.createElement("figure"); f.className = "ns-demo__card";
     if (p.end) {
       f.className += " ns-demo__end";
-      f.innerHTML = '<p>Keep swiping in the app. Every save lands on your map.</p><a href="' + href + '" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get NomadSwipe on Google Play"></a>';
+      f.innerHTML = '<p>' + T("Keep swiping in the app. Every save lands on your map.") + '</p><a href="' + href + '" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="' + T("Get NomadSwipe on Google Play") + '"></a>';
       return f;
     }
-    f.innerHTML = '<img src="/static/ns/photos/' + p.slug + '-600.webp" alt="' + p.title + " in " + p.city + '" decoding="async"><span class="ns-demo__cat">' + p.cat +
+    f.innerHTML = '<img src="/static/ns/photos/' + p.slug + '-600.webp" alt="' + p.title + T(" in ") + p.city + '" decoding="async"><span class="ns-demo__cat">' + p.cat +
       '</span><figcaption><b>' + p.title + '</b><span class="ns-demo__row"><em>' + p.rate + "</em><i>" + p.city + "</i></span></figcaption>";
     return f;
   }
@@ -59,7 +60,7 @@
         onSkip: function () { mine("skip"); }
       });
     } catch (e) { stage.textContent = ""; stage.appendChild(root._fig); return; }
-    stage.tabIndex = 0; stage.setAttribute("role", "group"); stage.setAttribute("aria-label", "Swipe the places. The left and right arrow keys work too.");
+    stage.tabIndex = 0; stage.setAttribute("role", "group"); stage.setAttribute("aria-label", T("Swipe the places. The left and right arrow keys work too."));
     ctl.hidden = false; root.classList.add("ns-demo--live");
     ctl.addEventListener("click", function (e) { var b = e.target.closest("button[data-dir]"); if (b) d.swipe(b.dataset.dir === "keep" ? "right" : "left"); });
     if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
