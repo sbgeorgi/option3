@@ -7,6 +7,9 @@
 # QR and emailed links: /get is a rewrite (200) so /get?s=qr keeps its query
 /get  /pt/get.html  200!  Language=pt
 /get  /es/get.html  200!  Language=es
+/get  /de/get.html  200!  Language=de
+/get  /it/get.html  200!  Language=it
+/get  /fr/get.html  200!  Language=fr
 /get  /get.html  200
 # bare language roots have no index page (404 until Bcc8a91): send them to the localized get page
 /pt  /pt/get.html  301!

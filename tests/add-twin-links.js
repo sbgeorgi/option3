@@ -16,7 +16,7 @@ function link(t) { return `<a href="${t.href}" hreflang="${t.lang}" lang="${t.la
 
 function walk(d, acc = []) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-    if (e.name === "node_modules" || e.name.startsWith(".") || e.name === "pt" || e.name === "es") continue;
+    if (e.name === "node_modules" || e.name.startsWith(".") || ["pt", "es", "de", "it", "fr"].includes(e.name) || (e.name === "get.html" && d === ".")) continue; // localized dirs; /get is a noindex QR landing with no footer
     const p = path.join(d, e.name);
     e.isDirectory() ? walk(p, acc) : e.name.endsWith(".html") && acc.push(p);
   }
