@@ -11,6 +11,7 @@ const BUTTONS = {
   "es/calculadora-schengen.html": "es-calculadora-schengen",
   "pt/calculadora-esim.html": "pt-calculadora-esim",
   "pt/power-bank-aviao.html": "pt-power-bank-aviao",
+  "pt/lista-de-mala.html": "pt-lista-de-mala",
 };
 const SCRIPT_ONLY = { "press.html": "press", "press/faq.html": "press-faq", "press/ideas.html": "press-ideas" };
 
