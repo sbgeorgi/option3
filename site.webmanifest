@@ -4,7 +4,7 @@
   "description": "Free trip planner for any city. Swipe real places, save the ones you like, and see your whole trip on one map.",
   "start_url": "/",
   "scope": "/",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#6bb4ee",
   "theme_color": "#00456B",
   "icons": [
