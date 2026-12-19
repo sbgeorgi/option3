@@ -1,0 +1,43 @@
+// Run: node tools/build-for-buyers.js  (writes for-<buyer>.html/.js from data/for-buyers.json, skeleton for-travel-agents.*)
+// QR (one-off per new slug, needs segno): python -c "import conversion_fix as c;open('static/ns/qr/SLUG.svg','w',newline='').write(c.qr_svg('SLUG'))" from nomadswipe-growth/tools.
+const fs = require("node:fs"), path = require("node:path");
+const root = path.join(__dirname, "..");
+const rd = (f) => fs.readFileSync(path.join(root, f), "utf8");
+
+function build(b, html, js) {
+  const one = (re, to) => { // each skeleton line must match exactly once
+    const m = html.match(re);
+    if (!m || m.length !== 1 && !re.global) throw new Error("skeleton drift: " + re);
+    html = html.replace(re, () => to);
+  };
+  const esc = (s) => s.replace(/&/g, "&amp;");
+  one(/Free City Deck Links for Travel Advisors to Send Clients/g, b.title);
+  one(/Free for travel advisors: pick a city[^"]*/g, b.desc);
+  one(/Builds a NomadSwipe city deck link for a travel advisor to send to clients, in the browser\./, b.app);
+  one(/City deck links for travel advisors<\/nav>/, b.crumb + "</nav>");
+  one(/<h1>.*<\/h1>/, "<h1>" + b.h1 + "</h1>");
+  one(/<p class="lead">.*<\/p>/, '<p class="lead">' + b.lead + "</p>");
+  one(/Make a client link/, b.toolH);
+  one(/Client or trip tag \(optional\)/, b.tagLabel);
+  one(/placeholder="smith-honeymoon"/, 'placeholder="' + b.tagPh + '"');
+  one(/<h2>What your client sees<\/h2>\r?\n  <p>.*<\/p>/, "<h2>" + b.seesH + "</h2>\n  <p>" + b.seesP + "</p>");
+  one(/mark it as a travel advisor link/, "mark it as " + b.who + " link");
+  one(/<strong>Planning trips for clients\?<\/strong>[^<]*/, "<strong>" + b.ctaStrong + "</strong> " + b.ctaP);
+  one(/Updated 13 December 2026/, "Updated 19 December 2026");
+  html = html.replace(/for-travel-agents/g, b.slug).replace(/\/go\/app\/agent\//g, "/go/app/" + b.place + "/")
+    .replace(/travel-agent/g, b.src).replace(/<a href="for-hosts.html">Guest card for rental hosts<\/a> &middot; /, '<a href="for-hosts.html">Guest card for rental hosts</a> &middot; <a href="for-travel-agents.html">Links for travel advisors</a> &middot; ');
+  const out = js.replace(/for-travel-agents/g, b.slug).replace(/Travel-advisor city links \(B5ff2ae\): city \+ optional client tag/, "Buyer city links (B1319cb, built by tools/build-for-buyers.js): city + optional tag").replace(/\/go\/app\/agent\//g, "/go/app/" + b.place + "/")
+    .replace(/travel-agent/g, b.src).replace(/travel advisor/g, b.who.replace(/^an? /, ""));
+  return [html.replace(/\r?\n/g, "\r\n"), out];
+}
+
+if (require.main === module) {
+  const { buyers } = JSON.parse(rd("data/for-buyers.json"));
+  for (const b of buyers) {
+    const [h, j] = build(b, rd("for-travel-agents.html"), rd("for-travel-agents.js"));
+    fs.writeFileSync(path.join(root, b.slug + ".html"), h);
+    fs.writeFileSync(path.join(root, b.slug + ".js"), j);
+    console.log("wrote", b.slug);
+  }
+}
+module.exports = { build };

@@ -1,0 +1,45 @@
+{
+  "_": "Rows for tools/build-for-buyers.js. Skeleton: for-travel-agents.html/.js (the advisors row). Add a row, run the script, then run the QR step in its header comment. place must match go.js PLACE /^[a-z0-9]{2,12}$/.",
+  "buyers": [
+    {
+      "slug": "for-guides",
+      "place": "guide",
+      "src": "guide",
+      "title": "Free End-of-Tour City Links for Tour Guides to Hand Guests",
+      "desc": "Free for tour guides: pick a city, get a NomadSwipe city deck link for an end-of-tour card, so guests with free afternoons have 12 places to swipe. Each link carries src=guide.",
+      "crumb": "City deck links for tour guides",
+      "h1": "City deck links for tour guides: give guests 12 places for their free afternoon",
+      "lead": "Guests finish your tour and ask what to do next. Pick a city, add a tour or group tag if you like, and copy a NomadSwipe link to put on your end-of-tour card, in your thank-you message or on the QR below. The link opens NomadSwipe on Google Play on an Android phone and on the App Store on an iPhone, where guests can swipe real places in the city, keep the ones they like and see them on one map. Free, no sign-up.",
+      "toolH": "Make a guest link",
+      "tagLabel": "Tour or group tag (optional)",
+      "tagPh": "old-town-walk",
+      "seesH": "What your guests see",
+      "seesP": "On Android the link opens NomadSwipe on Google Play, on an iPhone the App Store, and on a computer a page with a QR code to scan with a phone. In the app your guests swipe real places in the city, keep the ones they like and see them on one map. The 12 places listed above are the most-reviewed places in the NomadSwipe deck for each city, mixed across sights, parks, food and bars, with chains and hotels left out. They are a starting point, not your recommendation, so add your own picks when you hand the card over.",
+      "app": "Builds a NomadSwipe city deck link for a tour guide to hand to guests, in the browser.",
+      "who": "a tour guide",
+      "ctaStrong": "Guiding groups?",
+      "ctaP": "Put the link on your end-of-tour card. NomadSwipe is a free trip planner for Android and iPhone.",
+      "linkNoun": "guest"
+    },
+    {
+      "slug": "for-colivings",
+      "place": "coliving",
+      "src": "coliving",
+      "title": "Free Resident Welcome City Links for Coliving Operators",
+      "desc": "Free for coliving operators: pick a city, get a NomadSwipe city deck link for your resident welcome message, with 12 places to swipe. Each link carries src=coliving.",
+      "crumb": "City deck links for coliving operators",
+      "h1": "City deck links for coliving operators: welcome residents with 12 places and one app link",
+      "lead": "New residents ask where to eat, walk and spend the weekend. Pick a city, add a house or cohort tag if you like, and copy a NomadSwipe link to put in your welcome message, house guide or Slack. The link opens NomadSwipe on Google Play on an Android phone and on the App Store on an iPhone, where residents can swipe real places in the city, keep the ones they like and see them on one map. Free, no sign-up.",
+      "toolH": "Make a resident link",
+      "tagLabel": "House or cohort tag (optional)",
+      "tagPh": "lisbon-house-2",
+      "seesH": "What your residents see",
+      "seesP": "On Android the link opens NomadSwipe on Google Play, on an iPhone the App Store, and on a computer a page with a QR code to scan with a phone. In the app your residents swipe real places in the city, keep the ones they like and see them on one map. The 12 places listed above are the most-reviewed places in the NomadSwipe deck for each city, mixed across sights, parks, food and bars, with chains and hotels left out. They are a starting point, not your recommendation, so add your own picks to the welcome message.",
+      "app": "Builds a NomadSwipe city deck link for a coliving operator to send to residents, in the browser.",
+      "who": "a coliving operator",
+      "ctaStrong": "Running a coliving?",
+      "ctaP": "Put the link in your resident welcome. NomadSwipe is a free trip planner for Android and iPhone.",
+      "linkNoun": "resident"
+    }
+  ]
+}
