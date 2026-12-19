@@ -62,6 +62,9 @@ h1{font-size:1.7rem;line-height:1.2;margin:.2em 0 .4em}
 .pair a{display:block;border-radius:8px}
 .pair img{display:block;width:auto;height:56px;max-width:100%}
 .ios .as{order:-1}
+.stops ul{list-style:none;margin:.3em 0;padding:0}
+.stops li{display:flex;flex-wrap:wrap;gap:2px 14px;padding:6px 0;border-top:1px solid #d3e0e8}
+.stops li span{flex:1 1 100%}
 a{color:var(--blue)}
 a:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
 footer{font-size:.9rem;color:#46606f}
@@ -85,6 +88,9 @@ footer{font-size:.9rem;color:#46606f}
 <p>The full plan, with the weekday-by-weekday check and the notes on the data, is in the <a href="/alternatives/abu-dhabi-2-day-itinerary.html">Abu Dhabi 2-day itinerary guide</a>.</p>
 </article>
 
+<section class="stops" id="stops" hidden><h2>Open the stops in a map, no app needed</h2><ul id="stop-list"></ul></section>
+<script src="/static/ns/stop-maps.js"></script>
+<script>nsStopMaps.render(document.getElementById("stop-list"), window.TRIP_STOPS, navigator.userAgent);</script>
 <p>Swipe real places in any city, save the ones you like, and see them land on a map.</p>
 <div class="pair">
 <a class="play" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=creator&amp;utm_medium=referral&amp;utm_campaign=trip-card&amp;utm_content=trip-card&amp;referrer=utm_source%3Dcreator%26utm_medium%3Dreferral%26utm_campaign%3Dtrip-card%26utm_content%3Dtrip-card" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get NomadSwipe on Google Play"></a>
