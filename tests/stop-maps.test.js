@@ -17,6 +17,12 @@ for (const [ua, first] of [['iPhone', 'Apple Maps'], ['Android', 'Google Maps']]
   assert.strictEqual(ul.parentNode.hidden, false);
 }
 const ul = fake(); ul.parentNode = {}; m.render(ul, undefined, ''); assert.strictEqual(ul.parentNode.hidden, true);
+// shape returned by get_trip_share_preview (jsonb numbers, ordered): all rows render, in order; a null-coord row is skipped
+const rpc = JSON.parse('{"stops":[{"name":"Praça da Liberdade","lat":41.1463928,"lng":-8.6113376},{"name":"No coords","lat":null,"lng":null},{"name":"Ramen","lat":41.14596,"lng":-8.60983}]}');
+const pl = fake(); pl.parentNode = {};
+assert.strictEqual(m.render(pl, rpc.stops, 'Android'), 2);
+assert.deepStrictEqual(pl.children.map(li => li.children[0].textContent), ['Praça da Liberdade', 'Ramen']);
+assert(pl.children[0].children[1].href.endsWith('query=41.1463928,-8.6113376'));
 for (const f of ['t/index.html', 'trip-card/index.html']) {
   const h = fs.readFileSync(f, 'utf8');
   assert(h.indexOf('stop-maps.js') > 0 && h.indexOf('id="stop-list"') > 0 && h.indexOf('id="stop-list"') < h.search(/play\.google\.com|id="lead"/), f);

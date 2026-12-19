@@ -90,7 +90,7 @@ html.ios #ios{order:-1}
     $('title').textContent = p.trip_name || 'A NomadSwipe trip';
     var n = p.place_count || 0;
     $('meta').textContent = (p.sender_username ? 'From ' + p.sender_username + ' · ' : '') + n + (n === 1 ? ' saved place' : ' saved places');
-    // Stops render only when the preview RPC returns them as [{name, lat, lng}] (it does not today).
+    // get_trip_share_preview returns stops as [{name, lat, lng}] (migration 20261219140000); without the field the section stays hidden.
     window.nsStopMaps.render($('stop-list'), p.stops, navigator.userAgent);
     (p.destination_names || []).forEach(function (d) {
       var s = document.createElement('span'); s.textContent = d; $('dests').appendChild(s);

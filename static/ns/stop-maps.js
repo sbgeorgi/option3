@@ -1,6 +1,6 @@
 /* Per-stop "Apple Maps" / "Google Maps" links. Used by /t/ (shared trip) and /trip-card/. */
 (function (root) {
-  function num(v) { v = typeof v === 'string' && v.trim() === '' ? NaN : Number(v); return isFinite(v) ? v : null; }
+  function num(v) { v = v === null || typeof v === 'string' && v.trim() === '' ? NaN : Number(v); return isFinite(v) ? v : null; }
   function coords(s) {
     var la = num(s && s.lat), ln = num(s && s.lng);
     return la === null || ln === null || Math.abs(la) > 90 || Math.abs(ln) > 180 ? null : la + ',' + ln;
