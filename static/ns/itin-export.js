@@ -1,0 +1,76 @@
+// Day-plan export (Bfd2023): reads the plan JSON next to the buttons, builds an .ics (iPhone/desktop calendars) and a Notes-ready text.
+(function (root) {
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function ymd(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+  function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function esc(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+  function mins(t) { var m = /^(\d{1,2}):(\d{2})$/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; }
+  function hm(m) { return pad(Math.floor(m / 60) % 24) + pad(m % 60) + "00"; }
+  function fold(line) { var out = [], s = line; while (s.length > 74) { out.push(s.slice(0, 74)); s = " " + s.slice(74); } out.push(s); return out.join("\r\n"); }
+  function dateLabel(d) { return d.toDateString(); }
+
+  // plan: {slug, title, days: [{label, stops: [{time, place, addr}], note}]}; start: Date (first day); now: Date
+  function buildIcs(plan, start, now) {
+    var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NomadSwipe//Day plan//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:" + esc(plan.title)];
+    var stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    plan.days.forEach(function (day, i) {
+      var d = addDays(start, i), stops = day.stops || [];
+      var timed = stops.filter(function (s) { return mins(s.time) !== null; });
+      if (!timed.length) {
+        L.push("BEGIN:VEVENT", "UID:" + plan.slug + "-d" + (i + 1) + "@nomadswipe.com", "DTSTAMP:" + stamp,
+          "DTSTART;VALUE=DATE:" + ymd(d), "DTEND;VALUE=DATE:" + ymd(addDays(d, 1)),
+          "SUMMARY:" + esc(day.label), "DESCRIPTION:" + esc((day.note || "") + "\nFrom https://nomadswipe.com/alternatives/" + plan.slug + ".html"), "END:VEVENT");
+        return;
+      }
+      timed.forEach(function (s, j) {
+        var a = mins(s.time), next = j + 1 < timed.length ? mins(timed[j + 1].time) : null;
+        var b = next !== null && next > a ? next : a + 60;
+        L.push("BEGIN:VEVENT", "UID:" + plan.slug + "-d" + (i + 1) + "-s" + (j + 1) + "@nomadswipe.com", "DTSTAMP:" + stamp,
+          "DTSTART:" + ymd(d) + "T" + hm(a), "DTEND:" + ymd(addDays(d, Math.floor(b / 1440))) + "T" + hm(b % 1440),
+          "SUMMARY:" + esc(s.place), "LOCATION:" + esc(s.addr || s.place),
+          "DESCRIPTION:" + esc(day.label + "\nFrom https://nomadswipe.com/alternatives/" + plan.slug + ".html"), "END:VEVENT");
+      });
+    });
+    L.push("END:VCALENDAR");
+    return L.map(fold).join("\r\n") + "\r\n";
+  }
+
+  function buildNotes(plan, start) {
+    var out = [plan.title, ""];
+    plan.days.forEach(function (day, i) {
+      out.push(day.label + (start ? " (" + dateLabel(addDays(start, i)) + ")" : ""));
+      (day.stops || []).forEach(function (s) { out.push("- " + (s.time ? s.time + " " : "") + s.place + (s.addr ? ", " + s.addr : "")); });
+      if (day.note) out.push(day.note);
+      out.push("");
+    });
+    out.push("https://nomadswipe.com/alternatives/" + plan.slug + ".html");
+    return out.join("\n");
+  }
+
+  if (typeof module !== "undefined" && module.exports) { module.exports = { buildIcs: buildIcs, buildNotes: buildNotes }; return; }
+
+  function nextSaturday() { var d = new Date(); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7)); return d; }
+  function track(method, slug) { if (root.gtag) root.gtag("event", "plan_export", { method: method, page: slug }); }
+  function init() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ns-plan]"), function (box) {
+      var plan; try { plan = JSON.parse(box.querySelector("[data-plan-json]").textContent); } catch (e) { return; }
+      var input = box.querySelector("[data-plan-start]"), msg = box.querySelector("[data-plan-msg]");
+      var s = nextSaturday(); input.value = s.getFullYear() + "-" + pad(s.getMonth() + 1) + "-" + pad(s.getDate());
+      function start() { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : nextSaturday(); }
+      box.querySelector("[data-plan-ics]").addEventListener("click", function () {
+        var a = document.createElement("a");
+        a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(buildIcs(plan, start(), new Date()));
+        a.download = plan.slug + ".ics"; document.body.appendChild(a); a.click(); a.remove();
+        msg.textContent = "Calendar file ready: open it to add the stops."; track("ics", plan.slug);
+      });
+      box.querySelector("[data-plan-notes]").addEventListener("click", function () {
+        var text = buildNotes(plan, start());
+        function done() { msg.textContent = "Copied. Paste it into Notes or any app."; track("notes", plan.slug); }
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+        function fallback() { var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) { msg.textContent = "Copy failed: select the table text instead."; } t.remove(); }
+      });
+      box.hidden = false;
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})(this);

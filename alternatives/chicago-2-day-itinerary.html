@@ -222,6 +222,15 @@
     </tbody>
   </table>
   </div>
+<div class="ns-plan-out" data-ns-plan hidden style="margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--white)">
+  <p><strong>Take this plan with you.</strong> Pick your first day, then add the stops to your calendar or copy them into Notes.</p>
+  <p><label>First day <input type="date" data-plan-start></label></p>
+  <p><button type="button" class="btn" data-plan-ics>Add to calendar (.ics)</button> <button type="button" class="btn" data-plan-notes>Copy to Notes</button></p>
+  <p data-plan-msg aria-live="polite"></p>
+  <script type="application/json" data-plan-json>{"slug": "chicago-2-day-itinerary", "title": "Chicago in 2 days", "days": [{"label": "Day 1", "stops": [{"time": "9:00", "place": "Field Museum", "addr": "1400 S Lake Shore Dr, Chicago, IL 60605"}, {"time": "12:15", "place": "Cafecito (Congress Pkwy)", "addr": "26 W Congress Pkwy, Chicago, IL 60605"}, {"time": "13:15", "place": "The Rookery Building", "addr": "209 S LaSalle St, Chicago, IL 60604"}, {"time": "14:00", "place": "Chicago Fed Money Museum", "addr": "230 S LaSalle St, Chicago, IL 60604"}, {"time": "15:00", "place": "The Art Institute of Chicago", "addr": "111 S Michigan Ave, Chicago, IL 60603"}, {"time": "17:30", "place": "Jay Pritzker Pavilion", "addr": "201 E Randolph St, Chicago, IL 60601"}, {"time": "18:15", "place": "The Chicago Theatre", "addr": "175 N State St, Chicago, IL 60601"}, {"time": "19:15", "place": "Sunda New Asian - River North", "addr": "110 W Illinois St, Chicago, IL 60654"}, {"time": "21:00", "place": "Three Dots and a Dash", "addr": "435 N Clark St, Chicago, IL 60654"}]}, {"label": "Day 2", "stops": [{"time": "10:30", "place": "Lincoln Park Conservatory (Reservations Required)", "addr": "2391 N Stockton Dr, Chicago, IL 60614"}, {"time": "11:45", "place": "Peggy Notebaert Nature Museum", "addr": "2430 N Cannon Dr, Chicago, IL 60614"}, {"time": "13:15", "place": "Cafecito (Fullerton Pkwy)", "addr": "411 W Fullerton Pkwy, Chicago, IL 60614"}, {"time": "14:30", "place": "Chicago History Museum", "addr": "1601 N Clark St, Chicago, IL 60614"}, {"time": "16:30", "place": "Oz Park", "addr": "2021 N Burling St, Chicago, IL 60614"}, {"time": "18:30", "place": "Cafe Ba-Ba-Reeba!", "addr": "2024 N Halsted St, Chicago, IL 60614"}, {"time": "20:30", "place": "King of Cups", "addr": "2238 N Lincoln Ave, Chicago, IL 60614"}]}]}</script>
+</div>
+<script defer src="/static/ns/itin-export.js"></script>
+
 
   <h2>Where the stored hours bind</h2>
   <p>These are the stops whose stored hours decide the start time or the weekday.</p>

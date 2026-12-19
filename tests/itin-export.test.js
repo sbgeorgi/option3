@@ -1,0 +1,46 @@
+// Run: node --test tests/itin-export.test.js
+// Bfd2023: day-plan pages carry plan JSON, and the .ics builder emits valid timed and all-day events.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { buildIcs, buildNotes } = require("../static/ns/itin-export.js");
+const root = path.join(__dirname, "..");
+const PAGES = ["5-days-in-nyc-itinerary", "chicago-2-day-itinerary", "las-vegas-2-day-itinerary", "buenos-aires-2-day-itinerary", "abu-dhabi-2-day-itinerary"];
+
+function planOf(slug) {
+  const s = fs.readFileSync(path.join(root, "alternatives", slug + ".html"), "utf8");
+  const m = /<script type="application\/json" data-plan-json>([\s\S]*?)<\/script>/.exec(s);
+  assert.ok(m, slug + " has plan JSON");
+  assert.ok(s.includes('src="/static/ns/itin-export.js"'), slug + " loads the script");
+  return JSON.parse(m[1]);
+}
+
+test("each day-plan page has a plan whose .ics parses", () => {
+  for (const slug of PAGES) {
+    const plan = planOf(slug);
+    assert.equal(plan.slug, slug);
+    assert.ok(plan.days.length >= 2, slug);
+    const ics = buildIcs(plan, new Date(2027, 0, 9), new Date(Date.UTC(2026, 11, 19)));
+    assert.ok(ics.startsWith("BEGIN:VCALENDAR\r\n") && ics.endsWith("END:VCALENDAR\r\n"), slug);
+    const begins = (ics.match(/BEGIN:VEVENT/g) || []).length;
+    assert.equal(begins, (ics.match(/END:VEVENT/g) || []).length, slug);
+    const expected = plan.days.reduce((n, d) => n + (d.stops.length || 1), 0);
+    assert.equal(begins, expected, slug);
+    for (const line of ics.split("\r\n")) assert.ok(line.length <= 75, slug + " folded: " + line);
+  }
+});
+
+test("timed stops get start, end and escaped text; day 2 is the next date", () => {
+  const plan = { slug: "x", title: "T", days: [{ label: "Day 1", stops: [{ time: "9:00", place: "A, B; C", addr: "1 St" }, { time: "10:30", place: "D", addr: "" }] }, { label: "Day 2", stops: [{ time: "23:30", place: "E", addr: "" }] }] };
+  const ics = buildIcs(plan, new Date(2026, 11, 31), new Date(Date.UTC(2026, 11, 19)));
+  assert.ok(ics.includes("DTSTART:20261231T090000\r\nDTEND:20261231T103000"));
+  assert.ok(ics.includes("SUMMARY:A\\, B\\; C"));
+  assert.ok(ics.includes("DTSTART:20270101T233000\r\nDTEND:20270102T003000"), "rolls past midnight and year end");
+  assert.ok(buildNotes(plan, null).includes("- 9:00 A, B; C, 1 St"));
+});
+
+test("all-day days use DATE values", () => {
+  const ics = buildIcs({ slug: "y", title: "T", days: [{ label: "Day 1: Harbor", stops: [], note: "Morning: a" }] }, new Date(2027, 1, 28), new Date(0));
+  assert.ok(ics.includes("DTSTART;VALUE=DATE:20270228\r\nDTEND;VALUE=DATE:20270301"));
+});
