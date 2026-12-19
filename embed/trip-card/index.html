@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NomadSwipe city card (embed) | NomadSwipe</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://nomadswipe.com/trip-card/">
+<style>
+body{margin:0;padding:12px;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:#10222e;background:#fff}
+.c{border:1px solid #d3e0e8;border-radius:16px;padding:16px;background:#f4f8fb}
+h1{font-size:20px;margin:0 0 6px}p{margin:.3em 0}
+a.b{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:10px;background:#00456B;color:#fff;text-decoration:none;font-weight:600}
+.pow{margin:10px 0 0;font-size:13px}.pow a{color:#00456B}
+</style>
+</head>
+<body>
+<div class="c">
+<h1 id="t">Swipe real places in any city</h1>
+<p id="d">Save the places you like and see them land on a map, in the NomadSwipe app.</p>
+<a class="b" id="g" target="_blank" rel="noopener">Get NomadSwipe on Google Play</a>
+</div>
+<p class="pow">Powered by <a href="https://nomadswipe.com/" target="_blank" rel="noopener">NomadSwipe</a></p>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),slug=(q.get("city")||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+var u="utm_source=wp-plugin&utm_medium=referral&utm_content=city-"+(slug||"none");
+document.getElementById("g").href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&"+u+"&referrer="+encodeURIComponent(u);
+if(!slug)return;
+fetch("/data/city-places-2026-12.json").then(function(r){return r.json()}).then(function(j){
+  var m=j.cities.filter(function(c){return c.city.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")===slug})[0];
+  if(!m)return;
+  document.getElementById("t").textContent=m.city+" on NomadSwipe";
+  document.getElementById("d").textContent=m.places.toLocaleString("en-US")+" places with photos and opening hours to swipe, save and map in "+m.city+".";
+}).catch(function(){});
+})();
+</script>
+</body>
+</html>
