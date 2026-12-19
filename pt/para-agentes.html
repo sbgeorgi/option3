@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Roteiro de destino para clientes por WhatsApp | NomadSwipe</title>
+<meta name="description" content="Para agentes de viagem: escolha o destino, copie a mensagem pronta e envie ao cliente pelo WhatsApp, com o link grátis do NomadSwipe para montar o roteiro.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nomadswipe.com/pt/para-agentes.html">
+<link rel="alternate" hreflang="pt-BR" href="https://nomadswipe.com/pt/para-agentes.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#00456B">
+<meta property="og:title" content="Roteiro de destino para clientes por WhatsApp | NomadSwipe">
+<meta property="og:description" content="Para agentes de viagem: envie ao cliente, pelo WhatsApp, o link grátis do NomadSwipe para montar o roteiro do destino.">
+<meta property="og:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icon-180.png">
+<link rel="stylesheet" href="/static/ns/fonts/fonts.css">
+<script src="/static/consent.js"></script>
+<style>:root{--ink:#20201E;--paper:#F5F3EF;--go:#B82845;--ground:#00456B;--sub:#625E56;--line:#DDD7CC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--ground);padding:10px 20px}header a{color:#fff;font-weight:600;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+main{max-width:760px;margin:0 auto;padding:28px 20px 40px}
+h1{margin:0 0 14px;font:500 clamp(30px,6vw,48px)/1.08 Newsreader,Georgia,serif;letter-spacing:-.02em}
+h2{margin:32px 0 6px;font:500 24px/1.2 Newsreader,Georgia,serif}
+p{margin:0 0 .7em}.sub{color:var(--sub)}
+label{display:block;font-weight:600;margin:0 0 4px}
+.f{margin:18px 0}
+input{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:2px;font:inherit;background:#fff}
+.box{background:#fff;border:1px solid var(--line);padding:14px;margin:0 0 12px}
+pre{margin:0 0 10px;white-space:pre-wrap;word-break:break-word;font:inherit}
+button,.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:0;border-radius:2px;background:var(--go);color:#fff;font:600 1rem Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.alt{background:var(--ground)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ground);outline-offset:3px}
+a{color:var(--ground)}.row{display:flex;gap:12px;flex-wrap:wrap}
+footer{background:var(--ground);padding:6px 20px}footer nav{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:center}footer a{color:#fff;display:inline-flex;min-height:44px;align-items:center;text-decoration:none}</style>
+</head>
+<body>
+<header><a href="/">NomadSwipe</a></header>
+<main>
+<h1>Envie o roteiro do destino ao seu cliente pelo WhatsApp.</h1>
+<p>Para agentes de viagem independentes: escolha o destino, copie a mensagem pronta e envie ao cliente. Ele recebe o link grátis do NomadSwipe, desliza os lugares, salva os que gosta e vê tudo no mapa.</p>
+<div class="f"><label for="d">Destino da viagem</label><input id="d" autocomplete="off" placeholder="Ex.: Lisboa"></div>
+<h2>1. Enviar pelo WhatsApp</h2>
+<p class="sub">Abre o WhatsApp com a mensagem preenchida. Escolha o contato do cliente e envie.</p>
+<p class="row"><a class="btn" id="wa" href="https://wa.me/?text=" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></p>
+<h2>2. Mensagem pronta</h2>
+<p class="sub">Se preferir, copie e cole em qualquer conversa.</p>
+<div class="box"><pre id="msg"></pre><button type="button" data-copy>Copiar</button></div>
+<h2>3. Link de download</h2>
+<p><a href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=agentes&amp;utm_medium=pt-br&amp;utm_campaign=destino" target="_blank" rel="noopener">Baixar o NomadSwipe no Google Play</a></p>
+<p class="sub">Gratuito para baixar. Para pousadas, hostels e cafés, veja a <a href="/pt/estabelecimentos.html" hreflang="pt-BR">página para estabelecimentos</a>.</p>
+</main>
+<footer><nav><a href="/">NomadSwipe</a><a href="/support.html">Suporte</a><a href="/privacypolicy.html">Privacidade</a><a href="/terms.html">Termos</a></nav></footer>
+<script>(function(){
+var D=document.getElementById("d"),M=document.getElementById("msg"),W=document.getElementById("wa"),B=document.querySelector("button[data-copy]");
+function slug(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)}
+function fill(){var n=D.value.trim()||"seu destino",sl=slug(n)||"destino",
+link="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=agentes&utm_medium=pt-br&utm_campaign="+sl,
+t="Olá! Para a sua viagem a "+n+", use o NomadSwipe: você desliza os lugares, salva os que curtir e vê tudo no mapa, até sem internet.\nBaixe grátis: "+link;
+M.textContent=t;W.href="https://wa.me/?text="+encodeURIComponent(t)}
+D.addEventListener("input",fill);fill();
+B.addEventListener("click",function(){navigator.clipboard.writeText(M.textContent).then(function(){B.textContent="Copiado";setTimeout(function(){B.textContent="Copiar"},1500)})});
+})();</script>
+</body>
+</html>
