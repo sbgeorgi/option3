@@ -15,6 +15,8 @@ const BUTTONS = {
   "es/convertidor-de-moneda.html": "es-convertidor-de-moneda",
   "pt/validade-do-passaporte.html": "pt-validade-do-passaporte",
   "id/libur-panjang-2027.html": "id-libur-panjang-2027",
+  "es/apps-transporte-barcelona.html": "es-apps-transporte-barcelona",
+  "pt/apps-transporte-lisboa.html": "pt-apps-transporte-lisboa",
 };
 const SCRIPT_ONLY = { "press.html": "press", "press/faq.html": "press-faq", "press/ideas.html": "press-ideas" };
 
