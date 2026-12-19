@@ -202,7 +202,9 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Preciso de visto? Guia para brasileiros em 11 países (pt-BR)](https://nomadswipe.com/pt/preciso-de-visto.html): visto, visto eletrônico ou isenção para passaporte comum brasileiro na Grécia, Espanha, Itália, Portugal, Argentina, México, EUA, Japão, Índia, Austrália e África do Sul, com a página oficial e a data de conferência de cada linha (18 dez 2026), ETIAS e EES.
 - [Feriados prolongados e emendas em 2027: Brasil (pt-BR)](https://nomadswipe.com/pt/data/feriados-prolongados-2027.html): feriados nacionais de 2027 de segunda a sexta no Brasil, com a emenda e o dia de folga a tirar; Carnaval como ponto facultativo (CC BY 4.0, fonte Nager.Date)
 - [Calculadora de IOF para viagem (pt-BR)](https://nomadswipe.com/pt/calculadora-iof-viagem.html): IOF de 3,5% sobre cartão de crédito ou débito, saque, cartão pré-pago e dinheiro em espécie no exterior, com o inciso do art. 15-B do Decreto 6.306/2007, lido em 15 dez 2026.
+- [Apps de transporte em Lisboa: o que usar e como pagar (pt-BR)](https://nomadswipe.com/pt/apps-transporte-lisboa.html): app navegante, planejador do Metro de Lisboa, cartão bancário na catraca, bilhete Carris/Metro €1,90 e passe de 24 horas €7,25, lidos em 18 dez 2026.
 - [Puentes y fines de semana largos 2027: México, Colombia, Chile, Perú y Argentina (es-419)](https://nomadswipe.com/es/data/puentes-2027.html): feriados nacionales de 2027 de lunes a viernes, con el día a pedir en los puentes (CC BY 4.0, fuente Nager.Date)
+- [Apps de transporte en Barcelona: cuál usar y qué billete comprar (es-ES)](https://nomadswipe.com/es/apps-transporte-barcelona.html): TMB App, sencillo 2,90 €, T-casual 13 € y Hola Barcelona desde 12,50 €, leídos en TMB el 18 dic 2026.
 
 ## City place lists
 - [Rome](https://nomadswipe.com/cities/rome.md): 1579 places in the deck, top 10 as Markdown

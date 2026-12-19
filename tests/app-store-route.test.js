@@ -13,6 +13,8 @@ const BUTTONS = {
   "pt/power-bank-aviao.html": "pt-power-bank-aviao",
   "pt/lista-de-mala.html": "pt-lista-de-mala",
   "es/convertidor-de-moneda.html": "es-convertidor-de-moneda",
+  "es/apps-transporte-barcelona.html": "es-apps-transporte-barcelona",
+  "pt/apps-transporte-lisboa.html": "pt-apps-transporte-lisboa",
 };
 const SCRIPT_ONLY = { "press.html": "press", "press/faq.html": "press-faq", "press/ideas.html": "press-ideas" };
 
