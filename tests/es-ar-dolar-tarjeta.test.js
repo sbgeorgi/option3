@@ -1,0 +1,69 @@
+// Run: node --test tests/es-ar-dolar-tarjeta.test.js
+// Bc59eea: es-AR dolar tarjeta trip budget page: pure calc, hreflang pairs, Play CTA with utm, QR, sitemap.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.join(__dirname, "..");
+const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
+const PAGE = "es/presupuesto-viaje-dolar-tarjeta.html";
+const URL = "https://nomadswipe.com/" + PAGE;
+const { calc, CITIES } = require("../es/presupuesto-viaje-dolar-tarjeta.js");
+
+test("calc: card rate is official plus the typed surcharge, MEP is its own rate", () => {
+  const r = calc(2000, 1650, 30, 1661.3, 14);
+  assert.ok(Math.abs(r.card - 2145) < 1e-9);
+  assert.ok(Math.abs(r.rows.oficial - 3300000) < 1e-6);
+  assert.ok(Math.abs(r.rows.tarjeta - 4290000) < 1e-6);
+  assert.ok(Math.abs(r.rows.mep - 3322600) < 1e-6);
+  assert.ok(Math.abs(r.perDay.tarjeta - 4290000 / 14) < 1e-6);
+  assert.ok(Math.abs(r.cardVsMep - 967400) < 1e-6);
+});
+
+test("calc: no days gives no per-day row; bad input gives null", () => {
+  assert.equal(calc(100, 1000, 0, 1100, NaN).perDay, null);
+  assert.equal(calc(100, 0, 30, 1100, 5), null);
+  assert.equal(calc(100, 1000, -1, 1100, 5), null);
+  assert.equal(calc(NaN, 1000, 30, 1100, 5), null);
+});
+
+test("city list comes from the deck data (city-places-2026-12.json), without Buenos Aires", () => {
+  const deck = JSON.parse(read("data/city-places-2026-12.json")).cities.map((c) => c.city);
+  assert.equal(CITIES.length, deck.length - 1);
+  assert.ok(deck.includes("Buenos Aires") && !CITIES.some((c) => c[0] === "Buenos Aires"));
+});
+
+test("page: es-AR hreflang pair, canonical, one Play CTA with utm, cta.js slug and QR", () => {
+  const t = read(PAGE);
+  assert.ok(t.startsWith("<!doctype html>\n<html lang=\"es-AR\">") || t.startsWith("<!doctype html>\r\n<html lang=\"es-AR\">"));
+  assert.ok(t.includes(`rel="canonical" href="${URL}"`));
+  assert.ok(t.includes(`hreflang="es-AR" href="${URL}"`));
+  assert.ok(t.includes('hreflang="es-419" href="https://nomadswipe.com/es/convertidor-de-moneda.html"'));
+  assert.ok(t.includes('hreflang="x-default"'));
+  const play = t.match(/href="(https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.gchertkov\.SwipeNomad[^"]+)"/g) || [];
+  assert.equal(play.length, 1);
+  assert.ok(play[0].includes("utm_source=nomadswipe.com") && play[0].includes("utm_campaign=presupuesto-viaje-dolar-tarjeta"));
+  assert.equal((t.match(/static\/ns\/cta\.js/g) || []).length, 1);
+  assert.ok(t.includes('data-slug="es-presupuesto-viaje-dolar-tarjeta"'));
+  assert.ok(fs.existsSync(path.join(root, "static/ns/qr/es-presupuesto-viaje-dolar-tarjeta.svg")));
+});
+
+test("page: FAQPage JSON-LD parses and every question is visible in the page", () => {
+  const t = read(PAGE);
+  const ld = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(t)[1]);
+  const faq = ld["@graph"].find((n) => n["@type"] === "FAQPage");
+  assert.ok(faq.mainEntity.length >= 3);
+  for (const q of faq.mainEntity) assert.ok(t.includes(`<summary>${q.name}</summary>`), q.name);
+});
+
+test("page: example rates carry a dated source link and nothing is fetched", () => {
+  const t = read(PAGE), js = read("es/presupuesto-viaje-dolar-tarjeta.js");
+  assert.ok(t.includes("https://dolarapi.com/v1/dolares") && t.includes("18 de diciembre de 2026"));
+  assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(js));
+});
+
+test("reciprocal hreflang and sitemap entry", () => {
+  for (const f of ["es/convertidor-de-moneda.html", "currency.html"]) assert.ok(read(f).includes(`hreflang="es-AR" href="${URL}"`), f);
+  assert.ok(read("sitemap.xml").includes(`<loc>${URL}</loc>`));
+});
