@@ -1,0 +1,25 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const { share, shareUrl } = createRequire(import.meta.url)("../../static/share.js");
+
+const mkBtn = () => { const span = { textContent: "Share this trip" }; return { span, getAttribute: (k) => ({ "data-share-text": "A trip", "data-copied": "Link copied" })[k] || null, querySelector: () => span }; };
+const mkEnv = (nav) => { const events = [], timers = []; return { events, timers, location: { href: "https://nomadswipe.com/t/AbCdEf123456?utm_medium=x#h" }, document: { title: "Trip" }, navigator: nav, gtag: (...a) => events.push(a), setTimeout: (f) => timers.push(f) }; };
+
+test("utm_source=share_sheet added, existing utm and hash handled", () => {
+  assert.equal(shareUrl("https://nomadswipe.com/t/a?utm_medium=x#h"), "https://nomadswipe.com/t/a?utm_medium=x&utm_source=share_sheet");
+});
+test("navigator.share present: native sheet + share_tap native", async () => {
+  let arg; const env = mkEnv({ share: async (a) => { arg = a; } });
+  await share(env, mkBtn());
+  assert.deepEqual(arg, { title: "Trip", text: "A trip", url: "https://nomadswipe.com/t/AbCdEf123456?utm_medium=x&utm_source=share_sheet" });
+  assert.deepEqual(env.events[0], ["event", "share_tap", { method: "native", transport_type: "beacon" }]);
+});
+test("navigator.share absent: clipboard copy, Link copied then restored, share_tap copy", async () => {
+  let copied; const env = mkEnv({ clipboard: { writeText: async (u) => { copied = u; } } }), b = mkBtn();
+  await share(env, b);
+  assert.match(copied, /utm_source=share_sheet$/);
+  assert.equal(b.span.textContent, "Link copied");
+  env.timers[0](); assert.equal(b.span.textContent, "Share this trip");
+  assert.equal(env.events[0][2].method, "copy");
+});
