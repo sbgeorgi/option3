@@ -1,4 +1,4 @@
-/* Share button: native share sheet when present, else copy the link and flash a "Link copied" state. Fires share_tap {method: native|copy} through gtag when it exists (consent.js gates it). */
+/* Share button: native share sheet when present, else copy the link and flash a "Link copied" state. Fires share_tap {method: native|copy} through gtag when it exists (consent.js defines it on every page that loads it). */
 (function (root) {
   function shareUrl(href) { var u = new URL(href); u.hash = ""; u.searchParams.set("utm_source", "share_sheet"); return u.toString(); }
   function share(env, btn) {
@@ -11,8 +11,9 @@
     ev("copy");
     var label = btn.querySelector("span") || btn, old = label.textContent;
     return Promise.resolve(nav.clipboard && nav.clipboard.writeText(url)).then(function () {
-      label.textContent = btn.getAttribute("data-copied") || "Link copied";
-      env.setTimeout(function () { label.textContent = old; }, 2000);
+      var msg = btn.getAttribute("data-copied") || "Link copied", live = env.document.getElementById && env.document.getElementById("share-status");
+      label.textContent = msg; if (live) live.textContent = msg; // live region: screen readers announce the copy
+      env.setTimeout(function () { label.textContent = old; if (live) live.textContent = ""; }, 2000);
     }).catch(function () {});
   }
   if (root.document) {
