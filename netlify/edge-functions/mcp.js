@@ -18,7 +18,7 @@ description: ${JSON.stringify(SKILL_DESC)}
 
 # Plan a trip with NomadSwipe
 
-NomadSwipe city decks are place cards (restaurants, sights, bars) that people swipe through to build a trip. This server exposes two read-only tools.
+NomadSwipe city decks are place cards (restaurants, sights, bars) that people swipe through to build a trip. All tools on this server are read-only.
 
 ## When to call the tools
 
@@ -51,13 +51,18 @@ const TOOLS = [
     inputSchema: { type: "object", properties: { city: { type: "string", description: "City name, e.g. Lisbon" },
       query: { type: "string", description: "Optional text to match in name, category or description" },
       limit: { type: "integer", minimum: 1, maximum: 20, description: "Max results, default 10" } }, required: ["city"] } },
+  { name: "get_city_summary", title: "Get city summary", description: "Place count for a NomadSwipe city deck (10 km around the centre, monthly snapshot). Read-only.",
+    annotations: { title: "Get city summary", readOnlyHint: true },
+    inputSchema: { type: "object", properties: { city: { type: "string", description: "City name, e.g. Lisbon" } }, required: ["city"] } },
   { name: "get_place", title: "Get place card", description: "Get one NomadSwipe place card by id (an id returned by search_city_places), with Google Play and App Store links. Read-only.",
     annotations: { title: "Get place card", readOnlyHint: true },
     inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] } },
 ];
 
 // photo_url is omitted on purpose: card images are third-party scraped URLs, not NomadSwipe-owned public assets.
-const card = (r) => ({ id: r.id, name: r.name, city: r.city, category: r.category, description: r.description, play_link: PLAY, app_store_link: APPSTORE });
+const slug = (c) => String(c || "").toLowerCase().trim().replace(/\s+/g, "-");
+const pageUrl = (c) => DECKS.includes(slug(c)) ? `https://nomadswipe.com/cities/${slug(c)}.md` : undefined; // undefined drops out of JSON
+const card = (r) => ({ id: r.id, name: r.name, city: r.city, category: r.category, description: r.description, page_url: pageUrl(r.city), play_link: PLAY, app_store_link: APPSTORE });
 const rpc = async (fn, body) => {
   const r = await fetch(RPC + fn, { method: "POST", signal: AbortSignal.timeout(5000),
     headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -77,6 +82,15 @@ async function call(name, a) {
     const limit = Math.min(Math.max(parseInt(a.limit, 10) || 10, 1), 20);
     const rows = await rpc("mcp_search_city_places", { p_city: city, p_query: q, p_limit: limit });
     return text({ city, count: rows.length, places: rows.map(card), ...(!rows.length && { note: `NomadSwipe works in any city: open the app and search ${city}` }), get_the_app: PLAY, app_store_link: APPSTORE });
+  }
+  if (name === "get_city_summary") {
+    const city = typeof a.city === "string" ? a.city.trim().slice(0, 80) : "";
+    if (!city) return text({ error: "city is required" }, true);
+    // shortcut: counts come from the static monthly snapshot; no category or best-month data exists in the site tree, so those fields are omitted.
+    const snap = await (await fetch("https://nomadswipe.com/data/city-places-2026-12.json", { signal: AbortSignal.timeout(5000) })).json();
+    const row = snap.cities.find((c) => c.city.toLowerCase() === city.toLowerCase());
+    return row ? text({ city: row.city, place_count: row.places, as_of: snap.as_of, radius_km: snap.radius_km, page_url: pageUrl(row.city), get_the_app: PLAY })
+      : text({ error: "no summary for that city" }, true);
   }
   if (name === "get_place") {
     const id = typeof a.id === "string" ? a.id.slice(0, 200) : "";
