@@ -40,8 +40,15 @@
       "email": "privacy@nomadswipe.com",
       "sameAs": [
         "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad",
+        "https://apps.apple.com/app/id6825559595",
         "https://peerpush.com/p/nomadswipe",
-        "https://www.crunchbase.com/organization/nomadswipe"
+        "https://www.crunchbase.com/organization/nomadswipe",
+        "https://doi.org/10.5281/zenodo.25029334",
+        "https://doi.org/10.5281/zenodo.25218225",
+        "https://www.kaggle.com/datasets/georgichertkov/nomadswipe-city-places-dataset-december-2026",
+        "https://www.kaggle.com/datasets/georgichertkov/nomadswipe-long-weekends-and-bridge-days-2027",
+        "https://dev.to/nomadswipe",
+        "https://github.com/sbgeorgi/option3"
       ]
     },
     {
@@ -49,14 +56,23 @@
       "@id": "https://nomadswipe.com/#website",
       "name": "NomadSwipe",
       "url": "https://nomadswipe.com/",
-      "publisher": { "@id": "https://nomadswipe.com/#organization" }
+      "publisher": {
+        "@id": "https://nomadswipe.com/#organization"
+      }
     },
     {
       "@type": "MobileApplication",
       "@id": "https://nomadswipe.com/#app",
       "name": "NomadSwipe",
       "description": "A simple itinerary app for iPhone and Android. Swipe through real places in any city, save the ones you like, and plan your trip on one map.",
-      "featureList": ["Swipe through real places in any city", "Save places to a trip", "See every saved place on one trip map", "Sort saved places by rating, distance or A to Z", "Add custom pins", "Trips you have opened online stay available offline"],
+      "featureList": [
+        "Swipe through real places in any city",
+        "Save places to a trip",
+        "See every saved place on one trip map",
+        "Sort saved places by rating, distance or A to Z",
+        "Add custom pins",
+        "Trips you have opened online stay available offline"
+      ],
       "operatingSystem": "Android, iOS",
       "applicationCategory": "TravelApplication",
       "url": "https://nomadswipe.com/",
@@ -67,21 +83,83 @@
         "https://nomadswipe.com/static/app-trip-map.jpg",
         "https://nomadswipe.com/static/app-place-detail.jpg"
       ],
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "publisher": { "@id": "https://nomadswipe.com/#organization" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://nomadswipe.com/#organization"
+      }
     },
     {
       "@type": "FAQPage",
       "@id": "https://nomadswipe.com/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "What is a swipe travel app?", "acceptedAnswer": { "@type": "Answer", "text": "A swipe travel app shows places one card at a time: swipe right or tap Save to keep a place, swipe left or tap Skip to pass. NomadSwipe does this with real places in any city on iPhone and Android, and every place you save goes into a trip you can see on a map. See how the idea compares in swipe travel apps compared." } },
-        { "@type": "Question", "name": "How do I turn saved places into a day-by-day itinerary?", "acceptedAnswer": { "@type": "Answer", "text": "Group the places by where they sit on a map, check which days each one is open, then order each day's stops. NomadSwipe shows every saved place on one trip map so the clusters are easy to see, but it does not build the days for you. The five steps, with worked plans from real city data, are in how to turn saved places into a day-by-day itinerary." } },
-        { "@type": "Question", "name": "How do I plan a trip on a map?", "acceptedAnswer": { "@type": "Answer", "text": "Save each place, cut the list to a shortlist, look for clusters of pins and give each cluster its own day. In NomadSwipe the trip opens as a map with every saved place pinned, and you can switch to a list view sorted by rating, distance or A to Z. The 8-step guide to planning a trip on a map works in several apps." } },
-        { "@type": "Question", "name": "Does NomadSwipe work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, for trips you have opened online. Up to 20 saved trips are available offline after you open them online, and offline copies expire. What each tool keeps offline is compared in offline trip planners for Android." } },
-        { "@type": "Question", "name": "How do I plan a weekend city break?", "acceptedAnswer": { "@type": "Answer", "text": "Choose your two days first, swipe a shortlist of real places, and cluster the shortlist on a map by neighbourhood. Check which of your days each place is open, because some places close at weekends. The 48-hour weekend city break checklist has the eight steps and a worked example." } },
-        { "@type": "Question", "name": "How do I find hidden city gems?", "acceptedAnswer": { "@type": "Answer", "text": "Start from a shortlist, not a hunch: keep sights with a good rating but a modest review count and stored opening hours, then check each one by name. The hidden city gems guide tests that rule on real data from Porto, Athens and Lisbon and says where it fails." } },
-        { "@type": "Question", "name": "How much does NomadSwipe cost?", "acceptedAnswer": { "@type": "Answer", "text": "The app costs nothing to download. The free plan includes 3 trips, 2 destination searches and 2 custom pins a month, plus a limited number of swipes. Premium removes those limits, as a monthly plan or a one-time Lifetime purchase; your app store shows the current price before you pay." } },
-        { "@type": "Question", "name": "Is NomadSwipe on iPhone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. NomadSwipe is on the App Store for iPhone, and on Google Play for Android." } }
+        {
+          "@type": "Question",
+          "name": "What is a swipe travel app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A swipe travel app shows places one card at a time: swipe right or tap Save to keep a place, swipe left or tap Skip to pass. NomadSwipe does this with real places in any city on iPhone and Android, and every place you save goes into a trip you can see on a map. See how the idea compares in swipe travel apps compared."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I turn saved places into a day-by-day itinerary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Group the places by where they sit on a map, check which days each one is open, then order each day's stops. NomadSwipe shows every saved place on one trip map so the clusters are easy to see, but it does not build the days for you. The five steps, with worked plans from real city data, are in how to turn saved places into a day-by-day itinerary."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I plan a trip on a map?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Save each place, cut the list to a shortlist, look for clusters of pins and give each cluster its own day. In NomadSwipe the trip opens as a map with every saved place pinned, and you can switch to a list view sorted by rating, distance or A to Z. The 8-step guide to planning a trip on a map works in several apps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does NomadSwipe work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for trips you have opened online. Up to 20 saved trips are available offline after you open them online, and offline copies expire. What each tool keeps offline is compared in offline trip planners for Android."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I plan a weekend city break?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose your two days first, swipe a shortlist of real places, and cluster the shortlist on a map by neighbourhood. Check which of your days each place is open, because some places close at weekends. The 48-hour weekend city break checklist has the eight steps and a worked example."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find hidden city gems?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start from a shortlist, not a hunch: keep sights with a good rating but a modest review count and stored opening hours, then check each one by name. The hidden city gems guide tests that rule on real data from Porto, Athens and Lisbon and says where it fails."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does NomadSwipe cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The app costs nothing to download. The free plan includes 3 trips, 2 destination searches and 2 custom pins a month, plus a limited number of swipes. Premium removes those limits, as a monthly plan or a one-time Lifetime purchase; your app store shows the current price before you pay."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is NomadSwipe on iPhone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. NomadSwipe is on the App Store for iPhone, and on Google Play for Android."
+          }
+        }
       ]
     }
   ]
