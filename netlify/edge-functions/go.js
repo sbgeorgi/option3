@@ -10,6 +10,8 @@ const PLAY = (medium, campaign) => {
 const IN_APP = /; wv\)|FBAN|FBAV|Instagram|GSA\/|Line\//;
 const INTENT = (https) => `intent://details?${https.split("?")[1]}#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(https)};end`;
 const APPSTORE = "https://apps.apple.com/app/id6825559595";
+// App Store Connect campaign token (ct, <=40 chars) = placement-slug. No provider token (pt) exists in the repo or notes yet: add &pt= here when the owner supplies it.
+const AS = (place, slug) => `${APPSTORE}?ct=${`${place || "go"}-${slug || "unknown"}`.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40)}`;
 const PLACE = /^[a-z0-9]{2,12}$/, SLUG = /^[a-z0-9-]{1,80}$/;
 
 export default async (request, context) => {
@@ -22,12 +24,12 @@ export default async (request, context) => {
     if (kind === "play") { loc = ok ? PLAY(place, slug) : PLAY("go", "unknown"); what = place; }
     else if (kind === "app") {
       const dev = device(ua);
-      if (dev === "ios") { loc = APPSTORE; what = "as-" + place; }  // iPhone readers never get a Play link, even on a bad path
+      if (dev === "ios") { loc = AS(place, slug); what = "as-" + place; }  // iPhone readers never get a Play link, even on a bad path
       else if (!ok) loc = PLAY("go", "unknown");
       else if (dev === "android") { loc = PLAY(place, slug); what = place; }
       else if (/CrOS/.test(ua)) { loc = PLAY("chromeos", slug); what = place; }  // Chromebooks run Play apps (B68c345)
       else { loc = `/get?s=${slug}`; what = "get-" + place; }
-    } else if (kind === "ios") { loc = APPSTORE; what = "as-" + place; }
+    } else if (kind === "ios") { loc = AS(place, slug); what = "as-" + place; }
     else loc = "/";
     const real = request.method === "GET" && h.get("sec-fetch-user") === "?1" && h.get("sec-fetch-mode") === "navigate"
       && !prefetched(h) && isHuman(ua) && !optedOut(h);
