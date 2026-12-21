@@ -10,6 +10,8 @@ const PLAY = (medium, campaign) => {
 const IN_APP = /; wv\)|FBAN|FBAV|Instagram|GSA\/|Line\//;
 const INTENT = (https) => `intent://details?${https.split("?")[1]}#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(https)};end`;
 const APPSTORE = "https://apps.apple.com/app/id6825559595";
+// App Store Connect campaign token (ct, <=40 chars) = placement-slug. No provider token (pt) exists in the repo or notes yet: add &pt= here when the owner supplies it.
+const AS = (place, slug) => `${APPSTORE}?ct=${`${place || "go"}-${slug || "unknown"}`.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40)}`;
 const PLACE = /^[a-z0-9]{2,12}$/, SLUG = /^[a-z0-9-]{1,80}$/;
 
 export default async (request, context) => {
@@ -21,17 +23,17 @@ export default async (request, context) => {
     let what = null;
     if (kind === "play") {
       loc = ok ? PLAY(place, slug) : PLAY("go", "unknown"); what = place;
-      if (device(ua) === "ios") { loc = APPSTORE; what = "as-" + place; }  // iPhone readers on a Play link get the App Store (B09a022)
+      if (device(ua) === "ios") { loc = AS(place, slug); what = "as-" + place; }  // iPhone readers on a Play link get the App Store (B09a022)
     }
     else if (kind === "app") {
       const dev = device(ua);
-      if (dev === "ios") { loc = APPSTORE; what = "as-" + place; }  // iPhone readers never get a Play link, even on a bad path
+      if (dev === "ios") { loc = AS(place, slug); what = "as-" + place; }  // iPhone readers never get a Play link, even on a bad path
       else if (!ok) loc = dev === "android" ? PLAY("go", "unknown") : "/get";  // Macintosh covers iPadOS Safari: /get checks maxTouchPoints and shows App Store, QR or Add to Dock
       else if (dev === "android") { loc = PLAY(place, slug); what = place; }
       else if (/CrOS/.test(ua)) { loc = PLAY("chromeos", slug); what = place; }  // Chromebooks run Play apps (B68c345)
       else { loc = `/get?s=${slug}`; what = "get-" + place; }
     } else if (kind === "ios") {
-      loc = APPSTORE; what = "as-" + place;
+      loc = AS(place, slug); what = "as-" + place;
       if (device(ua) === "android") { loc = ok ? PLAY(place, slug) : PLAY("go", "unknown"); what = ok ? place : null; }  // Android readers on an App Store link get Play (B09a022)
     }
     else loc = "/";

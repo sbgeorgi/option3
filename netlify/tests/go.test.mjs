@@ -85,7 +85,7 @@ test("app routes android/ios/other with relative Location for site targets", asy
   assert.equal(r.res.headers.get("location"), PLAY_TOP);
   assert.equal(r.sent[0].body.p_what, "top");
   r = await run("/go/app/mid/x-y", { ua: IPHONE });
-  assert.equal(r.res.headers.get("location"), APPSTORE);  // iPhone launch (c6bed0c): straight to the App Store
+  assert.equal(r.res.headers.get("location").split("?ct=")[0], APPSTORE);  // iPhone launch (c6bed0c): straight to the App Store
   assert.deepEqual(r.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "as-mid", p_device: "ios" }]);
   r = await run("/go/app/top/x-y", { ua: MAC });
   assert.equal(r.res.headers.get("location"), "/get?s=x-y");
@@ -100,12 +100,12 @@ test("bare or bad /go/app sends Macintosh (incl. iPadOS Safari) and other deskto
   }
   const win = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36";
   assert.equal((await run("/go/app", { ua: win })).res.headers.get("location"), "/get");
-  assert.equal((await run("/go/app", { ua: IPHONE })).res.headers.get("location"), APPSTORE);
+  assert.equal((await run("/go/app", { ua: IPHONE })).res.headers.get("location").split("?ct=")[0], APPSTORE);
 });
 
 test("ios link goes to the App Store and counts as-<placement>", async () => {
   const { res, sent } = await run("/go/ios/page/iphone", { ua: IPHONE });
-  assert.equal(res.headers.get("location"), APPSTORE);
+  assert.equal(res.headers.get("location").split("?ct=")[0], APPSTORE);
   assert.deepEqual(sent.map((s) => s.body), [{ p_slug: "iphone", p_what: "as-page", p_device: "ios" }]);
 });
 
@@ -143,7 +143,7 @@ test("android in-app browsers get an intent:// link with the https link as fallb
     assert.equal(sent.length <= 1, true);
   }
   assert.equal((await run("/go/play/early/x-y", { ua: ANDROID })).res.headers.get("location"), PLAY_EARLY);
-  assert.equal((await run("/go/play/early/x-y", { ua: IPHONE + " FBAN/FBIOS" })).res.headers.get("location"), APPSTORE);
+  assert.equal((await run("/go/play/early/x-y", { ua: IPHONE + " FBAN/FBIOS" })).res.headers.get("location").split("?ct=")[0], APPSTORE);
   assert.equal((await run("/go/app/top/x-y", { ua: WV })).res.headers.get("location").startsWith("intent://details?"), true);
   assert.equal((await run("/go/app/top/x-y", { ua: MAC })).res.headers.get("location"), "/get?s=x-y");
 });
@@ -156,7 +156,7 @@ test("chromebooks on /go/app get Play with utm_medium=chromeos, not the QR page"
 
 test("/go/play and /go/ios are device-aware: 4 UA x route cases, desktop and tags unchanged (B09a022)", async () => {
   const play = await run("/go/play/inline/x-y", { ua: IPHONE });
-  assert.equal(play.res.headers.get("location"), APPSTORE);
+  assert.equal(play.res.headers.get("location").split("?ct=")[0], APPSTORE);
   assert.deepEqual(play.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "as-inline", p_device: "ios" }]);
   const ios = await run("/go/ios/inline/x-y", { ua: ANDROID });
   assert.equal(ios.res.headers.get("location"), PLAY_INLINE);
@@ -165,13 +165,13 @@ test("/go/play and /go/ios are device-aware: 4 UA x route cases, desktop and tag
   assert.equal(playA.res.headers.get("location"), PLAY_INLINE);
   assert.deepEqual(playA.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "inline", p_device: "android" }]);
   const iosI = await run("/go/ios/inline/x-y", { ua: IPHONE });
-  assert.equal(iosI.res.headers.get("location"), APPSTORE);
+  assert.equal(iosI.res.headers.get("location").split("?ct=")[0], APPSTORE);
   assert.deepEqual(iosI.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "as-inline", p_device: "ios" }]);
   // desktop keeps the old targets
   assert.equal((await run("/go/play/inline/x-y", { ua: MAC })).res.headers.get("location"), PLAY_INLINE);
-  assert.equal((await run("/go/ios/inline/x-y", { ua: MAC })).res.headers.get("location"), APPSTORE);
+  assert.equal((await run("/go/ios/inline/x-y", { ua: MAC })).res.headers.get("location").split("?ct=")[0], APPSTORE);
   // bad path: iPhone never gets Play, Android never gets the App Store
-  assert.equal((await run("/go/play", { ua: IPHONE })).res.headers.get("location"), APPSTORE);
+  assert.equal((await run("/go/play", { ua: IPHONE })).res.headers.get("location").split("?ct=")[0], APPSTORE);
   assert.equal((await run("/go/ios", { ua: ANDROID })).res.headers.get("location"), PLAY_UNKNOWN);
   // android in-app browser on /go/ios gets the intent link
   const WV = "Mozilla/5.0 (Linux; Android 14; Pixel 8; wv) AppleWebKit/537.36 Version/4.0 Chrome/120 Mobile Safari/537.36";
