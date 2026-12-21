@@ -383,3 +383,24 @@
     else if (moving.size) kick();
   });
 }());
+
+/* Share the city deck: native share sheet first, copy-link fallback (desktop, or share unavailable/rejected). Same event as static/share.js: share_tap {page_type: city, method}. */
+(function () {
+  var b = document.getElementById('deck-share');
+  if (!b) return;
+  function ev(m) { try { window.gtag && gtag('event', 'share_tap', { page_type: 'city', method: m, transport_type: 'beacon' }); } catch (e) {} }
+  function copy(url) {
+    ev('copy');
+    var s = b.querySelector('span') || b, old = s.textContent;
+    return Promise.resolve(navigator.clipboard && navigator.clipboard.writeText(url)).then(function () {
+      s.textContent = b.getAttribute('data-copied') || 'Link copied';
+      setTimeout(function () { s.textContent = old; }, 2000);
+    }).catch(function () {});
+  }
+  b.addEventListener('click', function () {
+    var u = new URL(location.href); u.hash = ''; u.searchParams.set('utm_source', 'share_sheet'); var url = u.toString();
+    if (typeof navigator.share !== 'function') return copy(url);
+    ev('native');
+    return navigator.share({ title: document.title, text: b.getAttribute('data-share-text') || '', url: url }).catch(function (e) { if (e && e.name !== 'AbortError') return copy(url); });
+  });
+})();

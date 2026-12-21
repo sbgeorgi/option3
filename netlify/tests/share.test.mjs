@@ -15,7 +15,7 @@ test("navigator.share present: native sheet + share_tap native", async () => {
   let arg; const env = mkEnv({ share: async (a) => { arg = a; } });
   await share(env, mkBtn());
   assert.deepEqual(arg, { title: "Trip", text: "A trip", url: "https://nomadswipe.com/t/AbCdEf123456?utm_medium=x&utm_source=share_sheet" });
-  assert.deepEqual(env.events[0], ["event", "share_tap", { method: "native", transport_type: "beacon" }]);
+  assert.deepEqual(env.events[0], ["event", "share_tap", { page_type: "trip", method: "native", transport_type: "beacon" }]);
 });
 test("navigator.share absent: clipboard copy, Link copied then restored, share_tap copy", async () => {
   let copied; const env = mkEnv({ clipboard: { writeText: async (u) => { copied = u; } } }), b = mkBtn();
@@ -24,6 +24,15 @@ test("navigator.share absent: clipboard copy, Link copied then restored, share_t
   assert.equal(b.span.textContent, "Link copied"); assert.equal(live.textContent, "Link copied");
   env.timers[0](); assert.equal(b.span.textContent, "Share this trip"); assert.equal(live.textContent, "");
   assert.equal(env.events[0][2].method, "copy");
+});
+
+test("navigator.share rejects (not cancel): falls back to copy", async () => {
+  let copied; const env = mkEnv({ share: async () => { throw Object.assign(new Error("x"), { name: "NotAllowedError" }); }, clipboard: { writeText: async (u) => { copied = u; } } });
+  await share(env, mkBtn()); assert.ok(copied);
+});
+test("demo.js carries navigator.share and the city share_tap", () => {
+  const d = readFileSync(new URL("../../demo.js", import.meta.url), "utf8");
+  assert.match(d, /navigator\.share/); assert.match(d, /page_type: 'city'/);
 });
 
 for (const p of ["t", "es/t", "pt/t"]) test(`${p}/index.html loads consent.js before share.js, has a polite live region and no inline style on the button`, () => {
