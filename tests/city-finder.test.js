@@ -1,0 +1,30 @@
+// Run: node --test tests/city-finder.test.js
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const { find } = require("../city-finder.js");
+const { cities } = require("../data/city-guides.json");
+const root = __dirname + "/../";
+
+test("exact, case, accent and alias matches", () => {
+  assert.equal(find("lisbon", cities).city.name, "Lisbon");
+  assert.equal(find("  ROME ", cities).city.name, "Rome");
+  assert.equal(find("NYC", cities).city.name, "New York City");
+  assert.equal(find("buenos  aires", cities).city.name, "Buenos Aires");
+});
+test("unique prefix opens, ambiguous prefix lists, unknown is empty", () => {
+  assert.equal(find("budap", cities).city.name, "Budapest");
+  assert.ok(find("a", cities).options.length > 1);
+  assert.deepEqual(find("zzzz", cities), {});
+  assert.deepEqual(find("", cities), {});
+});
+test("every city url is a real guide page; pages carry the finder and the no-JS fallback", () => {
+  assert.ok(cities.length >= 10);
+  for (const c of cities) assert.ok(fs.existsSync(root + c.url.slice(1)), c.url);
+  for (const p of ["index.html", "get.html"]) {
+    const h = fs.readFileSync(root + p, "utf8");
+    assert.match(h, /<label for="cf-q-/);
+    assert.match(h, /action="\/alternatives\/"/);
+    assert.equal(h.split("<option ").length - 1, cities.length);
+  }
+});

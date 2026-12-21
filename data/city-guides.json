@@ -1,0 +1,56 @@
+{
+ "cities": [
+  {
+   "name": "Abu Dhabi",
+   "url": "/alternatives/abu-dhabi-2-day-itinerary.html"
+  },
+  {
+   "name": "Amsterdam",
+   "url": "/alternatives/best-travel-app-for-amsterdam.html"
+  },
+  {
+   "name": "Athens",
+   "url": "/alternatives/athens-two-day-itinerary.html"
+  },
+  {
+   "name": "Barcelona",
+   "url": "/alternatives/barcelona-2-day-itinerary.html"
+  },
+  {
+   "name": "Budapest",
+   "url": "/alternatives/budapest-3-day-itinerary.html"
+  },
+  {
+   "name": "Buenos Aires",
+   "url": "/alternatives/buenos-aires-2-day-itinerary.html"
+  },
+  {
+   "name": "Chicago",
+   "url": "/alternatives/chicago-2-day-itinerary.html"
+  },
+  {
+   "name": "Las Vegas",
+   "url": "/alternatives/las-vegas-2-day-itinerary.html"
+  },
+  {
+   "name": "Lisbon",
+   "url": "/alternatives/lisbon-2-day-itinerary.html"
+  },
+  {
+   "name": "Mexico City",
+   "url": "/alternatives/how-to-plan-a-trip-to-mexico-city.html"
+  },
+  {
+   "name": "New York City",
+   "url": "/alternatives/5-days-in-nyc-itinerary.html"
+  },
+  {
+   "name": "New Zealand",
+   "url": "/alternatives/trip-planner-app-new-zealand.html"
+  },
+  {
+   "name": "Rome",
+   "url": "/alternatives/rome-2-day-itinerary.html"
+  }
+ ]
+}
