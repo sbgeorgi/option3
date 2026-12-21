@@ -14,7 +14,9 @@ const pages = { "how-to-export-wanderlog-itinerary": "wanderlog", "how-to-use-wa
 for (const [p, preset] of Object.entries(pages)) {
   const h = r("alternatives/" + p + ".html");
   assert(h.includes('src="/embed/itinerary-to-map.html?preset=' + preset + '"'), p + " frames the converter with its preset");
-  assert(h.indexOf("embed/itinerary-to-map") < h.indexOf("<!-- ns-cta:start -->", h.indexOf('<p class="lead">')), p + ": frame sits right under the lead");
+  const lead = h.indexOf('<p class="lead">'), at = h.indexOf("embed/itinerary-to-map");
+  // conversion_fix.py (pre-push gate) keeps the early ask directly after the lead; the frame follows it, before the first h2
+  assert(lead > 0 && at > lead && at < h.indexOf("<h2", lead), p + ": frame sits between the lead and the first h2");
   assert(h.includes('href="/itinerary-to-map.html"'), p + " keeps the full-page link");
   assert(new RegExp("preset: *\\b" + preset).test(e) || e.includes(preset + ":"), "preset " + preset + " defined");
 }
