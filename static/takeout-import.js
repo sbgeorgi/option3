@@ -47,7 +47,7 @@
   function parseKml(text) {
     var out = [], re = /<Placemark[\s>][\s\S]*?<\/Placemark>/g, m;
     while ((m = re.exec(String(text)))) {
-      var pt = /<Point[^>]*>[\s\S]*?<coordinates>([^<]*)<\/coordinates>/.exec(m[0]), nm = /<name>([\s\S]*?)<\/name>/.exec(m[0]);
+      var pt = /<Point(?:\s[^>]*)?>[\s\S]*?<coordinates>([^<]*)<\/coordinates>/.exec(m[0]), nm = /<name(?:\s[^>]*)?>([\s\S]*?)<\/name>/.exec(m[0]);
       var ds = /<description>([\s\S]*?)<\/description>/.exec(m[0]), c = pt && pt[1].trim().split(",");
       var p = c && pin(nm ? unxml(nm[1]).trim() : "", c[0], c[1], ds ? unxml(ds[1]).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : "");
       if (p) out.push(p);

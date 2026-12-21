@@ -23,6 +23,8 @@ const kml = '<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengi
   '<Placemark><name>Route</name><LineString><coordinates>1,1 2,2</coordinates></LineString></Placemark>' +
   '<Placemark><name>Lisbon Tower</name><Point><coordinates> -9.1365 , 38.7072 </coordinates></Point></Placemark>' +
   '<Placemark><name>Bad</name><Point><coordinates>200,10</coordinates></Point></Placemark></Document></kml>';
+// self-closing <Point/> must not borrow a LineString's coordinates; <name> may carry attributes
+assert.deepEqual(parseKml('<kml><Placemark><name xml:space="preserve">A</name><Point/><LineString><coordinates>5,6,0 7,8,0</coordinates></LineString></Placemark><Placemark><name xml:space="preserve">B</name><Point><coordinates> 1,2,0 </coordinates></Point></Placemark></kml>').map(p => [p.name, p.lat, p.lon]), [["B", 2, 1]]);
 assert.deepEqual(parseKml(kml), [
   { name: "Bar & <Grill>", lat: 41.4, lon: 2.17, note: "Open late" },
   { name: "Lisbon Tower", lat: 38.7072, lon: -9.1365, note: "" },
