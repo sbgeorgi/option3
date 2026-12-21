@@ -189,16 +189,40 @@
     })).join("\r\n") + "\r\n";
   }
 
+  // Bf42a2b: .ics -> {stops:[{day, line, lat?, lon?}], startWd}. Day 1 = earliest event date; flights skipped. Pure: no DOM, no network.
+  var FLIGHT = /\bflights?\b|\b[A-Z]{3}\s*(?:→|->|–|—|-|to)\s*[A-Z]{3}\b|\b(?:[A-Z]{2}|[A-Z]\d|\d[A-Z])\s?\d{2,4}\b/;
+  function parseIcs(text) {
+    var evs = [], cur = null, t0 = null;
+    String(text || "").replace(/\r?\n[ \t]/g, "").split(/\r?\n/).forEach(function (l) {
+      if (/^BEGIN:VEVENT/i.test(l)) { cur = {}; return; }
+      if (/^END:VEVENT/i.test(l)) { if (cur) evs.push(cur); cur = null; return; }
+      var i = l.indexOf(":"); if (!cur || i < 1) return;
+      var k = l.slice(0, i).split(";")[0].toUpperCase();
+      if (/^(SUMMARY|LOCATION|GEO|DTSTART)$/.test(k)) cur[k] = l.slice(i + 1).replace(/\\([,;\\])/g, "$1").replace(/\\n/gi, " ").trim();
+    });
+    var stops = [];
+    evs.forEach(function (e) {
+      var m = /^(\d{4})(\d\d)(\d\d)/.exec(e.DTSTART || ""); if (!m || !(e.SUMMARY || e.LOCATION)) return;
+      if (FLIGHT.test(e.SUMMARY || "") || FLIGHT.test(e.LOCATION || "")) return;
+      var d = Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5, g = /^(-?\d+(?:\.\d+)?);(-?\d+(?:\.\d+)?)$/.exec(e.GEO || "");
+      if (t0 === null || d < t0) t0 = d;
+      stops.push({ d: d, line: g ? (e.SUMMARY || e.LOCATION) : (e.LOCATION || e.SUMMARY), lat: g ? +g[1] : undefined, lon: g ? +g[2] : undefined });
+    });
+    stops.forEach(function (s) { s.day = s.d - t0 + 1; delete s.d; });
+    stops.sort(function (a, b) { return a.day - b.day; });
+    return { stops: stops, startWd: t0 === null ? null : new Date(t0 * 864e5).getUTCDay() };
+  }
+
   // #text=<encoded places> prefills the box (the "Send places" browser add-on); a hash never reaches the server.
   function textFromHash(h) { return new URLSearchParams(String(h).replace(/^#/, "")).get("text") || ""; }
 
-  var api = { textFromHash: textFromHash, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
+  var api = { parseIcs: parseIcs, textFromHash: textFromHash, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
     queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, photonUrl: photonUrl, fromPhoton: fromPhoton, deckSummary: deckSummary, MAX_LINES: MAX_LINES };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  var found = [], map, layer, deck;
+  var found = [], map, layer, deck, preset = {}; // preset: line -> {latitude, longitude} from .ics GEO, skips the geocoder
   var SRC = "Source: NomadSwipe deck, hours as of ";
 
   // The snapshot is fetched once; a failure only turns the reality check off.
@@ -286,7 +310,7 @@
       if (cities) { var bc = await meteo(cities[0]).catch(function () { return null; }); if (bc) bias = { lat: bc.latitude.toFixed(2), lon: bc.longitude.toFixed(2) }; }
       for (var i = 0; i < lines.length; i++) {
         status.textContent = "Looking up " + (i + 1) + " of " + lines.length + ": " + lines[i];
-        var qs = queriesFor(lines[i]), hit = null, approx = false;
+        var qs = queriesFor(lines[i]), hit = preset[lines[i]] || null, approx = false;
         for (var k = 0; k < qs.length && !hit; k++) {
           if (k || i) await sleep(1000); // Photon asks for at most 1 request a second
           hit = await lookup(qs[k], bias); approx = k > 0;
@@ -355,6 +379,20 @@
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", function () {
       $("go").onclick = run;
+      $("ics").onchange = function () {
+        var f = this.files[0]; if (!f) return;
+        f.text().then(function (t) { // parsed in the browser, nothing is uploaded
+          var r = parseIcs(t), day = 0, out = []; preset = {};
+          r.stops.forEach(function (s) {
+            if (s.day !== day) { day = s.day; out.push("Day " + day); }
+            out.push("- " + s.line);
+            if (s.lat !== undefined) preset[s.line] = { latitude: s.lat, longitude: s.lon };
+          });
+          $("text").value = out.join("\n");
+          if (r.startWd !== null) $("start-day").value = r.startWd;
+          $("status").textContent = out.length ? r.stops.length + " events read from the file (flights skipped). Press Show on map." : "No events with a date and a place found in that file.";
+        });
+      };
       var pre = textFromHash(location.hash);
       if (pre) { $("text").value = pre.slice(0, 4000); run(); }
       draw();
