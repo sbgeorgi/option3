@@ -260,6 +260,8 @@
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", function () {
       $("go").onclick = run;
+      var pre = new URLSearchParams(location.hash.slice(1)).get("text"); // #text=... from the MCP map_places tool
+      if (pre) { $("text").value = pre; run(); }
       draw();
       $("kml").onclick = function () { download("itinerary.kml", "application/vnd.google-earth.kml+xml", buildKml(found)); };
       $("csv").onclick = function () { download("itinerary.csv", "text/csv", buildCsv(found)); };

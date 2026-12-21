@@ -3,7 +3,7 @@
   "info": {
     "title": "NomadSwipe MCP server",
     "version": "1.0.0",
-    "description": "Free, read-only MCP (Streamable HTTP, JSON-RPC 2.0) endpoint for NomadSwipe city place cards. POST only, no authentication, 30 requests a minute per IP. Tools: search_city_places, get_place. Docs: https://nomadswipe.com/mcp-docs.html"
+    "description": "Free, read-only MCP (Streamable HTTP, JSON-RPC 2.0) endpoint for NomadSwipe city place cards. POST only, no authentication, 30 requests a minute per IP. Tools: search_city_places, get_place, map_places. Docs: https://nomadswipe.com/mcp-docs.html"
   },
   "servers": [{ "url": "https://nomadswipe.com" }],
   "paths": {
@@ -11,7 +11,7 @@
       "post": {
         "operationId": "mcpJsonRpc",
         "summary": "Send one JSON-RPC 2.0 request (initialize, tools/list or tools/call)",
-        "description": "To search, send method tools/call with params.name search_city_places (arguments: city required, query optional, limit 1-20) or get_place (arguments: id required, an id from search_city_places).",
+        "description": "To search, send method tools/call with params.name search_city_places (arguments: city required, query optional, limit 1-20) or get_place (arguments: id required, an id from search_city_places) or map_places (arguments: places required, 1-25 strings of at most 120 characters; city optional; returns map_url and city_url).",
         "parameters": [
           { "name": "Accept", "in": "header", "required": true, "schema": { "type": "string", "example": "application/json, text/event-stream" } }
         ],
