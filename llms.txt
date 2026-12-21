@@ -10,8 +10,8 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Full text](https://nomadswipe.com/llms-full.txt): every sitemap page as Markdown in one file, plus the Google Play link.
 - [Home](https://nomadswipe.com/): what the app does on one screen, with a swipe demo you can try and the Google Play link
 - [MCP server](https://nomadswipe.com/mcp-docs.html): free read-only MCP endpoint at https://nomadswipe.com/mcp to search NomadSwipe city place cards from Claude, ChatGPT or Cursor
-- [MCP server card](https://nomadswipe.com/.well-known/mcp/server-card.json): machine-readable description of the MCP endpoint and its two tools
-- [MCP OpenAPI description](https://nomadswipe.com/mcp/openapi.json): OpenAPI 3.1 JSON for POST https://nomadswipe.com/mcp (search_city_places, get_place)
+- [MCP server card](https://nomadswipe.com/.well-known/mcp/server-card.json): machine-readable description of the MCP endpoint and its tools
+- [MCP OpenAPI description](https://nomadswipe.com/mcp/openapi.json): OpenAPI 3.1 JSON for POST https://nomadswipe.com/mcp (search_city_places, get_city_summary, get_place, map_places)
 - [Travel itinerary template](https://nomadswipe.com/itinerary-template.html): free printable day-by-day template with copy-as-text and a Markdown download, no sign-up
 - [Travel Planning Statistics 2026: 25 Sourced Figures](https://nomadswipe.com/data/travel-planning-statistics.html): 25 travel planning statistics from Google, Booking.com, Expedia, UN Tourism, Eurostat and more, each with its year and source link, plus our own app data.
 - [What Is Closed on Monday in Budapest? 6 of 11 Sights](https://nomadswipe.com/alternatives/what-is-closed-on-monday-in-budapest.html): What is closed on Monday in Budapest? 6 of 11 sights in the app's stored hours, checked against official sites on 10 Nov 2026. I built NomadSwipe.

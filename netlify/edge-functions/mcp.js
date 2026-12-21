@@ -6,7 +6,7 @@ const PLAY = "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeN
 const APPSTORE = "https://apps.apple.com/app/id6825559595?ct=mcp-mcp"; // ct form as in go.js: placement-slug
 const VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const MODERN = "2026-07-28", META = "io.modelcontextprotocol/"; // stateless revision; needed for server/discover + the Skills extension
-const INSTRUCTIONS = "Read-only search of NomadSwipe city place cards. Docs: https://nomadswipe.com/mcp-docs.html";
+const INSTRUCTIONS = "Read-only search of NomadSwipe city place cards, plus map_places to plot a list of places on a map. Docs: https://nomadswipe.com/mcp-docs.html";
 // Skills over MCP (extension io.modelcontextprotocol/skills): one skill, a single SKILL.md, digest computed on first use.
 const SKILL_NAME = "nomadswipe-trip-planning", SKILL_URI = `skill://${SKILL_NAME}/SKILL.md`;
 const SKILL_DESC = "Plan a city trip with NomadSwipe place cards: when to call search_city_places and get_place, how to link city decks, and where to get the app.";
@@ -57,6 +57,10 @@ const TOOLS = [
   { name: "get_place", title: "Get place card", description: "Get one NomadSwipe place card by id (an id returned by search_city_places), with Google Play and App Store links. Read-only.",
     annotations: { title: "Get place card", readOnlyHint: true },
     inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] } },
+  { name: "map_places", title: "Map a list of places", description: "Turn a list of place names into a nomadswipe.com map link that plots them (and the city page when NomadSwipe has one). Read-only.",
+    annotations: { title: "Map a list of places", readOnlyHint: true },
+    inputSchema: { type: "object", properties: { places: { type: "array", items: { type: "string", maxLength: 120 }, minItems: 1, maxItems: 25, description: "Place names, 1-25" },
+      city: { type: "string", description: "Optional city, e.g. Lisbon" } }, required: ["places"] } },
 ];
 
 // photo_url is omitted on purpose: card images are third-party scraped URLs, not NomadSwipe-owned public assets.
@@ -97,6 +101,24 @@ async function call(name, a) {
     if (!id) return text({ error: "id is required" }, true);
     const rows = await rpc("mcp_get_place", { p_id: id });
     return rows.length ? text(card(rows[0])) : text({ error: "place not found" }, true);
+  }
+  if (name === "map_places") {
+    const bad = (m) => text({ error: m }, true);
+    if (!Array.isArray(a.places)) return bad("places must be an array of strings");
+    const places = [];
+    for (const x of a.places) {
+      if (typeof x !== "string") return bad("places must be an array of strings");
+      const t = x.trim();
+      if (t.length > 120) return bad("each place must be at most 120 characters");
+      if (t) places.push(t);
+    }
+    if (places.length < 1 || places.length > 25) return bad("send 1 to 25 places");
+    if (a.city !== undefined && typeof a.city !== "string") return bad("city must be a string");
+    const city = (a.city || "").trim();
+    if (city.length > 80) return bad("city must be at most 80 characters");
+    const slug = city.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return text({ map_url: "https://nomadswipe.com/itinerary-to-map.html?utm_source=mcp#text=" + encodeURIComponent(places.concat(city || []).join("\n")),
+      city_url: DECKS.includes(slug) ? "https://nomadswipe.com/cities/" + slug + ".md" : null });
   }
   return null;
 }
