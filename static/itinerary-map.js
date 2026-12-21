@@ -319,12 +319,48 @@
     go.disabled = false;
   }
 
+  // Pins that already have coordinates (My Maps, Saved Places) are placed as they are: no lookup, no deck check.
+  function showPins(pins, from) {
+    var list = $("results");
+    found = pins;
+    list.innerHTML = "";
+    found.forEach(function (p) {
+      var li = document.createElement("li");
+      li.textContent = p.name + " → " + p.lat.toFixed(5) + ", " + p.lon.toFixed(5);
+      list.appendChild(li);
+    });
+    $("status").textContent = found.length + " pins from " + from + " placed with their own coordinates.";
+    $("fix").hidden = true;
+    if ($("deck-cards")) $("deck-cards").hidden = true;
+    $("exports").hidden = !found.length;
+    draw();
+  }
+
+  async function importFile(f) {
+    $("status").textContent = "Reading " + f.name + "...";
+    try {
+      var pins = await placesFromFile(f); // takeout-import.js; null for a file that is not KML, KMZ or Saved Places
+      if (pins) showPins(pins, f.name);
+      else $("status").textContent = "Pick a My Maps KML or KMZ export, or a Takeout Saved Places.json file.";
+    } catch (e) {
+      $("status").textContent = "Could not read " + f.name + ": " + e.message;
+    }
+  }
+
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", function () {
       $("go").onclick = run;
       draw();
       $("kml").onclick = function () { download("itinerary.kml", "application/vnd.google-earth.kml+xml", buildKml(found)); };
       $("csv").onclick = function () { download("itinerary.csv", "text/csv", buildCsv(found)); };
+      if ($("file")) { // full page only; the embed has no file input
+        $("file").onchange = function () { if (this.files[0]) importFile(this.files[0]); };
+        $("drop").ondragover = function (e) { e.preventDefault(); };
+        $("drop").ondrop = function (e) { e.preventDefault(); if (e.dataTransfer.files[0]) importFile(e.dataTransfer.files[0]); };
+        // Pins sent by import-google-maps-list.html through sessionStorage (same tab, same origin); read once.
+        var kept = sessionStorage.getItem("nsPins");
+        if (kept) { sessionStorage.removeItem("nsPins"); showPins(JSON.parse(kept), "the import page"); }
+      }
     });
   }
 })();

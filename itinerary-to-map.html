@@ -116,6 +116,7 @@
       <textarea id="text" rows="8" placeholder="Day 1&#10;- Sagrada Fam&iacute;lia&#10;- Park G&uuml;ell, Barcelona&#10;- Gothic Quarter"></textarea>
     </label>
     <p class="acts"><button type="button" class="btn sec" id="go">Show on map</button></p>
+    <p id="drop"><label for="file">Or import a My Maps KML or KMZ, or a Takeout Saved Places.json (drop it here or choose it). Pins keep their coordinates; nothing is looked up.</label> <input type="file" id="file" accept=".kml,.kmz,.json,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz,application/json"></p>
     <p id="status" role="status" aria-live="polite"></p>
     <div id="map" role="region" aria-label="Map of your places"></div>
     <ol id="results" aria-label="Lookup results"></ol>
@@ -165,6 +166,7 @@
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
 </div></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<script src="static/takeout-import.js" defer></script>
 <script src="static/itinerary-map.js" defer></script>
 
 <!-- ns-cta:start -->
