@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itinerary to Map (embed) | NomadSwipe</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://nomadswipe.com/itinerary-to-map.html">
+<base target="_top">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{--ink:#10222e;--paper:#fff;--tint:#F4F1EA;--serif:Georgia,serif}
+body{margin:0;display:flow-root;font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--tint)}
+.tool{margin:0!important}
+.pow{margin:0;padding:0 20px 14px;font-size:13px}.pow a{color:#00456B}
+.tool{margin-block:28px;padding:4px 20px 20px;border-radius:2px;background:var(--tint)}
+.tool h2{margin-block-start:16px}
+.trip{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-block:12px}
+.tool label{display:flex;flex-direction:column;gap:4px;font-size:16px;font-weight:600}
+.trip label{flex:1 1 140px}
+.tool input[type=date],.tool select{min-height:44px;padding:8px 10px;border:1px solid var(--ink);border-radius:2px;background:var(--paper);color:var(--ink);font:400 17px/1.3 var(--serif)}
+.tool input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tool .rm,.btn.sec{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:2px;background:var(--paper);color:var(--ink);font:600 16px/1.2 var(--serif);cursor:pointer}
+.tool .rm:hover,.btn.sec:hover{background:var(--ink);color:var(--paper)}
+#result{margin-top:14px;padding:14px 16px;border:2px solid var(--ink);border-radius:2px;background:var(--paper)}
+#result p{margin:6px 0}
+#result .err{padding:8px 12px;border-radius:2px;background:var(--ink);color:var(--paper);font-weight:600}
+#result .ok{font-weight:600}
+
+.tool textarea{box-sizing:border-box;width:100%;min-height:180px;padding:10px;border:1px solid var(--ink);border-radius:2px;background:var(--paper);color:var(--ink);font:400 17px/1.4 var(--serif);resize:vertical}
+.tool textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tool .acts{display:flex;flex-wrap:wrap;gap:12px;margin-block:12px}
+#map{height:min(420px,70vw);min-height:260px;margin-block:16px;border:2px solid var(--ink);border-radius:2px;background:var(--paper)}
+#results{padding-inline-start:20px}
+#results li{margin-block:4px;overflow-wrap:anywhere}
+#results .flag{display:block}
+#results .flag small{display:block;font-size:14px}
+.fix{margin-block:12px;padding:12px 16px;border:2px solid var(--ink);border-radius:2px;background:var(--paper)}
+.fix[hidden]{display:none}
+.fix img{display:block;height:56px;width:auto}
+.get-app{display:inline-block;margin-block:8px}
+.get-app img{display:block;height:56px;width:auto}
+</style>
+</head>
+<body>
+  <section class="tool" aria-labelledby="t-h">
+    <h2 id="t-h">Your itinerary</h2>
+    <div class="trip"><label for="start-day">Day 1 is a (optional, lets "Day 2" lines get a weekday)
+      <select id="start-day"><option value="">Not set</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select>
+    </label></div>
+    <label for="text">Paste your itinerary (up to 40 place lines are used)
+      <textarea id="text" rows="8" placeholder="Day 1&#10;- Sagrada Fam&iacute;lia&#10;- Park G&uuml;ell, Barcelona&#10;- Gothic Quarter"></textarea>
+    </label>
+    <p class="acts"><button type="button" class="btn sec" id="go">Show on map</button></p>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="map" role="region" aria-label="Map of your places"></div>
+    <ol id="results" aria-label="Lookup results"></ol>
+    <div class="fix" id="deck-cards" hidden></div>
+    <div class="fix" id="fix" hidden>
+      <p><strong>Fix this trip in the app.</strong> Swap the flagged stops in NomadSwipe: swipe real places in the city, save the ones you like and see the trip on one map.</p>
+      <a href="/go/play/inline/itinerary-to-map" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
+    </div>
+    <p class="acts" id="exports" hidden>
+      <button type="button" class="btn sec" id="kml">Download KML (Google My Maps)</button>
+      <button type="button" class="btn sec" id="csv">Download CSV</button>
+    </p>
+  </section>
+<p class="pow">Runs in your browser. <a href="/itinerary-to-map.html">Open the full itinerary-to-map checker</a> &middot; by NomadSwipe</p>
+<script>
+// B2983a5: ?preset= fills a sample in the shape the guide's app exports; nothing runs until "Show on map".
+(function () {
+  var P = {
+    wanderlog: "Day 1 Lisbon\nBel\u00e9m Tower\nJer\u00f3nimos Monastery\nLX Factory\nDay 2\nAlfama\nMiradouro da Senhora do Monte",
+    tripit: "Porto\nLivraria Lello\nRibeira\nCasa da M\u00fasica\nSerralves Museum",
+    mymaps: "Barcelona\n- Sagrada Fam\u00edlia\n- Park G\u00fcell\n- Casa Batll\u00f3\n- Gothic Quarter"
+  };
+  var k = new URLSearchParams(location.search).get("preset"), t = document.getElementById("text");
+  if (P[k] && t && !t.value) t.value = P[k];
+})();
+</script>
+<script>// tell the framing guide our height, so the tool never scrolls inside its frame
+if (parent !== window && window.ResizeObserver) new ResizeObserver(function () { parent.postMessage({ nsEmbedH: Math.ceil(document.body.getBoundingClientRect().height) }, location.origin); }).observe(document.body);</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<script src="/static/itinerary-map.js" defer></script>
+</body>
+</html>
