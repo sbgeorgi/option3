@@ -43,3 +43,22 @@ test("CSV quotes cells and neutralises formulas", () => {
   const csv = buildCsv([{ name: '=HYPERLINK("x")', lat: 1, lon: 2, note: "a,b" }]);
   assert.equal(csv, "name,latitude,longitude,note\r\n\"'=HYPERLINK(\"\"x\"\")\",1,2,\"a,b\"\r\n");
 });
+
+const { photonUrl, fromPhoton, deckSummary } = require("../static/itinerary-map.js");
+
+test("Photon URL carries the city bias; GeoJSON maps to the page's result shape", () => {
+  assert.equal(photonUrl("Sagrada Família", { lat: "41.39", lon: "2.16" }),
+    "https://photon.komoot.io/api/?limit=1&lang=en&q=Sagrada%20Fam%C3%ADlia&lat=41.39&lon=2.16");
+  assert.ok(!photonUrl("Lisbon").includes("&lat="));
+  const hit = fromPhoton({ features: [{ geometry: { coordinates: [2.1744, 41.4036] }, properties: { name: "Sagrada Família", city: "Barcelona", state: "Catalonia", country: "Spain" } }] });
+  assert.deepEqual(hit, { name: "Sagrada Família", latitude: 41.4036, longitude: 2.1744, admin1: "Barcelona", country: "Spain" });
+  assert.equal(fromPhoton({ features: [] }), null);
+  assert.equal(fromPhoton(null), null);
+});
+
+test("deck summary counts matches per city, most first, and drops misses", () => {
+  const L = { k: "Lisbon" }, P = { k: "Porto" }, N = { k: "New York City" };
+  assert.deepEqual(deckSummary([L, null, P, L, N, L]), [
+    { city: "Lisbon", slug: "lisbon", n: 3 }, { city: "Porto", slug: "porto", n: 1 }, { city: "New York City", slug: "new-york-city", n: 1 }]);
+  assert.deepEqual(deckSummary([null, null]), []);
+});
