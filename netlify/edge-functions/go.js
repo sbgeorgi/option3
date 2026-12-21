@@ -26,7 +26,7 @@ export default async (request, context) => {
     else if (kind === "app") {
       const dev = device(ua);
       if (dev === "ios") { loc = APPSTORE; what = "as-" + place; }  // iPhone readers never get a Play link, even on a bad path
-      else if (!ok) loc = PLAY("go", "unknown");
+      else if (!ok) loc = dev === "android" ? PLAY("go", "unknown") : "/get";  // Macintosh covers iPadOS Safari: /get checks maxTouchPoints and shows App Store, QR or Add to Dock
       else if (dev === "android") { loc = PLAY(place, slug); what = place; }
       else if (/CrOS/.test(ua)) { loc = PLAY("chromeos", slug); what = place; }  // Chromebooks run Play apps (B68c345)
       else { loc = `/get?s=${slug}`; what = "get-" + place; }
