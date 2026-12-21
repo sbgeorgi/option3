@@ -7,6 +7,7 @@ const PLAY_EARLY = "https://play.google.com/store/apps/details?id=com.gchertkov.
 // brandcheck.link('nomadswipe.com','x-y','top') and ('nomadswipe.com','unknown','go')
 const PLAY_TOP = "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=top&utm_campaign=x-y&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dtop%26utm_campaign%3Dx-y";
 const PLAY_UNKNOWN = "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=go&utm_campaign=unknown&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dgo%26utm_campaign%3Dunknown";
+const PLAY_INLINE = "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=inline&utm_campaign=x-y&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dinline%26utm_campaign%3Dx-y";
 const APPSTORE = "https://apps.apple.com/app/id6825559595";
 const NAV = { "sec-fetch-user": "?1", "sec-fetch-mode": "navigate" };
 const ANDROID = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36";
@@ -60,7 +61,7 @@ test("bad segments still redirect and never count", async () => {
     ["/go/play/EARLY/x-y", PLAY_UNKNOWN], ["/go/play/early/X_Y", PLAY_UNKNOWN], ["/go/play/early", PLAY_UNKNOWN], ["/go/play", PLAY_UNKNOWN],
     ["/go/play/early/x-y/extra", PLAY_UNKNOWN], ["/go/play/early/" + "a".repeat(81), PLAY_UNKNOWN], ["/go/play/a/x", PLAY_UNKNOWN],
     ["/go/app/e/x/y", PLAY_UNKNOWN], ["/go/app/early", PLAY_UNKNOWN],
-    ["/go/ios/bad_place/x", APPSTORE], ["/go/ios", APPSTORE],
+    ["/go/ios/bad_place/x", PLAY_UNKNOWN], ["/go/ios", PLAY_UNKNOWN],
     ["/go/other/early/x", "/"], ["/go/", "/"], ["/go", "/"],
   ];
   for (const [path, loc] of cases) {
@@ -130,7 +131,7 @@ test("android in-app browsers get an intent:// link with the https link as fallb
     assert.equal(sent.length <= 1, true);
   }
   assert.equal((await run("/go/play/early/x-y", { ua: ANDROID })).res.headers.get("location"), PLAY_EARLY);
-  assert.equal((await run("/go/play/early/x-y", { ua: IPHONE + " FBAN/FBIOS" })).res.headers.get("location"), PLAY_EARLY);
+  assert.equal((await run("/go/play/early/x-y", { ua: IPHONE + " FBAN/FBIOS" })).res.headers.get("location"), APPSTORE);
   assert.equal((await run("/go/app/top/x-y", { ua: WV })).res.headers.get("location").startsWith("intent://details?"), true);
   assert.equal((await run("/go/app/top/x-y", { ua: MAC })).res.headers.get("location"), "/get?s=x-y");
 });
@@ -139,6 +140,30 @@ test("chromebooks on /go/app get Play with utm_medium=chromeos, not the QR page"
   const CROS = "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 Chrome/124.0 Safari/537.36";
   const loc = (await run("/go/app/early/x-y", { ua: CROS })).res.headers.get("location");
   assert.ok(loc.startsWith("https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=chromeos&utm_campaign=x-y"));
+});
+
+test("/go/play and /go/ios are device-aware: 4 UA x route cases, desktop and tags unchanged (B09a022)", async () => {
+  const play = await run("/go/play/inline/x-y", { ua: IPHONE });
+  assert.equal(play.res.headers.get("location"), APPSTORE);
+  assert.deepEqual(play.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "as-inline", p_device: "ios" }]);
+  const ios = await run("/go/ios/inline/x-y", { ua: ANDROID });
+  assert.equal(ios.res.headers.get("location"), PLAY_INLINE);
+  assert.deepEqual(ios.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "inline", p_device: "android" }]);
+  const playA = await run("/go/play/inline/x-y", { ua: ANDROID });
+  assert.equal(playA.res.headers.get("location"), PLAY_INLINE);
+  assert.deepEqual(playA.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "inline", p_device: "android" }]);
+  const iosI = await run("/go/ios/inline/x-y", { ua: IPHONE });
+  assert.equal(iosI.res.headers.get("location"), APPSTORE);
+  assert.deepEqual(iosI.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "as-inline", p_device: "ios" }]);
+  // desktop keeps the old targets
+  assert.equal((await run("/go/play/inline/x-y", { ua: MAC })).res.headers.get("location"), PLAY_INLINE);
+  assert.equal((await run("/go/ios/inline/x-y", { ua: MAC })).res.headers.get("location"), APPSTORE);
+  // bad path: iPhone never gets Play, Android never gets the App Store
+  assert.equal((await run("/go/play", { ua: IPHONE })).res.headers.get("location"), APPSTORE);
+  assert.equal((await run("/go/ios", { ua: ANDROID })).res.headers.get("location"), PLAY_UNKNOWN);
+  // android in-app browser on /go/ios gets the intent link
+  const WV = "Mozilla/5.0 (Linux; Android 14; Pixel 8; wv) AppleWebKit/537.36 Version/4.0 Chrome/120 Mobile Safari/537.36";
+  assert.ok((await run("/go/ios/inline/x-y", { ua: WV })).res.headers.get("location").startsWith("intent://details?"));
 });
 
 test("config", () => { assert.deepEqual(config, { path: "/go/*", onError: "bypass" }); });
