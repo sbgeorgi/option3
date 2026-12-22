@@ -53,3 +53,10 @@
   for = "/.well-known/apple-app-site-association"
   [headers.values]
     Content-Type = "application/json"
+
+# Markdown twins of the top alternatives pages (Bb5a28f): readable text for AI fetchers, kept out of the search index
+[[headers]]
+  for = "/alternatives/*.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Robots-Tag = "noindex"
