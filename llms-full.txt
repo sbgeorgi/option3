@@ -5164,10 +5164,6 @@ Tripadvisor is several products in one app: reviews, hotel and tour booking (for
 
 Apps like Tripadvisor each replace one part of it: Wanderlog for an itinerary on a map, TripIt for bookings, Polarsteps for tracking a trip, and Stippl or Mindtrip for AI planning. NomadSwipe is an Android and iPhone app for picking real places by swiping.
 
-#### What do people use instead of Tripadvisor?
-
-Apps like Tripadvisor each replace one part of it: Wanderlog for an itinerary on a map, TripIt for bookings, Polarsteps for tracking a trip, and Stippl or Mindtrip for AI planning. NomadSwipe is an Android and iPhone app for picking real places by swiping.
-
 #### At a glance
 
 AppBest forWhat its own page saysSource
@@ -5182,7 +5178,11 @@ TripItBookings in one itineraryForward confirmation emails to plans@tripit.com a
 
 PolarstepsTracking and sharing a trip"Plan, track, relive"; the tracker works offline; Plus is 8.99 euros a month or 29.99 euros a year[polarsteps.com/plus](https://www.polarsteps.com/plus)
 
-StipplAI day-by-day itineraryCalls itself a
+StipplAI day-by-day itineraryCalls itself a free AI travel planner that builds a full day-by-day itinerary from a description of the trip[stippl.io](https://stippl.io/)
+
+MindtripAn AI assistant that plans and books"Your personal travel assistant"; it learns your style and helps you plan and book[mindtrip.ai](https://mindtrip.ai/)
+
+Tripadvisor's own Help Center and Trips pages returned a 403 error on this date. The Tripadvisor
 
 ## Apps Like Citymapper: 4 Alternatives Compared, Dec 2026
 
