@@ -65,7 +65,7 @@ html.ios #ios{order:-1}
     <a id="ios" href="https://apps.apple.com/app/id6825559595"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
   </div>
   <a class="btn btn-line" id="open" href="nomadswipe://">Already have the app? Open the trip</a>
-  <p class="note">On iPhone, come back to this page after installing and tap “Open the trip” so it lands in your Trips.</p>
+  <p class="note" id="note">On iPhone, come back to this page after installing and tap “Open the trip” so it lands in your Trips.</p>
   <button type="button" class="btn btn-line share-btn" id="share" data-copied="Link copied" data-share-text="Share this trip on NomadSwipe"><span>Share this trip</span></button><span class="sr-only" id="share-status" role="status" aria-live="polite"></span>
 </main>
 <script src="/static/consent.js"></script>
@@ -83,6 +83,8 @@ html.ios #ios{order:-1}
     $('kicker').textContent = 'Link not found';
     $('title').textContent = 'This trip link has expired';
     $('meta').textContent = 'Ask your friend to share it again, or start planning your own trip.';
+    $('lead').textContent = 'Get the app and plan your own trip.';
+    ['open', 'note', 'share'].forEach(function (id) { $(id).style.display = 'none'; });  // no trip behind this link
   }
   // A computer has no app to open (an iPad can report itself as a Mac, but has touch).
   if (!/Android|iPhone|iPad|iPod/.test(navigator.userAgent) && !(/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) $('open').style.display = 'none';

@@ -32,3 +32,10 @@ for (const [file, url, target] of [['t/index.html', '/t/abcdefgh12', 't/abcdefgh
     }
   });
 }
+for (const f of ['t/index.html', 'pt/t/index.html', 'es/t/index.html']) {
+  test(f + ' without a trip promises none', () => {
+    const e = run(f, '/t/x', UA.android);
+    for (const id of ['open', 'note', 'share']) assert.equal(e[id].style.display, 'none');
+    assert.ok(e.lead.textContent && !/waiting|estará|espera/.test(e.lead.textContent));
+  });
+}
