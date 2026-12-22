@@ -1088,4 +1088,11 @@
     <loc>https://nomadswipe.com/alternatives/tripstone-mappr-atlist-stippl-tested.html</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
+  <url>
+    <loc>https://nomadswipe.com/pt/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nomadswipe.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://nomadswipe.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nomadswipe.com/"/>
+  </url>
 </urlset>
