@@ -19,3 +19,4 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://nomadswipe.com/sitemap.xml
+Sitemap: https://nomadswipe.com/sitemap-images.xml
