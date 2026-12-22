@@ -40,6 +40,14 @@
   [headers.values]
     Access-Control-Allow-Origin = "*"
 
+# city holiday calendars (Bdbc7e4): calendar apps want text/calendar, and any site may link or fetch them
+[[headers]]
+  for = "/data/calendars/*.ics"
+  [headers.values]
+    Content-Type = "text/calendar; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+    Access-Control-Allow-Origin = "*"
+
 # app feature flags (Bf010a7): data only, fetched once at app launch
 [[headers]]
   for = "/config/app.json"

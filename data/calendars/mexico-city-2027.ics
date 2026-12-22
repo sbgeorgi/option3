@@ -1,0 +1,156 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//City holidays 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mexico City holidays and closures 2027 (NomadSwipe)
+X-WR-CALDESC:National public holidays in Mexico for Mexico City\, 25 Decemb
+ er 2026 to 31 December 2027. Source: Nager.Date (date.nager.at)\, national
+  holidays\, read 14 December 2026.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:mexico-city-2026-12-25-0@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Mexico City: Christmas Day
+DESCRIPTION:National public holiday in Mexico: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. In NomadSwipe's stored hour
+ s for Mexico City\, 1 of 164 places are listed as closed on Fridays (9 Dec
+ ember 2026). Plan Mexico City by swiping real places: https://nomadswipe.c
+ om/go/app/ics/mexico-city
+URL:https://nomadswipe.com/go/app/ics/mexico-city
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mexico-city-2027-01-01-1@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Mexico City: New Year's Day
+DESCRIPTION:National public holiday in Mexico: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. In NomadSwipe's stored hour
+ s for Mexico City\, 1 of 164 places are listed as closed on Fridays (9 Dec
+ ember 2026). Plan Mexico City by swiping real places: https://nomadswipe.c
+ om/go/app/ics/mexico-city
+URL:https://nomadswipe.com/go/app/ics/mexico-city
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mexico-city-2027-02-01-2@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Mexico City: Constitution Day
+DESCRIPTION:National public holiday in Mexico: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Mexico City by swiping
+  real places: https://nomadswipe.com/go/app/ics/mexico-city
+URL:https://nomadswipe.com/go/app/ics/mexico-city
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mexico-city-2027-03-15-3@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Mexico City: Benito Juárez's birthday
+DESCRIPTION:National public holiday in Mexico: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Mexico City by swiping
+  real places: https://nomadswipe.com/go/app/ics/mexico-city
+URL:https://nomadswipe.com/go/app/ics/mexico-city
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mexico-city-2027-03-25-4@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Mexico City: Maundy Thursday
+DESCRIPTION:National public holiday in Mexico: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Mexico City by swiping
+  real places: https://nomadswipe.com/go/app/ics/mexico-city
+URL:https://nomadswipe.com/go/app/ics/mexico-city
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mexico-city-2027-03-26-5@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Mexico City: Good Friday
+DESCRIPTION:National public holiday in Mexico: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Mexico City by swiping
+  real places: https://nomadswipe.com/go/app/ics/mexico-city
+URL:https://nomadswipe.com/go/app/ics/mexico-city
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mexico-city-2027-04-30-6@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Mexico City: Labour Day
+DESCRIPTION:National public holiday in Mexico: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Mexico City by swiping
+  real places: https://nomadswipe.com/go/app/ics/mexico-city
+URL:https://nomadswipe.com/go/app/ics/mexico-city
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mexico-city-2027-09-16-7@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:Mexico City: Independence Day
+DESCRIPTION:National public holiday in Mexico: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Mexico City by swiping
+  real places: https://nomadswipe.com/go/app/ics/mexico-city
+URL:https://nomadswipe.com/go/app/ics/mexico-city
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mexico-city-2027-11-15-8@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271115
+DTEND;VALUE=DATE:20271116
+SUMMARY:Mexico City: Revolution Day
+DESCRIPTION:National public holiday in Mexico: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Mexico City by swiping
+  real places: https://nomadswipe.com/go/app/ics/mexico-city
+URL:https://nomadswipe.com/go/app/ics/mexico-city
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mexico-city-2027-12-25-9@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Mexico City: Christmas Day
+DESCRIPTION:National public holiday in Mexico: banks\, offices and many sho
+ ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
+ )\, national holidays\, read 14 December 2026. Plan Mexico City by swiping
+  real places: https://nomadswipe.com/go/app/ics/mexico-city
+URL:https://nomadswipe.com/go/app/ics/mexico-city
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
