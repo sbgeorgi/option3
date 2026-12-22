@@ -170,6 +170,7 @@
 }
 </script>
 <meta name="theme-color" content="#00456B">
+<link rel="preload" as="image" fetchpriority="high" imagesrcset="/static/ns/home/photos/oceanario-600.webp 600w, /static/ns/home/photos/oceanario-1200.webp 1200w" imagesizes="(max-width:599px) 88vw, (min-width:900px) 360px, 46vw">
 <link rel="preload" as="font" type="font/woff2" href="/static/ns/fonts/inter-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/static/ns/fonts/newsreader-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/static/ns/fonts/fonts.css">
@@ -943,11 +944,11 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
   /* ---------- boot ---------- */
   async function boot() { await window.nsReady;
     try { await Promise.race([document.fonts.ready, sleep(1200)]); } catch (e) {}
-    var fill = FILL = setStage();
+    var fill = FILL = setStage(), photoShown, afterPhoto = new Promise(function (ok) { photoShown = ok; }); // the globe's drawing blocks a phone for seconds: the first card's photo goes first
     g = NSGlobe2($("globe"), {
       /* sea = 70% brand blue + 30% navy; land = app map land; coast/border = navy; halo = brand blue at alpha */
       colors: { sea: "#0072A6", land: "#F0EEE8", coast: "#001830", border: "rgba(0,24,48,.26)", graticule: "rgba(245,243,239,.12)", route: "#B82845", halo: "rgba(0,152,216,.34)" },
-      shade: .5, fill: fill, anchor: A, avoid: function () { return AV; }, center: { lat: 34, lon: -22 }
+      shade: .5, fill: fill, anchor: A, avoid: function () { return AV; }, center: { lat: 34, lon: -22 }, after: afterPhoto
     });
     window.NSG = g;
     var deckPlaces = ORDER.map(function (s) { return BY[s]; });
@@ -957,6 +958,8 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
       render: renderCard, onSave: onSave, onSkip: onSkip, app: ph, autoMs: 4300, autoPattern: "rrlr",
       onDrag: function (x) { root.style.setProperty("--drag", x.toFixed(3)); }
     });
+    var pic = [].slice.call($("stack").querySelectorAll("img.pic")).filter(function (i) { return i.src.indexOf(deckPlaces[0].photo600) > -1; })[0];
+    Promise.race([pic ? pic.decode().catch(function () {}) : 0, sleep(2500)]).then(function () { requestAnimationFrame(function () { setTimeout(photoShown, 0); }); });
     $("skip").addEventListener("click", function () { deck.swipe("left"); });
     $("save").addEventListener("click", function () { deck.swipe("right"); });
     g.onPin(function (i) { focusPin(i); });
@@ -968,6 +971,10 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     ph.addEventListener("change", function () { location.reload(); });
     var w0 = innerWidth, rt = 0; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (Math.abs(innerWidth - w0) > 40) location.reload(); }, 400); });
 
+    var touched = false; /* a visitor who grabs anything before the autoplay starts keeps control: autoplay never switches on later */
+    /* autoplay saves are not announced: screen readers hear the count and toast only for the visitor's own saves */
+    var quiet = function (on) { $("count").setAttribute("aria-live", on ? "off" : "polite"); if (on) $("toast").setAttribute("aria-live", "off"); else $("toast").removeAttribute("aria-live"); };
+    ["pointerdown", "keydown"].forEach(function (ev) { addEventListener(ev, function () { touched = true; deck.auto(false); quiet(false); }, { once: true, capture: true }); });
     await g.ready;
     if (STATE === "trip" || STATE === "pin") {
       mine = ["oceanario", "british-museum", "high-line"].map(function (s) { return BY[s]; });
@@ -983,12 +990,8 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
       var q = g.project(flying.lat, flying.lon), fl = makeFlier(flying, src, sr, { x: q.x, y: q.y }); fl.at(.42); src.remove(); body.classList.add("flying");
     } else {
       renderList(false);
-      g.autoRotate(3.5);
-      var touched = false; /* a visitor who grabs anything before the autoplay starts keeps control: autoplay never switches on later */
-      /* autoplay saves are not announced: screen readers hear the count and toast only for the visitor's own saves */
-      var quiet = function (on) { $("count").setAttribute("aria-live", on ? "off" : "polite"); if (on) $("toast").setAttribute("aria-live", "off"); else $("toast").removeAttribute("aria-live"); };
+      if (!touched) g.autoRotate(3.5);
       setTimeout(function () { if (!touched) { quiet(true); deck.auto(true); } }, 2800);
-      ["pointerdown", "keydown"].forEach(function (ev) { addEventListener(ev, function () { touched = true; deck.auto(false); quiet(false); }, { once: true, capture: true }); });
     }
   }
   renderList(false);

@@ -455,7 +455,7 @@
     var setupDone = false, readyRes, failRej;
     var readyP = new Promise(function (ok, bad) { readyRes = ok; failRej = bad; });
     resize();
-    loadLibs(base).then(function () {
+    Promise.resolve(opts.after).then(function () { return loadLibs(base); }).then(function () { // opts.after: a promise to wait for before any map work
       setup(); setupDone = true;
       // routes for pins added before the libs arrived
       pinsList.forEach(function (P, i) {
