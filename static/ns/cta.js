@@ -31,6 +31,8 @@
   // install-state memory: an Android reader who tapped Play in the last 14 d sees "Open NomadSwipe" on the header and mid-article asks (same /go/ link; Play shows Open once installed)
   var PM = "ns_play", played = function () { try { localStorage.setItem(PM, String(Date.now())); } catch (e) {} };
   try { var pt = +localStorage.getItem(PM) || 0; if (android && pt && Date.now() - pt < 12096e5) { de.classList.add("ns-played"); [].forEach.call(q('a.get[href^="/go/app/"],a.ns-mid__go'), function (a) { a.textContent = T("Open NomadSwipe"); }); } } catch (e) {}
+  // B140eb8 hop-loss: the sticky header pill is the one placement every Android phone sees on the first screen (6 of 9 taps); name the store on it so it reads as the Play install, not a generic ask. English pages only.
+  if (android && /Mobile/.test(ua) && !TR["Open NomadSwipe"] && !de.classList.contains("ns-played")) [].forEach.call(q('header.top a.get[href^="/go/app/"]'), function (a) { a.textContent = "Get it on Google Play"; });
   d.addEventListener("click", function (e) {
     var cp = e.target.closest && e.target.closest("[data-copy]");
     if (cp) {
