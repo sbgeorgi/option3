@@ -47,6 +47,15 @@ test("counts only with sec-fetch-user ?1", async () => {
   assert.equal((await run("/go/play/early/x-y", { ua: "short" })).sent.length, 0);
 });
 
+test("Safari and every iOS browser count on navigate + dest=document without sec-fetch-user (B45e8a6)", async () => {
+  const SAFARI = { "sec-fetch-mode": "navigate", "sec-fetch-dest": "document" };
+  assert.equal((await run("/go/ios/early/x-y", { ua: IPHONE, headers: SAFARI })).sent.length, 1);
+  assert.equal((await run("/go/app/early/x-y", { ua: MAC, headers: SAFARI })).sent.length, 1);
+  assert.equal((await run("/go/play/early/x-y", { ua: ANDROID, headers: SAFARI })).sent.length, 0);  // Chromium sends sec-fetch-user, so its absence is not a tap
+  for (const headers of [{ "sec-fetch-mode": "navigate" }, { ...SAFARI, "sec-fetch-dest": "iframe" }, { ...SAFARI, "sec-fetch-mode": "no-cors" }, { ...SAFARI, purpose: "prefetch" }, { ...SAFARI, dnt: "1" }])
+    assert.equal((await run("/go/ios/early/x-y", { ua: IPHONE, headers })).sent.length, 0, JSON.stringify(headers));
+});
+
 test("GPC and DNT are not counted", async () => {
   for (const h of [{ "sec-gpc": "1" }, { dnt: "1" }]) {
     const { res, sent } = await run("/go/play/early/x-y", { headers: { ...NAV, ...h } });

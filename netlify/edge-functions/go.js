@@ -37,7 +37,10 @@ export default async (request, context) => {
       if (device(ua) === "android") { loc = ok ? PLAY(place, slug) : PLAY("go", "unknown"); what = ok ? place : null; }  // Android readers on an App Store link get Play (B09a022)
     }
     else loc = "/";
-    const real = request.method === "GET" && h.get("sec-fetch-user") === "?1" && h.get("sec-fetch-mode") === "navigate"
+    // WebKit sends no Sec-Fetch-User (WebKit bug 247697): every iOS browser and Mac Safari use navigate + dest=document instead (B45e8a6)
+    const webkit = /AppleWebKit/.test(ua) && (/iPhone|iPad|iPod/.test(ua) || !/Chrome|Chromium|CriOS|Edg|OPR|Firefox/.test(ua));
+    const user = h.get("sec-fetch-user") === "?1" || (webkit && !h.has("sec-fetch-user") && h.get("sec-fetch-dest") === "document");
+    const real = request.method === "GET" && user && h.get("sec-fetch-mode") === "navigate"
       && !prefetched(h) && isHuman(ua) && !optedOut(h);
     if (ok && what && real) job = later(context, count(slug, what, device(ua)));
     if (loc.startsWith("https://play.google.com/") && device(ua) === "android" && IN_APP.test(ua)) loc = INTENT(loc);
