@@ -340,7 +340,7 @@
 <section class="ns-claim" aria-label="Claim this place" style="max-width:640px;margin:0 auto 32px;padding:0 16px;font-family:Inter,system-ui,sans-serif">
   <details>
     <summary><strong>Claim this place</strong> &mdash; is one of the places above yours?</summary>
-    <p>Free, no card. Tell us which place is yours and where its card should link, and we will check it by email before changing anything.</p>
+    <p>Free, no card. Tell us which place is yours and confirm or correct its hours and website. We check it by email, then mark the card &ldquo;Confirmed by owner&rdquo; and link your site.</p>
     <form name="claim-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks-claim-place.html">
       <input type="hidden" name="form-name" value="claim-place">
       <input type="hidden" name="google_email" value="">
@@ -349,7 +349,10 @@
       <p><label>City<br><input name="city" required value="Buenos Aires"></label></p>
       <p><label>Business email<br><input type="email" name="business_email" required autocomplete="email"></label></p>
       <p><label>Your role<br><select name="role"><option value="owner">Owner</option><option value="manager">Manager</option><option value="marketing">Marketing</option><option value="other">Other</option></select></label></p>
-      <p><label>Link for the card (your site, or a Get-the-app link)<br><input type="url" name="card_link" required placeholder="https://"></label></p>
+      <p><label>Website (the city page will link it)<br><input type="url" name="card_link" placeholder="https://"></label></p>
+      <p><label>Opening hours, as they should read<br><input name="hours" maxlength="160" placeholder="Mon-Fri 8:00-17:00"></label></p>
+      <p><label><input type="checkbox" name="permanently_closed" value="yes"> This place has closed permanently</label></p>
+      <p><label><input type="checkbox" name="owner_confirms" value="yes" required> I speak for this place and these details are correct</label></p>
       <p><button type="submit">Send claim</button></p>
     </form>
   </details>

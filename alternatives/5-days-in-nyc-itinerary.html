@@ -256,14 +256,7 @@
   <p>Adding the four standard adult prices I could read (the Statue of Liberty ferry ticket $26.00, MoMA $30, the Natural History Museum $37 and the Met $30) gives $123, before the 9/11 Museum, whose price is not included, and before any extras. The Natural History Museum lists lower New York State pricing and the Met lists pay-what-you-wish for residents with ID, per their pages. Statue City Cruises says Crown tickets sell out 90 days ahead.</p>
   <p class="meta">This week is a holiday week: the AMNH page says streets around the museum are closed on Wednesday 25 November for the parade balloon inflation, so check a museum&rsquo;s alerts before you go.</p>
 
-  
-<!-- ns-cta:start -->
-<aside class="ns-mid" data-ask="mid" aria-label="Get NomadSwipe">
-  <p class="ns-mid__say">Build this trip your way: swipe real places and keep the ones you like.</p>
-  <a class="ns-mid__go" href="/go/app/mid/5-days-in-nyc-itinerary" rel="nofollow">Get the app</a>
-</aside>
-<!-- ns-cta:end -->
-<h2>Transit fare and what moving around costs</h2>
+  <h2>Transit fare and what moving around costs</h2>
   <ul class="tips">
     <li><strong>Subway and local bus:</strong> $3 for most riders, per the <a href="https://www.mta.info/fares-tolls" rel="noopener">MTA fares page</a> read on 25 November 2026. Express buses are $7.25.</li>
     <li><strong>Weekly cap:</strong> the <a href="https://omny.info/fares" rel="noopener">OMNY fares page</a> says that once you have paid $35 on subways and local buses within seven days, you ride free for the rest of that period, and your first tap starts the period.</li>
@@ -272,7 +265,14 @@
   </ul>
 
 <section class="ns-sp" data-ns-swipe hidden aria-label="Swipe preview"></section>
-  <h2>How to use NomadSwipe for the open evenings</h2>
+  
+<!-- ns-cta:start -->
+<aside class="ns-mid" data-ask="mid" aria-label="Get NomadSwipe">
+  <p class="ns-mid__say">Build this trip your way: swipe real places and keep the ones you like.</p>
+  <a class="ns-mid__go" href="/go/app/mid/5-days-in-nyc-itinerary" rel="nofollow">Get the app</a>
+</aside>
+<!-- ns-cta:end -->
+<h2>How to use NomadSwipe for the open evenings</h2>
   <p>NomadSwipe (Android and iPhone) is our app, and this is the part of a five-day plan I use it for: the evenings that the sights above leave open. The sights on this page come from the official pages above, not the app. NomadSwipe is for choosing the places you will want after dark.</p>
   <ol class="stops">
     <li><strong>Open the New York City deck and swipe.</strong> Swipe right to save a real place and left to skip it. Cards show category, rating, distance and opening status.</li>
@@ -344,7 +344,7 @@
 <section class="ns-claim" aria-label="Claim this place" style="max-width:640px;margin:0 auto 32px;padding:0 16px;font-family:Inter,system-ui,sans-serif">
   <details>
     <summary><strong>Claim this place</strong> &mdash; is one of the places above yours?</summary>
-    <p>Free, no card. Tell us which place is yours and where its card should link, and we will check it by email before changing anything.</p>
+    <p>Free, no card. Tell us which place is yours and confirm or correct its hours and website. We check it by email, then mark the card &ldquo;Confirmed by owner&rdquo; and link your site.</p>
     <form name="claim-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks-claim-place.html">
       <input type="hidden" name="form-name" value="claim-place">
       <input type="hidden" name="google_email" value="">
@@ -353,7 +353,10 @@
       <p><label>City<br><input name="city" required value="New York City"></label></p>
       <p><label>Business email<br><input type="email" name="business_email" required autocomplete="email"></label></p>
       <p><label>Your role<br><select name="role"><option value="owner">Owner</option><option value="manager">Manager</option><option value="marketing">Marketing</option><option value="other">Other</option></select></label></p>
-      <p><label>Link for the card (your site, or a Get-the-app link)<br><input type="url" name="card_link" required placeholder="https://"></label></p>
+      <p><label>Website (the city page will link it)<br><input type="url" name="card_link" placeholder="https://"></label></p>
+      <p><label>Opening hours, as they should read<br><input name="hours" maxlength="160" placeholder="Mon-Fri 8:00-17:00"></label></p>
+      <p><label><input type="checkbox" name="permanently_closed" value="yes"> This place has closed permanently</label></p>
+      <p><label><input type="checkbox" name="owner_confirms" value="yes" required> I speak for this place and these details are correct</label></p>
       <p><button type="submit">Send claim</button></p>
     </form>
   </details>
