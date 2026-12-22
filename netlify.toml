@@ -32,6 +32,7 @@
   for = "/embed/*"
   [headers.values]
     Content-Security-Policy = "frame-ancestors *"
+    X-Robots-Tag = "noindex"
 
 # open dataset: readable from any origin (no auth)
 [[headers]]

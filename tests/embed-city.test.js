@@ -1,0 +1,33 @@
+// Run: node --test tests/embed-city.test.js
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { findCity, cardHtml } = require("../embed/city.js");
+const r = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+const cities = JSON.parse(r("data/host-card-places.json")).cities;
+
+test("card renders 5 places, a tagged Play link and the credit for 3 cities", () => {
+  for (const slug of ["lisbon", "new-york-city", "mexico-city"]) {
+    const name = findCity(cities, slug);
+    assert.ok(name, slug);
+    const h = cardHtml(slug, name, cities[name]);
+    assert.equal((h.match(/<li>/g) || []).length, 5, slug);
+    assert.ok(h.includes("<h1>Top 5 places in " + name), slug);
+    assert.ok(h.includes("id=com.gchertkov.SwipeNomad&amp;utm_source=embed&amp;utm_medium=referral&amp;utm_content=embed-" + slug), slug);
+    assert.ok(h.includes(">Get the app</a>") && h.includes('href="https://nomadswipe.com/?utm_source=embed'), slug);
+  }
+});
+
+test("place names are escaped; unknown city gets the plain message", () => {
+  assert.ok(cardHtml("x", "X", ["<b>&", "2", "3", "4", "5", "6"]).includes("&lt;b&gt;&amp;"));
+  const h = cardHtml("zzz", findCity(cities, "zzz"), []);
+  assert.ok(h.includes("not in the card list") && !h.includes("<li>"));
+});
+
+test("embed pages are noindex, framing allowed, docs snippet points at the card", () => {
+  for (const f of ["embed/city.html", "embed/index.html", "embed/test.html"]) assert.match(r(f), /<meta name="robots" content="noindex/);
+  assert.match(r("embed/index.html"), /src="https:\/\/nomadswipe\.com\/embed\/city\.html\?city=lisbon"/);
+  assert.match(r("netlify.toml"), /for = "\/embed\/\*"[\s\S]*frame-ancestors \*[\s\S]*X-Robots-Tag = "noindex"/);
+  assert.ok(!r("sitemap.xml").includes("/embed/"));
+});
