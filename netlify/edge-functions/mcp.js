@@ -8,13 +8,13 @@ const LIMIT = 30, WINDOW = 60000, hits = new Map(); // shortcut: per-isolate cou
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "content-type, accept, mcp-protocol-version, mcp-session-id", "Access-Control-Max-Age": "86400" };
 const TOOLS = [
-  { name: "search_city_places", description: "Search NomadSwipe city decks for places (restaurants, sights, bars) in a city. Read-only.",
-    annotations: { readOnlyHint: true },
+  { name: "search_city_places", title: "Search city places", description: "Search NomadSwipe city decks for places (restaurants, sights, bars) in a city. Read-only.",
+    annotations: { title: "Search city places", readOnlyHint: true },
     inputSchema: { type: "object", properties: { city: { type: "string", description: "City name, e.g. Lisbon" },
       query: { type: "string", description: "Optional text to match in name, category or description" },
       limit: { type: "integer", minimum: 1, maximum: 20, description: "Max results, default 10" } }, required: ["city"] } },
-  { name: "get_place", description: "Get one NomadSwipe place card by id (an id returned by search_city_places). Read-only.",
-    annotations: { readOnlyHint: true },
+  { name: "get_place", title: "Get place card", description: "Get one NomadSwipe place card by id (an id returned by search_city_places). Read-only.",
+    annotations: { title: "Get place card", readOnlyHint: true },
     inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] } },
 ];
 
