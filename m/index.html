@@ -84,13 +84,19 @@ html.ios #ios{order:-1}
   var ua = navigator.userAgent;
   if (/iPhone|iPad|iPod/.test(ua)) document.documentElement.classList.add('ios');
   if (!/Android|iPhone|iPad|iPod|Mobile/.test(ua)) $('desk').hidden = false;
+  // A computer has no app to open (an iPad can report itself as a Mac, but has touch).
+  if (!/Android|iPhone|iPad|iPod/.test(ua) && !(/Mac/.test(ua) && navigator.maxTouchPoints > 1)) $('open').style.display = 'none';
   if (!m) {
     $('kicker').textContent = 'Link not found';
     $('title').textContent = 'This match link is not valid';
     $('meta').textContent = 'Ask your friend to send it again, or start swiping a city on your own.';
     return;
   }
-  $('open').href = 'nomadswipe://m/' + m[1].toLowerCase();
+  var path = 'm/' + m[1].toLowerCase();
+  // Android: one link opens the app, or the Play link (with its referrer) when the app is missing.
+  $('open').href = /Android/.test(ua)
+    ? 'intent://' + path + '#Intent;scheme=nomadswipe;package=com.gchertkov.SwipeNomad;S.browser_fallback_url=' + encodeURIComponent($('play').href) + ';end'
+    : 'nomadswipe://' + path;
 })();
 </script>
 

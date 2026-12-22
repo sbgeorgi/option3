@@ -1,0 +1,34 @@
+// The shared trip and match pages: "Open" is hidden on computers, an intent link with a Play fallback on Android, the app scheme on iPhone.
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), vm = require('vm');
+const UA = {
+  desktop: ['Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130', 0],
+  android: ['Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/130 Mobile', 5],
+  iphone: ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)', 5],
+  ipad: ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5],
+};
+function run(file, url, [userAgent, maxTouchPoints]) {
+  const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+  const src = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]).find(x => x.includes("$('open').href"));
+  const els = {};
+  const el = id => els[id] || (els[id] = { style: {}, dataset: {}, classList: { add() {} }, hidden: true, addEventListener() {}, appendChild() {},
+    href: id === 'play' ? html.match(/id="play"[^>]*href="([^"]+)"/)[1].replace(/&amp;/g, '&') : '' });
+  const navigator = { userAgent, maxTouchPoints, language: 'en' };
+  const never = { then() { return never; }, catch() { return never; } };
+  const document = { getElementById: el, documentElement: el('root'), querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, createElement: () => el('new') };
+  vm.runInNewContext(src, { document, navigator, location: { pathname: url, search: '', href: 'https://nomadswipe.com' + url }, fetch: () => never, window: {}, encodeURIComponent, URLSearchParams });
+  return els;
+}
+for (const [file, url, target] of [['t/index.html', '/t/abcdefgh12', 't/abcdefgh12'], ['pt/t/index.html', '/t/abcdefgh12', 't/abcdefgh12'], ['es/t/index.html', '/t/abcdefgh12', 't/abcdefgh12'], ['m/index.html', '/m/ABCDEF0123', 'm/abcdef0123']]) {
+  test(file, () => {
+    assert.equal(run(file, url, UA.desktop).open.style.display, 'none');
+    const a = run(file, url, UA.android);
+    assert.notEqual(a.open.style.display, 'none');
+    assert.ok(a.open.href.startsWith('intent://' + target + '#Intent;scheme=nomadswipe;package=com.gchertkov.SwipeNomad;'), a.open.href);
+    assert.equal(decodeURIComponent(a.open.href.match(/browser_fallback_url=([^;]+);end$/)[1]), a.play.href);
+    for (const k of ['iphone', 'ipad']) {
+      const i = run(file, url, UA[k]);
+      assert.notEqual(i.open.style.display, 'none');
+      assert.equal(i.open.href, 'nomadswipe://' + target);
+    }
+  });
+}

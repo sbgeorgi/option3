@@ -84,10 +84,16 @@ html.ios #ios{order:-1}
     $('title').textContent = 'This trip link has expired';
     $('meta').textContent = 'Ask your friend to share it again, or start planning your own trip.';
   }
+  // A computer has no app to open (an iPad can report itself as a Mac, but has touch).
+  if (!/Android|iPhone|iPad|iPod/.test(navigator.userAgent) && !(/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) $('open').style.display = 'none';
   if (!token) return notFound();
   // Play hands the referrer to the app on first launch, so the trip survives the install.
   $('play').href += '&referrer=' + encodeURIComponent('nsshare=' + token);
-  $('open').href = 'nomadswipe://t/' + token;
+  var path = 't/' + token;
+  // Android: one link opens the app, or the Play link (with its referrer) when the app is missing.
+  $('open').href = /Android/.test(navigator.userAgent)
+    ? 'intent://' + path + '#Intent;scheme=nomadswipe;package=com.gchertkov.SwipeNomad;S.browser_fallback_url=' + encodeURIComponent($('play').href) + ';end'
+    : 'nomadswipe://' + path;
   fetch(SUPABASE_URL + '/rest/v1/rpc/get_trip_share_preview', {
     method: 'POST',
     headers: { apikey: ANON_KEY, Authorization: 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
