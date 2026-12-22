@@ -1,4 +1,4 @@
-/* Makes [data-ns-demo] a live deck of seven places then a Play card (deck.js, no loop). Card and button look live in cta.css; this file adds the swipe stamps and behaviour. Place facts match index.html PLACES. */
+/* Makes [data-ns-demo] a live deck of seven places then a store card (iPhone: App Store, Android: Play, computer: QR code and both) (deck.js, no loop). Card and button look live in cta.css; this file adds the swipe stamps and behaviour. Place facts match index.html PLACES. */
 (function () {
   "use strict";
   var T = (window.NS && window.NS.t) || function (s) { return s; }; // page language, from cta.js
@@ -23,15 +23,21 @@
     ".ns-demo__card[data-out=left]::after,.ns-demo__stage[data-drag=left] [data-depth='0']::after{content:'" + T("Skipped") + "';left:auto;right:4.6cqw;background:rgb(24 20 16/.78)}" +
     ".ns-demo__card[data-out]::after,.ns-demo__stage[data-drag=left] [data-depth='0']::after,.ns-demo__stage[data-drag=right] [data-depth='0']::after{opacity:1}" +
     ".ns-demo__end{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:8cqw;background:var(--i,#20201E);text-align:center}" +
-    ".ns-demo__end::before{display:none}.ns-demo__end p{margin:0;font:500 clamp(17px,8cqw,24px)/1.2 var(--cd,Georgia,serif)}.ns-demo__end img{width:188px;height:56px;object-fit:contain;pointer-events:auto}" +
+    ".ns-demo__end::before{display:none}.ns-demo__end p{margin:0;font:500 clamp(17px,8cqw,24px)/1.2 var(--cd,Georgia,serif)}.ns-demo__end img{display:block;width:188px;height:56px;object-fit:contain;pointer-events:auto}" +
+    ".ns-demo__end img.ns-demo__qr{width:min(96px,34cqw);height:auto;padding:6px;border-radius:8px;background:#fff}.ns-demo__two{display:flex;gap:8px;justify-content:center}.ns-demo__two img{width:auto;max-width:100%;height:36px}" +
     "@media (prefers-reduced-motion:reduce){.ns-demo .ns-demo__stage>.ns-demo__card{transition:none}}";
 
   function ev(n, p) { if (window.NS && window.NS.ev) window.NS.ev(n, p); }
-  function card(p, href) {
+  function card(p, href, slug) {
     var f = document.createElement("figure"); f.className = "ns-demo__card";
     if (p.end) {
       f.className += " ns-demo__end";
-      f.innerHTML = '<p>' + T("Keep swiping in the app. Every save lands on your map.") + '</p><a href="' + href + '" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="' + T("Get NomadSwipe on Google Play") + '"></a>';
+      var c = document.documentElement.classList, ios = c.contains("ns-ios"), pc = !ios && !c.contains("ns-android"), qs = slug !== "page" && /^[a-z0-9-]{1,80}$/.test(slug),
+        play = '<a href="' + href + '" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="' + T("Get NomadSwipe on Google Play") + '"></a>',
+        as = '<a href="/go/ios/demo/' + slug + '" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="' + T("Download NomadSwipe on the App Store") + '"></a>';
+      f.innerHTML = '<p>' + T("Keep swiping in the app. Every save lands on your map.") + '</p>' + (pc
+        ? '<img class="ns-demo__qr" src="/static/ns/' + (qs ? "qr/" + slug : "qr-go-app") + '.svg" width="96" height="96" alt="' + T("QR code that opens NomadSwipe in Google Play on your phone") + '"><div class="ns-demo__two">' + play + as + '</div>'
+        : ios ? as : play);
       return f;
     }
     f.innerHTML = '<img src="/static/ns/photos/' + p.slug + '-600.webp" alt="' + p.title + T(" in ") + p.city + '" decoding="async"><span class="ns-demo__cat">' + p.cat +
@@ -46,12 +52,13 @@
     root.dataset.nsLive = "1";
     var d, keeps = 0, swiped = 0, over = 0, started = 0, hero = ask && ask.querySelector(".ns-ask__play"),
       me = document.querySelector("script[data-slug]"),
-      href = hero ? hero.getAttribute("href") : "/go/play/demo/" + ((me && me.getAttribute("data-slug")) || "page");
+      slug = (me && me.getAttribute("data-slug")) || "page", heroHref = hero ? hero.getAttribute("href") : "",
+      href = heroHref && !/^\/go\/ios\//.test(heroHref) ? heroHref : "/go/play/demo/" + slug;
     function mine(dir) { if (d.interacted() && !swiped) { swiped = 1; ev("demo_swipe", { dir: dir }); } }
     try {
       d = window.NSDeck(stage, P, {
         visible: 2, autoMs: 2200, autoPattern: "rlr", loop: false,
-        render: function (p, i) { if (i === 0 && first) { var f = first; first = null; return f; } return card(p, href); },
+        render: function (p, i) { if (i === 0 && first) { var f = first; first = null; return f; } return card(p, href, slug); },
         onTop: function (p) { if (p === END && d) { over = 1; ctl.hidden = true; d.pause(); d.auto(false); ev("demo_end", { auto: d.interacted() ? 0 : 1 }); } },
         onSave: function () {
           mine("keep");
