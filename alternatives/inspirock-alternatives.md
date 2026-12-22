@@ -144,7 +144,7 @@ Yes. Wanderlog, Layla, Stippl and Tripomatic all have Google Play listings, and 
 
 Is NomadSwipe an Inspirock alternative?
 
-Only for one job. NomadSwipe is an app for Android and iPhone where you swipe real places in a city, save the ones you like, see them on a map and build a trip or day plan. It does not generate an itinerary from a form and it does not book anything.
+Only for one job. NomadSwipe is an app for Android and iPhone where you swipe real places in a city, save the ones you like, see them on a map and build a trip. It does not generate an itinerary from a form and it does not book anything.
 
 Is NomadSwipe on iPhone?
 
@@ -174,7 +174,7 @@ On 13 November 2026 I read the U.S. English Google Play listings of Layla, Stipp
 
 - Searches for inspirock: [Google Play](https://play.google.com/store/search?q=inspirock&c=apps&hl=en&gl=US) and [Apple's U.S. store search service](https://itunes.apple.com/search?term=inspirock&entity=software&country=us); plus a request to http://inspirock.com/ (13 November 2026)
 
-See also: What happened to Inspirock · [Layla alternatives](https://nomadswipe.com/alternatives/layla-alternatives.html) · [Stippl alternatives](https://nomadswipe.com/alternatives/stippl-alternatives.html) · [Wanderlog alternatives](https://nomadswipe.com/alternatives/wanderlog-alternatives.html) · [Mindtrip alternatives](https://nomadswipe.com/alternatives/mindtrip-alternatives.html) · [Trip planner apps compared](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/)
+See also: [A travel app that plans the trip for you](https://nomadswipe.com/alternatives/travel-app-that-plans-your-trip.html) · What happened to Inspirock · [Layla alternatives](https://nomadswipe.com/alternatives/layla-alternatives.html) · [Stippl alternatives](https://nomadswipe.com/alternatives/stippl-alternatives.html) · [Wanderlog alternatives](https://nomadswipe.com/alternatives/wanderlog-alternatives.html) · [Mindtrip alternatives](https://nomadswipe.com/alternatives/mindtrip-alternatives.html) · [Trip planner apps compared](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/)
 
 Related guide: [trip planner with kids](https://nomadswipe.com/alternatives/trip-planner-with-kids.html).
 

@@ -10,7 +10,15 @@ For Tripadvisor-style reviews, people use Google Maps reviews, Yelp, Foursquare,
 
 Stippl and Mindtrip add AI planning. Tripadvisor itself is listed on Google Play with 100M+ downloads.
 
-Tripadvisor is several products in one app: reviews, hotel and tour booking (for tours only, see [apps like Viator](https://nomadswipe.com/alternatives/apps-like-viator.html), or [Viator or GetYourGuide side by side](https://nomadswipe.com/alternatives/which-is-better-viator-or-get-your-guide.html)), and a trip planner. Its Google Play description lists reviews, booking and an itinerary planner with an AI trip builder, so people who want only one of those jobs often look for something narrower; if the planner is the part you want, see [free itinerary planner apps](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html). This page compares six apps using each one's own public page, all read on 12 November 2026. For tickets, see [Headout and other ticket apps](https://nomadswipe.com/alternatives/headout-alternatives.html). See also: [vacation rental apps like Vrbo](https://nomadswipe.com/alternatives/vrbo-alternatives.html) if you want a whole home instead of a hotel.
+Tripadvisor is several products in one app: reviews, hotel and tour booking (for tours only, see [apps like Viator](https://nomadswipe.com/alternatives/apps-like-viator.html), or [Viator or GetYourGuide side by side](https://nomadswipe.com/alternatives/which-is-better-viator-or-get-your-guide.html)), and a trip planner. Its Google Play description lists reviews, booking and an itinerary planner with an AI trip builder, so people who want only one of those jobs often look for something narrower; if the planner is the part you want, see [free itinerary planner apps](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html). This page compares six apps using each one's own public page, all read on 12 November 2026. For tickets, see [Headout and other ticket apps](https://nomadswipe.com/alternatives/headout-alternatives.html), or [Headout vs Klook compared side by side](https://nomadswipe.com/alternatives/headout-vs-klook.html). See also: [vacation rental apps like Vrbo](https://nomadswipe.com/alternatives/vrbo-alternatives.html) if you want a whole home instead of a hotel.
+
+#### What do people use instead of Tripadvisor?
+
+Apps like Tripadvisor each replace one part of it: Wanderlog for an itinerary on a map, TripIt for bookings, Polarsteps for tracking a trip, and Stippl or Mindtrip for AI planning. NomadSwipe is an Android and iPhone app for picking real places by swiping.
+
+#### What do people use instead of Tripadvisor?
+
+Apps like Tripadvisor each replace one part of it: Wanderlog for an itinerary on a map, TripIt for bookings, Polarsteps for tracking a trip, and Stippl or Mindtrip for AI planning. NomadSwipe is an Android and iPhone app for picking real places by swiping.
 
 #### At a glance
 
@@ -60,7 +68,7 @@ Wanderlog's homepage headline is "One app for all your travel planning needs", a
 
 ##### Best for: bookings in one itinerary
 
-TripIt does not recommend places. Its homepage says you forward confirmation emails to plans@tripit.com and it creates an itinerary, no matter where you booked. Its pricing page shows a free version and TripIt Pro at $49 per year, and says you can access your itinerary offline. Pick it if your pain is scattered flight and hotel emails rather than choosing what to do. See [TripIt alternatives](https://nomadswipe.com/alternatives/tripit-alternatives.html) for the other direction. Day to day, [TripIt in five steps](https://nomadswipe.com/alternatives/how-to-use-tripit.html) shows how the import works.
+TripIt does not recommend places. Its homepage says you forward confirmation emails to plans@tripit.com and it creates an itinerary, no matter where you booked. Its pricing page shows a free version and TripIt Pro at $49 per year, and says you can access your itinerary offline. Pick it if your pain is scattered flight and hotel emails rather than choosing what to do. See [TripIt alternatives](https://nomadswipe.com/alternatives/tripit-alternatives.html) for the other direction. Day to day, [TripIt in five steps](https://nomadswipe.com/alternatives/how-to-use-tripit.html) shows how the import works. If you used TripCase for the same job, its app has shut down; [TripCase replacement options](https://nomadswipe.com/alternatives/tripcase-alternatives.html) are compared separately.
 
 #### Polarsteps
 

@@ -12,13 +12,13 @@ People look for alternatives to TripIt when its one itinerary per trip, built fr
 
 Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from their own pages, read on 8 December 2026 (see Sources).
 
-The closest TripIt alternatives also turn forwarded confirmation emails into an itinerary: Tineo and Wanderlog. For delay and gate-change updates at no charge, check KAYAK Trips. TripIt Pro, with real-time flight alerts, costs $49 a year after a 30-day trial.
+The closest TripIt alternatives also turn forwarded confirmation emails into an itinerary: Tineo and Wanderlog. For delay and gate-change updates at no charge, check KAYAK Trips. TripIt Pro, with real-time flight alerts, costs $49 a year after a 30-day trial. If privacy decides it, start with [what TripIt says about its security](https://nomadswipe.com/alternatives/is-tripit-secure.html).
 
 - Tineo: email import at a lower paid price: its pricing page lists import in the Free plan and Ultra at $4.99 a month or $39.99 a year, as of October 2026.
 
 - NomadSwipe, Different need: deciding what to do, not tracking bookings. Android and iPhone app: swipe real places, save them, see them on a map, build a trip. It reads no email and sends no flight alerts, so use it next to TripIt.
 
-- Wanderlog: itineraries, guides and bookings in one place. Its Play listing says you can import reservations by forwarding emails or connecting Gmail; it marks offline access as Pro.
+- Wanderlog: itineraries, guides and bookings in one place. Its Play listing says you can import reservations by forwarding emails or connecting Gmail; it marks [offline](https://nomadswipe.com/alternatives/does-tripit-work-offline.html) access as Pro.
 
 - KAYAK Trips: bookings from any site. KAYAK says Trips is free no matter where you book and shows real-time updates on cancellations, delays or gate changes.
 
@@ -150,7 +150,7 @@ Pricing: free.
 
 ##### Best for: day-by-day city itineraries
 
-Tripomatic, formerly Sygic Travel, helps you discover places to visit, plan a day-by-day itinerary and navigate. Its Play listing describes it as a way to plan trips and create your own travel guide.
+Tripomatic, formerly Sygic Travel, helps you discover places to visit, plan a [day-by-day itinerary](https://nomadswipe.com/alternatives/best-app-for-vacation-itinerary.html) and navigate. Its Play listing describes it as a way to plan trips and create your own travel guide. Sygic also makes a separate driving app, covered in the [Sygic GPS navigation tutorial](https://nomadswipe.com/alternatives/tutorial-sygic-gps-navigation.html).
 
 - Strength: turns a list of places into a daily plan.
 
@@ -162,7 +162,7 @@ Pricing: free to install; Premium is paid and starts with a free trial, see the 
 
 ##### Best for: tracking a trip as it happens
 
-Polarsteps describes itself as a travel tracker and trip planner for the countries and U.S. states you have been to. Its paid Plus tier adds 3D maps, step stats and map styles.
+Polarsteps describes itself as a travel tracker and trip planner for the countries and U.S. states you have been to. Its paid Plus tier adds 3D maps, step stats and map styles. For a tracker that counts countries, [Visited alternatives](https://nomadswipe.com/alternatives/visited-alternatives.html) compares four.
 
 - Strength: a good fit if the record of the trip matters as much as the plan.
 
@@ -174,7 +174,7 @@ Pricing: free; [Plus is paid](https://nomadswipe.com/alternatives/is-polarsteps-
 
 ##### Best for: planning a road trip
 
-Roadtrippers is built around driving routes and the stops along them. Paid plans raise the number of stops you can add to a trip. If you are weighing other route planners, Furkot compared with Roadtrippers and other road trip tools is a separate page. For routes between cities, see [Rome2Rio alternatives](https://nomadswipe.com/alternatives/rome2rio-alternatives.html).
+Roadtrippers is built around driving routes and the stops along them. Paid plans raise the number of stops you can add to a trip. If you are weighing other route planners, Furkot compared with Roadtrippers and other road trip tools is a separate page. For routes between cities, see [Rome2Rio alternatives](https://nomadswipe.com/alternatives/rome2rio-alternatives.html). For hiking and cycling routes, see [apps like Komoot](https://nomadswipe.com/alternatives/komoot-alternatives.html).
 
 - Strength: purpose-built for drives, which TripIt is not.
 
@@ -202,7 +202,7 @@ Checked 2 November 2026 from each official page or store listing. Triply (triply
 
 - You fly often and want flight alerts: TripIt Pro is still worth a look, and KAYAK Trips says it sends real-time flight status alerts for free.
 
-Related comparisons: Yestrip vs TripIt for real-time navigation during travel, [Stippl vs TripIt compared](https://nomadswipe.com/alternatives/tripcase-alternatives.html).
+Related comparisons: Yestrip vs TripIt for real-time navigation during travel, [TripCase alternatives compared](https://nomadswipe.com/alternatives/tripcase-alternatives.html), [TripCase vs TripIt compared](https://nomadswipe.com/alternatives/tripcase-vs-tripit.html).
 
 #### Tineo vs TripIt
 

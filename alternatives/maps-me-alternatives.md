@@ -44,7 +44,7 @@ If you keep a list of places you want to visit, [saving places for a trip](https
 
 #### What Maps.ME is today
 
-Maps.ME (MapsWithMe) is an offline map and navigation app built on OpenStreetMap data. Its Google Play listing offers offline maps, offline search, driving, walking and cycling directions, bookmarks, travel guides and hotel booking through Booking.com, and says it is trusted by over 140 million travelers. That is the owner's claim: Play shows 50M+ downloads.
+Maps.ME (MapsWithMe) is an [offline map and navigation app](https://nomadswipe.com/alternatives/avenza-maps-alternatives.html) built on OpenStreetMap data. Its Google Play listing offers offline maps, offline search, driving, walking and cycling directions, bookmarks, travel guides and hotel booking through Booking.com, and says it is trusted by over 140 million travelers. That is the owner's claim: Play shows 50M+ downloads.
 
 ##### Who owns it
 
@@ -122,7 +122,7 @@ Organic Maps and CoMaps are the nearest. The OpenStreetMap wiki says Organic Map
 
 What is the difference between Organic Maps and CoMaps?
 
-Both describe themselves as privacy-first, ad-free offline map apps built on OpenStreetMap. On Google Play, Organic Maps shows 5M+ downloads and CoMaps 100K+, and the OpenStreetMap wiki says CoMaps was founded in early 2025 by former Organic Maps contributors with concerns about governance and transparency.
+Both describe themselves as privacy-first, ad-free [offline map apps](https://nomadswipe.com/alternatives/pocket-earth-alternatives.html) built on OpenStreetMap. On Google Play, Organic Maps shows 5M+ downloads and CoMaps 100K+, and the OpenStreetMap wiki says CoMaps was founded in early 2025 by former Organic Maps contributors with concerns about governance and transparency.
 
 Is NomadSwipe an alternative to Maps.ME?
 
@@ -164,6 +164,6 @@ On 11 November 2026 I read six apps' U.S. English Google Play listings (Maps.ME,
 
 - NomadSwipe: [its Play listing](https://nomadswipe.com/go/play/inline/maps-me-alternatives) and [its App Store listing](https://nomadswipe.com/go/ios/inline/maps-me-alternatives), plan limits and offline wording (read 11 November 2026).
 
-See also: [How to use OsmAnd offline maps](https://nomadswipe.com/alternatives/how-to-use-osmand-offline-maps.html) · [Offline trip planner for Android](https://nomadswipe.com/alternatives/offline-trip-planner-android.html) · [Google Maps offline trip planner](https://nomadswipe.com/alternatives/google-maps-offline-trip-planner.html) · [Save places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html) · Plan a trip on a map · [Trip planner apps compared](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/) · [Organic Maps not working](https://nomadswipe.com/alternatives/organic-maps-not-working.html)
+See also: [How to use OsmAnd offline maps](https://nomadswipe.com/alternatives/how-to-use-osmand-offline-maps.html) · [Offline trip planner for Android](https://nomadswipe.com/alternatives/offline-trip-planner-android.html) · [Google Maps offline trip planner](https://nomadswipe.com/alternatives/google-maps-offline-trip-planner.html) · [Save places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html) · Plan a trip on a map · [Trip planner apps compared](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/) · [Organic Maps not working](https://nomadswipe.com/alternatives/organic-maps-not-working.html) · [A HERE WeGo alternative](https://nomadswipe.com/alternatives/here-wego-alternatives.html)
 
 Get NomadSwipe on Google Play: https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=utm_source%3Dmd%26utm_medium%3Dgeo%26utm_campaign%3Dmd-twin

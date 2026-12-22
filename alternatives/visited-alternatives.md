@@ -1,8 +1,8 @@
-# Apps Like Visited: 4 Travel Trackers Compared, Plus Where to Go Next
+# Visited Alternatives: 4 Travel Trackers Compared
 
 Source: https://nomadswipe.com/alternatives/visited-alternatives.html
 
-### Apps Like Visited: 4 Travel Trackers Compared, and Where NomadSwipe Fits
+### Visited Alternatives: 4 Travel Trackers Compared, and Where NomadSwipe Fits
 
 Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Visited and the other apps come from their public pages, listed under Sources, and were checked on 15 November 2026. Updated 15 November 2026.
 

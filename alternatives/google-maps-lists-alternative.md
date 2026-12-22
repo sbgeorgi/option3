@@ -188,7 +188,7 @@ Yes. NomadSwipe is on the App Store for iPhone and on Google Play for Android.
 
 Want to start a city's places from scratch? Swipe through them on Android and iPhone.
 
-See also: [Swipe travel apps compared](https://nomadswipe.com/alternatives/swipe-travel-apps.html) · Travel bucket list app · [Apps like MapQuest](https://nomadswipe.com/alternatives/mapquest-alternatives.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/)
+See also: [Swipe travel apps compared](https://nomadswipe.com/alternatives/swipe-travel-apps.html) · [Wanderlog vs Google Maps](https://nomadswipe.com/alternatives/wanderlog-vs-google-maps.html) · Travel bucket list app · [Apps like MapQuest](https://nomadswipe.com/alternatives/mapquest-alternatives.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/)
 
 Newer guide: [apps like Google My Maps](https://nomadswipe.com/alternatives/google-my-maps-alternatives.html).
 

@@ -1,4 +1,4 @@
-# Is Mindtrip Free? Pricing Checked + Wanderlog and 5 More
+# Mindtrip Alternatives: Is It Free? Yes, 6 Apps Compared
 
 Source: https://nomadswipe.com/alternatives/mindtrip-alternatives.html
 
@@ -6,7 +6,7 @@ Source: https://nomadswipe.com/alternatives/mindtrip-alternatives.html
 
 Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Mindtrip and the other apps come from their public pages, listed under Sources. Mindtrip cost facts last checked 11 December 2026; other facts 9 November 2026.
 
-Mindtrip is free for consumers, so pick an alternative by job. As of December 2026, its own page says it has no subscription fees or paid features and earns from booking commissions. NomadSwipe fits a shortlist of real places on Android and iPhone, Wanderlog itineraries, and Layla AI chat planning.
+Mindtrip is free for consumers, so pick an alternative by job. As of December 2026, its own page says it has no subscription fees or paid features and earns from booking commissions. NomadSwipe (Android and iPhone) is our first pick if you would rather swipe to save real places on a map than let an AI assistant plan and book; Wanderlog fits itineraries and Layla AI chat planning.
 
 Roadtrippers fits road trips (see [apps like Roadtrippers](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html)). Inspirock users: see [what happened](https://nomadswipe.com/alternatives/inspirock-alternatives.html) or [apps like Inspirock](https://nomadswipe.com/alternatives/inspirock-alternatives.html).
 
@@ -32,19 +32,47 @@ Yes: Mindtrip's own page says it is completely free for consumers, and its iPhon
 
 ##### What you may still pay for
 
-Bookings. Mindtrip's Terms say reservations are made with a third-party booking partner, that the partner's own terms govern the booking, and that payments run through the partner or a payment processor. Prices shown may leave out taxes, fees or other charges. A free app is therefore not a free flight, stay or table. If you also use TripIt for bookings, see [how to use TripIt and what its free version covers](https://nomadswipe.com/alternatives/how-to-use-tripit.html).
+Bookings. Mindtrip's Terms say reservations are made with a third-party booking partner, that the partner's own terms govern the booking, and that payments run through the partner or a payment processor. Prices shown may leave out taxes, fees or other charges. A free app is therefore not a free flight, stay or table. If you also use TripIt for bookings, see [how to use TripIt and what its free version covers](https://nomadswipe.com/alternatives/how-to-use-tripit.html). If the booking is a tour, [is Viator reliable](https://nomadswipe.com/alternatives/is-viator-reliable.html) checks its reviews and cancellation terms, and [Viator or GetYourGuide](https://nomadswipe.com/alternatives/which-is-better-viator-or-get-your-guide.html) compares the two sellers.
 
 ##### What the pages do not say
 
 - Whether any paid tier exists. Mindtrip's how-we-make-money page, read 11 December 2026, lists no subscription fees or paid features for consumers and says revenue comes from booking commissions. Third-party directory pages that turned up in a search disagree with each other about Mindtrip's pricing and none is official, so they are left out.
 
-- Different need, on Android and iPhone: NomadSwipe is for a shortlist of real places on a map, not an assistant that books. The download costs nothing, and the starting plan is limited to 3 trips, plus 2 searched places saved to a trip and 2 custom pins a month. [Read the NomadSwipe entry](https://nomadswipe.com/alternatives/mindtrip-alternatives.html#nomadswipe).
+- Different need, on Android and iPhone: NomadSwipe is for a shortlist of real places on a map, not an assistant that books. The download costs nothing, and the starting plan is limited to 3 trips, 2 destination searches a month and 2 custom pins a month. [Read the NomadSwipe entry](https://nomadswipe.com/alternatives/mindtrip-alternatives.html#nomadswipe).
 
 - Android. mindtrip.ai links only to the App Store, and its pages do not mention Android. A Google Play search for Mindtrip showed no Mindtrip-titled app in the part of the results that loaded, which does not prove none exists.
 
 - Which iPhones. The App Store listing says iPhone only and requires iOS 26.0 or later, so older iPhones may not run it.
 
-Mindtrip is the better fit if you want an assistant that books and watches prices. For a different kind of tool, NomadSwipe (Android and iPhone) is our app: the download costs nothing, the starting plan is limited to 3 trips, plus 2 searched places saved to a trip and 2 custom pins a month, and an optional Premium removes the limits.
+Mindtrip is the better fit if you want an assistant that books and watches prices. For a different kind of tool, NomadSwipe (Android and iPhone) is our app: the download costs nothing, the starting plan is limited to 3 trips, 2 destination searches a month and 2 custom pins a month, and an optional Premium removes the limits.
+
+#### 1. NomadSwipe: for choosing places, not building a booked trip
+
+##### Best for: travellers who want a shortlist of real places they chose themselves
+
+NomadSwipe is an Android and iPhone trip planner. You pick a city and it deals real places one card at a time. Swipe right or tap Save to keep a place, swipe left or tap Skip to pass. Everything you save lands in your trip and is pinned on a map.
+
+A place card with Skip and Save.
+
+A sample Lisbon trip: 16 saved places on the map.
+
+##### Where it beats Mindtrip
+
+- There is no AI chat and no booking step. You decide each place yourself, one card at a time.
+
+- It is on Android and iPhone; Mindtrip's App Store listing is for iPhone only.
+
+- Each place shows its photos, directions, website and phone number, and you can sort saved places by rating, distance or A to Z.
+
+##### Where it does not
+
+- It does not write an itinerary from a conversation, does not watch prices and does not describe flight or hotel bookings.
+
+- The starting plan is limited to 3 trips, 2 destination searches a month and 2 custom pins a month; optional Premium lifts the limits.
+
+##### Pricing
+
+Free to download, with no card needed. Premium is optional, comes as Monthly or Lifetime, and removes the limits above. Google Play shows the current price before you pay.
 
 #### Mindtrip at a glance
 
@@ -74,34 +102,6 @@ Mindtrip is the better fit if you want an assistant that books and watches price
 
 | Tripomatic | Day-by-day city itineraries with offline maps on Premium | Free plan with a monthly limit; Premium prices not listed | Drag-and-drop days and export to PDF, GPX or KML on Premium | [Read](https://nomadswipe.com/alternatives/mindtrip-alternatives.html#tripomatic) |
 
-#### 1. NomadSwipe: for choosing places, not building a booked trip
-
-##### Best for: travellers who want a shortlist of real places they chose themselves
-
-NomadSwipe is an Android and iPhone trip planner. You pick a city and it deals real places one card at a time. Swipe right or tap Save to keep a place, swipe left or tap Skip to pass. Everything you save lands in your trip and is pinned on a map.
-
-A place card with Skip and Save.
-
-A sample Lisbon trip: 16 saved places on the map.
-
-##### Where it beats Mindtrip
-
-- There is no AI chat and no booking step. You decide each place yourself, one card at a time.
-
-- It is on Android and iPhone; Mindtrip's App Store listing is for iPhone only.
-
-- Each place shows its photos, directions, website and phone number, and you can sort saved places by rating, distance or A to Z.
-
-##### Where it does not
-
-- It does not write an itinerary from a conversation, does not watch prices and does not describe flight or hotel bookings.
-
-- It is on Android and iPhone. The free plan is limited to 3 trips, plus 2 searched places saved to a trip and 2 custom pins a month, plus a daily limit on saves.
-
-##### Pricing
-
-Free to download, with no card needed. Premium is optional, comes as Monthly or Lifetime, and removes the limits above. Google Play shows the current price before you pay.
-
 #### NomadSwipe vs Mindtrip, head to head
 
 | | NomadSwipe | Mindtrip |
@@ -124,7 +124,7 @@ The two apps solve different problems. NomadSwipe gives you a quick, self-chosen
 
 ##### Best for: itineraries with email import
 
-Wanderlog is a trip planner for day-by-day itineraries and bookings. Its homepage says you can connect or forward your emails so that reservations are added to the trip, and that you can plan along with friends with live syncing and collaborative editing. Its homepage also shows download badges for the app stores. If you pick it, here is [how to use Wanderlog](https://nomadswipe.com/alternatives/how-to-use-wanderlog.html) step by step.
+[Wanderlog is a trip planner](https://nomadswipe.com/alternatives/what-is-wanderlog.html) for day-by-day itineraries and bookings. Its homepage says you can connect or forward your emails so that reservations are added to the trip, and that you can plan along with friends with live syncing and collaborative editing. Its homepage also shows download badges for the app stores. If you pick it, here is [how to use Wanderlog](https://nomadswipe.com/alternatives/how-to-use-wanderlog.html) step by step.
 
 - Strength: email import and shared editing in one planner.
 
@@ -160,7 +160,7 @@ Pricing: Free ($0 a year, 1 saved trip, 3 stops per trip). Basic is $11.99 a mon
 
 ##### Best for: recording a trip as you travel
 
-Polarsteps is a travel tracker that records where you go. Its FAQ says travellers can plan, track, share and relive their adventures for free. A paid Plus tier is available.
+Polarsteps is a travel tracker that records where you go. Its FAQ says travellers can plan, track, share and relive their adventures for free. A paid Plus tier is available. For other travel trackers, see [Visited alternatives](https://nomadswipe.com/alternatives/visited-alternatives.html), which compares Pin Traveler, been, Countries Been and Polarsteps.
 
 - Strength: a good fit if the record of the trip matters as much as the plan.
 
@@ -196,7 +196,7 @@ Pricing: free plan with no time limit, with the monthly limit above. Premium rem
 
 - You want a day-by-day city plan, with offline maps on Premium: Tripomatic.
 
-Related comparisons: [Layla AI not working? Reported problems and fixes](https://nomadswipe.com/alternatives/layla-ai-not-working.html).
+Related comparisons: [Layla AI not working? Reported problems and fixes](https://nomadswipe.com/alternatives/layla-ai-not-working.html), and [which trip planners have an Android app](https://nomadswipe.com/alternatives/trip-planners-with-android-app.html).
 
 #### FAQ
 

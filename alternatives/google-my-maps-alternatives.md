@@ -1,14 +1,18 @@
-# Apps like Google My Maps: Wanderlog and 5 Trip Planners
+# Google My Maps Alternatives: Wanderlog and 5 Trip Planners
 
 Source: https://nomadswipe.com/alternatives/google-my-maps-alternatives.html
 
-### Apps like Google My Maps: 6 alternatives for planning a trip
+### Google My Maps Alternatives: 6 Options for Planning a Trip
 
 Updated 9 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google My Maps and the other apps come from their public pages, listed under Sources, and were read on 10 November 2026.
 
 Apps like Google My Maps for planning a trip include Wanderlog, Mapstr, Stippl, Polarsteps and Roadtrippers. My Maps itself holds up to 10,000 places and 10 layers per map, according to Google. NomadSwipe adds swiping to the same idea. If you would rather start from a spreadsheet, see how to use Travel Mapper.
 
-My Maps is a good fit when you want to place every pin and draw every route yourself. People look for other apps when they want a ready-made trip structure, a phone-first way to build the map, or help finding places in the first place. The table below puts My Maps next to six alternatives, and the sections after it say what each one does and where My Maps is still the better tool.
+Tired of dropping pins by hand? [Swipe real places in NomadSwipe on Google Play](https://nomadswipe.com/go/play/early/google-my-maps-alternatives) and see the ones you keep on one map.
+
+Paste your My Maps list to see every stop on one map, with KML and CSV export. [Open it full page](https://nomadswipe.com/itinerary-to-map.html).
+
+My Maps is a good fit when you want to place every pin and draw every route yourself. People look for other apps when they want a ready-made trip structure, a phone-first way to build the map, or help finding places in the first place. The table below puts My Maps next to six alternatives, and the sections after it say what each one does and where My Maps is still the better tool. If the routes are hikes or rides, [apps like Komoot](https://nomadswipe.com/alternatives/komoot-alternatives.html) compares five route apps.
 
 #### What to use instead of Google My Maps (checked 9 December 2026)
 
@@ -20,9 +24,9 @@ The best Google My Maps alternative depends on the job: on 9 December 2026, pick
 
 - On a phone: Google's [Google Maps help](https://support.google.com/maps/answer/3045850?hl=en&co=GENIE.Platform%3DAndroid) says a My Map you created can be viewed in the Google Maps app (You, then Maps), and that custom maps are created and edited in My Maps in a web browser. On the computer version of that page Google says Google Maps shows your 5 most recent maps.
 
-- Sharing: link sharing for specific people, or a public map anyone can find; export a map to KML/KMZ and a single layer to CSV, but not a whole map to CSV ([Share, download, or print your map](https://support.google.com/mymaps/answer/3109452?hl=en)).
+- Sharing: link sharing for specific people, or a public map anyone can find; [export](https://nomadswipe.com/alternatives/how-to-export-locations-from-google-maps.html) a map to KML/KMZ and a single layer to CSV, but not a whole map to CSV ([Share, download, or print your map](https://support.google.com/mymaps/answer/3109452?hl=en)).
 
-So stay with My Maps if you are at a computer and want to draw every pin and route. Move to an app if you plan on your phone, since the My Maps pages describe viewing a finished map on a phone, not building one.
+So stay with My Maps if you are at a computer and want to draw every pin and route. Move to an app if you plan on your phone, since the My Maps pages describe viewing a finished map on a phone, not building one. For apps that save and export locations, the [best GPS app to save locations](https://nomadswipe.com/alternatives/best-gps-app-to-save-locations.html) compares six.
 
 #### Google My Maps alternatives at a glance
 
@@ -144,7 +148,7 @@ The [Mapstr homepage](https://mapstr.com/) was in French when I read it. It says
 
 Best for: an itinerary an AI drafts and you then edit.
 
-The [Stippl homepage](https://stippl.io/) describes route planning that maps every stop and calculates distances and travel times, a day-by-day plan with times, places and notes in one timeline, and an AI that turns a single prompt into a full itinerary. It also lists a budget tracker with cost splitting, a packing list and hotel search, and says you can plan with friends and take it all offline. See [Stippl alternatives](https://nomadswipe.com/alternatives/stippl-alternatives.html) for more. To judge the paid plan, see [is Stippl worth it, Pro plan verdict](https://nomadswipe.com/alternatives/is-stippl-worth-it.html).
+The [Stippl homepage](https://stippl.io/) describes route planning that maps every stop and calculates distances and travel times, a day-by-day plan with times, places and notes in one timeline, and an AI that turns a single prompt into a full itinerary. It also lists a [budget tracker with cost splitting](https://nomadswipe.com/alternatives/travelspend-alternatives.html), a packing list and hotel search, and says you can plan with friends and take it all offline. See [Stippl alternatives](https://nomadswipe.com/alternatives/stippl-alternatives.html) for more. To judge the paid plan, see [is Stippl worth it, Pro plan verdict](https://nomadswipe.com/alternatives/is-stippl-worth-it.html).
 
 - Strength: the most complete planner here if you want the plan drafted for you.
 

@@ -8,13 +8,15 @@ Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog an
 
 Five Wanderlog alternatives, with facts read on 20 November 2026: Tripomatic for day-by-day city itineraries, NomadSwipe (Different need: finding and mapping places fast, not full itineraries), TripIt for bookings, Roadtrippers for road trips and Polarsteps for tracking a trip. Wanderlog still wins on planning depth.
 
+Want places on a map without building a full itinerary? [Swipe real places in NomadSwipe on Google Play](https://nomadswipe.com/go/play/early/wanderlog-alternatives) and keep the ones you like on one map.
+
 NomadSwipe is an Android and iPhone trip planner. You pick a city and it deals real places one card at a time. Swipe right or tap Save to keep a place, swipe left or tap Skip to pass. Each card shows the category, rating, distance and, where hours are known, whether the place is open. Everything you save lands in your trip and is pinned on a map.
 
 Wanderlog alternatives suit people who want something lighter, a tool built for one kind of trip, or offline access and route optimization without the paid Pro tier. Five apps are compared below, then Wanderlog's own pages. See [free itinerary planner apps](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html) or [what works offline on Android](https://nomadswipe.com/alternatives/offline-trip-planner-android.html). Coming from Travefy? See Travefy alternatives to try for free. Moving from Inspirock? See [Inspirock alternatives compared](https://nomadswipe.com/alternatives/inspirock-alternatives.html). Wondering [does a trip planner track time zones?](https://nomadswipe.com/alternatives/which-trip-planner-with-time-zones.html) See [what Wanderlog's free plan allows](https://nomadswipe.com/alternatives/free-sites-like-roadtrippers.html) next to other planners.
 
 #### Wanderlog alternative: which one to pick
 
-The Wanderlog alternative to pick depends on what you are leaving: Tripomatic for a day-by-day city plan, TripIt for flights and bookings, Roadtrippers for road-trip stops. NomadSwipe (Android and iPhone) is a different need: it helps you decide where to go, not run a full itinerary. Every fact below was read on 8 December 2026.
+The Wanderlog alternative to pick depends on what you are leaving: Tripomatic for a [day-by-day city plan](https://nomadswipe.com/alternatives/best-app-for-vacation-itinerary.html), TripIt for flights and bookings ([apps like Hopper](https://nomadswipe.com/alternatives/hopper-alternatives.html) if you are tracking fares), Roadtrippers for road-trip stops. If you want a record of where you have been rather than a plan, [Polarsteps alternatives](https://nomadswipe.com/alternatives/polarsteps-alternatives.html) compares travel journal apps. NomadSwipe (Android and iPhone) is a different need: it helps you decide where to go, not run a full itinerary. Every fact below was read on 8 December 2026.
 
 - Tripomatic, if the reason is price. Its site says it is free to use with no credit card needed, and offline maps need Premium. Wanderlog's [Pro page](https://wanderlog.com/pro) lists Freemium at $0 and Pro Annual from $39.99 (about £31 / €37) a year, which adds offline access on mobile, route optimization, export to Google Maps and Gmail scanning.
 
@@ -96,7 +98,7 @@ The free plan has the limits above. Premium is optional, comes as Monthly or Lif
 
 | Migration | No import; re-save places by swiping | Not applicable |
 
-You gain a faster, simpler way to build a shortlist of places. You give up Wanderlog's planning depth. If you spend most of your planning time on bookings, budgets or drives, stay with Wanderlog. If most of it goes on deciding what to see and eat in a city, NomadSwipe is worth a try alongside it. To see what the swipe-first approach produces, read the [Lisbon 2 day itinerary](https://nomadswipe.com/alternatives/lisbon-2-day-itinerary.html) and Athens 2 day itinerary, both built from places stored in the NomadSwipe app, or follow the steps for a map trip planner with a day-by-day view, which works in Wanderlog too. If you are still deciding between several apps rather than one, [nine trip planner apps compared for 2026](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html) puts them in one table. A separate page covers alternatives to the Lambus app. For a direct pairing, see [Lambus compared with Wanderlog](https://nomadswipe.com/alternatives/lambus-vs-wanderlog.html).
+You gain a faster, simpler way to build a shortlist of places. You give up Wanderlog's planning depth. If you spend most of your planning time on bookings, budgets or drives, stay with Wanderlog. If most of it goes on deciding what to see and eat in a city, NomadSwipe is worth a try alongside it. To see what the swipe-first approach produces, read the [Lisbon 2 day itinerary](https://nomadswipe.com/alternatives/lisbon-2-day-itinerary.html) and Athens 2 day itinerary, both built from places stored in the NomadSwipe app, or follow the steps for a map trip planner with a day-by-day view, which works in Wanderlog too. If you are still deciding between several apps rather than one, [nine trip planner apps compared for 2026](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html) puts them in one table. A separate page covers alternatives to the Lambus app. For a direct pairing, see [Lambus compared with Wanderlog](https://nomadswipe.com/alternatives/lambus-vs-wanderlog.html). For why planners drop these apps, see [our study of 260 coded trip-app reviews](https://nomadswipe.com/research/why-people-quit-trip-apps.html) and [25 sourced travel planning figures](https://nomadswipe.com/data/travel-planning-statistics.html).
 
 #### What Wanderlog does better than NomadSwipe, and where it falls short
 
@@ -194,7 +196,7 @@ Pricing: free with the limits above and no time limit, according to [Tripomatic'
 
 ##### Best for: recording a trip and sharing it afterwards
 
-Polarsteps [tracks your route automatically](https://nomadswipe.com/alternatives/polarsteps-export-gps.html), lets you add photos and stories to each step, and shares updates with people who follow your trip. Afterwards you can make a Trip Reel video or order a printed Travel Book. It also has an AI itinerary planner. For the two side by side, see [Polarsteps vs Wanderlog](https://nomadswipe.com/alternatives/polarsteps-vs-wanderlog.html).
+Polarsteps [tracks your route automatically](https://nomadswipe.com/alternatives/polarsteps-export-gps.html), lets you [add photos and stories to each step](https://nomadswipe.com/alternatives/how-does-polarsteps-work.html), and shares updates with people who follow your trip. Afterwards you can make a Trip Reel video or order a printed Travel Book. It also has an AI itinerary planner. For the two side by side, see [Polarsteps vs Wanderlog](https://nomadswipe.com/alternatives/polarsteps-vs-wanderlog.html) · [Wanderlog vs Google Maps](https://nomadswipe.com/alternatives/wanderlog-vs-google-maps.html).
 
 - Strength: the best fit here if the memory of the trip matters as much as the plan.
 
@@ -249,6 +251,14 @@ NomadSwipe (Android and iPhone) is a different need again: swipe real places, sa
 - You want a daily schedule with travel times: Tripomatic.
 
 - You want to record and share the trip: Polarsteps.
+
+#### Does NomadSwipe work offline?
+
+NomadSwipe keeps up to 20 saved trips available offline after you open them online, and the copies expire. Open each trip while you have signal before you fly.
+
+#### What are NomadSwipe's free limits?
+
+The free plan allows 3 trips, 2 searched places saved a month and 2 custom pins a month, with a daily limit on saves. Premium, Monthly or Lifetime, bought in the app, lifts the limits; its price is set in the store.
 
 #### FAQ
 

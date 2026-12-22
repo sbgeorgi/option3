@@ -1,10 +1,10 @@
-# Yelp Alternatives: Google Maps, Tripadvisor, Foursquare
+# Best Yelp Alternative: Google Maps, or Tripadvisor for Trips
 
 Source: https://nomadswipe.com/alternatives/yelp-alternatives.html
 
 ### Yelp Alternatives: Review Sites and Apps for Finding Places
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Yelp and the other apps come from their public pages, listed under Sources. Updated 11 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Yelp and the other apps come from their public pages, listed under Sources. Updated 15 December 2026.
 
 Instead of Yelp, people use Google Maps reviews, Tripadvisor, Foursquare, Nextdoor or Facebook recommendations. Visiting an unfamiliar city and would rather pick places than read reviews? The [table below](https://nomadswipe.com/alternatives/yelp-alternatives.html#compare) compares Google Maps, Tripadvisor, Swarm by Foursquare and NomadSwipe, which has no reviews.
 
@@ -92,6 +92,48 @@ This one needs a caveat. The Foursquare consumer app on Google Play is Swarm, an
 
 For wider lists, see [trip planner apps compared](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html). If you are planning a whole trip rather than picking one place, see our [Wanderlog alternatives](https://nomadswipe.com/alternatives/wanderlog-alternatives.html).
 
+#### Yelp competitors: who Yelp is up against
+
+Yelp's competitors depend on which side of the app you are on. For people choosing where to eat or what to do, they are Google Maps, Tripadvisor and Swarm by Foursquare, covered in [the table above](https://nomadswipe.com/alternatives/yelp-alternatives.html#compare); NomadSwipe does a different job there, because it has no reviews. For a business that wants to be found, Yelp competes with free listings on Google, Bing and Tripadvisor and with neighborhood ads on Nextdoor. The table below covers that business side, from each company's own business pages (checked 2026-12-15).
+
+| Competitor | What its business page says it offers | What it costs, per that page |
+
+| Yelp (for reference) | A Business Page with 20+ free features: get found, receive quote requests, reply to reviews and messages. Yelp says 2.4 million people visit Yelp every day on average. | Page is free; Yelp Ads from $150 a month, an Upgrade Package $180 a month, both from $270 a month; "minimum budgets subject to change" ([Yelp pricing](https://business.yelp.com/local-business-pricing/)) |
+
+| Google Business Profile | A profile that lists your business on Google Search and Maps, with photos, reviews and business details you control. Google's help page says local ranking rests on relevance, distance and prominence. | Adding or claiming a profile is "at no charge" ([Google help](https://support.google.com/business/answer/2911778)) |
+
+| Bing Places for Business | A claimed listing on Bing with insights and analytics. Microsoft says Bing has 140M+ daily active users; that is its own figure. | Listing is free; the page also advertises Microsoft Advertising credits for new sign-ups, terms apply ([Bing Places](https://www.bing.com/forbusiness/?setlang=en-US&cc=US)) |
+
+| Tripadvisor for owners | Claim a listing, edit details and photos, reply to reviews, track performance. | "Free products"; no paid-ad price on the page ([Tripadvisor owners](https://www.tripadvisor.com/Owners)) |
+
+| Nextdoor | A Business Page plus Nextdoor Ads, shown to people in their own neighborhoods. Nextdoor says 4.1 million businesses have claimed a page; that is its own figure. | No price on the page I read ([Nextdoor for business](https://business.nextdoor.com/en-us/)) |
+
+A free listing gets you onto a map or a results page; it does not buy a top spot. Only Yelp, Google, Microsoft and Nextdoor describe paid ad products on the pages I read. If you came here as a traveler, not a business owner, the competitors that matter to you are the ones in the first table and in [apps like Tripadvisor](https://nomadswipe.com/alternatives/tripadvisor-alternatives.html).
+
+#### Yelp Ads alternatives: other ways for a business to get found
+
+The closest alternatives to Yelp Ads are Google Ads campaigns linked to a Google Business Profile, which can show in Google Maps and Search, Microsoft Advertising through Bing Places, and Nextdoor Ads. Free listings on Google, Bing and Tripadvisor cost nothing but do not pay for a position. The pages give prices for the Yelp side and say the free listings are free; none gives a price for the paid alternatives (checked 2026-12-15).
+
+##### What Yelp Ads is, from Yelp's pages
+
+Yelp's [Yelp Ads page](https://business.yelp.com/products/yelp-ads/) says the ads take "prime positioning above and below search results and on competitors' pages", can be targeted by location and keyword, and can send people to call, message, your website or directions. It says you can pause or cancel anytime and spend "as little as $5 a day on average". Its [pricing page](https://business.yelp.com/local-business-pricing/) says "from $150 / month" for Yelp Ads, and the two figures differ: they may measure different things. Yelp's Upgrade Package, at $180 a month, adds "no competitor ads on your page". Larger businesses get Showcase Ads, Yelp Audiences retargeting, Spotlight Ads and Shopping Ads. Yelp says over half a million businesses advertise on it and that Yelp Ads bring "4x more leads"; those are Yelp's own marketing claims.
+
+##### The alternatives, one line each
+
+- Google Ads, Performance Max for store goals. Google's [help page](https://support.google.com/google-ads/answer/12971048) says you give store locations (by linking a Business Profile), a budget and ad assets, and ads can appear on Google Maps, Waze, Search, YouTube, Gmail and Display. I found no price on that page.
+
+- Microsoft Advertising via Bing Places. The [Bing Places page](https://www.bing.com/forbusiness/?setlang=en-US&cc=US) lists Microsoft Advertising among its business tools and shows a sign-up offer of $500 in ad credits after $250 of spend, terms apply. It is an offer Microsoft advertises today, not a price list.
+
+- Nextdoor Ads. The [Nextdoor page](https://business.nextdoor.com/en-us/) describes ad targeting by demographics, interests and retargeting audiences, and an Ads Manager. No price is given.
+
+- Free listings. A claimed Google Business Profile, Bing Places listing or Tripadvisor owner page, and Yelp's own free Business Page, cost nothing, so you can use all of them whether or not you pay for ads anywhere.
+
+Not covered by any page above: the cost of a Google, Microsoft, Nextdoor or Tripadvisor campaign, and whether any of them returns more leads than Yelp Ads. Those depend on your trade and city. The numbers above are the only ones the pages give.
+
+##### If you are a reader, not an advertiser
+
+Per Yelp's own ads page, paid spots can sit above and below search results, so a top result on Yelp may be an ad. Yelp's trust page, read on 15 November, says its review software treats advertisers and non-advertisers by the same rules; that covers reviews, not placement. If you want a list of places without a business paying for position, Google Maps and Tripadvisor carry ads too, as noted earlier on this page. NomadSwipe, a different need (an app for Android and iPhone for swiping real places and saving them to a trip map), is not a tool for advertising a business.
+
 #### The short version
 
 - Yelp is a local business review app first, with delivery, booking and home services around it.
@@ -122,6 +164,14 @@ Is Foursquare still an app like Yelp?
 
 Partly. The consumer app on Google Play is Swarm, a check-in and place-discovery app, and its listing describes check-ins, lists and a social map rather than written reviews. The foursquare.com homepage I read today is aimed at marketers and developers and links to Swarm in its navigation.
 
+Who are Yelp's competitors?
+
+For people choosing places, Google Maps, Tripadvisor and Swarm by Foursquare. For businesses that want to be found, free listings on Google Business Profile, Bing Places and Tripadvisor, and paid ads on Google, Microsoft and Nextdoor. Yelp's own [pricing page](https://business.yelp.com/local-business-pricing/) lists a free Business Page and Yelp Ads from $150 a month (checked 2026-12-15).
+
+What can a business use instead of Yelp Ads?
+
+Google Ads campaigns linked to a Google Business Profile, which can show in Google Maps and Search, Microsoft Advertising through Bing Places, and Nextdoor Ads. Their business pages give no price (checked 2026-12-15). Free listings on Google, Bing and Tripadvisor cost nothing but do not buy a top position.
+
 Does Yelp work outside the United States?
 
 I can only report what loaded. Yelp's locations page lists US cities and its country selector shows United States. The yelp.ca and yelp.co.uk addresses showed Toronto and London pages with recent reviews. Check how deep Yelp's coverage is where you are going.
@@ -144,7 +194,7 @@ Yes. NomadSwipe is on the App Store for iPhone and on Google Play for Android.
 
 Choose the places first. NomadSwipe (Android and iPhone) is our app.
 
-#### Sources read on 15 Nov 2026
+#### Sources read on 15 Nov and 15 Dec 2026
 
 On 15 November 2026 I read each page below through a signed-out headless browser. Play listings change daily and some of the review samples are years old. NomadSwipe facts come from its own Google Play listing and from nothing else.
 
@@ -169,6 +219,22 @@ On 15 November 2026 I read each page below through a signed-out headless browser
 - Foursquare homepage: [https://foursquare.com/](https://foursquare.com/). Supported the description of Foursquare as a location-data business and the Swarm link.
 
 - NomadSwipe on Google Play: its Google Play listing, id com.gchertkov.SwipeNomad (updated 7 November 2026). Supported every NomadSwipe statement above.
+
+Sources for the two business-side sections (Yelp competitors, Yelp Ads alternatives), read on 15 December 2026 (checked 2026-12-15) with a signed-out headless browser. Other Yelp addresses returned "page not found", so only the two below are cited. Every number in those sections is the company's own statement on that page.
+
+- Yelp pricing: [https://business.yelp.com/local-business-pricing/](https://business.yelp.com/local-business-pricing/). Supported the free Business Page, 2.4 million daily visitors, Yelp Ads and Upgrade Package prices.
+
+- Yelp Ads: [https://business.yelp.com/products/yelp-ads/](https://business.yelp.com/products/yelp-ads/). Supported ad placement, targeting, the $5 a day figure, large-business ad products and the half-million advertiser claim.
+
+- Google Business Profile help: [https://support.google.com/business/answer/2911778](https://support.google.com/business/answer/2911778) (no charge to add or claim) and [https://support.google.com/business/answer/7091](https://support.google.com/business/answer/7091) (relevance, distance, prominence).
+
+- Google Ads help, Performance Max for store goals: [https://support.google.com/google-ads/answer/12971048](https://support.google.com/google-ads/answer/12971048). Supported where those ads can appear.
+
+- Bing Places for Business: [https://www.bing.com/forbusiness/](https://www.bing.com/forbusiness/?setlang=en-US&cc=US). Supported the free listing, the 140M+ figure and the sign-up ad credit offer.
+
+- Tripadvisor for owners: [https://www.tripadvisor.com/Owners](https://www.tripadvisor.com/Owners). Supported the free owner products.
+
+- Nextdoor for business: [https://business.nextdoor.com/en-us/](https://business.nextdoor.com/en-us/). Supported the Business Page, Ads Manager, targeting and the 4.1 million claim.
 
 See also: [Apps like Tripadvisor](https://nomadswipe.com/alternatives/tripadvisor-alternatives.html) · [Tripadvisor vs Google Maps](https://nomadswipe.com/alternatives/tripadvisor-vs-google-maps.html) · [Swipe travel apps](https://nomadswipe.com/alternatives/swipe-travel-apps.html) · Plan a trip on a map · [Save places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html) · [Is Foursquare free?](https://nomadswipe.com/alternatives/is-foursquare-free.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/)
 

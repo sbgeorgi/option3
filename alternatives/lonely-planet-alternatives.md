@@ -6,7 +6,7 @@ Source: https://nomadswipe.com/alternatives/lonely-planet-alternatives.html
 
 Updated 17 November 2026. Disclosure: NomadSwipe (Android and iPhone) is our app, an Android and iPhone trip planner, and it is one of the eight options below. Every fact about them comes from a public page I read on 17 November 2026, linked where it is used.
 
-[Rough Guides](https://shop.roughguides.com/listing) is the like-for-like alternative to Lonely Planet books, and NomadSwipe (Android and iPhone) does a different job: you swipe real places and save them on a map. Other options are Rick Steves for Europe, DK, the volunteer-written web guide Wikivoyage, [GPSmyCity](https://nomadswipe.com/alternatives/is-gpsmycity-worth-it.html) and Wanderlog.
+[Rough Guides](https://shop.roughguides.com/listing) is the like-for-like alternative to Lonely Planet books, and NomadSwipe (Android and iPhone) does a different job: you swipe real places and save them on a map. Other options are Rick Steves for Europe, DK, the volunteer-written web guide Wikivoyage, GPSmyCity and Wanderlog.
 
 #### Lonely Planet alternatives at a glance
 

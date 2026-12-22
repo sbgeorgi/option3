@@ -1,10 +1,10 @@
-# Apps Like Citymapper: 4 Alternatives Compared, Nov 2026
+# Apps Like Citymapper: 4 Alternatives Compared, Dec 2026
 
 Source: https://nomadswipe.com/alternatives/citymapper-alternatives.html
 
 ### Apps Like Citymapper: 4 Alternatives in 2026
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Citymapper and the other apps come from their public pages, listed under Sources, and were checked on 12 November 2026. Updated 12 November 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Citymapper and the other apps come from their public pages, listed under Sources, and were checked on 12 November 2026. Updated 13 December 2026.
 
 Apps like Citymapper are Transit, Moovit and Google Maps for getting around a city by public transport, and [Rome2Rio](https://nomadswipe.com/alternatives/what-happened-to-rome2rio.html) for routes between cities. Transit's Google Play listing names 1,000+ cities and Moovit's more than 3,400. NomadSwipe is not a transit app: it helps you choose what to see. Before you commit to the app itself, read [is Citymapper worth it](https://nomadswipe.com/alternatives/is-citymapper-worth-it.html).
 
@@ -35,6 +35,20 @@ Citymapper is a journey planner that, per its Google Play listing, combines bus,
 Three changes show up on Citymapper's own pages. Its [Citymapper joins Via](https://citymapper.com/i/2582/citymapper-joins-via) post says the consumer apps will keep supporting users; [Wikipedia](https://en.wikipedia.org/wiki/Citymapper) dates the acquisition to March 2023 and does not report any city being dropped. Its [CLUB announcement](https://citymapper.com/news/2589/citymapper-club-features-are-now-available-to-all) opened voice instructions, extra routing options and best-time-to-leave planning to everyone while an ad-free version stayed paid at £1.49 a month, and that page carries no date. The [homepage](https://citymapper.com) news list also mentions AI route help called "Best for you". The Play listing was updated on 4 November 2026.
 
 Who leaves it, and why, is not something these pages say. The usual reasons are practical: your city may not be covered, or you may want a different default screen.
+
+#### Where NomadSwipe fits (and where it does not)
+
+##### The other half of a city trip
+
+NomadSwipe is our app. It is an Android and iPhone app: pick a city and it deals real places one card at a time, swipe right or tap Save to keep one, and your saved places are pinned on a trip map you can turn into a day plan. It has no transit directions, no live departures and no offline maps, so it is not a Citymapper replacement.
+
+A NomadSwipe place card, with Skip and Save.
+
+A saved trip on the map (the Lisbon sample trip from the store listing).
+
+A workable split: choose places in NomadSwipe, then open Citymapper, Transit or Google Maps for the route between them (this [route planner with public transport](https://nomadswipe.com/alternatives/which-trip-planner-with-public-transport.html) table compares six such apps). Its Play listing says up to 20 saved trips are available offline after you open them online, and the copies expire. The steps are in [saving places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html) and planning a trip on a map.
+
+If you are arriving somewhere new, finding things to do in a new city and planning a weekend city break cover the choosing step, [swipe travel apps](https://nomadswipe.com/alternatives/swipe-travel-apps.html) compares apps that work like NomadSwipe, and [trip planner apps compared](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html) covers the planning side.
 
 #### Citymapper alternatives, one by one
 
@@ -73,20 +87,6 @@ Google's [help page](https://support.google.com/maps/answer/144339) says not all
 Best for: the trip between cities rather than inside one.
 
 The [homepage](https://www.rome2rio.com) shows multi-modal routes by plane, train, bus, ferry or car for any city, town, landmark or address, lists apps for iOS and Android, and cites 198,965 train lines, 969,666 bus routes, 13,273 ferries and 53,682 flight paths. It does not describe selling transport tickets itself: it lists partners such as Omio and Booking.com. It is not a city transit app. See [Rome2Rio alternatives](https://nomadswipe.com/alternatives/rome2rio-alternatives.html) for that comparison.
-
-#### Where NomadSwipe fits (and where it does not)
-
-##### The other half of a city trip
-
-NomadSwipe is our app. It is an Android and iPhone app: pick a city and it deals real places one card at a time, swipe right or tap Save to keep one, and your saved places are pinned on a trip map you can turn into a day plan. It has no transit directions, no live departures and no offline maps, so it is not a Citymapper replacement.
-
-A NomadSwipe place card, with Skip and Save.
-
-A saved trip on the map (the Lisbon sample trip from the store listing).
-
-A workable split: choose places in NomadSwipe, then open Citymapper, Transit or Google Maps for the route between them (this [route planner with public transport](https://nomadswipe.com/alternatives/which-trip-planner-with-public-transport.html) table compares six such apps). Its Play listing says up to 20 saved trips are available offline after you open them online, and the copies expire. The steps are in [saving places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html) and planning a trip on a map.
-
-If you are arriving somewhere new, finding things to do in a new city and planning a weekend city break cover the choosing step, [swipe travel apps](https://nomadswipe.com/alternatives/swipe-travel-apps.html) compares apps that work like NomadSwipe, and [trip planner apps compared](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html) covers the planning side.
 
 #### Citymapper alternatives by what you need
 
@@ -158,7 +158,7 @@ On 12 November 2026 I read the U.S. English Google Play listings of Citymapper, 
 
 - NomadSwipe: [its Play listing](https://nomadswipe.com/go/play/inline/citymapper-alternatives) and [its App Store listing](https://nomadswipe.com/go/ios/inline/citymapper-alternatives), plan limits and offline wording.
 
-See also: How to use the Citymapper app · [Rome2Rio alternatives](https://nomadswipe.com/alternatives/rome2rio-alternatives.html) · [How to use Moovit offline](https://nomadswipe.com/alternatives/how-to-use-moovit-offline.html) · [Google Maps lists alternatives](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html) · [Swipe travel apps](https://nomadswipe.com/alternatives/swipe-travel-apps.html) · [Visit A City alternatives](https://nomadswipe.com/alternatives/visit-a-city-alternatives.html) · [Apps like Omio](https://nomadswipe.com/alternatives/omio-alternatives.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/)
+See also: [Best travel app for NYC](https://nomadswipe.com/alternatives/best-travel-app-for-nyc.html) · How to use the Citymapper app · [Rome2Rio alternatives](https://nomadswipe.com/alternatives/rome2rio-alternatives.html) · [How to use Moovit offline](https://nomadswipe.com/alternatives/how-to-use-moovit-offline.html) · [Google Maps lists alternatives](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html) · [Swipe travel apps](https://nomadswipe.com/alternatives/swipe-travel-apps.html) · [Visit A City alternatives](https://nomadswipe.com/alternatives/visit-a-city-alternatives.html) · [Apps like Omio](https://nomadswipe.com/alternatives/omio-alternatives.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/)
 
 Related guide: [apps like Moovit](https://nomadswipe.com/alternatives/moovit-alternatives.html).
 

@@ -184,7 +184,7 @@ On 11 November 2026 I read Rome2Rio's home page (through a page-summary tool, be
 
 - NomadSwipe: [its Play listing](https://nomadswipe.com/go/play/inline/rome2rio-alternatives) and [App Store page](https://nomadswipe.com/go/ios/inline/rome2rio-alternatives), plan limits and offline wording (read 11 November 2026; 50+ downloads on Google Play per our internal proof list, last checked 9 November 2026).
 
-See also: Map trip planner with multiple stops · [Swipe to save places in a city](https://nomadswipe.com/alternatives/swipe-travel-apps.html) · How to use Citymapper · [Google Maps list limits](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html) · [Apps like Omio](https://nomadswipe.com/alternatives/omio-alternatives.html) · [Apps like Skyscanner](https://nomadswipe.com/alternatives/skyscanner-alternatives.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/)
+See also: [Travel apps for Spain, Renfe trains included](https://nomadswipe.com/alternatives/best-travel-app-for-spain.html) · Map trip planner with multiple stops · [Swipe to save places in a city](https://nomadswipe.com/alternatives/swipe-travel-apps.html) · How to use Citymapper · [Google Maps list limits](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html) · [Apps like Omio](https://nomadswipe.com/alternatives/omio-alternatives.html) · [Apps like Skyscanner](https://nomadswipe.com/alternatives/skyscanner-alternatives.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/)
 
 Related guide: [apps like Moovit](https://nomadswipe.com/alternatives/moovit-alternatives.html).
 
