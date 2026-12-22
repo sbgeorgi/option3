@@ -41,6 +41,8 @@
 # web trips diary (Expo web export, app brain/diary-a2hs): rewrite keeps the URL so the router sees /travel-diary
 /travel-diary  /travel-diary.html  200
 /travel-diary/*  /travel-diary.html  200
+# guest sample deck (Expo web export, app brain/web-deck-1219 d77532f4), noindex, not in the sitemap
+/discover  /discover.html  200
 /best-time-to-visit/new-york-city  /best-time-to-visit/new-york-city.html  301!
 /best-time-to-visit/abu-dhabi  /best-time-to-visit/abu-dhabi.html  301!
 /best-time-to-visit/athens  /best-time-to-visit/athens.html  301!
