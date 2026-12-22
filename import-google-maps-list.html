@@ -106,6 +106,7 @@
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
 </div></footer>
 <script src="/static/takeout-import.js"></script>
+<script src="/static/list-dest.js"></script>
 <script>
 document.getElementById("csv").addEventListener("change", function (e) {
   var f = e.target.files[0], msg = document.getElementById("msg"), ol = document.getElementById("places");
@@ -114,6 +115,7 @@ document.getElementById("csv").addEventListener("change", function (e) {
     var rows = parseTakeoutCsv(text);
     if (!rows) { msg.textContent = "That does not look like a Takeout saved list: no Title column found."; return; }
     msg.textContent = rows.length ? rows.length + " places found in " + f.name + "." : "No places found in " + f.name + ".";
+    if (window.nsListDest) nsListDest.tag(rows.map(function (r) { return r.title + " " + r.note; }).join("\n"));
     rows.forEach(function (r) {
       var li = document.createElement("li");
       if (/^https?:\/\//i.test(r.url)) { var a = document.createElement("a"); a.href = r.url; a.rel = "noopener noreferrer"; a.target = "_blank"; a.textContent = r.title; li.appendChild(a); }
