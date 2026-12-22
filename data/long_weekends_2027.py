@@ -236,6 +236,7 @@ def page(section, skin, cta_style, today, n, ncountries):
 <!-- lw:section:start -->
 {section}
 <!-- lw:section:end -->
+<p>Philippines: see <a href="/holy-week-2027-philippines.html">Holy Week 2027 dates and the 25–28 March long weekend</a>.</p>
   <h2>Method and source</h2>
   <p>Source: <a href="https://date.nager.at/">Nager.Date</a> public holiday API, <code>https://date.nager.at/api/v3/PublicHolidays/{YEAR}/XX</code>, retrieved {today}. We keep only nationwide holidays (<code>global = true</code>), so holidays that apply to some regions, states or counties only are left out. Holidays on a Wednesday, Saturday or Sunday are not listed. The time-off window counts adjoining weekends and other nationwide holidays, and uses {YEAR} holidays only, so a window at either end of the year may run longer than shown. Dates are as the API lists them: a country that moves a holiday to another day (for example a substitute Monday) may differ, so check your employer's calendar before you book. Employers' own extra days are not counted.{missing_note}</p>
   <h2>Licence and reuse</h2>
