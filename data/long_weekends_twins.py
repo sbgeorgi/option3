@@ -45,7 +45,7 @@ LANG = {
         lic_p='Uso livre sob <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: cite "NomadSwipe" com um link para esta página. Dados dos feriados: Nager.Date.',
         corr="Correções",
         corr_p='Viu uma data errada? Escreva para <a href="mailto:support@nomadswipe.com?subject=Feriados%20prolongados%202027">support@nomadswipe.com</a> com a fonte oficial. Corrigimos os erros confirmados.',
-        cta='Planeje as emendas no mapa: <a href="{play}" rel="nofollow">Baixar o NomadSwipe no Google Play</a>.'),
+        cta='Planeje as emendas no mapa: <a href="{play}" rel="nofollow">Baixar o NomadSwipe</a>.'),
     "es": dict(
         out="es/data/puentes-2027.html", html="es-419", hl="es_419", slug="puentes-2027", and_="y", to="al",
         codes=["MX", "CO", "CL", "PE", "AR"], names={"MX": "México", "CO": "Colombia", "CL": "Chile", "PE": "Perú", "AR": "Argentina"},
@@ -72,13 +72,13 @@ LANG = {
         lic_p='Uso libre bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: cita "NomadSwipe" con un enlace a esta página. Datos de feriados: Nager.Date.',
         corr="Correcciones",
         corr_p='¿Viste una fecha equivocada? Escribe a <a href="mailto:support@nomadswipe.com?subject=Puentes%202027">support@nomadswipe.com</a> con la fuente oficial. Corregimos los errores confirmados.',
-        cta='Planea tus puentes en el mapa: <a href="{play}" rel="nofollow">Descarga NomadSwipe en Google Play</a>.'),
+        cta='Planea tus puentes en el mapa: <a href="{play}" rel="nofollow">Descarga NomadSwipe</a>.'),
 }
 
 
-def play_url(L):
-    utm = f"utm_source=nomadswipe.com&utm_medium=page&utm_campaign={L['slug']}&utm_content={L['slug']}"
-    return f"{PLAY}&amp;hl={L['hl']}&amp;{utm.replace('&', '&amp;')}&amp;referrer={quote(utm, safe='')}"
+def play_url(L, spot="inline"):
+    # device-aware store route (B13b334): /go/app sends iPhone to the App Store, Android to Play
+    return f"/go/app/{spot}/{L['out'].split('/')[0]}-{L['slug']}"
 
 
 def build(key, rows_all, today, skin):
@@ -181,6 +181,7 @@ def build(key, rows_all, today, skin):
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">{L['guides']}</a> <a href="/support.html">{L['support']}</a> <a href="/privacypolicy.html">{L['privacy']}</a> <a href="/terms.html">{L['terms']}</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">{L['cookies']}</a></p>
 </div></footer>
 
+<script defer src="/static/ns/cta.js" data-slug="{L['out'].split('/')[0]}-{L['slug']}"></script>
 </body>
 </html>
 """
