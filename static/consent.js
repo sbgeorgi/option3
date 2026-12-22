@@ -10,12 +10,26 @@
   function get() { try { var v = localStorage.getItem(KEY); return v === 'granted' || v === 'denied' ? v : null; } catch (e) { return null; } }
   function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
+  // GA must never see sign-in tokens or one-time codes (web diary redirects): B14c294.
+  var SECRET = /^(access_token|refresh_token|provider_token|provider_refresh_token|id_token|token|token_hash|code)$/;
+  function cleanUrl(u) {
+    try {
+      var x = new URL(u), dirty = false;
+      Array.from(x.searchParams.keys()).forEach(function (k) { if (SECRET.test(k)) { x.searchParams.delete(k); dirty = true; } });
+      if (/(^#|&)(access_token|refresh_token|provider_token|id_token|code)=/.test(x.hash)) { x.hash = ''; dirty = true; }
+      return dirty ? x.href : u;
+    } catch (e) { return u.split(/[?#]/)[0]; }
+  }
+
   function load() {
     if (loaded) return;
     loaded = true;
     gtag('consent', 'update', { analytics_storage: 'granted' });
     gtag('js', new Date());
-    gtag('config', ID, { anonymize_ip: true });
+    var cfg = { anonymize_ip: true };
+    if (cleanUrl(location.href) !== location.href) cfg.page_location = cleanUrl(location.href);
+    if (cleanUrl(document.referrer) !== document.referrer) cfg.page_referrer = cleanUrl(document.referrer);
+    gtag('config', ID, cfg);
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
@@ -133,6 +147,7 @@
   function langBar() {
     var lang = (navigator.language || '').toLowerCase(), c = null;
     for (var i = 0; i < LANGS.length; i++) if (lang.indexOf(LANGS[i].code) === 0) c = LANGS[i];
+    if (location.pathname.indexOf('/travel-diary') === 0) return; // the diary is the app and picks its own language
     if (!c || location.pathname.indexOf('/' + c.code + '/') === 0) return;
     try { if (localStorage.getItem(c.key)) return; } catch (e) {}
     var bar = document.createElement('div'), a = document.createElement('a'), x = document.createElement('button');
