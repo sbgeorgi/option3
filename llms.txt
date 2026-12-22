@@ -23,6 +23,8 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Trip Planner App Ratings 2026: Play, App Store, Trustpilot](https://nomadswipe.com/data/trip-planner-ratings.html): Ratings and review counts for 12 trip planner apps (Wanderlog, TripIt, Polarsteps, Roadtrippers and more) on Google Play, the App Store and Trustpilot, read 12 Dec 2026, with a CSV.
 - [Classroom Lesson: Sort and Share-of-Total With Real City Data](https://nomadswipe.com/data/classroom.html): free 30-minute CC BY spreadsheet lesson on 3,578 places in 14 cities, six questions and an answer key.
 - [Data updates feed (Atom)](https://nomadswipe.com/data/feed.xml): one entry per new data page, monthly dataset refresh or correction on /data/
+- [Plug and Voltage by Country: 53 Countries, Dec 2026](https://nomadswipe.com/plug-and-voltage.html): Plug types, voltage and frequency for 53 countries from worldstandards.eu, checked against Wikipedia, 12 Dec 2026. Adapter or converter?
+- [Trip planner app cost calculator](https://nomadswipe.com/trip-app-cost-calculator.html): enter trips per year and days per trip to see what Wanderlog Pro, TripIt Pro and Stippl PRO cost a year, a trip and a travel day, against the free tier
 - [Alternatives hub](https://nomadswipe.com/alternatives/): honest comparisons with other trip planners
 - [Travel app questions, answered](https://nomadswipe.com/questions.html): 35 questions people search, each with a short answer and a link to the guide that owns it. 19 Dec 2026.
 - [Tripbase Alternatives: 5 Sites and Apps Compared (Dec 2026)](https://nomadswipe.com/alternatives/tripbase-alternatives.html): Tripbase alternatives read from each site on 12 Dec 2026: Nomads.com, Mindtrip, Wanderlog, Lonely Planet, plus NomadSwipe (ours).
