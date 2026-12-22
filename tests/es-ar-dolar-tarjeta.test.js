@@ -34,16 +34,16 @@ test("city list comes from the deck data (city-places-2026-12.json), without Bue
   assert.ok(deck.includes("Buenos Aires") && !CITIES.some((c) => c[0] === "Buenos Aires"));
 });
 
-test("page: es-AR hreflang pair, canonical, one Play CTA with utm, cta.js slug and QR", () => {
+test("page: es-AR hreflang pair, canonical, one /go store CTA, cta.js slug and QR", () => {
   const t = read(PAGE);
   assert.ok(t.startsWith("<!doctype html>\n<html lang=\"es-AR\">") || t.startsWith("<!doctype html>\r\n<html lang=\"es-AR\">"));
   assert.ok(t.includes(`rel="canonical" href="${URL}"`));
   assert.ok(t.includes(`hreflang="es-AR" href="${URL}"`));
   assert.ok(t.includes('hreflang="es-419" href="https://nomadswipe.com/es/convertidor-de-moneda.html"'));
   assert.ok(t.includes('hreflang="x-default"'));
-  const play = t.match(/href="(https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.gchertkov\.SwipeNomad[^"]+)"/g) || [];
-  assert.equal(play.length, 1);
-  assert.ok(play[0].includes("utm_source=nomadswipe.com") && play[0].includes("utm_campaign=presupuesto-viaje-dolar-tarjeta"));
+  // B13b334: the CTA goes through /go/app (device routing; go.js adds utm_campaign=<slug>), never straight to Play.
+  assert.equal((t.match(/href="\/go\/app\/(top|inline)\/es-presupuesto-viaje-dolar-tarjeta"/g) || []).length, 1);
+  assert.ok(!/href="https:\/\/play\.google\.com/.test(t));
   assert.equal((t.match(/static\/ns\/cta\.js/g) || []).length, 1);
   assert.ok(t.includes('data-slug="es-presupuesto-viaje-dolar-tarjeta"'));
   assert.ok(fs.existsSync(path.join(root, "static/ns/qr/es-presupuesto-viaje-dolar-tarjeta.svg")));

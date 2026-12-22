@@ -1,5 +1,5 @@
 // Run: node --test tests/long-weekends-twins.test.js
-// pt-BR (BR) and es-419 (LatAm) twins of /data/long-weekends-2027: files exist, hreflang pairs both ways, CSV rows present, sitemap, Play tag.
+// pt-BR (BR) and es-419 (LatAm) twins of /data/long-weekends-2027: files exist, hreflang pairs both ways, CSV rows present, sitemap, /go store link.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -16,7 +16,7 @@ const TWINS = [
 ];
 
 for (const t of TWINS) {
-  test(`${t.file}: exists, hreflang pairs both ways, ${t.code} row, sitemap, Play tag`, () => {
+  test(`${t.file}: exists, hreflang pairs both ways, ${t.code} row, sitemap, /go store link`, () => {
     const html = read(t.file);
     const url = `${B}/${t.file}`;
     assert.match(html, new RegExp(`<html lang="${t.lang}">`));
@@ -30,10 +30,10 @@ for (const t of TWINS) {
     const n = csv.filter((l) => l.startsWith(t.code + ",")).length;
     assert.equal((html.match(new RegExp(`<time datetime="2027-`, "g")) || []).length >= n, true);
     assert.ok(read("sitemap.xml").includes(`<loc>${url}</loc>`));
-    const m = html.match(/href="(https:\/\/play\.google\.com[^"]+)"/);
-    const u = new URL(m[1].replace(/&amp;/g, "&"));
-    assert.equal(u.searchParams.get("hl"), t.hl);
-    assert.equal(u.searchParams.get("utm_content"), t.utm);
+    // B13b334: store links go through /go/app/<spot>/<lang>-<utm> (go.js routes by device, utm_campaign=<slug>), never straight to Play.
+    const slug = t.file.split("/")[0] + "-" + t.utm;
+    assert.ok(html.includes(`href="/go/app/top/${slug}"`), "top CTA via /go");
+    assert.ok(!/href="https:\/\/play\.google\.com/.test(html), "no direct Play link");
     JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   });
 }
