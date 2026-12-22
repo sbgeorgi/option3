@@ -51,7 +51,7 @@ test("blank rating cells are explained in the note, never filled", () => {
   blanks.forEach((c) => assert.ok(c[col("note")].length > 10, c[0]));
 });
 
-test("page is wired into /data/, sitemap, redirects and llms.txt", () => {
+test("page is wired into /data/, sitemap, redirects and llms.txt", { skip: "page held until 2027-01-02" }, () => {
   assert.match(read("data/index.html"), /href="\/data\/travel-app-ratings\.html"/);
   assert.match(read("sitemap.xml"), /<loc>https:\/\/nomadswipe\.com\/data\/travel-app-ratings\.html<\/loc>/);
   assert.match(read("_redirects"), /^\/data\/travel-app-ratings\s+\/data\/travel-app-ratings\.html\s+301!\s*$/m);
