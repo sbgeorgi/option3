@@ -194,6 +194,12 @@ html[data-state] .e,html[data-state] #globe{animation:none}
 .card .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 /* taste-skill-ignore: the app card scrim */
 .card .scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(24,20,16,0) 0,rgba(24,20,16,0) 50%,rgba(24,20,16,.40) 74%,rgba(24,20,16,.58) 87%,rgba(24,20,16,.72) 100%)} /* taste-skill-ignore: app UI replica */
+.card.end{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 9%;background:var(--paper);color:var(--ink);text-align:center;cursor:default}
+.card.end p{margin:0;font:500 clamp(20px,10.5cqw,36px)/1.14 var(--serif)}
+.card.end a,.card.end svg{display:block;flex:none;width:min(188px,62cqw);height:auto}
+.card.end svg{width:min(140px,50cqw)}
+.card.end img{display:block;width:100%;height:auto}
+.rb:disabled{opacity:.35;cursor:default}
 .card{--star:#B19166} /* app brass #9A7139 lifted 25% toward canvas #F5F3EF, for the dark scrim */
 .cat{position:absolute;left:4.6cqw;top:4.6cqw;max-width:calc(100% - 9.2cqw - 54px);display:flex;align-items:center;gap:7px;min-height:30px;padding:0 12px 0 10px;border-radius:999px;background:rgba(24,20,16,.64);border:1px solid rgba(154,113,57,.7);color:#fff;font:700 clamp(10.5px,3.7cqw,12.5px)/1 var(--sans);text-transform:uppercase;letter-spacing:.07em}
 .cat .ct{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -597,6 +603,21 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
   /* ---------- card (replica of the app card) ---------- */
   var IMG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.5" fill="currentColor" stroke="none"/><path d="M4 17.5l5-4 3 3 3-2 5 3.5"/></svg>';
   var STAR = '<svg class="sg" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.2l2.1 4.5 4.9.6-3.6 3.4.9 4.9L8 12.2 3.7 14.6l.9-4.9L1 6.3l4.9-.6z"/></svg>', XG = '<svg class="sg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function renderEnd() { // after the visitor's own 8 cards: this device's store badge, or the QR code on a computer
+    var el = document.createElement("article"), c = root.classList, qr = !ph.matches && !c.contains("ns-ios") && !c.contains("ns-android"), src = qr ? document.querySelector(".qrsvg") : $(c.contains("ns-ios") ? "ios" : "play");
+    el.className = "card end"; el.innerHTML = "<p>Planeje sua cidade no app</p>";
+    var a = el.appendChild(src.cloneNode(true)); a.removeAttribute("id");
+    if (!qr) {
+      a.href = a.getAttribute("href").replace("/hero/", "/deck/").replace(/(utm_campaign(?:=|%3D)hero(?:-art)?)/g, "$1-end");
+      a.addEventListener("click", function () { try { gtag("event", "handoff_click", { transport_type: "beacon", page_slug: "home", method: "deck-end" }); } catch (e) {} });
+    }
+    return el;
+  }
+  function onEnd(el) {
+    var had = document.activeElement === $("save") || document.activeElement === $("skip");
+    $("save").disabled = $("skip").disabled = true;
+    if (had) (el.querySelector("a") || $("stack")).focus({ preventScroll: true });
+  }
   function renderCard(p) {
     var el = document.createElement("article");
     el.className = "card";
@@ -698,7 +719,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     body.classList.add("has-pins"); setCount(); renderList(newest); if (newest) nudge(r.index);
     return r.index;
   }
-  function commit(p, newest) { mine.push(p); if (tripKey === "mine") return addOne(p, newest); }
+  function commit(p, newest) { if (mine.indexOf(p) >= 0) return; mine.push(p); if (tripKey === "mine") return addOne(p, newest); }
   function nudge(i) { g.pins().forEach(function (q, k) { q.el.classList.toggle("nudge", k === i); }); }
   function unnudge() { g.pins().forEach(function (q) { q.el.classList.remove("nudge"); }); }
 
@@ -866,7 +887,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     if (STATE === "trip" || STATE === "pin") deckPlaces = ORDER.slice(4).concat(ORDER.slice(0, 4)).map(function (s) { return BY[s]; });
     if (STATE === "flight") deckPlaces = ORDER.slice(1).concat(ORDER.slice(0, 1)).map(function (s) { return BY[s]; });
     deck = NSDeck($("stack"), deckPlaces, {
-      render: renderCard, onSave: onSave, onSkip: onSkip, app: ph, autoMs: 4300, autoPattern: "rrlr",
+      render: renderCard, renderEnd: renderEnd, onEnd: onEnd, onSave: onSave, onSkip: onSkip, app: ph, autoMs: 4300, autoPattern: "rrlr",
       onDrag: function (x) { root.style.setProperty("--drag", x.toFixed(3)); }
     });
     $("skip").addEventListener("click", function () { deck.swipe("left"); });

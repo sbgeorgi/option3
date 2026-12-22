@@ -6,6 +6,8 @@
      onTop(place, index),                   // a new card became the top card (also fired once at start)
      onDrag(x)                              // -1..1 while dragging, 0 on release (also set as --drag on stage)
      loop: true                             // deal the places again when they run out
+     renderEnd() -> HTMLElement             // optional: after the first real interaction each place is dealt once more, then this card stays on top
+     onEnd(cardEl)                          // the end card is the top card
      app: MediaQueryList                    // while it matches, drag physics follow the phone app: 14deg per screen width, commit at 24% of it, fly-off 1.35x it, --drag = 0..1 progress to the commit point
    });
    d.swipe("right"|"left")   d.auto(true|false)  attract mode, stops for good on the first real interaction
@@ -16,24 +18,26 @@
   window.NSDeck = function (stage, places, opts) {
     var o = Object.assign({ loop: true, visible: 3, autoMs: 2600, autoPattern: "rrlr" }, opts || {});
     var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var next = 0, cards = [], timer = 0, touched = false, paused = false, autoN = 0, busy = false;
+    var next = 0, cards = [], timer = 0, touched = false, paused = false, autoN = 0, busy = false, last = Infinity, ended = false;
 
     function app() { return !!(o.app && o.app.matches); }
     function deal() {
-      while (cards.length < o.visible && (o.loop || next < places.length)) {
+      while (cards.length < o.visible && next < last && (o.loop || next < places.length)) {
         var i = next++ % places.length, el = o.render(places[i], i);
         el._place = places[i]; el._i = i; el.style.touchAction = "pan-y"; el.setAttribute("draggable", "false");
         stage.insertBefore(el, stage.firstChild); cards.push(el);
       }
+      if (o.renderEnd && next >= last && !ended && cards.length < o.visible) { ended = true; var end = o.renderEnd(); end._end = true; stage.insertBefore(end, stage.firstChild); cards.push(end); }
       cards.forEach(function (c, d) { c.dataset.depth = d; c.inert = d > 0; c.style.transform = ""; c.style.transition = ""; });
-      if (cards[0]) { bind(cards[0]); o.onTop && o.onTop(cards[0]._place, cards[0]._i); }
+      if (cards[0] && cards[0]._end) { o.onEnd && o.onEnd(cards[0]); }
+      else if (cards[0]) { bind(cards[0]); o.onTop && o.onTop(cards[0]._place, cards[0]._i); }
     }
     function setDrag(x) {
       stage.style.setProperty("--drag", x.toFixed(3)); stage.dataset.drag = x > 0.25 ? "right" : x < -0.25 ? "left" : "";
       o.onDrag && o.onDrag(x);
     }
     function leave(el, dir, vx) {
-      if (busy) return; busy = true;
+      if (busy || el._end) return; busy = true;
       var rect = el.getBoundingClientRect(), A = app(), w = A ? innerWidth * 1.35 : stage.clientWidth * 1.25 + 120, sign = dir === "right" ? 1 : -1;
       el.dataset.out = dir; cards.shift(); setDrag(0);
       if (dir === "right") o.onSave && o.onSave(el._place, el, rect); else o.onSkip && o.onSkip(el._place, el);
@@ -70,7 +74,7 @@
       }
       el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
     }
-    function stop() { touched = true; clearTimeout(timer); timer = 0; stage.dataset.auto = ""; }
+    function stop() { if (!touched && o.renderEnd) last = next - cards.length + places.length; /* from here the visitor meets each place once */ touched = true; clearTimeout(timer); timer = 0; stage.dataset.auto = ""; }
     function tick() {
       timer = 0; if (touched || paused) return;
       if (!document.hidden && cards[0]) leave(cards[0], o.autoPattern[autoN++ % o.autoPattern.length] === "l" ? "left" : "right", 0);
