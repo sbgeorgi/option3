@@ -232,3 +232,13 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Sydney](https://nomadswipe.com/cities/sydney.md): 138 places in the deck, top 10 as Markdown
 - [Barcelona](https://nomadswipe.com/cities/barcelona.md): 136 places in the deck, top 10 as Markdown
 - [Buenos Aires](https://nomadswipe.com/cities/buenos-aires.md): 76 places in the deck, top 10 as Markdown
+- [Best Time to Visit New York City: Month by Month Weather](https://nomadswipe.com/best-time-to-visit/new-york-city.html): best months (June and August) with a 12-month table of average highs and rain days from 2016-2025 Open-Meteo data
+- [Best Time to Visit Abu Dhabi: Month by Month Weather](https://nomadswipe.com/best-time-to-visit/abu-dhabi.html): best months (January, February and December) with a 12-month table of average highs and rain days from 2016-2025 Open-Meteo data
+- [Best Time to Visit Athens: Month by Month Weather](https://nomadswipe.com/best-time-to-visit/athens.html): best months (May, September and October) with a 12-month table of average highs and rain days from 2016-2025 Open-Meteo data
+- [Best Time to Visit Barcelona: Month by Month Weather](https://nomadswipe.com/best-time-to-visit/barcelona.html): best months (June and September) with a 12-month table of average highs and rain days from 2016-2025 Open-Meteo data
+- [Best Time to Visit Budapest: Month by Month Weather](https://nomadswipe.com/best-time-to-visit/budapest.html): best months (June, July and August) with a 12-month table of average highs and rain days from 2016-2025 Open-Meteo data
+- [Best Time to Visit Buenos Aires: Month by Month Weather](https://nomadswipe.com/best-time-to-visit/buenos-aires.html): best months (February, November and December) with a 12-month table of average highs and rain days from 2016-2025 Open-Meteo data
+- [Best Time to Visit Chicago: Month by Month Weather](https://nomadswipe.com/best-time-to-visit/chicago.html): best months (June, August and September) with a 12-month table of average highs and rain days from 2016-2025 Open-Meteo data
+- [Best Time to Visit Las Vegas: Month by Month Weather](https://nomadswipe.com/best-time-to-visit/las-vegas.html): best months (April and October) with a 12-month table of average highs and rain days from 2016-2025 Open-Meteo data
+- [Best Time to Visit Lisbon: Month by Month Weather](https://nomadswipe.com/best-time-to-visit/lisbon.html): best months (July, August and September) with a 12-month table of average highs and rain days from 2016-2025 Open-Meteo data
+- [Best Time to Visit Rome: Month by Month Weather](https://nomadswipe.com/best-time-to-visit/rome.html): best months (June and September) with a 12-month table of average highs and rain days from 2016-2025 Open-Meteo data
