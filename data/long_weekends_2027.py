@@ -181,6 +181,7 @@ def page(section, skin, cta_style, today, n, ncountries):
          "description": DESC, "url": URL + ".html", "dateModified": today, "inLanguage": "en",
          "temporalCoverage": f"{YEAR}-01-01/{YEAR}-12-31", "license": "https://creativecommons.org/licenses/by/4.0/",
          "isBasedOn": "https://date.nager.at/",
+         "identifier": "https://doi.org/10.5281/zenodo.25218224",
          "creator": {"@type": "Organization", "name": "NomadSwipe", "url": "https://nomadswipe.com/"},
          "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": URL + ".csv"},
                           {"@type": "DataDownload", "encodingFormat": "text/calendar", "contentUrl": URL + ".ics"}]},
@@ -244,6 +245,7 @@ def page(section, skin, cta_style, today, n, ncountries):
   <h2>Method and source</h2>
   <p>Source: <a href="https://date.nager.at/">Nager.Date</a> public holiday API, <code>https://date.nager.at/api/v3/PublicHolidays/{YEAR}/XX</code>, retrieved {today}. We keep only nationwide holidays (<code>global = true</code>), so holidays that apply to some regions, states or counties only are left out. Holidays on a Wednesday, Saturday or Sunday are not listed. The time-off window counts adjoining weekends and other nationwide holidays, and uses {YEAR} holidays only, so a window at either end of the year may run longer than shown. Dates are as the API lists them: a country that moves a holiday to another day (for example a substitute Monday) may differ, so check your employer's calendar before you book. Employers' own extra days are not counted.{missing_note}</p>
   <h2>Licence and reuse</h2>
+  <p>Cite as: Chertkov, G. (2026). NomadSwipe long weekends and bridge days 2027. Zenodo. <a href="https://doi.org/10.5281/zenodo.25218224">https://doi.org/10.5281/zenodo.25218224</a>. License CC-BY-4.0.</p>
   <p>Free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: credit "NomadSwipe" with a link to this page. Underlying holiday data: Nager.Date. Datasets on one page: <a href="/data/">NomadSwipe data</a>.</p>
   <h2>Corrections</h2>
   <p>Spotted a wrong date? Email <a href="mailto:support@nomadswipe.com?subject=Long%20weekends%202027">support@nomadswipe.com</a> with the official source. We fix confirmed errors and update the date at the top of the page. Last built {today}.</p>

@@ -24,7 +24,7 @@ test("pt page has the five dated figures, the pt-BR PDF and the pt Play link", (
   const pt = read("pt/imprensa.html");
   const nums = pt.split('id="numeros"')[1].split('id="kit"')[0];
   assert.equal((nums.match(/<li>/g) || []).length, 5);
-  assert.equal((nums.match(/Citar como:/g) || []).length, 3); // long-weekends page has no cite line
+  assert.equal((nums.match(/Citar como:/g) || []).length, 4);
   assert.ok(pt.includes("press-kit-2026-12.pt-BR.pdf"));
   assert.match(pt, /play\.google\.com\/store\/apps\/details\?id=com\.gchertkov\.SwipeNomad&amp;hl=pt_BR&amp;utm_source=press/);
   assert.ok(fs.existsSync(path.join(root, "press/nomadswipe-press-kit-2026-12.pt-BR.pdf")));
