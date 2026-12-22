@@ -233,6 +233,7 @@ def page(section, skin, cta_style, today, n, ncountries):
   <div class="ns-mast"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">NomadSwipe</a> &rsaquo; <a href="/data/">Data</a> &rsaquo; Long weekends 2027</nav>
   <h1>Long Weekends and Bridge Days 2027: {k} Countries</h1></div>
   <p>Every nationwide public holiday in 2027 that falls on a Monday, Tuesday, Thursday or Friday, for {names_list()}. A Monday or Friday holiday gives a 3-day weekend with no leave. A Tuesday or Thursday holiday gives a 4-day weekend if you take the one day in between (the PTO day). Download the tables as <a href="/data/long-weekends-2027.csv">CSV</a> or add them to your calendar as <a href="/data/long-weekends-2027.ics">ICS</a>.</p>
+  <p>In Spanish: <a href="/es/semana-santa-2027.html" hreflang="es-419" lang="es">Semana Santa 2027: fechas y feriados</a> (Holy Week dates).</p>
 <!-- lw:section:start -->
 {section}
 <!-- lw:section:end -->

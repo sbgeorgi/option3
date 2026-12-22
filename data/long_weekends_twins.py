@@ -103,7 +103,10 @@ def build(key, rows_all, today, skin):
             if pto:  # same rule as the EN generator: Tuesday bridges to Monday, Thursday to Friday
                 win += f" ({L['take']} {fmt(day - timedelta(days=1) if day.weekday() == 1 else day + timedelta(days=1))})"
             typ = L["t_opt"] if "ponto facultativo" in r["local_name"] else L["t_bridge"] if pto else L["t_long"]
-            t.append(f'<tr><th scope="row"><time datetime="{day}">{fmt(day)}</time></th><td>{e(r["local_name"])}</td><td>{typ}</td>'
+            name = e(r["local_name"])
+            if key == "es" and day.month == 3 and name.endswith(" Santo"):
+                name += ' (<a href="/es/semana-santa-2027.html">Semana Santa 2027</a>)'
+            t.append(f'<tr><th scope="row"><time datetime="{day}">{fmt(day)}</time></th><td>{name}</td><td>{typ}</td>'
                      f'<td>{r["days_off"]}</td><td>{pto}</td><td>{win}</td></tr>')
         t += ["</tbody>", "</table></div>"]
         parts.append(f'<h2 id="{code.lower()}">{nm} ({code}) 2027</h2>\n' + "\n".join(t))
