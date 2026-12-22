@@ -29,6 +29,9 @@ p.lead{font-size:17px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;font:700 16px var(--fb);text-decoration:none}
 .btn-coral{background:var(--coral);color:#fff}
 .btn-line{border:1px solid rgba(241,243,240,.3);color:var(--paper)}
+.share-btn{min-height:52px;min-width:44px;cursor:pointer;background:none;font:inherit}
+.share-btn:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .btn:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
 .note{font-size:14px;color:var(--muted)}
 .pair{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
@@ -76,7 +79,10 @@ html.ios #ios{order:-1}
   </div>
   <a class="btn btn-line" id="open" href="nomadswipe://">¿Ya tienes la app? Abrir el viaje</a>
   <p class="note">En iPhone, vuelve a esta página después de instalar y toca “Abrir el viaje” para que aparezca en Viajes.</p>
+  <button type="button" class="btn btn-line share-btn" id="share" data-copied="Enlace copiado" data-share-text="Comparte este viaje en NomadSwipe"><span>Compartir este viaje</span></button><span class="sr-only" id="share-status" role="status" aria-live="polite"></span>
 </main>
+<script src="/static/consent.js"></script>
+<script defer src="/static/share.js"></script>
 <script>
 (function () {
   var SUPABASE_URL = 'https://xthxuinnbudldwklxlyr.supabase.co';
