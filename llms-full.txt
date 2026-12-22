@@ -12146,7 +12146,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 [Get the app on Google Play](https://nomadswipe.com/go/play/early/import-google-maps-list)
 
-NomadSwipe turns a list of places into a map you can swipe through and open on the trip (Android).
+The NomadSwipe app does not import this file. It is for choosing places: swipe real places in a city, save the ones you like and see them on a map (Android and iPhone).
 
 ## NomadSwipe Story Ideas 2027: Dated Hooks With One Figure Each
 
@@ -13210,11 +13210,11 @@ Six itinerary apps, from each app's own page, read on 16 December 2026
 
 AppPlatform, as statedWhat it does for a holiday itineraryPrice, as stated on its page
 
-NomadSwipe (Android and iPhone, ours)Android on Google Play, iPhone on the App StoreDifferent need: swipe places to save, see them on a map, build a day plan. Route builder: tap saved places in order, up to 10 stops, drag to reorder.See the plans section of its Google Play listing
+NomadSwipe (Android and iPhone, ours)Android on Google Play, iPhone on the App StoreDifferent need: swipe places to save and see them on a map; you plan each day yourself. Route builder: tap saved places in order, up to 10 stops, drag to reorder.See the plans section of its Google Play listing
 
 WanderlogWeb, plus a mobile app (page links its app listings)Itinerary and map in one view; add places from guides; import flight and hotel reservations by forwarding emails; split expenses; checklists; live syncing and shared editing.Page calls it "a free travel app"; Pro unlocks offline access, unlimited attachments, flight deals and export to Google Maps. No price figure on the page read.
 
-TripItWeb, plus a mobile appBuilds an itinerary from confirmation emails you forward to plans@tripit.com, whichever site you booked on.Sign-up is
+TripItWeb, plus a mobile appBuilds an itinerary from confirmation emails you forward to plans@tripit.com, whichever site you booked
 
 ## TravelSpend Free Alternative: 6 Apps Compared (Dec 2026)
 
@@ -14718,7 +14718,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 - Google Maps: the one app to have. Places, directions on foot and by train or bus, and saved lists.
 
-- NomadSwipe, different need: choosing the places. An Android app where you swipe real places, save them, see them on a map and build a trip.
+- NomadSwipe, different need: choosing the places. An Android and iPhone app where you swipe real places, save them, see them on a map and build a trip.
 
 - MTA app: live subway and bus arrivals from the agency that runs them.
 
@@ -14750,7 +14750,7 @@ Citymapper prices (in the cost section) and Wanderlog prices are from their US A
 
 #### Best travel map app for NYC: Google Maps
 
-A New York visit is mostly a string of short hops, so the map is the app
+A New York visit is mostly a string of short hops, so the map is
 
 ## Verdict and price: best travel app for Spain? (2026)
 

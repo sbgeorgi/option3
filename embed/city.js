@@ -33,5 +33,7 @@
   root.fetch("/data/host-card-places.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     var name = findCity(d.cities, slug);
     box.innerHTML = cardHtml(slug, name, name ? d.cities[name] : []);
+    var get = box.querySelector(".get"); // iPhone readers get the App Store
+    if (get && /iPhone|iPad|iPod/.test(root.navigator.userAgent)) get.href = "https://apps.apple.com/app/id6825559595";
   }, function () { box.textContent = "The card did not load. Reload to try again."; });
 })(typeof window !== "undefined" ? window : globalThis);

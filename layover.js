@@ -75,8 +75,9 @@
             ol.appendChild(el("li", p.name + " (" + p.kind + "): " + p.km.toFixed(1) + " km from the centre, about " + p.hop + " min each way, plan " + p.visit + " min there."));
           });
           res.appendChild(ol);
-          var a = document.createElement("a"); a.href = PLAY; a.rel = "noopener";
-          var img = document.createElement("img"); img.src = "/static/ns/play-badge.png"; img.width = 188; img.height = 56; img.alt = "Keep these places in NomadSwipe: get it on Google Play";
+          var ios = /iPhone|iPad|iPod/.test(navigator.userAgent); // iPhone readers get the App Store
+          var a = document.createElement("a"); a.href = ios ? "/go/ios/inline/layover" : PLAY; a.rel = "noopener";
+          var img = document.createElement("img"); img.src = ios ? "/static/ns/app-store-badge.svg" : "/static/ns/play-badge.png"; img.width = ios ? 168 : 188; img.height = 56; img.alt = "Keep these places in NomadSwipe: get it on " + (ios ? "the App Store" : "Google Play");
           a.appendChild(img);
           var p = el("p"); p.appendChild(el("strong", "Keep these places on your phone. ")); p.appendChild(a); res.appendChild(p);
         } else res.appendChild(el("p", "None of the city's twelve deck places fit this window once the trips there and back are counted."));

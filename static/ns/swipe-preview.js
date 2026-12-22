@@ -1,8 +1,8 @@
-/* City page swipe preview (Ba1d8b2): the first five places the page already lists (ol.stops), as swipeable cards, then a Play button.
+/* City page swipe preview (Ba1d8b2): the first five places the page already lists (ol.stops), as swipeable cards, then a store button.
    Read-only: no sign-in, no network calls, no storage. Fills <section data-ns-swipe hidden>; without JS the section stays hidden.
-   The Play link is a plain play.google.com link, so cta.js counts the tap as play_click (placement = its utm_medium, city-preview). */
+   cta.js counts the /go/ tap (placement citypreview). */
 (function () {
-  var N = 5, PLAY = "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_medium=city-preview&referrer=utm_source%3Dnomadswipe.com%26utm_content%3Dcity-preview";
+  var N = 5, PLAY = "/go/app/citypreview/" + (location.pathname.split("/").pop().replace(/\.html$/, "") || "home"); // go.js picks the store by device
   // position 0..N-1 are cards, N is the Play card; moves clamp at both ends
   function step(i, d) { return Math.max(0, Math.min(N, i + d)); }
   // first N places: bold name + the sentence that follows, links flattened to text
@@ -26,7 +26,7 @@
   d.head.appendChild(st);
   var cardHtml = cards.map(function (c, k) {
     return '<div class="ns-sp__card" role="group" aria-roledescription="slide" aria-label="Place ' + (k + 1) + ' of ' + N + '"><small>Place ' + (k + 1) + " of " + N + "</small><b></b><p></p></div>";
-  }).join("") + '<div class="ns-sp__card" role="group" aria-roledescription="slide" aria-label="Open in the app"><b>Keep swiping in the app</b><p>Swipe real places in this city, keep the ones you like and see them on one map.</p><a class="btn" href="' + PLAY + '">Play: get NomadSwipe on Google Play</a></div>';
+  }).join("") + '<div class="ns-sp__card" role="group" aria-roledescription="slide" aria-label="Open in the app"><b>Keep swiping in the app</b><p>Swipe real places in this city, keep the ones you like and see them on one map.</p><a class="btn" href="' + PLAY + '">Get NomadSwipe</a></div>';
   box.innerHTML = '<h2>Swipe a preview of this city</h2><p class="ns-sp__sub">Five of the places from this guide. Swipe, or use the arrow keys.</p>'
     + '<div class="ns-sp__stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Five place preview"><div class="ns-sp__track">' + cardHtml + "</div></div>"
     + '<div class="ns-sp__bar"><button type="button" aria-label="Previous place">&#8249;</button><span class="ns-sp__pos" role="status" aria-live="polite"></span><button type="button" aria-label="Next place">&#8250;</button></div>';
