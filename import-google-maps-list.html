@@ -66,7 +66,7 @@
 <main id="main" class="wrap">
   <div class="ns-mast"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">NomadSwipe</a> &rsaquo; Import a Google Maps list</nav>
   <h1>Import a Google Maps saved list</h1></div>
-  <p class="lead">Pick the CSV for one saved list from your Google Takeout download (columns Title, Note, URL, Comment). It is read in this browser tab: nothing is uploaded and no account is needed. Not exported yet? <a href="/alternatives/how-to-export-locations-from-google-maps.html">How to export locations from Google Maps</a>.</p>
+  <p class="lead">Pick the CSV for one saved list from your Google Takeout download (columns Title, Note, URL, Comment). A My Maps KML or KMZ export, or Takeout's Saved Places.json, keeps each pin's coordinates. It is read in this browser tab: nothing is uploaded and no account is needed. Not exported yet? <a href="/alternatives/how-to-export-locations-from-google-maps.html">How to export locations from Google Maps</a>.</p>
 <!-- ns-cta:start -->
 <aside class="ns-ask" data-ask="early" aria-label="Try NomadSwipe">
     <div class="ns-demo" data-ns-demo>
@@ -84,7 +84,7 @@
   </aside>
 <!-- ns-cta:end -->
 
-  <p><input type="file" id="csv" accept=".csv,text/csv" aria-label="Choose a Takeout saved-list CSV"></p>
+  <p><input type="file" id="csv" accept=".csv,.kml,.kmz,.json,text/csv,application/json,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz" aria-label="Choose a Takeout CSV, a My Maps KML or KMZ, or a Saved Places.json"></p>
   <p id="msg" aria-live="polite"></p>
   <ol id="places"></ol>
   <p><a class="btn" href="/go/play/early/import-google-maps-list" rel="nofollow">Get the app on Google Play</a></p>
@@ -111,8 +111,24 @@
 document.getElementById("csv").addEventListener("change", function (e) {
   var f = e.target.files[0], msg = document.getElementById("msg"), ol = document.getElementById("places");
   ol.textContent = ""; if (!f) return;
-  f.text().then(function (text) {
-    var rows = parseTakeoutCsv(text);
+  placesFromFile(f).then(function (pins) {
+    if (pins) return showPins(pins);
+    return f.text().then(function (text) { showRows(parseTakeoutCsv(text)); });
+  }).catch(function (err) { msg.textContent = "Could not read " + f.name + ": " + err.message; });
+  function showPins(pins) {
+    msg.textContent = pins.length ? pins.length + " pins with coordinates found in " + f.name + "." : "No pins with coordinates found in " + f.name + ".";
+    pins.forEach(function (p) {
+      var li = document.createElement("li");
+      li.textContent = p.name + " (" + p.lat.toFixed(5) + ", " + p.lon.toFixed(5) + ")";
+      ol.appendChild(li);
+    });
+    if (!pins.length) return;
+    var go = document.createElement("a");
+    go.href = "/itinerary-to-map.html"; go.textContent = "Show these pins on the map";
+    go.onclick = function () { sessionStorage.setItem("nsPins", JSON.stringify(pins)); };
+    msg.appendChild(document.createTextNode(" ")); msg.appendChild(go);
+  }
+  function showRows(rows) {
     if (!rows) { msg.textContent = "That does not look like a Takeout saved list: no Title column found."; return; }
     msg.textContent = rows.length ? rows.length + " places found in " + f.name + "." : "No places found in " + f.name + ".";
     if (window.nsListDest) nsListDest.tag(rows.map(function (r) { return r.title + " " + r.note; }).join("\n"));
@@ -123,7 +139,7 @@ document.getElementById("csv").addEventListener("change", function (e) {
       if (r.note) li.appendChild(document.createTextNode(" - " + r.note));
       ol.appendChild(li);
     });
-  });
+  }
 });
 </script>
 <!-- ns-cta:start -->

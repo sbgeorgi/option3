@@ -1,7 +1,9 @@
-/* Itinerary to map: pasted text -> place lines -> Open-Meteo geocoding -> Leaflet map, KML and CSV. Plain JS, no deps besides Leaflet. */
+/* Itinerary to map: pasted text -> place lines -> Photon (OSM POIs) geocoding, Open-Meteo backup -> Leaflet map, KML and CSV. Plain JS, no deps besides Leaflet. */
 (function () {
   var MAX_LINES = 40;
   var GEO = "https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=";
+  // Open-Meteo knows towns, not venues (a 12-name probe placed 4 and put Sagrada Familia in Chile); Photon searches OSM POIs, biased to the trip's city.
+  var PHOTON = "https://photon.komoot.io/api/?limit=1&lang=en&q=";
   // Verbs and meal words that start an itinerary line but are not part of the place name.
   var LEAD = /^(?:(?:morning|afternoon|evening|lunch|dinner|breakfast|brunch)\s*[:\-–—]\s*|(?:visit|explore|see|walk to|walk through|stop at|check out|check in at|lunch at|dinner at|breakfast at|drinks at|head to|go to|arrive in|arrive at|tour|stroll through|stroll along)\s+)/i;
 
@@ -139,6 +141,27 @@
     return parts.length > 1 ? [line, parts[parts.length - 1]] : [line];
   }
 
+  function photonUrl(q, bias) {
+    return PHOTON + encodeURIComponent(q) + (bias ? "&lat=" + bias.lat + "&lon=" + bias.lon : "");
+  }
+  // Photon GeoJSON -> the Open-Meteo result shape the page already reads; null when nothing was found.
+  function fromPhoton(j) {
+    var f = j && j.features && j.features[0];
+    if (!f || !f.geometry || !f.geometry.coordinates) return null;
+    var pr = f.properties || {}, c = f.geometry.coordinates;
+    return { name: pr.name || pr.city || pr.street || "", latitude: c[1], longitude: c[0],
+      admin1: pr.city && pr.city !== pr.name ? pr.city : pr.state, country: pr.country };
+  }
+
+  // Deck matches per city, most first: [{city, slug, n}]; cities with no match are left out, so 0 matches gives [].
+  function deckSummary(hits) {
+    var by = {};
+    hits.forEach(function (p) { if (p) by[p.k] = (by[p.k] || 0) + 1; });
+    return Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }).map(function (c) {
+      return { city: c, slug: norm(c).replace(/ /g, "-"), n: by[c] };
+    });
+  }
+
   function xml(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
   }
@@ -169,7 +192,7 @@
   function textFromHash(h) { return new URLSearchParams(String(h).replace(/^#/, "")).get("text") || ""; }
 
   var api = { textFromHash: textFromHash, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
-    queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, MAX_LINES: MAX_LINES };
+    queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, photonUrl: photonUrl, fromPhoton: fromPhoton, deckSummary: deckSummary, MAX_LINES: MAX_LINES };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var $ = function (id) { return document.getElementById(id); };
@@ -183,11 +206,46 @@
     return deck;
   }
 
-  function lookup(q) {
+  function meteo(q) {
     return fetch(GEO + encodeURIComponent(q)).then(function (r) {
       if (!r.ok) throw new Error("The geocoding service answered " + r.status + ". Try again in a minute.");
       return r.json();
     }).then(function (j) { return j.results && j.results[0]; });
+  }
+  // Photon first (one retry on 503, it sheds load), Open-Meteo when Photon fails or finds nothing. Answers are cached per browser.
+  async function lookup(q, bias) {
+    var key = "nsgeo:" + (bias ? bias.lat + "," + bias.lon + ":" : "") + q, hit;
+    try { hit = JSON.parse(localStorage.getItem(key)); if (hit) return hit; } catch (e) {}
+    for (var t = 0; t < 2 && !hit; t++) {
+      try {
+        if (t) await sleep(1500);
+        var r = await fetch(photonUrl(q, bias));
+        if (r.status === 503) continue;
+        hit = r.ok ? fromPhoton(await r.json()) : null;
+        break;
+      } catch (e) { break; }
+    }
+    hit = hit || await meteo(q);
+    try { if (hit) localStorage.setItem(key, JSON.stringify(hit)); } catch (e) {}
+    return hit;
+  }
+
+  // One card per city with deck matches: "6 of your 9 places are in our Lisbon deck", opening the app (Play, App Store or /get by device).
+  function deckCards(hits, total) {
+    var box = $("deck-cards");
+    if (!box) return;
+    box.innerHTML = "";
+    deckSummary(hits).slice(0, 3).forEach(function (c) {
+      var p = document.createElement("p"), a = document.createElement("a");
+      p.className = "deck-card";
+      p.textContent = c.n + " of your " + total + " places are in our " + c.city + " deck. ";
+      a.href = "/go/app/deckcard/itinerary-to-map-" + c.slug;
+      a.rel = "nofollow";
+      a.textContent = "Swipe them in NomadSwipe";
+      p.appendChild(a);
+      box.appendChild(p);
+    });
+    box.hidden = !box.children.length;
   }
 
   function download(name, mime, body) {
@@ -216,19 +274,21 @@
     var status = $("status"), list = $("results"), go = $("go");
     var sd = $("start-day").value, stops = parseStops($("text").value, MAX_LINES, sd === "" ? null : +sd);
     var lines = stops.map(function (x) { return x.name; }), flagged = 0, snap = await loadDeck();
-    var cities = snap ? citiesIn($("text").value, snap.places) : null;
+    var cities = snap ? citiesIn($("text").value, snap.places) : null, hits = [], bias = null;
     if (window.nsListDest) nsListDest.tag($("text").value); // Play links carry the city the list names (nsdest)
     list.innerHTML = ""; found = [];
     $("exports").hidden = true; $("fix").hidden = true;
     if (!lines.length) { status.textContent = "Paste some text with place names first."; return; }
     go.disabled = true;
+    if ($("deck-cards")) $("deck-cards").hidden = true;
     try {
+      if (cities) { var bc = await meteo(cities[0]).catch(function () { return null; }); if (bc) bias = { lat: bc.latitude.toFixed(2), lon: bc.longitude.toFixed(2) }; }
       for (var i = 0; i < lines.length; i++) {
         status.textContent = "Looking up " + (i + 1) + " of " + lines.length + ": " + lines[i];
         var qs = queriesFor(lines[i]), hit = null, approx = false;
         for (var k = 0; k < qs.length && !hit; k++) {
-          if (k || i) await sleep(300); // stay well under the free API's rate limit
-          hit = await lookup(qs[k]); approx = k > 0;
+          if (k || i) await sleep(1000); // Photon asks for at most 1 request a second
+          hit = await lookup(qs[k], bias); approx = k > 0;
         }
         var li = document.createElement("li");
         if (hit) {
@@ -238,6 +298,7 @@
           li.textContent = lines[i] + " → " + hit.name + (where ? ", " + where : "") + (approx ? " (approximate)" : "");
         } else li.textContent = lines[i] + " → not found";
         var deckHit = snap && matchPlace(lines[i], snap.places, cities), chk = deckHit && checkStop(stops[i], deckHit);
+        hits.push(deckHit);
         if (chk) {
           var fl = document.createElement("span");
           fl.className = "flag";
@@ -254,11 +315,40 @@
       if (flagged) status.textContent += " " + flagged + " stop" + (flagged > 1 ? "s" : "") + " to check against stored opening hours.";
       $("fix").hidden = !flagged;
       $("exports").hidden = !found.length;
+      deckCards(hits, lines.length);
       draw();
     } catch (e) {
       status.textContent = e.message || "Lookup failed. Check your connection and try again.";
     }
     go.disabled = false;
+  }
+
+  // Pins that already have coordinates (My Maps, Saved Places) are placed as they are: no lookup, no deck check.
+  function showPins(pins, from) {
+    var list = $("results");
+    found = pins;
+    list.innerHTML = "";
+    found.forEach(function (p) {
+      var li = document.createElement("li");
+      li.textContent = p.name + " → " + p.lat.toFixed(5) + ", " + p.lon.toFixed(5);
+      list.appendChild(li);
+    });
+    $("status").textContent = found.length + " pins from " + from + " placed with their own coordinates.";
+    $("fix").hidden = true;
+    if ($("deck-cards")) $("deck-cards").hidden = true;
+    $("exports").hidden = !found.length;
+    draw();
+  }
+
+  async function importFile(f) {
+    $("status").textContent = "Reading " + f.name + "...";
+    try {
+      var pins = await placesFromFile(f); // takeout-import.js; null for a file that is not KML, KMZ or Saved Places
+      if (pins) showPins(pins, f.name);
+      else $("status").textContent = "Pick a My Maps KML or KMZ export, or a Takeout Saved Places.json file.";
+    } catch (e) {
+      $("status").textContent = "Could not read " + f.name + ": " + e.message;
+    }
   }
 
   if (typeof document !== "undefined") {
@@ -269,6 +359,14 @@
       draw();
       $("kml").onclick = function () { download("itinerary.kml", "application/vnd.google-earth.kml+xml", buildKml(found)); };
       $("csv").onclick = function () { download("itinerary.csv", "text/csv", buildCsv(found)); };
+      if ($("file")) { // full page only; the embed has no file input
+        $("file").onchange = function () { if (this.files[0]) importFile(this.files[0]); };
+        $("drop").ondragover = function (e) { e.preventDefault(); };
+        $("drop").ondrop = function (e) { e.preventDefault(); if (e.dataTransfer.files[0]) importFile(e.dataTransfer.files[0]); };
+        // Pins sent by import-google-maps-list.html through sessionStorage (same tab, same origin); read once.
+        var kept = sessionStorage.getItem("nsPins");
+        if (kept) { sessionStorage.removeItem("nsPins"); showPins(JSON.parse(kept), "the import page"); }
+      }
     });
   }
 })();
