@@ -120,6 +120,25 @@
     bar.querySelector("button").addEventListener("click", function () { gone = true; sh(); });
     sh();
   }
+  // phone Android readers on pages with a .cta block: slim bottom Play bar after 40% scroll or once the first Play link is above the screen; hidden while a .cta is on screen; dismiss lasts this view
+  var fp = d.querySelector('a[href*="play.google.com"],a[href^="/go/play/"]'), ctas = q(".cta");
+  if (de.classList.contains("ns-android") && /Mobile/.test(ua) && fp && ctas.length) {
+    var bar = d.createElement("div"), gone = false, raf = 0;
+    d.head.appendChild(Object.assign(d.createElement("style"), { textContent: ".ns-sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line,#DDD7CC);box-shadow:0 -4px 14px rgb(0 0 0/.12);font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink,#20201E)}.ns-sticky[hidden]{display:none}.ns-sticky span{flex:1;min-width:0}.ns-sticky a{background:var(--go,#B82845);color:#fff;text-decoration:none;border-radius:999px;padding:9px 16px;white-space:nowrap}.ns-sticky button{border:0;background:none;font:inherit;font-size:22px;line-height:1;color:var(--sub,#625E56);padding:4px 6px;cursor:pointer}" }));
+    bar.className = "ns-sticky"; bar.hidden = true;
+    bar.innerHTML = '<span>NomadSwipe is on Google Play</span><a href="/go/play/sticky/' + cs + '" rel="nofollow">Get the app</a><button type="button" aria-label="Close Play bar">&times;</button>';
+    d.body.appendChild(bar);
+    var sh = function () {
+      raf = 0;
+      var vh = innerHeight, far = scrollY > 0 && scrollY >= (d.documentElement.scrollHeight - vh) * 0.4, past = fp.getBoundingClientRect().bottom < 0;
+      var onCta = [].some.call(ctas, function (c) { var r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < vh; });
+      bar.hidden = gone || onCta || !(far || past);
+    };
+    addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(sh); }, { passive: true });
+    addEventListener("resize", sh);
+    bar.querySelector("button").addEventListener("click", function () { gone = true; sh(); });
+    sh();
+  }
   // iPhone notify form: /iphone.html?src=<page> tells the list where the reader came from; the fetch answer fills the status line
   var SRC = /^[a-z0-9-]{1,80}$/, MSG = {
     ok: "You are on the list. One email on launch day.", left: "Your address is removed.", invalid: "That address does not look right.",
