@@ -119,3 +119,47 @@ test("garbage body and Resend failure still answer 200", async () => {
   try { assert.equal((await handler(ev("add-place", VENUE))).statusCode, 200); }
   finally { globalThis.fetch = realFetch; console.log = log; delete process.env.RESEND_API_KEY; delete process.env.RESEND_FROM; }
 });
+
+// B95829d: reply language
+const PT = { place_name: "Café Sol", city: "Florianópolis", email: "dono@example.com.br", referrer: "https://nomadswipe.com/pt/add-place.html", locale: "pt-BR" };
+
+test("pt-BR form: Portuguese reply, accent-safe slug, form page is not linked as a guide", async () => {
+  const { calls } = await run(ev("add-place", PT));
+  const { subject, text, html } = calls[0].body;
+  assert.equal(subject, "Seu pedido de Florianópolis para Café Sol no NomadSwipe");
+  assert.match(text, /^Olá,\n\nObrigado por enviar Café Sol \(Florianópolis\) ao NomadSwipe\./);
+  assert.match(text, /NomadSwipe: https:\/\/nomadswipe\.com\/\n/);
+  assert.match(text, /\/go\/play\/venue\/cafe-sol-florianopolis\n/);
+  assert.match(text, /Esta é uma resposta única ao seu pedido\./);
+  assert.ok(!/add-place|Hi,|Thanks/.test(text + html));
+});
+
+test("es-419 by referrer path alone, claim-place too", async () => {
+  const { calls } = await run(ev("claim-place", { place_name: "Hostal Roma", city: "Ciudad de México", business_email: "a@example.mx", referrer: "https://nomadswipe.com/es/add-place.html" }));
+  const { subject, text } = calls[0].body;
+  assert.equal(subject, "Tu solicitud de Ciudad de México para Hostal Roma en NomadSwipe");
+  assert.match(text, /^Hola,\n\nGracias por enviar Hostal Roma \(Ciudad de México\) a NomadSwipe\./);
+  assert.match(text, /Esta es una respuesta única a tu solicitud\./);
+});
+
+test("city decides the language only when no on-site page sent the form", async () => {
+  const none = { place_name: "Bar Z", city: "Rio de Janeiro", email: "z@example.com" };
+  assert.match((await run(ev("add-place", none))).calls[0].body.text, /^Olá,/);
+  assert.match((await run(ev("add-place", { ...none, city: "CDMX", referrer: "https://evil.example/x" }))).calls[0].body.text, /^Hola,/);
+  // an English city guide the venue read stays English even for a mapped city
+  const en = await run(ev("add-place", { ...none, city: "Mexico City", referrer: "https://nomadswipe.com/alternatives/how-to-plan-a-trip-to-mexico-city.html" }));
+  assert.match(en.calls[0].body.text, /^Hi,/);
+  assert.match(en.calls[0].body.text, /The Mexico City deck: https:\/\/nomadswipe\.com\/alternatives\//);
+});
+
+test("unknown or inherited locale values fall back to English", async () => {
+  for (const locale of ["fr", "__proto__", "constructor", "toString", 5])
+    assert.match((await run(ev("add-place", { ...VENUE, locale }))).calls[0].body.text, /^Hi,/, String(locale));
+});
+
+test("pt-BR copy names the guide page and escapes the venue name", async () => {
+  const { calls } = await run(ev("add-place", { ...PT, place_name: "A&B <x>", referrer: "https://nomadswipe.com/pt/guia-rio.html" }));
+  const { text, html } = calls[0].body;
+  assert.match(text, /O guia de Florianópolis no NomadSwipe: https:\/\/nomadswipe\.com\/pt\/guia-rio\.html/);
+  assert.ok(html.includes("A&amp;B &lt;x&gt;") && !html.includes("<x>"));
+});
