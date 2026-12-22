@@ -1052,6 +1052,8 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     <ul>
       <li><a href="/">NomadSwipe home</a></li>
       <li><a href="/alternatives/">All comparisons</a></li>
+      <li><a href="/questions.html">Travel app questions, answered</a></li>
+      <li><a href="/where-to-travel-2027.html">Where to travel in 2027</a></li>
       <li><a href="/alternatives/lisbon-2-day-itinerary.html">Lisbon in 2 days</a></li>
       <li>A Porto itinerary for 3 days</li>
       <li>A Chiang Mai itinerary for 3 days</li>
@@ -1131,7 +1133,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     var g = document.querySelector('footer a[href="/alternatives/"]');
     if (g) {
       g.textContent = "Back to the guide";
-      g.href = fromSlug === "alternatives-hub" ? "/alternatives/" : "/alternatives/" + fromSlug + ".html";
+      g.href = fromSlug === "alternatives-hub" ? "/alternatives/" : fromSlug === "questions" ? "/questions.html" : "/alternatives/" + fromSlug + ".html";
       g.addEventListener("click", function (e) {
         track("back_to_guide");
         if (document.referrer.indexOf(location.origin + "/alternatives/") === 0 && history.length > 1) { e.preventDefault(); history.back(); }
