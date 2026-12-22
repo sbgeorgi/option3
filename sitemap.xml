@@ -1151,4 +1151,8 @@
     <loc>https://nomadswipe.com/plug-and-voltage.html</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
+  <url>
+    <loc>https://nomadswipe.com/data/feed.xml</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
 </urlset>
