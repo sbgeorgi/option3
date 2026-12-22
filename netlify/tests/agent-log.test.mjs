@@ -191,3 +191,44 @@ test("views are not counted for bots, prefetch, non-navigation, GPC or DNT; agen
     assert.deepEqual(sent.map((s) => s.split("/rpc/")[1]).sort(), ["ns_agent_hit", "ns_count"]);
   } finally { globalThis.fetch = real; }
 });
+
+test("human beacon: counted once per valid same-origin POST, 204, opt-outs and junk skipped", async () => {
+  const real = globalThis.fetch, calls = [];
+  globalThis.fetch = async (u, o) => { calls.push(JSON.parse(o.body)); return new Response("{}"); };
+  try {
+    const post = async (p, extra = {}) => {
+      const pending = [];
+      const r = await handler(new Request("https://nomadswipe.com/ns/human?p=" + encodeURIComponent(p), { method: "POST", headers: { "user-agent": CHROME, "sec-fetch-site": "same-origin", ...extra } }), { waitUntil: (x) => pending.push(x) });
+      await Promise.all(pending);
+      return r.status;
+    };
+    assert.equal(await post("/alternatives/x.html"), 204);
+    assert.deepEqual(calls, [{ p_slug: "x", p_what: "human", p_device: "windows" }]);
+    await post("/alternatives/x.html", { "sec-gpc": "1" });
+    await post("/alternatives/x.html", { "sec-fetch-site": "cross-site" });
+    await post("/nope");
+    assert.equal(calls.length, 1);
+    // the clean URL is a counted view only with its campaign, and so is its beacon
+    await post("/travel-diary");
+    await post("/travel-diary?utm_campaign=city-diary");
+    assert.deepEqual(calls.slice(1), [{ p_slug: "travel-diary", p_what: "human", p_device: "windows" }]);
+  } finally { globalThis.fetch = real; }
+});
+
+// runs the beacon block of cta.js itself: deleting it fails here
+test("cta.js beacon: one POST on the first scroll or pointer, path only; none under GPC, DNT or automation", async () => {
+  const js = (await readFile(new URL("../../static/ns/cta.js", import.meta.url), "utf8")).replaceAll("\r\n", "\n");
+  const block = js.match(/  if \(navigator\.sendBeacon[\s\S]*?\n  }\n/)?.[0];
+  assert.ok(block, "beacon block missing from cta.js");
+  const run = (nav = {}, search = "?q=private") => {
+    const on = {}, sent = [];
+    const navigator = { sendBeacon: (u) => sent.push(u), ...nav };
+    new Function("navigator", "location", "addEventListener", "removeEventListener", block)(navigator, { pathname: "/a.html", search }, (n, f) => (on[n] = f), (n) => delete on[n]);
+    const fire = () => on.scroll?.();
+    fire(); fire();
+    return sent;
+  };
+  assert.deepEqual(run(), ["/ns/human?p=%2Fa.html"]);
+  assert.deepEqual(run({}, "?utm_campaign=city-diary"), ["/ns/human?p=" + encodeURIComponent("/a.html?utm_campaign=city-diary")]);
+  for (const nav of [{ globalPrivacyControl: true }, { doNotTrack: "1" }, { webdriver: true }]) assert.deepEqual(run(nav), []);
+});

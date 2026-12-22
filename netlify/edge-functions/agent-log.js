@@ -64,15 +64,30 @@ const PAGES = new Set(("carry-on-size country-card currency day-count daylight d
   + "data/charts/index data/city-places data/coworking-spaces-by-city data/index data/long-weekends-2027 data/travel-planning-statistics research/why-people-quit-trip-apps "
   + "es/data/puentes-2027 es/semana-santa-2027 pt/brasileiros-em-portugal pt/carnaval-2027 pt/data/feriados-prolongados-2027 pt/data/travel-planning-statistics pt/imprensa pt/index pt/intercambio pt/suporte").split(" ")); // legal pages stay uncounted
 const page = (p) => { const m = p.replace(/\/$/, "/index.html").match(/^\/(.+)\.html$/); return m && PAGES.has(m[1]) ? m[1].replace(/\/index$/, "").replaceAll("/", "-") : null; };
-function viewOf(h, url, method) {
-  if (method !== "GET" || h.get("sec-fetch-mode") !== "navigate" || h.get("sec-fetch-dest") !== "document") return null;
-  if (prefetched(h) || !isHuman(h.get("user-agent")) || optedOut(h)) return null;
-  const u = new URL(url), p = u.pathname, m = p.match(/^\/alternatives\/([a-z0-9-]{1,80})\.html$/);
-  const slug = { "/": "home", "/get": "get", "/get.html": "get", "/iphone.html": "iphone", "/discover": "discover", "/swiper": "swiper", "/alternatives/": "alternatives-hub", "/alternatives/index.html": "alternatives-hub" }[p]
+// page URL -> counted slug, shared by views and the human beacon
+function slugOf(u) {
+  const p = u.pathname, m = p.match(/^\/alternatives\/([a-z0-9-]{1,80})\.html$/);
+  return { "/": "home", "/get": "get", "/get.html": "get", "/iphone.html": "iphone", "/discover": "discover", "/swiper": "swiper", "/alternatives/": "alternatives-hub", "/alternatives/index.html": "alternatives-hub" }[p]
     || (m && m[1] !== "index" && SLUG.test(m[1]) ? m[1] : null)
     || (/^\/t\/[^/]+$/.test(p) ? "share-trip" : page(p)) // the trip token itself is never counted
     // a city page's "Plan this city in your browser" link lands on the clean URL: count that arrival under travel-diary (B1987a7)
     || (p === "/travel-diary" && u.searchParams.get("utm_campaign") === "city-diary" ? "travel-diary" : null);
+}
+
+// cta.js beacons POST /ns/human?p=<path> once, on the first scroll or pointer. Count only: slug + device class, no id.
+async function human(request, context) {
+  const h = request.headers, ua = h.get("user-agent"), slug = slugOf(new URL(new URL(request.url).searchParams.get("p") || "/ns/human", request.url));
+  if (slug && h.get("sec-fetch-site") === "same-origin" && isHuman(ua) && !optedOut(h)) {
+    const job = later(context, count(slug, "human", device(ua)));
+    if (job) await job;
+  }
+  return new Response(null, { status: 204 });
+}
+
+function viewOf(h, url, method) {
+  if (method !== "GET" || h.get("sec-fetch-mode") !== "navigate" || h.get("sec-fetch-dest") !== "document") return null;
+  if (prefetched(h) || !isHuman(h.get("user-agent")) || optedOut(h)) return null;
+  const u = new URL(url), slug = slugOf(u);
   if (!slug) return null;
   let host = "";
   try { host = new URL(h.get("referer")).hostname.toLowerCase().replace(/^www\./, ""); } catch {}
@@ -89,6 +104,7 @@ function viewOf(h, url, method) {
 
 export default async (request, context) => {
   try {
+    if (request.method === "POST" && new URL(request.url).pathname === "/ns/human") return await human(request, context);
     const ua = request.headers.get("user-agent");
     const hit = classify(ua, request.headers.get("referer"), request.url, request.method);
     if (hit && !(hit.kind === "referral" && optedOut(request.headers))) {
