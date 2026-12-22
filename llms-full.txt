@@ -4646,7 +4646,7 @@ Another way to start a trip: swipe real places in a city and watch them land on 
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fhow-to-add-airbnb-to-wanderlog)
 
-Different need: NomadSwipe (Android and iPhone) plans places to visit by swiping and saving them on a map; it does not import bookings or optimise routes.
+Different need: NomadSwipe (Android and iPhone) plans places to visit by swiping and saving them on a map; it does not import bookings, and its route builder only reorders up to 10 stops, nearest next.
 
 Disclosure: NomadSwipe is our app. Every Wanderlog step below comes from Wanderlog's own help pages and store listing, listed under Sources, read 12 December 2026.
 
