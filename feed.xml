@@ -4,8 +4,15 @@
   <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://nomadswipe.com/"/>
   <id>https://nomadswipe.com/feed.xml</id>
-  <updated>2026-12-09T00:00:00Z</updated>
+  <updated>2026-12-14T00:00:00Z</updated>
   <author><name>NomadSwipe</name></author>
+  <entry>
+    <title>Spring 2027 leave days needed: 9-day breaks in 9 countries</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/data/long-weekends-2027.html#spring-2027"/>
+    <id>https://nomadswipe.com/data/long-weekends-2027.html#spring-2027</id>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary>Easter is 28 Mar 2027. Fewest leave days for a 9-day break around Easter, Ascension and May Day: Mexico and Belgium 3, Greece 4 (10 days), Portugal, Spain, Argentina, UK and Austria 4, US 5.</summary>
+  </entry>
   <entry>
     <title>Athens Itinerary 2 Days: 11 Real Places on a Map</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/athens-two-day-itinerary.html"/>
