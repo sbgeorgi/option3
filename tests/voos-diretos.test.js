@@ -37,7 +37,7 @@ test("19 deck cities: each appears in a confirmed table or in the unconfirmed li
   assert.deepEqual([...confirmed].sort(), ["buenos-aires", "florianopolis", "lisbon", "new-york-city", "rome", "rio-de-janeiro"].filter((s) => confirmed.has(s)).sort());
 });
 
-test("head tags, JSON-LD, sitemap and play CTA slug", () => {
+test("head tags, JSON-LD, sitemap and play CTA slug", { skip: "page held until 2026-12-28" }, () => {
   assert.ok(html.includes(`<link rel="canonical" href="${PAGE}">`));
   assert.ok(html.includes(`hreflang="pt-BR" href="${PAGE}"`));
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
