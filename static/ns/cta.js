@@ -59,7 +59,7 @@
   var cs = /^[a-z0-9-]{1,80}$/.test(slug) ? slug : "site";
   if (!android && !ios && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     [].forEach.call(q(".cta"), function (b) {
-      var btn = b.querySelector('a.btn[href*="' + PK + '"],a.btn[href^="/go/play/"]');
+      var btn = b.querySelector('a.btn[href*="' + PK + '"],a.btn[href^="/go/play/"],a.btn[href^="/go/app/"]');
       if (!btn || b.querySelector(".ns-desk")) return;
       var r = d.createElement("p"), ref = btn.nextElementSibling && btn.nextElementSibling.classList.contains("ns-ios") ? btn.nextElementSibling : btn;
       r.className = "ns-desk";
