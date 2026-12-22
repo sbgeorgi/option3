@@ -1232,8 +1232,6 @@ Updated 20 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app
 
 Of 1,540 recent US App Store reviews of the travel apps Wanderlog, TripIt, Polarsteps and Mindtrip, 311 were 1-3 star and 86 of those were about price or paywalls. The most common themes were price too high or not worth it (28 reviews), a core feature behind the paywall (22), cancel or refund trouble (18) and a surprise charge after a free trial (17, all Wanderlog).
 
-What these apps charge today: [trip planner app prices](https://nomadswipe.com/data/trip-planner-prices.html), 12 apps with read dates.
-
 Aquarium
 
 Oceanário de Lisboa4.5Lisbon
@@ -1243,6 +1241,8 @@ SkipSave
 NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Ftravel-app-complaints-2026)
+
+What these apps charge today: [trip planner app prices](https://nomadswipe.com/data/trip-planner-prices.html), 12 apps with read dates.
 
 #### Price complaints by theme and app
 
@@ -10346,7 +10346,7 @@ Tripomatic (Sygic Travel)Free $0: 5 trip days a month, 25 places per tripPremium
 
 GPSmyCityWalk-guide attractions and offline maps are free per both store listingsWalks $14.99 a year, articles $14.99 a year, both $20.99 a year; 3-day trial2026-12-22[apps.apple.com/us/app/gpsmycity-walks-in-1](https://apps.apple.com/us/app/gpsmycity-walks-in-1k-cities/id417207307)
 
-[our page](https://nomadswipe.com/alternatives/is-gpsmycity-worth-it.html)
+[our page](https://nomadswipe.com/alternatives/is-gpsmycity-free.html)
 
 RoadtrippersFree $0: 1 saved trip, 3 stops per tripBasic $11.99 a month or $35.99 a year; Pro $16.99 a month or $49.99 a year; Premium $19.99 a month or $59.99 a year; 7-day trial on annual plans only2026-12-22[roadtrippers.com/membership/](https://roadtrippers.com/membership/)
 
@@ -13598,6 +13598,16 @@ Disclosure: NomadSwipe (Android and iPhone) is our app. Apps other than ours are
 
 To plan a group trip without a group chat, put four things in one place that everyone can open: one shared list of places, one map of them, a dated day plan and a split-cost sheet. A shared document and a spreadsheet do all four for free. Use the chat only to ask people to vote.
 
+Aquarium
+
+Oceanário de Lisboa4.5Lisbon
+
+SkipSave
+
+Another way to start a trip: swipe real places in a city and watch them land on a map.
+
+Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fhow-to-plan-a-group-trip)
+
 #### Key facts
 
 - A group chat is good for talking and bad for deciding: places, dates and who owes what get buried in the scroll. The fix is a single page per job, not a better chat.
@@ -13622,7 +13632,7 @@ To plan a group trip without a group chat, put four things in one place that eve
 
 ##### A split-cost sheet.
 
-- Make a spreadsheet with one row per spend: date, what, who paid, amount, who shares it. Add a column per person and a total row, then settle once at the end instead of after every coffee. Agree before the trip whether big items such as the stay are split evenly
+- Make a spreadsheet with one row per spend: date, what, who paid, amount, who shares it. Add a
 
 ## Save a route, reuse it next season: 6 apps checked
 
@@ -13680,6 +13690,16 @@ Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about other apps c
 
 Families planning a trip with kids need five things adult trip apps rarely cover: nap and meal timing, car seats, a passport for every child, stops a child can enjoy, and a slower pace. None of the apps below has a feature for all five, so use this checklist first and an app second.
 
+Aquarium
+
+Oceanário de Lisboa4.5Lisbon
+
+SkipSave
+
+NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
+
+Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Ftravel-with-kids-checklist)
+
 #### The 5 things families plan that adult trip apps miss
 
 - Naps and mealtimes. Build each day around them: put the big sight in the window when your child is rested and keep the nap slot free, in a stroller, a car or a quiet room. A packed day that ignores a nap usually ends early anyway.
@@ -13693,16 +13713,6 @@ Families planning a trip with kids need five things adult trip apps rarely cover
 - Pace. Plan fewer things a day than you would alone: one main stop in the morning, a long lunch, one easy stop after the nap. Leave a blank slot every day for a tantrum, a toilet stop or a place that turns out to be wonderful.
 
 This checklist is general guidance, not legal or medical advice. Rules for car seats, passports and entry change, so confirm each one with the airline, rental company and government source for your trip.
-
-Aquarium
-
-Oceanário de Lisboa4.5Lisbon
-
-SkipSave
-
-NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
-
-Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail)
 
 #### Before you leave: the one-page checklist
 
