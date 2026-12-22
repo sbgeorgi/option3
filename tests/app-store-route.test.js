@@ -14,6 +14,7 @@ const BUTTONS = {
   "pt/lista-de-mala.html": "pt-lista-de-mala",
   "es/convertidor-de-moneda.html": "es-convertidor-de-moneda",
   "pt/validade-do-passaporte.html": "pt-validade-do-passaporte",
+  "id/libur-panjang-2027.html": "id-libur-panjang-2027",
 };
 const SCRIPT_ONLY = { "press.html": "press", "press/faq.html": "press-faq", "press/ideas.html": "press-ideas" };
 

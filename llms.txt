@@ -218,6 +218,7 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Validade do passaporte: regra dos 6 meses e do Schengen (pt-BR)](https://nomadswipe.com/pt/validade-do-passaporte.html): confere se a validade do passaporte atende às regras comuns para as datas da viagem: válido na chegada, 3 meses depois da saída no Schengen ou 6 meses depois da chegada. Ferramenta de planejamento, não aconselhamento jurídico.
 - [Puentes y fines de semana largos 2027: México, Colombia, Chile, Perú y Argentina (es-419)](https://nomadswipe.com/es/data/puentes-2027.html): feriados nacionales de 2027 de lunes a viernes, con el día a pedir en los puentes (CC BY 4.0, fuente Nager.Date)
 - [Día de Muertos 2027: Ciudad de México y Oaxaca (es-419)](https://nomadswipe.com/es/data/dia-de-muertos-2027.html): 1 y 2 de noviembre de 2027 (lunes y martes), lugares de CDMX del mazo, fuentes oficiales y enlace a Google Play
+- [Libur panjang 2027: libur nasional, cuti bersama, dan jembatan cuti (id-ID)](https://nomadswipe.com/id/libur-panjang-2027.html): 18 libur nasional dan 8 cuti bersama 2027 menurut SKB 3 Menteri (15 Sep 2026), rentang libur 3 hari atau lebih, hari cuti pribadi yang perlu diambil, dan satu kota di dek untuk tiap rentang, dibaca 19 Des 2026.
 
 ## City place lists
 - [Rome](https://nomadswipe.com/cities/rome.md): 1579 places in the deck, top 10 as Markdown
