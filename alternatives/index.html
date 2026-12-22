@@ -215,6 +215,21 @@
   <script>(function(){var R={cities:/\b\d+[- ]days?\b|\bdays? in\b|trip to|for amsterdam|cities|museum|attraction/,rivals:/alternatives?|(apps?|sites?|websites?) like|replacement|\bvs\b|compared|better/,howto:/\bhow (to|does|do)\b|\bsteps?\b|not working|\bfix|what happened|does .* work/,data:/price|cost|pricing|premium|export|\bgps\b|most visited|average|closed|verdict|worth/,tools:/template|calculator|checker|\btracker|\btools?\b|\bfree\b/,iphone:/iphone|\bios\b|\bapple\b|\bipad\b|app store/};var q=document.getElementById("gf-q"),n=document.getElementById("gf-n"),b=document.querySelectorAll(".gf__c button"),k="",it,hd,i;function init(){it=[].slice.call(document.querySelectorAll("main li, main p[data-gf]"));hd=[].slice.call(document.querySelectorAll("main h2"));for(i=0;i<it.length;i++){var a=it[i].querySelector("a");it[i].setAttribute("data-gf","");it[i].gfT=((a?a.getAttribute("href"):"")+" "+it[i].textContent).toLowerCase()}for(i=0;i<hd.length;i++){hd[i].setAttribute("data-gf","");hd[i].nextElementSibling.setAttribute("data-gf","")}}function run(){if(!it)init();var t=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),c=0,j,m,w,u;for(j=0;j<it.length;j++){m=!k||R[k].test(it[j].gfT);for(w=0;m&&w<t.length;w++)m=it[j].gfT.indexOf(t[w])>-1;it[j].hidden=!m;if(m)c++}for(j=0;j<hd.length;j++){u=hd[j].nextElementSibling;hd[j].hidden=!!u&&u.tagName=="UL"&&!u.querySelector("li:not([hidden])")}for(j=0;j<hd.length;j++)if(hd[j].nextElementSibling&&hd[j].nextElementSibling.tagName=="UL")hd[j].nextElementSibling.hidden=hd[j].hidden;n.hidden=!(k||t.length);n.textContent=c?c+(c==1?" guide":" guides")+" shown":"No guides match. Clear the filter to see all."}q.addEventListener("input",run);for(i=0;i<b.length;i++)b[i].addEventListener("click",function(){var on=this.getAttribute("aria-pressed")=="true",j;for(j=0;j<b.length;j++)b[j].setAttribute("aria-pressed","false");if(!on)this.setAttribute("aria-pressed","true");k=on?"":this.getAttribute("data-k");run()})})()</script>
 <!-- ns-gf:end -->
 
+  <h2>Start here</h2>
+  <ul>
+    <li><a href="wanderlog-alternatives.html">Wanderlog alternatives</a></li>
+    <li><a href="how-to-use-wanderlog.html">How to use Wanderlog</a></li>
+    <li><a href="how-to-export-wanderlog-itinerary.html">Export a Wanderlog itinerary</a></li>
+    <li><a href="how-to-add-places-on-wanderlog.html">How to add places on Wanderlog</a></li>
+    <li><a href="is-sygic-better-than-google-maps.html">Is Sygic better than Google Maps?</a></li>
+    <li><a href="google-my-maps-alternatives.html">Google My Maps alternatives</a></li>
+    <li><a href="atlas-obscura-alternatives.html">Websites like Atlas Obscura</a></li>
+    <li><a href="mindtrip-alternatives.html">Mindtrip alternatives</a></li>
+    <li><a href="tripadvisor-alternatives.html">Tripadvisor alternatives</a></li>
+    <li><a href="best-app-to-keep-track-of-places-visited.html">Best app to track places visited</a></li>
+    <li><a href="how-to-add-multiple-cities-in-wanderlog.html">Wanderlog with multiple cities</a></li>
+    <li><a href="save-places-for-a-trip.html">How to save places on Google Maps</a></li>
+  </ul>
   <h2>Newest guides</h2>
   <ul>
     <li><a href="travel-app-complaints-2026.html">Travel App Price Complaints 2026: 86 Reviews Across 4 Apps</a> <span class="meta">&middot; 20 Dec 2026</span></li>
@@ -286,7 +301,14 @@
     <li><a href="tripstone-mappr-atlist-stippl-tested.html">Tripstone, Mappr, Atlist and Stippl Tested: Free, Map, Export (Dec 2026)</a></li>
     <li><a href="getyourguide-alternatives.html">GetYourGuide Alternatives: 6 Tour Apps Compared (2026)</a></li>
   </ul>
-  <h2>Guides</h2>
+  
+<!-- ns-cta:start -->
+<aside class="ns-mid" data-ask="mid" aria-label="Get NomadSwipe">
+  <p class="ns-mid__say">Prefer picking places by swiping? Keep the ones you like and see them on one map.</p>
+  <a class="ns-mid__go" href="/go/app/mid/alternatives-hub" rel="nofollow">Get the app</a>
+</aside>
+<!-- ns-cta:end -->
+<h2>Guides</h2>
   <ul>
     <li><a href="which-is-better-viator-or-get-your-guide.html">Which Is Better: Viator or GetYourGuide? Side-by-Side</a> <span class="meta">&middot; 25 Nov 2026</span></li>
     <li><a href="5-days-in-nyc-itinerary.html">5 Days in NYC Itinerary: Day-by-Day Plan and Closed Days</a> <span class="meta">&middot; 25 Nov 2026</span></li>
