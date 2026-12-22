@@ -96,6 +96,8 @@ html.ns-ios .ns-ask__note,html.ns-ios .ns-desk,html.ns-ios a.btn[href*="com.gche
 @supports (-webkit-touch-callout:none){.ns-ask__as{order:-1}.ns-ask__note,.ns-desk,a.btn[href*="com.gchertkov.SwipeNomad"],a.btn[href^="/go/play/"]{display:none!important}body .ns-ios{display:block;margin:12px 0 0;font:400 17px/1.5 var(--cs)}body .ns-ios a{display:inline-flex;align-items:center;min-height:44px}}
 /* header "Get the app" pill: iPhone and Mac readers are sent to the notify page or the phone hand-off, so it steps back to an outline */
 html.ns-android .ns-ask .ns-wait,html.ns-android .ns-close .ns-wait{display:none}
+/* Android readers: no App Store badge or button, and no note naming it. App Store links written inside a sentence stay, so no sentence loses its object. */
+html.ns-android .ns-ask__as,html.ns-android .ns-ask__note,html.ns-android a[href^="/go/ios/"]:is(.btn,.play,:has(img)),html.ns-android .ns-close>a[href^="/go/ios/"]{display:none!important}
 html.ns-ios header.top a.get,html.ns-mac header.top a.get{background:none;color:var(--paper,#F5F3EF);box-shadow:inset 0 0 0 1.5px rgb(245 243 239/.6)}
 /* keyboard focus */
 .ns-ask :is(a,button,summary,input):focus-visible,.ns-mid a:focus-visible,.ns-close :is(a,button,summary,input):focus-visible,main>.ns-wait :is(summary,input,button,a):focus-visible,.cta .ns-desk a:focus-visible{outline:3px solid var(--fo);outline-offset:2px}
