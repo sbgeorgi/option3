@@ -50,3 +50,11 @@ test("sitemap and llms.txt list the page; local assets exist", () => {
   assert.ok(read("llms.txt").includes(PAGE));
   for (const a of ["static/ns/play-badge.png", "static/icon-192.png", "static/og-nomadswipe.jpg"]) assert.ok(fs.existsSync(path.join(root, a)), a);
 });
+
+test("title leads with the date and fits a search result (Bf04e46)", () => {
+  const title = html.match(/<title>([^<]*)<\/title>/)[1];
+  assert.ok(title.length <= 60, `title is ${title.length} chars`);
+  assert.match(title, /^Carnaval 2027: 9 de fevereiro/);
+  const desc = html.match(/<meta name="description" content="([^"]*)"/)[1];
+  assert.ok(desc.length <= 160 && /Quarta-feira de Cinzas, 10 de fevereiro/.test(desc) && /Não é feriado nacional/.test(desc));
+});
