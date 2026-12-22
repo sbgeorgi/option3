@@ -1,8 +1,13 @@
 // Counted store links: /go/play|app|ios/<placement>/<slug>. Always answers a 302, even on bad input or an internal error.
 import { device, isHuman, optedOut, prefetched, count, later } from "../lib/ns-count.js";
 
+// City pages (<city>-2-day-itinerary, best-travel-app-for-<city>, how-to-plan-a-trip-to-<city>) add utm_content=city-<city>: the exact shape
+// the app's parseInstallDest reads (lib/tripShareLinks.ts) to open that city's deck on first launch. shortcut: slug patterns, not a page list; add a pattern per new city page family.
+const CITY = /^(?:([a-z0-9]+(?:-[a-z0-9]+)*)-(?:\d+|two|three)-day-itinerary|best-travel-app-for-([a-z0-9-]+)|how-to-plan-a-trip-to-([a-z0-9-]+))$/;
+const cityOf = (slug) => { const m = CITY.exec(slug || ""); return m && (m[1] || m[2] || m[3]); };
 const PLAY = (medium, campaign) => {
-  const q = `utm_source=nomadswipe.com&utm_medium=${medium}&utm_campaign=${campaign}`;
+  const city = cityOf(campaign);
+  const q = `utm_source=nomadswipe.com&utm_medium=${medium}&utm_campaign=${campaign}${city ? `&utm_content=city-${city}` : ""}`;
   return `https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&${q}&referrer=${encodeURIComponent(q)}`;
 };
 // Android in-app browsers (WebView "; wv)", Facebook, Instagram, Google app) often open https Play links as a web page

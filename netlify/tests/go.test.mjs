@@ -188,3 +188,16 @@ test("/go/play and /go/ios are device-aware: 4 UA x route cases, desktop and tag
 });
 
 test("config", () => { assert.deepEqual(config, { path: "/go/*", onError: "bypass" }); });
+
+test("city page Play link carries utm_content=city-<slug> in the encoded referrer; other pages do not", async () => {
+  const want = "&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dearly%26utm_campaign%3Dlisbon-2-day-itinerary%26utm_content%3Dcity-lisbon";
+  for (const path of ["/go/play/early/lisbon-2-day-itinerary", "/go/app/early/lisbon-2-day-itinerary"]) {
+    const loc = (await run(path, { ua: ANDROID })).res.headers.get("location");
+    assert.ok(loc.endsWith(want), loc);
+    assert.ok(loc.includes("&utm_source=nomadswipe.com&utm_medium=early&utm_campaign=lisbon-2-day-itinerary&utm_content=city-lisbon&referrer="));
+  }
+  for (const [slug, city] of [["athens-two-day-itinerary", "athens"], ["best-travel-app-for-amsterdam", "amsterdam"], ["how-to-plan-a-trip-to-mexico-city", "mexico-city"]])
+    assert.ok((await run("/go/play/top/" + slug)).res.headers.get("location").endsWith(`utm_content%3Dcity-${city}`), slug);
+  for (const slug of ["lisbon-vs-barcelona", "wanderlog-alternatives", "x-y"])
+    assert.ok(!(await run("/go/play/top/" + slug)).res.headers.get("location").includes("utm_content"), slug);
+});
