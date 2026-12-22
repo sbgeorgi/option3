@@ -121,6 +121,8 @@ def build(key, rows_all, today, skin):
             {"@type": "ListItem", "position": 1, "name": "NomadSwipe", "item": "https://nomadswipe.com/"},
             {"@type": "ListItem", "position": 2, "name": L["crumb"], "item": url}]}]}
     play = play_url(L)
+    # every twin lists every twin (pt-BR, es-419): hreflang must be reciprocal
+    twins = "\n".join(f'<link rel="alternate" hreflang="{T["html"]}" href="https://nomadswipe.com/{T["out"]}">' for T in LANG.values())
     carn = f"\n  <p>{L['carn']}</p>" if L["carn"] else ""
     page = f"""<!doctype html>
 <html lang="{L['html']}">
@@ -133,7 +135,7 @@ def build(key, rows_all, today, skin):
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="x-default" href="{EN}">
 <link rel="alternate" hreflang="en" href="{EN}">
-<link rel="alternate" hreflang="{L['html']}" href="{url}">
+{twins}
   <meta name="apple-itunes-app" content="app-id=6825559595, app-argument={url}">
 <meta name="theme-color" content="#00456B">
 <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png">
@@ -156,7 +158,7 @@ def build(key, rows_all, today, skin):
 <header class="top"><div class="wrap">
   <a class="brand" href="/">NomadSwipe</a>
   <a class="all" href="/alternatives/">{L['guides']}</a>
-  <a class="get" href="{play}" rel="nofollow">{L['app']}</a>
+  <a class="get" href="{play_url(L, 'top')}" rel="nofollow">{L['app']}</a>
 </div></header>
 <main id="main" class="wrap">
   <div class="ns-mast"><nav class="crumbs" aria-label="{L['trail']}"><a href="/">NomadSwipe</a> &rsaquo; {L['crumb']}</nav>
