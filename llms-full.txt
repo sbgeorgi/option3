@@ -1154,7 +1154,7 @@ PolarstepsTracking and sharing a trip as it happensFree plan with 5 Travel Buddi
 
 Wanderlog (reference)Full itineraries and bookingsFree; Pro Annual from $39.99 a year ([wanderlog.com/pro](https://wanderlog.com/pro))Offline access, route optimizer and Gmail scanning are Pro[Compare](https://nomadswipe.com/alternatives/wanderlog-alternatives.html#wanderlog-vs-nomadswipe)
 
-One number: Polarsteps says [23M+ explorers](https://www.polarsteps.com/plus) use it, and Tripomatic says it is trusted by [over 3 million travelers](https://www.tripomatic.com/). NomadSwipe has 50+ downloads on Google Play, so it is a small, new app: the reason to pick it is the job it does, not its track record.
+One number: Polarsteps says [23M+ explorers](https://www.polarsteps.com/plus) use it, and Tripomatic says it is trusted by [over 3 million travelers](https://www.tripomatic.com/). NomadSwipe holds 3,578 places across 14 cities (as of 7 December 2026, [places per city](https://nomadswipe.com/data/city-places.html)): the reason to pick it is the job it does, not its track record.
 
 #### 1. NomadSwipe: the lighter, swipe-first option
 
@@ -4624,7 +4624,7 @@ TripCase (Sabre)Freemium per AlternativeTo; a subscription existed per TripIt's 
 
 [NomadSwipe](https://nomadswipe.com/alternatives/tripcase-alternatives.html#nomadswipe)
 
-Different need: picking what to see once you are therePlan without payment with limits; optional PremiumNot its job: it does not take bookings. You swipe real places and save themAndroid and iPhone; Play: 50+ downloads (checked 9 Nov)No booking storage and no flight alerts: not its job
+Different need: picking what to see once you are therePlan without payment with limits; optional PremiumNot its job: it does not take bookings. You swipe real places and save themAndroid and iPhone; 3,578 places across 14 cities (7 Dec)No booking storage and no flight alerts: not its job
 
 [TripIt](https://nomadswipe.com/alternatives/tripcase-alternatives.html#tripit)Free tier; TripIt Pro $49 a yearForward emails to plans@tripit.com, or Inbox Sync4.7 from 96,762 ratings, 5M+ downloads3 documents a trip on free; flight alerts and gate reminders are Pro
 
