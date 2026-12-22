@@ -1,5 +1,7 @@
 // Passport validity rules, checked against entry and exit dates. Dates are YYYY-MM-DD, so string comparison sorts by date.
 (function () {
+  // Optional per-page strings (window.PASSPORT_I18N); the English defaults below apply when absent.
+  var T = (typeof window !== "undefined" && window.PASSPORT_I18N) || {}, L = T.labels || {};
   var ISO = /^(\d{4})-(\d{2})-(\d{2})$/;
 
   function valid(iso) {
@@ -18,14 +20,14 @@
 
   // One result per rule. `need` is the latest expiry date that still passes; `ok` is null when the rule needs a date not yet entered.
   function check(expiry, arrival, departure) {
-    if (!valid(expiry)) throw new Error("Enter a valid passport expiry date.");
-    if (!valid(arrival)) throw new Error("Enter a valid arrival date.");
-    if (departure && !valid(departure)) throw new Error("Enter a valid departure date.");
-    if (departure && departure < arrival) throw new Error("The departure date is before the arrival date.");
+    if (!valid(expiry)) throw new Error(T.errExpiry || "Enter a valid passport expiry date.");
+    if (!valid(arrival)) throw new Error(T.errArrival || "Enter a valid arrival date.");
+    if (departure && !valid(departure)) throw new Error(T.errDeparture || "Enter a valid departure date.");
+    if (departure && departure < arrival) throw new Error(T.errOrder || "The departure date is before the arrival date.");
     var rules = [
-      { id: "arrival", label: "Valid on arrival", need: arrival },
-      { id: "schengen", label: "Schengen area: valid 3 months after departure", need: departure ? addMonths(departure, 3) : null },
-      { id: "six", label: "Valid 6 months after arrival", need: addMonths(arrival, 6) }
+      { id: "arrival", label: L.arrival || "Valid on arrival", need: arrival },
+      { id: "schengen", label: L.schengen || "Schengen area: valid 3 months after departure", need: departure ? addMonths(departure, 3) : null },
+      { id: "six", label: L.six || "Valid 6 months after arrival", need: addMonths(arrival, 6) }
     ];
     rules.forEach(function (r) { r.ok = r.need ? expiry >= r.need : null; });
     return rules;
@@ -43,9 +45,9 @@
         try {
           var rules = check(expiry.value, arrive.value, depart.value);
           out.innerHTML = rules.map(function (r) {
-            if (r.ok === null) return '<p class="meta">' + r.label + ": enter a departure date to check this rule.</p>";
-            return '<p class="' + (r.ok ? "ok" : "err") + '">' + r.label + ": " + (r.ok ? "passes" : "fails") +
-              ". The passport must be valid until " + r.need + " or later.</p>";
+            if (r.ok === null) return '<p class="meta">' + (T.skip ? T.skip(r.label) : r.label + ": enter a departure date to check this rule.") + "</p>";
+            return '<p class="' + (r.ok ? "ok" : "err") + '">' + (T.row ? T.row(r.label, r.ok, T.fmt ? T.fmt(r.need) : r.need) :
+              r.label + ": " + (r.ok ? "passes" : "fails") + ". The passport must be valid until " + r.need + " or later.") + "</p>";
           }).join("");
         } catch (e) {
           out.innerHTML = "";
@@ -54,7 +56,7 @@
       }
 
       [expiry, arrive, depart].forEach(function (el) { el.addEventListener("input", update); });
-      out.innerHTML = '<p class="meta">Enter your passport expiry date and your arrival date to start.</p>';
+      out.innerHTML = '<p class="meta">' + (T.start || "Enter your passport expiry date and your arrival date to start.") + "</p>";
     });
   }
 })();

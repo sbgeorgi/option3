@@ -13,6 +13,7 @@ const BUTTONS = {
   "pt/power-bank-aviao.html": "pt-power-bank-aviao",
   "pt/lista-de-mala.html": "pt-lista-de-mala",
   "es/convertidor-de-moneda.html": "es-convertidor-de-moneda",
+  "pt/validade-do-passaporte.html": "pt-validade-do-passaporte",
 };
 const SCRIPT_ONLY = { "press.html": "press", "press/faq.html": "press-faq", "press/ideas.html": "press-ideas" };
 
