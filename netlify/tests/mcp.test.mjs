@@ -26,3 +26,27 @@ test("GET is 405, OPTIONS 204", async () => {
   assert.equal((await handler(new Request("https://nomadswipe.com/mcp", { method: "OPTIONS" }), {})).status, 204); });
 test("burst is 429", async () => { let last; for (let i = 0; i < 31; i++) last = await post(rpc("ping"), "9.9.9.9");
   assert.equal(last.status, 429); assert.equal(last.headers.get("retry-after"), "60"); });
+
+// Revision 2026-07-28 + Skills extension
+import { createHash } from "node:crypto";
+const M = "2026-07-28", meta = { "io.modelcontextprotocol/protocolVersion": M, "io.modelcontextprotocol/clientInfo": { name: "t", version: "1" }, "io.modelcontextprotocol/clientCapabilities": {} };
+const mpost = (method, params = {}, ip = "2.2.2." + ++n) => handler(new Request("https://nomadswipe.com/mcp", { method: "POST",
+  headers: { "x-nf-client-connection-ip": ip, "mcp-protocol-version": M, "mcp-method": method }, body: JSON.stringify(rpc(method, { ...params, _meta: meta })) }), {});
+test("server/discover declares resources + skills extension", async () => { const j = await (await mpost("server/discover")).json();
+  assert.deepEqual(j.result.supportedVersions, [M]); assert.ok(j.result.capabilities.extensions["io.modelcontextprotocol/skills"]);
+  assert.equal(j.result.resultType, "complete"); assert.equal(j.result.cacheScope, "public"); });
+test("modern tools/list matches legacy tools", async () => { const a = await (await post(rpc("tools/list"))).json(); const b = await (await mpost("tools/list")).json();
+  assert.equal(JSON.stringify(b.result.tools), JSON.stringify(a.result.tools)); });
+test("skills/list, skills/get and resources/read agree; digest matches bytes", async () => {
+  const l = (await (await mpost("skills/list")).json()).result.skills; assert.equal(l.length, 1);
+  const g = (await (await mpost("skills/get", { uri: l[0].uri })).json()).result.skill; assert.deepEqual(g, l[0]);
+  const t = (await (await mpost("resources/read", { uri: l[0].uri })).json()).result.contents[0].text, b = Buffer.from(t);
+  assert.equal(l[0].resources[0].size, b.length); assert.equal(l[0].resources[0].digest, "sha256:" + createHash("sha256").update(b).digest("hex"));
+  assert.match(t, new RegExp(`^---\nname: ${l[0].frontmatter.name}\n`)); assert.match(t, /search_city_places/); assert.match(t, /cities\/lisbon\.md/); assert.match(t, /id=com\.gchertkov\.SwipeNomad/); });
+test("modern tools/call works; unknown skill and version errors", async () => {
+  const j = await (await mpost("tools/call", { name: "get_place", arguments: { id: "ChIJ1" } })).json(); assert.equal(JSON.parse(j.result.content[0].text).name, "Time Out Market");
+  assert.equal((await (await mpost("skills/get", { uri: "skill://nope/SKILL.md" })).json()).error.code, -32602);
+  const r = await handler(new Request("https://nomadswipe.com/mcp", { method: "POST", headers: { "x-nf-client-connection-ip": "3.3.3.3", "mcp-protocol-version": "1900-01-01" }, body: JSON.stringify(rpc("tools/list", { _meta: { ...meta, "io.modelcontextprotocol/protocolVersion": "1900-01-01" } })) }), {});
+  assert.equal(r.status, 400); assert.equal((await r.json()).error.code, -32022); });
+test("legacy initialize does not advertise skills", async () => { const j = await (await post(rpc("initialize", { protocolVersion: "2025-06-18" }))).json();
+  assert.deepEqual(j.result.capabilities, { tools: { listChanged: false } }); });
