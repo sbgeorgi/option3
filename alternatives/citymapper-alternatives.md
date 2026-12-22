@@ -14,7 +14,7 @@ Apps like Citymapper are Transit, Moovit and Google Maps for getting around a ci
 
 | [Citymapper](https://nomadswipe.com/alternatives/citymapper-alternatives.html#citymapper) | One city, with bike, scooter and ride options | 400+ major cities (homepage) | Official subway and bus maps for some cities | Contains ads and in-app purchases; ad-free CLUB was priced at £1.49 a month | 10M+, 4.8 from 392K reviews |
 
-| [NomadSwipe](https://nomadswipe.com/alternatives/citymapper-alternatives.html#nomadswipe) | Different need: picking what to see once you are there (ours, Android and iPhone) | No transit routes or live departures (not its job); place search by destination | No offline maps; up to 20 saved trips offline after you open them online | Optional Premium; limits on the plan without payment | 50+, too few ratings to quote |
+| [NomadSwipe](https://nomadswipe.com/alternatives/citymapper-alternatives.html#nomadswipe) | Different need: picking what to see once you are there (ours, Android and iPhone) | No transit routes or live departures (not its job); place search by destination | No offline maps; up to 20 saved trips offline after you open them online | Optional Premium; limits on the plan without payment | Small, new app |
 
 | [Transit](https://nomadswipe.com/alternatives/citymapper-alternatives.html#transit) | Live departures and crowdsourced rider data | 1,000+ cities (Play), 1500+ (site) | Bus schedules, stop locations, subway maps, trip planner | Free to use, some features paid through Royale | 10M+, 4.6 from 410K reviews |
 

@@ -62,7 +62,7 @@ Where Visited's own pages leave a gap is usually why someone opens a comparison 
 
 | [NomadSwipe](https://nomadswipe.com/alternatives/visited-alternatives.html#nomadswipe)
 
-| Different need: picking what to see once you are there. Ours (Android and iPhone); not a country tracker | You swipe right or tap Save on real places in a city you pick | Shortlist per trip, trip map, list sorted by rating, distance or A to Z | 50+ downloads; no star rating cited | Not read for this page |
+| Different need: picking what to see once you are there. Ours (Android and iPhone); not a country tracker | You swipe right or tap Save on real places in a city you pick | Shortlist per trip, trip map, list sorted by rating, distance or A to Z | Small, new app | Not read for this page |
 
 | [Pin Traveler](https://nomadswipe.com/alternatives/visited-alternatives.html#pin-traveler) | You pin countries, states, cities and places; photos on pins | Trip planner with itinerary templates (listing); trip built stop by stop (site) | 4.5 (1.57K), 100K+, updated 4 Nov 2026 | No data shared with third parties |
 
@@ -196,7 +196,7 @@ On 15 November 2026 I read the Visited site (home page and FAQ), its U.S. Englis
 
 - The other Visited, on Google Play: https://play.google.com/store/apps/details?id=com.alphaandrianarivo.Visited (a different product, 10K+ downloads)
 
-- NomadSwipe on Google Play: its Google Play listing, id com.gchertkov.SwipeNomad (what the app does, 50+ downloads, the sample trip)
+- NomadSwipe on Google Play: its Google Play listing, id com.gchertkov.SwipeNomad (what the app does, the sample trip)
 
 See also: [Polarsteps alternatives](https://nomadswipe.com/alternatives/polarsteps-alternatives.html) · Travel bucket list app · How to use Travel Mapper · [Mapstr alternatives](https://nomadswipe.com/alternatives/mapstr-alternatives.html) · [Best trip planner apps in 2026](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/)
 

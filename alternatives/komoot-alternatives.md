@@ -74,7 +74,7 @@ The first two reasons have a cited source; the last three are inferences from th
 
 | [OsmAnd](https://nomadswipe.com/alternatives/komoot-alternatives.html#osmand) | Offline maps and navigation with profiles from car to boat to horse | Maps+ lists unlimited map downloads; OsmAnd Pro lists a cloud, weather and sensors | 4.5, 255K reviews, 10M+ downloads |
 
-| [NomadSwipe](https://nomadswipe.com/alternatives/komoot-alternatives.html#nomadswipe) | Swiping real places in a city, saving them and building a trip on a map; no route planning | Not a route or navigation app | 50+ downloads |
+| [NomadSwipe](https://nomadswipe.com/alternatives/komoot-alternatives.html#nomadswipe) | Swiping real places in a city, saving them and building a trip on a map; no route planning | Not a route or navigation app | Small, new app |
 
 Every cell is what a page said that day. Ratings, review counts and downloads are what Google Play showed and are not comparable across apps: different audiences, different ages, different review habits.
 
@@ -116,7 +116,7 @@ Where Komoot sells regions, OsmAnd sells map downloads in bulk. Its Play listing
 
 ##### For choosing where to go in a city, not how to walk or ride there
 
-NomadSwipe is on Android and iPhone and does a different job from Komoot. Pick a city and it deals real restaurants, sights, bars and stays one card at a time. Swipe right or press Save to keep one. Your saved places are pinned on a travel map, and you can sort the list by rating, distance or A to Z. Cards show category, rating, distance and, where hours are known, whether the place is open. You can add custom pins for things the cards do not show, such as your hotel. Its Google Play listing, read on 15 November 2026, shows 50+ downloads and an example trip: a long weekend in New York with 16 places, all picked by swiping.
+NomadSwipe is on Android and iPhone and does a different job from Komoot. Pick a city and it deals real restaurants, sights, bars and stays one card at a time. Swipe right or press Save to keep one. Your saved places are pinned on a travel map, and you can sort the list by rating, distance or A to Z. Cards show category, rating, distance and, where hours are known, whether the place is open. You can add custom pins for things the cards do not show, such as your hotel. Its Google Play listing, read on 15 November 2026, shows an example trip: a long weekend in New York with 16 places, all picked by swiping.
 
 Where it is not the right tool: it does not plan a hike or a ride, record your track, show elevation or surface type, draw trails, or give turn-by-turn route guidance. The listing says you can open a place and start directions. If your Komoot use is a mountain-bike loop or a hut-to-hut trek, NomadSwipe will not replace it. If your trip is a city break and the question is which twelve places are worth the time, it can sit next to Komoot: choose the places in NomadSwipe, then plan any walk or ride between them in a route app. I make no claim that a list moves between the two apps automatically. It is also on the App Store for iPhone.
 

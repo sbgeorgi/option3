@@ -48,7 +48,7 @@ A sample Lisbon trip: 16 saved places on the map.
 
 - It does not search trains, buses, ferries or flights, show fares or plan a route between cities. Use Rome2Rio, Omio or Trainline for that.
 
-- Its listing is for Android, and it has 50+ downloads on Google Play, so it has no track record next to any app above.
+- It is a small, new app with no track record next to any app above.
 
 - The plan without Premium is limited: 3 trips, 2 searched places saved to a trip a month, 2 custom pins a month and a daily limit on saves.
 
@@ -156,11 +156,11 @@ Got the route sorted? Pick the places. Free to download on Android and iPhone.
 
 - Rome2Rio's own pages give different counts for its transport companies and for saving trips on the phone app, so test before relying on either.
 
-- NomadSwipe is not a route finder: it is for choosing places in a city, on Android and iPhone, with 50+ Google Play downloads.
+- NomadSwipe is not a route finder: it is a small, new app for choosing places in a city, on Android and iPhone.
 
 #### Method, sample and limits
 
-On 11 November 2026 I read Rome2Rio's home page (through a page-summary tool, because direct requests returned HTTP 403), its llms.txt, three help center articles, its Play listing and the U.S. App Store record from Apple's public lookup API. The Play listings for Omio, Trainline, Citymapper and Google Maps were read the same day, along with the App Store records for Omio, Trainline and Citymapper. Everything above is what the pages say. The sample is five apps chosen as the most common answers to the query, not a ranking. Counts are the apps' own marketing figures and several overlap in meaning. The listings are the U.S. English versions and change often; Wikipedia's account of Rome2Rio is older than its own pages. Figures about NomadSwipe come from its Google Play listing and our proof list, last checked 9 November 2026.
+On 11 November 2026 I read Rome2Rio's home page (through a page-summary tool, because direct requests returned HTTP 403), its llms.txt, three help center articles, its Play listing and the U.S. App Store record from Apple's public lookup API. The Play listings for Omio, Trainline, Citymapper and Google Maps were read the same day, along with the App Store records for Omio, Trainline and Citymapper. Everything above is what the pages say. The sample is five apps chosen as the most common answers to the query, not a ranking. Counts are the apps' own marketing figures and several overlap in meaning. The listings are the U.S. English versions and change often; Wikipedia's account of Rome2Rio is older than its own pages. Facts about NomadSwipe come from its Google Play listing, last checked 9 November 2026.
 
 ##### Sources
 
@@ -182,7 +182,7 @@ On 11 November 2026 I read Rome2Rio's home page (through a page-summary tool, be
 
 - Google Maps: Play listing (updated 10 November 2026)
 
-- NomadSwipe: [its Play listing](https://nomadswipe.com/go/play/inline/rome2rio-alternatives) and [App Store page](https://nomadswipe.com/go/ios/inline/rome2rio-alternatives), plan limits and offline wording (read 11 November 2026; 50+ downloads on Google Play per our internal proof list, last checked 9 November 2026).
+- NomadSwipe: [its Play listing](https://nomadswipe.com/go/play/inline/rome2rio-alternatives) and [App Store page](https://nomadswipe.com/go/ios/inline/rome2rio-alternatives), plan limits and offline wording (read 11 November 2026).
 
 See also: [Travel apps for Spain, Renfe trains included](https://nomadswipe.com/alternatives/best-travel-app-for-spain.html) · Map trip planner with multiple stops · [Swipe to save places in a city](https://nomadswipe.com/alternatives/swipe-travel-apps.html) · How to use Citymapper · [Google Maps list limits](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html) · [Apps like Omio](https://nomadswipe.com/alternatives/omio-alternatives.html) · [Apps like Skyscanner](https://nomadswipe.com/alternatives/skyscanner-alternatives.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/)
 

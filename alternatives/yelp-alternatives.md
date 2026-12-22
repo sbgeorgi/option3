@@ -18,7 +18,7 @@ Instead of Yelp, people use Google Maps reviews, Tripadvisor, Foursquare, Nextdo
 
 - Star ratings on Google Play measure the app, not the places in it, and the same listing sometimes shows two different review counts. I quote the header figure and say so.
 
-- NomadSwipe is on Android and iPhone, shows no user reviews and takes no bookings. It has 50+ downloads on Google Play, so it has little track record.
+- NomadSwipe is on Android and iPhone, shows no user reviews and takes no bookings. It is a small, new app, so it has little track record.
 
 #### What Yelp is, from its own pages
 
@@ -32,7 +32,7 @@ The listing's ratings block, lower on the same page, showed 639K reviews rather 
 
 Pick a city and NomadSwipe deals real restaurants, sights, bars and stays one card at a time. Swipe right or tap Save to keep a place, swipe left or tap Skip to pass. Each card shows the category, the rating, how far away the place is and, where hours are known, whether it is open. Open a trip and every saved place is pinned on a travel map; the list sorts by rating, distance or A to Z. The Play listing's sample is a long weekend in New York with 16 places, all picked by swiping. Related reading: [swipe travel apps compared](https://nomadswipe.com/alternatives/swipe-travel-apps.html) and how to plan a trip on a map.
 
-What it is not: it is not a review site, and its listing describes no way to write or read reviews inside the app. It does not say where its ratings come from, so I make no claim about that. It is not a booking platform or a delivery app. It is on Android and iPhone. And it has 50+ downloads on Google Play, so it has far less history than the other four. Up to 20 saved trips are available offline after you open them online, and the copies expire.
+What it is not: it is not a review site, and its listing describes no way to write or read reviews inside the app. It does not say where its ratings come from, so I make no claim about that. It is not a booking platform or a delivery app. It is on Android and iPhone. And it is a small, new app, so it has far less history than the other four. Up to 20 saved trips are available offline after you open them online, and the copies expire.
 
 #### Why people look for something else
 
@@ -54,7 +54,7 @@ This is not a survey. It is what the pages I read give me, labelled by source.
 
 | Yelp | Connects people with local businesses; restaurants, home services, auto, beauty, travel | Yes, over 200 million per its listing; software picks which are recommended | Bookmark to save and share businesses | Reservations, delivery and booking through partners; quotes from contractors | 4.6, 660K reviews, 50M+ downloads |
 
-| [NomadSwipe](https://nomadswipe.com/alternatives/yelp-alternatives.html#nomadswipe) | Different need: a trip planner, not a review site. Swipe real places, save them, see them on a travel map | None described | Swipe right or tap Save; one shortlist per trip | None described; open a place for photos and directions | 50+ downloads; no rating shown |
+| [NomadSwipe](https://nomadswipe.com/alternatives/yelp-alternatives.html#nomadswipe) | Different need: a trip planner, not a review site. Swipe real places, save them, see them on a travel map | None described | Swipe right or tap Save; one shortlist per trip | None described; open a place for photos and directions | Small, new app |
 
 | [Google Maps](https://nomadswipe.com/alternatives/yelp-alternatives.html#google-maps) | Navigation plus 250 million businesses and places with photos and reviews | Yes, user reviews and photos | Custom lists of saved places that you can share | Delivery, takeout, reservations and hotel booking, per the listing | 3.4, 19.6M reviews, 10B+ downloads |
 

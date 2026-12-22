@@ -16,7 +16,7 @@ Verdict, updated 20 November 2026: Foursquare’s City Guide app closed on 15 De
 
 | Swarm (the check-in app) | "The original check-in and travel app"; location history, social map, travel journal | Android; iPhone, Apple Watch, iMessage | Check in, or bookmark into custom lists | Apple shows Free; Play shows 4.2 from 420K reviews and 10M+ downloads | Play, [Apple](https://apps.apple.com/app/id870161082) |
 
-| [NomadSwipe](https://nomadswipe.com/alternatives/apps-like-foursquare.html#nomadswipe) | Swipe through real places in a city and pin the keepers on a trip map | Android (Google Play) and iPhone (App Store) | Swipe right or tap Save; a shortlist per trip; custom pins; a list sorted by rating, distance or A to Z | Free plan with limits: 3 trips, 2 searched places saved to a trip a month, 2 custom pins a month and a daily limit on saves; Premium is optional. 50+ downloads on Google Play | Its Google Play listing |
+| [NomadSwipe](https://nomadswipe.com/alternatives/apps-like-foursquare.html#nomadswipe) | Swipe through real places in a city and pin the keepers on a trip map | Android (Google Play) and iPhone (App Store) | Swipe right or tap Save; a shortlist per trip; custom pins; a list sorted by rating, distance or A to Z | Free plan with limits: 3 trips, 2 searched places saved to a trip a month, 2 custom pins a month and a daily limit on saves; Premium is optional. Small, new app | Its Google Play listing |
 
 | [Yelp](https://nomadswipe.com/alternatives/apps-like-foursquare.html#yelp) | Local businesses, reviews, food delivery and reservations | iOS and Android (lists in the U.S. and Canada); lists viewable on desktop | My Lists: built-in "Been Here" and "Want to Go", plus your own lists | Play shows "Contains ads", 4.6 from 660K reviews, 50M+ downloads | [Yelp article](https://www.yelp.com/article/my-lists-save-rank-and-share-restaurants-businesses), Play |
 
@@ -30,7 +30,7 @@ Verdict, updated 20 November 2026: Foursquare’s City Guide app closed on 15 De
 
 | [Apple Maps](https://nomadswipe.com/alternatives/apps-like-foursquare.html#apple-maps) | Apple's map app; the guide pages cover places and guides | iPhone (the pages I read are the iPhone User Guide) | Add to Places, Add to Guides, personal notes | The guide pages state no price or size | [Guides](https://support.apple.com/guide/iphone/organize-places-with-custom-guides-iph0a53d4d7f/ios), [Places](https://support.apple.com/guide/iphone/add-places-and-notes-to-your-places-iph6838243e8/ios) |
 
-One number for scale: Swarm, the check-in app Foursquare kept, shows 10M+ downloads on Google Play and 4.2 from [8.2K ratings on Apple's store](https://apps.apple.com/app/id870161082), both read on 20 November 2026. For finding places, Yelp's listing cites over 200 million reviews, and NomadSwipe is a much smaller app, with 50+ downloads on Google Play.
+One number for scale: Swarm, the check-in app Foursquare kept, shows 10M+ downloads on Google Play and 4.2 from [8.2K ratings on Apple's store](https://apps.apple.com/app/id870161082), both read on 20 November 2026. For finding places, Yelp's listing cites over 200 million reviews, and NomadSwipe is a much smaller, new app.
 
 Every cell is what a page says on 20 November 2026. "Platforms" are what the listed pages show, so a platform missing from a row means the listed pages do not show it, not that it does not exist. The cost cells give only what each listing shows (ads, in-app purchases, free trial, free to install), so no competitor prices are quoted. Rows run in the order of the first sentence above, then the rest of the apps I compared.
 
@@ -224,7 +224,7 @@ On 16 November 2026 I read the foursquare.com home page, two pages in Foursquare
 
 - Read on 14 December 2026 for the Pilgrim sections: [Foursquare Pilgrim SDK overview](https://docs.foursquare.com/developer/docs/pilgrim-sdk-overview), [Movement SDK overview](https://docs.foursquare.com/developer/docs/movement-sdk-overview), [Pilgrim product address](https://location.foursquare.com/products/pilgrim-sdk/) (opened the Movement SDK page), [Android geofencing](https://developer.android.com/develop/sensors-and-location/location/geofencing), [Apple CLVisit](https://developer.apple.com/documentation/corelocation/clvisit) and [Google Places API (New)](https://developers.google.com/maps/documentation/places/web-service/overview)
 
-- NomadSwipe on Google Play: its Google Play listing, id com.gchertkov.SwipeNomad (what the app does, 50+ downloads, the sample trip)
+- NomadSwipe on Google Play: its Google Play listing, id com.gchertkov.SwipeNomad (what the app does, the sample trip)
 
 - Comparison lists read on 20 November 2026 only to see which apps they name, not for facts: [alternative.me](https://alternative.me/foursquare) (Yelp, Tripadvisor, Swarm), [AlternativeTo](https://alternativeto.net/software/foursquare/) (Tripadvisor, Apple Maps, Yelp, Swarm, Mapstr) and [Appmus](https://appmus.com/alternatives-to/foursquare) (Yelp, Tripadvisor)
 

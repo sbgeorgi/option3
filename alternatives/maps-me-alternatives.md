@@ -140,7 +140,7 @@ Choose the places first. NomadSwipe is on Google Play for Android and on the App
 
 #### Method, sample and limits
 
-On 11 November 2026 I read six apps' U.S. English Google Play listings (Maps.ME, Organic Maps, CoMaps, OsmAnd, HERE WeGo, Mapy.com) as raw HTML with curl, Maps.ME's U.S. App Store page and Apple's public lookup API, the maps.me home page, organicmaps.app and comaps.app, and the OpenStreetMap wiki page for Maps.ME. The Maps.ME help center did not return content, so what the PRO tier includes is left out. Store listings change, prices differ by country, and the wiki is community-edited. Download and review counts are Google Play's rounded buckets and totals on that day. NomadSwipe facts come from its Google Play listing and our proof list (last checked 9 November 2026).
+On 11 November 2026 I read six apps' U.S. English Google Play listings (Maps.ME, Organic Maps, CoMaps, OsmAnd, HERE WeGo, Mapy.com) as raw HTML with curl, Maps.ME's U.S. App Store page and Apple's public lookup API, the maps.me home page, organicmaps.app and comaps.app, and the OpenStreetMap wiki page for Maps.ME. The Maps.ME help center did not return content, so what the PRO tier includes is left out. Store listings change, prices differ by country, and the wiki is community-edited. Download and review counts are Google Play's rounded buckets and totals on that day. NomadSwipe facts come from its Google Play listing (last checked 9 November 2026).
 
 ##### Sources
 
