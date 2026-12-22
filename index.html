@@ -316,6 +316,7 @@ html[data-state] .e,html[data-state] #globe{animation:none}
 .pl a:active{transform:scale(.97)}
 .pl img{display:block;width:100%;height:auto}
 html.ns-ios #ios{order:-1}
+html.ns-android #ios{display:none}
 .qr{display:none}
 footer{flex:none;height:var(--foot)}
 footer nav{height:100%;display:flex;justify-content:space-between;align-items:stretch}
@@ -1098,6 +1099,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     window.addEventListener("beforeinstallprompt", function (e) { ev("install_prompt", { placement: "chrome" }); if (e.userChoice) e.userChoice.then(function (c) { ev("install_prompt_choice", { outcome: c.outcome }); }); });
   }
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.documentElement.classList.add("ns-ios");
+  if (/Android|CrOS/.test(navigator.userAgent)) document.documentElement.classList.add("ns-android");
   function playUrl(campaign) {
     var m = "landing", c = fromSlug ? "&utm_content=" + fromSlug : "", rc = fromSlug ? "%26utm_content%3D" + fromSlug : "";  // 2026-11-29 bridge: a bridged install keeps its article
     return "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=" + m + "&utm_campaign=" + campaign + c +

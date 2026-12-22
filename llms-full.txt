@@ -4508,7 +4508,7 @@ A sample Lisbon trip: 16 saved places on the map.
 
 - It does not search trains, buses, ferries or flights, show fares or plan a route between cities. Use Rome2Rio, Omio or Trainline for that.
 
-- Its listing is for Android, and it is a small, new app with no track record next to any app above.
+- It is a small, new app with no track record next to any app above.
 
 - The plan without Premium
 

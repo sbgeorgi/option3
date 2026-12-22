@@ -93,7 +93,7 @@
     var bar = d.createElement("div");
     bar.className = "ns-bar";
     bar.innerHTML = '<a class="ns-bar__go" href="/go/play/bar/' + slug + '" rel="nofollow"><b>' + T("Free on Google Play") + '</b><span>' + T("Swipe this into a trip plan") + '</span><i>' + T("Get") + '</i></a><button type="button" aria-label="' + T("Close") + '">&times;</button>';
-    bar.querySelector("button").addEventListener("click", function () { bar.remove(); d.body.style.paddingBottom = pb; try { sessionStorage.setItem("ns-bar-off", "1"); } catch (e) {} });
+    bar.querySelector("button").addEventListener("click", function () { this.parentNode.remove(); d.body.style.paddingBottom = pb; try { sessionStorage.setItem("ns-bar-off", "1"); } catch (e) {} });
     var st = d.createElement("style"); st.textContent = ".ns-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:4px;padding:8px 4px calc(8px + env(safe-area-inset-bottom)) 12px;background:#20201E;color:#fff;font:600 15px/1.25 Inter,system-ui,sans-serif;box-shadow:0 -2px 12px rgb(0 0 0/.25)}.ns-bar__go{flex:1;min-height:48px;display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;color:#fff;text-decoration:none}.ns-bar__go b,.ns-bar__go span{grid-column:1}.ns-bar__go span{font-weight:400;font-size:13px;opacity:.85}.ns-bar__go i{grid-column:2;grid-row:1/3;font-style:normal;background:#fff;color:#20201E;border-radius:999px;padding:0 18px;min-height:44px;display:flex;align-items:center}.ns-bar button{min-width:44px;min-height:44px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}"; d.head.appendChild(st); // styles live here, not in cta.css: that file is inlined into every page by conversion_fix.py
     var pb = d.body.style.paddingBottom;
     d.body.appendChild(bar);
@@ -105,12 +105,13 @@
   /* nsIosBar:end */
   var as = nsIosBar(ua), play = /Mobile/.test(ua) && de.classList.contains("ns-android");
   var fp = d.querySelector(as ? 'a[href^="/go/ios/"]' : 'a[href*="play.google.com"],a[href^="/go/play/"]'), ctas = q(".cta");
-  if ((as || play) && fp && ctas.length) {
+  if ((as || play) && fp && ctas.length && !d.querySelector(".ns-ai")) {
     var bar = d.createElement("div"), gone = false, raf = 0;
     d.head.appendChild(Object.assign(d.createElement("style"), { textContent: ".ns-sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line,#DDD7CC);box-shadow:0 -4px 14px rgb(0 0 0/.12);font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink,#20201E)}.ns-sticky[hidden]{display:none}.ns-sticky span{flex:1;min-width:0}.ns-sticky a{background:var(--go,#B82845);color:#fff;text-decoration:none;border-radius:999px;padding:9px 16px;white-space:nowrap}.ns-sticky button{border:0;background:none;font:inherit;font-size:22px;line-height:1;color:var(--sub,#625E56);padding:4px 6px;cursor:pointer}" }));
     bar.className = "ns-sticky"; bar.hidden = true;
     bar.innerHTML = '<span>' + T(as ? "NomadSwipe is on the App Store" : "NomadSwipe is on Google Play") + '</span><a href="/go/' + (as ? "ios" : "play") + '/sticky/' + cs + '" rel="nofollow">' + T("Get the app") + '</a><button type="button" aria-label="' + T(as ? "Close" : "Close Play bar") + '">&times;</button>';
     d.body.appendChild(bar);
+    d.body.style.paddingBottom = "calc(" + (d.body.style.paddingBottom || "0px") + " + 60px + env(safe-area-inset-bottom))"; // keeps the page end clear of the bar
     var sh = function () {
       raf = 0;
       var vh = innerHeight, far = scrollY > 0 && scrollY >= (d.documentElement.scrollHeight - vh) * 0.4, past = fp.getBoundingClientRect().bottom < 0;
