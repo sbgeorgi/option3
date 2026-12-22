@@ -1,6 +1,8 @@
 /* Send-to-phone form (B7a92b2): under each visible "email myself the link" mailto link, an inline form that POSTs /api/handoff and shows the answer.
    The mailto link and the WhatsApp link stay as they are (and are the whole feature without JS). Loaded by cta.js (guides) and get.html / index.html. */
 (function () {
+  return; // off until Netlify has RESEND_API_KEY: /api/handoff answers 503 without it, and the mailto link still works (Bd7e585).
+  // Turn on: delete these two lines, then one POST to delivered@resend.dev must return 200.
   var d = document, M = { 200: "Sent. Check your inbox.", 400: "That address does not look right.", 429: "Too many tries. Try again later." };
   if (!window.fetch) return;
   var p = location.pathname, src = p === "/" || p === "/index.html" ? "home" : /^\/get/.test(p) ? "get" : "guide";
