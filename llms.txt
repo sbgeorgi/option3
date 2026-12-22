@@ -229,6 +229,7 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Libur panjang 2027: libur nasional, cuti bersama, dan jembatan cuti (id-ID)](https://nomadswipe.com/id/libur-panjang-2027.html): 18 libur nasional dan 8 cuti bersama 2027 menurut SKB 3 Menteri (15 Sep 2026), rentang libur 3 hari atau lebih, hari cuti pribadi yang perlu diambil, dan satu kota di dek untuk tiap rentang, dibaca 19 Des 2026.
 - [Apps de transporte em Lisboa: o que usar e como pagar (pt-BR)](https://nomadswipe.com/pt/apps-transporte-lisboa.html): app navegante, planejador do Metro de Lisboa, cartão bancário na catraca, bilhete Carris/Metro €1,90 e passe de 24 horas €7,25, lidos em 18 dez 2026.
 - [Apps de transporte en Barcelona: cuál usar y qué billete comprar (es-ES)](https://nomadswipe.com/es/apps-transporte-barcelona.html): TMB App, sencillo 2,90 €, T-casual 13 € y Hola Barcelona desde 12,50 €, leídos en TMB el 18 dic 2026.
+- [Tripstone, Mappr, Atlist and Stippl Tested: Free, Map, Export (Dec 2026)](https://nomadswipe.com/alternatives/tripstone-mappr-atlist-stippl-tested.html): Four trip-planning sites AI answers cite, opened signed out on 14 Dec 2026: price, map, export and store listing, plus Travel Swipe.
 
 ## City place lists
 - [Rome](https://nomadswipe.com/cities/rome.md): 1579 places in the deck, top 10 as Markdown
