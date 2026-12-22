@@ -12,7 +12,7 @@ const images = ld["@graph"].filter((n) => n["@type"] === "ImageObject");
 
 test("one ImageObject per chart SVG, with license, credit and license page", () => {
   const svgs = fs.readdirSync(dir).filter((f) => f.endsWith(".svg")).sort();
-  assert.equal(svgs.length, 5);
+  assert.equal(svgs.length, 6);
   assert.deepEqual(images.map((i) => i.contentUrl.split("/").pop()).sort(), svgs);
   for (const i of images) {
     assert.equal(i.license, "https://creativecommons.org/licenses/by/4.0/");
@@ -20,5 +20,5 @@ test("one ImageObject per chart SVG, with license, credit and license page", () 
     assert.equal(i.creator.name, "NomadSwipe");
     assert.equal(i.acquireLicensePage, "https://nomadswipe.com/data/charts/");
   }
-  assert.equal((html.match(/ImageObject/g) || []).length, 5);
+  assert.equal((html.match(/ImageObject/g) || []).length, 6);
 });

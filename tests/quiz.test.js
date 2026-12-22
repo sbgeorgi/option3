@@ -42,10 +42,10 @@ test("every question has exactly two options, each mapping to a known city", () 
   assert.deepEqual(ids, ["budget", "climate", "pace", "interest"]);
 });
 
-test("each city has three places and the Play link carries utm_content=quiz", () => {
+test("each city has three places and the store link is the counted /go/ link", () => {
   for (const c of Object.values(CITIES)) assert.equal(c.places.length, 3, c.name);
-  assert.match(PLAY, /id=com\.gchertkov\.SwipeNomad/);
-  assert.match(PLAY, /utm_content=quiz/);
+  // 2026-12-22 (SEARCH.md, store button for the reader's phone): was a direct Play URL, so iPhone readers landed on Play
+  assert.equal(PLAY, "/go/app/inline/which-city-fits-you");
 });
 
 test("static page: canonical, robots, Play link and sitemap entry are present", () => {

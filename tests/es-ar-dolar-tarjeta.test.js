@@ -39,8 +39,8 @@ test("page: es-AR hreflang pair, canonical, one /go store CTA, cta.js slug and Q
   assert.ok(t.startsWith("<!doctype html>\n<html lang=\"es-AR\">") || t.startsWith("<!doctype html>\r\n<html lang=\"es-AR\">"));
   assert.ok(t.includes(`rel="canonical" href="${URL}"`));
   assert.ok(t.includes(`hreflang="es-AR" href="${URL}"`));
-  assert.ok(t.includes('hreflang="es-419" href="https://nomadswipe.com/es/convertidor-de-moneda.html"'));
-  assert.ok(t.includes('hreflang="x-default"'));
+  // type hold 2026-12-22 (SEARCH.md): while held the page names only itself; restore the cluster when it is opened
+  assert.equal((t.match(/<link rel="alternate" hreflang=/g) || []).length, 1);
   // B13b334: the CTA goes through /go/app (device routing; go.js adds utm_campaign=<slug>), never straight to Play.
   assert.equal((t.match(/href="\/go\/app\/(top|inline)\/es-presupuesto-viaje-dolar-tarjeta"/g) || []).length, 1);
   assert.ok(!/href="https:\/\/play\.google\.com/.test(t));
@@ -63,8 +63,8 @@ test("page: example rates carry a dated source link and nothing is fetched", () 
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(js));
 });
 
-test("reciprocal hreflang and sitemap entry", () => {
-  for (const f of ["es/convertidor-de-moneda.html", "currency.html"]) assert.ok(read(f).includes(`hreflang="es-AR" href="${URL}"`), f);
+test("held page: no alternate points at it, not in the sitemap", () => {
+  for (const f of ["es/convertidor-de-moneda.html", "currency.html"]) assert.ok(!read(f).includes(`<link rel="alternate" hreflang="es-AR"`), f); // no indexable page names a noindex alternate
   // type hold 2026-12-22 (SEARCH.md): held new page types ship noindex, out of sitemap and llms.txt
   assert.ok(!read("sitemap.xml").includes(`<loc>${URL}</loc>`));
   assert.match(read("es/presupuesto-viaje-dolar-tarjeta.html"), /<meta name="robots" content="noindex,follow"/);

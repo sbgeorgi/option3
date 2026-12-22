@@ -70,10 +70,8 @@
   var api = { plan: plan, cities: cities, offDays: offDays, iso: iso };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
-  var PLAY = "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad";
-  function play(win) { // utm_content=pto-stretcher; utm_term carries the dates
-    var q = "utm_source=nomadswipe.com&utm_medium=tool&utm_campaign=pto-stretcher&utm_content=pto-stretcher&utm_term=" + win.start + "_" + win.end;
-    return PLAY + "&" + q.replace(/&/g, "&amp;") + "&amp;referrer=" + encodeURIComponent(q);
+  function play(win) { // go.js picks the store by device; nsdates reaches the Play install referrer
+    return "/go/app/result/pto-stretcher?nsdates=" + win.start + ".." + win.end;
   }
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var nice = function (s) { return new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); };

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Roteiro de destino para clientes por WhatsApp | NomadSwipe</title>
 <meta name="description" content="Para agentes de viagem: escolha o destino, copie a mensagem pronta e envie ao cliente pelo WhatsApp, com o link grátis do NomadSwipe para montar o roteiro.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://nomadswipe.com/pt/para-agentes.html">
 <link rel="alternate" hreflang="pt-BR" href="https://nomadswipe.com/pt/para-agentes.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -56,7 +56,7 @@ footer{background:var(--ground);padding:6px 20px}footer nav{display:flex;flex-wr
 var D=document.getElementById("d"),M=document.getElementById("msg"),W=document.getElementById("wa"),B=document.querySelector("button[data-copy]");
 function slug(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)}
 function fill(){var n=D.value.trim()||"seu destino",sl=slug(n)||"destino",
-link="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=agentes&utm_medium=pt-br&utm_campaign="+sl,
+link="https://nomadswipe.com/go/app/agentes/"+sl,
 t="Olá! Para a sua viagem a "+n+", use o NomadSwipe: você desliza os lugares, salva os que curtir e vê tudo no mapa, até sem internet.\nBaixe grátis: "+link;
 M.textContent=t;W.href="https://wa.me/?text="+encodeURIComponent(t)}
 D.addEventListener("input",fill);fill();

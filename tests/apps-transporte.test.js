@@ -47,9 +47,9 @@ for (const p of PAGES) {
     assert.ok(html.includes(`data-slug="${p.slug}"`));
     assert.ok(fs.existsSync(path.join(root, `static/ns/qr/${p.slug}.svg`)));
     // type hold 2026-12-22 (SEARCH.md): held new page types ship noindex, out of sitemap and llms.txt
-    const held = p.f.startsWith("es/");
-    assert.equal(read("sitemap.xml").includes(`<loc>${url}</loc>`), !held);
-    assert.equal(read("llms.txt").includes(url), !held);
+    assert.ok(!read("sitemap.xml").includes(`<loc>${url}</loc>`));
+    assert.ok(!read("llms.txt").includes(url));
+    assert.match(html, /<meta name="robots" content="noindex,follow"/);
     for (const a of ["static/icon-192.png", "static/og-nomadswipe.jpg"]) assert.ok(fs.existsSync(path.join(root, a)), a);
   });
 

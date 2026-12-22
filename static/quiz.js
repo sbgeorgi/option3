@@ -1,6 +1,6 @@
 /* City quiz: pure mapping (pickCity) plus a small DOM layer. Plain JS, no deps. */
 (function () {
-  var PLAY = "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=landing&utm_campaign=city_quiz&utm_content=quiz";
+  var PLAY = "/go/app/inline/which-city-fits-you"; // go.js picks Play or the App Store by device
 
   // Place data: NomadSwipe sights within 10 km of the city centre, rated 4.0+ with 100+ reviews (query run 2026-12-07).
   var CITIES = {
@@ -121,7 +121,7 @@
       ul.appendChild(el("li", null, p.name + " (" + p.kind + ", rated " + p.rating.toFixed(1) + ")"));
     });
     root.appendChild(ul);
-    var play = el("a", "play", "Get NomadSwipe on Google Play");
+    var play = el("a", "play", "Get NomadSwipe");
     play.href = PLAY;
     play.addEventListener("click", function () { track("play_click", { city: key, quiz: "city_quiz" }); });
     root.appendChild(play);
