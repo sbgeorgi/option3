@@ -292,7 +292,7 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
 @media (min-width:600px){
   :root{--m:24px;--rb:64px;--bh:56px}
   .intro,.slot{text-align:center}.intro h1 .ln{white-space:normal}
-  .intro h1{font-size:clamp(34px,min(7vw,calc(6*var(--vh)),(100vw - 2*var(--m))/10.5),60px)}
+  .intro h1{font-size:clamp(34px,min(7vw,calc(6*var(--vh)),(100vw - 2*var(--m))/14.2),60px)}
   .slot{justify-content:center}.trips{justify-content:center}
   .kept{display:flex;justify-content:center}.list{width:min(100%,560px)}
   .row{height:44px}.kept{height:44px}
@@ -322,7 +322,7 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
   .brand img{height:clamp(30px,calc(4.2*var(--vh)),38px)}
   main{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;align-content:start;row-gap:clamp(12px,calc(2*var(--vh)),26px);column-gap:28px} /* narrow: text, install row, then card block with the map row beside it */
   .intro{grid-column:1/-1;grid-row:1}
-  .intro h1{font-size:clamp(34px,min(4.1vw,calc(6.5*var(--vh)),100cqw/10.5),72px);line-height:1.04;letter-spacing:-.8px}
+  .intro h1{font-size:clamp(34px,min(4.1vw,calc(6.5*var(--vh)),100cqw/14.2),72px);line-height:1.04;letter-spacing:-.8px}
   .intro h1 .ln{white-space:nowrap;display:block}
   .intro,.slot{text-align:left;justify-content:flex-start}
   .slot{margin-top:clamp(8px,calc(1.6*var(--vh)),18px);min-height:0}
@@ -410,7 +410,7 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
 }
 /* ---- phones: one vertical rhythm. Gaps 8 and 16, side gutter 16 (14 under 381). The globe band is the strip between the chips and the card. ---- */
 @media (max-width:599px){
-  :root{--m:16px;--hd:40px;--foot:40px;--lede:0px;--f1:min(clamp(26px,calc(4.6*var(--vh)),42px),calc((100vw - 2*var(--m))/10.5),max(24px,calc((calc(100*var(--vh)) - var(--hd) - var(--lede) - 74px - var(--band) - var(--rb) - var(--bh) - var(--foot) - 230px)/2.1))); /* the longer line is 10.2em: the headline fills the width; it grows only while the card (--avail) stays above its 200px-wide floor, so a short phone keeps the pin's room */
+  :root{--m:16px;--hd:40px;--foot:40px;--lede:0px;--f1:min(clamp(26px,calc(4.6*var(--vh)),42px),calc((100vw - 2*var(--m))/14.2),max(24px,calc((calc(100*var(--vh)) - var(--hd) - var(--lede) - 74px - var(--band) - var(--rb) - var(--bh) - var(--foot) - 230px)/2.1))); /* the longer line is 10.2em: the headline fills the width; it grows only while the card (--avail) stays above its 200px-wide floor, so a short phone keeps the pin's room */
     --band:calc(max(70px + (calc(100*var(--vh)) - 640px)*.3, min(88px + (calc(100*var(--vh)) - 700px)*.5, 150px + (calc(100*var(--vh)) - 844px)*.4)))} /* visible globe band per screen height (390x844: 150px, 360x640: 70px) */
   header{height:var(--hd)}
   .count{top:5px;padding:8px 13px}
@@ -435,7 +435,7 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
 }
 @media (min-width:900px) and (max-aspect-ratio:149/100){ /* landscape tablets: the headline on one line gives the card its height */
   .intro h1 .ln{display:inline}
-  .intro h1{font-size:min(clamp(34px,min(5.4vw,calc(6.4*var(--vh))),52px),(100vw - 2*var(--m))/21)} /* both lines, 20.6em, on one line */
+  .intro h1{font-size:min(clamp(34px,min(5.4vw,calc(6.4*var(--vh))),52px),(100vw - 2*var(--m))/27)} /* both pt lines, ~26em, on one line */
 }
 @media (min-width:900px) and (min-aspect-ratio:3/2){
   .demo{margin:0;grid-column:1;grid-row:3;justify-self:start}
@@ -445,7 +445,7 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
 }
 @media (min-width:1600px) and (min-height:1000px) and (min-aspect-ratio:3/2){ /* tall desktops: fixed 13-15px UI text and a 360px card read small next to a 900px+ globe */
   :root{--rowh:clamp(46px,calc(4.6*var(--vh)),62px);--foot:clamp(34px,calc(3.6*var(--vh)),46px);--bh:clamp(64px,calc(6.2*var(--vh)),88px)}
-  .intro h1{font-size:clamp(34px,min(4.1vw,calc(7.2*var(--vh)),100cqw/10.5),104px)}
+  .intro h1{font-size:clamp(34px,min(4.1vw,calc(7.2*var(--vh)),100cqw/14.2),104px)}
   .lede{font-size:clamp(20px,calc(2.1*var(--vh)),28px)}
   .qrbox{width:clamp(60px,calc(8.4*var(--vh)),124px)}
   .qr p,.qr a{font-size:clamp(14px,calc(1.45*var(--vh)),20px)}

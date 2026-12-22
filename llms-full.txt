@@ -12030,7 +12030,7 @@ Lonely Planet (reference)Website, guidebooks, app (US, UK, Australia only)Not st
 
 1. Rough GuidesWebsiteNot stated in the text read; trips are quoted by local expertsTailor-made trips from vetted local experts, with editorial contentFounded 1982; 90+ destinations
 
-2. NomadSwipe (Android; ours)AndroidOptional Premium, Monthly or Lifetime, per its Play listingSwipe real places, save them, see them on a map, build a trip. Different need: not a written guideNot quoted here
+2. NomadSwipe (Android and iPhone; ours)Android, iPhoneOptional Premium, Monthly or Lifetime, per its Play listingSwipe real places, save them, see them on a map, build a trip. Different need: not a written guideNot quoted here
 
 3. WikivoyageWebsiteDescribed as a free guide on its About pageDestination guides written by volunteers, worldwideA Wikimedia project since 2013; began as a Wikitravel fork in 2006
 
@@ -12202,7 +12202,7 @@ PlannerWhere it runs (per page)What it routes (per page)Limit or conditionSource
 
 1. Google MapsComputer, Android, iPhone and iPad (help tabs)Driving, public transit, walking, ride sharing, cycling, flight, motorcycleMultiple destinations: all modes except public transit or flight; up to 9 stops otherwise[Help](https://support.google.com/maps/answer/144339)
 
-2. NomadSwipe (different need)AndroidNo routing. Swipe real places, save them, see them on a map, build a trip.Use a transit app for each legOur app; see the disclosure
+2. NomadSwipe (different need)Android, iPhoneNo routing. Swipe real places, save them, see them on a map, build a trip.Use a transit app for each legOur app; see the disclosure
 
 3. CitymapperWeb app, iPhone, AndroidJourneys from a start to an end, leave or arrive timeCity list not shown in the page text read[Home](https://citymapper.com/)
 
@@ -12328,7 +12328,7 @@ Komoot’s Google Play listing (updated 10 December 2026) shows 10M+ downloads a
 
 ##### Best for: the town, food and sights part of a trip that includes a hike
 
-NomadSwipe is not a Gaia GPS replacement, and this page puts it second only to be clear about that. It answers a question Gaia does not: which places in a city are worth visiting. It is an Android app: you pick a city, it shows real places one card at a time with category, rating, distance and opening status, you swipe to skip or save, and saved places are pinned on a map for
+NomadSwipe is not a Gaia GPS replacement, and this page puts it second only to be clear about that. It answers a question Gaia does not: which places in a city are worth visiting. It is an Android and iPhone app: you pick a city, it shows real places one card at a time with category, rating, distance and opening status, you swipe to skip or save, and saved places are pinned on a map for
 
 ## Is Wikiloc app free? Free tier vs Premium, Dec 2026
 

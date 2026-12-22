@@ -69,7 +69,7 @@ test("/pt serves pt/index.html, not a redirect to the get page", () => {
 });
 
 test("no page says NomadSwipe is Android only", () => {
-  const bad = /\(Android\) (is our app|es nuestra app|é (o )?nosso app)|NomadSwipe \(Android\)|our Android app|iPhone (version )?is not (live|available)/;
+  const bad = /\(Android\) (is our app|es nuestra app|é (o )?nosso app)|NomadSwipe \(Android(\)|; ours|, by me)|It is an Android app:|our Android app|iPhone (version )?is not (live|available)/;
   for (const f of [...pages, "llms.txt", "llms-full.txt"]) assert.doesNotMatch(read(f), bad, f);
 });
 
@@ -77,4 +77,8 @@ test("tool pages have the header app link", () => {
   for (const f of ["passport-validity.html", "schengen-calculator.html", "pt/calculadora-schengen.html"]) {
     assert.match(read(f), /<header class="top">(?:(?!<\/header>)[\s\S])*<a class="get" href="\/go\/app\/top\/[a-z0-9-]+"/, f);
   }
+});
+
+test("hub listings leave out held pages", () => {
+  assert.doesNotMatch(read("alternatives/index.html"), /href="how-much-is-a-week-in-(athens|chicago|lisbon)\.html"/);
 });
