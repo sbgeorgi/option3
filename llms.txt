@@ -105,6 +105,7 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Layover planner](https://nomadswipe.com/layover.html): pick one of 10 city airports and the hours between landing and boarding, get leave-the-airport and be-back times (3 h buffer) and the city-deck places that fit, nearest first, with airport-to-centre minutes and their sources
 - [Daylight planner](https://nomadswipe.com/daylight.html): sunrise, sunset and hours of daylight per day for a deck city and trip dates, daylight saving aware
 - [Distance between two cities](https://nomadswipe.com/distance-between-cities.html): straight-line distance in km and miles between two of 70+ cities; not road distance
+- [Weekend getaways from London](https://nomadswipe.com/weekend-getaways-from-london.html): NomadSwipe deck cities within 1,500 km of London in a straight line, with distances; not travel times
 - [Power bank and lithium battery checker](https://nomadswipe.com/power-bank-check.html): Wh rating check against airline carry-on limits (up to 100 Wh ok, 100 to 160 Wh needs approval, over 160 Wh not allowed)
 - [eSIM data calculator](https://nomadswipe.com/esim-data-calculator.html): trip length and daily data use to total GB needed and the smallest whole-GB pack to buy; planning figures
 - [Itinerary to map](https://nomadswipe.com/itinerary-to-map.html): paste a ChatGPT plan or list of places, see them on a map, download KML for Google My Maps or CSV; runs in the browser
