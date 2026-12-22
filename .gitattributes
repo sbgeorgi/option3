@@ -1,3 +1,8 @@
-# build-for-buyers.js and the page tests compare exact LF bytes; a CRLF checkout fails them.
+# Auto detect text files and perform LF normalization
+* text=auto
+# iCalendar needs CRLF (RFC 5545); never normalise to LF
+*.ics -text
+
+# build-for-buyers.js and its test compare exact LF bytes; a CRLF checkout fails them.
 for-*.html text eol=lf
 for-*.js text eol=lf
