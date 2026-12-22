@@ -28,7 +28,8 @@ function build(b, html, js) {
     .replace(/travel-agent/g, b.src).replace(/<a href="for-hosts.html">Guest card for rental hosts<\/a> &middot; /, '<a href="for-hosts.html">Guest card for rental hosts</a> &middot; <a href="for-travel-agents.html">Links for travel advisors</a> &middot; ');
   const out = js.replace(/for-travel-agents/g, b.slug).replace(/Travel-advisor city links \(B5ff2ae\): city \+ optional client tag/, "Buyer city links (B1319cb, built by tools/build-for-buyers.js): city + optional tag").replace(/\/go\/app\/agent\//g, "/go/app/" + b.place + "/")
     .replace(/travel-agent/g, b.src).replace(/travel advisor/g, b.who.replace(/^an? /, ""));
-  return [html.replace(/\r?\n/g, "\r\n"), out];
+  const nl = /\r\n/.test(html) ? "\r\n" : "\n"; // keep the checkout's line endings: always writing CRLF failed the test in an LF worktree
+  return [html.replace(/\r?\n/g, nl), out];
 }
 
 if (require.main === module) {
