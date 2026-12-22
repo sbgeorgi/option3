@@ -117,3 +117,10 @@ test("quiz_start and quiz_done fire once per run, including after Start over", (
   runOnce();
   assert.deepEqual(events, ["quiz_start", "quiz_done", "quiz_start", "quiz_done"]);
 });
+
+test("the result button names the city, so the app opens on its deck", () => {
+  const { root } = loadQuizDom();
+  for (let i = 0; i < 4; i++) answerFirst(root);
+  const a = root.children.find((c) => c.className === "play");
+  assert.match(a.href, /^\/go\/app\/inline\/which-city-fits-you\?d=(porto|barcelona)$/);
+});

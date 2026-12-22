@@ -65,15 +65,31 @@
       if (!btn || b.querySelector(".ns-desk")) return;
       var r = d.createElement("p"), ref = btn.nextElementSibling && btn.nextElementSibling.classList.contains("ns-ios") ? btn.nextElementSibling : btn;
       r.className = "ns-desk";
-      r.innerHTML = '<img src="' + (QS ? "/static/ns/qr/" + QS + ".svg" : "/static/ns/qr-go-app.svg") + '" width="96" height="96" alt="' + T("QR code that opens NomadSwipe in Google Play on your phone") + '"><span>' + T("Or scan with your phone") + '</span> <a href="#" data-copy="https://nomadswipe.com/go/app/copy/' + cs + '">' + T("Copy link") + '</a> <a data-handoff="email" href="mailto:?subject=' + encodeURIComponent(T("NomadSwipe for my phone")) + '&body=' + encodeURIComponent(T("Open this on your Android phone")) + '%3A%20https%3A%2F%2Fnomadswipe.com%2F' + (QS ? "go%2Fapp%2Fqr%2F" + QS : "get%3Fs%3Demail") + '">' + T("Email myself the link") + '</a>';
+      r.innerHTML = '<img src="' + (QS ? "/static/ns/qr/" + QS + ".svg" : "/static/ns/qr-go-app.svg") + '" width="96" height="96" alt="' + T("QR code that opens NomadSwipe in Google Play on your phone") + '"><span>' + T("Or scan with your phone") + '</span> <a href="#" data-copy="https://nomadswipe.com/go/app/copy/' + cs + '">' + T("Copy link") + '</a> <a data-handoff="email" href="mailto:?subject=' + encodeURIComponent(T("NomadSwipe for my phone")) + '&body=' + encodeURIComponent(T("Open this on your Android phone")) + '%3A%20https%3A%2F%2Fnomadswipe.com%2F' + (QS ? "go%2Fapp%2Fqr%2F" + QS : "go%2Fapp%2Fqr%2Fget") + '">' + T("Email myself the link") + '</a>';
       ref.insertAdjacentElement("afterend", r);
     });
+    // wide screens, article pages: a small QR card in the empty right margin while no in-text QR is on screen, from 1200px (Ba02180)
+    if (QS && q(".cta").length && window.IntersectionObserver && innerWidth >= 1200) {
+      var side = d.createElement("aside"), seen = [];
+      var st = d.createElement("style"); // here, not in cta.css: article pages carry an inlined copy of that file
+      st.textContent = '.ns-sideqr{display:none}@media (min-width:1200px) and (min-height:560px){.ns-sideqr:not([hidden]){position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:5;display:grid;justify-items:center;gap:8px;box-sizing:border-box;width:144px;padding:32px 16px 16px;border:1px solid #DDD7CC;border-radius:12px;background:#fff;color:#20201E;font:600 13px/1.3 Inter,system-ui,sans-serif;text-align:center}.ns-sideqr img{display:block;width:112px;height:112px;margin:0}.ns-sideqr button{position:absolute;top:0;right:0;width:44px;height:36px;padding:0;border:0;background:none;color:inherit;font:400 20px/1 system-ui;cursor:pointer}}';
+      d.head.appendChild(st);
+      side.className = "ns-sideqr"; side.setAttribute("aria-label", T("Or scan with your phone"));
+      side.innerHTML = '<button type="button" aria-label="' + T("Close") + '">\u00d7</button><img src="/static/ns/qr/' + QS + '.svg" width="112" height="112" alt="' + T("QR code that opens NomadSwipe in Google Play on your phone") + '"><span>' + T("Or scan with your phone") + '</span>';
+      side.firstChild.onclick = function () { side.remove(); };
+      d.body.appendChild(side);
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { var i = seen.indexOf(e.target); if (e.isIntersecting && i < 0) seen.push(e.target); if (!e.isIntersecting && i >= 0) seen.splice(i, 1); });
+        side.hidden = seen.length > 0;
+      });
+      [].forEach.call(q(".ns-desk,.ns-ask,.ns-close,footer"), function (x) { io.observe(x); });
+    }
     // WhatsApp under the email link, own grid row in column 2 (the end card's .ns-desk has a fixed-height stack, so it is left out)
     [].forEach.call(q(".cta .ns-desk,.ns-ask .ns-desk"), function (r) {
       if (r.querySelector('[data-handoff="whatsapp"]')) return;
       var w = d.createElement("a");
       w.setAttribute("data-handoff", "whatsapp");
-      w.href = "https://wa.me/?text=" + encodeURIComponent(T("NomadSwipe for my phone")) + "%3A%20https%3A%2F%2Fnomadswipe.com%2F" + (QS ? "go%2Fapp%2Fqr%2F" + QS : "get%3Fs%3Dwa");
+      w.href = "https://wa.me/?text=" + encodeURIComponent(T("NomadSwipe for my phone")) + "%3A%20https%3A%2F%2Fnomadswipe.com%2F" + (QS ? "go%2Fapp%2Fqr%2F" + QS : "go%2Fapp%2Fqr%2Fget");
       w.target = "_blank"; w.rel = "noopener";
       w.style.cssText = "grid-column:2;margin-top:8px";
       w.textContent = T("Send it to my phone on WhatsApp");

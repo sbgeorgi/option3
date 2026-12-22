@@ -122,7 +122,7 @@
     });
     root.appendChild(ul);
     var play = el("a", "play", "Get NomadSwipe");
-    play.href = PLAY;
+    play.href = PLAY + "?d=" + key;
     play.addEventListener("click", function () { track("play_click", { city: key, quiz: "city_quiz" }); });
     root.appendChild(play);
     var again = el("button", "opt", "Start over");
