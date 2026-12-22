@@ -42,6 +42,7 @@
       s = s.replace(/^\s*\d{1,2}(?::\d{2}\s*(?:am|pm)?|\s*(?:am|pm))(?:\s*(?:-|–|—|to)\s*\d{1,2}(?::\d{2})?\s*(?:am|pm)?)?\s*[:\-–—]?\s*/i, "")
         .trim();
       s = s.replace(LEAD, "").replace(LEAD, "").replace(/^the\s+/i, "");
+      s = s.replace(/^([^|]+?)\s*\|[^|]*\|\s*(.+)$/, "$1, $2"); // "Place | category | area" (the prompt-pack format) -> "Place, area"; the area gives the city fallback
       s = s.split(/\s[-–—]\s|:|\(|\.\s/)[0].replace(/[\s,;]+$/, "").trim();
       if (s.length < 2 || s.length > 80 || !/[A-Za-zÀ-￿]/.test(s)) return;
       var key = s.toLowerCase();

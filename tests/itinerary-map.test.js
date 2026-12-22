@@ -27,6 +27,12 @@ test("drops bare Day headings, empty lines and duplicates; caps at the limit", (
   assert.equal(MAX_LINES, 40);
 });
 
+test("reads the Place | category | area lines the prompt pack asks for", () => {
+  assert.deepEqual(splitLines("Sagrada Família | landmark | Eixample, Barcelona\nLa Boqueria | market | El Raval, Barcelona"),
+    ["Sagrada Família, Eixample, Barcelona", "La Boqueria, El Raval, Barcelona"]);
+  assert.deepEqual(queriesFor("Park Güell, Gràcia, Barcelona"), ["Park Güell, Gràcia, Barcelona", "Barcelona"]);
+});
+
 test("falls back to the last comma part for geocoding", () => {
   assert.deepEqual(queriesFor("Park Güell, Barcelona"), ["Park Güell, Barcelona", "Barcelona"]);
   assert.deepEqual(queriesFor("Lisbon"), ["Lisbon"]);
