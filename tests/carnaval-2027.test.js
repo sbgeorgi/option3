@@ -38,11 +38,9 @@ test("page states the dates and does not call ponto facultativo a federal holida
   assert.ok(!/I built|eu criei|nós criamos/i.test(html));
 });
 
-test("Play link carries utm_content=carnaval-2027 in query and referrer", () => {
-  const m = html.match(/href="(https:\/\/play\.google\.com[^"]+)"/);
-  const u = new URL(m[1].replace(/&amp;/g, "&"));
-  assert.equal(u.searchParams.get("utm_content"), "carnaval-2027");
-  assert.match(decodeURIComponent(u.searchParams.get("referrer")), /utm_content=carnaval-2027/);
+test("store links go through the counted /go/ function with the page slug", () => {
+  for (const l of ["/go/app/top/carnaval-2027", "/go/play/inline/carnaval-2027", "/go/ios/inline/carnaval-2027"]) assert.ok(html.includes(`href="${l}"`), l);
+  assert.doesNotMatch(html, /href="https:\/\/(play\.google|apps\.apple)\.com/);
 });
 
 test("sitemap and llms.txt list the page; local assets exist", () => {

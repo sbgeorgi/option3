@@ -65,5 +65,7 @@ test("page: example rates carry a dated source link and nothing is fetched", () 
 
 test("reciprocal hreflang and sitemap entry", () => {
   for (const f of ["es/convertidor-de-moneda.html", "currency.html"]) assert.ok(read(f).includes(`hreflang="es-AR" href="${URL}"`), f);
-  assert.ok(read("sitemap.xml").includes(`<loc>${URL}</loc>`));
+  // type hold 2026-12-22 (SEARCH.md): held new page types ship noindex, out of sitemap and llms.txt
+  assert.ok(!read("sitemap.xml").includes(`<loc>${URL}</loc>`));
+  assert.match(read("es/presupuesto-viaje-dolar-tarjeta.html"), /<meta name="robots" content="noindex,follow"/);
 });

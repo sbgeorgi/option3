@@ -74,6 +74,8 @@ test("answer-first lead, official sources, CTA, QR, sitemap and llms.txt", () =>
   assert.ok(html.includes(`href="/go/app/inline/${SLUG}"`));
   assert.ok(html.includes(`data-slug="${SLUG}"`));
   assert.ok(fs.existsSync(path.join(root, `static/ns/qr/${SLUG}.svg`)));
-  assert.ok(read("sitemap.xml").includes(`<loc>${URL}</loc>`));
-  assert.ok(read("llms.txt").includes(URL));
+  // type hold 2026-12-22 (SEARCH.md): held new page types ship noindex, out of sitemap and llms.txt
+  assert.ok(!read("sitemap.xml").includes(`<loc>${URL}</loc>`));
+  assert.match(html, /<meta name="robots" content="noindex,follow"/);
+  assert.ok(!read("llms.txt").includes(URL));
 });

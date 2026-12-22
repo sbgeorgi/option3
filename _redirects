@@ -11,9 +11,7 @@
 /get  /it/get.html  200!  Language=it
 /get  /fr/get.html  200!  Language=fr
 /get  /get.html  200
-# bare language roots have no index page (404 until Bcc8a91): send them to the localized get page
-/pt  /pt/get.html  301!
-/pt/  /pt/get.html  301!
+# bare language roots without an index page go to the localized get page (/pt/ has its own pt/index.html)
 /es  /es/get.html  301!
 /es/  /es/get.html  301!
 # counted store links: go.js answers first; these lines only apply if the edge function is bypassed

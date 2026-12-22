@@ -5,18 +5,28 @@ Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /go/
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /go/
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /go/
+Disallow: /api/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /go/
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /go/
+Disallow: /api/
 
 Sitemap: https://nomadswipe.com/sitemap.xml
 Sitemap: https://nomadswipe.com/sitemap-images.xml
