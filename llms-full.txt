@@ -9242,7 +9242,7 @@ The “updated” dates are each Play listing’s own last-update date. Prices a
 
 #### Web planner or phone app: what changes when you leave Wanderlog
 
-Wanderlog runs on the web, iOS and Android, so a site that matches it needs the same three. Of the options read here, Stippl and Tripomatic state all three. [Mindtrip](https://nomadswipe.com/alternatives/how-to-use-mindtrip.html) and Layla are web-first assistants, and TripIt and Polarsteps lean on the phone for what they do on the road, such as forwarding bookings or tracking a route. NomadSwipe is an Android app only today, so it fits when you pick places on your phone rather than at a desk.
+Wanderlog runs on the web, iOS and Android, so a site that matches it needs the same three. Of the options read here, Stippl and Tripomatic state all three. [Mindtrip](https://nomadswipe.com/alternatives/how-to-use-mindtrip.html) and Layla are web-first assistants, and TripIt and Polarsteps lean on the phone for what they do on the road, such as forwarding bookings or tracking a route. NomadSwipe is an Android and iPhone app only today, so it fits when you pick places on your phone rather than at a desk.
 
 If you want to compare the same planners one city at a time, [nine trip planner apps compared for 2026](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html) puts them in one table.
 
@@ -11420,7 +11420,7 @@ URL: https://nomadswipe.com/data/city-places.html
 
 ### Places per City in NomadSwipe: Photo and Opening-Hours Coverage
 
-Data as of 2026-12-07, refreshed monthly. NomadSwipe is an Android app for planning a trip by swiping through real places. This page lists how many places the app holds for each city and how complete the place details are.
+Data as of 2026-12-07, refreshed monthly. NomadSwipe is an Android and iPhone app for planning a trip by swiping through real places. This page lists how many places the app holds for each city and how complete the place details are.
 
 Aquarium
 
@@ -11820,7 +11820,7 @@ URL: https://nomadswipe.com/alternatives/apps-like-agoda.html
 
 ### Apps Like Agoda: 7 Hotel Booking Apps Compared on Android, and Where NomadSwipe Fits
 
-Facts checked on 10 December 2026. Updated 10 December 2026. Disclosure: NomadSwipe (Android) is our app. Facts about the other apps come from their Google Play listings, read that day and listed under Sources.
+Facts checked on 10 December 2026. Updated 10 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from their Google Play listings, read that day and listed under Sources.
 
 Apps like Agoda on Android are Booking.com, Expedia, Hotels.com, Trip.com, trivago, KAYAK and Airbnb: all seven were on Google Play on 10 December 2026, and Booking.com's listing shows 500M+ downloads against Agoda's 100M+. If you have already booked a stay and only need places to see, NomadSwipe, which does not book hotels, fits a different need.
 
@@ -11838,7 +11838,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 - Agoda, the app everything here is measured against: 4.6 from 2.3M Play reviews, 100M+ downloads, updated 8 December 2026, and a listing that names more than 6 million properties, flights and activities.
 
-- NomadSwipe (Android), different need: it books no hotels, flights or tours. It is for deciding which real places in a city to visit, by swiping, saving and seeing them on a trip map once your bed is sorted.
+- NomadSwipe (Android and iPhone), different need: it books no hotels, flights or tours. It is for deciding which real places in a city to visit, by swiping, saving and seeing them on a trip map once your bed is sorted.
 
 - Booking.com, the largest by Play downloads here (500M+) and 4.8 from 6.62M reviews.
 
@@ -11856,7 +11856,7 @@ Its Data safety section says the app may share financial info, app activity and 
 
 ##### For the days after the hotel is booked
 
-NomadSwipe (Android) is our app. It is not a booking app: you cannot reserve a room, a flight or a tour in it, there is no price comparison, and it makes no claim to connect to Agoda or any other app. Agoda, Booking.com and the rest answer "where do I sleep". NomadSwipe answers "what is worth my time once I am there".
+NomadSwipe (Android and iPhone) is our app. It is not a booking app: you cannot reserve a room, a flight or a tour in it, there is no price comparison, and it makes no claim to connect to Agoda or any other app. Agoda, Booking.com and the rest answer "where do I sleep". NomadSwipe answers "what is worth my time once I am there".
 
 What it does: pick a city and it deals real restaurants, sights and bars one card at a time. Swipe right or tap Save to keep a place, swipe left or tap Skip to pass. Cards show the category, the rating, how far away it is and, where hours are known, whether it is open. Saved places are pinned on a trip map, with a list sorted by rating, distance or A to Z, and a custom pin for anything the cards miss, such as your hotel. The listing's sample trip is a long weekend in New York with 16 places, all picked by swiping. It works in any city worldwide, and the listing shows 100+ downloads on Google Play, updated 8 December 2026.
 
@@ -11880,7 +11880,7 @@ AppWhat its listing says it sellsGoogle Play, as shown 10 Dec 2026Cancellation w
 
 [Agoda](https://nomadswipe.com/alternatives/apps-like-agoda.html#agoda)Hotels, homes and rentals (6 million+ properties), flights, activities, an AI assistant4.6 (2.3M reviews), 100M+, updated 8 Dec 2026None stated; "manage or change eligible bookings, subject to booking terms"Financial info, app activity and 2 others
 
-[NomadSwipe (Android)](https://nomadswipe.com/alternatives/apps-like-agoda.html#nomadswipe)Different need: not a booking app. Swipe real places in any city, save them, see them on a trip map100+, updated 8 Dec 2026None: nothing is soldNot compared here
+[NomadSwipe (Android and iPhone)](https://nomadswipe.com/alternatives/apps-like-agoda.html#nomadswipe)Different need: not a booking app. Swipe real places in any city, save them, see them on a trip map100+, updated 8 Dec 2026None: nothing is soldNot compared here
 
 [Booking.com](https://nomadswipe.com/alternatives/apps-like-agoda.html#booking)Hotels, apartments, flights, rental cars, taxis, attraction tickets4.8 (6.62M), 500M+, updated 8 Dec 2026Free cancellation "available at most properties"Personal info, financial info and 6 others
 
@@ -11906,7 +11906,7 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail)
 
-Disclosure: NomadSwipe (Android) is our app. Facts about Atlas Obscura come from its own pages, read on 10 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Atlas Obscura come from its own pages, read on 10 December 2026.
 
 #### Is Atlas Obscura Trips shut down?
 
@@ -11964,7 +11964,7 @@ Pages and listings read 10 December 2026; NomadSwipe from its Google Play listin
 
 #OptionBest forWhat the source shows
 
-1NomadSwipe (Android), different need: you plan your own trip, no guided departuresPicking places in a city and seeing them on one mapSwipe real places one card at a time, save them, see them on a map and build a trip
+1NomadSwipe (Android and iPhone), different need: you plan your own trip, no guided departuresPicking places in a city and seeing them on one mapSwipe real places one card at a time, save them, see them on a map and build a trip
 
 2Atlas Obscura app and membershipUnusual places with a backstoryGoogle Play: 100K+ downloads, contains ads, updated 23 Nov 2026; one map of its whole database, custom lists and a "Been There" tracker. [Membership page](https://join.atlasobscura.com/membership/): $8 a month, member-only trip ideas
 
@@ -11982,7 +11982,7 @@ URL: https://nomadswipe.com/alternatives/websites-like-lonely-planet.html
 
 ### Websites like Lonely Planet, compared on 10 December 2026
 
-On 10 December 2026, the closest websites like Lonely Planet are Rough Guides, Wikivoyage, Rick Steves (Europe only), Fodor’s and Frommer’s; NomadSwipe, our Android app, does a different job: swipe real places and save them to a map. The condition that changes the answer: Lonely Planet’s own app (March 2026) is available only in the US, UK and Australia.
+On 10 December 2026, the closest websites like Lonely Planet are Rough Guides, Wikivoyage, Rick Steves (Europe only), Fodor’s and Frommer’s; NomadSwipe, our Android and iPhone app, does a different job: swipe real places and save them to a map. The condition that changes the answer: Lonely Planet’s own app (March 2026) is available only in the US, UK and Australia.
 
 Aquarium
 
@@ -11994,7 +11994,7 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail)
 
-Updated 10 December 2026. Disclosure: NomadSwipe (Android) is our app. Facts about the other sites come from their own pages, read on that date and listed under Sources.
+Updated 10 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other sites come from their own pages, read on that date and listed under Sources.
 
 #### What Lonely Planet is today, as read on 10 December 2026
 
@@ -12006,7 +12006,7 @@ The app’s own page describes saving places into collections and building itine
 
 - Rough Guides. The oldest like-for-like name: founded in 1982 with The Rough Guide to Greece. Its [About page](https://www.roughguides.com/about-us/), read today, opens with tailor-made trips from local experts in 90+ destinations rather than with a book shop.
 
-- NomadSwipe (Android, ours). Different need: swipe real places, save them and see them on a map; it is not a written guide. Search a destination, swipe cards of real places, keep the ones you like, see them on a map and build a trip.
+- NomadSwipe (Android and iPhone, ours). Different need: swipe real places, save them and see them on a map; it is not a written guide. Search a destination, swipe cards of real places, keep the ones you like, see them on a map and build a trip.
 
 - Wikivoyage. A free, multilingual, web-based travel guide written by volunteers and hosted by the Wikimedia Foundation, which says it is “continually edited and updated”.
 
@@ -12160,7 +12160,7 @@ URL: https://nomadswipe.com/alternatives/which-trip-planner-with-public-transpor
 
 ### Route planner with public transport: which apps do it (2026)
 
-Route planner with public transport: Google Maps, Citymapper, Moovit and Transit each plan a bus, train or metro trip inside a city, and Rome2rio plans between cities. Read 11 Dec 2026. NomadSwipe (Android) is a different need: it picks the places, then you route each leg in a transit app. One condition: Google Maps adds up to 9 stops to a route in every mode except public transit.
+Route planner with public transport: Google Maps, Citymapper, Moovit and Transit each plan a bus, train or metro trip inside a city, and Rome2rio plans between cities. Read 11 Dec 2026. NomadSwipe (Android and iPhone) is a different need: it picks the places, then you route each leg in a transit app. One condition: Google Maps adds up to 9 stops to a route in every mode except public transit.
 
 Aquarium
 
@@ -12172,7 +12172,7 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail)
 
-Disclosure: NomadSwipe (Android) is our app. Facts about the other apps come from their public pages, listed under Sources.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from their public pages, listed under Sources.
 
 #### Which route planners handle public transport
 
@@ -12180,7 +12180,7 @@ Seven apps, ordered by how plainly their own pages describe public transport rou
 
 - Google Maps, clearest. Its Directions help lists public transit among the modes, and you choose Transit after entering a start and a destination. You can change the time you leave or arrive. Limit: multiple destinations work for every mode except public transit and flight. Source: [Google Maps Help, Get directions](https://support.google.com/maps/answer/144339).
 
-- NomadSwipe (Android). Different need: choosing the places, then use a transit app for the routes. You swipe real places, save the ones you like, see them on a map and build a trip. It has no public transport routing, so we do not claim one.
+- NomadSwipe (Android and iPhone). Different need: choosing the places, then use a transit app for the routes. You swipe real places, save the ones you like, see them on a map and build a trip. It has no public transport routing, so we do not claim one.
 
 - Citymapper. Its home page offers a web app for planning a journey from a start to an end, with a leave or arrive time, plus iPhone and Android apps. Its news list mentions a "Best for you" route picker and bus locations. Source: [Citymapper home](https://citymapper.com/). More: [Citymapper alternatives](https://nomadswipe.com/alternatives/citymapper-alternatives.html).
 
@@ -12228,7 +12228,7 @@ Use the page text, then your own city. A journey planner is only as good as its 
 
 #### Trip planner with public transport: where NomadSwipe fits
 
-NomadSwipe (Android) does a different job. You swipe through real places, save the ones you want, see them on a map and build a trip. It works in any city worldwide. It has no public transport routing, so it will not tell you which bus or train to take. Use it to choose the places, and a transit app for the routes between them.
+NomadSwipe (Android and iPhone) does a different job. You swipe through real places, save the ones you want, see them on a map and build a trip. It works in any city worldwide. It has no public transport routing, so it will not tell you which bus or train to take. Use it to choose the places, and a transit app for the routes between them.
 
 Prefer picking places by swiping? Keep the ones you like and see them on one map.
 
@@ -12252,7 +12252,7 @@ URL: https://nomadswipe.com/alternatives/gaia-gps-alternatives.html
 
 ### Gaia GPS Replacement: Komoot, NomadSwipe, AllTrails and More, Read 11 December 2026
 
-A Gaia GPS replacement, checked on 11 December 2026, is Komoot or Organic Maps for trail maps on Android, and NomadSwipe, our Android app, is a different need: choosing places for a trip, not backcountry navigation. The one condition that changes the answer is price: Gaia lists Premium at $4.99 a month, Organic Maps says it is free and [AllTrails Plus](https://www.alltrails.com/plus) is $29.99 a year.
+A Gaia GPS replacement, checked on 11 December 2026, is Komoot or Organic Maps for trail maps on Android, and NomadSwipe, our Android and iPhone app, is a different need: choosing places for a trip, not backcountry navigation. The one condition that changes the answer is price: Gaia lists Premium at $4.99 a month, Organic Maps says it is free and [AllTrails Plus](https://www.alltrails.com/plus) is $29.99 a year.
 
 Aquarium
 
@@ -12264,7 +12264,7 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fget%3Fs%3Demail)
 
-Updated 11 December 2026. Disclosure: NomadSwipe (Android) is our app. Facts about the other apps were read on that day from their own pages and store listings, listed under Sources.
+Updated 11 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps were read on that day from their own pages and store listings, listed under Sources.
 
 Gaia GPS is an outdoor navigation app for hiking, backpacking, off-roading and skiing, now part of Outside, Inc. People who search for a Gaia GPS replacement usually want one of four things: a lower price, a simpler map for day hikes, an open-source or free app, or a tool for the trip around the hike rather than the trail itself. This page compares six options read on one day, labels which need each one meets, and puts NomadSwipe second only because it meets the last need, not the first three.
 
@@ -12272,7 +12272,7 @@ Gaia GPS is an outdoor navigation app for hiking, backpacking, off-roading and s
 
 - Komoot. Routes for hiking, cycling and running with turn-by-turn voice navigation and offline topographic maps; first region free, per its listing.
 
-- NomadSwipe (Android, ours). Different need: choosing the places for a trip, not backcountry navigation. You swipe real places in a city, save them and see them on a map. It has no topographic maps, trails or navigation.
+- NomadSwipe (Android and iPhone, ours). Different need: choosing the places for a trip, not backcountry navigation. You swipe real places in a city, save them and see them on a map. It has no topographic maps, trails or navigation.
 
 - [AllTrails](https://www.alltrails.com/plus). Trail maps with offline downloads, trail conditions and wrong-turn alerts on Plus, $29.99 a year after a 7-day trial.
 
@@ -12336,7 +12336,7 @@ URL: https://nomadswipe.com/alternatives/is-wikiloc-free.html
 
 ### Is Wikiloc app free? Yes to download; Premium costs $9.99 a year
 
-Disclosure: NomadSwipe (Android) is our app. Facts about the other apps come from the pages and listings named at the foot of this page, read 11 Dec 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from the pages and listings named at the foot of this page, read 11 Dec 2026.
 
 Is Wikiloc app free? Yes: on 11 Dec 2026 Wikiloc was free to install on Google Play, and its free tier covers discovering trails, recording your own and offline maps. The condition that changes the answer is Premium, $9.99 a year on [wikiloc.com/premium](https://www.wikiloc.com/premium), which adds route planning, 3D maps and live tracking. Compared below: Wikiloc, NomadSwipe, AllTrails, Gaia GPS, Komoot and Google Maps.
 
@@ -12352,7 +12352,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 - Wikiloc: a library of trails recorded by members; free to install, Premium $9.99 a year.
 
-- NomadSwipe (Android). Different need: choosing the places for a trip, not recording trails.
+- NomadSwipe (Android and iPhone). Different need: choosing the places for a trip, not recording trails.
 
 - AllTrails Plus: $29.99 a year after a 7-day trial.
 
@@ -12364,7 +12364,7 @@ AppPrice shownWhat it is forSource
 
 Wikiloc, free and PremiumFree to install (Google Play: Install, no price, "In-app purchases"). Premium: $9.99 a year, $0.83 a month billed annually.Finding, recording and following outdoor trails. Free: discover, record, follow your own and Wikiloc ORG trails, offline maps. Premium: route planner, 3D maps, live tracking, send to GPS, weather.[wikiloc.com/premium](https://www.wikiloc.com/premium), [Wikiloc help](https://help.wikiloc.com/article/582-free-app-what-can-do), Google Play
 
-NomadSwipe (Android). Different need: choosing the places for a trip, not recording trailsFree plan with limits (3 trips on the Google Play listing); Premium is optional. See the listing for current terms.Swipe through real places in a city, save the ones you like, see them on a map and build a trip. It does not record trails or use GPX.[Google Play listing](https://nomadswipe.com/go/app/top/is-wikiloc-free)
+NomadSwipe (Android and iPhone). Different need: choosing the places for a trip, not recording trailsFree plan with limits (3 trips on the Google Play listing); Premium is optional. See the listing for current terms.Swipe through real places in a city, save the ones you like, see them on a map and build a trip. It does not record trails or use GPX.[Google Play listing](https://nomadswipe.com/go/app/top/is-wikiloc-free)
 
 AllTrails Plus7 days free, then $29.99 a year.Plus lists unlimited map downloads, trail conditions, wrong-turn alerts, Garmin and COROS sync, Live Share.[alltrails.com/plans](https://www.alltrails.com/plans)
 
@@ -12414,7 +12414,7 @@ If you record and share hikes, Wikiloc's free tier already does that. If you wan
 
 #### Itinerary apps: NomadSwipe is for choosing places, not recording trails
 
-NomadSwipe (Android) does a different job from Wikiloc. You swipe through real places in a city, save the ones you like, see them on a map and build a trip or day plan. It works in any city worldwide. It is not a trail recorder, and it does not use GPX files. For current price terms, check the Google Play listing.
+NomadSwipe (Android and iPhone) does a different job from Wikiloc. You swipe through real places in a city, save the ones you like, see them on a map and build a trip or day plan. It works in any city worldwide. It is not a trail recorder, and it does not use GPX files. For current price terms, check the Google Play listing.
 
 Choose the next places. NomadSwipe is on Google Play for Android and on the App Store for iPhone.
 
