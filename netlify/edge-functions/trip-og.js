@@ -27,10 +27,17 @@ export default async (request, context) => {
     const dests = (Array.isArray(p.destination_names) ? p.destination_names : []).filter((d) => typeof d === "string").slice(0, 4).join(", ");
     const who = typeof p.sender_username === "string" && p.sender_username && !/^user_[0-9a-f]{6,}$/i.test(p.sender_username) ? from + " " + p.sender_username : "";
     const lead = esc(clip([who, dests].filter(Boolean).join(" · "), 120));
-    const out = html
+    const photo = (Array.isArray(p.places) ? p.places : []).map((x) => x?.photo).find((u) => typeof u === "string" && /^https:\/\//i.test(u));
+    let out = html
       .replace(/(<meta property="og:title" content=")[^"]*(">)/, (_, a, b) => `${a}${title}${b}\n<meta name="twitter:title" content="${title}">`)
       .replace(/(<meta property="og:description" content=")([^"]*)(">)/, (_, a, d, b) => `${a}${lead ? lead + ". " : ""}${d}${b}`)
       .replace(/<title>[^<]*<\/title>/, `<title>${title} · NomadSwipe</title>`); // chat apps that skip og read <title>
+    if (photo && out !== html) {
+      const url = esc(photo);
+      out = out
+        .replace(/<meta (?:property="og:image:(?:width|height)"|name="twitter:(?:card|image)") content="[^"]*">\n?/g, "") // the card's size does not describe the photo
+        .replace(/<meta property="og:image" content="[^"]*">/, () => `<meta property="og:image" content="${url}">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="${url}">`);
+    }
     if (out === html) return res;
     const headers = new Headers(res.headers);
     headers.delete("content-length");

@@ -55,6 +55,21 @@ test("unknown token, RPC error, timeout, bad JSON and non-token paths return the
   for (const [path, f] of cases) assert.equal((await run(path, f)).html, PAGE("en"), path);
 });
 
+test("first https place photo becomes the card image, escaped; no photo or http keeps today's card", async () => {
+  const page = async (places) => (await run("/t/" + TOKEN, ok({ ...PREVIEW, places }))).html;
+  const html = await page([{ photo: null }, { photo: "http://x.test/a.jpg" }, { photo: 'https://x.test/b.jpg?q="><s>&w=1' }, { photo: "https://x.test/c.jpg" }]);
+  const url = "https://x.test/b.jpg?q=&quot;&gt;&lt;s&gt;&amp;w=1";
+  assert.ok(html.includes(`<meta property="og:image" content="${url}">`));
+  assert.ok(html.includes(`<meta name="twitter:image" content="${url}">`));
+  assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'));
+  assert.ok(!html.includes("<s>") && !html.includes("og-nomadswipe.jpg\">"));
+  for (const places of [undefined, [], [{ photo: null }], [{ photo: "http://x.test/a.jpg" }]]) {
+    const same = await page(places);
+    assert.ok(same.includes('property="og:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg"'));
+    assert.ok(!same.includes("twitter:image") && !same.includes("twitter:card"));
+  }
+});
+
 test("prints the rewritten head lines", async () => {
   if (!process.env.SHOW) return;
   console.log(head((await run("/t/" + TOKEN, ok(PREVIEW))).html));
