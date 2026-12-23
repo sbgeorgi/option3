@@ -24,6 +24,17 @@ test("bad or bare path still gets a valid short ct", async () => {
   const l = await run("/go/app/top/" + "a".repeat(80), IOS);
   assert.ok(l.startsWith(AS) && l.slice(AS.length).length <= 40);
 });
+test("Windows and Linux readers of an App Store link get the QR page; its own badge and Macs keep the App Store (B939ae2)", async () => {
+  const WIN = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/143.0 Safari/537.36";
+  const LINUX = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/143.0 Safari/537.36";
+  const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15";
+  for (const ua of [WIN, LINUX]) {
+    assert.equal(await run("/go/ios/early/x", ua), "/get?s=x");
+    assert.equal(await run("/go/ios/get/get", ua), AS + "get-get");
+    assert.equal(await run("/go/ios", ua), AS + "go-unknown");
+  }
+  assert.equal(await run("/go/ios/early/x", MAC), AS + "early-x");
+});
 test("Android Play routing unchanged", async () => {
   const l = await run("/go/app/top/foo", ANDROID);
   assert.ok(l.startsWith("https://play.google.com/") && l.includes("utm_medium=top&utm_campaign=foo"));

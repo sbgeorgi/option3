@@ -27,10 +27,10 @@ test("article cta.js carries the same nsNotice rule as get.html", () => {
   assert.equal(block("static/ns/cta.js"), src);
 });
 
-test("iPhone in-app browsers get the Open in Safari notice", () => {
-  const tokens = ["FBAN/FBIOS;FBAV/450.0", "Instagram 300.0.0", "WhatsApp/24.1", "GSA/300.0.0", "Line/14.0", "Twitter for iPhone", "LinkedInApp"];
+test("only iPhone browsers known to block the App Store link get the Open in Safari notice", () => {
+  const tokens = ["FBAN/FBIOS;FBAV/450.0", "Instagram 300.0.0"];
   for (const t of tokens) assert.equal(nsNotice(IOS_SAFARI + " " + t), "inapp", t);
-  assert.equal(nsNotice(IOS), "inapp", "WKWebView without Safari/");
+  for (const t of ["WhatsApp/24.1", "GSA/300.0.0", "Line/14.0", "Twitter for iPhone", "LinkedInApp"]) assert.equal(nsNotice(IOS_SAFARI + " " + t), "", t);
 });
 
 test("everyone else gets no iPhone notice", () => {

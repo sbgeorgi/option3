@@ -21,7 +21,7 @@ test("unique prefix opens, ambiguous prefix lists, unknown is empty", () => {
 test("every city url is a real guide page; pages carry the finder and the no-JS fallback", () => {
   assert.ok(cities.length >= 10);
   for (const c of cities) assert.ok(fs.existsSync(root + c.url.slice(1)), c.url);
-  for (const p of ["index.html", "get.html"]) {
+  for (const p of ["index.html"]) {
     const h = fs.readFileSync(root + p, "utf8");
     assert.match(h, /<label for="cf-q-/);
     assert.match(h, /action="\/alternatives\/"/);

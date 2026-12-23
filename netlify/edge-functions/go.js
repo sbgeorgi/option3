@@ -45,6 +45,7 @@ const url = new URL(request.url), d = url.searchParams.get("d") || "", dest = DE
     } else if (kind === "ios") {
       loc = AS(place, slug); what = "as-" + place;
       if (device(ua) === "android") { loc = ok ? PLAY(place, slug) : PLAY("go", "unknown"); what = ok ? place : null; }  // Android readers on an App Store link get Play (B09a022)
+      else if (ok && place !== "get" && /^(windows|linux)$/.test(device(ua))) { loc = `/get?s=${slug}`; what = "get-" + place; }  // no App Store on these computers: show the QR page; its own badge (place get) still opens the store (B939ae2)
     }
     else loc = "/";
     // WebKit sends no Sec-Fetch-User (WebKit bug 247697): every iOS browser and Mac Safari use navigate + dest=document instead (B45e8a6)

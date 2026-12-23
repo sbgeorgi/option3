@@ -44,7 +44,7 @@ h1{margin:0 0 clamp(14px,3vh,28px);font:500 clamp(34px,min(8vh,12vw),72px)/1.04 
 p{margin:0 0 .6em;max-width:34em}
 a{color:#fff;text-underline-offset:3px;text-decoration-thickness:2px}
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.row{display:flex;gap:clamp(20px,4vw,48px);align-items:center}
+.row{display:flex;gap:clamp(20px,4vw,48px);align-items:flex-start}
 .qr{flex:none;text-align:center}
 .tile{display:block;background:var(--paper);padding:12px;width:clamp(130px,26vh,204px);margin:0 auto}
 .tile img{display:block;width:100%;height:auto}
@@ -68,7 +68,7 @@ footer a:focus-visible{outline-color:var(--paper)}
 </style>
 </head>
 <body>
-<p class="ns-note" id="ns-inapp" hidden>Install from Safari: tap ... then Open in Safari.</p>
+<p class="ns-note" id="ns-inapp" hidden>App Store button not opening? Tap ... then Open in Safari.</p>
 <p class="ns-note" id="ns-mac" hidden>On a Mac? In Safari choose File &gt; Add to Dock.</p>
 <script>
 (function(){
@@ -80,7 +80,7 @@ footer a:focus-visible{outline-color:var(--paper)}
   document.documentElement.setAttribute("data-p",d);
   if(d==="android"&&!f)location.replace(NSGet.play);
   /* nsNotice:start */
-  function nsNotice(ua){return /iPhone/.test(ua)&&(/FBAN|FBAV|Instagram|WhatsApp|GSA|Line|Twitter|LinkedInApp/.test(ua)||!/Safari\//.test(ua))?"inapp":/Macintosh/.test(ua)&&/Safari\//.test(ua)&&!/Chrome\/|Edg\//.test(ua)?"mac":"";}
+  function nsNotice(ua){return /iPhone/.test(ua)&&/FBAN|FBAV|Instagram/.test(ua)?"inapp":/Macintosh/.test(ua)&&/Safari\//.test(ua)&&!/Chrome\/|Edg\//.test(ua)?"mac":"";}
   /* nsNotice:end */
   var nt=nsNotice(ua);document.getElementById("ns-inapp").hidden=nt!=="inapp";document.getElementById("ns-mac").hidden=nt!=="mac";
 })();
@@ -88,18 +88,6 @@ footer a:focus-visible{outline-color:var(--paper)}
 <main>
   <section class="panel" id="computer">
     <h1>Get NomadSwipe<br>on your phone.</h1>
-<!-- cf:start -->
-<style>.cf{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0}.cf label{font-size:14px}.cf input{flex:1 1 11rem;max-width:18rem;min-height:44px;box-sizing:border-box;padding:.4rem .8rem;font:inherit;font-size:16px;color:#20201E;background:#fff;border:1px solid #8a8a85;border-radius:10px}.cf button{min-height:44px;padding:.4rem 1rem;font:inherit;font-size:16px;color:#fff;background:#00456B;border:0;border-radius:10px;cursor:pointer}.cf a{font-size:14px}.cf .cf-n{flex-basis:100%;margin:0;font-size:14px}</style>
-<form class="cf" data-city-finder data-page="get" action="/alternatives/" method="get" role="search">
-  <label for="cf-q-get">Find your city guide</label>
-  <input id="cf-q-get" name="q" type="search" list="cf-list-get" autocomplete="off" placeholder="Lisbon, Rome, Chicago" enterkeyhint="go">
-  <button type="submit">Go</button>
-  <a href="/alternatives/">All guides</a>
-  <datalist id="cf-list-get"><option value="Abu Dhabi" data-u="/alternatives/abu-dhabi-2-day-itinerary.html"></option><option value="Amsterdam" data-u="/alternatives/best-travel-app-for-amsterdam.html"></option><option value="Athens" data-u="/alternatives/athens-two-day-itinerary.html"></option><option value="Barcelona" data-u="/alternatives/barcelona-2-day-itinerary.html"></option><option value="Budapest" data-u="/alternatives/budapest-3-day-itinerary.html"></option><option value="Buenos Aires" data-u="/alternatives/buenos-aires-2-day-itinerary.html"></option><option value="Chicago" data-u="/alternatives/chicago-2-day-itinerary.html"></option><option value="Las Vegas" data-u="/alternatives/las-vegas-2-day-itinerary.html"></option><option value="Lisbon" data-u="/alternatives/lisbon-2-day-itinerary.html"></option><option value="Mexico City" data-u="/alternatives/how-to-plan-a-trip-to-mexico-city.html"></option><option value="New York City" data-u="/alternatives/5-days-in-nyc-itinerary.html"></option><option value="New Zealand" data-u="/alternatives/trip-planner-app-new-zealand.html"></option><option value="Rome" data-u="/alternatives/rome-2-day-itinerary.html"></option></datalist>
-  <p class="cf-n" role="status" aria-live="polite" hidden></p>
-</form>
-<script src="/city-finder.js" defer></script>
-<!-- cf:end -->
     <div class="row">
       <div class="qr">
         <span class="tile"><img src="/static/ns/qr-get.svg" width="180" height="180" alt="QR code that opens nomadswipe.com/get"></span>

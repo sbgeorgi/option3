@@ -1,5 +1,5 @@
 // Builds data/city-guides.json (city -> best guide page) from the /alternatives slugs, then rewrites the city-finder block
-// (<!-- cf:start --> ... <!-- cf:end -->) in index.html and get.html. Run: node data/build_city_guides.js
+// (<!-- cf:start --> ... <!-- cf:end -->) in index.html. Run: node data/build_city_guides.js
 // Cities come only from slugs that name one: <city>-N-day-itinerary, N-days-in-<city>-itinerary, best-travel-app-for-<city>,
 // how-to-plan-a-trip-to-<city>, trip-planner-app-<place>, and <a>-vs-<b> when both are already known cities.
 const fs = require("node:fs");
@@ -38,8 +38,8 @@ const block = (page) => `<!-- cf:start -->
 <script src="/city-finder.js" defer></script>
 <!-- cf:end -->`;
 
-// anchors: first insertion goes after the home lede block / the get.html h1; later runs replace the marked block
-const pages = { index: ['  </section>\n\n  <nav class="trips', "  </section>\n", "index"], get: ['    <h1>Get NomadSwipe<br>on your phone.</h1>\n', "", "get"] };
+// anchor: first insertion goes after the home lede block; later runs replace the marked block
+const pages = { index: ['  </section>\n\n  <nav class="trips', "  </section>\n", "index"] };
 for (const [f, [anchor, tail, page]] of Object.entries(pages)) {
   const p = path.join(root, f + ".html");
   let h = fs.readFileSync(p, "utf8");
@@ -50,8 +50,8 @@ for (const [f, [anchor, tail, page]] of Object.entries(pages)) {
     const a = anchor.replace(/\n/g, nl);
     const i = h.indexOf(a);
     if (i < 0) throw new Error("anchor not found in " + f);
-    // index.html: insert before the closing </section> of .intro; get.html: right after the h1
-    h = f === "index" ? h.slice(0, i) + "    " + b + nl + h.slice(i) : h.slice(0, i + a.length) + b + nl + h.slice(i + a.length);
+    // insert before the closing </section> of .intro
+    h = h.slice(0, i) + "    " + b + nl + h.slice(i);
   }
   fs.writeFileSync(p, h);
 }
