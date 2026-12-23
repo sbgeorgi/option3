@@ -3394,7 +3394,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 #### Tools
 
-- search_city_places(city, query?, limit≤20): places in a city, each with id, name, city, category, short description and a Google Play link.
+- search_city_places(city, query?, limit≤20): places in a city, each with id, name, city, category, short description, a Google Play link and an App Store link.
 
 - get_place(id): one place card by an id from the search.
 

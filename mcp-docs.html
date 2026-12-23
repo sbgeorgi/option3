@@ -40,7 +40,7 @@
 
 <h2>Tools</h2>
 <ul>
-<li><code>search_city_places(city, query?, limit&le;20)</code>: places in a city, each with id, name, city, category, short description and a Google Play link.</li>
+<li><code>search_city_places(city, query?, limit&le;20)</code>: places in a city, each with id, name, city, category, short description, a Google Play link and an App Store link.</li>
 <li><code>get_place(id)</code>: one place card by an id from the search.</li>
 </ul>
 <h2>Install</h2>
@@ -54,7 +54,7 @@
 <h2>Try it</h2>
 <pre>curl -s https://nomadswipe.com/mcp -H "content-type: application/json" -H "accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_city_places","arguments":{"city":"Lisbon","limit":5}}}'</pre>
-<p>Limits: 30 requests a minute per IP. Place data comes from the NomadSwipe app's city decks; check opening hours before you go. Get the app on <a href="/go/play/inline/mcp-docs" rel="nofollow">Google Play</a> (Android).</p>
+<p>Limits: 30 requests a minute per IP. Place data comes from the NomadSwipe app's city decks; check opening hours before you go. Get the app on <a href="/go/play/inline/mcp-docs" rel="nofollow">Google Play</a> (Android) or the <a href="/go/ios/inline/mcp-docs" rel="nofollow">App Store</a> (iPhone).</p>
 </main>
 
 <!-- ns-cta:start -->
