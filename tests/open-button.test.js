@@ -74,6 +74,9 @@ for (const [f, url, extraRef] of [['t/index.html', '/t/abcdefgh12', 'nsshare=abc
   test(f + ' brings the store badges back when the trip is gone', () => {
     assert.match(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), /function notFound\(\) \{[\s\S]{0,800}'\.pair, \.ns-ask__get'\), function \(el\) \{ el\.style\.display = ''/);
   });
+  test(f + ' has one Play button, the one that carries the trip', () => {
+    assert.equal(fs.readFileSync(path.join(__dirname, '..', f), 'utf8').match(/<a [^>]*href="[^"]*(?:\/go\/play|play\.google\.com)/g).length, 1);
+  });
   test(f + ' without a trip promises none', () => {
     const e = run(f, '/t/x', UA.android);
     for (const id of ['open', 'note', 'share']) assert.equal(e[id].style.display, 'none');
