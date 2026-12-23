@@ -1,11 +1,12 @@
-// Netlify runs this on every verified (non-spam) form submission. For venue requests it sends ONE transactional
+// Netlify runs this on every verified (non-spam) form submission. add-place, claim-place, venue-codes and creator-codes
+// are first saved to Supabase (rpc submit_venue_request, table venue_requests). For venue requests it then sends ONE transactional
 // email to the address the submitter typed: a thank-you with the city deck link and the venue's own install (QR) link.
 // Language (B95829d): English, pt-BR or es-419, see localeOf. English output is the original text unchanged.
 // Needs env RESEND_API_KEY and RESEND_FROM (a sender on a domain verified in Resend; none is verified for nomadswipe.com
 // as of 2026-12-11). Either missing: log and return 200 without sending. Never cc/bcc, never a list.
 //
 // Fields read from the Netlify payload (payload.form_name, payload.data.*):
-//   form_name    "add-place" or "claim-place"; any other form is ignored
+//   form_name    "add-place" or "claim-place" get the email; any other form sends none
 //   email        recipient on add-place
 //   business_email  recipient on claim-place
 //   place_name   venue name (max 120 chars)
@@ -17,6 +18,9 @@
 // has business_email or referrer yet).
 // Slug = slugify(place + " " + city), the same value tools/venue_card.py --slug must use for the venue QR link.
 const VENUE_FORMS = { "add-place": "email", "claim-place": "business_email" }; // form name -> its email field
+const SAVED_FORMS = ["add-place", "claim-place", "venue-codes", "creator-codes"];
+const RPC = "https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/submit_venue_request";
+const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0aHh1aW5uYnVkbGR3a2x4bHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNzEzMDIsImV4cCI6MjA0ODc0NzMwMn0.N0cETuqoMl0GGiEKdwpb-R2zXxU1wLE5BVoa0zocMuU"; // public by design, same key as edge-functions/mcp.js
 const EMAIL = /^[^\s@<>"',;]{1,64}@[^\s@<>"',;]{1,255}$/;
 const SITE = "https://nomadswipe.com";
 const str = (v, n = 120) => (typeof v === "string" ? v.replace(/[\r\n\t]+/g, " ").trim().slice(0, n) : "");
@@ -79,14 +83,46 @@ function localeOf(d, guide) {
   return !p && !guide && Object.hasOwn(CITY_LOCALE, c) ? CITY_LOCALE[c] : "en";
 }
 
+// Best effort: a failure is logged without personal data and never stops the reply email.
+async function save(form, d) {
+  const data = {
+    email: str(form === "claim-place" ? d.business_email : d.email, 254),
+    person_name: str(d.name),
+    place_name: str(d.place_name || d.venue_name),
+    city: str(d.city, 80),
+    venue_type: str(d.venue_type, 60),
+    link: str(d.maps_url || d.card_link || d.channel_url, 500),
+    message: str(d.message, 2000),
+    role: str(d.role, 40),
+    hours: str(d.hours, 160),
+    permanently_closed: str(d.permanently_closed, 3),
+    owner_confirms: str(d.owner_confirms, 3),
+    card_on_table: str(d.card_on_table, 60),
+    audience_band: str(d.audience_band, 60),
+    locale: str(d.locale, 10),
+    page: str(sitePath(d.referrer), 200),
+  };
+  try {
+    const r = await fetch(RPC, {
+      method: "POST",
+      signal: AbortSignal.timeout(1500), // the Resend call below may take 8 s of the function's 10
+      headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_form_name: form, p_data: data }),
+    });
+    if (!r.ok) console.log("submission-created: save answered", r.status, form);
+    else if ((await r.json()) !== true) console.log("submission-created: not saved (duplicate or over limit)", form);
+  } catch (e) { console.log("submission-created: save failed", form, e && e.name); }
+}
+
 exports.handler = async (event) => {
   const ok = { statusCode: 200, body: "" };
   try {
     const p = JSON.parse(event.body || "{}").payload || {};
-    if (!Object.hasOwn(VENUE_FORMS, p.form_name)) return ok;
-    const field = VENUE_FORMS[p.form_name];
     const d = p.data || {};
     if (str(d["bot-field"])) return ok;
+    if (SAVED_FORMS.includes(p.form_name)) await save(p.form_name, d);
+    if (!Object.hasOwn(VENUE_FORMS, p.form_name)) return ok;
+    const field = VENUE_FORMS[p.form_name];
     const to = str(d[field], 254);
     if (!EMAIL.test(to)) return ok;
     const key = process.env.RESEND_API_KEY, from = process.env.RESEND_FROM;

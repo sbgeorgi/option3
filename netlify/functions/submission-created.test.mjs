@@ -7,13 +7,17 @@ const { handler } = createRequire(import.meta.url)("./submission-created.js");
 const ev = (form_name, data) => ({ body: JSON.stringify({ payload: { form_name, data } }) });
 const VENUE = { place_name: "Cafe <Sol>", city: "Lisbon", email: "owner@example.com", referrer: "https://nomadswipe.com/alternatives/lisbon-2-day-itinerary.html" };
 
-// Runs the handler with a stubbed fetch and env; returns the result and the Resend calls made.
-async function run(event, env = { RESEND_API_KEY: "k", RESEND_FROM: "NomadSwipe <hello@example.org>" }) {
-  const realFetch = globalThis.fetch, saved = { ...process.env }, calls = [];
+// Runs the handler with a stubbed fetch and env; returns the result, the Resend calls, the save calls and the log.
+async function run(event, env = { RESEND_API_KEY: "k", RESEND_FROM: "NomadSwipe <hello@example.org>" }, rpc = () => ({ ok: true, status: 200, json: async () => true })) {
+  const realFetch = globalThis.fetch, saved = { ...process.env }, calls = [], saves = [], logs = [];
   delete process.env.RESEND_API_KEY; delete process.env.RESEND_FROM; Object.assign(process.env, env);
-  globalThis.fetch = async (url, opts) => { calls.push({ url: String(url), opts, body: JSON.parse(opts.body) }); return { ok: true, status: 200 }; };
-  const log = console.log; console.log = () => {};
-  try { return { res: await handler(event), calls }; }
+  globalThis.fetch = async (url, opts) => {
+    const call = { url: String(url), opts, body: JSON.parse(opts.body) };
+    if (call.url.includes("/rpc/")) { saves.push(call); return rpc(); }
+    calls.push(call); return { ok: true, status: 200 };
+  };
+  const log = console.log; console.log = (...a) => logs.push(a.join(" "));
+  try { return { res: await handler(event), calls, saves, logs }; }
   finally { globalThis.fetch = realFetch; console.log = log; process.env = saved; }
 }
 
@@ -162,4 +166,40 @@ test("pt-BR copy names the guide page and escapes the venue name", async () => {
   const { text, html } = calls[0].body;
   assert.match(text, /O guia de Florianópolis no NomadSwipe: https:\/\/nomadswipe\.com\/pt\/guia-rio\.html/);
   assert.ok(html.includes("A&amp;B &lt;x&gt;") && !html.includes("<x>"));
+});
+
+test("the four forms are saved with their fields, also without Resend env", async () => {
+  const cases = [
+    ["add-place", { place_name: "Cafe", city: "Lisbon", venue_type: "cafe", maps_url: "https://m", email: "a@x.com", message: "hi" },
+      { email: "a@x.com", place_name: "Cafe", link: "https://m", venue_type: "cafe", message: "hi" }],
+    ["claim-place", { place_name: "Cafe", city: "Lisbon", business_email: "b@x.com", role: "owner", card_link: "https://c", hours: "9-5", permanently_closed: "yes", owner_confirms: "yes" },
+      { email: "b@x.com", link: "https://c", role: "owner", hours: "9-5", permanently_closed: "yes", owner_confirms: "yes" }],
+    ["venue-codes", { venue_name: "Bar", city: "Rio", venue_type: "bar", card_on_table: "yes", email: "v@x.com" },
+      { place_name: "Bar", card_on_table: "yes", email: "v@x.com" }],
+    ["creator-codes", { name: "Cy Day", channel_url: "https://y", audience_band: "1k-10k", email: "c@x.com" },
+      { person_name: "Cy Day", link: "https://y", audience_band: "1k-10k", email: "c@x.com" }],
+  ];
+  for (const [form, data, want] of cases) {
+    const { saves } = await run(ev(form, { ...data, ip: "1.2.3.4", user_agent: "UA" }), {});
+    assert.equal(saves.length, 1, form);
+    assert.match(saves[0].url, /\/rpc\/submit_venue_request$/);
+    assert.equal(saves[0].body.p_form_name, form);
+    for (const [k, v] of Object.entries(want)) assert.equal(saves[0].body.p_data[k], v, `${form} ${k}`);
+    assert.ok(!/1\.2\.3\.4|"UA"/.test(saves[0].opts.body), form);
+  }
+});
+
+test("a failed save still returns 200, sends the reply and logs no personal data", async () => {
+  for (const rpc of [() => { throw new Error("boom owner@example.com"); }, () => ({ ok: false, status: 404 }), () => ({ ok: true, status: 200, json: async () => false })]) {
+    const { res, calls, logs } = await run(ev("add-place", VENUE), undefined, rpc);
+    assert.equal(res.statusCode, 200);
+    assert.equal(calls.length, 1);
+    assert.equal(logs.length, 1);
+    assert.ok(!/@|Cafe|Lisbon/.test(logs[0]), logs[0]);
+  }
+});
+
+test("honeypot and unknown forms are not saved", async () => {
+  for (const event of [ev("add-place", { ...VENUE, "bot-field": "x" }), ev("venue-codes", { email: "v@x.com", "bot-field": "x" }), ev("contact", VENUE), ev("constructor", VENUE)])
+    assert.equal((await run(event)).saves.length, 0);
 });
