@@ -26,6 +26,7 @@ a.b{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:10px;ba
 var q=new URLSearchParams(location.search),slug=(q.get("city")||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 var u="utm_source=wp-plugin&utm_medium=referral&utm_content=city-"+(slug||"none");
 document.getElementById("g").href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&"+u+"&referrer="+encodeURIComponent(u);
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)){var g=document.getElementById("g");g.href="https://apps.apple.com/app/id6825559595";g.textContent="Get NomadSwipe on the App Store"}
 if(!slug)return;
 fetch("/data/city-places-2026-12.json").then(function(r){return r.json()}).then(function(j){
   var m=j.cities.filter(function(c){return c.city.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")===slug})[0];
