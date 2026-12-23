@@ -10,8 +10,8 @@ const rpc = (method, params) => ({ jsonrpc: "2.0", id: 1, method, params });
 
 test("initialize", async () => { const r = await post(rpc("initialize", { protocolVersion: "2025-06-18" })); const j = await r.json();
   assert.equal(j.result.protocolVersion, "2025-06-18"); assert.equal(r.headers.get("access-control-allow-origin"), "*"); });
-test("tools/list has only the 2 read tools", async () => { const j = await (await post(rpc("tools/list"))).json();
-  assert.deepEqual(j.result.tools.map((t) => t.name), ["search_city_places", "get_place"]); });
+test("tools/list has only the read tools", async () => { const j = await (await post(rpc("tools/list"))).json();
+  assert.deepEqual(j.result.tools.map((t) => t.name), ["search_city_places", "get_city_summary", "get_place", "map_places"]); });
 test("every tool has a title and readOnlyHint (directory requirement)", async () => { const j = await (await post(rpc("tools/list"))).json();
   for (const t of j.result.tools) { assert.ok(t.title && t.annotations.title === t.title, t.name); assert.equal(t.annotations.readOnlyHint, true); } });
 test("search Lisbon", async () => { const j = await (await post(rpc("tools/call", { name: "search_city_places", arguments: { city: "Lisbon", limit: 5 } }))).json();
@@ -24,6 +24,31 @@ test("empty city names the app and both stores", async () => { const real = glob
   assert.match(d.get_the_app, /play\.google\.com/); assert.match(d.app_store_link, /apps\.apple\.com/); });
 test("get_place", async () => { const j = await (await post(rpc("tools/call", { name: "get_place", arguments: { id: "ChIJ1" } }))).json();
   assert.equal(JSON.parse(j.result.content[0].text).name, "Time Out Market"); });
+const call = async (args) => JSON.parse((await (await post(rpc("tools/call", { name: "map_places", arguments: args }))).json()).result.content[0].text);
+test("map_places returns map and city urls", async () => {
+  const d = await call({ places: [" Time Out Market ", "Belem Tower", "  "], city: "Lisbon" });
+  assert.equal(d.map_url, "https://nomadswipe.com/itinerary-to-map.html?utm_source=mcp#text=" + encodeURIComponent("Time Out Market\nBelem Tower") + "&city=Lisbon");
+  assert.equal(d.city_url, "https://nomadswipe.com/cities/lisbon.md");
+  assert.equal((await call({ places: ["x"], city: "Atlantis" })).city_url, null);
+  assert.equal((await call({ places: ["x"] })).city_url, null); });
+test("map_places: the page looks up every place in its city", async () => {
+  const { textFromHash, hashParam, queriesIn, splitLines, parseStops } = (await import("../../static/itinerary-map.js")).default;
+  const hash = async (places, city) => (await call({ places, city })).map_url.split("#")[1];
+  const same = async (city, places, want) => { const h = await hash(places, city);
+    assert.deepEqual(splitLines(textFromHash(h)).map((n) => queriesIn(n, hashParam(h, "city"))[0]), want.map((w) => w.replace("@", city))); };
+  await same("Rome", ["St. Peter's Basilica", "St. John Lateran", "Prometheus Statue"], ["St Peter's Basilica, @", "St John Lateran, @", "Prometheus Statue, @"]);
+  await same("Lisbon", ["Pasteis (Belem)", "Time Out Market: Food Hall", "Museum - Old Wing", "1. Castelo", "2) Orsay", "7:30 Septime", "Dinner: Ramiro", "9:00 AM - Belem Tower"],
+    ["Pasteis, @", "Time Out Market, @", "Museum, @", "Castelo, @", "Orsay, @", "Septime, @", "Ramiro, @", "Belem Tower, @"]);
+  await same("Phnom Penh", ["Central Market", "Russian Market, Phnom Penh", "Phnom Penh", "Night Market Phnom Penh"], ["Central Market, @", "Russian Market, @", "@", "Night Market @"]);
+  await same("東京", ["Bar Luce", "浅草寺"], ["Bar Luce, @", "浅草寺, @"]);
+  await same("Paris, France", ["Louvre, Paris", "The Tour d'Argent"], ["Louvre, Paris", "Tour d'Argent, @"]);
+  await same("St. Louis", ["Gateway Arch", "Arch, St. Louis"], ["Gateway Arch, @", "Arch, St Louis"]);
+  await same("Rio de Janeiro", ["P".repeat(80)], ["P".repeat(80) + ", @"]);
+  assert.equal(parseStops(textFromHash(await hash(["3:00 AM Acropolis Museum"], "Athens")))[0].min, 180, "times stay");
+  assert.deepEqual(queriesIn("Louvre, Paris", ""), ["Louvre, Paris", "Paris"], "no city: as before"); });
+test("map_places rejects bad input", async () => {
+  for (const args of [{}, { places: "x" }, { places: [] }, { places: [1] }, { places: ["a".repeat(81)] }, { places: Array(26).fill("a") }, { places: ["a"], city: 5 }])
+    assert.ok((await call(args)).error, JSON.stringify(args).slice(0, 40)); });
 test("write-ish tool errors", async () => { const j = await (await post(rpc("tools/call", { name: "delete_place", arguments: { id: "x" } }))).json();
   assert.equal(j.error.code, -32602); });
 test("GET is 405, OPTIONS 204", async () => {

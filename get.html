@@ -74,7 +74,7 @@ footer a:focus-visible{outline-color:var(--paper)}
 <script>
 (function(){
   var q=(location.search.match(/[?&]s=([^&#]*)/)||[])[1]||"",ua=navigator.userAgent||"",
-      s=/^[a-z0-9-]{1,40}$/.test(q)?q:"direct",
+      s=/^[a-z0-9-]{1,80}$/.test(q)?q:"direct",
       f=(location.search.match(/[?&]as=(android|ios|computer)(?:&|#|$)/)||[])[1],
       d=f||(/Android|CrOS/.test(ua)?"android":/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":"computer");
   window.NSGet={s:s,d:d,play:"https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=get&utm_campaign="+s+"&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3D"+s};
@@ -151,6 +151,25 @@ footer a:focus-visible{outline-color:var(--paper)}
     a.href=g.play;
     a.addEventListener("click",function(){t("play_click",{placement:"get",campaign:g.s,page_slug:"get",transport_type:"beacon"})});
   });
+  // A link that carried a source or city keeps it in the QR, email and WhatsApp that go to the phone (B2902da).
+  /* nsPhone:start */
+  function nsPhoneLink(search){
+    var s=(search.match(/[?&]s=([^&#]*)/)||[])[1]||"",d=(search.match(/[?&]d=([^&#]*)/)||[])[1]||"";
+    s=/^[a-z0-9-]{1,80}$/.test(s)?s:"";
+    d=d.length<=64&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d)?d:"";
+    return s||d?"https://nomadswipe.com/go/app/qr/"+(s||"get")+(d?"?d="+d:""):"";
+  }
+  /* nsPhone:end */
+  document.addEventListener("DOMContentLoaded",function(){
+    var link=nsPhoneLink(location.search);
+    if(!link)return;
+    document.querySelectorAll("#computer a[data-handoff]").forEach(function(a){
+      a.href=a.getAttribute("href").replace("https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fget",encodeURIComponent(link));
+    });
+    if(!window.qrcode)return; // keeps the static QR
+    var qr=qrcode(0,"M");qr.addData(link);qr.make();
+    document.querySelector("#computer .tile img").src=qr.createDataURL(4,16);
+  });
   document.querySelectorAll("[data-handoff]").forEach(function(h){
     h.addEventListener("click",function(){t("handoff_click",{method:h.getAttribute("data-handoff"),page_slug:"get"})});
   });
@@ -165,6 +184,7 @@ footer a:focus-visible{outline-color:var(--paper)}
   bm.addEventListener("click",function(e){e.preventDefault();bm.textContent="Drag me to your bookmarks bar"});
 })();
 </script>
+<script src="/static/vendor/qrcode-generator-2.0.4.js" defer></script>
 <script src="/static/ns/handoff.js" defer></script>
 </body>
 </html>

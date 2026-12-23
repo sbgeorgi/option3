@@ -32,6 +32,17 @@
       }
     },
     {
+      "name": "get_city_summary",
+      "description": "Place count for a NomadSwipe city deck (10 km around the centre, monthly snapshot). Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": { "type": "string", "description": "City name, e.g. Lisbon" }
+        },
+        "required": ["city"]
+      }
+    },
+    {
       "name": "get_place",
       "description": "Get one NomadSwipe place card by id (an id returned by search_city_places). Read-only.",
       "inputSchema": {
@@ -40,6 +51,18 @@
           "id": { "type": "string" }
         },
         "required": ["id"]
+      }
+    },
+    {
+      "name": "map_places",
+      "description": "Turn a list of place names into a nomadswipe.com map link that plots them (and the city page when NomadSwipe has one). Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "places": { "type": "array", "items": { "type": "string", "maxLength": 80 }, "minItems": 1, "maxItems": 25, "description": "Place names, 1-25" },
+          "city": { "type": "string", "description": "Optional city, e.g. Lisbon" }
+        },
+        "required": ["places"]
       }
     }
   ],

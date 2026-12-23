@@ -43,6 +43,7 @@
         .trim();
       s = s.replace(LEAD, "").replace(LEAD, "").replace(/^the\s+/i, "");
       s = s.replace(/^([^|]+?)\s*\|[^|]*\|\s*(.+)$/, "$1, $2"); // "Place | category | area" (the prompt-pack format) -> "Place, area"; the area gives the city fallback
+      s = s.replace(/(^|,\s*)(St|Ste|Mt|Ft|Dr|Av)\.\s+(?=\S)/g, "$1$2 "); // "St. Peter's Basilica" is one name, not a sentence end
       s = s.split(/\s[-–—]\s|:|\(|\.\s/)[0].replace(/[\s,;]+$/, "").trim();
       if (s.length < 2 || s.length > 80 || !/[A-Za-zÀ-￿]/.test(s)) return;
       var key = s.toLowerCase();
@@ -189,16 +190,70 @@
     })).join("\r\n") + "\r\n";
   }
 
-  // #text=<encoded places> prefills the box (the "Send places" browser add-on); a hash never reaches the server.
-  function textFromHash(h) { return new URLSearchParams(String(h).replace(/^#/, "")).get("text") || ""; }
+  // Bf42a2b: .ics -> {stops:[{day, line, lat?, lon?}], startWd}. Day 1 = earliest event date; flights skipped. Pure: no DOM, no network.
+  // Flight numbers count in SUMMARY only: "Adelaide SA 5000" in a LOCATION is a postcode.
+  var ROUTE = /\b[A-Z]{3}\s*(?:→|->|–|—|-|to)\s*[A-Z]{3}\b/, FLIGHT = /^\W*Flights?(?:\s+(?:to|from)\b|\s*:)|\bflights?\b|\b(?:[A-Z]{2}|[A-Z]\d|\d[A-Z])\s?\d{2,4}\b/;
+  function parseIcs(text) {
+    var evs = [], cur = null, t0 = null;
+    String(text || "").replace(/\r?\n[ \t]/g, "").split(/\r?\n/).forEach(function (l) {
+      if (/^BEGIN:VEVENT/i.test(l)) { cur = {}; return; }
+      if (/^END:VEVENT/i.test(l)) { if (cur) evs.push(cur); cur = null; return; }
+      var i = l.indexOf(":"); if (!cur || i < 1) return;
+      var k = l.slice(0, i).split(";")[0].toUpperCase();
+      if (/^(SUMMARY|LOCATION|GEO|DTSTART)$/.test(k)) cur[k] = l.slice(i + 1, i + 400).replace(/(?:\\n\s*)+/gi, ", ").replace(/\\([,;\\])/g, "$1").replace(/^[\s,]+|[\s,]+$/g, "");
+    });
+    var stops = [];
+    evs.forEach(function (e) {
+      var m = /^(\d{4})(\d\d)(\d\d)/.exec(e.DTSTART || ""); if (!m || !(e.SUMMARY || e.LOCATION)) return;
+      if (FLIGHT.test(e.SUMMARY || "") || ROUTE.test(e.SUMMARY || "") || ROUTE.test(e.LOCATION || "")) return;
+      var d = Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5, g = /^(-?\d+(?:\.\d+)?);(-?\d+(?:\.\d+)?)$/.exec(e.GEO || "");
+      if (t0 === null || d < t0) t0 = d;
+      stops.push({ d: d, line: g ? (e.SUMMARY || e.LOCATION) : (e.LOCATION || e.SUMMARY), lat: g ? +g[1] : undefined, lon: g ? +g[2] : undefined });
+    });
+    stops.forEach(function (s) { s.day = s.d - t0 + 1; delete s.d; });
+    stops.sort(function (a, b) { return a.day - b.day; });
+    return { stops: stops, startWd: t0 === null ? null : new Date(t0 * 864e5).getUTCDay() };
+  }
 
-  var api = { textFromHash: textFromHash, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
+  // Stops -> the text for the box, plus coordinates keyed by the name run() will read back from that text.
+  // Calendar prefixes ("Check-in: ") go first: the line reader keeps only what stands before a colon.
+  function icsText(stops) {
+    var day = 0, out = [], preset = {};
+    stops.forEach(function (s) {
+      var name = s.line.replace(/^\s*(?:check[- ]?(?:in|out)|pick[- ]?up|drop[- ]?off|dinner|lunch|breakfast|brunch|drinks|tour|visit|hotel|stay|restaurant|reservation|booking|activity)\s*(?::|\s[-–—]\s)\s*/i, "");
+      // Each part of an address is cleaned alone, or a bracket or "Pl. " in the first part would cut off the town.
+      var parts = name.replace(/(^|[\s,(])([A-ZÀ-Þ][a-zß-ÿ]{0,3})\.\s+(?=\S)/g, "$1$2 ").replace(/\([^)]*\)/g, " ").split(/\s*,\s*/)
+        .map(function (p, i) { return i ? p.split(/\s[-–—]\s|:|\(|\.\s/)[0].trim() : splitLines("- " + p)[0]; }).filter(Boolean);
+      // The line reader skips lines over 80 characters: drop the street, keep the name and the town.
+      while (parts.length > 2 && parts.join(", ").length > 80) parts.splice(1, 1);
+      name = parts.join(", ");
+      var read = splitLines("- " + name)[0];
+      if (read !== name) { name = "The " + name; read = splitLines("- " + name)[0]; } // "Tour d'Argent" would lose "Tour"; a leading "the" stops that
+      if (!read) return;
+      if (s.day !== day) { day = s.day; out.push("Day " + day); }
+      out.push("- " + name);
+      if (s.lat !== undefined) preset[read] = { latitude: s.lat, longitude: s.lon };
+    });
+    return { text: out.join("\n"), preset: preset };
+  }
+
+  // #text=<encoded places> prefills the box (the "Send places" browser add-on); a hash never reaches the server.
+  function hashParam(h, k) { return new URLSearchParams(String(h).replace(/^#/, "")).get(k) || ""; }
+  function textFromHash(h) { return hashParam(h, "text"); }
+  // #city=<town> comes with the map_places MCP tool: a name that lacks the town is looked up in it, then the town itself.
+  function queriesIn(line, city) {
+    var plain = function (s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[.\s]+/g, " ").trim(); };
+    var p = plain(line), town = plain(String(city || "").split(",")[0]);
+    return !town || p.split(",").map(plain).indexOf(town) > -1 || p.slice(-town.length - 1) === " " + town ? queriesFor(line) : [line + ", " + city, city];
+  }
+
+  var api = { parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, hashParam: hashParam, queriesIn: queriesIn, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
     queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, photonUrl: photonUrl, fromPhoton: fromPhoton, deckSummary: deckSummary, MAX_LINES: MAX_LINES };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  var found = [], map, layer, deck;
+  var found = [], map, layer, deck, linked = [], preset = {}; // preset: line -> {latitude, longitude} from .ics GEO, skips the geocoder
   var SRC = "Source: NomadSwipe deck, hours as of ";
 
   // The snapshot is fetched once; a failure only turns the reality check off.
@@ -257,6 +312,30 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
 
+  // Google Maps and Apple Maps links for a placed stop, the device's own first (static/ns/stop-maps.js).
+  // Built with DOM methods: stop names are user input.
+  function mapLinks(p) {
+    var box = document.createElement("span"), m = window.nsStopMaps;
+    box.className = "maps";
+    if (!m) return box;
+    var at = { lat: p.lat, lng: p.lon }, links = [["Google Maps", m.googleUrl(at)], ["Apple Maps", m.appleUrl(at)]];
+    if (m.appleFirst(navigator.userAgent)) links.reverse();
+    links.forEach(function (l) {
+      if (!l[1]) return;
+      var a = document.createElement("a");
+      a.href = l[1]; a.textContent = l[0]; a.target = "_blank"; a.rel = "noopener";
+      box.appendChild(a);
+    });
+    return box;
+  }
+
+  function popup(p) {
+    var box = document.createElement("div"), name = document.createElement("span");
+    name.textContent = p.name;
+    box.appendChild(name); box.appendChild(mapLinks(p));
+    return box;
+  }
+
   function draw() {
     if (!window.L) return;
     if (!map) {
@@ -265,7 +344,7 @@
       layer = L.featureGroup().addTo(map);
     }
     layer.clearLayers();
-    found.forEach(function (p) { L.marker([p.lat, p.lon], { title: p.name, alt: p.name }).bindPopup(xml(p.name)).addTo(layer); });
+    found.forEach(function (p) { L.marker([p.lat, p.lon], { title: p.name, alt: p.name }).bindPopup(popup(p)).addTo(layer); });
     if (found.length) map.fitBounds(layer.getBounds().pad(0.2), { maxZoom: 12 });
     else map.setView([20, 0], 2);
     map.invalidateSize();
@@ -275,8 +354,11 @@
     var status = $("status"), list = $("results"), go = $("go");
     var sd = $("start-day").value, stops = parseStops($("text").value, MAX_LINES, sd === "" ? null : +sd);
     var lines = stops.map(function (x) { return x.name; }), flagged = 0, snap = await loadDeck();
-    var cities = snap ? citiesIn($("text").value, snap.places) : null, hits = [], bias = null;
-    if (window.nsListDest) nsListDest.tag($("text").value); // Play links carry the city the list names (nsdest)
+    // The link's city counts while any line of the link is still in the box; after that the box is the user's own list.
+    var kept = $("text").value.split("\n").some(function (l) { return l.trim() && linked.indexOf(l) > -1; });
+    var city = kept ? hashParam(location.hash, "city").replace(/\s+/g, " ").trim() : "", all = $("text").value + "\n" + city;
+    var cities = snap ? citiesIn(all, snap.places) : null, hits = [], bias = null;
+    if (window.nsListDest) nsListDest.tag(all); // Play links carry the city the list names (nsdest)
     list.innerHTML = ""; found = [];
     $("exports").hidden = true; $("fix").hidden = true;
     if (!lines.length) { status.textContent = "Paste some text with place names first."; return; }
@@ -286,7 +368,7 @@
       if (cities) { var bc = await meteo(cities[0]).catch(function () { return null; }); if (bc) bias = { lat: bc.latitude.toFixed(2), lon: bc.longitude.toFixed(2) }; }
       for (var i = 0; i < lines.length; i++) {
         status.textContent = "Looking up " + (i + 1) + " of " + lines.length + ": " + lines[i];
-        var qs = queriesFor(lines[i]), hit = null, approx = false;
+        var qs = queriesIn(lines[i], city), hit = preset[lines[i]] || null, approx = false;
         for (var k = 0; k < qs.length && !hit; k++) {
           if (k || i) await sleep(1000); // Photon asks for at most 1 request a second
           hit = await lookup(qs[k], bias); approx = k > 0;
@@ -298,6 +380,7 @@
           found.push({ name: lines[i], lat: hit.latitude, lon: hit.longitude, note: note });
           li.textContent = lines[i] + " → " + hit.name + (where ? ", " + where : "") + (approx ? " (approximate)" : "");
         } else li.textContent = lines[i] + " → not found";
+        if (hit) li.appendChild(mapLinks(found[found.length - 1]));
         var deckHit = snap && matchPlace(lines[i], snap.places, cities), chk = deckHit && checkStop(stops[i], deckHit);
         hits.push(deckHit);
         if (chk) {
@@ -332,6 +415,7 @@
     found.forEach(function (p) {
       var li = document.createElement("li");
       li.textContent = p.name + " → " + p.lat.toFixed(5) + ", " + p.lon.toFixed(5);
+      li.appendChild(mapLinks(p));
       list.appendChild(li);
     });
     $("status").textContent = found.length + " pins from " + from + " placed with their own coordinates.";
@@ -355,8 +439,17 @@
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", function () {
       $("go").onclick = run;
+      if ($("ics")) $("ics").onchange = function () { // the embed page has no file picker
+        var f = this.files[0]; if (!f) return;
+        f.text().then(function (t) { // parsed in the browser, nothing is uploaded
+          var r = parseIcs(t), out = icsText(r.stops); preset = out.preset; linked = [];
+          $("text").value = out.text;
+          if (r.startWd !== null) $("start-day").value = r.startWd;
+          $("status").textContent = out.text ? r.stops.length + " events read from the file (flights skipped). Press Show on map." : "No events with a date and a place found in that file.";
+        });
+      };
       var pre = textFromHash(location.hash);
-      if (pre) { $("text").value = pre.slice(0, 4000); run(); }
+      if (pre) { $("text").value = pre.slice(0, 4000); linked = $("text").value.split("\n"); run(); }
       draw();
       $("kml").onclick = function () { download("itinerary.kml", "application/vnd.google-earth.kml+xml", buildKml(found)); };
       $("csv").onclick = function () { download("itinerary.csv", "text/csv", buildCsv(found)); };

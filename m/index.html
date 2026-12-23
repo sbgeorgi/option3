@@ -31,6 +31,7 @@ p.lead{font-size:17px}
 .btn:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
 .note{font-size:14px;color:var(--muted)}
 #desk:not([hidden]){display:flex;align-items:center;gap:16px}
+#desk a{color:var(--paper)}
 #desk img{flex:none;background:#fff;padding:6px;border-radius:8px}
 .pair{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .pair a{display:block;border-radius:8px}
@@ -54,11 +55,12 @@ html.ios #ios{order:-1}
 
   <div class="pair">
     <a id="play" href="/go/play/early/index" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
-    <a id="ios" href="https://apps.apple.com/app/id6825559595"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
+    <a id="ios" href="/go/ios/match/share" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
   </div>
+  <p class="note" id="inapp" hidden>App Store button not opening? Tap ... then Open in Safari.</p>
   <a class="btn btn-line" id="open" href="nomadswipe://">Already have the app? Open the match</a>
   <p class="note" id="update">App opened but no match? Update NomadSwipe, then tap this link again.</p>
-  <p class="note" id="desk" hidden><img width="132" height="132" alt="QR code of this match link"> Scan to open this match on your phone</p>
+  <p class="note" id="desk" hidden><img width="132" height="132" alt="QR code of this match link"> <span>Scan to open this match on your phone<br><a href="/get" referrerpolicy="origin">Or get NomadSwipe here</a></span></p>
 </main>
 <script>
 (function () {
@@ -67,6 +69,8 @@ html.ios #ios{order:-1}
   var $ = function (id) { return document.getElementById(id); };
   var ua = navigator.userAgent;
   if (/iPhone|iPad|iPod/.test(ua)) document.documentElement.classList.add('ios');
+  // An iPhone in-app browser can swallow the App Store link (same test as get.html).
+  $('inapp').hidden = !(/iPhone/.test(ua) && /FBAN|FBAV|Instagram/.test(ua));
   // A computer has no app to open (an iPad can report itself as a Mac, but has touch).
   if (!/Android|iPhone|iPad|iPod/.test(ua) && !(/Mac/.test(ua) && navigator.maxTouchPoints > 1)) $('open').style.display = $('update').style.display = 'none';
   if (!m) {
@@ -81,15 +85,17 @@ html.ios #ios{order:-1}
   var path = 'm/' + m[1].toLowerCase();
   // The code goes through the install, so a new phone joins the match on first open (lib/matchSession.ts parseMatchReferrer).
   var play = 'https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=' + encodeURIComponent('nsmatch=' + m[1].toLowerCase() + '&utm_source=nomadswipe&utm_medium=match');
-  $('play').href = play;
+  // Android in-app browsers open https Play links as a web page; intent:// opens the Play app (same rule as t/index.html).
+  $('play').href = /Android/.test(ua) && /; wv\)|FBAN|FBAV|Instagram|GSA\/|Line\//.test(ua)
+    ? 'intent://details?' + play.split('?')[1] + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(play) + ';end' : play;
   // Android: one link opens the app, or the Play link (with its referrer) when the app is missing.
   $('open').href = /Android/.test(ua)
-    ? 'intent://' + path + '#Intent;scheme=nomadswipe;package=com.gchertkov.SwipeNomad;S.browser_fallback_url=' + encodeURIComponent($('play').href) + ';end'
+    ? 'intent://' + path + '#Intent;scheme=nomadswipe;package=com.gchertkov.SwipeNomad;S.browser_fallback_url=' + encodeURIComponent(play) + ';end'
     : 'nomadswipe://' + path;
 })();
 </script>
-<script src="/static/vendor/qrcode-generator-2.0.4.js"></script>
-<script src="/static/ns/share-qr.js"></script>
+<script defer src="/static/vendor/qrcode-generator-2.0.4.js"></script>
+<script defer src="/static/ns/share-qr.js"></script>
 
 </body>
 </html>

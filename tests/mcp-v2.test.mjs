@@ -1,0 +1,27 @@
+// Run: node --test tests/mcp-v2.test.mjs
+import test from "node:test";
+import assert from "node:assert/strict";
+import handler from "../netlify/edge-functions/mcp.js";
+import fs from "node:fs";
+
+const snap = fs.readFileSync(new URL("../data/city-places-2026-12.json", import.meta.url), "utf8");
+globalThis.fetch = async (u) => String(u).includes("/rpc/mcp_search_city_places")
+  ? new Response(JSON.stringify([{ id: "p1", name: "A", city: "Lisbon", category: "bar", description: "d" }, { id: "p2", name: "B", city: "Nowhereville", category: "bar", description: "d" }]))
+  : new Response(snap);
+const rpc = async (method, params) => (await handler(new Request("https://nomadswipe.com/mcp", { method: "POST", headers: { "x-nf-client-connection-ip": "9.9." + Math.random() }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }), {})).json();
+
+test("tools/list has get_city_summary", async () => {
+  assert.ok((await rpc("tools/list")).result.tools.some((t) => t.name === "get_city_summary"));
+});
+test("cards carry page_url only where a deck page exists", async () => {
+  const r = await rpc("tools/call", { name: "search_city_places", arguments: { city: "Lisbon" } });
+  const [a, b] = JSON.parse(r.result.content[0].text).places;
+  assert.equal(a.page_url, "https://nomadswipe.com/cities/lisbon.md");
+  assert.equal("page_url" in b, false);
+});
+test("get_city_summary returns place_count", async () => {
+  const r = await rpc("tools/call", { name: "get_city_summary", arguments: { city: "lisbon" } });
+  const o = JSON.parse(r.result.content[0].text);
+  assert.equal(typeof o.place_count, "number");
+  assert.equal(o.page_url, "https://nomadswipe.com/cities/lisbon.md");
+});

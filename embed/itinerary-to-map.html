@@ -35,6 +35,8 @@ body{margin:0;display:flow-root;font:16px/1.4 system-ui,-apple-system,Segoe UI,s
 #results li{margin-block:4px;overflow-wrap:anywhere}
 #results .flag{display:block}
 #results .flag small{display:block;font-size:14px}
+.maps{display:block}
+.maps a{display:inline-block;margin-inline-end:16px;padding-block:4px}
 .fix{margin-block:12px;padding:12px 16px;border:2px solid var(--ink);border-radius:2px;background:var(--paper)}
 .fix[hidden]{display:none}
 .fix img{display:block;height:56px;width:auto}
@@ -81,6 +83,7 @@ body{margin:0;display:flow-root;font:16px/1.4 system-ui,-apple-system,Segoe UI,s
 <script>// tell the framing guide our height, so the tool never scrolls inside its frame
 if (parent !== window && window.ResizeObserver) new ResizeObserver(function () { parent.postMessage({ nsEmbedH: Math.ceil(document.body.getBoundingClientRect().height) }, location.origin); }).observe(document.body);</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<script src="/static/ns/stop-maps.js" defer></script>
 <script src="/static/itinerary-map.js" defer></script>
 </body>
 </html>

@@ -57,8 +57,51 @@
     return score.porto > score.barcelona ? "porto" : "barcelona";
   }
 
+  // Share card (Beee7d3), same canvas pattern as the Schengen result card. A shared link has to work from any host, the embed included.
+  var SHARE_URL = "https://nomadswipe.com/alternatives/which-city-fits-you.html?utm_source=quiz-share";
+  // nsdest= opens that city on the app's first launch (lib/tripShareLinks.ts parseInstallDest).
+  function sharePlay(key) {
+    return "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=" + encodeURIComponent("nsdest=" + key + "&utm_source=quiz-share&utm_medium=share&utm_campaign=quiz");
+  }
+  function shareText(key) {
+    return "My city quiz result: " + CITIES[key].name + ". Which city fits you? " + SHARE_URL + "\nNomadSwipe on Google Play: " + sharePlay(key);
+  }
+
+  // makeQr is the vendored qrcode-generator (the Play link, scannable from the picture); without it the card has no QR.
+  function drawCard(canvas, key, makeQr) {
+    var city = CITIES[key];
+    canvas.width = 1200; canvas.height = 630;
+    var c = canvas.getContext("2d"), serif = "Newsreader, Georgia, serif", sans = "Inter, system-ui, sans-serif";
+    c.fillStyle = "#00456B"; c.fillRect(0, 0, 1200, 630);
+    c.fillStyle = "#B82845"; c.fillRect(0, 0, 16, 630);
+    c.textBaseline = "alphabetic"; c.textAlign = "left";
+    c.fillStyle = "#F5F3EF"; c.font = "600 34px " + sans; c.fillText("WHICH CITY FITS YOU? MY RESULT", 80, 96);
+    c.font = "700 210px " + serif; c.fillText(city.name, 72, 290);
+    c.font = "400 34px " + sans;
+    var y = 370, row = "";
+    city.line.split(" ").forEach(function (word) {
+      if (row && c.measureText(row + " " + word).width > 740) { c.fillText(row, 80, y); y += 46; row = word; }
+      else row = row ? row + " " + word : word;
+    });
+    c.fillText(row, 80, y);
+    c.font = "400 28px " + sans;
+    city.places.forEach(function (p, i) { c.fillText(p.name, 80, 472 + i * 38); });
+    c.font = "600 30px " + sans; c.fillText("nomadswipe.com", 80, 600);
+    if (makeQr) {
+      var qr = makeQr(0, "M");
+      qr.addData(sharePlay(key));
+      qr.make();
+      var n = qr.getModuleCount(), cell = Math.floor(240 / n), size = n * cell, x0 = 1120 - size, y0 = 540 - size;
+      c.fillStyle = "#fff"; c.fillRect(x0 - 16, y0 - 16, size + 32, size + 32);
+      c.fillStyle = "#000";
+      for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (qr.isDark(r, k)) c.fillRect(x0 + k * cell, y0 + r * cell, cell, cell);
+      c.fillStyle = "#F5F3EF"; c.font = "600 24px " + sans; c.textAlign = "right"; c.fillText("Get it on Google Play", 1136, 600); c.textAlign = "left";
+    }
+    return canvas;
+  }
+
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { pickCity: pickCity, CITIES: CITIES, QUESTIONS: QUESTIONS, PLAY: PLAY };
+    module.exports = { pickCity: pickCity, CITIES: CITIES, QUESTIONS: QUESTIONS, PLAY: PLAY, SHARE_URL: SHARE_URL, sharePlay: sharePlay, shareText: shareText, drawCard: drawCard };
     return;
   }
 
@@ -79,6 +122,40 @@
     answers = {};
     started = false;
     render(true);
+  }
+
+  // Loaded when the result shows, not on tap: the share sheet only opens straight from a tap.
+  var qrAsked = false;
+  function loadQr() {
+    if (qrAsked) return;
+    qrAsked = true;
+    var s = document.createElement("script");
+    s.src = "/static/vendor/qrcode-generator-2.0.4.js";
+    document.head.appendChild(s);
+  }
+
+  // Native share sheet with the PNG where the browser can send files, else save the PNG and copy the text with both links.
+  function shareCard(btn, key) {
+    var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("700 100px Newsreader"), document.fonts.load("600 30px Inter")]).catch(function () {}) : Promise.resolve();
+    ready.then(function () {
+      var canvas = drawCard(document.createElement("canvas"), key, window.qrcode);
+      canvas.toBlob(function (blob) {
+        if (!blob) return;
+        var file = new File([blob], "my-city-" + key + ".png", { type: "image/png" }), text = shareText(key);
+        function save() {
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+          track("quiz_share", { city: key, method: "download" });
+          btn.textContent = "Image saved";
+          if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { btn.textContent = "Image saved, link copied"; }).catch(function () {});
+        }
+        if (!(navigator.canShare && navigator.canShare({ files: [file] }))) return save();
+        navigator.share({ files: [file], title: "Which city fits you?", text: text })
+          .then(function () { track("quiz_share", { city: key, method: "sheet" }); })
+          .catch(function (e) { if (!e || e.name !== "AbortError") save(); }); // AbortError: the reader closed the sheet
+      }, "image/png");
+    });
   }
 
   // focus: the root was replaced on click, so move focus to the new first answer or the result heading.
@@ -127,6 +204,13 @@
     if (go) { play.target = "_blank"; play.rel = "noopener"; }
     play.addEventListener("click", function () { track("play_click", { city: key, quiz: "city_quiz" }); });
     root.appendChild(play);
+    if (!go) { // not in the embed: partners give it 520px and the button does not fit (Bf0657a)
+      loadQr();
+      var share = el("button", "opt", "Share this result");
+      share.type = "button";
+      share.addEventListener("click", function () { shareCard(share, key); });
+      root.appendChild(share);
+    }
     var again = el("button", "opt", "Start over");
     again.type = "button";
     again.addEventListener("click", restart);
