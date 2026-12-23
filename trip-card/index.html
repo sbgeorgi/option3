@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trip card: Abu Dhabi in 2 days | NomadSwipe</title>
 <meta name="description" content="One trip card from the NomadSwipe app: a 2-day Abu Dhabi plan of 15 stops, with the Google Play and App Store links to swipe your own.">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://nomadswipe.com/trip-card/">
   <meta name="apple-itunes-app" content="app-id=6825559595, app-argument=https://nomadswipe.com/trip-card/">
 <meta name="theme-color" content="#00456B">
@@ -46,6 +46,7 @@
 </script>
 <script src="/static/consent.js"></script>
 <script>if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.documentElement.classList.add("ios");</script>
+<script src="/embed/city.js"></script>
 <style>
 :root{--ink:#10222e;--blue:#00456B;--bg:#f4f8fb}
 *{box-sizing:border-box}
@@ -67,6 +68,7 @@ h1{font-size:1.7rem;line-height:1.2;margin:.2em 0 .4em}
 .stops li span{flex:1 1 100%}
 a{color:var(--blue)}
 a:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.city h1{font-size:1.7rem;line-height:1.2}.city ol{padding-left:0;list-style:none}.city li{background:#fff;border:1px solid #d3e0e8;border-radius:12px;padding:10px 14px;margin:8px 0}.city li span{color:var(--blue);font-weight:700;margin-right:.6em}.get{display:inline-block;margin:6px 8px 6px 0}.credit{font-size:.9rem;color:#46606f}
 footer{font-size:.9rem;color:#46606f}
 .ns-foot a{margin-right:.8em}
 </style>
@@ -101,5 +103,11 @@ footer{font-size:.9rem;color:#46606f}
   <p>Disclosure: NomadSwipe (iPhone and Android) is our app. The place data comes from the app's Abu Dhabi data, read on 7 November 2026. Hours change, so check each place before you go.</p>
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
 </div></footer>
+<script>
+// /trip-card/?city=<slug>: five top places for any city in /data/host-card-places.json; unknown or missing slug keeps the Abu Dhabi card above.
+(function(){var q=new URLSearchParams(location.search),slug=CityCard.slugify(q.get("city"));if(!slug)return;
+fetch("/data/host-card-places.json").then(function(r){return r.json()}).then(function(d){var n=CityCard.findCity(d.cities,slug);if(!n)return;
+var m=document.querySelector("main");m.className="wrap city";m.innerHTML=CityCard.cardHtml(slug,n,d.cities[n],q.get("src")||"trip-card");CityCard.forDevice(m);document.querySelector("footer p").textContent="Disclosure: NomadSwipe (iPhone and Android) is our app. The places come from its city data. Hours change, so check each place before you go."}).catch(function(){})})();
+</script>
 </body>
 </html>

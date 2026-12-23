@@ -42,6 +42,13 @@
     Content-Security-Policy = "frame-ancestors *"
     X-Robots-Tag = "noindex"
 
+# trip card embeds (WordPress plugin): framing from any site; CSP frame-ancestors overrides the "/*" X-Frame-Options (same as /embed/*).
+[[headers]]
+  for = "/trip-card/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors *"
+    X-Robots-Tag = "noindex"
+
 # open dataset: readable from any origin (no auth)
 [[headers]]
   for = "/data/*.json"

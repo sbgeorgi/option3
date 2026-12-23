@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Currency Converter (embed) | NomadSwipe</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://nomadswipe.com/currency.html">
+<base target="_blank">
+<style>
+body{margin:0;padding:12px;font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;color:#10222e;background:#fff}
+h1{font-size:18px;margin:0 0 8px}
+.pk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-block:8px}
+label{display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:600}
+.pk-row label{flex:1 1 130px}
+select,input[type=number]{min-height:40px;padding:6px 8px;border:1px solid #10222e;border-radius:2px;font:inherit;background:#fff;color:#10222e}
+button,.btn{min-height:40px;padding:6px 12px;border:1px solid #00456B;border-radius:2px;background:#fff;color:#00456B;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #10222e;outline-offset:2px}
+.dc-big{font-size:20px;margin:8px 0}.meta{color:#4a5b66;font-size:14px}
+.pow{margin:12px 0 0;font-size:13px}.pow a{color:#00456B}
+</style>
+</head>
+<body>
+<h1>Travel Currency Converter</h1>
+<form id="cx-form">
+  <div class="pk-row">
+    <label>Going to <select id="cx-city"></select></label>
+    <label>Amount <input type="number" id="cx-amt" min="0" step="any" inputmode="decimal" value="1000"></label>
+  </div>
+  <div class="pk-row">
+    <label>From <select id="cx-from"></select></label>
+    <button type="button" id="cx-swap" aria-label="Swap the two currencies">Swap</button>
+    <label>To <select id="cx-to"></select></label>
+    <label>Trip length in days (optional) <input type="number" id="cx-days" min="1" max="3650" step="1" inputmode="numeric" placeholder="14"></label>
+  </div>
+  <p><button type="submit">Convert</button></p>
+</form>
+<div id="result" aria-live="polite"><p>Loading today's rates&hellip;</p></div>
+<p class="pow"><a href="https://nomadswipe.com/currency.html?utm_source=embed-currency&amp;utm_medium=widget" target="_blank" rel="noopener">Powered by NomadSwipe</a>. European Central Bank rates. Cards and exchange desks add their own margin.</p>
+<script src="/currency.js" defer></script>
+</body>
+</html>

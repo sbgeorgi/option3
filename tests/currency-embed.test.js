@@ -1,0 +1,15 @@
+const fs = require("fs"), path = require("path"), assert = require("assert");
+const r = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+const e = r("embed/currency.html");
+assert(/<script src="\/currency\.js"/.test(e), "embed loads converter script");
+assert(fs.existsSync(path.join(__dirname, "..", "currency.js")));
+for (const id of ["cx-form", "cx-city", "cx-amt", "cx-from", "cx-to", "cx-swap", "cx-days", "result"]) assert(e.includes('id="' + id + '"'), id);
+assert(/noindex/.test(e) && e.includes('rel="canonical" href="https://nomadswipe.com/currency.html"'));
+assert(e.includes("https://nomadswipe.com/currency.html?utm_source=embed-currency&amp;utm_medium=widget"));
+const m = /<textarea id="embed-code"[^>]*>([^<]*)<\/textarea>/.exec(r("currency.html"));
+assert(m, "snippet box");
+assert(/src="https:\/\/nomadswipe\.com\/embed\/currency\.html"/.test(m[1].replace(/&lt;/g, "<").replace(/&gt;/g, ">")));
+assert(!r("sitemap.xml").includes("/embed/"));
+const t = r("netlify.toml");
+assert(/for = "\/embed\/\*"\s+\[headers\.values\]\s+Content-Security-Policy = "frame-ancestors \*"/.test(t), "currency frame header (the /embed/* rule)");
+console.log("currency embed OK");
