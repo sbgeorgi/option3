@@ -51,17 +51,19 @@ test('m/index.html Play link carries the match code through the install', () => 
   const ref = new URL(run('m/index.html', '/m/ABCDEF0123', UA.android).play.href).searchParams.get('referrer');
   assert.equal(ref.match(/(?:^|[?&#\s])nsmatch=([0-9a-f]{10})(?=[&#]|$)/i)?.[1], 'abcdef0123'); // the app's own pattern (lib/matchSession.ts)
 });
-for (const f of ['t/index.html', 'pt/t/index.html', 'es/t/index.html']) {
-  test(f + ' Play button keeps the trip and opens the Play app from in-app browsers', () => {
-    const ref = 'referrer=' + encodeURIComponent('nsshare=abcdefgh12');
-    const plain = run(f, '/t/abcdefgh12', UA.android).play.href;
+for (const [f, url, extraRef] of [['t/index.html', '/t/abcdefgh12', 'nsshare=abcdefgh12'], ['pt/t/index.html', '/t/abcdefgh12', 'nsshare=abcdefgh12'], ['es/t/index.html', '/t/abcdefgh12', 'nsshare=abcdefgh12'],
+  ['m/index.html', '/m/ABCDEF0123', 'nsmatch=abcdef0123&utm_source=nomadswipe&utm_medium=match']]) {
+  test(f + ' Play button keeps the trip or match and opens the Play app from in-app browsers', () => {
+    const ref = 'referrer=' + encodeURIComponent(extraRef);
+    const plain = run(f, url, UA.android).play.href;
     assert.equal(plain, 'https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&' + ref);
     for (const extra of ['; wv) Chrome/130', ' Instagram 300.0', ' [FBAN/Orca-Android;FBAV/400]']) {
-      const h = run(f, '/t/abcdefgh12', [UA.android[0] + extra, 5]).play.href;
+      const h = run(f, url, [UA.android[0] + extra, 5]).play.href;
       assert.ok(h.startsWith('intent://details?id=com.gchertkov.SwipeNomad&' + ref + '#Intent;scheme=market;package=com.android.vending;'), h);
     }
-    assert.ok(run(f, '/t/abcdefgh12', [UA.iphone[0] + ' Instagram 300.0', 5]).play.href.startsWith('https://'));
+    assert.ok(run(f, url, [UA.iphone[0] + ' Instagram 300.0', 5]).play.href.startsWith('https://'));
   });
+  if (f.startsWith('m/')) continue; // the two checks below are about trip links only
   test(f + ' brings the store badges back when the trip is gone', () => {
     assert.match(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), /function notFound\(\) \{[\s\S]{0,800}'\.pair, \.ns-ask__get'\), function \(el\) \{ el\.style\.display = ''/);
   });
@@ -74,4 +76,13 @@ for (const f of ['t/index.html', 'pt/t/index.html', 'es/t/index.html']) {
 test('a broken link keeps its store badges', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'static/ns/share-qr.js'), 'utf8');
   vm.runInNewContext(src, { document: { getElementById: () => ({ style: { display: 'none' } }) }, navigator: { userAgent: UA.desktop[0], maxTouchPoints: 0 } });
+});
+test('iPhone in Facebook, Messenger or Instagram gets the Open in Safari note on /m/ and /t/', () => {
+  for (const [f, url] of [['m/index.html', '/m/ABCDEF0123'], ['m/index.html', '/m/bad'], ['t/index.html', '/t/abcdefgh12'], ['pt/t/index.html', '/t/abcdefgh12'], ['es/t/index.html', '/t/abcdefgh12']]) {
+    assert.match(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), /id="inapp" hidden>[^<]*Safari/);
+    for (const app of [' [FBAN/MessengerForiOS;FBAV/400]', ' [FBAN/FBIOS]', ' Instagram 300.0'])
+      assert.equal(run(f, url, [UA.iphone[0] + app, 5]).inapp.hidden, false, f + app);
+    for (const ua of [UA.iphone, UA.desktop, [UA.android[0] + ' Instagram 300.0', 5]])
+      assert.equal(run(f, url, ua).inapp.hidden, true, f + ua[0]);
+  }
 });

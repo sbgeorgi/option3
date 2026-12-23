@@ -94,6 +94,7 @@ html.ios #ios{order:-1}
     <a id="play" href="/go/play/early/index" rel="nofollow"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/pt-br_badge_web_generic.png" width="145" height="56" alt="Disponível no Google Play"></a>
     <a id="ios" href="https://apps.apple.com/app/id6825559595"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Baixar na App Store"></a>
   </div>
+  <p class="note" id="inapp" hidden>O botão da App Store não abre? Toque em ... e depois em Abrir no Safari.</p>
   <a class="btn btn-line" id="open" href="nomadswipe://">Já tem o app? Abrir a viagem</a>
   <p class="note" id="note">No iPhone, volte a esta página depois de instalar e toque em “Abrir a viagem” para ela aparecer em Viagens.</p>
   <button type="button" class="btn btn-line share-btn" id="share" data-copied="Link copiado" data-share-text="Compartilhe esta viagem no NomadSwipe"><span>Compartilhar esta viagem</span></button><span class="sr-only" id="share-status" role="status" aria-live="polite"></span>
@@ -111,6 +112,8 @@ html.ios #ios{order:-1}
   var token = m && m[1];
   var $ = function (id) { return document.getElementById(id); };
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.documentElement.classList.add('ios');  // App Store badge first on iPhone
+  // An iPhone in-app browser can swallow the App Store link (same test as get.html).
+  $('inapp').hidden = !(/iPhone/.test(navigator.userAgent) && /FBAN|FBAV|Instagram/.test(navigator.userAgent));
   function notFound() {
     $('kicker').textContent = 'Link não encontrado';
     $('title').textContent = 'Este link de viagem expirou';
