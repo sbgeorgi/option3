@@ -26,7 +26,7 @@ LANG = {
         h1="Feriados prolongados e emendas em 2027: Brasil", crumb="Feriados prolongados 2027",
         desc="Feriados nacionais de 2027 de segunda a sexta no Brasil, com o dia de folga a tirar nas emendas. Carnaval aparece como ponto facultativo, não como feriado. CSV e ICS gratuitos, CC BY 4.0.",
         skip="Ir para o conteúdo", trail="Trilha de navegação", guides="Guias", app="Baixar o app", cookies="Cookies",
-        support="Suporte", privacy="Privacidade", terms="Termos",
+        support="Suporte", support_url="/pt/suporte.html", privacy="Privacidade", terms="Termos",
         twin=f"Versão em inglês, com 13 países: {EN_LINK}.",
         intro=("Todo feriado nacional de 2027 que cai de segunda a sexta no Brasil. Feriado na segunda ou na sexta dá um fim de semana de 3 dias sem usar folga. "
                f"Feriado na terça ou na quinta dá 4 dias seguidos se você tirar o dia do meio (a emenda). Baixe a tabela em {CSV_ICS[0]} "
@@ -54,7 +54,7 @@ LANG = {
         h1="Puentes y fines de semana largos 2027: 5 países de Latinoamérica", crumb="Puentes 2027",
         desc="Feriados nacionales de 2027 de lunes a viernes en México, Colombia, Chile, Perú y Argentina, con el día a pedir en los puentes. CSV e ICS gratis, CC BY 4.0.",
         skip="Ir al contenido", trail="Ruta de navegación", guides="Guías", app="Descargar la app", cookies="Cookies",
-        support="Soporte", privacy="Privacidad", terms="Términos",
+        support="Soporte", support_url="/support.html", privacy="Privacidad", terms="Términos",
         twin=f"Versión en inglés, con 13 países: {EN_LINK}.",
         intro=("Todos los feriados nacionales de 2027 que caen de lunes a viernes en México, Colombia, Chile, Perú y Argentina. Un feriado en lunes o viernes da un fin de semana de 3 días sin pedir permiso. "
                f"Un feriado en martes o jueves da 4 días seguidos si pides el día del medio (el puente). Descarga las tablas en {CSV_ICS[0]} "
@@ -180,7 +180,7 @@ def build(key, rows_all, today, skin):
 </main>
 
 <footer><div class="wrap">
-  <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">{L['guides']}</a> <a href="/support.html">{L['support']}</a> <a href="/privacypolicy.html">{L['privacy']}</a> <a href="/terms.html">{L['terms']}</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">{L['cookies']}</a></p>
+  <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">{L['guides']}</a> <a href="{L['support_url']}">{L['support']}</a> <a href="/privacypolicy.html">{L['privacy']}</a> <a href="/terms.html">{L['terms']}</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">{L['cookies']}</a></p>
 </div></footer>
 
 <script defer src="/static/ns/cta.js" data-slug="{L['out'].split('/')[0]}-{L['slug']}"></script>
