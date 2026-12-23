@@ -13,3 +13,21 @@
   [].forEach.call(document.querySelectorAll('.pair, .ns-ask__get'), function (el) { el.style.display = 'none'; });
   box.hidden = false;
 })();
+
+// Android, trip or match link: both store badges go to Play with the nsshare/nsmatch referrer, and a tap adds one to the
+// first-party aggregate count (netlify/lib/ns-count.js). The link is not rewritten through /go, so the token cannot be lost or sent.
+(function () {
+  var play = document.getElementById('play'), ios = document.getElementById('ios');
+  var m = play && /(nsshare|nsmatch)%3D/.exec(play.href || '');
+  if (!m || !/Android/.test(navigator.userAgent)) return;
+  ios.href = play.href;  // no App Store on Android, and /go/ios would send it to Play without the referrer
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  var key = 'sb_publishable_UyBnWalImBRPccaDZ0i__A_V9RBSA-P';  // public by design, same as ns-count.js
+  function tap() {
+    fetch('https://ysmejdqyteqmjbtljwnh.supabase.co/rest/v1/rpc/ns_count', { method: 'POST', keepalive: true,
+      headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_slug: 'share', p_what: m[1] === 'nsshare' ? 'trip' : 'match', p_device: 'android' }) }).catch(function () {});
+  }
+  play.addEventListener('click', tap);
+  ios.addEventListener('click', tap);
+})();

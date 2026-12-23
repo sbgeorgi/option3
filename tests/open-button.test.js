@@ -58,7 +58,7 @@ test('m/index.html Play link carries the match code through the install', () => 
   const ref = new URL(run('m/index.html', '/m/ABCDEF0123', UA.android).play.href).searchParams.get('referrer');
   assert.equal(ref.match(/(?:^|[?&#\s])nsmatch=([0-9a-f]{10})(?=[&#]|$)/i)?.[1], 'abcdef0123'); // the app's own pattern (lib/matchSession.ts)
 });
-for (const [f, url, extraRef] of [['t/index.html', '/t/abcdefgh12', 'nsshare=abcdefgh12'], ['pt/t/index.html', '/t/abcdefgh12', 'nsshare=abcdefgh12'], ['es/t/index.html', '/t/abcdefgh12', 'nsshare=abcdefgh12'],
+for (const [f, url, extraRef] of [['t/index.html', '/t/abcdefgh12', 'nsshare=abcdefgh12&utm_source=nomadswipe&utm_medium=trip'], ['pt/t/index.html', '/t/abcdefgh12', 'nsshare=abcdefgh12&utm_source=nomadswipe&utm_medium=trip'], ['es/t/index.html', '/t/abcdefgh12', 'nsshare=abcdefgh12&utm_source=nomadswipe&utm_medium=trip'],
   ['m/index.html', '/m/ABCDEF0123', 'nsmatch=abcdef0123&utm_source=nomadswipe&utm_medium=match']]) {
   test(f + ' Play button keeps the trip or match and opens the Play app from in-app browsers', () => {
     const ref = 'referrer=' + encodeURIComponent(extraRef);
@@ -88,7 +88,7 @@ for (const [f, lead] of [['t/index.html', /join this trip and plan it together/]
     for (const q of ['?join=1', '?fbclid=x&join=1']) {
       const a = run(f, '/t/abcdefgh12' + q, UA.android);
       assert.ok(a.open.href.startsWith('intent://t/abcdefgh12?join=1#Intent;scheme=nomadswipe;'), a.open.href);
-      assert.equal(new URL(a.play.href).searchParams.get('referrer'), 'nsshare=abcdefgh12&join=1');
+      assert.equal(new URL(a.play.href).searchParams.get('referrer'), 'nsshare=abcdefgh12&join=1&utm_source=nomadswipe&utm_medium=trip');
       assert.equal(run(f, '/t/abcdefgh12' + q, UA.iphone).open.href, 'nomadswipe://t/abcdefgh12?join=1');
       assert.match(a.lead.textContent, lead);
     }
@@ -97,7 +97,7 @@ for (const [f, lead] of [['t/index.html', /join this trip and plan it together/]
     for (const q of ['', '?join=10', '?rejoin=1']) {
       const a = run(f, '/t/abcdefgh12' + q, UA.android);
       assert.ok(a.open.href.startsWith('intent://t/abcdefgh12#Intent;'), a.open.href);
-      assert.equal(new URL(a.play.href).searchParams.get('referrer'), 'nsshare=abcdefgh12');
+      assert.equal(new URL(a.play.href).searchParams.get('referrer'), 'nsshare=abcdefgh12&utm_source=nomadswipe&utm_medium=trip');
       assert.equal(run(f, '/t/abcdefgh12' + q, UA.iphone).open.href, 'nomadswipe://t/abcdefgh12');
       assert.equal(a.lead?.textContent, undefined); // the page's own lead stays
     }
