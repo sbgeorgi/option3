@@ -1,7 +1,7 @@
 // Shared by go.js, ios-waitlist.js and agent-log.js: first-party aggregate counts (no IP, no cookie, no identifier).
 // Kept outside netlify/edge-functions/ so Netlify does not deploy it as a function.
-export const RPC = "https://ysmejdqyteqmjbtljwnh.supabase.co/rest/v1/rpc/";
-export const KEY = "sb_publishable_UyBnWalImBRPccaDZ0i__A_V9RBSA-P"; // public by design, same constant as agent-log.js
+export const RPC = "https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/";
+export const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0aHh1aW5uYnVkbGR3a2x4bHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNzEzMDIsImV4cCI6MjA0ODc0NzMwMn0.N0cETuqoMl0GGiEKdwpb-R2zXxU1wLE5BVoa0zocMuU"; // public by design, same constant as agent-log.js
 export const HEADERS = { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" };
 
 export function device(ua) {

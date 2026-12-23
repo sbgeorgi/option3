@@ -1,5 +1,10 @@
 // POST /api/ios-waitlist: join or leave the iPhone launch list. The address goes only into the RPC body, never into a URL, a log or a count.
-import { RPC, HEADERS, device, optedOut, count, later } from "../lib/ns-count.js";
+import { device, optedOut, count, later } from "../lib/ns-count.js";
+
+// The waitlist rows stayed in their first project; only the counts moved (B36e8b1).
+const RPC = "https://ysmejdqyteqmjbtljwnh.supabase.co/rest/v1/rpc/";
+const KEY = "sb_publishable_UyBnWalImBRPccaDZ0i__A_V9RBSA-P"; // public by design
+const HEADERS = { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" };
 
 const HTTP = { ok: 200, left: 200, live: 200, invalid: 422, full: 429, error: 503 };
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}$/;
