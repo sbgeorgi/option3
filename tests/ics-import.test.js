@@ -47,7 +47,7 @@ test("addresses over several lines keep the name and the town", () => {
   assert.deepStrictEqual(splitLines("See Wall St. Lunch after\nVisit St. Mark's Square. Then coffee"), ["Wall St", "St Mark's Square"], "typed text still ends at a sentence");
   assert.deepStrictEqual(read("Museu Nacional do Azulejo\\nRua da Madre de Deus numero 4\\n1900-312 Lisboa\\nLisboa\\nPortugal"), ["Museu Nacional do Azulejo, 1900-312 Lisboa, Lisboa, Portugal"]);
 });
-test("run() looks places up in the linked city, and not after the box is edited", async () => {
+test("run() looks places up in the linked city, also after a line is added, and not once the list is replaced", async () => {
   const fs = require("fs"), path = require("path"), vm = require("vm"), els = {}, asked = [];
   let init;
   const el = () => ({ style: {}, value: "", appendChild() {}, children: [{}, {}, {}], firstChild: {}, insertAdjacentElement() {} });
@@ -61,6 +61,8 @@ test("run() looks places up in the linked city, and not after the box is edited"
   const settle = () => new Promise((r) => setTimeout(r, 150));
   init(); await settle();
   assert.ok(asked.some((u) => u.includes("Central Market, Phnom Penh")), asked.join("\n"));
+  asked.length = 0; els.text.value = "Central Market\nNational Museum"; await els.go.onclick(); await settle();
+  assert.ok(asked.some((u) => u.includes("National Museum, Phnom Penh")), asked.join("\n"));
   asked.length = 0; els.text.value = "Louvre"; await els.go.onclick(); await settle();
   assert.ok(asked.some((u) => u.includes("Louvre")) && !asked.some((u) => u.includes("Phnom")), asked.join("\n"));
 });
