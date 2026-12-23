@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import handler, { config } from "../edge-functions/go.js";
 
 // python -c "import sys; sys.path.insert(0,'tools'); import brandcheck; print(brandcheck.link('nomadswipe.com','x-y','early'))"
@@ -206,4 +207,40 @@ test("?d=<city slug> adds nsdest to the Play referrer; a bad slug is dropped", a
   const loc = (await run("/go/play/inline/x-y?d=new-york-city")).res.headers.get("location");
   assert.equal(new URL(loc).searchParams.get("referrer"), "utm_source=nomadswipe.com&utm_medium=inline&utm_campaign=x-y&nsdest=new-york-city");
   for (const d of ["a%26b", "-x", "x--y", "a".repeat(65), ""]) assert.equal((await run("/go/play/inline/x-y?d=" + d)).res.headers.get("location"), (await run("/go/play/inline/x-y")).res.headers.get("location"));
+});
+
+test("a computer keeps s and d on the way to /get; a bad d is dropped (B2902da)", async () => {
+  const loc = async (p) => (await run(p, { ua: MAC })).res.headers.get("location");
+  assert.equal(await loc("/go/app/top/x-y?d=lisbon"), "/get?s=x-y&d=lisbon");
+  assert.equal(await loc("/go/app?d=lisbon"), "/get?d=lisbon");
+  for (const d of ["a%26b", "-x", "a".repeat(65), ""]) assert.equal(await loc("/go/app/top/x-y?d=" + d), "/get?s=x-y");
+});
+
+test("get.html: s or d set draws the QR and the email and WhatsApp links for the same phone link (B2902da)", () => {
+  const html = readFileSync(new URL("../../get.html", import.meta.url), "utf8");
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((x) => x.includes("nsPhoneLink"));
+  const hrefs = [...html.matchAll(/data-handoff="(?:email|whatsapp)" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(hrefs.length, 2);
+  const render = (search) => {
+    let ready, data = "";
+    const img = { src: "static" }, links = hrefs.map((h) => ({ href: h, getAttribute: () => h, addEventListener() {} }));
+    const document = { addEventListener: (n, f) => { ready = f; }, querySelector: () => img, getElementById: () => ({ addEventListener() {} }),
+      querySelectorAll: (q) => (q.includes("data-handoff") ? links : []) };
+    const window = { NSGet: { s: "x", d: "computer", play: "" }, qrcode: true };
+    const qrcode = () => ({ addData: (x) => { data = x; }, make() {}, createDataURL: () => "data:qr" });
+    new Function("window", "document", "location", "qrcode", script)(window, document, { search }, qrcode);
+    ready();
+    return { img: img.src, data, links: links.map((a) => decodeURIComponent(a.href)) };
+  };
+  for (const [search, link] of [["?s=itinerary-to-map&d=lisbon", "https://nomadswipe.com/go/app/qr/itinerary-to-map?d=lisbon"],
+    ["?s=top", "https://nomadswipe.com/go/app/qr/top"], ["?d=new-york-city", "https://nomadswipe.com/go/app/qr/get?d=new-york-city"]]) {
+    const r = render(search);
+    assert.equal(r.data, link); assert.equal(r.img, "data:qr");
+    for (const h of r.links) assert.ok(h.endsWith(": " + link), h);
+  }
+  for (const search of ["", "?utm_source=a", "?s=%22%3E&d=a%26b"]) {
+    const r = render(search);
+    assert.equal(r.img, "static"); assert.equal(r.data, "");
+    for (const h of r.links) assert.ok(h.endsWith("/go/app/qr/get"), h);
+  }
 });

@@ -38,10 +38,10 @@ const url = new URL(request.url), d = url.searchParams.get("d") || "", dest = DE
     else if (kind === "app") {
       const dev = device(ua);
       if (dev === "ios") { loc = AS(place, slug); what = "as-" + place; }  // iPhone readers never get a Play link, even on a bad path
-      else if (!ok) loc = dev === "android" ? PLAY("go", "unknown") : "/get";  // Macintosh covers iPadOS Safari: /get checks maxTouchPoints and shows App Store, QR or Add to Dock
+      else if (!ok) loc = dev === "android" ? PLAY("go", "unknown") : `/get${dest ? "?d=" + dest : ""}`;  // Macintosh covers iPadOS Safari: /get checks maxTouchPoints and shows App Store, QR or Add to Dock
       else if (dev === "android") { loc = PLAY(place, slug, dest, ref); what = place; }
       else if (/CrOS/.test(ua)) { loc = PLAY("chromeos", slug, "", ref); what = place; }  // Chromebooks run Play apps (B68c345)
-      else { loc = `/get?s=${slug}`; what = "get-" + place; }
+      else { loc = `/get?s=${slug}${dest ? "&d=" + dest : ""}`; what = "get-" + place; }
     } else if (kind === "ios") {
       loc = AS(place, slug); what = "as-" + place;
       if (device(ua) === "android") { loc = ok ? PLAY(place, slug) : PLAY("go", "unknown"); what = ok ? place : null; }  // Android readers on an App Store link get Play (B09a022)
