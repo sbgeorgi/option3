@@ -15,7 +15,7 @@ function run(file, url, [userAgent, maxTouchPoints]) {
   const navigator = { userAgent, maxTouchPoints, language: 'en' };
   const never = { then() { return never; }, catch() { return never; } };
   const document = { getElementById: el, documentElement: el('root'), querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, createElement: () => el('new') };
-  vm.runInNewContext(src, { document, navigator, location: { pathname: url, search: '', href: 'https://nomadswipe.com' + url }, fetch: () => never, window: {}, encodeURIComponent, URLSearchParams });
+  vm.runInNewContext(src, { document, navigator, location: { pathname: url.split('?')[0], search: url.slice(url.split('?')[0].length), href: 'https://nomadswipe.com' + url }, fetch: () => never, window: {}, encodeURIComponent, URLSearchParams });
   return els;
 }
 for (const [file, url, target] of [['t/index.html', '/t/abcdefgh12', 't/abcdefgh12'], ['pt/t/index.html', '/t/abcdefgh12', 't/abcdefgh12'], ['es/t/index.html', '/t/abcdefgh12', 't/abcdefgh12'], ['m/index.html', '/m/ABCDEF0123', 'm/abcdef0123']]) {
@@ -71,6 +71,26 @@ for (const [f, url, extraRef] of [['t/index.html', '/t/abcdefgh12', 'nsshare=abc
     const e = run(f, '/t/x', UA.android);
     for (const id of ['open', 'note', 'share']) assert.equal(e[id].style.display, 'none');
     assert.ok(e.lead.textContent && !/waiting|estará|espera/.test(e.lead.textContent));
+  });
+}
+for (const [f, lead] of [['t/index.html', /join this trip and plan it together/], ['es/t/index.html', /Te unes a este viaje/], ['pt/t/index.html', /entra nesta viagem/]]) {
+  test(f + ' passes join=1 of a plan-together link to the app and through the install', () => {
+    for (const q of ['?join=1', '?fbclid=x&join=1']) {
+      const a = run(f, '/t/abcdefgh12' + q, UA.android);
+      assert.ok(a.open.href.startsWith('intent://t/abcdefgh12?join=1#Intent;scheme=nomadswipe;'), a.open.href);
+      assert.equal(new URL(a.play.href).searchParams.get('referrer'), 'nsshare=abcdefgh12&join=1');
+      assert.equal(run(f, '/t/abcdefgh12' + q, UA.iphone).open.href, 'nomadswipe://t/abcdefgh12?join=1');
+      assert.match(a.lead.textContent, lead);
+    }
+  });
+  test(f + ' without join=1 stays a copy link', () => {
+    for (const q of ['', '?join=10', '?rejoin=1']) {
+      const a = run(f, '/t/abcdefgh12' + q, UA.android);
+      assert.ok(a.open.href.startsWith('intent://t/abcdefgh12#Intent;'), a.open.href);
+      assert.equal(new URL(a.play.href).searchParams.get('referrer'), 'nsshare=abcdefgh12');
+      assert.equal(run(f, '/t/abcdefgh12' + q, UA.iphone).open.href, 'nomadswipe://t/abcdefgh12');
+      assert.equal(a.lead?.textContent, undefined); // the page's own lead stays
+    }
   });
 }
 test('a broken link keeps its store badges', () => {
