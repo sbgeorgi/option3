@@ -31,6 +31,7 @@ test("Windows and Linux readers of an App Store link get the QR page; its own ba
   for (const ua of [WIN, LINUX]) {
     assert.equal(await run("/go/ios/early/x", ua), "/get?s=x");
     assert.equal(await run("/go/ios/get/get", ua), AS + "get-get");
+    assert.equal(await run("/go/ios/early/get", ua), AS + "early-get"); // badges inside the pt and es get pages
     assert.equal(await run("/go/ios", ua), AS + "go-unknown");
   }
   assert.equal(await run("/go/ios/early/x", MAC), AS + "early-x");
