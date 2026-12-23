@@ -66,7 +66,7 @@ A sample Lisbon trip: 16 saved places on the map.
 
 - Its Google Play listing is for Android, and it lists no trip import from other apps.
 
-- The free plan is limited: 3 trips, 2 searched places saved to a trip and 2 custom pins a month, and a daily limit on saves.
+- The free plan is limited: 3 trips, 2 destination searches and 2 custom pins a month, and a daily limit on saves.
 
 ##### Pricing
 

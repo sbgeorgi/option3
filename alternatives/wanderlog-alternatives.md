@@ -72,7 +72,7 @@ A sample Lisbon trip: 16 saved places on the map.
 
 - Its Google Play listing is for Android, and it lists no trip import from other apps.
 
-- The free plan is limited: 3 trips, 2 searched places saved to a trip a month, 2 custom pins a month and a daily limit on saves.
+- The free plan is limited: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves.
 
 ##### Pricing
 
@@ -142,7 +142,7 @@ Every Wanderlog statement here is what its own pages said when I read them on 10
 
 | Trips | No cap stated; help center says free for as many trips as you want to plan | 3 trips |
 
-| Saving places | Unlimited road-trip stops for free; no other save limit stated | 2 searched places saved to a trip a month and a daily limit on saves |
+| Saving places | Unlimited road-trip stops for free; no other save limit stated | 2 destination searches a month and a daily limit on saves |
 
 | Custom pins | Not stated | 2 a month |
 
@@ -258,7 +258,7 @@ NomadSwipe keeps up to 20 saved trips available offline after you open them onli
 
 #### What are NomadSwipe's free limits?
 
-The free plan allows 3 trips, 2 searched places saved a month and 2 custom pins a month, with a daily limit on saves. Premium, Monthly or Lifetime, bought in the app, lifts the limits; its price is set in the store.
+The free plan allows 3 trips, 2 destination searches and 2 custom pins a month, with a daily limit on saves. Premium, Monthly or Lifetime, bought in the app, lifts the limits; its price is set in the store.
 
 #### FAQ
 

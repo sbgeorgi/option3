@@ -40,7 +40,7 @@ The list view, sorted by rating, distance or A to Z.
 
 - Limit: it does not build a day-by-day itinerary or generate one with AI. You plan each day yourself around the map.
 
-The base plan includes 3 trips, plus 2 searched places saved to a trip and 2 custom pins a month, with a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline after you open them online; offline copies expire.
+The base plan includes 3 trips, plus 2 destination searches and 2 custom pins a month, with a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline after you open them online; offline copies expire.
 
 #### Stippl
 

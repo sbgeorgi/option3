@@ -70,7 +70,7 @@ A sample Lisbon trip: 16 saved places on the map.
 
 ##### Pricing
 
-The free plan includes 3 trips, 2 searched places saved to a trip a month, 2 custom pins a month, and a daily limit on saves. Premium is optional and comes as Monthly or Lifetime. Google Play shows the current price before you pay.
+The free plan includes 3 trips, 2 destination searches a month, 2 custom pins a month, and a daily limit on saves. Premium is optional and comes as Monthly or Lifetime. Google Play shows the current price before you pay.
 
 For a worked example of the swipe method, see the [Lisbon in 2 days plan built from the sample trip](https://nomadswipe.com/alternatives/lisbon-2-day-itinerary.html), or print a [travel itinerary template](https://nomadswipe.com/itinerary-template.html).
 

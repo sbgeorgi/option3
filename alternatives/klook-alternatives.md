@@ -48,7 +48,7 @@ A place card with Skip and Save.
 
 - Limit: it does not sell tickets, tours, hotels or transport. Pair it with a booking app for anything that needs a voucher.
 
-The plan without Premium is limited: 3 trips, 2 searched places saved to a trip a month, 2 custom pins a month and a daily limit on saves. Premium comes as a Monthly or Lifetime plan and is optional. Up to 20 saved trips are available offline after you open them online. For a wider list of swipe-style apps see [swipe travel apps compared](https://nomadswipe.com/alternatives/swipe-travel-apps.html).
+The plan without Premium is limited: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium comes as a Monthly or Lifetime plan and is optional. Up to 20 saved trips are available offline after you open them online. For a wider list of swipe-style apps see [swipe travel apps compared](https://nomadswipe.com/alternatives/swipe-travel-apps.html).
 
 #### GetYourGuide
 

@@ -1202,7 +1202,7 @@ The list view, sorted by rating, distance or A to Z.
 
 - Limit: it does not import saves from Instagram, TikTok or other apps. Its listed features are swipe, save, map and go.
 
-The free plan includes 3 trips, 2 searched places saved to a trip a month, 2 custom pins a month and a daily limit on
+The free plan includes 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on
 
 ## 3 KDE Itinerary Alternatives Compared in 2026
 
@@ -1252,7 +1252,7 @@ The list view, sorted by rating, distance or A to Z.
 
 - Limit: its listed features do not include booking import, delay alerts or ticket storage, so it does not replace KDE Itinerary for trains and flights.
 
-The free plan includes 3 trips, 2 searched places saved to a trip a month, 2 custom pins a month and a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline after you open them online; offline copies expire.
+The free plan includes 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline after you open them online; offline copies expire.
 
 #### KDE Itinerary
 
@@ -1536,7 +1536,7 @@ The list view, sorted by rating, distance or A to Z.
 
 - Limit: it does not build a day-by-day itinerary or generate one with AI. You plan each day yourself around the map.
 
-The base plan includes 3 trips, plus 2 searched places saved to a trip and 2 custom pins a month, with a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline after you open them online; offline copies expire.
+The base plan includes 3 trips, plus 2 destination searches and 2 custom pins a month, with a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline after you open them online; offline copies expire.
 
 #### Stippl
 
@@ -1940,7 +1940,7 @@ A sample Lisbon trip on the map: 16 places, all picked by swiping.
 
 - Limit: it does not build an itinerary. You plan each day yourself around the map.
 
-The free plan includes 3 trips, 2 searched places saved to a trip a month, 2 custom pins a month and a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline after you open them online; offline copies expire.
+The free plan includes 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline after you open them online; offline copies expire.
 
 #### Swipe to Discover
 
@@ -3730,7 +3730,7 @@ OptionList limitsSharingNotesOfflineMap viewPlatforms
 
 [NomadSwipe](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html#nomadswipe)
 
-Different need: choosing places, not keeping a listFree plan: 3 trips, 2 searched places saved to a trip a month, 2 custom pins a month, a daily limit on saves; Premium removes the limitsNot a feature I describe hereNot a feature I describe hereUp to 20 saved trips are available offline after you open them online; offline copies expireTrip map plus a list that sorts by rating, distance or A to ZAndroid and iPhone
+Different need: choosing places, not keeping a listFree plan: 3 trips, 2 destination searches a month, 2 custom pins a month, a daily limit on saves; Premium removes the limitsNot a feature I describe hereNot a feature I describe hereUp to 20 saved trips are available offline after you open them online; offline copies expireTrip map plus a list that sorts by rating, distance or A to ZAndroid and iPhone
 
 [Mapstr](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html#mapstr)None stated on its homepagePrivate or public map; shared editing; follow other users' mapsComments and custom tagsNot mentioned on its homepageInteractive map with proximity alertsiPhone, Android and web
 
@@ -3784,7 +3784,7 @@ OptionGood forPlatforms and priceWhere it falls shortWhat I could verify
 
 WanderlogFull itineraries on a map: places color-coded by day or category, time and distance between stops, route optimization and real-time collaboration.Web, iOS and Android. A free app; Pro adds offline access, unlimited attachments and export to Google Maps. The sources list no Pro price.Built around a day-by-day itinerary. Offline access and the Google Maps export need Pro.[Wanderlog travel maps](https://wanderlog.com/travel-maps), [Wanderlog features and Pro](https://wanderlog.com/pricing), [MakeUseOf review](https://www.makeuseof.com/travel-planning-apps-live-maps-trip-itinerary/), read 20 November 2026.
 
-NomadSwipeDeciding before saving: you swipe through real places in any city, the cards show category, rating, distance and opening status where known, and the places you save go to a trip with a trip map and a list sortable by rating, distance or A to Z. Custom pins cover anything the cards miss.Android and iPhone. Free plan: 3 trips, 2 searched places saved to a trip a month, 2 custom pins a month and a daily limit on saves. Premium is $4.99 monthly or $49.99 lifetime.Android and iPhone, with the free-plan limits shown, and no day-by-day scheduler, so grouping days is still your job.From the Google Play listing, checked 2 and 3 November 2026. The listing was not re-checked on 20 November.
+NomadSwipeDeciding before saving: you swipe through real places in any city, the cards show category, rating, distance and opening status where known, and the places you save go to a trip with a trip map and a list sortable by rating, distance or A to Z. Custom pins cover anything the cards miss.Android and iPhone. Free plan: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium is $4.99 monthly or $49.99 lifetime.Android and iPhone, with the free-plan limits shown, and no day-by-day scheduler, so grouping days is still your job.From the Google Play listing, checked 2 and 3 November 2026. The listing was not re-checked on 20 November.
 
 Pin DropOne map for a whole trip: save places from links, screenshots and photos, tag them (eat, stay, maybe, must), and route up to four stops.iPhone, Android and web. Saving and organizing places is free for personal use, with unlimited pins and tags. Solo is $7.99 a month billed annually and unlocks unlimited multi-stop routing.Full offline maps are not available yet: pins dropped without a signal sync when you are back online.[Pin Drop for travel](https://pindrop.it/travel), [Pin
 
@@ -3838,7 +3838,7 @@ NomadSwipe is listed first because it is our app. It does not build an itinerary
 
 ToolOnline or appWhat the free tier gives youWhere the limit is
 
-[NomadSwipe](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html#nomadswipe)Android and iPhone apps3 trips, 2 searched places saved a month, 2 custom pins a monthA daily limit on saves; Premium (Monthly or Lifetime) lifts the limits
+[NomadSwipe](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html#nomadswipe)Android and iPhone apps3 trips, 2 destination searches a month, 2 custom pins a monthA daily limit on saves; Premium (Monthly or Lifetime) lifts the limits
 
 [Wanderlog](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html#wanderlog)Browser planner, plus iPhone
 
@@ -3868,7 +3868,7 @@ Two jobs get mixed up under "offline". A map download lets you see streets and n
 
 ToolWhat the official pages say works offlineCatchesCost, as stated
 
-NomadSwipe (Android and iPhone, ours)Up to 20 saved trips are available offline after you open them online.Offline copies expire, so open a trip online again to refresh it. The listing describes no offline map download, so use a map app for navigation.The plan without payment has 3 trips, 2 searched places saved to a trip a month and 2 custom pins a month. Premium is Monthly or Lifetime, bought in the app.
+NomadSwipe (Android and iPhone, ours)Up to 20 saved trips are available offline after you open them online.Offline copies expire, so open a trip online again to refresh it. The listing describes no offline map download, so use a map app for navigation.The plan without payment has 3 trips, 2 destination searches and 2 custom pins a month. Premium is Monthly or Lifetime, bought in the app.
 
 Google MapsDownload an area and use the app as normal. Navigation works if the entire route is inside the downloaded area.Transit, bicycling and walking directions are unavailable offline. Maps expire and must be updated. Some countries and regions cannot be downloaded. The saved-lists help page does not mention offline use.Not stated on the pages read. A Wanderlog blog post lists it as free.
 
@@ -4874,7 +4874,7 @@ Star ratings are the figures Google Play showed on 11 November 2026 for the U.S.
 
 NomadSwipe is our app. It is an app on Android and iPhone: pick a city and it deals real places one card at a time, swipe right or tap Save to keep one, and your saved places are pinned on a trip map. It does not download map regions, and its route builder hands directions to Google Maps and it does not navigate itself, so it is not a Maps.ME alternative for getting around with no signal.
 
-Its offline support is narrow: the Play listing says up to 20 saved trips are available offline after you open them online, and the copies expire until you open the trip online again. The plan without payment has 3 trips, 2 searched places saved to a trip a month and 2 custom pins a month, plus a daily limit on saves. Premium is optional, and Google Play shows the price before you pay.
+Its offline support is narrow: the Play listing says up to 20 saved trips are available offline after you open them online, and the copies expire until you open the trip online again. The plan without payment has 3 trips, 2 destination searches and 2 custom pins a month, plus a daily limit on saves. Premium is optional, and Google Play shows the price before you pay.
 
 A workable split: decide what to see in NomadSwipe, then download the city in Organic Maps or CoMaps before you fly. The offline tools in detail are in [offline trip planners for Android](https://nomadswipe.com/alternatives/offline-trip-planner-android.html) and [Google Maps as an offline trip planner](https://nomadswipe.com/alternatives/google-maps-offline-trip-planner.html). For road trips with stops, see [Roadtrippers alternatives](https://nomadswipe.com/alternatives/roadtrippers-alternatives.html). For the routing side, see [Organic Maps alternative routes](https://nomadswipe.com/alternatives/organic-maps-alternatives.html). For one more offline navigation app, see [Sygic or Google Maps](https://nomadswipe.com/alternatives/is-sygic-better-than-google-maps.html).
 
@@ -6190,7 +6190,7 @@ AppWhat it is for, in its own wordsPlatforms, per its store or help pagesHow you
 
 Swarm (the check-in app)"The original check-in and travel app"; location history, social map, travel journalAndroid; iPhone, Apple Watch, iMessageCheck in, or bookmark into custom listsApple shows Free; Play shows 4.2 from 420K reviews and 10M+ downloadsPlay, [Apple](https://apps.apple.com/app/id870161082)
 
-[NomadSwipe](https://nomadswipe.com/alternatives/apps-like-foursquare.html#nomadswipe)Swipe through real places in a city and pin the keepers on a trip mapAndroid (Google Play) and iPhone (App Store)Swipe right or tap Save; a shortlist per trip; custom pins; a list sorted by rating, distance or A to ZFree plan with limits: 3 trips, 2 searched places saved to a trip a month, 2 custom pins a month and a daily limit on saves; Premium is optional. Small, new appIts Google Play listing
+[NomadSwipe](https://nomadswipe.com/alternatives/apps-like-foursquare.html#nomadswipe)Swipe through real places in a city and pin the keepers on a trip mapAndroid (Google Play) and iPhone (App Store)Swipe right or tap Save; a shortlist per trip; custom pins; a list sorted by rating, distance or A to ZFree plan with limits: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves; Premium is optional. Small, new appIts Google Play listing
 
 [Yelp](https://nomadswipe.com/alternatives/apps-like-foursquare.html#yelp)Local businesses, reviews, food delivery and reservationsiOS and Android (lists in the U.S. and Canada); lists viewable on desktopMy Lists: built-in "Been Here" and "Want to Go", plus your own listsPlay shows "Contains ads", 4.6 from 660K reviews, 50M+ downloads[Yelp article](https://www.yelp.com/article/my-lists-save-rank-and-share-restaurants-businesses), Play
 
@@ -9812,7 +9812,7 @@ OptionWhat it does with costTypePrice and plan limits, as statedPlatforms and Pl
 
 [Tripomatic](https://nomadswipe.com/alternatives/trip-planner-with-cost.html#tripomatic)Add a cost to any stop, route or day; totals in your home currency; Premium AI assistant estimates each day’s cost, and you replace an estimate with the real price once you bookEstimate and trackerFree: 5 trip days a month, 25 places per trip, limited AI, ads. Premium $29.99 a year after a 7-day trialWeb, iOS, Android; Play listing 1M+ downloads, updated 28 Nov 2026
 
-[NomadSwipe](https://nomadswipe.com/alternatives/trip-planner-with-cost.html#nomadswipe) (different need)None: no prices, no budget, no booking. Picks and maps placesPlace picker3 trips, 2 searched places saved to a trip a month, 2 custom pins a month and a daily limit on saves without Premium; Premium is Monthly or LifetimeAndroid and iPhone today
+[NomadSwipe](https://nomadswipe.com/alternatives/trip-planner-with-cost.html#nomadswipe) (different need)None: no prices, no budget, no booking. Picks and maps placesPlace picker3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves without Premium; Premium is Monthly or LifetimeAndroid and iPhone today
 
 [Wanderlog](https://nomadswipe.com/alternatives/trip-planner-with-cost.html#wanderlog)Set a vacation budget, track expenses, split bills and record who paidBudget trackerFreemium $0; Pro from $39.99 a year. Pro extras listed: offline access, flight and car rental deals, unlimited attachments, export to Google Maps, route optimising, Gmail scanning, dark
 

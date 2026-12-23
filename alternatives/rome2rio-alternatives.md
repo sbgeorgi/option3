@@ -50,7 +50,7 @@ A sample Lisbon trip: 16 saved places on the map.
 
 - It is a small, new app with no track record next to any app above.
 
-- The plan without Premium is limited: 3 trips, 2 searched places saved to a trip a month, 2 custom pins a month and a daily limit on saves.
+- The plan without Premium is limited: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves.
 
 Free to download. Premium is optional, comes as Monthly or Lifetime, and removes those limits. Up to 20 saved trips are available offline after you open them online, per the Play listing. For how the swipe approach compares with other apps, see [swipe travel apps for places in a city](https://nomadswipe.com/alternatives/swipe-travel-apps.html).
 

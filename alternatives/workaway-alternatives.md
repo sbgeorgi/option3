@@ -56,7 +56,7 @@ A place card with Skip and Save.
 
 - Limit: it has no hosts, no listings, no membership and no messaging with hosts. Use one of the other sites for that.
 
-The plan without Premium is limited: 3 trips, 2 searched places saved to a trip a month, 2 custom pins a month and a daily limit on saves. Premium comes as a Monthly or Lifetime plan and is optional. For a wider list of swipe-style apps see [swipe travel apps compared](https://nomadswipe.com/alternatives/swipe-travel-apps.html).
+The plan without Premium is limited: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium comes as a Monthly or Lifetime plan and is optional. For a wider list of swipe-style apps see [swipe travel apps compared](https://nomadswipe.com/alternatives/swipe-travel-apps.html).
 
 #### WWOOF
 
