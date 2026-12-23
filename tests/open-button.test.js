@@ -32,6 +32,10 @@ for (const [file, url, target] of [['t/index.html', '/t/abcdefgh12', 't/abcdefgh
     }
   });
 }
+test('m/index.html Play link carries the match code through the install', () => {
+  const ref = new URL(run('m/index.html', '/m/ABCDEF0123', UA.android).play.href).searchParams.get('referrer');
+  assert.equal(ref.match(/(?:^|[?&#\s])nsmatch=([0-9a-f]{10})(?=[&#]|$)/i)?.[1], 'abcdef0123'); // the app's own pattern (lib/matchSession.ts)
+});
 for (const f of ['t/index.html', 'pt/t/index.html', 'es/t/index.html']) {
   test(f + ' Play button keeps the trip and opens the Play app from in-app browsers', () => {
     const ref = 'referrer=' + encodeURIComponent('nsshare=abcdefgh12');

@@ -93,6 +93,11 @@ html.ios #ios{order:-1}
     return;
   }
   var path = 'm/' + m[1].toLowerCase();
+  // The code goes through the install, so a new phone joins the match on first open (lib/matchSession.ts parseMatchReferrer).
+  var play = 'https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=' + encodeURIComponent('nsmatch=' + m[1].toLowerCase() + '&utm_source=nomadswipe&utm_medium=match');
+  var early = document.querySelector('.ns-ask__play');
+  $('play').href = play;
+  if (early) early.href = play;
   // Android: one link opens the app, or the Play link (with its referrer) when the app is missing.
   $('open').href = /Android/.test(ua)
     ? 'intent://' + path + '#Intent;scheme=nomadswipe;package=com.gchertkov.SwipeNomad;S.browser_fallback_url=' + encodeURIComponent($('play').href) + ';end'
