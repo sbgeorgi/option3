@@ -38,6 +38,10 @@ p.lead{font-size:17px}
 .pair a{display:block;border-radius:8px}
 .pair img{display:block;width:auto;height:56px}
 html.ios #ios{order:-1}
+#desk:not([hidden]){display:flex;align-items:center;gap:16px}
+#desk img{flex:none;background:#fff;border-radius:8px}
+/* one QR on this page: the trip link, not the generic /get one */
+.ns-desk,.ns-sideqr{display:none!important}
 .stops{display:flex;flex-direction:column;gap:8px}
 .stops[hidden]{display:none}
 .stops h2{font:700 12px var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--aqua)}
@@ -65,6 +69,7 @@ html.ios #ios{order:-1}
     <div class="meta" id="meta"></div>
     <div class="dests" id="dests"></div>
   </section>
+  <p class="note" id="desk" hidden><img width="132" height="132" alt="Código QR do link desta viagem"> Escaneie para abrir esta viagem no seu celular</p>
   <section class="stops" id="stops" hidden><h2>Os lugares, sem instalar o app</h2><ul id="stop-list"></ul></section>
   <p class="lead" id="lead">Instale o NomadSwipe e crie sua conta. A viagem estará em Viagens, com todos os lugares já salvos.</p>
 <!-- ns-cta:start -->
@@ -95,6 +100,8 @@ html.ios #ios{order:-1}
 <script src="/static/consent.js"></script>
 <script defer src="/static/share.js"></script>
 <script src="/static/ns/stop-maps.js"></script>
+<script src="/static/vendor/qrcode-generator-2.0.4.js"></script>
+<script src="/static/ns/share-qr.js"></script>
 <script>
 (function () {
   var SUPABASE_URL = 'https://xthxuinnbudldwklxlyr.supabase.co';
@@ -108,7 +115,7 @@ html.ios #ios{order:-1}
     $('title').textContent = 'Este link de viagem expirou';
     $('meta').textContent = 'Peça para compartilharem de novo ou comece a planejar sua própria viagem.';
     $('lead').textContent = 'Baixe o app e planeje sua própria viagem.';
-    ['open', 'note', 'share'].forEach(function (id) { $(id).style.display = 'none'; });  // no trip behind this link
+    ['open', 'note', 'share', 'desk'].forEach(function (id) { $(id).style.display = 'none'; });  // no trip behind this link
   }
   // A computer has no app to open (an iPad can report itself as a Mac, but has touch).
   if (!/Android|iPhone|iPad|iPod/.test(navigator.userAgent) && !(/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) $('open').style.display = 'none';

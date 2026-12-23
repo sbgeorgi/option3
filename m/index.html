@@ -57,7 +57,7 @@ html.ios #ios{order:-1}
     <a id="ios" href="https://apps.apple.com/app/id6825559595"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
   </div>
   <a class="btn btn-line" id="open" href="nomadswipe://">Already have the app? Open the match</a>
-  <p class="note" id="desk" hidden><img src="/static/ns/qr-get.svg" width="96" height="96" alt="QR code that opens nomadswipe.com/get on your phone"> On a computer? Scan to get the app on your phone, then open this link there.</p>
+  <p class="note" id="desk" hidden><img width="132" height="132" alt="QR code of this match link"> Scan to open this match on your phone</p>
 </main>
 <script>
 (function () {
@@ -66,12 +66,12 @@ html.ios #ios{order:-1}
   var $ = function (id) { return document.getElementById(id); };
   var ua = navigator.userAgent;
   if (/iPhone|iPad|iPod/.test(ua)) document.documentElement.classList.add('ios');
-  if (!/Android|iPhone|iPad|iPod|Mobile/.test(ua)) $('desk').hidden = false;
   // A computer has no app to open (an iPad can report itself as a Mac, but has touch).
   if (!/Android|iPhone|iPad|iPod/.test(ua) && !(/Mac/.test(ua) && navigator.maxTouchPoints > 1)) $('open').style.display = 'none';
   if (!m) {
     $('kicker').textContent = 'Link not found';
     $('lead').hidden = true;
+    $('desk').style.display = 'none';
     $('title').textContent = 'This match link is not valid';
     $('meta').textContent = 'Ask your friend to send it again, or start swiping a city on your own.';
     return;
@@ -86,6 +86,8 @@ html.ios #ios{order:-1}
     : 'nomadswipe://' + path;
 })();
 </script>
+<script src="/static/vendor/qrcode-generator-2.0.4.js"></script>
+<script src="/static/ns/share-qr.js"></script>
 
 </body>
 </html>

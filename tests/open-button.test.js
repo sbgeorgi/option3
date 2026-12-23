@@ -32,6 +32,18 @@ for (const [file, url, target] of [['t/index.html', '/t/abcdefgh12', 't/abcdefgh
     }
   });
 }
+test('share QR encodes the exact link, on computers only', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'static/ns/share-qr.js'), 'utf8');
+  const href = 'https://nomadswipe.com/t/abcdefgh12?hl=pt';
+  for (const [k, [userAgent, maxTouchPoints]] of Object.entries(UA)) {
+    let data; const img = {}, box = { hidden: true, querySelector: () => img };
+    const qrcode = () => ({ addData(d) { data = d; }, make() {}, createDataURL: () => 'data:qr' });
+    vm.runInNewContext(src, { document: { getElementById: () => box }, navigator: { userAgent, maxTouchPoints }, location: { href }, qrcode });
+    assert.equal(box.hidden, k !== 'desktop', k);
+    assert.equal(data, k === 'desktop' ? href : undefined, k);
+  }
+  for (const f of ['m', 't', 'pt/t', 'es/t']) assert.match(fs.readFileSync(path.join(__dirname, '..', f, 'index.html'), 'utf8'), /id="desk" hidden[\s\S]*qrcode-generator-2\.0\.4\.js[\s\S]*share-qr\.js/);
+});
 test('m/index.html Play link carries the match code through the install', () => {
   const ref = new URL(run('m/index.html', '/m/ABCDEF0123', UA.android).play.href).searchParams.get('referrer');
   assert.equal(ref.match(/(?:^|[?&#\s])nsmatch=([0-9a-f]{10})(?=[&#]|$)/i)?.[1], 'abcdef0123'); // the app's own pattern (lib/matchSession.ts)
