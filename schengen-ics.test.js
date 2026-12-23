@@ -4,6 +4,7 @@ const trips = [{ entry: "2027-01-01", exit: "2027-02-20" }, { entry: "2027-05-01
 const day = (iso) => Math.round(Date.parse(iso + "T00:00:00Z") / 86400000);
 assert.strictEqual(nextExit(trips, "2027-01-15"), day("2027-02-20"));
 assert.strictEqual(nextExit(trips, "2027-03-01"), day("2027-05-10"));
+assert.strictEqual(nextExit(trips, "2027-02-20"), day("2027-05-10")); // leaving today: the next trip counts
 assert.strictEqual(nextExit(trips, "2027-06-01"), null);
 const cal = ics(day("2027-02-20"), "2027-01-15", "20270115T000000Z");
 assert.strictEqual((cal.match(/BEGIN:VEVENT/g) || []).length, 3);

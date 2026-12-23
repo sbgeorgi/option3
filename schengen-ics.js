@@ -7,11 +7,11 @@
   function ymd(n) { return new Date(n * DAY).toISOString().slice(0, 10).replace(/-/g, ""); }
   function num(iso) { var t = Date.parse(iso + "T00:00:00Z"); return isNaN(t) ? null : Math.round(t / DAY); }
 
-  // The exit date to remind about: the earliest trip exit on or after that day, null when no trip ends that late.
+  // The exit date to remind about: the earliest trip exit after that day, null when no trip ends that late.
   function nextExit(trips, today) {
     var day = num(today), best = null;
     if (day === null) return null;
-    trips.forEach(function (t) { var x = num(t.exit); if (x !== null && x >= day && (best === null || x < best)) best = x; });
+    trips.forEach(function (t) { var x = num(t.exit); if (x !== null && x > day && (best === null || x < best)) best = x; });
     return best;
   }
 
