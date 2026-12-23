@@ -70,7 +70,7 @@ test("static page: no coverage wording, live region and consent padding are pres
 
 // Minimal DOM stub: enough for render(), click and focus in static/quiz.js. Runs the real script in a vm
 // context without `module`, so the DOM layer (not the exported pure functions) is what executes.
-function loadQuizDom(attrs = {}) {
+function loadQuizDom(attrs = {}, extra = {}) {
   const events = [];
   const doc = { activeElement: null, getElementById: (id) => (id === "quiz" ? root : null), createElement: (tag) => makeNode(tag), head: { appendChild() {} } };
   function makeNode(tag) {
@@ -89,8 +89,9 @@ function loadQuizDom(attrs = {}) {
   }
   const root = makeNode("div");
   Object.assign(root.attrs, attrs);
-  const sandbox = { document: doc, window: { gtag: (cmd, name) => { if (cmd === "event") events.push(name); } } };
+  const sandbox = { document: doc, window: { gtag: (cmd, name) => { if (cmd === "event") events.push(name); } }, ...extra };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../static/quiz.js"), "utf8"), sandbox);
+  loadQuizDom.last = doc;
   return { root, doc, events };
 }
 const inRoot = (n, root) => { for (let p = n; p; p = p.parentNode) if (p === root) return true; return false; };
@@ -153,5 +154,25 @@ test("share card: 1200x630 with the matched city, a quiz-share link and a Play l
     assert.equal(new URLSearchParams(ref).get("utm_source"), "quiz-share");
     assert.ok(shareText(key).includes(SHARE_URL) && shareText(key).includes(encoded));
     drawCard(canvas, key); // QR script not loaded yet: still draws
+  }
+});
+
+test("a failed share sheet saves the image instead; closing the sheet does not (Beee7d3)", async () => {
+  for (const [error, saved] of [["NotAllowedError", 1], ["AbortError", 0]]) {
+    let downloads = 0;
+    const { root, events } = loadQuizDom({}, {
+      navigator: { canShare: () => true, share: () => Promise.reject({ name: error }) },
+      File: function () {}, URL: { createObjectURL: () => "blob:x", revokeObjectURL() {} }, setTimeout: () => {},
+    });
+    for (let i = 0; i < 4; i++) answerFirst(root);
+    const doc = loadQuizDom.last;
+    const make = doc.createElement;
+    const ctx = { measureText: () => ({ width: 0 }), fillText() {}, fillRect() {} };
+    doc.createElement = (tag) => tag === "canvas" ? { getContext: () => ctx, toBlob: (f) => f({}) }
+      : tag === "a" ? { click: () => { downloads++; } } : make(tag);
+    root.children.find((c) => c.textContent === "Share this result").click();
+    await new Promise((r) => setImmediate(r));
+    assert.equal(downloads, saved, error);
+    assert.equal(events.filter((e) => e === "quiz_share").length, saved, error);
   }
 });

@@ -47,9 +47,12 @@ test('share QR encodes the exact link, on computers only', () => {
   }
   for (const f of ['m', 't', 'pt/t', 'es/t']) assert.match(fs.readFileSync(path.join(__dirname, '..', f, 'index.html'), 'utf8'), /id="desk" hidden[\s\S]*qrcode-generator-2\.0\.4\.js[\s\S]*share-qr\.js/);
 });
-test('m/index.html asks only iPhone friends to open the link again after installing', () => {
-  assert.match(run('m/index.html', '/m/ABCDEF0123', UA.android).lead.textContent, /sign up, and your match opens/);
-  assert.equal((run('m/index.html', '/m/ABCDEF0123', UA.iphone).lead || {}).textContent, undefined);
+// No released app reads nsmatch yet (app commit 25087340), so no page may promise that the match opens by itself.
+test('/m/ asks every friend to open the link again after installing', () => {
+  for (const [f, again] of [['m/index.html', 'open this link again'], ['pt/m/index.html', 'abra este link de novo'], ['es/m/index.html', 'vuelve a abrir este enlace']]) {
+    assert.ok(fs.readFileSync(path.join(__dirname, '..', f), 'utf8').match(/id="lead">([^<]*)</)[1].includes(again), f);
+    assert.equal((run(f, '/m/ABCDEF0123', UA.android).lead || {}).textContent, undefined, f);
+  }
 });
 test('m/index.html Play link carries the match code through the install', () => {
   const ref = new URL(run('m/index.html', '/m/ABCDEF0123', UA.android).play.href).searchParams.get('referrer');
@@ -110,7 +113,7 @@ test('iPhone in Facebook, Messenger or Instagram gets the Open in Safari note on
       assert.equal(run(f, url, ua).inapp.hidden, true, f + ua[0]);
   }
 });
-test('/m/* has the hl= and Language= rules of /t/*, plain rule last; pt and es pages keep the Play referrer', () => {
+test('/m/* has the hl= and Language= rules of /t/*, plain rule last; pt and es pages build the same Play referrer', () => {
   const rules = fs.readFileSync(path.join(__dirname, '..', '_redirects'), 'utf8').split(/\r?\n/).filter(l => /^\/[tm]\/\*/.test(l)).map(l => l.split(/\s+/).join(' '));
   const of = p => rules.filter(l => l.startsWith('/' + p + '/*') && !l.includes('join=')).map(l => l.replaceAll('/' + p + '/', '/x/'));
   assert.deepEqual(of('m'), of('t'));
@@ -118,6 +121,5 @@ test('/m/* has the hl= and Language= rules of /t/*, plain rule last; pt and es p
   const play = f => run(f, '/m/ABCDEF0123', UA.android).play.href;
   for (const l of ['pt', 'es']) {
     assert.equal(play(l + '/m/index.html'), play('m/index.html'));
-    assert.notEqual(run(l + '/m/index.html', '/m/ABCDEF0123', UA.android).lead.textContent, run('m/index.html', '/m/ABCDEF0123', UA.android).lead.textContent);
   }
 });

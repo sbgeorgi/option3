@@ -142,16 +142,18 @@
       canvas.toBlob(function (blob) {
         if (!blob) return;
         var file = new File([blob], "my-city-" + key + ".png", { type: "image/png" }), text = shareText(key);
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], title: "Which city fits you?", text: text }).then(function () { track("quiz_share", { city: key, method: "sheet" }); }).catch(function () {});
-          return;
+        function save() {
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+          track("quiz_share", { city: key, method: "download" });
+          btn.textContent = "Image saved";
+          if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { btn.textContent = "Image saved, link copied"; }).catch(function () {});
         }
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-        track("quiz_share", { city: key, method: "download" });
-        btn.textContent = "Image saved";
-        if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { btn.textContent = "Image saved, link copied"; }).catch(function () {});
+        if (!(navigator.canShare && navigator.canShare({ files: [file] }))) return save();
+        navigator.share({ files: [file], title: "Which city fits you?", text: text })
+          .then(function () { track("quiz_share", { city: key, method: "sheet" }); })
+          .catch(function (e) { if (!e || e.name !== "AbortError") save(); }); // AbortError: the reader closed the sheet
       }, "image/png");
     });
   }
