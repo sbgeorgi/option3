@@ -79,4 +79,28 @@ test("the script starts on the embed page, which has no #ics", () => {
   init();
   assert.strictEqual(typeof els.kml.onclick, "function"); assert.strictEqual(typeof els.csv.onclick, "function");
 });
+test("every placed stop gets Google Maps and Apple Maps links, in the list and the pin popup, device order, names as text", async () => {
+  const fs = require("fs"), path = require("path"), vm = require("vm"), root = path.join(__dirname, "..");
+  for (const [userAgent, order] of [["Mozilla/5.0 (Linux; Android 14)", ["Google Maps", "Apple Maps"]], ["Mozilla/5.0 (iPhone)", ["Apple Maps", "Google Maps"]]]) {
+    const els = {}, popups = [], name = "<img src=x onerror=alert> Market";
+    let init;
+    const el = () => { const e = { style: {}, value: "", kids: [], appendChild(c) { e.kids.push(c); }, insertAdjacentElement() {} }; return e; };
+    const layer = { addTo: () => layer, clearLayers() {}, bindPopup: (x) => { popups.push(x); return layer; }, getBounds: () => ({ pad: () => ({}) }) }, map = { setView: () => map, invalidateSize() {}, fitBounds() {}, removeLayer() {} };
+    const ctx = { document: { addEventListener: (n, f) => { if (n === "DOMContentLoaded") init = f; }, createElement: el, getElementById: (id) => /^(deck-cards|file|ics)$/.test(id) ? null : (els[id] = els[id] || el()) },
+      navigator: { userAgent }, location: { hash: "#text=" + encodeURIComponent(name) }, URLSearchParams, AbortSignal, setTimeout: (f) => setTimeout(f, 0),
+      fetch: async () => ({ ok: true, status: 200, json: async () => ({ features: [{ geometry: { coordinates: [104.9, 11.5] }, properties: { name: "Market" } }], results: [{ name: "Market", latitude: 11.5, longitude: 104.9 }], places: [] }) }),
+      L: { map: () => map, tileLayer: () => layer, layerGroup: () => layer, featureGroup: () => layer, marker: () => layer } };
+    ctx.window = ctx;
+    for (const f of ["static/ns/stop-maps.js", "static/itinerary-map.js"]) vm.runInNewContext(fs.readFileSync(path.join(root, f), "utf8"), ctx);
+    init(); await new Promise((r) => setTimeout(r, 150));
+    const row = els.results.kids[0].kids.find((k) => k.className === "maps"), pin = popups[0].kids;
+    for (const box of [row, pin[1]]) {
+      assert.deepStrictEqual(box.kids.map((a) => a.textContent), order);
+      for (const a of box.kids) assert.ok(a.href.includes("11.5,104.9"), a.href);
+    }
+    assert.ok(pin[0].textContent.startsWith("<img"), pin[0].textContent);
+  }
+  for (const page of ["itinerary-to-map.html", "embed/itinerary-to-map.html"])
+    assert.match(fs.readFileSync(path.join(root, page), "utf8"), /stop-maps\.js" defer>[\s\S]*itinerary-map\.js/);
+});
 test("empty", () => assert.deepStrictEqual(parseIcs(""), { stops: [], startWd: null }));

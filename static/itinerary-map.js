@@ -312,6 +312,30 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
 
+  // Google Maps and Apple Maps links for a placed stop, the device's own first (static/ns/stop-maps.js).
+  // Built with DOM methods: stop names are user input.
+  function mapLinks(p) {
+    var box = document.createElement("span"), m = window.nsStopMaps;
+    box.className = "maps";
+    if (!m) return box;
+    var at = { lat: p.lat, lng: p.lon }, links = [["Google Maps", m.googleUrl(at)], ["Apple Maps", m.appleUrl(at)]];
+    if (m.appleFirst(navigator.userAgent)) links.reverse();
+    links.forEach(function (l) {
+      if (!l[1]) return;
+      var a = document.createElement("a");
+      a.href = l[1]; a.textContent = l[0]; a.target = "_blank"; a.rel = "noopener";
+      box.appendChild(a);
+    });
+    return box;
+  }
+
+  function popup(p) {
+    var box = document.createElement("div"), name = document.createElement("span");
+    name.textContent = p.name;
+    box.appendChild(name); box.appendChild(mapLinks(p));
+    return box;
+  }
+
   function draw() {
     if (!window.L) return;
     if (!map) {
@@ -320,7 +344,7 @@
       layer = L.featureGroup().addTo(map);
     }
     layer.clearLayers();
-    found.forEach(function (p) { L.marker([p.lat, p.lon], { title: p.name, alt: p.name }).bindPopup(xml(p.name)).addTo(layer); });
+    found.forEach(function (p) { L.marker([p.lat, p.lon], { title: p.name, alt: p.name }).bindPopup(popup(p)).addTo(layer); });
     if (found.length) map.fitBounds(layer.getBounds().pad(0.2), { maxZoom: 12 });
     else map.setView([20, 0], 2);
     map.invalidateSize();
@@ -356,6 +380,7 @@
           found.push({ name: lines[i], lat: hit.latitude, lon: hit.longitude, note: note });
           li.textContent = lines[i] + " → " + hit.name + (where ? ", " + where : "") + (approx ? " (approximate)" : "");
         } else li.textContent = lines[i] + " → not found";
+        if (hit) li.appendChild(mapLinks(found[found.length - 1]));
         var deckHit = snap && matchPlace(lines[i], snap.places, cities), chk = deckHit && checkStop(stops[i], deckHit);
         hits.push(deckHit);
         if (chk) {
@@ -390,6 +415,7 @@
     found.forEach(function (p) {
       var li = document.createElement("li");
       li.textContent = p.name + " → " + p.lat.toFixed(5) + ", " + p.lon.toFixed(5);
+      li.appendChild(mapLinks(p));
       list.appendChild(li);
     });
     $("status").textContent = found.length + " pins from " + from + " placed with their own coordinates.";
