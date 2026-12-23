@@ -33,6 +33,16 @@ for (const [file, url, target] of [['t/index.html', '/t/abcdefgh12', 't/abcdefgh
   });
 }
 for (const f of ['t/index.html', 'pt/t/index.html', 'es/t/index.html']) {
+  test(f + ' Play button keeps the trip and opens the Play app from in-app browsers', () => {
+    const ref = 'referrer=' + encodeURIComponent('nsshare=abcdefgh12');
+    const plain = run(f, '/t/abcdefgh12', UA.android).play.href;
+    assert.equal(plain, 'https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&' + ref);
+    for (const extra of ['; wv) Chrome/130', ' Instagram 300.0', ' [FBAN/Orca-Android;FBAV/400]']) {
+      const h = run(f, '/t/abcdefgh12', [UA.android[0] + extra, 5]).play.href;
+      assert.ok(h.startsWith('intent://details?id=com.gchertkov.SwipeNomad&' + ref + '#Intent;scheme=market;package=com.android.vending;'), h);
+    }
+    assert.ok(run(f, '/t/abcdefgh12', [UA.iphone[0] + ' Instagram 300.0', 5]).play.href.startsWith('https://'));
+  });
   test(f + ' without a trip promises none', () => {
     const e = run(f, '/t/x', UA.android);
     for (const id of ['open', 'note', 'share']) assert.equal(e[id].style.display, 'none');

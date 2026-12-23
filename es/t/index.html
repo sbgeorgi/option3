@@ -102,11 +102,14 @@ html.ios #ios{order:-1}
   if (!/Android|iPhone|iPad|iPod/.test(navigator.userAgent) && !(/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) $('open').style.display = 'none';
   if (!token) return notFound();
   // Play hands the referrer to the app on first launch, so the trip survives the install.
-  $('play').href += '&referrer=' + encodeURIComponent('nsshare=' + token);
+  var play = 'https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=' + encodeURIComponent('nsshare=' + token);
+  // Android in-app browsers open https Play links as a web page; intent:// opens the Play app (same rule as netlify/edge-functions/go.js, B1c1d2b).
+  $('play').href = /Android/.test(navigator.userAgent) && /; wv\)|FBAN|FBAV|Instagram|GSA\/|Line\//.test(navigator.userAgent)
+    ? 'intent://details?' + play.split('?')[1] + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(play) + ';end' : play;
   var path = 't/' + token;
   // Android: one link opens the app, or the Play link (with its referrer) when the app is missing.
   $('open').href = /Android/.test(navigator.userAgent)
-    ? 'intent://' + path + '#Intent;scheme=nomadswipe;package=com.gchertkov.SwipeNomad;S.browser_fallback_url=' + encodeURIComponent($('play').href) + ';end'
+    ? 'intent://' + path + '#Intent;scheme=nomadswipe;package=com.gchertkov.SwipeNomad;S.browser_fallback_url=' + encodeURIComponent(play) + ';end'
     : 'nomadswipe://' + path;
   fetch(SUPABASE_URL + '/rest/v1/rpc/get_trip_share_preview', {
     method: 'POST',
