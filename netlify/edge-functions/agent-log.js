@@ -1,6 +1,6 @@
 // Logs AI-agent fetches/referrals to Supabase (aggregates only, no IPs stored). Never alters or delays the response.
-const RPC = "https://ysmejdqyteqmjbtljwnh.supabase.co/rest/v1/rpc/ns_agent_hit";
-const KEY = "sb_publishable_UyBnWalImBRPccaDZ0i__A_V9RBSA-P"; // public by design
+const RPC = "https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/ns_agent_hit";
+const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0aHh1aW5uYnVkbGR3a2x4bHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNzEzMDIsImV4cCI6MjA0ODc0NzMwMn0.N0cETuqoMl0GGiEKdwpb-R2zXxU1wLE5BVoa0zocMuU"; // public by design
 import { device, isHuman, optedOut, prefetched, count, later } from "../lib/ns-count.js";
 const BOTS = ["ChatGPT-User", "OAI-SearchBot", "GPTBot", "PerplexityBot", "Perplexity-User", "Claude-User", "Claude-SearchBot", "ClaudeBot", "DuckAssistBot", "MistralAI-User", "meta-externalagent", "Amazonbot", "Google-CloudVertexBot", "Bytespider", "CCBot"];
 const REFS = ["chatgpt.com", "chat.openai.com", "perplexity.ai", "claude.ai", "gemini.google.com", "copilot.microsoft.com"];

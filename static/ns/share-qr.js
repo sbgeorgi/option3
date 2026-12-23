@@ -22,9 +22,9 @@
   if (!m || !/Android/.test(navigator.userAgent)) return;
   ios.href = play.href;  // no App Store on Android, and /go/ios would send it to Play without the referrer
   if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
-  var key = 'sb_publishable_UyBnWalImBRPccaDZ0i__A_V9RBSA-P';  // public by design, same as ns-count.js
+  var key = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0aHh1aW5uYnVkbGR3a2x4bHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNzEzMDIsImV4cCI6MjA0ODc0NzMwMn0.N0cETuqoMl0GGiEKdwpb-R2zXxU1wLE5BVoa0zocMuU';  // public by design, same as ns-count.js
   function tap() {
-    fetch('https://ysmejdqyteqmjbtljwnh.supabase.co/rest/v1/rpc/ns_count', { method: 'POST', keepalive: true,
+    fetch('https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/ns_count', { method: 'POST', keepalive: true,
       headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_slug: 'share', p_what: m[1] === 'nsshare' ? 'trip' : 'match', p_device: 'android' }) }).catch(function () {});
   }
