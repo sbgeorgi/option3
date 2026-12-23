@@ -74,7 +74,7 @@ footer a:focus-visible{outline-color:var(--paper)}
 <script>
 (function(){
   var q=(location.search.match(/[?&]s=([^&#]*)/)||[])[1]||"",ua=navigator.userAgent||"",
-      s=/^[a-z0-9-]{1,40}$/.test(q)?q:"direct",
+      s=/^[a-z0-9-]{1,80}$/.test(q)?q:"direct",
       f=(location.search.match(/[?&]as=(android|ios|computer)(?:&|#|$)/)||[])[1],
       d=f||(/Android|CrOS/.test(ua)?"android":/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":"computer");
   window.NSGet={s:s,d:d,play:"https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=get&utm_campaign="+s+"&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3D"+s};
@@ -155,7 +155,7 @@ footer a:focus-visible{outline-color:var(--paper)}
   /* nsPhone:start */
   function nsPhoneLink(search){
     var s=(search.match(/[?&]s=([^&#]*)/)||[])[1]||"",d=(search.match(/[?&]d=([^&#]*)/)||[])[1]||"";
-    s=/^[a-z0-9-]{1,40}$/.test(s)?s:"";
+    s=/^[a-z0-9-]{1,80}$/.test(s)?s:"";
     d=d.length<=64&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d)?d:"";
     return s||d?"https://nomadswipe.com/go/app/qr/"+(s||"get")+(d?"?d="+d:""):"";
   }

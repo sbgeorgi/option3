@@ -35,6 +35,8 @@ for (const [file, url, kind, token] of [
   ['es/t/index.html', '/t/SECRETtoken1', 'trip', 'nsshare=SECRETtoken1&utm_source=nomadswipe&utm_medium=trip'],
   ['pt/t/index.html', '/t/SECRETtoken1', 'trip', 'nsshare=SECRETtoken1&utm_source=nomadswipe&utm_medium=trip'],
   ['m/index.html', '/m/abcdef0123', 'match', 'nsmatch=abcdef0123&utm_source=nomadswipe&utm_medium=match'],
+  ['es/m/index.html', '/m/abcdef0123', 'match', 'nsmatch=abcdef0123&utm_source=nomadswipe&utm_medium=match'],
+  ['pt/m/index.html', '/m/abcdef0123', 'match', 'nsmatch=abcdef0123&utm_source=nomadswipe&utm_medium=match'],
 ]) {
   test(file + ' store taps are counted and keep the token', () => {
     assert.equal(run(file, url, IPHONE).ios, `/go/ios/${kind}/share`);

@@ -39,6 +39,8 @@ for (const file of ['es/get.html', 'pt/get.html', 'de/get.html', 'fr/get.html', 
     const link = 'https://nomadswipe.com/go/app/qr/blog?d=lisbon';
     const pc = run(file, '?s=blog&d=lisbon', PC);
     assert.equal(pc.imgs[0].src, 'qr:' + link);
+    const long = 'places-travel-vs-atlas-obscura-for-travel-planning'; // over 40 characters, a real page
+    assert.equal(run(file, '?s=' + long, PC).imgs[0].src, 'qr:https://nomadswipe.com/go/app/qr/' + long);
     assert.ok(pc.mails.length);
     for (const a of pc.mails) assert.ok(a.href.includes(encodeURIComponent(link)), a.href);
     const plain = run(file, '', PC);
