@@ -18,7 +18,7 @@ function run(file, url, [userAgent, maxTouchPoints]) {
   vm.runInNewContext(src, { document, navigator, location: { pathname: url.split('?')[0], search: url.slice(url.split('?')[0].length), href: 'https://nomadswipe.com' + url }, fetch: () => never, window: {}, encodeURIComponent, URLSearchParams });
   return els;
 }
-for (const [file, url, target] of [['t/index.html', '/t/abcdefgh12', 't/abcdefgh12'], ['pt/t/index.html', '/t/abcdefgh12', 't/abcdefgh12'], ['es/t/index.html', '/t/abcdefgh12', 't/abcdefgh12'], ['m/index.html', '/m/ABCDEF0123', 'm/abcdef0123']]) {
+for (const [file, url, target] of [['t/index.html', '/t/abcdefgh12', 't/abcdefgh12'], ['pt/t/index.html', '/t/abcdefgh12', 't/abcdefgh12'], ['es/t/index.html', '/t/abcdefgh12', 't/abcdefgh12'], ['m/index.html', '/m/ABCDEF0123', 'm/abcdef0123'], ['pt/m/index.html', '/m/ABCDEF0123', 'm/abcdef0123'], ['es/m/index.html', '/m/ABCDEF0123', 'm/abcdef0123']]) {
   test(file, () => {
     assert.equal(run(file, url, UA.desktop).open.style.display, 'none');
     const a = run(file, url, UA.android);
@@ -108,5 +108,16 @@ test('iPhone in Facebook, Messenger or Instagram gets the Open in Safari note on
       assert.equal(run(f, url, [UA.iphone[0] + app, 5]).inapp.hidden, false, f + app);
     for (const ua of [UA.iphone, UA.desktop, [UA.android[0] + ' Instagram 300.0', 5]])
       assert.equal(run(f, url, ua).inapp.hidden, true, f + ua[0]);
+  }
+});
+test('/m/* has the hl= and Language= rules of /t/*, plain rule last; pt and es pages keep the Play referrer', () => {
+  const rules = fs.readFileSync(path.join(__dirname, '..', '_redirects'), 'utf8').split(/\r?\n/).filter(l => /^\/[tm]\/\*/.test(l)).map(l => l.split(/\s+/).join(' '));
+  const of = p => rules.filter(l => l.startsWith('/' + p + '/*') && !l.includes('join=')).map(l => l.replaceAll('/' + p + '/', '/x/'));
+  assert.deepEqual(of('m'), of('t'));
+  assert.equal(of('m').at(-1), '/x/* /x/index.html 200');
+  const play = f => run(f, '/m/ABCDEF0123', UA.android).play.href;
+  for (const l of ['pt', 'es']) {
+    assert.equal(play(l + '/m/index.html'), play('m/index.html'));
+    assert.notEqual(run(l + '/m/index.html', '/m/ABCDEF0123', UA.android).lead.textContent, run('m/index.html', '/m/ABCDEF0123', UA.android).lead.textContent);
   }
 });

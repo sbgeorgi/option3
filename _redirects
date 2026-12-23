@@ -34,6 +34,14 @@
 /t/*  /es/t/index.html  200  Language=es
 /t/*  /t/index.html  200
 # swipe-match receiver (Bf731fe): /m/<code> serves m/index.html; the app opens the same link
+# Ba3b5bf: same language rules as /t/* (?hl= wins over the browser language); the plain /m/* rule stays last
+/m/*  hl=pt  /pt/m/index.html  200
+/m/*  hl=es  /es/m/index.html  200
+/m/*  hl=en  /m/index.html  200
+/m/*  hl=pt  utm_source=:s  utm_medium=:m  utm_campaign=:c  /pt/m/index.html  200
+/m/*  hl=es  utm_source=:s  utm_medium=:m  utm_campaign=:c  /es/m/index.html  200
+/m/*  /pt/m/index.html  200  Language=pt
+/m/*  /es/m/index.html  200  Language=es
 /m/*  /m/index.html  200
 /tourist-tax  /tourist-tax.html  301!
 # web trips diary (Expo web export, app brain/diary-a2hs): rewrite keeps the URL so the router sees /travel-diary
