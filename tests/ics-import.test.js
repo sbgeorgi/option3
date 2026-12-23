@@ -41,6 +41,10 @@ test("GEO coordinates are found again under the name the page reads from the box
 test("addresses over several lines keep the name and the town", () => {
   const read = (l) => splitLines(icsText(parseIcs(ev({ SUMMARY: "Lunch", LOCATION: l })).stops).text);
   assert.deepStrictEqual(read("Time Out Market\\nAv. 24 de Julho 49\\n1200-479 Lisboa\\nPortugal"), ["Time Out Market, Av 24 de Julho 49, 1200-479 Lisboa, Portugal"]);
+  assert.deepStrictEqual(read("Museum Hotel (Old Town)\\, 5 Main St\\, Austin"), ["Museum Hotel, 5 Main St, Austin"]);
+  assert.deepStrictEqual(read("Pl. de Catalunya\\, Barcelona"), ["Pl de Catalunya, Barcelona"]);
+  assert.deepStrictEqual(read("C. de Alcalá 42\\, Madrid"), ["C de Alcalá 42, Madrid"]);
+  assert.deepStrictEqual(splitLines("See Wall St. Lunch after\nVisit St. Mark's Square. Then coffee"), ["Wall St", "St Mark's Square"], "typed text still ends at a sentence");
   assert.deepStrictEqual(read("Museu Nacional do Azulejo\\nRua da Madre de Deus numero 4\\n1900-312 Lisboa\\nLisboa\\nPortugal"), ["Museu Nacional do Azulejo, 1900-312 Lisboa, Lisboa, Portugal"]);
 });
 test("the script starts on the embed page, which has no #ics", () => {

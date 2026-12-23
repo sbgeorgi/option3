@@ -43,7 +43,7 @@
         .trim();
       s = s.replace(LEAD, "").replace(LEAD, "").replace(/^the\s+/i, "");
       s = s.replace(/^([^|]+?)\s*\|[^|]*\|\s*(.+)$/, "$1, $2"); // "Place | category | area" (the prompt-pack format) -> "Place, area"; the area gives the city fallback
-      s = s.replace(/\b(St|Ste|Mt|Ft|Dr|Av)\.\s+(?=\S)/g, "$1 "); // "St. Peter's Basilica" is one name, not a sentence end
+      s = s.replace(/(^|,\s*)(St|Ste|Mt|Ft|Dr|Av)\.\s+(?=\S)/g, "$1$2 "); // "St. Peter's Basilica" is one name, not a sentence end
       s = s.split(/\s[-–—]\s|:|\(|\.\s/)[0].replace(/[\s,;]+$/, "").trim();
       if (s.length < 2 || s.length > 80 || !/[A-Za-zÀ-￿]/.test(s)) return;
       var key = s.toLowerCase();
@@ -200,7 +200,7 @@
       if (/^END:VEVENT/i.test(l)) { if (cur) evs.push(cur); cur = null; return; }
       var i = l.indexOf(":"); if (!cur || i < 1) return;
       var k = l.slice(0, i).split(";")[0].toUpperCase();
-      if (/^(SUMMARY|LOCATION|GEO|DTSTART)$/.test(k)) cur[k] = l.slice(i + 1).replace(/(?:\\n\s*)+/gi, ", ").replace(/\\([,;\\])/g, "$1").replace(/^[\s,]+|[\s,]+$/g, "");
+      if (/^(SUMMARY|LOCATION|GEO|DTSTART)$/.test(k)) cur[k] = l.slice(i + 1, i + 400).replace(/(?:\\n\s*)+/gi, ", ").replace(/\\([,;\\])/g, "$1").replace(/^[\s,]+|[\s,]+$/g, "");
     });
     var stops = [];
     evs.forEach(function (e) {
@@ -221,7 +221,10 @@
     var day = 0, out = [], preset = {};
     stops.forEach(function (s) {
       var name = s.line.replace(/^\s*(?:check[- ]?(?:in|out)|pick[- ]?up|drop[- ]?off|dinner|lunch|breakfast|brunch|drinks|tour|visit|hotel|stay|restaurant|reservation|booking|activity)\s*(?::|\s[-–—]\s)\s*/i, "");
-      var parts = name.split(/,\s*/); // the line reader skips lines over 80 characters: drop the street, keep the name and the town
+      // Each part of an address is cleaned alone, or a bracket or "Pl. " in the first part would cut off the town.
+      var parts = name.replace(/(^|[\s,(])([A-ZÀ-Þ][a-zß-ÿ]{0,3})\.\s+(?=\S)/g, "$1$2 ").replace(/\([^)]*\)/g, " ").split(/\s*,\s*/)
+        .map(function (p, i) { return i ? p.split(/\s[-–—]\s|:|\(|\.\s/)[0].trim() : splitLines("- " + p)[0]; }).filter(Boolean);
+      // The line reader skips lines over 80 characters: drop the street, keep the name and the town.
       while (parts.length > 2 && parts.join(", ").length > 80) parts.splice(1, 1);
       name = splitLines("- " + parts.join(", "))[0]; if (!name) return;
       if (s.day !== day) { day = s.day; out.push("Day " + day); }
@@ -232,7 +235,17 @@
   }
 
   // #text=<encoded places> prefills the box (the "Send places" browser add-on); a hash never reaches the server.
-  function textFromHash(h) { return new URLSearchParams(String(h).replace(/^#/, "")).get("text") || ""; }
+  // &city=<town> (the map_places MCP tool) goes on every name that lacks it; without it each name is looked up worldwide.
+  function textFromHash(h) {
+    var q = new URLSearchParams(String(h).replace(/^#/, "")), text = q.get("text") || "", city = (q.get("city") || "").trim();
+    if (!city) return text;
+    var plain = function (s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }, town = plain(city.split(",")[0]);
+    city = city.replace(/\.\s+/g, " ");
+    return splitLines(text).map(function (n) {
+      var p = plain(n), has = p.split(",").map(plain).indexOf(town) > -1 || p.slice(-town.length - 1) === " " + town;
+      return "- " + (has || n.length + city.length > 78 ? n : n + ", " + city);
+    }).join("\n");
+  }
 
   var api = { parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
     queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, photonUrl: photonUrl, fromPhoton: fromPhoton, deckSummary: deckSummary, MAX_LINES: MAX_LINES };
