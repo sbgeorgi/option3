@@ -8,14 +8,24 @@
   function appleUrl(s) { var c = coords(s); return c && 'https://maps.apple.com/?q=' + c; }
   function googleUrl(s) { var c = coords(s); return c && 'https://www.google.com/maps/search/?api=1&query=' + c; }
   function appleFirst(ua) { return /iPhone|iPad|iPod|Macintosh|Mac OS X/.test(ua || ''); }
-  // stops: [{name, lat, lng}]. Builds DOM with textContent only (names are never parsed as HTML).
-  function render(el, stops, ua) {
-    var n = 0;
+  // stops: [{name, lat, lng}]; places (optional): [{name, photo, category}] adds a photo and, on English pages, the type.
+  // Builds DOM with textContent only (names are never parsed as HTML).
+  function render(el, stops, ua, places) {
+    var n = 0, info = {}, en = /^en/.test((document.documentElement || {}).lang || 'en');
+    (places || []).forEach(function (p) { if (p && p.name && !info['$' + p.name]) info['$' + p.name] = p; });
     (stops || []).forEach(function (s) {
       var a = appleUrl(s), g = googleUrl(s);
       if (!a || !s.name) return;
       var li = document.createElement('li'), nm = document.createElement('span');
-      nm.textContent = String(s.name);
+      var p = info['$' + s.name] || {}, kind = en && typeof p.category === 'string' ? p.category.replace(/_/g, ' ') : '';
+      if (/^https:\/\//.test(p.photo || '')) {
+        var img = document.createElement('img');
+        img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+        img.onerror = function () { this.remove(); };
+        img.src = p.photo;
+        li.appendChild(img);
+      }
+      nm.textContent = String(s.name) + (kind ? ' · ' + kind : '');
       li.appendChild(nm);
       (appleFirst(ua) ? [['Apple Maps', a], ['Google Maps', g]] : [['Google Maps', g], ['Apple Maps', a]]).forEach(function (l) {
         var link = document.createElement('a');

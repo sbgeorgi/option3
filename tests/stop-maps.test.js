@@ -7,6 +7,12 @@ assert.strictEqual(m.appleUrl({ lat: '', lng: 1 }), null);
 assert.strictEqual(m.googleUrl({ lat: 91, lng: 0 }), null);
 assert(m.appleFirst('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0)') && m.appleFirst('Macintosh') && !m.appleFirst('Android 14'));
 function fake() { const mk = () => ({ children: [], appendChild(c) { this.children.push(c); } }); global.document = { createElement: mk }; return mk(); }
+{ const ul = fake(); ul.parentNode = {};                      // photo and type from places; only https photos
+  const at = (name) => ({ name, lat: 1, lng: 2 });
+  assert.strictEqual(m.render(ul, [at('A'), at('B')], '', [{ name: 'A', photo: 'https://x/a.jpg', category: 'art_museum' }, { name: 'B', photo: 'javascript:1' }]), 2);
+  assert.strictEqual(ul.children[0].children[0].src, 'https://x/a.jpg');
+  assert.strictEqual(ul.children[0].children[1].textContent, 'A · art museum');
+  assert.strictEqual(ul.children[1].children[0].textContent, 'B'); }
 for (const [ua, first] of [['iPhone', 'Apple Maps'], ['Android', 'Google Maps']]) {
   const ul = fake(); ul.parentNode = {};
   assert.strictEqual(m.render(ul, [s, { name: 'x' }], ua), 1);

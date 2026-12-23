@@ -44,6 +44,7 @@ html.ios #ios{order:-1}
 .stops li span{flex:1 1 100%}
 .stops a{color:var(--aqua);font-weight:700;text-decoration:none;min-height:24px}
 .stops a:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.stops img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:rgba(241,243,240,.08)}
 .skeleton{height:30px;border-radius:8px;background:rgba(241,243,240,.08)}
 </style>
   <meta name="apple-itunes-app" content="app-id=6825559595">
@@ -58,7 +59,7 @@ html.ios #ios{order:-1}
     <div class="meta" id="meta"></div>
     <div class="dests" id="dests"></div>
   </section>
-  <section class="stops" id="stops" hidden><h2>Open the stops in a map, no app needed</h2><ul id="stop-list"></ul></section>
+  <section class="stops" id="stops" hidden><h2>The places, no app needed</h2><ul id="stop-list"></ul></section>
   <p class="lead" id="lead">Install NomadSwipe and sign up. The trip is waiting in your Trips, with every place already saved.</p>
   <div class="pair">
     <a id="play" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
@@ -109,7 +110,7 @@ html.ios #ios{order:-1}
     var n = p.place_count || 0;
     $('meta').textContent = (p.sender_username ? 'From ' + p.sender_username + ' · ' : '') + n + (n === 1 ? ' saved place' : ' saved places');
     // get_trip_share_preview returns stops as [{name, lat, lng}] (migration 20261219140000); without the field the section stays hidden.
-    window.nsStopMaps.render($('stop-list'), p.stops, navigator.userAgent);
+    window.nsStopMaps.render($('stop-list'), p.stops, navigator.userAgent, p.places);
     (p.destination_names || []).forEach(function (d) {
       var s = document.createElement('span'); s.textContent = d; $('dests').appendChild(s);
     });
