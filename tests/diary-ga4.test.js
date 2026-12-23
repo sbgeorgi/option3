@@ -10,4 +10,10 @@ assert.strictEqual(clean(b + '#access_token=a&refresh_token=r&type=magiclink'), 
 assert.strictEqual(clean(b + '?code=abc&utm_source=x'), b + '?utm_source=x');
 assert.strictEqual(clean(b + '?refresh_token=r&access_token=a'), b);
 assert.strictEqual(clean(b + '#day-2'), b + '#day-2');
+// B774c70: the trip token and match code in the path never reach GA.
+const o = 'https://nomadswipe.com';
+assert.strictEqual(clean(o + '/t/abcdefgh12?utm_source=x&join=s3cret'), o + '/t/?utm_source=x');
+assert.strictEqual(clean(o + '/pt/t/abcdefgh12/'), o + '/pt/t/');
+assert.strictEqual(clean(o + '/m/abcdef0123'), o + '/m/');
+assert.strictEqual(clean(o + '/trip-card/lisbon'), o + '/trip-card/lisbon');
 console.log('diary-ga4 ok');

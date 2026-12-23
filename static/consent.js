@@ -11,11 +11,13 @@
   function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
   // GA must never see sign-in tokens or one-time codes (web diary redirects): B14c294.
-  var SECRET = /^(access_token|refresh_token|provider_token|provider_refresh_token|id_token|token|token_hash|code)$/;
+  var SECRET = /^(access_token|refresh_token|provider_token|provider_refresh_token|id_token|token|token_hash|code|join)$/;
   function cleanUrl(u) {
     try {
       var x = new URL(u), dirty = false;
       Array.from(x.searchParams.keys()).forEach(function (k) { if (SECRET.test(k)) { x.searchParams.delete(k); dirty = true; } });
+      var path = x.pathname.replace(/^((?:\/(?:pt|es))?\/[tm]\/)[^\/]+\/?/, '$1'); // private trip token, match code
+      if (path !== x.pathname) { x.pathname = path; dirty = true; }
       if (/(^#|&)(access_token|refresh_token|provider_token|id_token|code)=/.test(x.hash)) { x.hash = ''; dirty = true; }
       return dirty ? x.href : u;
     } catch (e) { return u.split(/[?#]/)[0]; }

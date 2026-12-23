@@ -36,11 +36,14 @@ test('share QR encodes the exact link, on computers only', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'static/ns/share-qr.js'), 'utf8');
   const href = 'https://nomadswipe.com/t/abcdefgh12?hl=pt';
   for (const [k, [userAgent, maxTouchPoints]] of Object.entries(UA)) {
-    let data; const img = {}, box = { hidden: true, querySelector: () => img };
+    let data; const img = { setAttribute(k) { img[k] = true; } }, box = { hidden: true, style: {}, querySelector: () => img };
+    const badges = [{ style: {} }, { style: {} }];
     const qrcode = () => ({ addData(d) { data = d; }, make() {}, createDataURL: () => 'data:qr' });
-    vm.runInNewContext(src, { document: { getElementById: () => box }, navigator: { userAgent, maxTouchPoints }, location: { href }, qrcode });
+    vm.runInNewContext(src, { document: { getElementById: () => box, querySelectorAll: () => badges }, navigator: { userAgent, maxTouchPoints }, location: { href }, qrcode });
     assert.equal(box.hidden, k !== 'desktop', k);
     assert.equal(data, k === 'desktop' ? href : undefined, k);
+    assert.equal(!!img['data-link-qr'], k === 'desktop', k);
+    assert.deepEqual(badges.map(b => b.style.display), Array(2).fill(k === 'desktop' ? 'none' : undefined), k);
   }
   for (const f of ['m', 't', 'pt/t', 'es/t']) assert.match(fs.readFileSync(path.join(__dirname, '..', f, 'index.html'), 'utf8'), /id="desk" hidden[\s\S]*qrcode-generator-2\.0\.4\.js[\s\S]*share-qr\.js/);
 });
@@ -59,9 +62,16 @@ for (const f of ['t/index.html', 'pt/t/index.html', 'es/t/index.html']) {
     }
     assert.ok(run(f, '/t/abcdefgh12', [UA.iphone[0] + ' Instagram 300.0', 5]).play.href.startsWith('https://'));
   });
+  test(f + ' brings the store badges back when the trip is gone', () => {
+    assert.match(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), /function notFound\(\) \{[\s\S]{0,800}'\.pair, \.ns-ask__get'\), function \(el\) \{ el\.style\.display = ''/);
+  });
   test(f + ' without a trip promises none', () => {
     const e = run(f, '/t/x', UA.android);
     for (const id of ['open', 'note', 'share']) assert.equal(e[id].style.display, 'none');
     assert.ok(e.lead.textContent && !/waiting|estará|espera/.test(e.lead.textContent));
   });
 }
+test('a broken link keeps its store badges', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'static/ns/share-qr.js'), 'utf8');
+  vm.runInNewContext(src, { document: { getElementById: () => ({ style: { display: 'none' } }) }, navigator: { userAgent: UA.desktop[0], maxTouchPoints: 0 } });
+});

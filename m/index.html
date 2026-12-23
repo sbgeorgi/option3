@@ -31,6 +31,7 @@ p.lead{font-size:17px}
 .btn:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
 .note{font-size:14px;color:var(--muted)}
 #desk:not([hidden]){display:flex;align-items:center;gap:16px}
+#desk a{color:var(--paper)}
 #desk img{flex:none;background:#fff;padding:6px;border-radius:8px}
 .pair{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .pair a{display:block;border-radius:8px}
@@ -58,7 +59,7 @@ html.ios #ios{order:-1}
   </div>
   <a class="btn btn-line" id="open" href="nomadswipe://">Already have the app? Open the match</a>
   <p class="note" id="update">App opened but no match? Update NomadSwipe, then tap this link again.</p>
-  <p class="note" id="desk" hidden><img width="132" height="132" alt="QR code of this match link"> Scan to open this match on your phone</p>
+  <p class="note" id="desk" hidden><img width="132" height="132" alt="QR code of this match link"> <span>Scan to open this match on your phone<br><a href="/get" referrerpolicy="origin">Or get NomadSwipe here</a></span></p>
 </main>
 <script>
 (function () {
@@ -88,8 +89,8 @@ html.ios #ios{order:-1}
     : 'nomadswipe://' + path;
 })();
 </script>
-<script src="/static/vendor/qrcode-generator-2.0.4.js"></script>
-<script src="/static/ns/share-qr.js"></script>
+<script defer src="/static/vendor/qrcode-generator-2.0.4.js"></script>
+<script defer src="/static/ns/share-qr.js"></script>
 
 </body>
 </html>

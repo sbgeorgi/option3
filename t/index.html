@@ -38,6 +38,7 @@ p.lead{font-size:17px}
 .pair img{display:block;width:auto;height:56px}
 html.ios #ios{order:-1}
 #desk:not([hidden]){display:flex;align-items:center;gap:16px}
+#desk a{color:var(--paper)}
 #desk img{flex:none;background:#fff;border-radius:8px}
 /* one QR on this page: the trip link, not the generic /get one */
 .ns-desk,.ns-sideqr{display:none!important}
@@ -65,7 +66,7 @@ html.ios #ios{order:-1}
     <div class="meta" id="meta"></div>
     <div class="dests" id="dests"></div>
   </section>
-  <p class="note" id="desk" hidden><img width="132" height="132" alt="QR code of this trip link"> Scan to open this trip on your phone</p>
+  <p class="note" id="desk" hidden><img width="132" height="132" alt="QR code of this trip link"> <span>Scan to open this trip on your phone<br><a href="/get" referrerpolicy="origin">Or get NomadSwipe here</a></span></p>
   <section class="stops" id="stops" hidden><h2>The places, no app needed</h2><ul id="stop-list"></ul></section>
   <p class="lead" id="lead">Install NomadSwipe and sign up. The trip is waiting in your Trips, with every place already saved.</p>
   <div class="pair">
@@ -79,8 +80,8 @@ html.ios #ios{order:-1}
 <script src="/static/consent.js"></script>
 <script defer src="/static/share.js"></script>
 <script src="/static/ns/stop-maps.js"></script>
-<script src="/static/vendor/qrcode-generator-2.0.4.js"></script>
-<script src="/static/ns/share-qr.js"></script>
+<script defer src="/static/vendor/qrcode-generator-2.0.4.js"></script>
+<script defer src="/static/ns/share-qr.js"></script>
 <script>
 (function () {
   var SUPABASE_URL = 'https://xthxuinnbudldwklxlyr.supabase.co';
@@ -95,6 +96,7 @@ html.ios #ios{order:-1}
     $('meta').textContent = 'Ask your friend to share it again, or start planning your own trip.';
     $('lead').textContent = 'Get the app and plan your own trip.';
     ['open', 'note', 'share', 'desk'].forEach(function (id) { $(id).style.display = 'none'; });  // no trip behind this link
+    [].forEach.call(document.querySelectorAll('.pair, .ns-ask__get'), function (el) { el.style.display = ''; });  // the QR replaced them; bring them back
   }
   // A computer has no app to open (an iPad can report itself as a Mac, but has touch).
   if (!/Android|iPhone|iPad|iPod/.test(navigator.userAgent) && !(/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) $('open').style.display = 'none';
