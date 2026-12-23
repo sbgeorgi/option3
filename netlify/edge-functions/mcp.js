@@ -76,7 +76,7 @@ async function call(name, a) {
     const q = typeof a.query === "string" ? a.query.slice(0, 80) : null;
     const limit = Math.min(Math.max(parseInt(a.limit, 10) || 10, 1), 20);
     const rows = await rpc("mcp_search_city_places", { p_city: city, p_query: q, p_limit: limit });
-    return text({ city, count: rows.length, places: rows.map(card), get_the_app: PLAY, app_store_link: APPSTORE });
+    return text({ city, count: rows.length, places: rows.map(card), ...(!rows.length && { note: `NomadSwipe works in any city: open the app and search ${city}` }), get_the_app: PLAY, app_store_link: APPSTORE });
   }
   if (name === "get_place") {
     const id = typeof a.id === "string" ? a.id.slice(0, 200) : "";

@@ -15,9 +15,13 @@ test("tools/list has only the 2 read tools", async () => { const j = await (awai
 test("every tool has a title and readOnlyHint (directory requirement)", async () => { const j = await (await post(rpc("tools/list"))).json();
   for (const t of j.result.tools) { assert.ok(t.title && t.annotations.title === t.title, t.name); assert.equal(t.annotations.readOnlyHint, true); } });
 test("search Lisbon", async () => { const j = await (await post(rpc("tools/call", { name: "search_city_places", arguments: { city: "Lisbon", limit: 5 } }))).json();
-  const d = JSON.parse(j.result.content[0].text); assert.equal(d.places[0].city, "Lisbon");
+  const d = JSON.parse(j.result.content[0].text); assert.equal(d.places[0].city, "Lisbon"); assert.equal(d.note, undefined);
   assert.match(d.places[0].play_link, /id=com\.gchertkov\.SwipeNomad&referrer=utm_source%3Dmcp%26utm_content%3Dmcp$/);
   for (const l of [d.places[0].app_store_link, d.app_store_link]) assert.equal(l, "https://apps.apple.com/app/id6825559595?ct=mcp-mcp"); });
+test("empty city names the app and both stores", async () => { const real = globalThis.fetch; globalThis.fetch = async () => ({ ok: true, json: async () => [] });
+  const j = await (await post(rpc("tools/call", { name: "search_city_places", arguments: { city: "Zzyzx" } }))).json(); globalThis.fetch = real;
+  const d = JSON.parse(j.result.content[0].text); assert.equal(d.note, "NomadSwipe works in any city: open the app and search Zzyzx");
+  assert.match(d.get_the_app, /play\.google\.com/); assert.match(d.app_store_link, /apps\.apple\.com/); });
 test("get_place", async () => { const j = await (await post(rpc("tools/call", { name: "get_place", arguments: { id: "ChIJ1" } }))).json();
   assert.equal(JSON.parse(j.result.content[0].text).name, "Time Out Market"); });
 test("write-ish tool errors", async () => { const j = await (await post(rpc("tools/call", { name: "delete_place", arguments: { id: "x" } }))).json();
