@@ -33,6 +33,14 @@
   for = "/discover.html"
   [headers.values]
     X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/swiper"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/swiper.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
 
 # embeddable widget: framing allowed from any site. Netlify merges every matching [[headers]] rule, so "/*" above still
 # sends X-Frame-Options SAMEORIGIN here; browsers ignore X-Frame-Options when CSP frame-ancestors is present (CSP wins).

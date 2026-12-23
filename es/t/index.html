@@ -39,13 +39,15 @@ p.lead{font-size:17px}
 .pair img{display:block;width:auto;height:56px}
 html.ios #ios{order:-1}
 .stops{display:flex;flex-direction:column;gap:8px}
+.stops[hidden]{display:none}
 .stops h2{font:700 12px var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--aqua)}
 .stops ul{list-style:none;display:flex;flex-direction:column;gap:8px}
 .stops li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;border-top:1px solid rgba(241,243,240,.12);padding-top:8px}
 .stops li span{flex:1 1 100%}
 .stops a{color:var(--aqua);font-weight:700;text-decoration:none;min-height:24px}
 .stops a:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
-.stops img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:rgba(241,243,240,.08)}
+.stops li:has(img){position:relative;min-height:80px;padding-left:84px;align-content:flex-start}
+.stops img{position:absolute;left:0;top:8px;width:72px;height:72px;object-fit:cover;border-radius:10px;background:rgba(241,243,240,.08)}
 .skeleton{height:30px;border-radius:8px;background:rgba(241,243,240,.08)}
 </style>
 
