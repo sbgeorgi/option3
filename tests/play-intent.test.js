@@ -31,15 +31,38 @@ for (const file of ["index.html", "pt/index.html", "trip-card/index.html"]) {
   });
 }
 
+// The redirect sits in the head, before anything that fetches fonts (B7f180c).
+const headScripts = (html) => {
+  const m = /<script>\s*(\(function\(\)\{\s*var q=[\s\S]*?)<\/script>\s*<script src="\/static\/consent\.js"><\/script>\s*<script>(if\(NSGet\.go\)[^<]*)<\/script>/.exec(html);
+  assert.ok(m && m.index < html.indexOf("fonts.css") && !/<link rel="preload"[^>]*as="font"/.test(html));
+  return m[1] + m[2];
+};
+function getPage(file, ua, search) {
+  let to; const fonts = [], el = { setAttribute() {} }, { window } = click(ua, "");
+  const box = { navigator: { userAgent: ua, maxTouchPoints: 0 }, location: { search, replace: (u) => { to = u; } },
+    document: { documentElement: el, createElement: () => ({}), head: { appendChild: (l) => fonts.push(l.href) } } };
+  box.window = box; box.nsPlayHref = window.nsPlayHref;
+  vm.runInNewContext(headScripts(read(file)), box);
+  return { to, fonts, play: box.NSGet.play };
+}
+
 test("/get sends in-app Android to the intent link and Chrome to the https link", () => {
-  const html = read("get.html"), src = /<script>\s*(\(function\(\)\{\s*var q=[\s\S]*?)<\/script>/.exec(html)[1];
-  assert.ok(html.indexOf('src="/static/consent.js"') < html.indexOf(src));
   for (const ua of [FB, CHROME]) {
-    let to; const { window } = click(ua, "");
-    const el = { hidden: false, setAttribute() {} };
-    const box = { navigator: { userAgent: ua, maxTouchPoints: 5 }, location: { search: "?s=hero", replace: (u) => { to = u; } }, document: { documentElement: el, getElementById: () => el } };
-    box.window = box; box.nsPlayHref = window.nsPlayHref;
-    vm.runInNewContext(src, box);
-    assert.equal(to, ua === FB ? intent(box.NSGet.play) : box.NSGet.play);
+    const r = getPage("get.html", ua, "?s=hero");
+    assert.equal(r.to, ua === FB ? intent(r.play) : r.play);
+    assert.deepEqual(r.fonts, []);
+  }
+});
+
+test("every /get page leaves for Play in the head on Android, and stays for ?as= and other devices", () => {
+  for (const f of ["get.html", ...["es", "pt", "de", "it", "fr", "id"].map((l) => l + "/get.html")]) {
+    const r = getPage(f, CHROME, "?s=hero");
+    assert.equal(r.to, r.play, f);
+    const fonts = f === "get.html" ? 2 : 0;
+    for (const [ua, q] of [[CHROME, "?as=ios"], [CHROME, "?as=android"], [IPHONE_FB, ""]]) {
+      const s = getPage(f, ua, q);
+      assert.equal(s.to, undefined, f + q);
+      assert.equal(s.fonts.length, fonts, f + q);
+    }
   }
 });
