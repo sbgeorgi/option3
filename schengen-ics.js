@@ -7,20 +7,25 @@
   function ymd(n) { return new Date(n * DAY).toISOString().slice(0, 10).replace(/-/g, ""); }
   function num(iso) { var t = Date.parse(iso + "T00:00:00Z"); return isNaN(t) ? null : Math.round(t / DAY); }
 
-  // The exit date to remind about: the earliest trip exit on or after asOf, null when no trip ends that late.
-  function nextExit(trips, asOf) {
-    var day = num(asOf), best = null;
+  // The exit date to remind about: the earliest trip exit on or after that day, null when no trip ends that late.
+  function nextExit(trips, today) {
+    var day = num(today), best = null;
     if (day === null) return null;
     trips.forEach(function (t) { var x = num(t.exit); if (x !== null && x >= day && (best === null || x < best)) best = x; });
     return best;
   }
 
-  // One all-day VEVENT per reminder still in the future (relative to asOf), each with a morning alarm.
-  function ics(exitDay, asOf, stamp) {
-    var day = num(asOf), lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NomadSwipe//Schengen reminders//EN", "CALSCALE:GREGORIAN"];
-    [30, 7, 1].forEach(function (before) {
+  // Which reminders are still ahead on `today`; "Check as of" can be a past or future date, so it does not decide this.
+  function ahead(exitDay, today) { return [30, 7, 1].filter(function (before) { return exitDay - before >= num(today); }); }
+
+  // RFC 5545: lines over 75 octets continue on the next line after a space. All text here is ASCII.
+  function fold(line) { return line.replace(/(.{74})(?=.)/g, "$1\r\n "); }
+
+  // One all-day VEVENT per reminder still ahead, each with a morning alarm.
+  function ics(exitDay, today, stamp) {
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NomadSwipe//Schengen reminders//EN", "CALSCALE:GREGORIAN"];
+    ahead(exitDay, today).forEach(function (before) {
       var at = exitDay - before;
-      if (day !== null && at < day) return;
       lines.push("BEGIN:VEVENT", "UID:schengen-" + ymd(exitDay) + "-" + before + "@nomadswipe.com", "DTSTAMP:" + stamp,
         "DTSTART;VALUE=DATE:" + ymd(at), "DTEND;VALUE=DATE:" + ymd(at + 1),
         "SUMMARY:Schengen: " + before + " day" + (before === 1 ? "" : "s") + " until your planned exit (" + ymd(exitDay) + ")",
@@ -29,22 +34,25 @@
         "TRIGGER;RELATED=START:PT9H", "END:VALARM", "END:VEVENT");
     });
     lines.push("END:VCALENDAR");
-    return lines.join("\r\n") + "\r\n";
+    return lines.map(fold).join("\r\n") + "\r\n";
   }
 
-  var api = { nextExit: nextExit, ics: ics };
+  var api = { nextExit: nextExit, ahead: ahead, ics: ics };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
 
   document.addEventListener("schengen:result", function (e) {
-    var out = document.getElementById("result"), exit = nextExit(e.detail.trips, e.detail.asOf);
-    if (!out || exit === null || exit - 1 < num(e.detail.asOf)) return;
+    // A plan over the limit gets no reminders: they would point at an exit date that is already too late.
+    if (e.detail.result.violation) return;
+    var now = new Date(), today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    var out = document.getElementById("result"), exit = nextExit(e.detail.trips, today), left = exit === null ? [] : ahead(exit, today);
+    if (!out || !left.length) return;
     var b = document.createElement("button");
     b.type = "button";
-    b.textContent = "Add exit reminders to my calendar (30, 7 and 1 day before)";
+    b.textContent = "Add exit reminders to my calendar (" + left.join(", ").replace(/, (?=\d+$)/, " and ") + " day" + (left.length === 1 ? "" : "s") + " before)";
     b.onclick = function () {
       var stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-      var url = URL.createObjectURL(new Blob([ics(exit, e.detail.asOf, stamp)], { type: "text/calendar" }));
+      var url = URL.createObjectURL(new Blob([ics(exit, today, stamp)], { type: "text/calendar" }));
       var a = Object.assign(document.createElement("a"), { href: url, download: "schengen-reminders.ics" });
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
