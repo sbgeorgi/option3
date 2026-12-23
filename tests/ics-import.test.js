@@ -1,5 +1,5 @@
 // Bf42a2b: parseIcs in static/itinerary-map.js. Run: node --test tests/ics-import.test.js
-const test = require("node:test"), assert = require("assert"), { parseIcs } = require("../static/itinerary-map.js");
+const test = require("node:test"), assert = require("assert"), { parseIcs, icsText, splitLines } = require("../static/itinerary-map.js");
 const ics = [
   "BEGIN:VCALENDAR", "BEGIN:VEVENT", "SUMMARY:Sagrada Fam\\, Barcelona", "DTSTART;VALUE=DATE:20270314", "LOCATION:Carrer de Mallorca 401",
   "GEO:41.4036;2.1744", "END:VEVENT",
@@ -19,5 +19,32 @@ test("parseIcs", () => {
 test("folded lines unfold", () => {
   const r = parseIcs("BEGIN:VEVENT\r\nSUMMARY:Park Gue\r\n ll\r\nDTSTART:20270101\r\nEND:VEVENT");
   assert.strictEqual(r.stops[0].line, "Park Guell");
+});
+const ev = (o) => "BEGIN:VEVENT\r\n" + Object.entries({ DTSTART: "20270312", ...o }).map(([k, v]) => k + ":" + v).join("\r\n") + "\r\nEND:VEVENT\r\n";
+test("Australian postcodes in LOCATION are not flight numbers", () => {
+  for (const l of ["45 King William St, Adelaide SA 5000", "1 Hay St, Perth WA 6000"])
+    assert.strictEqual(parseIcs(ev({ SUMMARY: "Lunch", LOCATION: l })).stops.length, 1, l);
+  assert.strictEqual(parseIcs(ev({ SUMMARY: "QF 12", LOCATION: "Sydney" })).stops.length, 0);
+  assert.strictEqual(parseIcs(ev({ SUMMARY: "SYD to LAX" })).stops.length, 0);
+});
+test("GEO coordinates are found again under the name the page reads from the box", () => {
+  for (const [s, want] of [["Check-in: Hotel Lisboa", "Hotel Lisboa"], ["Dinner at Time Out Market", "Time Out Market"], ["Louvre - guided tour", "Louvre"], ["Louvre (tickets)", "Louvre"]]) {
+    const r = icsText(parseIcs(ev({ SUMMARY: s, GEO: "38.7;-9.1" })).stops), read = splitLines(r.text);
+    assert.deepStrictEqual(read, [want]);
+    assert.deepStrictEqual(r.preset[read[0]], { latitude: 38.7, longitude: -9.1 }, s);
+  }
+});
+test("the script starts on the embed page, which has no #ics", () => {
+  const fs = require("fs"), path = require("path"), vm = require("vm"), root = path.join(__dirname, "..");
+  const html = fs.readFileSync(path.join(root, "embed/itinerary-to-map.html"), "utf8"), els = {};
+  let init;
+  const document = { addEventListener: (n, f) => { if (n === "DOMContentLoaded") init = f; }, createElement: () => ({ style: {}, appendChild() {} }),
+    getElementById: (id) => html.includes('id="' + id + '"') ? (els[id] = els[id] || { style: {}, appendChild() {}, value: "" }) : null };
+  const layer = { addTo: () => layer, clearLayers() {}, bindPopup: () => layer }, map = { setView: () => map, invalidateSize() {}, fitBounds() {} };
+  const ctx = { document, location: { hash: "" }, URLSearchParams, setTimeout, L: { map: () => map, tileLayer: () => layer, layerGroup: () => layer, featureGroup: () => layer } };
+  ctx.window = ctx;
+  vm.runInNewContext(fs.readFileSync(path.join(root, "static/itinerary-map.js"), "utf8"), ctx);
+  init();
+  assert.strictEqual(typeof els.kml.onclick, "function"); assert.strictEqual(typeof els.csv.onclick, "function");
 });
 test("empty", () => assert.deepStrictEqual(parseIcs(""), { stops: [], startWd: null }));

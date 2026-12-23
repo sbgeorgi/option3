@@ -59,7 +59,7 @@ const TOOLS = [
     inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] } },
   { name: "map_places", title: "Map a list of places", description: "Turn a list of place names into a nomadswipe.com map link that plots them (and the city page when NomadSwipe has one). Read-only.",
     annotations: { title: "Map a list of places", readOnlyHint: true },
-    inputSchema: { type: "object", properties: { places: { type: "array", items: { type: "string", maxLength: 120 }, minItems: 1, maxItems: 25, description: "Place names, 1-25" },
+    inputSchema: { type: "object", properties: { places: { type: "array", items: { type: "string", maxLength: 80 }, minItems: 1, maxItems: 25, description: "Place names, 1-25" },
       city: { type: "string", description: "Optional city, e.g. Lisbon" } }, required: ["places"] } },
 ];
 
@@ -108,8 +108,8 @@ async function call(name, a) {
     const places = [];
     for (const x of a.places) {
       if (typeof x !== "string") return bad("places must be an array of strings");
-      const t = x.trim();
-      if (t.length > 120) return bad("each place must be at most 120 characters");
+      const t = x.replace(/\s+/g, " ").trim();
+      if (t.length > 80) return bad("each place must be at most 80 characters");
       if (t) places.push(t);
     }
     if (places.length < 1 || places.length > 25) return bad("send 1 to 25 places");
@@ -117,7 +117,10 @@ async function call(name, a) {
     const city = (a.city || "").trim();
     if (city.length > 80) return bad("city must be at most 80 characters");
     const slug = city.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    return text({ map_url: "https://nomadswipe.com/itinerary-to-map.html?utm_source=mcp#text=" + encodeURIComponent(places.concat(city || []).join("\n")),
+    // City on every line, or the page looks each name up worldwide. The page skips lines over 80 characters and cuts the text at 4000.
+    const has = (p) => p.toLowerCase().includes(city.toLowerCase());
+    const lines = places.map((p) => !city || has(p) || p.length + city.length + 2 > 80 ? p : p + ", " + city);
+    return text({ map_url: "https://nomadswipe.com/itinerary-to-map.html?utm_source=mcp#text=" + encodeURIComponent(lines.join("\n")),
       city_url: DECKS.includes(slug) ? "https://nomadswipe.com/cities/" + slug + ".md" : null });
   }
   return null;

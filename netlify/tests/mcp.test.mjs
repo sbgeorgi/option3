@@ -27,12 +27,15 @@ test("get_place", async () => { const j = await (await post(rpc("tools/call", { 
 const call = async (args) => JSON.parse((await (await post(rpc("tools/call", { name: "map_places", arguments: args }))).json()).result.content[0].text);
 test("map_places returns map and city urls", async () => {
   const d = await call({ places: [" Time Out Market ", "Belem Tower", "  "], city: "Lisbon" });
-  assert.equal(d.map_url, "https://nomadswipe.com/itinerary-to-map.html?utm_source=mcp#text=" + encodeURIComponent("Time Out Market\nBelem Tower\nLisbon"));
+  assert.equal(d.map_url, "https://nomadswipe.com/itinerary-to-map.html?utm_source=mcp#text=" + encodeURIComponent("Time Out Market, Lisbon\nBelem Tower, Lisbon"));
+  assert.ok((await call({ places: ["Central Market", "Russian Market, Phnom Penh"], city: "Phnom Penh" })).map_url.endsWith(encodeURIComponent("Central Market, Phnom Penh\nRussian Market, Phnom Penh")));
+  const full = await call({ places: Array(25).fill(0).map((_, i) => String(i).padEnd(60, "x")), city: "Rio de Janeiro" });
+  assert.ok(decodeURIComponent(full.map_url.split("#text=")[1]).length <= 4000, "the page cuts #text at 4000");
   assert.equal(d.city_url, "https://nomadswipe.com/cities/lisbon.md");
   assert.equal((await call({ places: ["x"], city: "Atlantis" })).city_url, null);
   assert.equal((await call({ places: ["x"] })).city_url, null); });
 test("map_places rejects bad input", async () => {
-  for (const args of [{}, { places: "x" }, { places: [] }, { places: [1] }, { places: ["a".repeat(121)] }, { places: Array(26).fill("a") }, { places: ["a"], city: 5 }])
+  for (const args of [{}, { places: "x" }, { places: [] }, { places: [1] }, { places: ["a".repeat(81)] }, { places: Array(26).fill("a") }, { places: ["a"], city: 5 }])
     assert.ok((await call(args)).error, JSON.stringify(args).slice(0, 40)); });
 test("write-ish tool errors", async () => { const j = await (await post(rpc("tools/call", { name: "delete_place", arguments: { id: "x" } }))).json();
   assert.equal(j.error.code, -32602); });

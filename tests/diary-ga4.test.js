@@ -16,4 +16,16 @@ assert.strictEqual(clean(o + '/t/abcdefgh12?utm_source=x&join=s3cret'), o + '/t/
 assert.strictEqual(clean(o + '/pt/t/abcdefgh12/'), o + '/pt/t/');
 assert.strictEqual(clean(o + '/m/abcdef0123'), o + '/m/');
 assert.strictEqual(clean(o + '/trip-card/lisbon'), o + '/trip-card/lisbon');
+// Trip links load no GA at all, even for a visitor who accepted elsewhere: the Play link holds the trip token.
+const scripts = (pathname) => {
+  const added = [], el = () => ({ style: { setProperty() {}, removeProperty() {} }, classList: { add() {}, remove() {} }, setAttribute() {}, appendChild() {} });
+  const document = { documentElement: el(), head: { appendChild: (s) => added.push(String(s.src || '')) }, body: el(), cookie: '', referrer: '', readyState: 'complete',
+    createElement: el, addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null };
+  const window = { addEventListener() {} };
+  new Function('window', 'document', 'location', 'localStorage', 'navigator', js)(window, document, { pathname, href: o + pathname, hostname: 'nomadswipe.com' },
+    { getItem: () => 'granted', setItem() {} }, { language: 'en', userAgent: '' });
+  return added.filter((s) => s.includes('googletagmanager')).length;
+};
+for (const p of ['/t/abcdefgh12', '/pt/t/abcdefgh12', '/es/t/abcdefgh12']) assert.strictEqual(scripts(p), 0, p);
+for (const p of ['/', '/travel-diary', '/trip-card/lisbon', '/tools/x']) assert.strictEqual(scripts(p), 1, p);
 console.log('diary-ga4 ok');

@@ -190,7 +190,8 @@
   }
 
   // Bf42a2b: .ics -> {stops:[{day, line, lat?, lon?}], startWd}. Day 1 = earliest event date; flights skipped. Pure: no DOM, no network.
-  var FLIGHT = /\bflights?\b|\b[A-Z]{3}\s*(?:→|->|–|—|-|to)\s*[A-Z]{3}\b|\b(?:[A-Z]{2}|[A-Z]\d|\d[A-Z])\s?\d{2,4}\b/;
+  // Flight numbers count in SUMMARY only: "Adelaide SA 5000" in a LOCATION is a postcode.
+  var ROUTE = /\b[A-Z]{3}\s*(?:→|->|–|—|-|to)\s*[A-Z]{3}\b/, FLIGHT = /\bflights?\b|\b(?:[A-Z]{2}|[A-Z]\d|\d[A-Z])\s?\d{2,4}\b/;
   function parseIcs(text) {
     var evs = [], cur = null, t0 = null;
     String(text || "").replace(/\r?\n[ \t]/g, "").split(/\r?\n/).forEach(function (l) {
@@ -203,7 +204,7 @@
     var stops = [];
     evs.forEach(function (e) {
       var m = /^(\d{4})(\d\d)(\d\d)/.exec(e.DTSTART || ""); if (!m || !(e.SUMMARY || e.LOCATION)) return;
-      if (FLIGHT.test(e.SUMMARY || "") || FLIGHT.test(e.LOCATION || "")) return;
+      if (FLIGHT.test(e.SUMMARY || "") || ROUTE.test(e.SUMMARY || "") || ROUTE.test(e.LOCATION || "")) return;
       var d = Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5, g = /^(-?\d+(?:\.\d+)?);(-?\d+(?:\.\d+)?)$/.exec(e.GEO || "");
       if (t0 === null || d < t0) t0 = d;
       stops.push({ d: d, line: g ? (e.SUMMARY || e.LOCATION) : (e.LOCATION || e.SUMMARY), lat: g ? +g[1] : undefined, lon: g ? +g[2] : undefined });
@@ -213,10 +214,24 @@
     return { stops: stops, startWd: t0 === null ? null : new Date(t0 * 864e5).getUTCDay() };
   }
 
+  // Stops -> the text for the box, plus coordinates keyed by the name run() will read back from that text.
+  // Calendar prefixes ("Check-in: ") go first: the line reader keeps only what stands before a colon.
+  function icsText(stops) {
+    var day = 0, out = [], preset = {};
+    stops.forEach(function (s) {
+      var name = s.line.replace(/^\s*(?:check[- ]?(?:in|out)|pick[- ]?up|drop[- ]?off|dinner|lunch|breakfast|brunch|drinks|tour|visit|hotel|stay)\s*(?::|\s[-–—]\s)\s*/i, "");
+      name = splitLines("- " + name)[0]; if (!name) return;
+      if (s.day !== day) { day = s.day; out.push("Day " + day); }
+      out.push("- " + name);
+      if (s.lat !== undefined) preset[splitLines("- " + name)[0]] = { latitude: s.lat, longitude: s.lon };
+    });
+    return { text: out.join("\n"), preset: preset };
+  }
+
   // #text=<encoded places> prefills the box (the "Send places" browser add-on); a hash never reaches the server.
   function textFromHash(h) { return new URLSearchParams(String(h).replace(/^#/, "")).get("text") || ""; }
 
-  var api = { parseIcs: parseIcs, textFromHash: textFromHash, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
+  var api = { parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
     queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, photonUrl: photonUrl, fromPhoton: fromPhoton, deckSummary: deckSummary, MAX_LINES: MAX_LINES };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
@@ -379,18 +394,13 @@
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", function () {
       $("go").onclick = run;
-      $("ics").onchange = function () {
+      if ($("ics")) $("ics").onchange = function () { // the embed page has no file picker
         var f = this.files[0]; if (!f) return;
         f.text().then(function (t) { // parsed in the browser, nothing is uploaded
-          var r = parseIcs(t), day = 0, out = []; preset = {};
-          r.stops.forEach(function (s) {
-            if (s.day !== day) { day = s.day; out.push("Day " + day); }
-            out.push("- " + s.line);
-            if (s.lat !== undefined) preset[s.line] = { latitude: s.lat, longitude: s.lon };
-          });
-          $("text").value = out.join("\n");
+          var r = parseIcs(t), out = icsText(r.stops); preset = out.preset;
+          $("text").value = out.text;
           if (r.startWd !== null) $("start-day").value = r.startWd;
-          $("status").textContent = out.length ? r.stops.length + " events read from the file (flights skipped). Press Show on map." : "No events with a date and a place found in that file.";
+          $("status").textContent = out.text ? r.stops.length + " events read from the file (flights skipped). Press Show on map." : "No events with a date and a place found in that file.";
         });
       };
       var pre = textFromHash(location.hash);

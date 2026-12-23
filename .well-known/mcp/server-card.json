@@ -59,7 +59,7 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "places": { "type": "array", "items": { "type": "string", "maxLength": 120 }, "minItems": 1, "maxItems": 25, "description": "Place names, 1-25" },
+          "places": { "type": "array", "items": { "type": "string", "maxLength": 80 }, "minItems": 1, "maxItems": 25, "description": "Place names, 1-25" },
           "city": { "type": "string", "description": "Optional city, e.g. Lisbon" }
         },
         "required": ["places"]
