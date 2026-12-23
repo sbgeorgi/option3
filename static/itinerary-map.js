@@ -226,34 +226,34 @@
         .map(function (p, i) { return i ? p.split(/\s[-–—]\s|:|\(|\.\s/)[0].trim() : splitLines("- " + p)[0]; }).filter(Boolean);
       // The line reader skips lines over 80 characters: drop the street, keep the name and the town.
       while (parts.length > 2 && parts.join(", ").length > 80) parts.splice(1, 1);
-      name = splitLines("- " + parts.join(", "))[0]; if (!name) return;
+      name = parts.join(", ");
+      var read = splitLines("- " + name)[0];
+      if (read !== name) { name = "The " + name; read = splitLines("- " + name)[0]; } // "Tour d'Argent" would lose "Tour"; a leading "the" stops that
+      if (!read) return;
       if (s.day !== day) { day = s.day; out.push("Day " + day); }
       out.push("- " + name);
-      if (s.lat !== undefined) preset[splitLines("- " + name)[0]] = { latitude: s.lat, longitude: s.lon };
+      if (s.lat !== undefined) preset[read] = { latitude: s.lat, longitude: s.lon };
     });
     return { text: out.join("\n"), preset: preset };
   }
 
   // #text=<encoded places> prefills the box (the "Send places" browser add-on); a hash never reaches the server.
-  // &city=<town> (the map_places MCP tool) goes on every name that lacks it; without it each name is looked up worldwide.
-  function textFromHash(h) {
-    var q = new URLSearchParams(String(h).replace(/^#/, "")), text = q.get("text") || "", city = (q.get("city") || "").trim();
-    if (!city) return text;
-    var plain = function (s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }, town = plain(city.split(",")[0]);
-    city = city.replace(/\.\s+/g, " ");
-    return splitLines(text).map(function (n) {
-      var p = plain(n), has = p.split(",").map(plain).indexOf(town) > -1 || p.slice(-town.length - 1) === " " + town;
-      return "- " + (has || n.length + city.length > 78 ? n : n + ", " + city);
-    }).join("\n");
+  function hashParam(h, k) { return new URLSearchParams(String(h).replace(/^#/, "")).get(k) || ""; }
+  function textFromHash(h) { return hashParam(h, "text"); }
+  // #city=<town> comes with the map_places MCP tool: a name that lacks the town is looked up in it, then the town itself.
+  function queriesIn(line, city) {
+    var plain = function (s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[.\s]+/g, " ").trim(); };
+    var p = plain(line), town = plain(String(city || "").split(",")[0]);
+    return !town || p.split(",").map(plain).indexOf(town) > -1 || p.slice(-town.length - 1) === " " + town ? queriesFor(line) : [line + ", " + city, city];
   }
 
-  var api = { parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
+  var api = { parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, hashParam: hashParam, queriesIn: queriesIn, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
     queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, photonUrl: photonUrl, fromPhoton: fromPhoton, deckSummary: deckSummary, MAX_LINES: MAX_LINES };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  var found = [], map, layer, deck, preset = {}; // preset: line -> {latitude, longitude} from .ics GEO, skips the geocoder
+  var found = [], map, layer, deck, linked = "", preset = {}; // preset: line -> {latitude, longitude} from .ics GEO, skips the geocoder
   var SRC = "Source: NomadSwipe deck, hours as of ";
 
   // The snapshot is fetched once; a failure only turns the reality check off.
@@ -330,8 +330,9 @@
     var status = $("status"), list = $("results"), go = $("go");
     var sd = $("start-day").value, stops = parseStops($("text").value, MAX_LINES, sd === "" ? null : +sd);
     var lines = stops.map(function (x) { return x.name; }), flagged = 0, snap = await loadDeck();
-    var cities = snap ? citiesIn($("text").value, snap.places) : null, hits = [], bias = null;
-    if (window.nsListDest) nsListDest.tag($("text").value); // Play links carry the city the list names (nsdest)
+    var city = linked && $("text").value === linked ? hashParam(location.hash, "city").trim() : "", all = $("text").value + "\n" + city; // an edited box is the user's own list
+    var cities = snap ? citiesIn(all, snap.places) : null, hits = [], bias = null;
+    if (window.nsListDest) nsListDest.tag(all); // Play links carry the city the list names (nsdest)
     list.innerHTML = ""; found = [];
     $("exports").hidden = true; $("fix").hidden = true;
     if (!lines.length) { status.textContent = "Paste some text with place names first."; return; }
@@ -341,7 +342,7 @@
       if (cities) { var bc = await meteo(cities[0]).catch(function () { return null; }); if (bc) bias = { lat: bc.latitude.toFixed(2), lon: bc.longitude.toFixed(2) }; }
       for (var i = 0; i < lines.length; i++) {
         status.textContent = "Looking up " + (i + 1) + " of " + lines.length + ": " + lines[i];
-        var qs = queriesFor(lines[i]), hit = preset[lines[i]] || null, approx = false;
+        var qs = queriesIn(lines[i], city), hit = preset[lines[i]] || null, approx = false;
         for (var k = 0; k < qs.length && !hit; k++) {
           if (k || i) await sleep(1000); // Photon asks for at most 1 request a second
           hit = await lookup(qs[k], bias); approx = k > 0;
@@ -420,7 +421,7 @@
         });
       };
       var pre = textFromHash(location.hash);
-      if (pre) { $("text").value = pre.slice(0, 4000); run(); }
+      if (pre) { $("text").value = pre.slice(0, 4000); linked = $("text").value; run(); }
       draw();
       $("kml").onclick = function () { download("itinerary.kml", "application/vnd.google-earth.kml+xml", buildKml(found)); };
       $("csv").onclick = function () { download("itinerary.csv", "text/csv", buildCsv(found)); };

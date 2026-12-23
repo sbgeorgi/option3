@@ -31,18 +31,21 @@ test("map_places returns map and city urls", async () => {
   assert.equal(d.city_url, "https://nomadswipe.com/cities/lisbon.md");
   assert.equal((await call({ places: ["x"], city: "Atlantis" })).city_url, null);
   assert.equal((await call({ places: ["x"] })).city_url, null); });
-test("map_places: the page reads back every place with its city", async () => {
-  const { textFromHash, splitLines } = (await import("../../static/itinerary-map.js")).default;
-  const read = async (places, city) => splitLines(textFromHash((await call({ places, city })).map_url.split("#")[1]));
-  const same = async (city, places, want) => assert.deepEqual(await read(places, city), want.map((w) => w.replace("@", city)));
+test("map_places: the page looks up every place in its city", async () => {
+  const { textFromHash, hashParam, queriesIn, splitLines, parseStops } = (await import("../../static/itinerary-map.js")).default;
+  const hash = async (places, city) => (await call({ places, city })).map_url.split("#")[1];
+  const same = async (city, places, want) => { const h = await hash(places, city);
+    assert.deepEqual(splitLines(textFromHash(h)).map((n) => queriesIn(n, hashParam(h, "city"))[0]), want.map((w) => w.replace("@", city))); };
   await same("Rome", ["St. Peter's Basilica", "St. John Lateran", "Prometheus Statue"], ["St Peter's Basilica, @", "St John Lateran, @", "Prometheus Statue, @"]);
   await same("Lisbon", ["Pasteis (Belem)", "Time Out Market: Food Hall", "Museum - Old Wing", "1. Castelo", "2) Orsay", "7:30 Septime", "Dinner: Ramiro", "9:00 AM - Belem Tower"],
     ["Pasteis, @", "Time Out Market, @", "Museum, @", "Castelo, @", "Orsay, @", "Septime, @", "Ramiro, @", "Belem Tower, @"]);
   await same("Phnom Penh", ["Central Market", "Russian Market, Phnom Penh", "Phnom Penh", "Night Market Phnom Penh"], ["Central Market, @", "Russian Market, @", "@", "Night Market @"]);
   await same("東京", ["Bar Luce", "浅草寺"], ["Bar Luce, @", "浅草寺, @"]);
-  assert.deepEqual(await read(["Louvre, Paris", "Orsay"], "Paris, France"), ["Louvre, Paris", "Orsay, Paris, France"]);
-  assert.deepEqual(await read(["Gateway Arch"], "St. Louis"), ["Gateway Arch, St Louis"]);
-  assert.equal((await read(Array(25).fill(0).map((_, i) => ("Place" + i).padEnd(80, "x")), "Rio de Janeiro")).length, 25); });
+  await same("Paris, France", ["Louvre, Paris", "The Tour d'Argent"], ["Louvre, Paris", "Tour d'Argent, @"]);
+  await same("St. Louis", ["Gateway Arch", "Arch, St. Louis"], ["Gateway Arch, @", "Arch, St Louis"]);
+  await same("Rio de Janeiro", ["P".repeat(80)], ["P".repeat(80) + ", @"]);
+  assert.equal(parseStops(textFromHash(await hash(["3:00 AM Acropolis Museum"], "Athens")))[0].min, 180, "times stay");
+  assert.deepEqual(queriesIn("Louvre, Paris", ""), ["Louvre, Paris", "Paris"], "no city: as before"); });
 test("map_places rejects bad input", async () => {
   for (const args of [{}, { places: "x" }, { places: [] }, { places: [1] }, { places: ["a".repeat(81)] }, { places: Array(26).fill("a") }, { places: ["a"], city: 5 }])
     assert.ok((await call(args)).error, JSON.stringify(args).slice(0, 40)); });

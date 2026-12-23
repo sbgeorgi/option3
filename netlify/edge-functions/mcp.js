@@ -117,7 +117,7 @@ async function call(name, a) {
     const city = (a.city || "").trim();
     if (city.length > 80) return bad("city must be at most 80 characters");
     const slug = city.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    // The page puts the city on each name after its own line reader has cleaned it (textFromHash in static/itinerary-map.js).
+    // The page adds the city to each lookup itself (queriesIn in static/itinerary-map.js): on the line, its reader could cut it off.
     return text({ map_url: "https://nomadswipe.com/itinerary-to-map.html?utm_source=mcp#text=" + encodeURIComponent(places.join("\n")) + (city ? "&city=" + encodeURIComponent(city) : ""),
       city_url: DECKS.includes(slug) ? "https://nomadswipe.com/cities/" + slug + ".md" : null });
   }

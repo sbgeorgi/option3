@@ -32,7 +32,7 @@ test("Australian postcodes in LOCATION are not flight numbers", () => {
   assert.strictEqual(parseIcs(ev({ SUMMARY: "Museum of Flight", LOCATION: "Seattle" })).stops.length, 1);
 });
 test("GEO coordinates are found again under the name the page reads from the box", () => {
-  for (const [s, want] of [["Check-in: Hotel Lisboa", "Hotel Lisboa"], ["Dinner at Time Out Market", "Time Out Market"], ["Louvre - guided tour", "Louvre"], ["Louvre (tickets)", "Louvre"], ["Visit: St. George Castle", "St George Castle"], ["Reservation: Ramiro", "Ramiro"]]) {
+  for (const [s, want] of [["Check-in: Hotel Lisboa", "Hotel Lisboa"], ["Dinner at Time Out Market", "Time Out Market"], ["Louvre - guided tour", "Louvre"], ["Louvre (tickets)", "Louvre"], ["Visit: St. George Castle", "St George Castle"], ["Reservation: Ramiro", "Ramiro"], ["The Tour d'Argent", "Tour d'Argent"]]) {
     const r = icsText(parseIcs(ev({ SUMMARY: s, GEO: "38.7;-9.1" })).stops), read = splitLines(r.text);
     assert.deepStrictEqual(read, [want]);
     assert.deepStrictEqual(r.preset[read[0]], { latitude: 38.7, longitude: -9.1 }, s);
@@ -46,6 +46,23 @@ test("addresses over several lines keep the name and the town", () => {
   assert.deepStrictEqual(read("C. de Alcalá 42\\, Madrid"), ["C de Alcalá 42, Madrid"]);
   assert.deepStrictEqual(splitLines("See Wall St. Lunch after\nVisit St. Mark's Square. Then coffee"), ["Wall St", "St Mark's Square"], "typed text still ends at a sentence");
   assert.deepStrictEqual(read("Museu Nacional do Azulejo\\nRua da Madre de Deus numero 4\\n1900-312 Lisboa\\nLisboa\\nPortugal"), ["Museu Nacional do Azulejo, 1900-312 Lisboa, Lisboa, Portugal"]);
+});
+test("run() looks places up in the linked city, and not after the box is edited", async () => {
+  const fs = require("fs"), path = require("path"), vm = require("vm"), els = {}, asked = [];
+  let init;
+  const el = () => ({ style: {}, value: "", appendChild() {}, children: [{}, {}, {}], firstChild: {}, insertAdjacentElement() {} });
+  const layer = { addTo: () => layer, clearLayers() {}, bindPopup: () => layer, getBounds: () => ({}) }, map = { setView: () => map, invalidateSize() {}, fitBounds() {}, removeLayer() {} };
+  const ctx = { document: { addEventListener: (n, f) => { if (n === "DOMContentLoaded") init = f; }, createElement: el, getElementById: (id) => /^(deck-cards|file|ics)$/.test(id) ? null : (els[id] = els[id] || el()) },
+    location: { hash: "#text=Central%20Market&city=Phnom%20Penh" }, URLSearchParams, AbortSignal, setTimeout: (f) => setTimeout(f, 0),
+    fetch: async (u) => { asked.push(decodeURIComponent(String(u))); return { ok: true, status: 200, json: async () => ({ features: [], results: [], places: [] }) }; },
+    L: { map: () => map, tileLayer: () => layer, layerGroup: () => layer, featureGroup: () => layer, marker: () => layer } };
+  ctx.window = ctx;
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../static/itinerary-map.js"), "utf8"), ctx);
+  const settle = () => new Promise((r) => setTimeout(r, 150));
+  init(); await settle();
+  assert.ok(asked.some((u) => u.includes("Central Market, Phnom Penh")), asked.join("\n"));
+  asked.length = 0; els.text.value = "Louvre"; await els.go.onclick(); await settle();
+  assert.ok(asked.some((u) => u.includes("Louvre")) && !asked.some((u) => u.includes("Phnom")), asked.join("\n"));
 });
 test("the script starts on the embed page, which has no #ics", () => {
   const fs = require("fs"), path = require("path"), vm = require("vm"), root = path.join(__dirname, "..");
