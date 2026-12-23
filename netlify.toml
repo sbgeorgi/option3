@@ -91,3 +91,19 @@
   [headers.values]
     Content-Type = "text/markdown; charset=utf-8"
     X-Robots-Tag = "noindex"
+
+# fonts and photos keep their name for life (B5533f4): a changed file gets a new name
+[[headers]]
+  for = "/static/ns/fonts/*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/static/ns/photos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/static/ns/home/photos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

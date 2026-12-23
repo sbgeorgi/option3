@@ -29,6 +29,7 @@ function run(file, search, ua) {
   ctx.window = ctx;
   vm.createContext(ctx);
   vm.runInContext(open, ctx);
+  vm.runInContext(/<script>(if\(NSGet\.go\)[^<]*)<\/script>/.exec(html)[1], ctx); // the head's redirect line
   vm.runInContext(foot, ctx);
   ready.forEach(f => f());
   return { mails, imgs, went };

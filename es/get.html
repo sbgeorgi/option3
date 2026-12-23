@@ -22,8 +22,21 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="NomadSwipe, a simple itinerary app for iPhone and Android, with two place cards from the app">
-<link rel="stylesheet" href="/static/ns/fonts/fonts.css">
+<script>
+(function(){
+  var q=(location.search.match(/[?&]s=([^&#]*)/)||[])[1]||"",ua=navigator.userAgent||"",
+      s=/^[a-z0-9-]{1,80}$/.test(q)?q:"direct",
+      f=(location.search.match(/[?&]as=(android|ios|computer)(?:&|#|$)/)||[])[1],
+      d=f||(/Android/.test(ua)?"android":/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":"computer");
+  var c=(location.search.match(/[?&]d=([a-z0-9]+(?:-[a-z0-9]+)*)(?=&|$)/)||[])[1]||"";
+  window.NSGet={s:s,d:d,play:"/go/play/get/es"+(c&&c.length<=64?"?d="+c:"")};
+  document.documentElement.setAttribute("data-p",d);
+  NSGet.go=d==="android"&&!f;
+})();
+</script>
 <script src="/static/consent.js"></script>
+<script>if(NSGet.go)location.replace(NSGet.play);</script>
+<link rel="stylesheet" href="/static/ns/fonts/fonts.css">
 <style>
 :root{--ink:#20201E;--paper:#F5F3EF;--go:#B82845;--ground:#00456B;--ground-lo:#003252}
 *{box-sizing:border-box}
@@ -65,14 +78,7 @@ footer a:focus-visible{outline-color:var(--paper)}
 <body>
 <script>
 (function(){
-  var q=(location.search.match(/[?&]s=([^&#]*)/)||[])[1]||"",ua=navigator.userAgent||"",
-      s=/^[a-z0-9-]{1,80}$/.test(q)?q:"direct",
-      f=(location.search.match(/[?&]as=(android|ios|computer)(?:&|#|$)/)||[])[1],
-      d=f||(/Android/.test(ua)?"android":/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":"computer");
-  var c=(location.search.match(/[?&]d=([a-z0-9]+(?:-[a-z0-9]+)*)(?=&|$)/)||[])[1]||"";
-  window.NSGet={s:s,d:d,play:"/go/play/get/es"+(c&&c.length<=64?"?d="+c:"")};
-  document.documentElement.setAttribute("data-p",d);
-  if(d==="android"&&!f)location.replace(NSGet.play);
+  var ua=navigator.userAgent||"";
 })();
 </script>
 <main>
