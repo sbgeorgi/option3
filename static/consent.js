@@ -154,6 +154,17 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', langBar);
   else langBar();
 
+  // Android in-app browsers open https Play links as a web page; intent:// opens the Play app (same rule as netlify/edge-functions/go.js, Babd7df).
+  function playHref(href, ua) {
+    return /Android/.test(ua) && /; wv\)|FBAN|FBAV|Instagram|GSA\/|Line\//.test(ua) && href.indexOf('https://play.google.com/store/apps/details?') === 0
+      ? 'intent://details?' + href.split('?')[1] + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(href) + ';end' : href;
+  }
+  window.nsPlayHref = playHref;
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="https://play.google.com/"]');
+    if (a) a.href = playHref(a.href, navigator.userAgent);
+  }, true);
+
   var stored = get();
   if (stored === 'granted') load();
   else if (!stored && navigator.globalPrivacyControl !== true) {

@@ -78,7 +78,7 @@ footer a:focus-visible{outline-color:var(--paper)}
       d=f||(/Android|CrOS/.test(ua)?"android":/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":"computer");
   window.NSGet={s:s,d:d,play:"https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=get&utm_campaign="+s+"&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3D"+s};
   document.documentElement.setAttribute("data-p",d);
-  if(d==="android"&&!f)location.replace(NSGet.play);
+  if(d==="android"&&!f)location.replace(window.nsPlayHref?nsPlayHref(NSGet.play,ua):NSGet.play);
   /* nsNotice:start */
   function nsNotice(ua){return /iPhone/.test(ua)&&/FBAN|FBAV|Instagram/.test(ua)?"inapp":/Macintosh/.test(ua)&&/Safari\//.test(ua)&&!/Chrome\/|Edg\//.test(ua)?"mac":"";}
   /* nsNotice:end */
