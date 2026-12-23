@@ -14,7 +14,8 @@ export function device(ua) {
   return "other";
 }
 
-const BOT = /bot|crawl|spider|slurp|fetch|preview|headless|lighthouse|pingdom|monitor|curl|wget|python|http-?client|scrapy|facebookexternalhit|whatsapp|telegram|slack|discord|embed/i;
+// Link previews: "WhatsApp/2..." and TelegramBot (caught by bot). In-app browsers add the name at the end ("... Telegram-Android/11.3.3"): those are people.
+const BOT = /bot|crawl|spider|slurp|fetch|preview|headless|lighthouse|pingdom|monitor|curl|wget|python|http-?client|scrapy|facebookexternalhit|^whatsapp\/|slack|discord|embed/i;
 export const isHuman = (ua) => !!ua && ua.length >= 20 && !BOT.test(ua);
 
 export const optedOut = (h) => h.get("sec-gpc") === "1" || h.get("dnt") === "1";

@@ -244,3 +244,10 @@ test("get.html: s or d set draws the QR and the email and WhatsApp links for the
     for (const h of r.links) assert.ok(h.endsWith("/go/app/qr/get"), h);
   }
 });
+
+test("in-app browsers of Telegram and WhatsApp count as people, their link previews do not (B6b41e5)", async () => {
+  const { isHuman } = await import("../lib/ns-count.js");
+  const android = "Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/AP2A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0.0.0 Mobile Safari/537.36";
+  for (const ua of [android + " Telegram-Android/11.3.3 (Google Pixel 8; Android 14; SDK 34; HIGH)", android + " WhatsApp/2.24.20.89"]) assert.equal(isHuman(ua), true, ua);
+  for (const ua of ["TelegramBot (like TwitterBot)", "WhatsApp/2.24.20.89 A", "WhatsApp/2.23.18.78 i"]) assert.equal(isHuman(ua), false, ua);
+});
