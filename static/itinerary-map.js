@@ -192,7 +192,7 @@
 
   // Bf42a2b: .ics -> {stops:[{day, line, lat?, lon?}], startWd}. Day 1 = earliest event date; flights skipped. Pure: no DOM, no network.
   // Flight numbers count in SUMMARY only: "Adelaide SA 5000" in a LOCATION is a postcode.
-  var ROUTE = /\b[A-Z]{3}\s*(?:→|->|–|—|-|to)\s*[A-Z]{3}\b/, FLIGHT = /^\W*Flight(?:\s+(?:to|from)\b|\s*:)|\bflights?\b|\b(?:[A-Z]{2}|[A-Z]\d|\d[A-Z])\s?\d{2,4}\b/;
+  var ROUTE = /\b[A-Z]{3}\s*(?:→|->|–|—|-|to)\s*[A-Z]{3}\b/, FLIGHT = /^\W*Flights?(?:\s+(?:to|from)\b|\s*:)|\bflights?\b|\b(?:[A-Z]{2}|[A-Z]\d|\d[A-Z])\s?\d{2,4}\b/;
   function parseIcs(text) {
     var evs = [], cur = null, t0 = null;
     String(text || "").replace(/\r?\n[ \t]/g, "").split(/\r?\n/).forEach(function (l) {
@@ -200,7 +200,7 @@
       if (/^END:VEVENT/i.test(l)) { if (cur) evs.push(cur); cur = null; return; }
       var i = l.indexOf(":"); if (!cur || i < 1) return;
       var k = l.slice(0, i).split(";")[0].toUpperCase();
-      if (/^(SUMMARY|LOCATION|GEO|DTSTART)$/.test(k)) cur[k] = l.slice(i + 1).replace(/(?:\\n\s*)+/gi, ", ").replace(/\\([,;\\])/g, "$1").trim();
+      if (/^(SUMMARY|LOCATION|GEO|DTSTART)$/.test(k)) cur[k] = l.slice(i + 1).replace(/(?:\\n\s*)+/gi, ", ").replace(/\\([,;\\])/g, "$1").replace(/^[\s,]+|[\s,]+$/g, "");
     });
     var stops = [];
     evs.forEach(function (e) {

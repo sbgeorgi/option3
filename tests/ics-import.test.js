@@ -27,6 +27,8 @@ test("Australian postcodes in LOCATION are not flight numbers", () => {
   assert.strictEqual(parseIcs(ev({ SUMMARY: "QF 12", LOCATION: "Sydney" })).stops.length, 0);
   assert.strictEqual(parseIcs(ev({ SUMMARY: "SYD to LAX" })).stops.length, 0);
   assert.strictEqual(parseIcs(ev({ SUMMARY: "Flight to Lisbon (TP 5)", LOCATION: "Newark EWR" })).stops.length, 0);
+  assert.strictEqual(parseIcs(ev({ SUMMARY: "Flights to Rome" })).stops.length, 0);
+  assert.strictEqual(parseIcs(ev({ SUMMARY: "Dinner", LOCATION: "\\nRamiro\\nLisboa" })).stops[0].line, "Ramiro, Lisboa");
   assert.strictEqual(parseIcs(ev({ SUMMARY: "Museum of Flight", LOCATION: "Seattle" })).stops.length, 1);
 });
 test("GEO coordinates are found again under the name the page reads from the box", () => {
