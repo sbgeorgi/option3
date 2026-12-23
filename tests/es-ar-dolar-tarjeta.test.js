@@ -42,7 +42,7 @@ test("page: es-AR hreflang pair, canonical, one /go store CTA, cta.js slug and Q
   // type hold 2026-12-22 (SEARCH.md): while held the page names only itself; restore the cluster when it is opened
   assert.equal((t.match(/<link rel="alternate" hreflang=/g) || []).length, 1);
   // B13b334: the CTA goes through /go/app (device routing; go.js adds utm_campaign=<slug>), never straight to Play.
-  assert.equal((t.match(/href="\/go\/app\/(top|inline)\/es-presupuesto-viaje-dolar-tarjeta"/g) || []).length, 1);
+  assert.equal((t.match(/href="\/go\/app\/(top|inline)\/es-presupuesto-viaje-dolar-tarjeta"/g) || []).length, 2); // header button (B438fa8) + the inline one
   assert.ok(!/href="https:\/\/play\.google\.com/.test(t));
   assert.equal((t.match(/static\/ns\/cta\.js/g) || []).length, 1);
   assert.ok(t.includes('data-slug="es-presupuesto-viaje-dolar-tarjeta"'));
