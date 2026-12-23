@@ -11,7 +11,7 @@
       "post": {
         "operationId": "mcpJsonRpc",
         "summary": "Send one JSON-RPC 2.0 request (initialize, tools/list or tools/call)",
-        "description": "To search, send method tools/call with params.name search_city_places (arguments: city required, query optional, limit 1-20) or get_place (arguments: id required, an id from search_city_places) or get_city_summary (arguments: city required) or map_places (arguments: places required, 1-25 strings of at most 120 characters; city optional; returns map_url and city_url).",
+        "description": "To search, send method tools/call with params.name search_city_places (arguments: city required, query optional, limit 1-20) or get_place (arguments: id required, an id from search_city_places) or get_city_summary (arguments: city required) or map_places (arguments: places required, 1-25 strings of at most 80 characters; city optional; returns map_url and city_url).",
         "parameters": [
           { "name": "Accept", "in": "header", "required": true, "schema": { "type": "string", "example": "application/json, text/event-stream" } }
         ],

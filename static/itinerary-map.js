@@ -43,6 +43,7 @@
         .trim();
       s = s.replace(LEAD, "").replace(LEAD, "").replace(/^the\s+/i, "");
       s = s.replace(/^([^|]+?)\s*\|[^|]*\|\s*(.+)$/, "$1, $2"); // "Place | category | area" (the prompt-pack format) -> "Place, area"; the area gives the city fallback
+      s = s.replace(/\b(St|Ste|Mt|Ft|Dr|Av)\.\s+(?=\S)/g, "$1 "); // "St. Peter's Basilica" is one name, not a sentence end
       s = s.split(/\s[-–—]\s|:|\(|\.\s/)[0].replace(/[\s,;]+$/, "").trim();
       if (s.length < 2 || s.length > 80 || !/[A-Za-zÀ-￿]/.test(s)) return;
       var key = s.toLowerCase();
@@ -191,7 +192,7 @@
 
   // Bf42a2b: .ics -> {stops:[{day, line, lat?, lon?}], startWd}. Day 1 = earliest event date; flights skipped. Pure: no DOM, no network.
   // Flight numbers count in SUMMARY only: "Adelaide SA 5000" in a LOCATION is a postcode.
-  var ROUTE = /\b[A-Z]{3}\s*(?:→|->|–|—|-|to)\s*[A-Z]{3}\b/, FLIGHT = /\bflights?\b|\b(?:[A-Z]{2}|[A-Z]\d|\d[A-Z])\s?\d{2,4}\b/;
+  var ROUTE = /\b[A-Z]{3}\s*(?:→|->|–|—|-|to)\s*[A-Z]{3}\b/, FLIGHT = /^\W*Flight(?:\s+(?:to|from)\b|\s*:)|\bflights?\b|\b(?:[A-Z]{2}|[A-Z]\d|\d[A-Z])\s?\d{2,4}\b/;
   function parseIcs(text) {
     var evs = [], cur = null, t0 = null;
     String(text || "").replace(/\r?\n[ \t]/g, "").split(/\r?\n/).forEach(function (l) {
@@ -199,7 +200,7 @@
       if (/^END:VEVENT/i.test(l)) { if (cur) evs.push(cur); cur = null; return; }
       var i = l.indexOf(":"); if (!cur || i < 1) return;
       var k = l.slice(0, i).split(";")[0].toUpperCase();
-      if (/^(SUMMARY|LOCATION|GEO|DTSTART)$/.test(k)) cur[k] = l.slice(i + 1).replace(/\\([,;\\])/g, "$1").replace(/\\n/gi, " ").trim();
+      if (/^(SUMMARY|LOCATION|GEO|DTSTART)$/.test(k)) cur[k] = l.slice(i + 1).replace(/(?:\\n\s*)+/gi, ", ").replace(/\\([,;\\])/g, "$1").trim();
     });
     var stops = [];
     evs.forEach(function (e) {
@@ -219,8 +220,10 @@
   function icsText(stops) {
     var day = 0, out = [], preset = {};
     stops.forEach(function (s) {
-      var name = s.line.replace(/^\s*(?:check[- ]?(?:in|out)|pick[- ]?up|drop[- ]?off|dinner|lunch|breakfast|brunch|drinks|tour|visit|hotel|stay)\s*(?::|\s[-–—]\s)\s*/i, "");
-      name = splitLines("- " + name)[0]; if (!name) return;
+      var name = s.line.replace(/^\s*(?:check[- ]?(?:in|out)|pick[- ]?up|drop[- ]?off|dinner|lunch|breakfast|brunch|drinks|tour|visit|hotel|stay|restaurant|reservation|booking|activity)\s*(?::|\s[-–—]\s)\s*/i, "");
+      var parts = name.split(/,\s*/); // the line reader skips lines over 80 characters: drop the street, keep the name and the town
+      while (parts.length > 2 && parts.join(", ").length > 80) parts.splice(1, 1);
+      name = splitLines("- " + parts.join(", "))[0]; if (!name) return;
       if (s.day !== day) { day = s.day; out.push("Day " + day); }
       out.push("- " + name);
       if (s.lat !== undefined) preset[splitLines("- " + name)[0]] = { latitude: s.lat, longitude: s.lon };

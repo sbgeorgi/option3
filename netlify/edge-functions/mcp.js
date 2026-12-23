@@ -116,10 +116,14 @@ async function call(name, a) {
     if (a.city !== undefined && typeof a.city !== "string") return bad("city must be a string");
     const city = (a.city || "").trim();
     if (city.length > 80) return bad("city must be at most 80 characters");
-    const slug = city.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    // City on every line, or the page looks each name up worldwide. The page skips lines over 80 characters and cuts the text at 4000.
-    const has = (p) => p.toLowerCase().includes(city.toLowerCase());
-    const lines = places.map((p) => !city || has(p) || p.length + city.length + 2 > 80 ? p : p + ", " + city);
+    const key = (s) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+    const slug = key(city);
+    // City on every line, or the page looks each name up worldwide. The page skips lines over 80 characters, cuts the text at 4000,
+    // and ends a name at ":", "(", " - " or ". " (scan() in static/itinerary-map.js), which would cut the city off: take those out first.
+    const plain = (s) => s.replace(/\([^)]*\)/g, " ").replace(/\s[-–—]\s.*/, "").replace(/[:()]|\.(?=\s)/g, " ").replace(/\s+/g, " ").trim() || s;
+    const town = plain(city);
+    const has = (p) => key(p).endsWith("-" + slug) || p.split(",").some((x) => key(x) === slug);
+    const lines = places.map(plain).map((p) => !city || has(p) || p.length + town.length + 2 > 80 ? p : p + ", " + town);
     return text({ map_url: "https://nomadswipe.com/itinerary-to-map.html?utm_source=mcp#text=" + encodeURIComponent(lines.join("\n")),
       city_url: DECKS.includes(slug) ? "https://nomadswipe.com/cities/" + slug + ".md" : null });
   }

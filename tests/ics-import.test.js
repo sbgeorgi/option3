@@ -26,13 +26,20 @@ test("Australian postcodes in LOCATION are not flight numbers", () => {
     assert.strictEqual(parseIcs(ev({ SUMMARY: "Lunch", LOCATION: l })).stops.length, 1, l);
   assert.strictEqual(parseIcs(ev({ SUMMARY: "QF 12", LOCATION: "Sydney" })).stops.length, 0);
   assert.strictEqual(parseIcs(ev({ SUMMARY: "SYD to LAX" })).stops.length, 0);
+  assert.strictEqual(parseIcs(ev({ SUMMARY: "Flight to Lisbon (TP 5)", LOCATION: "Newark EWR" })).stops.length, 0);
+  assert.strictEqual(parseIcs(ev({ SUMMARY: "Museum of Flight", LOCATION: "Seattle" })).stops.length, 1);
 });
 test("GEO coordinates are found again under the name the page reads from the box", () => {
-  for (const [s, want] of [["Check-in: Hotel Lisboa", "Hotel Lisboa"], ["Dinner at Time Out Market", "Time Out Market"], ["Louvre - guided tour", "Louvre"], ["Louvre (tickets)", "Louvre"]]) {
+  for (const [s, want] of [["Check-in: Hotel Lisboa", "Hotel Lisboa"], ["Dinner at Time Out Market", "Time Out Market"], ["Louvre - guided tour", "Louvre"], ["Louvre (tickets)", "Louvre"], ["Visit: St. George Castle", "St George Castle"], ["Reservation: Ramiro", "Ramiro"]]) {
     const r = icsText(parseIcs(ev({ SUMMARY: s, GEO: "38.7;-9.1" })).stops), read = splitLines(r.text);
     assert.deepStrictEqual(read, [want]);
     assert.deepStrictEqual(r.preset[read[0]], { latitude: 38.7, longitude: -9.1 }, s);
   }
+});
+test("addresses over several lines keep the name and the town", () => {
+  const read = (l) => splitLines(icsText(parseIcs(ev({ SUMMARY: "Lunch", LOCATION: l })).stops).text);
+  assert.deepStrictEqual(read("Time Out Market\\nAv. 24 de Julho 49\\n1200-479 Lisboa\\nPortugal"), ["Time Out Market, Av 24 de Julho 49, 1200-479 Lisboa, Portugal"]);
+  assert.deepStrictEqual(read("Museu Nacional do Azulejo\\nRua da Madre de Deus numero 4\\n1900-312 Lisboa\\nLisboa\\nPortugal"), ["Museu Nacional do Azulejo, 1900-312 Lisboa, Lisboa, Portugal"]);
 });
 test("the script starts on the embed page, which has no #ics", () => {
   const fs = require("fs"), path = require("path"), vm = require("vm"), root = path.join(__dirname, "..");
