@@ -320,6 +320,8 @@ html[data-state] .e,html[data-state] #globe{animation:none}
 /* ---- Play action: Play badge + App Store badge (one pair; iPhone readers get the App Store badge first) ---- */
 .action{margin-top:6px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .pl{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:10px}
+/* the badges are one flex row in every layout: the line hangs under it and .pl reserves its height */
+:root{--facts:22px}.pl{position:relative;margin-bottom:var(--facts)}.facts{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin:0;padding-top:6px;font:500 12.5px/16px var(--sans);white-space:nowrap}
 /* basis = natural badge width at --bh, so on a narrow phone both shrink by the same fraction: one row, equal height */
 #play{flex:0 1 calc(var(--bh)*188/56)}#ios{flex:0 1 calc(var(--bh)*168/56)}
 .pl a{display:block;min-width:0;border-radius:8px;transition:transform .18s var(--ease)}
@@ -413,7 +415,7 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
   .lede{max-width:min(100%,31em);margin:0;font-size:clamp(16px,calc(2*var(--vh)),20px);line-height:1.45}
   .lede .sm{display:none}.lede .lg{display:inline}
   .action{grid-column:1/-1;grid-row:2;margin:0;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:14px}
-  .pl{gap:12px;justify-content:flex-start}
+  .pl{gap:12px;justify-content:flex-start}.facts{left:0;transform:none}
   .qr{padding:0;background:none}
   .qrbox{width:clamp(60px,calc(8.4*var(--vh)),104px)}
   @media (max-height:899px){.qr .ns-hf{display:none!important}}@media (max-height:767px){.shell:not(.side) .cf{display:none}}@media (max-height:799px){.shell:not(.side) .action{flex-wrap:nowrap}.shell:not(.side) .pl{flex:none}.shell:not(.side) .qr{flex:1 1 0;min-width:0}.shell:not(.side) .qrbox{flex:none}.intro .cf{margin:.25rem 0 0}} /* short laptops: the send-link form and a QR row of its own pushed the card off the screen; the QR sits beside the badges, the email link stays */
@@ -456,7 +458,7 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
 @media (max-width:599px) and (max-height:700px){.cf a{display:none}} @media (max-width:599px) and (max-height:600px){.cf{display:none!important}} /* small phones: room for Skip and Save above the footer */
 /* ---- phones: the card and its controls replicate the app's discover screen (card r28, scrim, pills, stamps, 56px buttons) ---- */
 @media (max-width:599px){
-  :root{--rb:56px;--avail:calc(calc(100*var(--vh)) - var(--hd) - var(--f1)*2.1 - var(--lede) - 42px - var(--band) - 32px - var(--rb) - var(--bh) - var(--foot));--cw:clamp(200px,min(calc(var(--avail)/1.15),calc(100vw - 32px)),380px);--ch:calc(var(--cw)*1.15)} /* card height = what is left after the globe band; ratio 1.12 */
+  :root{--rb:56px;--avail:calc(calc(100*var(--vh)) - var(--hd) - var(--f1)*2.1 - var(--lede) - 42px - var(--facts) - var(--band) - 32px - var(--rb) - var(--bh) - var(--foot));--cw:clamp(200px,min(calc(var(--avail)/1.15),calc(100vw - 32px)),380px);--ch:calc(var(--cw)*1.15)} /* card height = what is left after the globe band; ratio 1.12 */
 }
 @media all{
   .demo{grid-template-columns:1fr 1fr;justify-content:stretch;align-items:start;width:var(--cw);margin:0 auto;column-gap:28px;padding-bottom:0}
@@ -513,7 +515,7 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
 }
 @media (max-width:599px) and (min-height:960px){:root{--lede:30px}.slot{display:flex}}
 @media (max-width:380px){:root{--bh:48px;--rb:52px;--fg:8px;--m:14px}.brand{font-size:18px;gap:6px}.brand img{height:24px}.count{font-size:12.5px;padding:8px 11px}}
-@media (max-height:720px) and (max-width:599px){:root{--rb:52px;--bh:48px}}
+@media (max-height:720px) and (max-width:599px){:root{--rb:52px;--bh:48px}}@media (max-height:779px) and (max-width:599px){:root{--facts:0px}.facts{display:none}} /* short phones: the line would sit on the footer */
 /* ---- tablets and computers: the phone card, its two round buttons under it ---- */
 @media (min-width:600px){
   .rb svg{width:24px;height:24px}
@@ -642,6 +644,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     <div class="pl e" style="--i:6">
       <a id="play" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=landing&amp;utm_campaign=hero&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dlanding%26utm_campaign%3Dhero"><img src="/static/ns/home/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
       <a id="ios" href="/go/ios/hero/home" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
+      <p class="facts">No ads · No inbox access · iPhone, iPad, Android</p>
     </div>
     <div class="qr e" style="--i:8">
       <div class="qrbox"><svg class="qrsvg" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code: nomadswipe.com/go/app/qr/home"><path fill="currentColor" d="M0 0h7v1h-7zM10 0h3v1h-3zM14 0h2v1h-2zM17 0h4v1h-4zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h3v1h-3zM14 1h2v1h-2zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM10 2h2v1h-2zM14 2h1v1h-1zM17 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h1v1h-1zM12 3h2v1h-2zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h5v1h-5zM18 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h8v1h-8zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM9 7h1v1h-1zM11 7h2v1h-2zM17 7h4v1h-4zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h2v1h-2zM8 8h2v1h-2zM11 8h2v1h-2zM15 8h2v1h-2zM19 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h2v1h-2zM7 9h1v1h-1zM11 9h1v1h-1zM16 9h1v1h-1zM20 9h3v1h-3zM25 9h1v1h-1zM28 9h1v1h-1zM1 10h3v1h-3zM6 10h1v1h-1zM9 10h2v1h-2zM12 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM23 10h5v1h-5zM0 11h1v1h-1zM2 11h4v1h-4zM9 11h4v1h-4zM14 11h2v1h-2zM18 11h1v1h-1zM20 11h2v1h-2zM26 11h2v1h-2zM3 12h2v1h-2zM6 12h1v1h-1zM8 12h5v1h-5zM15 12h4v1h-4zM20 12h3v1h-3zM25 12h1v1h-1zM27 12h2v1h-2zM0 13h2v1h-2zM3 13h3v1h-3zM7 13h1v1h-1zM10 13h3v1h-3zM19 13h2v1h-2zM1 14h1v1h-1zM3 14h1v1h-1zM6 14h2v1h-2zM11 14h1v1h-1zM22 14h1v1h-1zM24 14h5v1h-5zM1 15h2v1h-2zM5 15h1v1h-1zM9 15h2v1h-2zM12 15h3v1h-3zM16 15h3v1h-3zM20 15h1v1h-1zM22 15h1v1h-1zM24 15h2v1h-2zM27 15h1v1h-1zM0 16h2v1h-2zM3 16h2v1h-2zM6 16h5v1h-5zM13 16h3v1h-3zM17 16h1v1h-1zM20 16h2v1h-2zM27 16h1v1h-1zM4 17h1v1h-1zM7 17h3v1h-3zM20 17h1v1h-1zM22 17h2v1h-2zM25 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM5 18h2v1h-2zM11 18h3v1h-3zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h3v1h-3zM27 18h2v1h-2zM2 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM9 19h2v1h-2zM12 19h2v1h-2zM16 19h3v1h-3zM20 19h1v1h-1zM24 19h1v1h-1zM27 19h2v1h-2zM0 20h1v1h-1zM5 20h2v1h-2zM9 20h1v1h-1zM11 20h1v1h-1zM14 20h1v1h-1zM20 20h5v1h-5zM26 20h1v1h-1zM8 21h3v1h-3zM12 21h2v1h-2zM16 21h5v1h-5zM24 21h1v1h-1zM26 21h3v1h-3zM0 22h7v1h-7zM13 22h2v1h-2zM16 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM20 23h1v1h-1zM24 23h3v1h-3zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h5v1h-5zM27 24h2v1h-2zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h2v1h-2zM14 25h1v1h-1zM17 25h2v1h-2zM22 25h6v1h-6zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM9 26h1v1h-1zM17 26h2v1h-2zM24 26h3v1h-3zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h4v1h-4zM14 27h1v1h-1zM16 27h2v1h-2zM20 27h5v1h-5zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h6v1h-6zM15 28h1v1h-1zM17 28h2v1h-2zM20 28h2v1h-2zM23 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1z"/></svg></div>
