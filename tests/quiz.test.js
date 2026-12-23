@@ -70,7 +70,7 @@ test("static page: no coverage wording, live region and consent padding are pres
 
 // Minimal DOM stub: enough for render(), click and focus in static/quiz.js. Runs the real script in a vm
 // context without `module`, so the DOM layer (not the exported pure functions) is what executes.
-function loadQuizDom() {
+function loadQuizDom(attrs = {}) {
   const events = [];
   const doc = { activeElement: null, getElementById: (id) => (id === "quiz" ? root : null), createElement: (tag) => makeNode(tag) };
   function makeNode(tag) {
@@ -83,10 +83,12 @@ function loadQuizDom() {
       addEventListener(t, f) { (listeners[t] = listeners[t] || []).push(f); },
       click() { (listeners.click || []).forEach((f) => f({ type: "click" })); },
       setAttribute(k, v) { this.attrs[k] = String(v); },
+      getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },
       focus() { doc.activeElement = this; },
     };
   }
   const root = makeNode("div");
+  Object.assign(root.attrs, attrs);
   const sandbox = { document: doc, window: { gtag: (cmd, name) => { if (cmd === "event") events.push(name); } } };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../static/quiz.js"), "utf8"), sandbox);
   return { root, doc, events };
@@ -123,4 +125,13 @@ test("the result button names the city, so the app opens on its deck", () => {
   for (let i = 0; i < 4; i++) answerFirst(root);
   const a = root.children.find((c) => c.className === "play");
   assert.match(a.href, /^\/go\/app\/inline\/which-city-fits-you\?d=(porto|barcelona)$/);
+});
+
+test("in the iframe embed the result has one /go link that opens a new tab (Bf0657a)", () => {
+  const { root } = loadQuizDom({ "data-go": "/go/app/embed/quiz" });
+  for (let i = 0; i < 4; i++) answerFirst(root);
+  const links = root.children.filter((c) => c.tagName === "a");
+  assert.equal(links.length, 1);
+  assert.match(links[0].href, /^\/go\/app\/embed\/quiz\?d=(porto|barcelona)$/);
+  assert.deepEqual([links[0].target, links[0].rel], ["_blank", "noopener"]);
 });

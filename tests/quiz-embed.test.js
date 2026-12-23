@@ -21,3 +21,9 @@ test("snippet on the quiz page points at the embed URL; embed is not in the site
   assert.ok(!r("sitemap.xml").includes("/embed/"));
   assert.match(r("netlify.toml"), /for = "\/embed\/\*"[\s\S]*frame-ancestors \*/);
 });
+
+test("embed has no injected app ad and routes its one store link through /go in a new tab (Bf0657a)", () => {
+  const e = r("embed/which-city-fits-you/index.html");
+  assert.doesNotMatch(e, /ns-cta|data-ns-demo|\/go\/(play|ios)\/|play\.google\.com|apps\.apple\.com\/app/);
+  assert.match(e, /<div id="quiz"[^>]* data-go="\/go\/app\/embed\/quiz"/);
+});

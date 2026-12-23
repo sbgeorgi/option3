@@ -122,7 +122,9 @@
     });
     root.appendChild(ul);
     var play = el("a", "play", "Get NomadSwipe");
-    play.href = PLAY + "?d=" + key;
+    var go = root.getAttribute("data-go"); // the iframe embed: stores refuse to load inside a frame, so open a new tab
+    play.href = (go || PLAY) + "?d=" + key;
+    if (go) { play.target = "_blank"; play.rel = "noopener"; }
     play.addEventListener("click", function () { track("play_click", { city: key, quiz: "city_quiz" }); });
     root.appendChild(play);
     var again = el("button", "opt", "Start over");
