@@ -128,7 +128,7 @@
   function nsIosBar(ua){return /iPhone/.test(ua)&&(!/Version\/.*Safari\//.test(ua)||/CriOS|FxiOS|EdgiOS|FBAN|FBAV|Instagram|GSA\/|musical_ly|Bytedance/.test(ua));}
   /* nsIosBar:end */
   var as = nsIosBar(ua), play = /Mobile/.test(ua) && de.classList.contains("ns-android");
-  var fp = d.querySelector(as ? 'a[href^="/go/ios/"]' : 'a[href*="play.google.com"],a[href^="/go/play/"]'), ctas = q(".cta");
+  var fp = d.querySelector(as ? 'a[href^="/go/ios/"]' : 'a[href*="play.google.com"],a[href^="/go/play/"],a.btn[href^="/go/app/"]'), ctas = q(".cta");
   if ((as || play) && fp && ctas.length && !d.querySelector(".ns-ai")) {
     var bar = d.createElement("div"), gone = false, raf = 0;
     d.head.appendChild(Object.assign(d.createElement("style"), { textContent: ".ns-sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line,#DDD7CC);box-shadow:0 -4px 14px rgb(0 0 0/.12);font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink,#20201E)}.ns-sticky[hidden]{display:none}.ns-sticky span{flex:1;min-width:0}.ns-sticky a{background:var(--go,#B82845);color:#fff;text-decoration:none;border-radius:999px;padding:9px 16px;white-space:nowrap}.ns-sticky button{border:0;background:none;font:inherit;font-size:22px;line-height:1;color:var(--sub,#625E56);padding:4px 6px;cursor:pointer}" }));
@@ -148,7 +148,7 @@
     sh();
   }
   // phone Android readers on pages with a .cta block: slim bottom Play bar after 40% scroll or once the first Play link is above the screen; hidden while a .cta is on screen; dismiss lasts this view
-  var fp = d.querySelector('a[href*="play.google.com"],a[href^="/go/play/"]'), ctas = q(".cta");
+  var fp = d.querySelector('a[href*="play.google.com"],a[href^="/go/play/"],a.btn[href^="/go/app/"]'), ctas = q(".cta");
   if (de.classList.contains("ns-android") && /Mobile/.test(ua) && fp && ctas.length) {
     var bar = d.createElement("div"), gone = false, raf = 0;
     d.head.appendChild(Object.assign(d.createElement("style"), { textContent: ".ns-sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line,#DDD7CC);box-shadow:0 -4px 14px rgb(0 0 0/.12);font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink,#20201E)}.ns-sticky[hidden]{display:none}.ns-sticky span{flex:1;min-width:0}.ns-sticky a{background:var(--go,#B82845);color:#fff;text-decoration:none;border-radius:999px;padding:9px 16px;white-space:nowrap}.ns-sticky button{border:0;background:none;font:inherit;font-size:22px;line-height:1;color:var(--sub,#625E56);padding:4px 6px;cursor:pointer}" }));

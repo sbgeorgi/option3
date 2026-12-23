@@ -48,7 +48,7 @@
       html += '<p>Your per-day budget' + (city ? ' in ' + esc(city) : '') + ': <strong>' + esc(money(v / days, to)) + '</strong> a day for ' + days + (days === 1 ? ' day' : ' days') + '.</p>';
     }
     html += '<p class="pk-act"><button type="button" class="btn sec" id="cx-share">Share this conversion</button></p>';
-    html += '<p><a class="btn" href="/go/play/result/currency" rel="nofollow">See what to do' + (city ? ' in ' + esc(city) : ' there') + ' on NomadSwipe</a></p>';
+    html += '<p><a class="btn" href="/go/app/result/currency" rel="nofollow">See what to do' + (city ? ' in ' + esc(city) : ' there') + ' on NomadSwipe (Android or iPhone)</a></p>';
     out.innerHTML = html;
     $('cx-share').onclick = function () {
       if (navigator.share) { navigator.share({ title: 'Currency conversion', url: location.href }).catch(function () {}); return; }

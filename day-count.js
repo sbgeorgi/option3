@@ -75,7 +75,7 @@
     }
     html += '<p class="meta">Counts every day you were in the country, arrival and departure days included. Not tax advice: countries count days differently, some use a tax year that is not the calendar year, and most also look at your home, family and income.</p>';
     html += '<p class="pk-act"><button type="button" class="btn sec" id="dc-share">Share this count</button></p>';
-    html += '<p><a class="btn" href="/go/play/result/day-count" rel="nofollow">Plan your next stop on NomadSwipe</a></p>';
+    html += '<p><a class="btn" href="/go/app/result/day-count" rel="nofollow">Plan your next stop on NomadSwipe (Android or iPhone)</a></p>';
     out.innerHTML = html;
     $('dc-share').onclick = function () {
       if (navigator.share) { navigator.share({ title: '183-day count', url: location.href }).catch(function () {}); return; }

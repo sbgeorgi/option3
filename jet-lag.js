@@ -94,7 +94,7 @@
   function hours(m) { var h = Math.floor(m / 60), r = m % 60; return h + (h === 1 ? ' hour' : ' hours') + (r ? ' ' + r + ' minutes' : ''); }
   function play(city) {
     return '<p class="pk-act"><button type="button" class="btn sec" id="jl-print">Print</button> <button type="button" class="btn sec" id="jl-share">Share this plan</button></p>' +
-      '<p><a class="btn" href="/go/play/result/jet-lag" rel="nofollow">Plan what to see in ' + esc(city) + ' on NomadSwipe</a></p>';
+      '<p><a class="btn" href="/go/app/result/jet-lag" rel="nofollow">Plan what to see in ' + esc(city) + ' on NomadSwipe (Android or iPhone)</a></p>';
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
   run();
