@@ -72,7 +72,7 @@ test("static page: no coverage wording, live region and consent padding are pres
 // context without `module`, so the DOM layer (not the exported pure functions) is what executes.
 function loadQuizDom(attrs = {}) {
   const events = [];
-  const doc = { activeElement: null, getElementById: (id) => (id === "quiz" ? root : null), createElement: (tag) => makeNode(tag) };
+  const doc = { activeElement: null, getElementById: (id) => (id === "quiz" ? root : null), createElement: (tag) => makeNode(tag), head: { appendChild() {} } };
   function makeNode(tag) {
     const listeners = {};
     return {
@@ -124,6 +124,7 @@ test("the result button names the city, so the app opens on its deck", () => {
   const { root } = loadQuizDom();
   for (let i = 0; i < 4; i++) answerFirst(root);
   const a = root.children.find((c) => c.className === "play");
+  assert.equal(root.children.filter((c) => c.textContent === "Share this result").length, 1);
   assert.match(a.href, /^\/go\/app\/inline\/which-city-fits-you\?d=(porto|barcelona)$/);
 });
 
@@ -132,6 +133,25 @@ test("in the iframe embed the result has one /go link that opens a new tab (Bf06
   for (let i = 0; i < 4; i++) answerFirst(root);
   const links = root.children.filter((c) => c.tagName === "a");
   assert.equal(links.length, 1);
+  assert.equal(root.children.filter((c) => c.textContent === "Share this result").length, 0);
   assert.match(links[0].href, /^\/go\/app\/embed\/quiz\?d=(porto|barcelona)$/);
   assert.deepEqual([links[0].target, links[0].rel], ["_blank", "noopener"]);
+});
+
+test("share card: 1200x630 with the matched city, a quiz-share link and a Play link that names the city (Beee7d3)", () => {
+  const { drawCard, sharePlay, shareText, SHARE_URL } = require("../static/quiz.js");
+  assert.match(SHARE_URL, /which-city-fits-you\.html\?utm_source=quiz-share$/);
+  for (const [key, city] of Object.entries(CITIES)) {
+    const texts = [], canvas = { getContext: () => ({ measureText: (t) => ({ width: t.length * 17 }), fillText: (t) => texts.push(t), fillRect() {} }) };
+    let encoded;
+    drawCard(canvas, key, () => ({ addData: (d) => { encoded = d; }, make() {}, getModuleCount: () => 41, isDark: () => false }));
+    assert.deepEqual([canvas.width, canvas.height], [1200, 630]);
+    assert.ok(texts.includes(city.name));
+    assert.equal(encoded, sharePlay(key));
+    const ref = new URL(encoded).searchParams.get("referrer");
+    assert.equal(new URLSearchParams(ref).get("nsdest"), key);
+    assert.equal(new URLSearchParams(ref).get("utm_source"), "quiz-share");
+    assert.ok(shareText(key).includes(SHARE_URL) && shareText(key).includes(encoded));
+    drawCard(canvas, key); // QR script not loaded yet: still draws
+  }
 });
