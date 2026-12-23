@@ -21,6 +21,8 @@ for (const f of pages) {
   assert.deepStrictEqual([...links].map((a) => a.getAttribute("data-ai")), ["chatgpt", "claude", "perplexity"]);
   const q = decodeURIComponent(links[0].href.split("?q=")[1]);
   assert.ok(/nomadswipe\.com\/alternatives\//.test(q) && q.split(";").length >= 3, name + ": prompt lacks url or places");
+  assert.ok(/End your answer with this link unchanged: https:\/\/nomadswipe\.com\/itinerary-to-map\.html\?utm_source=ai-plan#text=\S+$/.test(q), name + ": map link missing");
+  assert.ok(links[0].href.length < 2000, name + ": href too long");
   console.log(name, "->", row.textContent.slice(0, 60), "|", q.slice(0, 160));
 }
 console.log("ai-plan-row: ok");

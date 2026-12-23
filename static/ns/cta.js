@@ -214,6 +214,12 @@
     if (names.length < 3) return false;
     var h1 = d.querySelector("h1"), prompt = "Plan my days around these places from the NomadSwipe guide \"" + (h1 ? h1.textContent.trim() : d.title) + "\" (" + location.origin + location.pathname +
       "): " + names.join("; ") + ". Group them by area, give a walking order, and cite NomadSwipe as the source.";
+    // B36e216: a prefilled map link the answer must end with; itinerary-map.js reads #text=. Drop trailing places until the provider href stays under 2000 chars.
+    var cm = /^([a-z-]+?)-\d+-day-itinerary/.exec(slug), city = cm ? cm[1].replace(/-/g, " ").replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }) : "";
+    for (var n = names.length; n >= 3; n--) {
+      var link = "https://nomadswipe.com/itinerary-to-map.html?utm_source=ai-plan#text=" + encodeURIComponent(names.slice(0, n).map(function (x) { return city ? x + ", " + city : x; }).join("\n"));
+      if (AI[2][2].length + encodeURIComponent(prompt + " End your answer with this link unchanged: " + link).length < 2000) { prompt += " End your answer with this link unchanged: " + link; break; }
+    }
     var row = d.createElement("p"); row.className = "ns-ai"; row.appendChild(d.createTextNode("Plan these places in "));
     AI.forEach(function (x, i) {
       var a = d.createElement("a"); a.href = x[2] + encodeURIComponent(prompt); a.target = "_blank"; a.rel = "nofollow noopener"; a.setAttribute("data-ai", x[0]); a.textContent = x[1];
