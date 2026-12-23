@@ -47,6 +47,10 @@ test('share QR encodes the exact link, on computers only', () => {
   }
   for (const f of ['m', 't', 'pt/t', 'es/t']) assert.match(fs.readFileSync(path.join(__dirname, '..', f, 'index.html'), 'utf8'), /id="desk" hidden[\s\S]*qrcode-generator-2\.0\.4\.js[\s\S]*share-qr\.js/);
 });
+test('m/index.html asks only iPhone friends to open the link again after installing', () => {
+  assert.match(run('m/index.html', '/m/ABCDEF0123', UA.android).lead.textContent, /sign up, and your match opens/);
+  assert.equal((run('m/index.html', '/m/ABCDEF0123', UA.iphone).lead || {}).textContent, undefined);
+});
 test('m/index.html Play link carries the match code through the install', () => {
   const ref = new URL(run('m/index.html', '/m/ABCDEF0123', UA.android).play.href).searchParams.get('referrer');
   assert.equal(ref.match(/(?:^|[?&#\s])nsmatch=([0-9a-f]{10})(?=[&#]|$)/i)?.[1], 'abcdef0123'); // the app's own pattern (lib/matchSession.ts)
