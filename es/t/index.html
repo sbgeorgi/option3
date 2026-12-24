@@ -27,7 +27,7 @@ h1{font:600 30px/1.15 var(--fd)}
 .dests span{border:1px solid rgba(241,243,240,.18);border-radius:999px;padding:4px 12px;font-size:14px}
 p.lead{font-size:17px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;font:700 16px var(--fb);text-decoration:none}
-.btn-coral{background:var(--coral);color:#fff}
+.btn-coral{background:var(--coral);color:var(--ink)}
 .btn-line{border:1px solid rgba(241,243,240,.3);color:var(--paper)}
 .share-btn{min-height:52px;min-width:44px;cursor:pointer;background:none;font:inherit}
 .share-btn:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
@@ -126,6 +126,16 @@ html.ios #ios{order:-1}
   $('open').href = /Android/.test(navigator.userAgent)
     ? 'intent://' + path + '#Intent;scheme=nomadswipe;package=com.gchertkov.SwipeNomad;S.browser_fallback_url=' + encodeURIComponent(play) + ';end'
     : 'nomadswipe://' + path;
+  // Back here after a store tap: the app is probably installed, so Open comes first (B2a46c6).
+  try {
+    if (localStorage.getItem('ns_store_tap') === token && $('open').style.display !== 'none') {
+      var badges = document.querySelector('.pair');
+      $('open').textContent = '¿Ya la instalaste? Abrir el viaje';
+      $('open').className = 'btn btn-coral';
+      badges.parentNode.insertBefore($('open'), badges);
+    }
+    ['play', 'ios'].forEach(function (id) { $(id).addEventListener('click', function () { try { localStorage.setItem('ns_store_tap', token); } catch (e) {} }); });
+  } catch (e) {}  // storage blocked: the page stays as it was
   fetch(SUPABASE_URL + '/rest/v1/rpc/get_trip_share_preview', {
     method: 'POST',
     headers: { apikey: ANON_KEY, Authorization: 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
