@@ -170,12 +170,20 @@
           p.textContent = "Total tourist tax: " + eur(r.totalCents) + ". Per night: " + eur(r.perNightCents) + " (total divided by the " + (+nights.value) + " nights entered).";
           out.appendChild(p);
           var d = document.createElement("p"); d.className = "meta"; d.textContent = r.detail + ". Rates as of " + (CITIES[city.value].asOf || AS_OF) + "."; out.appendChild(d);
+          if (chose) {
+            var a = document.createElement("a");
+            a.className = "btn"; a.href = "/go/app/result/tourist-tax"; a.rel = "nofollow";
+            a.textContent = "See what to do in " + c.name + " in NomadSwipe";
+            out.appendChild(a);
+          }
         } catch (e) { p.className = "err"; p.textContent = e.message; out.appendChild(p); }
+        window.NSDest && NSDest.apply(chose ? city.value : ""); // ?d= on the store links
       }
       [nights, guests, rooms, price, band, period].forEach(function (el) { el.addEventListener("input", update); });
-      city.addEventListener("change", sync);
+      var chose = false; // the first city in the list is not a pick
+      city.addEventListener("change", function () { chose = true; sync(); });
       var F = window.FormURL, rest = { nights: nights, guests: guests, rooms: rooms, price: price, band: band, period: period };
-      if (F) F.restore({ city: city });
+      if (F) chose = F.restore({ city: city });
       sync(); // builds this city's lodging and period options
       if (F) { if (F.restore(rest)) update(); F.keep(Object.assign({ city: city }, rest)); }
     });
