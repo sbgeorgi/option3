@@ -97,6 +97,7 @@ def check(root="."):
             assert len(s) == 8 and "20261225" <= s <= "20271231" and e == (d + timedelta(days=1)).strftime("%Y%m%d"), (s, e)
         assert sum(x.startswith("DESCRIPTION:") and "Source: " in x and f"/go/app/ics/{slug}" in x for x in unfolded) == len(ev), "source line and app link on every event"
         assert f'href="/data/calendars/{slug}-2027.ics"' in page and f'href="webcal://nomadswipe.com/data/calendars/{slug}-2027.ics"' in page, f"{slug}: not linked on data/city-calendars.html"
+        assert f'href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnomadswipe.com%2Fdata%2Fcalendars%2F{slug}-2027.ics"' in page, f"{slug}: no Google Calendar link"
     print("ok:", len(CITIES), "calendars,", sum(len(HOL[c[3]]) for c in CITIES), "events")
 
 
