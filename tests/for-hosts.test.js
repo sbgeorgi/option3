@@ -2,7 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const { slugify, hostSlug, hostLink, BASE } = require("../for-hosts.js");
+const { slugify, hostSlug, hostLink, cardText, langFor, BASE } = require("../for-hosts.js");
 const destSlug = require("../static/ns/dest.js").slug;
 const SLUG = /^[a-z0-9-]{1,80}$/; // go.js
 
@@ -40,6 +40,19 @@ test("a typed city gets the app's own spelling, or no city at all", () => {
   const { cityLink, agentLink } = require("../for-travel-agents.js");
   assert.equal(cityLink("Valencia", ""), agentLink("Valencia", ""));
   assert.ok(cityLink("Lisboa", "").endsWith("&d=lisbon"));
+});
+
+test("the card speaks the guest's language: preset from the city, every string translated, names kept as typed (B6c5f90)", () => {
+  assert.deepEqual(["Mexico City", "Bogotá", "São Paulo", "Lisbon", ""].map(langFor), ["es", "es", "pt", "en", "en"]);
+  const en = cardText("en", "Mexico City", "Casa $& Azul", "u"), es = cardText("es", "Mexico City", "Casa $& Azul", "u"), pt = cardText("pt", "Mexico City", "Casa", "u");
+  assert.equal(en.hiAt, "Welcome to Casa $& Azul");
+  assert.equal(es.hiAt, "Casa $& Azul te da la bienvenida");
+  assert.equal(es.title, "12 lugares para probar en Ciudad de México");
+  assert.equal(pt.scan, "Escaneie e deslize pelos lugares de Cidade do México");
+  assert.equal(pt.lang, "pt-BR");
+  for (const k of Object.keys(en).filter((k) => k !== "lang")) assert.ok(es[k] !== en[k] && pt[k] !== en[k], k);
+  assert.equal(cardText("xx", "Lisbon", "", "u").title, "12 places to try in Lisbon");
+  assert.ok(fs.readFileSync(__dirname + "/../for-hosts.html", "utf8").includes('id="hc-lang"'));
 });
 
 test("every city card has 12 distinct places", () => {

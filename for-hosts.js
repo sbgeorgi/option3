@@ -17,7 +17,35 @@
     var d = deck(city);
     return BASE + hostSlug(city, name) + (d && "?d=" + d);
   }
-  if (typeof module !== "undefined") { module.exports = { slugify: slugify, hostSlug: hostSlug, hostLink: hostLink, BASE: BASE }; return; }
+  // The card is for the guest, so only the card is translated; the page stays English. {n} place name, {c} city, {u} link.
+  var TEXT = {
+    en: { lang: "en", hi: "Welcome", hiAt: "Welcome to {n}", title: "12 places to try in {c}", tips: "My own favourites: ______________________________",
+      lead: "Swipe real places in {c}, keep the ones you like and see them on one map.", scan: "Scan to swipe the {c} deck",
+      free: "Free in the NomadSwipe app, on Android and iPhone", alt: "QR code that opens {u}" },
+    es: { lang: "es", hi: "Te damos la bienvenida", hiAt: "{n} te da la bienvenida", title: "12 lugares para probar en {c}", tips: "Mis favoritos: ______________________________",
+      lead: "Desliza lugares reales de {c}, guarda los que te gusten y míralos en un mapa.", scan: "Escanea y desliza los lugares de {c}",
+      free: "Gratis en la app NomadSwipe, para Android y iPhone", alt: "Código QR que abre {u}" },
+    pt: { lang: "pt-BR", hi: "Boas-vindas", hiAt: "{n} te dá as boas-vindas", title: "12 lugares para conhecer em {c}", tips: "Meus favoritos: ______________________________",
+      lead: "Deslize por lugares reais em {c}, guarde os que gostar e veja todos num mapa.", scan: "Escaneie e deslize pelos lugares de {c}",
+      free: "Grátis no app NomadSwipe, para Android e iPhone", alt: "Código QR que abre {u}" }
+  };
+  // Cities of the list whose name differs on a Spanish or Portuguese card: [es, pt].
+  var NAMES = { "Mexico City": ["Ciudad de México", "Cidade do México"], "New York City": ["Nueva York", "Nova York"], London: ["Londres", "Londres"],
+    Lisbon: ["Lisboa", "Lisboa"], Athens: ["Atenas", "Atenas"], Rome: ["Roma", "Roma"], Paris: ["París", "Paris"], Tokyo: ["Tokio", "Tóquio"],
+    Porto: ["Oporto", "Porto"], Madrid: ["Madrid", "Madri"] };
+  function langFor(city) {
+    if (["Mexico City", "Buenos Aires", "Bogotá"].indexOf(city) >= 0) return "es";
+    return ["Rio de Janeiro", "São Paulo", "Florianópolis"].indexOf(city) >= 0 ? "pt" : "en";
+  }
+  function cardText(lang, city, name, link) {
+    var t = TEXT[lang] || TEXT.en, i = ["es", "pt"].indexOf(t.lang.slice(0, 2)), out = { lang: t.lang };
+    var vals = { n: name, c: i >= 0 && NAMES.hasOwnProperty(city) ? NAMES[city][i] : city, u: link };
+    ["hi", "hiAt", "title", "tips", "lead", "scan", "free", "alt"].forEach(function (k) {
+      out[k] = t[k].replace(/\{([ncu])\}/g, function (_, v) { return vals[v]; }); // a function, so "$&" in a name stays text
+    });
+    return out;
+  }
+  if (typeof module !== "undefined") { module.exports = { slugify: slugify, hostSlug: hostSlug, hostLink: hostLink, cardText: cardText, langFor: langFor, BASE: BASE }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var data = null;
@@ -34,7 +62,12 @@
   }, function () { $("hc-err").textContent = "The city list did not load. Reload the page to try again."; });
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-  $("hc-city").addEventListener("change", function () { $("hc-other").hidden = this.value !== ""; });
+  var langPicked = false; // a language the host chose is never overridden by the city
+  $("hc-lang").addEventListener("change", function () { langPicked = true; });
+  $("hc-city").addEventListener("change", function () {
+    $("hc-other").hidden = this.value !== "";
+    if (!langPicked) $("hc-lang").value = langFor(this.value);
+  });
   $("hc-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var city = $("hc-city").value || $("hc-other-city").value.trim();
@@ -43,19 +76,20 @@
     $("hc-err").textContent = "";
     var places = data[city] || [];
     var link = hostLink(city, name);
-    var card = $("hc-card"); card.textContent = "";
-    card.appendChild(el("p", "hc-kicker", name ? "Welcome to " + name : "Welcome"));
-    card.appendChild(el("h3", "", "12 places to try in " + city));
+    var t = cardText($("hc-lang").value, city, name, link);
+    var card = $("hc-card"); card.textContent = ""; card.lang = t.lang;
+    card.appendChild(el("p", "hc-kicker", name ? t.hiAt : t.hi));
+    card.appendChild(el("h3", "", t.title));
     if (places.length) {
       var ol = el("ol", "hc-list"); places.forEach(function (p) { ol.appendChild(el("li", "", p)); }); card.appendChild(ol);
-      card.appendChild(el("p", "hc-tips", "My own favourites: ______________________________"));
-    } else card.appendChild(el("p", "hc-lead", "Swipe real places in " + city + ", keep the ones you like and see them on one map."));
+      card.appendChild(el("p", "hc-tips", t.tips));
+    } else card.appendChild(el("p", "hc-lead", t.lead));
     var qr = qrcode(0, "M"); qr.addData(link); qr.make();
-    var foot = el("div", "hc-foot"), box = el("div", "hc-qr"); box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 16, alt: "QR code that opens " + link });
+    var foot = el("div", "hc-foot"), box = el("div", "hc-qr"); box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 16, alt: t.alt });
     foot.appendChild(box);
-    var t = el("div", "hc-scan"); t.appendChild(el("strong", "", "Scan to swipe the " + city + " deck"));
-    t.appendChild(el("span", "", "Free in the NomadSwipe app, on Android and iPhone")); t.appendChild(el("span", "hc-url", link.replace("https://", "")));
-    foot.appendChild(t); card.appendChild(foot);
+    var scan = el("div", "hc-scan"); scan.appendChild(el("strong", "", t.scan));
+    scan.appendChild(el("span", "", t.free)); scan.appendChild(el("span", "hc-url", link.replace("https://", "")));
+    foot.appendChild(scan); card.appendChild(foot);
     $("hc-out").hidden = false;
   });
   $("hc-print").addEventListener("click", function () { window.print(); });
