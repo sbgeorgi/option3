@@ -30,3 +30,17 @@ test("invalid input throws with a message the page can show", () => {
   assert.throws(() => check("2027-13-01", "2026-12-15", ""), /expiry/);
   assert.throws(() => check("2030-01-01", "2026-12-15", "2026-12-10"), /before the arrival/);
 });
+
+test("Schengen needs an issue date less than 10 years before the day of entry", () => {
+  const schengen = (issued, arrival = "2027-03-10", departure = "2027-03-20") => check("2032-01-01", arrival, departure, issued)[1];
+  assert.equal(schengen("2017-03-10").ok, false); // exactly 10 years before entry
+  assert.equal(schengen("2017-03-11").ok, true); // one day less than 10 years
+  assert.equal(schengen("2017-03-09").ok, false); // one day more
+  assert.equal(schengen("2017-03-09", "2027-03-10", "").ok, false); // fails even without a departure date
+  assert.equal(schengen("2016-02-29", "2026-02-27", "2026-03-01").ok, true);
+  assert.equal(schengen("2016-02-29", "2026-02-28", "2026-03-01").ok, false); // a 29 February issue turns 10 on 28 February
+  assert.equal(schengen("2018-02-28", "2028-02-29", "2028-03-01").ok, false);
+  const unchecked = schengen("");
+  assert.deepEqual([unchecked.ok, unchecked.issueOk], [true, null]);
+  assert.throws(() => schengen("2017-02-29"), /issue date/);
+});

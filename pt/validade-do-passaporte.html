@@ -116,6 +116,7 @@
   <section class="tool" aria-labelledby="pp-h">
     <h2 id="pp-h">Suas datas</h2>
     <p><label>Data de validade do passaporte <input type="date" id="expiry"></label></p>
+    <p><label>Data de emissão do passaporte (opcional) <input type="date" id="issued"></label></p>
     <p><label>Data de chegada <input type="date" id="arrive"></label></p>
     <p><label>Data de saída <input type="date" id="depart"></label></p>
     <div id="result" aria-live="polite"></div>
@@ -128,7 +129,7 @@
   <h2>As três regras</h2>
   <ul>
     <li><strong>Válido na chegada:</strong> o passaporte não pode vencer antes do dia em que você chega.</li>
-    <li><strong>Espaço Schengen:</strong> o passaporte precisa ter validade de pelo menos 3 meses depois do dia em que você pretende sair do espaço Schengen. É a regra que a maioria das viagens à Europa usa, por isso ela aparece junto com a data de saída.</li>
+    <li><strong>Espaço Schengen:</strong> o passaporte precisa ter validade de pelo menos 3 meses depois do dia em que você pretende sair do espaço Schengen. É a regra que a maioria das viagens à Europa usa, por isso ela aparece junto com a data de saída. O passaporte também precisa ter sido emitido há menos de 10 anos no dia da entrada (<a href="https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm" hreflang="en">regra da União Europeia, em inglês</a>).</li>
     <li><strong>Válido por 6 meses depois da chegada:</strong> alguns países pedem 6 meses de validade contados a partir da chegada. Confira se o seu destino pede.</li>
   </ul>
   <p>Os meses são contados como meses de calendário. Se o mês de destino for mais curto, vale o último dia dele: por exemplo, uma saída em 31 de agosto exige validade até 30 de novembro.</p>
@@ -158,6 +159,10 @@ window.PASSPORT_I18N = {
   errExpiry: "Informe uma data de validade do passaporte válida.",
   errArrival: "Informe uma data de chegada válida.",
   errDeparture: "Informe uma data de saída válida.",
+  errIssued: "Informe uma data de emissão do passaporte válida.",
+  issueOld: "O passaporte foi emitido 10 anos ou mais antes da sua chegada; o Schengen exige menos de 10 anos no dia da entrada.",
+  issueUnchecked: "Data de emissão não conferida: o Schengen também exige passaporte emitido há menos de 10 anos no dia da entrada.",
+  fail: function (l) { return l + ": não atende."; },
   errOrder: "A data de saída é anterior à data de chegada.",
   start: "Informe a data de validade do passaporte e a data de chegada para começar.",
   labels: { arrival: "Válido na chegada", schengen: "Schengen: válido por 3 meses depois da saída", six: "Válido por 6 meses depois da chegada" },
