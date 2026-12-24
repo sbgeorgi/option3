@@ -4,6 +4,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const D = require("../static/ns/dest.js");
+const vm = require("node:vm");
+const root = path.join(__dirname, "..");
 
 const HERO = "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=landing&utm_campaign=hero&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dlanding%26utm_campaign%3Dhero";
 
@@ -43,4 +45,73 @@ test("apply rewrites from the original href each time and restores it for an unk
   D.apply("");
   assert.equal(a._h, HERO);
   delete global.document;
+});
+
+// Currency (en, es) and jet lag: run each page's real script on a stub DOM and read the result link it renders.
+function page(file, search) {
+  const made = {}, links = [];
+  const el = (id) => made[id] || (made[id] = {
+    value: "", options: [], on: {},
+    add(o) { this.options.push(o); if (this.options.length === 1) this.value = o.value; },
+    addEventListener(e, f) { this.on[e] = f; },
+    set innerHTML(html) {
+      this.html = html;
+      if (id !== "result") return;
+      links.length = 0;
+      for (const [, h] of html.matchAll(/href="(\/go\/[^"]+)"/g)) links.push({ h, dataset: {}, getAttribute() { return this.h; }, setAttribute(_, v) { this.h = v; } });
+    },
+    get innerHTML() { return this.html || ""; },
+  });
+  const ctx = {
+    document: { getElementById: el, querySelectorAll: () => links }, location: { search, href: "" }, history: { replaceState() {} },
+    navigator: { language: "es-MX" }, localStorage: { getItem: () => JSON.stringify({ at: Date.now(), date: "2026-12-23", rates: { EUR: 1, USD: 1.1, PLN: 4.3, MXN: 19 } }), setItem() {} },
+    Option: function (text, value) { this.text = text; this.value = value; }, URLSearchParams, Intl, console,
+  };
+  ctx.window = ctx;
+  vm.runInNewContext(fs.readFileSync(path.join(root, "static", "ns", "dest.js"), "utf8"), ctx);
+  ctx.NSDest = ctx.window.NSDest;
+  vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8"), ctx);
+  return { el, link: () => links[0] && links[0].h };
+}
+const tick = () => new Promise((r) => setImmediate(r)); // the converters render after their rates promise
+
+for (const [file, base, pick] of [["currency.js", "/go/app/result/currency", "Kraków"], ["es/convertidor-de-moneda.js", "/go/app/result/es-convertidor-de-moneda", "Ciudad de México"]]) {
+  test(file + ": the result link carries ?d= only for a picked city", async () => {
+    const want = pick === "Kraków" ? "krakow" : "mexico-city";
+    const p = page(file, "");
+    await tick();
+    assert.equal(p.link(), base);
+    p.el("cx-city").value = pick; p.el("cx-city").onchange();
+    assert.equal(p.link(), base + "?d=" + want);
+    p.el("cx-city").value = ""; p.el("cx-city").onchange();
+    assert.equal(p.link(), base);
+    const odd = page(file, "?c=" + encodeURIComponent('"><x&d=1'));
+    await tick();
+    assert.equal(odd.link(), base);
+  });
+}
+
+test("jet-lag.js: no ?d= on the default route, ?d= for a named or submitted destination", () => {
+  const base = "/go/app/result/jet-lag";
+  assert.equal(page("jet-lag.js", "").link(), base);
+  assert.equal(page("jet-lag.js", "?to=%22%3E%26d%3Dx").link(), base);
+  assert.equal(page("jet-lag.js", "?to=constructor").link(), base);
+  assert.equal(page("jet-lag.js", "?to=marrakech").link(), base + "?d=marrakesh");
+  assert.equal(page("jet-lag.js", "?to=valencia").link(), base);
+  const p = page("jet-lag.js", "");
+  p.el("jl-form").on.submit({ preventDefault() {} });
+  assert.equal(p.link(), base + "?d=lisbon");
+});
+
+test("every jet lag, converter and result page city is known or deliberately left out, and the pages load dest.js first", () => {
+  const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
+  const jet = [...read("jet-lag.js").matchAll(/'?([a-z-]+)'?: \['([^']+)', '[A-Z]/g)].map((m) => m[2]);
+  const es = [...read("es/convertidor-de-moneda.js").matchAll(/\['([^']+)', '[A-Z]{3}'\]/g)].map((m) => m[1]);
+  assert.ok(jet.length > 30 && es.length === 21);
+  assert.deepEqual([...jet, ...es].filter((c) => !D.slug(c)), ["Valencia", "Miami"]);
+  for (const [html, src] of [["currency.html", "currency.js"], ["embed/currency.html", "currency.js"], ["es/convertidor-de-moneda.html", "convertidor-de-moneda.js"], ["jet-lag.html", "jet-lag.js"]]) {
+    const h = read(html), a = h.indexOf('src="/static/ns/dest.js"');
+    assert.ok(a > 0 && a < h.indexOf(src + '" defer'), html);
+  }
+  assert.ok(read("index.html").includes('destSel: "#play"') && read("index.html").includes('src="/static/ns/dest.js"'));
 });

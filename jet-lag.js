@@ -85,6 +85,7 @@
   wakeIn.value = mins(q.get('wake')) !== null ? q.get('wake') : '07:00';
   dateIn.value = /^\d{4}-\d{2}-\d{2}$/.test(q.get('date') || '') ? q.get('date') : soon.toISOString().slice(0, 10);
   arriveIn.value = q.get('arrive') || '';
+  var chose = city(q.get('to'), '') !== ''; // the default destination is not a pick: no ?d= until the visitor (or their link) names one
   var picked = !!arriveIn.value; // the visitor's own arrival date holds until the route or travel date changes
   arriveIn.addEventListener('change', function () { picked = true; });
   [fromSel, toSel, dateIn].forEach(function (el) { el.addEventListener('change', function () { picked = false; }); });
@@ -107,6 +108,7 @@
       out.innerHTML = moved + '<p><strong>' + esc(a[0]) + ' and ' + esc(b[0]) + (p.gap ? ' are less than an hour apart' : ' share the same clock') +
         ' on that date.</strong> No sleep shift needed: keep your usual ' + hm(bed) + ' to ' + hm(wake) + '.</p>' + play(b[0]);
       wire();
+      dest(b[0]);
       return;
     }
     var html = moved + '<p><strong>' + esc(b[0]) + ' is ' + hours(Math.abs(raw)) + (raw > 0 ? ' ahead of ' : ' behind ') + esc(a[0]) + ' on that date.</strong> ' +
@@ -131,6 +133,7 @@
     out.innerHTML = html + play(b[0], !!window.NSIcs);
     if (window.NSResultQR) window.NSResultQR(location.href);
     wire();
+    dest(b[0]);
     if (!window.NSIcs) return;
     var rows = p.pre.map(function (r, i) {
       return { date: new Date(day.getTime() - (3 - i) * 864e5).toISOString().slice(0, 10), tz: a[1], city: a[0], bed: r.bed, wake: r.wake };
@@ -142,6 +145,7 @@
       if (window.gtag) window.gtag('event', 'jet_lag_ics_download');
     };
   }
+  function dest(name) { if (window.NSDest) window.NSDest.apply(chose ? name : ''); } // ?d= on the store links
   function wire() {
     $('jl-print').onclick = function () { window.print(); };
     $('jl-share').onclick = function () {
@@ -155,7 +159,7 @@
       (ics ? ' <button type="button" class="btn sec" id="jl-ics">Add to my calendar</button>' : '') + '</p>' +
       '<p><a class="btn" href="/go/app/result/jet-lag" rel="nofollow">Plan what to see in ' + esc(city) + ' on NomadSwipe (Android or iPhone)</a></p>';
   }
-  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); chose = true; run(); });
   run();
 
   // Self-check (runs once, silent unless wrong): east 5 h from 23:00 shifts bed to 20:00 by the day before; 2 h left at 1 h/day.

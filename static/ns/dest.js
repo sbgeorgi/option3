@@ -1,14 +1,17 @@
 /* NSDest: puts the city a visitor picked into the Play install referrer as nsdest=<slug>, so the app opens that city's deck after install
    (app: lib/tripShareLinks.ts parseInstallDest; it finds the city whose folded name equals the slug with dashes as spaces).
-   NSDest.slug("Kraków") -> "krakow"; "" when the app has no city of that name (checked 2026-12-14 against global_destinations).
+   NSDest.slug("Kraków") -> "krakow"; "" when the app has no city of that name (checked 2026-12-14 and 12-24 against global_destinations).
    NSDest.href(url, name)  Play url with nsdest added, or /go/ url with ?d= (go.js turns it into nsdest); url unchanged when the city is not known.
    NSDest.apply(name, sel) rewrites every Play or /go/play|app link (or those matching sel) for that city; name unknown or empty restores the original links. */
 (function () {
   "use strict";
   var KNOWN = ("lisbon new-york-city london sydney buenos-aires san-francisco athens porto barcelona chicago mexico-city tucson vienna paris rome berlin prague " +
     "budapest krakow istanbul bangkok chiang-mai bali kuala-lumpur singapore tokyo seoul rio-de-janeiro cape-town madrid warsaw amsterdam brussels dublin " +
-    "copenhagen stockholm oslo helsinki zagreb hanoi manila beijing auckland bogota lima toronto cairo dubai tel-aviv jakarta").split(" ");
-  var ALIAS = { "new-york": "new-york-city" }; // the deck photos say "New York"; the app's city is "New York City"
+    "copenhagen stockholm oslo helsinki zagreb hanoi manila beijing auckland bogota lima toronto cairo dubai tel-aviv jakarta " +
+    "tbilisi delhi marrakesh ho-chi-minh-city medellin sao-paulo los-angeles cancun cartagena cusco santiago").split(" "); // not miami or valencia: the app has no Miami, and its first Valencia is Venezuela's
+  // site names (deck photos, jet lag, Spanish converter) -> the app's city names
+  var ALIAS = { "new-york": "new-york-city", "nueva-york": "new-york-city", marrakech: "marrakesh", "ciudad-de-mexico": "mexico-city",
+    "santiago-de-chile": "santiago", lisboa: "lisbon", roma: "rome", londres: "london", tokio: "tokyo" };
 
   function slug(name) {
     var s = String(name || "").normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
