@@ -58,3 +58,26 @@ test("cities: in-season only, short breaks stay in the visitor's region, used ci
   assert.deepEqual(cities(long, list, "eu", { A: 1 }, 5).map((c) => c.city), ["B", "C", "A"]);
   assert.equal(iso(0), "2027-01-01");
 });
+
+const { fromQuery, calendar } = require("../pto-stretcher.js");
+const { fold } = require("../schengen-ics.js");
+
+test("result link state is checked when read back", () => {
+  const c = data.countries;
+  assert.deepEqual(fromQuery("?c=PT&days=12", c), { c: "PT", days: 12 });
+  for (const bad of ["?c=ZZ&days=0", "?c=toString&days=41", "?c=%3Cimg%3E&days=2.5", "?days=1e1", "?c=&days=-3", ""]) assert.deepEqual(fromQuery(bad, c), { c: null, days: null }, bad);
+});
+
+test("calendar has one all-day event per break, exclusive end, stable UID, CRLF, escaped and folded text", () => {
+  const win = { start: "2027-12-25", end: "2027-12-31", days: 7, cost: 1, leave: ["2027-12-31"], holidays: [["2027-12-25", "Güemes; Day, a \\ b ".repeat(4)]] };
+  const wins = [...plan(data.countries.AR.holidays, 10), win];
+  const text = calendar(wins, "AR", "https://nomadswipe.com/pto-stretcher.html?c=AR&days=10", "20261223T000000Z", fold);
+  assert.ok(text.startsWith("BEGIN:VCALENDAR\r\n") && text.endsWith("END:VCALENDAR\r\n"));
+  assert.doesNotMatch(text.replace(/\r\n/g, ""), /[\r\n]/);
+  assert.ok(text.split("\r\n").every((l) => Buffer.byteLength(l) <= 75));
+  const whole = text.replace(/\r\n /g, "");
+  assert.equal(whole.match(/BEGIN:VEVENT/g).length, wins.length);
+  assert.ok(whole.includes("DTSTART;VALUE=DATE:20271225\r\nDTEND;VALUE=DATE:20280101\r\n"));
+  assert.ok(whole.includes("UID:pto-AR-20271225-20271231@nomadswipe.com\r\n"));
+  assert.ok(whole.includes("Güemes\\; Day\\, a \\\\ b"));
+});

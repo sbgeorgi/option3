@@ -1,0 +1,46 @@
+// Computers only: the QR below a calculator result opens that result (Bf55b2d). No result, or a link too long to scan,
+// keeps the page's own code (it opens /get). The tool script calls NSResultQR(url), or NSResultQR(null) without a result.
+(function () {
+  var SRC = '/static/vendor/qrcode-generator-2.0.4.js', want = null, loading = false;
+  var T = /^pt/.test(document.documentElement.lang)
+    ? ['Escaneie para guardar no celular', 'QR code que abre este resultado no seu celular']
+    : ['Scan to keep this on your phone', 'QR code that opens this result on your phone'];
+
+  // The image is 112px wide: past 53 modules (version 9) a module is under 2px and phones struggle.
+  function code(url) {
+    if (!url || !window.qrcode) return null;
+    try {
+      var qr = window.qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      return qr.getModuleCount() <= 53 ? qr.createDataURL(4, 8) : null;
+    } catch (e) { return null; }
+  }
+
+  function draw() {
+    var result = document.getElementById('result'), data = code(want);
+    if (!result) return;
+    [].forEach.call(document.querySelectorAll('.ns-desk'), function (p) {
+      var img = p.querySelector('img'), span = p.querySelector('span');
+      if (!img || !span || !(result.compareDocumentPosition(p) & 4)) return; // 4: p comes after the result
+      var was = p.nsWas || (p.nsWas = [img.getAttribute('src'), img.getAttribute('alt'), span.textContent]);
+      img.setAttribute('src', data || was[0]);
+      img.setAttribute('alt', data ? T[1] : was[1]);
+      span.textContent = data ? T[0] : was[2];
+    });
+  }
+
+  window.NSResultQR = function (url) {
+    // The same test that shows .ns-desk in cta.css.
+    if (!window.matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches) return;
+    want = url || null;
+    if (!want || window.qrcode) return draw();
+    if (loading) return;
+    loading = true;
+    var s = document.createElement('script');
+    s.src = SRC;
+    s.onload = draw;
+    s.onerror = function () { loading = false; };
+    document.head.appendChild(s);
+  };
+})();

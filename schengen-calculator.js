@@ -168,7 +168,9 @@
         });
       }
 
+      function qr(url) { if (box && window.NSResultQR) window.NSResultQR(url); }
       function update() {
+        qr(null);
         var rows = Array.prototype.map.call(list.querySelectorAll(".trip"), function (r) {
           return { entry: r.querySelector(".in").value, exit: r.querySelector(".out").value };
         });
@@ -192,6 +194,7 @@
               '<p class="meta">Save the copied link to open this trip list again; a bookmark of this page does not keep it. The link holds your travel dates, so share it only with people who may see them.</p>' : "");
           // shortcut: the card is English only, so pages without the #shared line (es, pt, embed) get no button; translate drawCard to widen it.
           if (box) document.getElementById("share-card").onclick = function () { shareCard(this, r.remaining, asOf.value); };
+          qr(location.origin + location.pathname + encodeTrips(trips, asOf.value === today ? "" : asOf.value));
           if (box) {
             document.getElementById("trips-link").onclick = function () {
               var b = this, url = location.origin + location.pathname + encodeTrips(trips, asOf.value === today ? "" : asOf.value);

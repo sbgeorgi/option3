@@ -18,8 +18,16 @@
   // Which reminders are still ahead on `today`; "Check as of" can be a past or future date, so it does not decide this.
   function ahead(exitDay, today) { return [30, 7, 1].filter(function (before) { return exitDay - before >= num(today); }); }
 
-  // RFC 5545: lines over 75 octets continue on the next line after a space. All text here is ASCII.
-  function fold(line) { return line.replace(/(.{74})(?=.)/g, "$1\r\n "); }
+  // RFC 5545: lines over 75 octets (UTF-8 bytes, not characters) continue on the next line after a space.
+  function fold(line) {
+    var out = "", n = 0;
+    Array.from(line).forEach(function (ch) {
+      var p = ch.codePointAt(0), bytes = p < 128 ? 1 : p < 2048 ? 2 : p < 65536 ? 3 : 4;
+      if (n + bytes > 75) { out += "\r\n "; n = 1; }
+      out += ch; n += bytes;
+    });
+    return out;
+  }
 
   // One all-day VEVENT per reminder still ahead, each with a morning alarm.
   function ics(exitDay, today, stamp) {

@@ -67,19 +67,61 @@
     return ok;
   }
 
-  var api = { plan: plan, cities: cities, offDays: offDays, iso: iso };
+  // Result link state (?c=PT&days=10), checked when read back: a country in the list and a whole number of days in range.
+  function fromQuery(search, countries) {
+    var q = new URLSearchParams(search), c = q.get("c"), n = q.get("days");
+    return { c: c && Object.prototype.hasOwnProperty.call(countries, c) ? c : null, days: /^\d{1,2}$/.test(n || "") && +n >= 1 && +n <= 40 ? +n : null };
+  }
+
+  var nice = function (s) { return new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); };
+
+  // One all-day event per break. DTEND is the day after the last day off. The UID depends only on country and dates, so a second import updates.
+  function calendar(wins, cc, link, stamp, fold) {
+    var text = function (s) { return String(s).replace(/[\\;,]/g, "\\$&").replace(/\r?\n/g, "\\n"); };
+    var ymd = function (s) { return s.replace(/-/g, ""); };
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NomadSwipe//PTO stretcher//EN", "CALSCALE:GREGORIAN"];
+    wins.forEach(function (w) {
+      var after = iso((Date.parse(w.end) - Y0) / DAY + 1);
+      lines.push("BEGIN:VEVENT", "UID:pto-" + cc + "-" + ymd(w.start) + "-" + ymd(w.end) + "@nomadswipe.com", "DTSTAMP:" + stamp,
+        "DTSTART;VALUE=DATE:" + ymd(w.start), "DTEND;VALUE=DATE:" + ymd(after), "TRANSP:TRANSPARENT",
+        "SUMMARY:" + text(w.days + " days off (" + w.cost + " leave day" + (w.cost > 1 ? "s" : "") + ")"),
+        "DESCRIPTION:" + text("Take off: " + w.leave.map(nice).join(", ") +
+          (w.holidays.length ? "\nHolidays inside: " + w.holidays.map(function (h) { return h[1] + " (" + nice(h[0]) + ")"; }).join(", ") : "") +
+          "\nYour result: " + link), "END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    return lines.map(fold).join("\r\n") + "\r\n";
+  }
+
+  var api = { plan: plan, cities: cities, offDays: offDays, iso: iso, fromQuery: fromQuery, calendar: calendar };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   function play(win) { // go.js picks the store by device; nsdates reaches the Play install referrer
     return "/go/app/result/pto-stretcher?nsdates=" + win.start + ".." + win.end;
   }
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var nice = function (s) { return new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); };
 
   document.addEventListener("DOMContentLoaded", function () {
     var sel = document.getElementById("pto-country"), days = document.getElementById("pto-days"), out = document.getElementById("result"), data;
     function say(h) { out.innerHTML = h; }
-    function render() {
+    // `write` is set on user input only, so opening the page leaves the address alone.
+    function address(q, write) { if (write) history.replaceState(null, "", q || location.pathname); }
+    function actions(wins, q) {
+      out.insertAdjacentHTML("beforeend", '<p class="pk-act">' + (window.NSIcs ? '<button type="button" class="btn sec" id="pto-ics">Add to calendar</button> ' : "") +
+        '<button type="button" class="btn sec" id="pto-link">Copy link to this result</button></p>');
+      var url = location.origin + location.pathname + q, ics = document.getElementById("pto-ics");
+      if (ics) ics.onclick = function () {
+        var stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+        window.NSIcs.save(calendar(wins, sel.value, "https://nomadswipe.com/pto-stretcher.html" + q, stamp, window.NSIcs.fold), "pto-2027.ics");
+        if (window.gtag) window.gtag("event", "pto_ics_download");
+      };
+      document.getElementById("pto-link").onclick = function () {
+        var b = this, fail = function () { window.prompt("Copy this link", url); };
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = "Link copied"; }, fail); else fail();
+      };
+    }
+    function render(write) {
+      address("", write);
       if (!data || !sel.value) return say('<p class="meta">Pick a country and enter your leave days to see the best 2027 breaks.</p>');
       try {
         var c = data.countries[sel.value], wins = plan(c.holidays, +days.value), used = {};
@@ -91,13 +133,20 @@
             (w.holidays.length ? ".<br>Holidays inside: " + w.holidays.map(function (h) { return esc(h[1]) + " (" + nice(h[0]) + ")"; }).join(", ") : "") +
             "<br>" + (cs.length ? 'In season: ' + cs.map(function (x) { return esc(x.city); }).join(", ") + '. <a href="' + play(w) + '">Plan it in NomadSwipe</a>' : "No deck city is at its best that month.") + "</li>";
         }).join("") + "</ol>");
+        var q = "?c=" + sel.value + "&days=" + Math.floor(+days.value);
+        address(q, write);
+        actions(wins, q);
       } catch (e) { say('<p class="err">' + esc(e.message) + "</p>"); }
     }
     fetch("data/pto-stretcher-2027.json").then(function (r) { return r.json(); }).then(function (d) {
       data = d;
       sel.innerHTML = '<option value="">Choose a country</option>' + Object.keys(d.countries).map(function (k) { return '<option value="' + k + '">' + esc(d.countries[k].name) + "</option>"; }).join("");
+      var from = fromQuery(location.search, d.countries);
+      if (from.c) sel.value = from.c;
+      if (from.days) days.value = from.days;
       sel.disabled = false; render();
     }).catch(function () { say('<p class="err">The holiday data did not load. Reload the page to try again.</p>'); });
-    sel.addEventListener("input", render); days.addEventListener("input", render);
+    var typed = function () { render(true); };
+    sel.addEventListener("input", typed); days.addEventListener("input", typed);
   });
 })();
