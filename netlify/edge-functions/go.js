@@ -1,10 +1,10 @@
 // Counted store links: /go/play|app|ios/<placement>/<slug>. Always answers a 302, even on bad input or an internal error.
 import { device, isHuman, optedOut, prefetched, count, later } from "../lib/ns-count.js";
 
-// City pages (<city>-2-day-itinerary, best-travel-app-for-<city>, how-to-plan-a-trip-to-<city>) add utm_content=city-<city>: the exact shape
+// City pages (<city>-2-day-itinerary, 5-days-in-<city>-itinerary, best-travel-app-for-, how-to-plan-a-trip-to-, best-time-, how-much-is-a-week-in-, what-is-closed-on-monday-in-<city>) add utm_content=city-<city>: the exact shape
 // the app's parseInstallDest reads (lib/tripShareLinks.ts) to open that city's deck on first launch. shortcut: slug patterns, not a page list; add a pattern per new city page family.
-const CITY = /^(?:([a-z0-9]+(?:-[a-z0-9]+)*)-(?:\d+|two|three)-day-itinerary|best-travel-app-for-([a-z0-9-]+)|how-to-plan-a-trip-to-([a-z0-9-]+))$/;
-const cityOf = (slug) => { const m = CITY.exec(slug || ""); return m && (m[1] || m[2] || m[3]); };
+const CITY = /^(?:([a-z0-9]+(?:-[a-z0-9]+)*)-(?:\d+|two|three)-day-itinerary|\d+-days-in-([a-z0-9-]+)-itinerary|(?:best-travel-app-for|how-to-plan-a-trip-to|best-time|how-much-is-a-week-in|what-is-closed-on-monday-in)-([a-z0-9-]+))$/;
+const cityOf = (slug) => { const m = CITY.exec(slug || ""); const c = m && (m[1] || m[2] || m[3]); return c === "nyc" ? "new-york-city" : c; };  // the app matches the city's full name
 // extra rides only in the install referrer: the app reads nsdates there to date the first trip (lib/tripShareLinks.ts, B6ec232).
 // utm_* a share link arrived with (Bb23ac4) replace the defaults in the Play referrer; anything outside UTM_IN is dropped.
 const UTM_IN = /^[A-Za-z0-9_.-]{1,64}$/;
