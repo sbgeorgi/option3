@@ -30,7 +30,7 @@ URL: https://nomadswipe.com/privacypolicy.html
 
 ### NomadSwipe Privacy Policy
 
-Last updated December 5, 2026
+Last updated December 26, 2026
 
 This policy explains what personal data NomadSwipe collects when you use our mobile apps and our website at nomadswipe.com, why we collect it, who receives it, how long we keep it, and what rights you have. We try to use plain words. If something is unclear, email [privacy@nomadswipe.com](mailto:privacy@nomadswipe.com).
 
@@ -78,7 +78,7 @@ PurposeDataLegal basis (GDPR Art. 6)Who receives itHow long we keep it
 
 Account and sign-in Email address, password (stored only in hashed form), or the identifier from Google or Apple if you use those to sign in; account ID; username; optional bio, interests and age; country and app language; membership status Contract, Art. 6(1)(b) Supabase (database and authentication); Google or Apple if you use their sign-in; Resend (sign-in and account emails) Until you delete your account
 
-Location, to show nearby places, your map position and trip stops Precise location from your device, only while the app is open and only if you allow it. Sent to our server (Supabase) with place requests. In Discover, your phone's own location-name service (geocoder) also receives it, to turn your position into a place name Contract, Art. 6(1)(b). You control the permission in your phone settings Supabase. On Android: Google, through the Google Maps SDK and the phone's geocoder. On iPhone: Apple, through Apple Maps and the phone's geocoder (see [section 5](https://nomadswipe.com/privacypolicy.html#recipients)) Our place requests do not write your position to our database, and we keep no
+Location, to show nearby places, your map position and trip stops Precise location from your device, only while the app is open and only if you allow it. Sent to our server (Supabase) with place requests. In Discover, your phone's own location-name service (geocoder) also receives it, to turn your position into a place name Contract, Art. 6(1)(b). You control the permission in your phone settings Supabase. On Android: Google, through the Google Maps SDK and the phone's geocoder. On iPhone: Apple, through Apple Maps and the phone's geocoder (see [section 5](https://nomadswipe.com/privacypolicy.html#recipients)) Our place requests do not write your position to
 
 ## Política de Privacidade do NomadSwipe: como usamos seus dados (LGPD)
 
@@ -86,7 +86,7 @@ URL: https://nomadswipe.com/pt/privacidade.html
 
 ### Política de Privacidade do NomadSwipe
 
-Última atualização da política: 5 de dezembro de 2026 (versão em inglês). Tradução para o português do Brasil publicada em 19 de dezembro de 2026.
+Última atualização da política: 26 de dezembro de 2026 (versão em inglês). Tradução para o português do Brasil publicada em 19 de dezembro de 2026.
 
 A versão em inglês prevalece. Esta página é uma tradução de cortesia da [Privacy Policy](https://nomadswipe.com/privacypolicy.html). Se houver qualquer diferença ou dúvida de interpretação entre as duas versões, vale o texto em inglês.
 
@@ -134,7 +134,7 @@ Nesta política, "nós" e "nosso" referem-se à NomadSwipe LLC. "App" significa 
 
 - Localização. Lemos sua localização precisa somente enquanto o app está aberto, para mostrar lugares próximos, sua posição no mapa e as paradas da viagem. Não a coletamos em segundo plano.
 
-- Sem venda, sem anúncios. Não vendemos seus dados pessoais. Não os compartilhamos para publicidade comportamental entre contextos. O app não tem SDK de publicidade e não rastreia você em outros apps
+- Sem venda, sem anúncios. Não vendemos seus dados pessoais. Não os compartilhamos para publicidade comportamental entre contextos. O app não tem SDK de publicidade e
 
 ## Free Premium month for travel creators | NomadSwipe
 
@@ -290,7 +290,77 @@ You cancel in the store you bought from. Cancelling stops future renewals, and y
 
 - iPhone: open Settings, tap your name, then Subscriptions. Choose NomadSwipe and tap Cancel Subscription.
 
-Deleting the app or your NomadSwipe account does not cancel a subscription. A Lifetime purchase does not renew, so there is nothing to cancel.
+Deleting the app or your NomadSwipe account does not cancel a subscription. A Lifetime purchase does not renew,
+
+## Suporte e ajuda do NomadSwipe
+
+URL: https://nomadswipe.com/pt/suporte.html
+
+Ajuda
+
+### Suporte do NomadSwipe
+
+Aqui estão respostas rápidas sobre o app; para qualquer outra coisa, escreva para support@nomadswipe.com. O NomadSwipe funciona em Android e iPhone: você desliza por lugares reais de uma cidade, salva os que curtir em uma viagem e vê tudo no mapa.
+
+[Enviar e-mail ao suporte](mailto:support@nomadswipe.com?subject=Suporte%20NomadSwipe)
+
+#### Dúvidas mais comuns
+
+##### Não consigo entrar na minha conta. O que faço?
+
+Você pode entrar com o Google, com e-mail e senha ou, no iPhone, com a Apple. Use a mesma forma que usou ao criar a conta. Se esqueceu a senha, toque em "Esqueci a senha?" para receber por e-mail um link de redefinição. Se você acabou de se cadastrar com e-mail, abra o link de confirmação que enviamos (olhe também o spam). Se não resolver, escreva para [support@nomadswipe.com](mailto:support@nomadswipe.com?subject=Problema%20para%20entrar) com o e-mail da conta. Nunca envie sua senha.
+
+##### É grátis? Quanto custa?
+
+Baixar o app não custa nada. O plano gratuito inclui 3 viagens, 2 buscas de destino e 2 pins personalizados por mês, além de um número limitado de swipes. O Premium é opcional e remove esses limites, em plano mensal ou em uma compra única Vitalícia. O preço atual aparece antes de você pagar.
+
+##### O app tem português?
+
+Sim. O app usa o idioma do seu celular, e você também pode escolher em Perfil > Idioma. Nomes de lugares, descrições e avaliações podem aparecer no idioma original.
+
+##### O app está lento ou travando. O que faço?
+
+Confira sua conexão, atualize o NomadSwipe na loja de apps e feche e abra o app de novo. Se continuar, envie para [support@nomadswipe.com](mailto:support@nomadswipe.com?subject=App%20lento) o modelo do celular, a versão do app (se souber), a cidade e o que você estava fazendo.
+
+##### Senti falta de um recurso. Como peço?
+
+Escreva para [support@nomadswipe.com](mailto:support@nomadswipe.com?subject=Sugest%C3%A3o) contando o que você queria fazer e em que momento da viagem. Um exemplo concreto ajuda muito.
+
+#### Perguntas sobre o planejador de viagens
+
+##### Em quais celulares o NomadSwipe funciona?
+
+Em celulares Android, pelo Google Play, e em iPhones, pela App Store. A mesma conta NomadSwipe funciona nos dois.
+
+##### Posso abrir minhas viagens sem internet?
+
+Até 20 viagens salvas ficam disponíveis offline depois que você as abre com internet. As cópias offline expiram.
+
+##### Como organizo os lugares que salvei?
+
+Abra uma viagem e ordene os lugares salvos por avaliação ou por distância.
+
+##### O que aparece no cartão de um lugar?
+
+Toque em um lugar para ver fotos, avaliação e horário de funcionamento; os botões abrem a rota, o site ou uma ligação.
+
+##### Posso planejar uma viagem com amigos?
+
+Sim. Convidar um amigo para ver uma viagem é grátis. Para planejarem juntos, você e o convidado precisam ter Premium: os colaboradores podem editar os destinos da viagem, e o chat da viagem com amigos em viagens compartilhadas faz parte do Premium.
+
+##### Como denuncio ou bloqueio um usuário ou conteúdo?
+
+No app, você pode denunciar uma mensagem de chat, uma conversa direta ou de viagem, ou a ficha de um lugar ou a foto dele. Você também pode bloquear um usuário, o que oculta as mensagens dele nos chats de viagens compartilhadas. Analisamos as denúncias e podemos remover conteúdo ou suspender contas. Para outros casos, escreva para support@nomadswipe.com.
+
+#### Assinatura, conta e privacidade
+
+##### Como cancelo o Premium?
+
+Cancele na loja em que você comprou. O cancelamento interrompe as próximas renovações, e você mantém o Premium até o fim do período já pago.
+
+- Android: abra a Play Store, toque na sua foto de perfil, depois em Pagamentos e assinaturas e em Assinaturas. Escolha NomadSwipe e toque em Cancelar assinatura.
+
+- iPhone: abra os Ajustes, toque no
 
 ## Terms of Use for the NomadSwipe App
 
@@ -372,7 +442,7 @@ You promise that you have the right to post your content and that it follows the
 
 - You can appeal by replying to that message or by emailing [support@nomadswipe.com](mailto:support@nomadswipe.com) within 6 months.
 
-- We may suspend or close the
+-
 
 ## Delete Your NomadSwipe Account
 
@@ -638,9 +708,7 @@ PackageVersionCopyright
 
 [@babel/plugin-transform-optional-catch-binding](https://github.com/babel/babel)7.28.6Copyright (c) 2014-present Sebastian McKenzie and other contributors
 
-[@babel/plugin-transform-optional-chaining](https://github.com/babel/babel)7.28.6Copyright (c) 2014-present Sebastian McKenzie and other contributors
-
-[@babel/plugin-transform-parameters](https://github.com/babel/babel)7.27.7Copyright (c) 2014-present Sebastian
+[@babel/plugin-transform-optional-chaining](https://github.com/babel/babel)7.28.6Copyright (c) 2014-present Sebastian McKenzie and
 
 ## Travel App Comparisons | NomadSwipe
 
@@ -778,9 +846,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 - [Is Wikiloc app free? Free tier vs Premium, Dec 2026](https://nomadswipe.com/alternatives/is-wikiloc-free.html)
 
-- [FindPenguins Alternatives: 4 Apps Compared (2026)](https://nomadswipe.com/alternatives/findpenguins-alternatives.html)
-
-- [Organic Maps Not Working:
+- [FindPenguins Alternatives: 4 Apps Compared
 
 ## What Is Closed on Monday in Budapest? 6 of 11 Sights
 
@@ -838,7 +904,7 @@ Sights with no stored hours (7): Buda Castle, the Museum of Fine Arts, the Hospi
 
 #### Two venues I checked that are not in the stored sample
 
-- Széchenyi Thermal Bath: its [opening-hours page](https://szechenyibath.hu/en/opening-hours) says the bath is open every day, with Monday hours of 07:00 to 20:00 and the pools, saunas and hot air chambers at
+- Széchenyi Thermal Bath: its [opening-hours page](https://szechenyibath.hu/en/opening-hours) says the bath is open every day, with Monday hours of 07:00 to 20:00 and the pools,
 
 ## Apps Like GetYourGuide: 6 Options for Tickets and Day Trips
 
@@ -888,7 +954,7 @@ What the pages themselves show is where a single marketplace leaves a question o
 
 - The same ticket is sold in several places. The Van Gogh Museum's page lists five resellers, so which marketplace you open is partly a matter of which one shows the time slot you want.
 
-- Terms differ by attraction. GetYourGuide's own pages promise free cancellation up to 24 hours ahead, while the Anne
+- Terms differ by attraction. GetYourGuide's own pages promise free cancellation up to
 
 ## Apps Like AllTrails: 4 Trail Apps Compared, Plus Where NomadSwipe Fits
 
@@ -936,7 +1002,7 @@ These are the reasons the pages themselves point to.
 
 - Ads. The listing carries the "Contains ads" label and says a subscription removes "occasional ads".
 
-- Data sharing. The listing's data safety section says the app may share location and personal info, among other types, with
+- Data sharing. The listing's data safety section says the app may share location and
 
 ## Is Travefy Worth It? Verdict and Price, Nov 2026
 
@@ -982,7 +1048,7 @@ One thing does not line up. An independent review on [SaaS CRM Review](https://s
 
 Travefy's pricing page lists these as included for every advisor: itineraries and proposals, Smart Import (AI), 200+ supplier integrations, a CRM dashboard, contact management, automated workflows, a client mobile app, a website and landing page builder, commission tracking, booking management, custom forms, credit card authorization, branded invoices, tasks and document storage. It marks travel insurance and marketing campaigns as coming soon.
 
-The page frames the price as a replacement for separate tools. Its cost calculator lists CRM, itinerary and proposal software, forms, a website builder and
+The page frames the price as a replacement for separate tools. Its cost calculator lists CRM, itinerary and proposal
 
 ## How to Use Funliday: 5 Steps (Checked Nov 2026)
 
@@ -1036,7 +1102,7 @@ Funliday's [FAQ](https://www.funliday.com/en/faq) opens by calling it "one of As
 
 ##### 3. Drag and drop to fix the draft.
 
-- The AI page's fourth step reads "Drag and drop to rearrange", and says routes and timing update automatically. The FAQ repeats it for planners starting from nothing: drag and drop to adjust, then share. In practice that means the generated plan is a starting point, and the page treats your edits as the real work. Funliday does not say how many attractions a draft contains or how it picks them.
+- The AI page's fourth step reads "Drag and drop to rearrange", and says routes and timing update automatically. The FAQ repeats it for planners starting from nothing: drag and drop to adjust, then share. In practice that means the generated plan is a starting point, and the page treats your edits as the real work. Funliday does not say how many attractions a draft
 
 ## Lambus App Alternative: 4 Trip Planner Apps Compared, Nov 2026
 
@@ -1094,8 +1160,6 @@ Lambus is a trip planner from Lambus GmbH. Its Google Play description covers st
 
 The [Lambus PRO help page](https://support.lambus.com/en/articles/4941701-about-lambus-pro) lists 15 PRO features. The ones people usually weigh when they look for a Lambus app alternative are Offline Mode, Extended Route Planning (travel time between waypoints), Google Maps place search for stops, PDF and GPX export, and unlimited data storage for photos, bookings and PDFs. The page does not say what the unpaid version limits.
 
-The [U.S. App Store listing](https://apps.apple.com/app/id1446178879) does
-
 ## 1 Day Tour Itinerary Example: Rome, Hour by Hour
 
 URL: https://nomadswipe.com/alternatives/1-day-tour-itinerary-example.html
@@ -1148,7 +1212,7 @@ Hard stopColosseum park closes 16:30, last admission 15:30 (25 Oct 2026 to 28 Fe
 
 - The last admission is an hour before the park closes. From 25 October 2026 to 28 February 2027 the park runs 8:30 to 16:30 with last admission at 15:30. The Forum and Palatine open at 9:00, so a 10:15 start sits inside that window.
 
-- One ticket covers three areas. The Colosseum, Roman Forum and Palatine ticket is valid for 24 hours, for a single access to the Colosseum without the arena and a single access to the Forum and Palatine. Tickets are issued in the holder's name, and an identification document must be kept
+- One ticket covers three areas. The Colosseum, Roman Forum and Palatine ticket is valid for 24 hours, for a single access to the Colosseum without the arena and a single access to the Forum and Palatine. Tickets are issued in the holder's name, and
 
 ## 3 Mapstr Alternatives Compared in 2026
 
@@ -1202,7 +1266,7 @@ The list view, sorted by rating, distance or A to Z.
 
 - Limit: it does not import saves from Instagram, TikTok or other apps. Its listed features are swipe, save, map and go.
 
-The free plan includes 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on
+The free plan includes 3 trips, 2 destination searches a month, 2 custom pins a month and a daily
 
 ## 3 KDE Itinerary Alternatives Compared in 2026
 
@@ -1262,7 +1326,7 @@ KDE Itinerary's page (https://apps.kde.org/itinerary/) calls it a digital travel
 
 It also searches journeys from your current location, offers alternative connections when a train is cancelled, shows live delays and vehicle status on supported trains and long-distance buses, includes a currency converter and has indoor maps of stations and airports based on OpenStreetMap. The page says KMail with KDE Connect works best for getting bookings in, and it also names Nextcloud Mail with DavDroid.
 
-It runs on Android, Plasma Mobile and Linux, and its source code is released under the LGPL-2.0-or-later license. Its Google Play listing (https://play.google.com/store/apps/details?id=org.kde.itinerary) shows an update on 18 October 2026 and an Install button; check the listing for the price. The page lists version 26.08.2 as released on 8 October
+It runs on Android, Plasma Mobile and Linux, and its source code is released under the LGPL-2.0-or-later license. Its Google Play listing (https://play.google.com/store/apps/details?id=org.kde.itinerary) shows an update on 18 October 2026 and an Install button; check the listing for the price. The page lists version 26.08.2 as released on
 
 ## Wanderlog Alternatives: 5 Apps Compared, Prices Nov 2026
 
@@ -1306,9 +1370,7 @@ The Wanderlog alternative to pick depends on what you are leaving: Tripomatic fo
 
 Facts below were read on 20 November 2026 from each app's own page or store listing; the last row is Wanderlog for reference.
 
-Pound and euro figures use the ECB rate of 10 December 2026 ($1 = £0.77 = €0.92); stores charge their own local prices, which can differ.
-
-AppBest forPrice
+Pound and euro figures use the ECB rate of 10 December 2026 ($1 = £0.77 = €0.92); stores charge their own local
 
 ## Alternatives to TripIt (2026): 6 Apps vs TripIt Pro
 
@@ -1378,7 +1440,7 @@ A sample Lisbon trip: 16 saved places on the map.
 
 - Each place has photos, directions, its website and phone number.
 
-- Sort your saved list by rating, distance or A to Z,
+- Sort your saved list by
 
 ## Mindtrip Alternatives: Is It Free? Yes, 6 Apps Compared
 
@@ -1428,7 +1490,7 @@ Bookings. Mindtrip's Terms say reservations are made with a third-party booking 
 
 ##### What the pages do not say
 
-- Whether any paid tier exists. Mindtrip's how-we-make-money page, read 11 December 2026, lists no subscription
+- Whether any paid tier exists. Mindtrip's how-we-make-money page, read
 
 ## Polarsteps Plus Cost and 4 Alternatives by Need (2026)
 
@@ -1482,7 +1544,7 @@ On 8 December 2026 the closest Polarsteps alternative for tracking a trip is Fin
 
 Stay with Polarsteps if you want tracking and planning in one app: its homepage lists the planner, [the automatic route tracker](https://nomadswipe.com/alternatives/polarsteps-export-gps.html) and Travel Books, and its Plus page puts Plus at €8.99 a month or €29.99 a year (prices may vary by region) while planning, tracking and sharing stay free.
 
-Sources, read 8 December 2026: Polarsteps homepage (polarsteps.com), Polarsteps Plus page (polarsteps.com/plus), FindPenguins homepage (findpenguins.com), Wanderlog pricing page (wanderlog.com/pricing), TripIt homepage (tripit.com/web).
+Sources, read 8 December 2026: Polarsteps homepage (polarsteps.com), Polarsteps Plus page (polarsteps.com/plus), FindPenguins homepage (findpenguins.com), Wanderlog
 
 ## 4 Stippl Alternatives Compared in 2026
 
@@ -1544,7 +1606,7 @@ The base plan includes 3 trips, plus 2 destination searches and 2 custom pins a 
 
 Stippl's homepage describes a day-by-day plan with times, places and notes in one timeline, route planning that calculates distances and travel times, and an AI that turns a single prompt into a full itinerary. It also lists expense splitting with your travel crew, hotel search, documents, a journal and a packing list. It runs on iPhone, iPad, Android and the web, published by Stippl B.V.
 
-On price, Stippl's pricing text says the free plan includes unlimited trips, budgets, journals, packing lists and travel tracking. A single paid plan, Stippl Pro, starts from 4.99 euros a month
+On price, Stippl's pricing text says the free plan includes unlimited trips, budgets, journals, packing lists and travel tracking. A single paid plan, Stippl Pro, starts from 4.99 euros
 
 ## Sygic Travel Alternative Offline on Android (2026)
 
@@ -1600,9 +1662,7 @@ OptionWhat its page says works offlineWhat is missing or not statedPage read
 
 Tripomatic Premium (Sygic Travel)Offline maps in the mobile app that include all the places in your trip; the listing adds unlimited offline map downloads and walking navigationPremium only. No Premium price on the pages I readtripomatic.com; Google Play listing
 
-Google MapsDownloaded areas. Maps can guide you to a destination as long as the entire route is within the offline mapOffline, transit, bicycling and walking directions are unavailable, and driving has no traffic info or alternate routes. Some countries and regions cannot be downloaded. Maps expire and need updatingGoogle Maps Help
-
-Organic MapsOffline maps from OpenStreetMap,
+Google MapsDownloaded areas. Maps can guide you to a destination as long as the entire route is within the offline mapOffline, transit, bicycling and walking directions are unavailable, and driving has no traffic info or alternate routes. Some countries and regions cannot be downloaded. Maps expire and need updatingGoogle Maps
 
 ## Best Roadtrippers Alternatives 2026: Wanderlog and 5 More
 
@@ -1674,7 +1734,7 @@ A sample Lisbon trip: 16 saved places on the map.
 
 - You do not need a route to start. Pick a city and swipe through real places one card at a time.
 
-- Each place shows its photos, directions, website
+- Each
 
 ## Google Trips Alternatives: Use Google Maps or 5 Apps
 
@@ -1730,9 +1790,7 @@ TripomaticDay-by-day city itineraries with offline maps on PremiumFree plan with
 
 RoadtrippersRoad trips with stops along the routePer its homepage: Free ($0, 1 saved trip); Basic from $11.99 a monthBuilt for road trips rather than city swiping[Read](https://nomadswipe.com/alternatives/google-trips-alternatives.html#roadtrippers)
 
-PolarstepsA record of a trip as you goPlus €8.99 a month or €29.99 a yearA travel record rather than a shortlist[Read](https://nomadswipe.com/alternatives/google-trips-alternatives.html#polarsteps)
-
-#### 1.
+PolarstepsA record of a trip as you goPlus €8.99 a month or €29.99 a yearA travel record
 
 ## Layla Alternatives 2026: 6 Apps Incl. Wanderlog, Prices
 
@@ -1786,7 +1844,7 @@ What changed, last checked 9 November 2026.
 
 - Reviews. [Trustpilot](https://www.trustpilot.com/review/layla.ai) shows 4.3 out of 5 from 98 reviews, 83 of them in the last 12 months. Reviewers praise smooth booking, personalised trips and responsive human agents. Some say the AI forgot earlier instructions, that they needed several attempts to get a usable plan, or that confirmations were slow. Another trip planner that changed owners is covered in [what happened to Inspirock](https://nomadswipe.com/alternatives/inspirock-alternatives.html). If you used Inspirock, here is [an Inspirock alternative](https://nomadswipe.com/alternatives/inspirock-alternatives.html) comparison.
 
-None of this makes Layla a bad choice. It is a different kind of tool: a planning service with advisors and bookings. The options below are lighter, and some of them are better for a
+None of this makes Layla a bad choice. It is a different kind of tool: a planning service with advisors and bookings. The options below are lighter, and some
 
 ## GPSmyCity Alternatives: 5 Apps Compared in 2026
 
@@ -1840,7 +1898,7 @@ The listing says the app is free to download, shows In-app purchases, and says a
 
 ##### Best for: choosing real places in a city by swiping
 
-NomadSwipe is a trip planner for Android and iPhone. You pick
+NomadSwipe is a trip planner
 
 ## 5 Tripsy Alternatives for Android in 2026
 
@@ -1888,7 +1946,7 @@ Tripsy's [home page](https://tripsy.app/) says you can "instantly turn your rese
 
 The [pricing page](https://tripsy.app/pro) lists a free plan with unlimited trips, cloud sync, unlimited guests and flight search. Tripsy Pro adds forwarded reservations, smart import from files, links and text, expenses, flight update alerts, a calendar feed and documents, at $19 for one year in a November sale ($39 struck through) or $149 as a one-time purchase ($199 struck through), as the page showed on 27 Nov 2026. Apple's store lists several in-app purchase prices, so the price you see may differ by offer.
 
-The reason to look elsewhere is the platform. Its Apple store listing requires iOS 18, iPadOS 18, macOS 15, visionOS 2 or watchOS 10, and the [Android page](https://tripsy.app/android) offers a waitlist instead of an app. On Android you can view a trip at my.tripsy.app, while editing happens in the Tripsy app. Tripsy also offers an AI-assistant connector for building itineraries; its pages
+The reason to look elsewhere is the platform. Its Apple store listing requires iOS 18, iPadOS 18, macOS 15, visionOS 2 or watchOS 10, and the [Android page](https://tripsy.app/android) offers a waitlist instead of an app. On Android you can view a trip at my.tripsy.app, while editing happens in the Tripsy app. Tripsy also offers an AI-assistant
 
 ## Swipe Travel Apps for Places to Visit in a City, Compared
 
@@ -1946,7 +2004,7 @@ The free plan includes 3 trips, 2 destination searches a month, 2 custom pins a 
 
 ##### Best for: saving places and turning them into a day-by-day itinerary on iPhone
 
-Its App Store listing (the Italian storefront, so prices are in euros) describes swiping right to save a place and left to skip it. Its Trip Mode, listed as a premium feature, turns saved places into a day-by-day itinerary, can auto-plan it in one tap and can export the route to
+Its App Store listing (the Italian storefront, so prices are in euros) describes swiping right to save a place and left to skip it. Its Trip Mode, listed as a premium feature, turns saved places into a day-by-day itinerary, can auto-plan it in one tap and can export the
 
 ## Schengen Calculator: 90/180 Days Used and Left
 
@@ -2086,6 +2144,8 @@ Ou deixe o Wh em branco e informe a capacidade e a tensão. Wh = mAh × V ÷ 100
 
 Capacidade (mAh) Tensão (V)
 
+Compartilhar o resultado
+
 Ferramenta de planejamento, não orientação de viagem. As companhias aéreas podem definir limites mais rígidos, inclusive quantos power banks você pode levar. Confirme com a sua companhia antes de voar.
 
 #### Limites de Wh na bagagem de mão
@@ -2128,7 +2188,7 @@ Multiplique os mAh pelos volts e divida por 1.000: Wh = mAh × V ÷ 1000. Um pow
 
 Posso recarregar o celular com o power bank durante o voo?
 
-A ANAC proíbe recarregar o próprio power bank a bordo e sugere não usá-lo
+A ANAC proíbe recarregar o
 
 ## Lista de mala por clima e dias: o que levar na viagem | NomadSwipe
 
@@ -2171,6 +2231,8 @@ Informe quantos dias você vai ficar fora e quanta internet usa por dia. A calcu
 #### Sua viagem
 
 Informe os dias de viagem.
+
+Compartilhar o resultado
 
 Valores de planejamento, não dados de operadora. Os três perfis diários são estimativas aproximadas. Os pacotes variam de uma operadora para outra, então compare os GB e o prazo de validade do plano que você escolher.
 
@@ -2222,7 +2284,7 @@ Planejando para onde ir? O NomadSwipe é um app de planejamento de viagens para 
 
 Transparência: o NomadSwipe (Android e iPhone) é o nosso app.
 
-Veja também: [Calculadora Schengen 90/180 dias](https://nomadswipe.com/pt/calculadora-schengen.html) · [Calculadora de IOF para viagem](https://nomadswipe.com/pt/calculadora-iof-viagem.html) · [eSIM
+Veja também: [Calculadora Schengen 90/180
 
 ## Calculadora de IOF para viagem: cartão, dinheiro, pré-pago | NomadSwipe
 
@@ -2237,6 +2299,10 @@ Informe quanto você vai gastar no exterior, em reais, e escolha como vai pagar.
 #### Sua compra no exterior
 
 Informe o valor em reais.
+
+Compartilhar o resultado
+
+[Salve os lugares da viagem no NomadSwipe](https://nomadswipe.com/go/app/result/pt-calculadora-iof-viagem)
 
 O IOF é só um dos custos. A cotação do dólar ou do euro e a margem cobrada pelo emissor do cartão ou pela casa de câmbio ficam de fora desta conta. O valor em reais deve ser o da operação de câmbio, já convertido.
 
@@ -2286,11 +2352,7 @@ Pode, porque as alíquotas ficam em decreto. O texto consolidado do Decreto 6.30
 
 Não. A calculadora roda no seu navegador e nenhum valor é enviado a servidor.
 
-Planejando para onde ir? O NomadSwipe é um app de planejamento de viagens para Android e iPhone. Você desliza por lugares reais de uma cidade, salva os que gosta e vê a viagem inteira em um só mapa.
-
-[Baixar o NomadSwipe](https://nomadswipe.com/pt/get.html)
-
-Transparência: o NomadSwipe (Android e
+Planejando para onde ir? O NomadSwipe é um app de planejamento de viagens para Android e iPhone. Você desliza por lugares reais de uma cidade, salva os que gosta e
 
 ## Estatísticas de viagem 2026: 25 dados com fonte | NomadSwipe
 
@@ -2372,7 +2434,7 @@ DadoO que medeAnoFonte
 
 #### Dos nossos próprios dados
 
-- O NomadSwipe tem 3.578 lugares em 14 cidades; 2.272 deles (63%) informam
+- O NomadSwipe tem 3.578 lugares em
 
 ## Calculadora Schengen 90/180 días | NomadSwipe
 
@@ -2424,7 +2486,7 @@ Para revisar un día, cuenta 180 días hacia atrás desde él. Los días de esta
 
 ¿Cuándo se libera el siguiente día?
 
-Cuando un día de tu estadía sale de la ventana de 180 días. Si usaste 90 días del 1 de enero al 31 de marzo de 2026, el 30 de junio de 2026
+Cuando un día de tu estadía sale de la ventana de 180 días. Si usaste 90 días del 1 de enero al 31 de marzo de 2026,
 
 ## Convertidor de moneda para viajar: MXN, COP, PEN, CLP y ARS | NomadSwipe
 
@@ -2508,7 +2570,7 @@ Currencies the bank does not publish, such as the Vietnamese dong, Colombian pes
 
 Know your budget, then plan what to see. NomadSwipe is a trip planner for Android and iPhone. You swipe through real places in a city, save the ones you like, and see your whole trip on one map.
 
-[Get NomadSwipe on Google Play](https://nomadswipe.com/go/play/inline/currency)
+[Get NomadSwipe for Android or iPhone](https://nomadswipe.com/go/app/inline/currency)
 
 Disclosure: NomadSwipe (Android and iPhone) is our app.
 
@@ -2554,7 +2616,7 @@ The time difference is worked out for your travel date, so daylight saving chang
 
 Sleep sorted, now plan what to see. NomadSwipe is a trip planner for Android and iPhone. You swipe through real places in a city, save the ones you like, and see your whole trip on one map.
 
-[Get NomadSwipe on Google Play](https://nomadswipe.com/go/play/inline/jet-lag)
+[Get NomadSwipe for Android or iPhone](https://nomadswipe.com/go/app/inline/jet-lag)
 
 Disclosure: NomadSwipe (Android and iPhone) is our app.
 
@@ -2594,11 +2656,11 @@ Subscribe to the 2027 national holidays of a city in your calendar app: [Porto](
 
 Know when things close, then plan what to see. NomadSwipe is a trip planner for Android and iPhone. You swipe through real places in a city, save the ones you like, and see your whole trip on one map.
 
-[Get NomadSwipe on Google Play](https://nomadswipe.com/go/play/inline/holidays)
+[Get NomadSwipe for Android or iPhone](https://nomadswipe.com/go/app/inline/holidays)
 
 Disclosure: NomadSwipe (Android and iPhone) is our app.
 
-See also: [Schengen 90/180-day calculator](https://nomadswipe.com/schengen-calculator.html) · [Itinerary template](https://nomadswipe.com/itinerary-template.html) · [Travel app comparisons](https://nomadswipe.com/alternatives/) · [NomadSwipe home](https://nomadswipe.com/)
+See also: [PTO stretcher: most days off from your leave](https://nomadswipe.com/pto-stretcher.html) · [Schengen 90/180-day calculator](https://nomadswipe.com/schengen-calculator.html) · [Itinerary template](https://nomadswipe.com/itinerary-template.html) · [Travel app comparisons](https://nomadswipe.com/alternatives/) · [NomadSwipe home](https://nomadswipe.com/)
 
 ## 183-Day Rule Calculator: Tax Residency Day Counter | NomadSwipe
 
@@ -2632,11 +2694,11 @@ Your stays are never sent to us or saved. To come back to a count and add to it,
 
 Know where you can stay, then plan what to see. NomadSwipe is a trip planner for Android and iPhone. You swipe through real places in a city, save the ones you like, and see your whole trip on one map.
 
-[Get NomadSwipe on Google Play](https://nomadswipe.com/go/play/inline/day-count)
+[Get NomadSwipe for Android or iPhone](https://nomadswipe.com/go/app/inline/day-count)
 
 Disclosure: NomadSwipe (Android and iPhone) is our app.
 
-See also: [Schengen 90/180-day calculator](https://nomadswipe.com/schengen-calculator.html) · [Itinerary template](https://nomadswipe.com/itinerary-template.html) · [How many days in a city](https://nomadswipe.com/how-many-days.html) · [Travel app comparisons](https://nomadswipe.com/alternatives/) · [NomadSwipe home](https://nomadswipe.com/)
+See also: [PTO stretcher: most days off from your leave](https://nomadswipe.com/pto-stretcher.html) · [Schengen 90/180-day calculator](https://nomadswipe.com/schengen-calculator.html) · [Itinerary template](https://nomadswipe.com/itinerary-template.html) · [How many days in a city](https://nomadswipe.com/how-many-days.html) · [Travel app comparisons](https://nomadswipe.com/alternatives/) · [NomadSwipe home](https://nomadswipe.com/)
 
 ## Creator Link Kit: NomadSwipe Link, QR Code and Button for Your City Post | NomadSwipe
 
@@ -2816,39 +2878,39 @@ Entry status for tourism on an ordinary Indian passport, by country, with the of
 
 CountryCity decksFor Indian passport holdersOfficial source and date
 
-Greece[Athens](https://nomadswipe.com/cities/athens.md)Visa required (Schengen C visa)
+Greece[Athens](https://nomadswipe.com/go/app/inline/visa-for-indian-passport?d=athens)Visa required (Schengen C visa)
 
 India is on the EU list of countries whose nationals need a visa to cross the external border, for any short stay. The Schengen short-stay visa allows up to 90 days in any 180 days across the whole Schengen area. ETIAS does not apply: it is for visa-exempt travellers.[Regulation (EU) 2018/1806, Annex I (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1806)
 
 Checked 18 December 2026
 
-Spain[Barcelona](https://nomadswipe.com/cities/barcelona.md)Visa required (Schengen C visa)
+Spain[Barcelona](https://nomadswipe.com/go/app/inline/visa-for-indian-passport?d=barcelona)Visa required (Schengen C visa)
 
 India is on the EU list of countries whose nationals need a visa to cross the external border, for any short stay. The Schengen short-stay visa allows up to 90 days in any 180 days across the whole Schengen area. ETIAS does not apply: it is for visa-exempt travellers.[Regulation (EU) 2018/1806, Annex I (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1806)
 
 Checked 18 December 2026
 
-Italy[Rome](https://nomadswipe.com/cities/rome.md), [Bologna](https://nomadswipe.com/cities/bologna.md), [Naples](https://nomadswipe.com/cities/naples.md), [Turin](https://nomadswipe.com/cities/turin.md)Visa required (Schengen C visa)
+Italy[Rome](https://nomadswipe.com/go/app/inline/visa-for-indian-passport?d=rome), [Bologna](https://nomadswipe.com/go/app/inline/visa-for-indian-passport?d=bologna), [Naples](https://nomadswipe.com/go/app/inline/visa-for-indian-passport?d=naples), [Turin](https://nomadswipe.com/go/app/inline/visa-for-indian-passport?d=turin)Visa required (Schengen C visa)
 
 India is on the EU list of countries whose nationals need a visa to cross the external border, for any short stay. The Schengen short-stay visa allows up to 90 days in any 180 days across the whole Schengen area. ETIAS does not apply: it is for visa-exempt travellers.[Regulation (EU) 2018/1806, Annex I (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1806)
 
 Checked 18 December 2026
 
-Portugal[Lisbon](https://nomadswipe.com/cities/lisbon.md)Visa required (Schengen C visa)
+Portugal[Lisbon](https://nomadswipe.com/go/app/inline/visa-for-indian-passport?d=lisbon)Visa required (Schengen C visa)
 
 India is on the EU list of countries whose nationals need a visa to cross the external border, for any short stay. The Schengen short-stay visa allows up to 90 days in any 180 days across the whole Schengen area. ETIAS does not apply: it is for visa-exempt travellers.[Regulation (EU) 2018/1806, Annex I (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1806)
 
 Checked 18 December 2026
 
-Argentina[Buenos Aires](https://nomadswipe.com/cities/buenos-aires.md)Visa required, unless you hold a qualifying US visa
+Argentina[Buenos Aires](https://nomadswipe.com/go/app/inline/visa-for-indian-passport?d=buenos-aires)Visa required, unless you hold a qualifying US visa
 
 Indian citizens with a valid B1/B2, B2, B1, J, O, P (P1 to P3), E or H-1B US visa, or a US Green Card, may enter as tourists without a consular visa or electronic travel authorisation (Resolution 353/2025, in effect since 28 August 2025). Any other US visa does not count. Everyone else applies for a consular tourist visa, which is free for Indian nationals under a bilateral agreement.[Embassy of Argentina in India, tourist visa](https://eindi.cancilleria.gob.ar/en/01-tourist-visa)
 
 Checked 18 December 2026
 
-Mexico[Mexico City](https://nomadswipe.com/cities/mexico-city.md)Check the embassy
+Mexico[Mexico City](https://nomadswipe.com/go/app/inline/visa-for-indian-passport?d=mexico-city)Check the embassy
 
-We could not open Mexico’s official visa pages from our check (the embassy site blocked automated access), so we do not state a rule here. Ask the Embassy of Mexico in India whether you
+We could not open Mexico’s official visa pages from our check (the embassy site blocked automated access), so we do not state a rule here. Ask the Embassy
 
 ## Passport Validity Checker for Trip Dates | NomadSwipe
 
@@ -2919,6 +2981,8 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 #### Your pace and interests
 
 Showing normal pace with landmarks, museums and restaurants.
+
+Share this result
 
 Method: we count NomadSwipe deck places within 10 km of each city centre, once per Google place, and sort them into 7 interests by category (lodging, spas and services are left out). Days = places counted / places a day, rounded up, counting at most 10 places per interest: slow is 3 places a day, normal 5, fast 7 (our planning assumptions, not measured averages). Counts under 5 are not published and add no days. Read 2026-12-14.
 
@@ -3008,9 +3072,7 @@ Plan 4 days in Chiang Mai at a normal pace (5 places a day) to cover 20 deck pla
 
 - Day 2: 2 museums and galleries, 3 restaurants
 
-- Day 3: 3 museums and galleries, 2 restaurants
-
-- Day 4: 2 museums and galleries,
+- Day 3: 3 museums and galleries,
 
 ## Tourist Tax Calculator for 8 European Cities | NomadSwipe
 
@@ -3048,6 +3110,8 @@ When
 
 Price per night (EUR)
 
+Share this result
+
 Got your nights? Put them on a trip. NomadSwipe is a trip planner for Android and iPhone. You swipe through real places in a city, save the ones you like, and see your whole trip on one map.
 
 [Add these nights as a trip](https://nomadswipe.com/go/play/inline/tourist-tax)
@@ -3062,7 +3126,9 @@ Every rate is in euros and was read on 2026-12-14 from the official page in the 
 
 CityHow the tax is worked outNotesOfficial source
 
-Amsterdam12.5% of the overnight price for stays to 31 December 2026, 16% from 1 January 2027, both excluding VAT, whatever the number of guests.The 16% is in the city's published tourist tax ordinance, valid from 1 January 2027 (article text in Dutch).[City of Amsterdam: Tourist tax](https://www.amsterdam.nl/en/municipal-taxes/tourist-tax/) [Amsterdam tourist tax ordinance 2027 (Dutch)](https://lokaleregelgeving.overheid.nl/CVDR703815/2)
+Amsterdam12.5% of the overnight price for stays to 31 December 2026, 16% from 1 January 2027, both excluding VAT, whatever the number of guests.The 16% is in the city's published tourist tax ordinance, valid from 1 January 2027 (article text in Dutch).[City of Amsterdam: Tourist tax](https://www.amsterdam.nl/en/municipal-taxes/tourist-tax/)
+
+[Amsterdam tourist tax ordinance 2027 (Dutch)](https://lokaleregelgeving.overheid.nl/CVDR703815/2)
 
 Read 2026-12-24
 
@@ -3078,7 +3144,7 @@ Lisbon4.00 per guest over the age of 13 per overnight stay, for up to 7 nights p
 
 Read 2026-12-14
 
-ParisPer adult per night, all parts included (city, department, Grand Paris, Ile-de-France Mobilites): palace 15.93; 5 stars 11.70; 4 stars 8.45; 3 stars 5.53; 2 stars 3.25; 1 star 2.60. Unclassified lodging: 5% of the per-person nightly price plus the additional parts (16.25% in all), capped at 15.93.Unclassified: the per-person price is the booking price divided by all travellers, children included. Here it is divided by the adults you enter, so with children the result can run high. The City of
+ParisPer adult per night, all parts included (city, department, Grand Paris, Ile-de-France Mobilites): palace 15.93; 5 stars 11.70; 4 stars 8.45;
 
 ## Carry-On Size Checker for 21 Airlines | NomadSwipe
 
@@ -3086,7 +3152,7 @@ URL: https://nomadswipe.com/carry-on-size.html
 
 ### Carry-On Size Checker: Does Your Bag Fit 21 Airlines?
 
-Updated 14 December 2026. Runs in your browser. Every limit is copied from the airline's own baggage page.
+Updated 24 December 2026. Runs in your browser. Every limit is copied from the airline's own baggage page.
 
 A carry-on size checker compares your bag with the limit each airline publishes for the cabin bag that goes in the overhead bin and for the personal item that goes under the seat. Enter the packed size and weight in cm or inches, kg or lb. You get a pass or fail for 21 airlines, each with a link to its official baggage page and the date we read it.
 
@@ -3100,27 +3166,53 @@ Measure the outside of the packed bag at its widest, with wheels, handles and po
 
 [Packing list for this bag](https://nomadswipe.com/packing-list.html)
 
-#### How the check works
+#### Carry-on size limits for 21 airlines
 
-The three sides of your bag are sorted from longest to shortest and compared with the three sides of the limit, so the way you hold the tape does not matter. A bag that is exactly at the limit passes; a millimetre over fails. Some airlines limit the sum of the three sides instead, and those are checked as a sum. Weight is checked only when you enter one and the airline publishes a weight limit. Inches and cm, kg and lb are converted before the comparison, and an airline that prints both units is checked against either.
+Longest side first, as each airline publishes it. Every page was read on the date in its row.
 
-#### Cabin bag and personal item
+AirlineCabin bagPersonal itemSource
 
-The cabin bag goes in the overhead bin. The personal item must fit under the seat in front of you. On many low-cost fares only the personal item is free and the larger cabin bag is a paid add-on or needs priority boarding; the note under each limit says so. Fares, routes and aircraft change the allowance, and your booking is the final word.
+Air Canada55 x 40 x 23 cmNo weight limit; you must lift it into the bin yourself43 x 33 x 16 cm[Official page](https://www.aircanada.com/ca/en/aco/home/plan/baggage/carry-on.html)2026-12-14
 
-#### Where the numbers come from
+Air New Zealand55 x 40 x 23 cm, 7 kgEconomy; Premium Economy and Business may carry 2 bags35 x 30 x 15 cm[Official page](https://www.airnewzealand.co.nz/carry-on-baggage)2026-12-14
 
-Each row links to the airline's own baggage page, and the date is the day we read it. Only airlines whose own baggage page we have read are in the table, and no third-party numbers are used. The limits are re-checked against those pages every month. Airlines also measure at the gate: a full soft bag that fits when empty may not fit when packed.
+airBaltic55 x 40 x 23 cm, 8 kg8 kg is the total with the personal item (Economy Basic); extra weight is a paid upgrade40 x 30 x 15 cm[Official page](https://www.airbaltic.com/en/hand-baggage)2026-12-14
 
-#### After the bag fits
+American Airlines22 x 14 x 9 in (56 x 36 x 23 cm)No weight limit stated18 x 14 x 8 in (45 x 35 x 20 cm)[Official page](https://www.aa.com/i18n/travel-info/baggage/carry-on-baggage.jsp)2026-12-14
 
-Once the bag fits, plan what goes in it with the [packing list by city and month](https://nomadswipe.com/packing-list.html), and the trip itself in the app.
+British Airways56 x 45 x 25 cmNo cabin weight limit stated; you must lift it into the bin unaided40 x 30 x 15 cmSome fares list 45 x 36 x 20 cm[Official page](https://www.britishairways.com/content/information/baggage-essentials)2026-12-14
 
-Plan the trip you are packing for. NomadSwipe is a trip planner for Android and iPhone. You swipe through real places in a city, save the ones you like, and see your whole trip on one map.
+Delta Air Lines22 x 14 x 9 in (56 x 35 x 23 cm)No weight limit stated; Delta Connection flights may allow a personal item onlyNo size published[Official page](https://www.delta.com/us/en/baggage/carry-on-baggage)2026-12-14
 
-Disclosure: NomadSwipe (Android and iPhone) is our app.
+easyJet56 x 45 x 25 cm, 15 kgLarge cabin bag, paid add-on45 x 36 x 20 cm, 15 kgIncluded, goes under the seat[Official page](https://www.easyjet.com/en/help/baggage/cabin-bags)2026-12-14
 
-See also: [Packing list](https://nomadswipe.com/packing-list.html) · [Layover planner](https://nomadswipe.com/layover.html) · [Jet lag planner](https://nomadswipe.com/jet-lag.html) · [NomadSwipe home](https://nomadswipe.com/)
+Emirates55 x 38 x 22 cm, 7 kgEconomy; Premium Economy 10 kgNo size published[Official page](https://www.emirates.com/english/before-you-fly/baggage/cabin-baggage-rules/)2026-12-14
+
+Eurowings55 x 40 x 23 cm, 8 kgLarge hand luggage, not in every fare40 x 30 x 25 cmSmall underseat bag[Official page](https://www.eurowings.com/en/information/baggage/hand-baggage.html)2026-12-14
+
+Finnair55 x 40 x 23 cm, 8 kg8 kg is the total with the small bag (Economy); Superlight has a small bag only40 x 30 x 15 cm[Official page](https://www.finnair.com/us-en/baggage-on-finnair-flights/carry-on-baggage)2026-12-14
+
+Frontier Airlines24 x 16 x 10 in, 35 lbCarry-on bag, paid18 x 14 x 8 in, 35 lbIncluded[Official page](https://www.flyfrontier.com/travel/travel-info/bag-options/)2026-12-14
+
+JetBlue22 x 14 x 9 inNo weight limit stated17 x 13 x 8 in[Official page](https://www.jetblue.com/at-the-airport/baggage-information)2026-12-14
+
+Lufthansa55 x 40 x 23 cm, 8 kgNot included in Economy Basic on short and medium-haul40 x 30 x 15 cm[Official page](https://www.lufthansa.com/us/en/carry-on-baggage.html)2026-12-14
+
+Qatar Airways50 x 37 x 25 cm, 7 kgEconomyNo size published[Official page](https://www.qatarairways.com/en/baggage/allowance.html)2026-12-14
+
+Ryanair55 x 40 x 20 cm, 10 kgPaid: Priority & 2 Cabin Bags40 x 30 x 20 cmIncluded, goes under the seat[Official page](https://help.ryanair.com/hc/en-us/articles/12888036565521-Ryanair-s-Bag-Policy)2026-12-14
+
+SAS55 x 40 x 23 cm, 8 kgNot included in Light fares within Europe40 x 30 x 15 cm[Official page](https://www.flysas.com/en/travel-info/baggage/carry-on)2026-12-14
+
+Singapore Airlines115 cm in total, 7 kgEconomy; the three sides added togetherNo size published[Official page](https://www.singaporeair.com/en_UK/us/travel-info/baggage/cabin-baggage/)2026-12-14
+
+SWISS55 x 40 x 23 cm, 8 kgNot included in Economy Basic on short and medium-haul40 x 30 x 15 cm[Official page](https://www.swiss.com/us/en/prepare/baggage/hand-baggage)2026-12-14
+
+TAP Air Portugal55 x 40 x 25 cm, 10 kg40 x 30 x 15 cm, 2 kg[Official page](https://www.flytap.com/en-gb/baggage/hand-baggage)2026-12-14
+
+WestJet56 x 36 x 23 cmNo weight limit stated41 x 33 x 15 cm[Official page](https://www.westjet.com/en-ca/baggage/carry-on)2026-12-14
+
+Wizz Air55
 
 ## Country Card: Plugs, Voltage and Emergency Numbers | NomadSwipe
 
@@ -3200,7 +3292,7 @@ Your choices stay in the page address, so you can bookmark the list or send it t
 
 Know what to pack, now plan what to see. NomadSwipe is a trip planner for Android and iPhone. You swipe through real places in a city, save the ones you like, and see your whole trip on one map.
 
-[Get NomadSwipe on Google Play](https://nomadswipe.com/go/play/inline/packing-list)
+[Get NomadSwipe for Android or iPhone](https://nomadswipe.com/go/app/inline/packing-list)
 
 Disclosure: NomadSwipe (Android and iPhone) is our app.
 
@@ -3233,6 +3325,8 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 Day 1 is a (optional, lets "Day 2" lines get a weekday) Not setMondayTuesdayWednesdayThursdayFridaySaturdaySunday
 
 Paste your itinerary (up to 40 place lines are used)
+
+Or load a calendar file (.ics, e.g. a TripIt export; read in your browser, never uploaded)
 
 Show on map
 
@@ -3368,9 +3462,7 @@ The day two stops are spread across the city. Plan a metro or taxi hop between t
 
 - Cinemas NOS Amoreiras: a cinema at Amoreiras, a good indoor pick for the late afternoon.
 
-- Cervejaria Ramiro: a seafood restaurant on Avenida Almirante Reis, for dinner.
-
-Also on the sample
+- Cervejaria Ramiro: a seafood restaurant on Avenida Almirante Reis,
 
 ## NomadSwipe MCP server: search city places from your AI assistant
 
@@ -3396,7 +3488,11 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 - search_city_places(city, query?, limit≤20): places in a city, each with id, name, city, category, short description, a Google Play link and an App Store link.
 
+- get_city_summary(city): place count for a city deck.
+
 - get_place(id): one place card by an id from the search.
+
+- map_places(places, city?): 1-25 place names in, a nomadswipe.com map link (map_url) and the city page (city_url, or null) out.
 
 #### Install
 
@@ -3418,7 +3514,7 @@ Add to ~/.cursor/mcp.json:
 
 curl -s https://nomadswipe.com/mcp -H "content-type: application/json" -H "accept: application/json, text/event-stream" \ -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_city_places","arguments":{"city":"Lisbon","limit":5}}}'
 
-Limits: 30 requests a minute per IP. Place data comes from the NomadSwipe app's city decks; check opening hours before you go. Get the app on [Google Play](https://nomadswipe.com/go/play/inline/mcp-docs) (Android).
+Limits: 30 requests a minute per IP. Place data comes from the NomadSwipe app's city decks; check opening hours before you go. Get the app on [Google Play](https://nomadswipe.com/go/play/inline/mcp-docs) (Android) or the [App Store](https://nomadswipe.com/go/ios/inline/mcp-docs) (iPhone).
 
 ## Free Itinerary Template: Printable Day-by-Day Travel Plan
 
@@ -3448,7 +3544,7 @@ Yes: the day sheet below is a table for each day, with the date and neighborhood
 
 Type into the fields. It stays in this browser until you press Clear, and is not sent anywhere.
 
-Copy as text Print or save as PDF
+Copy as text Print or save as PDF Clear
 
 Trip name City Dates
 
@@ -3504,7 +3600,7 @@ Put the places in one neighborhood on the same day. Walking between two spots in
 
 #### How to save an itinerary as a PDF
 
-- On this page: fill in your days, select Print or save as PDF, then pick Save as PDF as the destination in the print dialog. Only the day sheet is
+- On this page: fill in your days, select Print or save as PDF, then pick Save as PDF as the destination in the
 
 ## Best Trip Planner Apps in 2026: 9 Compared to Google Maps
 
@@ -3556,8 +3652,6 @@ AppPlatformsPrice modelSaving places
 
 This page compares nine trip planner apps, plus Google Maps as the free baseline for saved places. Updated 20 November 2026: I re-read the Wanderlog, Mapstr, Google Maps and TripIt pages that day, and the other apps were read on 2 November 2026. For scale, [Wanderlog says over 1 million people have tried it](https://wanderlog.com/); NomadSwipe is a much smaller app. For booking tours rather than planning, see [apps like Viator](https://nomadswipe.com/alternatives/apps-like-viator.html) or [which is better, Viator or GetYourGuide](https://nomadswipe.com/alternatives/which-is-better-viator-or-get-your-guide.html). If time zones matter on your trip, see [trip planners that handle time zones](https://nomadswipe.com/alternatives/which-trip-planner-with-time-zones.html).
 
-No app here is the best
-
 ## Las Vegas (Nevada) 2-Day Itinerary: 17 Stops by Opening Days
 
 URL: https://nomadswipe.com/alternatives/las-vegas-2-day-itinerary.html
@@ -3604,7 +3698,7 @@ Day one stays on one road. By straight line between stored coordinates, every st
 
 - 8:00, Bouchon Bakery: stored as a bakery at 3355 Las Vegas Blvd S, open daily from 6 AM to 5 PM, 4.1 from 2,238 reviews. It is the first stop of the day and the furthest from the reference point, at 1.08 km.
 
-- 10:00, Madame Tussauds Las Vegas: stored as a tourist attraction at 3377 Las Vegas Blvd S, open daily 10
+- 10:00, Madame Tussauds Las Vegas: stored as a tourist attraction at 3377 Las
 
 ## Chicago 2-Day Itinerary: 16 Stops Matched to Opening Days
 
@@ -3648,7 +3742,7 @@ Of the 501 distinct places in the Chicago deck, 213 are sights by my grouping, 8
 
 #### Which days of the week work
 
-I parsed the stored weekly hours of the 14 stops that have them with a script, set a suggested start time for each, and tested every weekday. A stop fails a day if its stored hours are closed or do not cover the start time. The Jay Pritzker Pavilion and the Chicago Theatre have no
+I parsed the stored weekly hours of the 14 stops that have them with a script, set a suggested start time for each, and tested every weekday. A stop fails a day if its stored hours are closed or do not cover the start time. The Jay Pritzker Pavilion
 
 ## Buenos Aires 2-Day Itinerary: 16 Stops Matched to Opening Days
 
@@ -3694,9 +3788,7 @@ Swipe the real places for Buenos Aires and save the ones you like.
 
 #### Which days of the week work
 
-I parsed the stored weekly hours of the 14 stops that have them with a script, set a suggested start time for each, and tested every weekday. A stop fails a day if its stored hours are closed or do not cover the start time. Casa Rosada and the Mafalda statue have no stored hours, so the script cannot test them.
-
-Weekday
+I parsed the stored weekly hours of the 14 stops that have them with a script, set a suggested start time for each, and tested every weekday. A stop fails a day if its stored hours are closed or do not cover the start time. Casa Rosada and the Mafalda statue have no stored hours, so
 
 ## Google Maps List Limit: 3,000 Entries per Google, 500 Reported (2026)
 
@@ -3746,7 +3838,7 @@ For a trip the cap rarely matters. My own 2-day city plans hold 15 to 17 stops, 
 
 #### NomadSwipe
 
-Different need: NomadSwipe does not replace a Google Maps list.
+Different need: NomadSwipe does not replace a Google
 
 ## How to Save Places on Google Maps for a Trip: 8 Steps
 
@@ -3786,7 +3878,7 @@ WanderlogFull itineraries on a map: places color-coded by day or category, time 
 
 NomadSwipeDeciding before saving: you swipe through real places in any city, the cards show category, rating, distance and opening status where known, and the places you save go to a trip with a trip map and a list sortable by rating, distance or A to Z. Custom pins cover anything the cards miss.Android and iPhone. Free plan: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium is $4.99 monthly or $49.99 lifetime.Android and iPhone, with the free-plan limits shown, and no day-by-day scheduler, so grouping days is still your job.From the Google Play listing, checked 2 and 3 November 2026. The listing was not re-checked on 20 November.
 
-Pin DropOne map for a whole trip: save places from links, screenshots and photos, tag them (eat, stay, maybe, must), and route up to four stops.iPhone, Android and web. Saving and organizing places is free for personal use, with unlimited pins and tags. Solo is $7.99 a month billed annually and unlocks unlimited multi-stop routing.Full offline maps are not available yet: pins dropped without a signal sync when you are back online.[Pin Drop for travel](https://pindrop.it/travel), [Pin
+Pin DropOne map for a whole trip: save places from links, screenshots and photos, tag them (eat, stay, maybe, must), and route up to four stops.iPhone, Android and web. Saving and organizing places is free for personal use, with unlimited pins and tags. Solo is $7.99 a month billed annually and unlocks unlimited multi-stop routing.Full offline maps are not available yet: pins dropped without a signal sync when you are back online.[Pin Drop for
 
 ## Free Itinerary Apps: 9 Free Tiers and Trial Options Compared
 
@@ -3838,9 +3930,7 @@ NomadSwipe is listed first because it is our app. It does not build an itinerary
 
 ToolOnline or appWhat the free tier gives youWhere the limit is
 
-[NomadSwipe](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html#nomadswipe)Android and iPhone apps3 trips, 2 destination searches a month, 2 custom pins a monthA daily limit on saves; Premium (Monthly or Lifetime) lifts the limits
-
-[Wanderlog](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html#wanderlog)Browser planner, plus iPhone
+[NomadSwipe](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html#nomadswipe)Android and iPhone apps3 trips, 2 destination searches a month, 2 custom pins a monthA daily limit on saves; Premium (Monthly or Lifetime) lifts the
 
 ## Offline Trip Planner App for Android: Without Internet
 
@@ -3936,7 +4026,7 @@ Day one stays on one hill. By straight line between stored coordinates, the eigh
 
 - Riso Restaurant&Terrace: stored as a restaurant, 0.7 km from the coffee shop. Stored hours show it open 11:30 AM to 11:30 PM every day. End the day here.
 
-Day 1 stops with the values stored
+Day
 
 ## Abu Dhabi 2-Day Itinerary: 15 Stops Matched to Opening Days
 
@@ -3982,7 +4072,7 @@ Swipe the real places for Abu Dhabi and save the ones you like.
 
 #### Which days of the week work
 
-I parsed the stored weekly hours of the 13 stops that have them with a script and tested each start time on each of the seven weekdays. A stop fails a day if it is stored as closed, if its hours do not cover the start time, or if the start leaves under one hour before closing. The script reads day names rather than list positions, because the stored week starts on Saturday on most cards and on Friday on others. Times past midnight and split windows, such as White's breakfast and
+I parsed the stored weekly hours of the 13 stops that have them with a script and tested each start time on each of the seven weekdays. A stop fails a day if it is stored as closed, if its hours do not cover the start time, or if the start leaves under one hour before closing. The script reads day names rather than list positions, because the stored week starts on Saturday on most cards and on Friday on others. Times past midnight and split
 
 ## Google Maps Offline Trip: Saved Places Without Internet
 
@@ -4032,7 +4122,7 @@ Google Maps offline, as stated on Google Maps Help (read 7 November 2026)
 
 FeatureOffline, per Google's pagesWhere it is stated
 
-Driving navigationWorks, as long as the entire route is within the downloaded map.Download areas and navigate offline (Android and iPhone versions)
+Driving navigationWorks, as long as the entire route is within the downloaded map.Download areas and
 
 ## Which Day Are Museums Closed? Monday, Across 17 Cities
 
@@ -4124,7 +4214,7 @@ Buenos Aires (under 10)31 of 33 of 3
 
 Vienna0no museum or gallery has stored hoursnone
 
-In 12 of the 14 ranked cities at least 36% of the stored museums and galleries are closed on Monday, and in Tallahassee, Mobile and New York City it is two thirds or more. Las Vegas (15%) and Sedona (16%) are the exceptions. Tuesday is its own pattern: it is as bad as Monday in Brugge (44% each), while Sofia stores no Tuesday closures among its 23 and Yerevan one among 29. Athens is the one ranked city where Sunday beats Monday: 12 of 28 stored as closed on Sunday against 10 on Monday. Why
+In 12 of the 14 ranked cities at least 36% of the stored museums and galleries are closed on Monday, and in Tallahassee, Mobile and New York City it is two thirds or more. Las Vegas (15%) and Sedona (16%) are the exceptions. Tuesday is its own pattern: it is as bad as Monday in Brugge (44% each), while Sofia stores no Tuesday closures among its 23 and Yerevan one among 29. Athens is the one ranked city where Sunday beats Monday: 12 of 28 stored as closed on
 
 ## How to Use Wanderlog: Step-by-Step Guide for 2026
 
@@ -4178,9 +4268,7 @@ The help articles I read are all dated March 2023, so a button name may have mov
 
 ##### 3. Check the map.
 
-- The [App Store listing](https://apps.apple.com/app/id1476732439) says every place you add is immediately pinned on a [Google Maps](https://nomadswipe.com/alternatives/how-to-export-locations-from-google-maps.html)-based travel map. To simplify it, open the layers button on the map and tick or untick a list or day to show or hide its pins ([Hide lists or days on map](https://help.wanderlog.com/hc/en-us/articles/5159543865499-Hide-lists-or-days-on-map)).
-
-##### 4. Move places into
+- The [App Store listing](https://apps.apple.com/app/id1476732439) says every place you add is immediately pinned on a [Google Maps](https://nomadswipe.com/alternatives/how-to-export-locations-from-google-maps.html)-based travel map. To simplify it, open the layers button on the map and tick or untick a list or day to show or hide its pins ([Hide lists or days on
 
 ## What Is Wanderlog? The Trip Planner App Explained (2026)
 
@@ -4242,7 +4330,7 @@ For the button-by-button version, read [how to use Wanderlog, step by step](http
 
 - It is more than you need if your question is only "what should I see and eat in this one city". Then most of the planner sits unused, and choosing the places is the hard part.
 
-- Offline is the check to make first. The help center calls downloading a plan for offline use a Pro feature, while the U.S. App Store listing says plans are stored offline automatically. Open your trip on a connection and
+- Offline is the check to make first. The help center calls downloading a plan for offline use a Pro feature, while the U.S. App Store listing says plans are stored offline automatically. Open
 
 ## Wanderlog Guide: Every Wanderlog Question Answered in One Place (2026)
 
@@ -4306,7 +4394,7 @@ QuestionShort answer
 
 #### How this guide is kept
 
-Every answer above is a one-line summary of a page that cites Wanderlog's help center, its store listings or a dated check. When one of those pages is updated, its line here changes the same day. Pages are grouped by the job you came with: understanding the
+Every answer above is a one-line summary of a page that cites Wanderlog's help center, its store listings or a dated check. When one of those pages is updated, its line here changes the same day. Pages are grouped by the
 
 ## What Is Mindtrip? The AI Travel Planner Explained (2026)
 
@@ -4364,7 +4452,7 @@ Prefer picking places by swiping? Keep the ones you like and see them on one map
 
 #### Mindtrip or something lighter
 
-NomadSwipe is our app. It does one job a chat planner does, choosing places: it deals real places in a city as cards with category, rating, distance and opening status, you swipe right to save and left to skip, and the saved places land in a trip and on a map. It has no AI chat, no booking and no timed itinerary. It is on Android and
+NomadSwipe is our app. It does one job a chat planner does, choosing places: it deals real places in a city as cards with category, rating, distance and opening status, you swipe right to save and left to skip, and the saved places land in a trip and on a map. It has no AI chat, no booking and no timed
 
 ## How to Use TripIt in 5 Steps (Checked Dec 2026)
 
@@ -4418,7 +4506,7 @@ StepWhat you doWhere TripIt says to do it
 
 ##### 3. Add what email cannot carry by hand.
 
-- Manual entry is for bookings you have no email for, or for things
+- Manual entry is for bookings you have
 
 ## Google My Maps Alternatives: Wanderlog and 5 Trip Planners
 
@@ -4458,7 +4546,7 @@ The best Google My Maps alternative depends on the job: on 9 December 2026, pick
 
 - Sharing: link sharing for specific people, or a public map anyone can find; [export](https://nomadswipe.com/alternatives/how-to-export-locations-from-google-maps.html) a map to KML/KMZ and a single layer to CSV, but not a whole map to CSV ([Share, download, or print your map](https://support.google.com/mymaps/answer/3109452?hl=en)).
 
-So stay with My Maps if you are at a computer and want to draw every pin and route. Move to an app if you plan on your phone, since the My Maps pages describe viewing a finished map on a phone, not building one. For apps that save and export locations, the [best GPS app to
+So stay with My Maps if you are at a computer and want to draw every pin and route. Move to an app if you plan on your phone, since the My Maps pages describe viewing a finished map on a phone, not building one. For apps that save and export
 
 ## Atlas Obscura Alternatives: 6 Apps for Odd Places (2026)
 
@@ -4512,7 +4600,7 @@ That is the reason no single app replaces it: the value is a large set of curate
 
 ##### NomadSwipe: if you want to pick the places to see in a city
 
-NomadSwipe is an Android and iPhone trip planner. You pick
+NomadSwipe is an Android
 
 ## Apps Like Visit A City: Wanderlog and 5 Alternatives
 
@@ -4558,7 +4646,7 @@ There are several apps and sites with similar names, so here is what I mean: the
 
 The Google Play listing calls it "the ultimate travel app for planning your city sightseeing trip". Its bullets say you can create a customized itinerary, book tours and activities in a few taps, browse landmarks, historical sites and lesser-known places, and read details and reviews. The listing shows 1M+ downloads, an In-app purchases label, a price range of $4.99 - $49.99 per item, and an update on 12 October 2026. The What's new text for the current Android version lists purchasing tours and tickets in the app, suggestions based on your location, opening hours and offline maps.
 
-Its App Store listing uses the same wording, shows two in-app purchases named Visit A City Premium Content that match the ends of that Google Play price range, and lists the seller as Visitacity inc with the copyright to Visit A City Ltd. Google Play names the developer simply Visit A City. Those are different names in two listings, so I do not say which company runs it. Its website, [visitacity.com](https://www.visitacity.com/), returned an error page when I read it, so I use no website facts for this app.
+Its App Store listing uses the same wording, shows two in-app purchases named Visit A City Premium Content that match the ends of that Google Play price range, and lists the seller as Visitacity inc with the copyright to Visit A City Ltd. Google Play names the developer simply Visit A City. Those are different names in two listings, so I do not say which company runs it. Its website, [visitacity.com](https://www.visitacity.com/), returned an error page when I read it, so I use
 
 ## What Happened to Wanderlog? Changes Through Nov 2026
 
@@ -4604,7 +4692,7 @@ To tell whether Wanderlog is down or the fault is on your side, open wanderlog.c
 
 - What the app shows offline. The help center article (10 March 2023, read again 9 December 2026) says Pro members can save a trip plan for offline access: open the trip, let it finish loading, and look for the download icon next to it on the Profile tab.
 
-To keep your plan whatever happens, do it while you have a connection: save the trip for offline use as above if you are a Pro
+To keep your plan whatever happens, do it while you have a connection: save the trip for offline use as
 
 ## Does Google My Maps Work Offline? What Google's Help Says
 
@@ -4652,7 +4740,7 @@ Yes, Google Maps works offline for an area you download while connected: Google'
 
 Google Maps is the everyday maps app; Google My Maps is the separate tool for building a custom map with your own pins and layers. The two names get mixed up, and the offline answer differs. To save an area in Google Maps on Android, Google's steps are: connect to the internet, sign in, search for a place, swipe right in the placesheet, then tap More, Download offline map, Download. You can also tap your profile picture, then Offline maps, then Select your own map and adjust the area.
 
-Google lists the limits: transit, bicycling and walking directions are unavailable offline, and a driver offline
+Google lists the limits: transit, bicycling and walking directions are
 
 ## How to Add Places on Wanderlog: 6 Ways, Checked Dec 2026
 
@@ -4716,7 +4804,7 @@ Forward an email or connect GmailImports flight and hotel bookings into the plan
 
 ##### 2. Search Wanderlog's own library.
 
-- The [plan a trip page](https://wanderlog.com/plan-a-trip) says you can search and
+- The [plan a trip
 
 ## Apps Similar to Rome2Rio: 5 Alternatives Compared, Nov 2026
 
@@ -4776,7 +4864,7 @@ A sample Lisbon trip: 16 saved places on the map.
 
 ##### Where it is not a Rome2Rio alternative
 
-- It does not search trains, buses, ferries or flights, show fares or plan a
+- It does not search trains, buses, ferries or
 
 ## Trip.com Alternatives: Wanderlog and 3 Trip Planners
 
@@ -4824,7 +4912,7 @@ Trip.comBooking: flights, hotels, trains, car hire, tours, e-sim, insuranceNo pl
 
 [TripIt](https://nomadswipe.com/alternatives/trip-com-alternatives.html#tripit)Organizing a trip from bookings you already madeForward confirmations to build the itinerary, upload PDFs and boarding passes, maps and directions, calendar sync, sharing5M+ downloads, 4.7
 
-[Tripomatic](https://nomadswipe.com/alternatives/trip-com-alternatives.html#tripomatic)Day-by-day trip planner (formerly Sygic Travel)AI trip planner, travel times and walking distances, costs and notes, friend collaboration; offline maps need Premium1M+ downloads,
+[Tripomatic](https://nomadswipe.com/alternatives/trip-com-alternatives.html#tripomatic)Day-by-day trip planner (formerly Sygic Travel)AI trip planner, travel times and walking distances, costs and notes, friend
 
 ## Apps Like Maps.ME: 5 Offline Map Alternatives, Nov 2026
 
@@ -4934,7 +5022,7 @@ Tripadvisor's own Help Center and Trips pages returned a 403 error on this date.
 
 NomadSwipe is an Android and iPhone trip planner for finding places. You pick a city and it shows real places one card at a time. Tap Save or swipe right to keep a place, and tap Skip or swipe left to pass. Saved places are pinned on a map for that trip, and you can build a trip plan from them.
 
-A place card with Skip and Save.
+A
 
 ## Apps Like Citymapper: 4 Alternatives Compared, Dec 2026
 
@@ -4988,7 +5076,7 @@ Who leaves it, and why, is not something these pages say. The usual reasons are 
 
 ##### The other half of a city trip
 
-NomadSwipe is our app. It is an Android and iPhone app: pick a city and it deals real places one card
+NomadSwipe is our app. It is an Android and iPhone app: pick a city and
 
 ## Is Stippl Worth It? Verdict on the Pro Plan in 2026
 
@@ -5036,7 +5124,7 @@ NomadSwipe (Android and iPhone) is our app. It does one narrow job: it deals rea
 
 The [official site](https://stippl.io) describes it as an all-in-one planner: "Describe your dream trip and the AI builds a full day-by-day itinerary." The home page also lists route planning with distances and travel times, hotel search, expense tracking, packing lists, document storage, a journal, shareable trip videos and an eSIM for data in 190+ countries. It says Stippl runs on iOS, Android and as a web app. People who used the Inspirock trip planner and want something similar can read [what happened to Inspirock](https://nomadswipe.com/alternatives/inspirock-alternatives.html) and which apps are comparable.
 
-The U.S. [App Store listing](https://apps.apple.com/app/id6443617088) adds the plain list: a visual route planner for multi-city trips, an hour-by-hour day planner, an [expense tracker with bill splitting](https://nomadswipe.com/alternatives/travelspend-alternatives.html), a travel journal, a booking organizer for flights, hotels and trains, and a world map of visited countries. The seller is Stippl B.V. The Google Play listing for the Android app carries the title "Stippl: AI Travel Planner"; my fetch
+The U.S. [App Store listing](https://apps.apple.com/app/id6443617088) adds the plain list: a visual route planner for multi-city trips, an hour-by-hour day planner, an [expense tracker with bill splitting](https://nomadswipe.com/alternatives/travelspend-alternatives.html), a travel journal, a booking organizer for flights, hotels and trains, and a world map of visited countries. The seller is Stippl B.V. The Google Play listing for the Android app carries the title
 
 ## Inspirock Trip Planner Alternative: 5 Apps Compared
 
@@ -5088,7 +5176,7 @@ AppGoogle Play on 13 Nov 2026: rating, downloads, updatedHow the plan starts, pe
 
 [NomadSwipe](https://nomadswipe.com/alternatives/inspirock-alternatives.html#nomadswipe)
 
-Different need: places to choose, not a written planNot
+Different need: places
 
 ## TripCase Alternative Free: App Shut Down, 5 Apps Compared
 
@@ -5148,7 +5236,7 @@ Ratings and download bands are the figures Google Play showed for the U.S. Engli
 
 ##### The step before the itinerary
 
-NomadSwipe is our app. It is not a TripCase replacement. It does not read confirmation emails, hold tickets or send flight alerts. It is an Android and iPhone app for the
+NomadSwipe is our app. It is not a TripCase replacement. It does not read confirmation emails, hold tickets or send flight alerts. It is an
 
 ## Organic Maps Alternative Routes, Plus 3 Other Routing Apps
 
@@ -5202,7 +5290,7 @@ Different need: picking what to see once you are thereNo: not a navigation appNo
 
 #### What Organic Maps does for routing today
 
-The [Organic Maps site](https://organicmaps.app/) describes a privacy-focused [offline maps app](https://nomadswipe.com/alternatives/pocket-earth-alternatives.html) with GPS navigation, track recording and route planning for hiking, cycling, running and driving, built on OpenStreetMap data and "absolutely
+The [Organic Maps site](https://organicmaps.app/) describes a privacy-focused [offline maps app](https://nomadswipe.com/alternatives/pocket-earth-alternatives.html) with GPS navigation, track recording and route planning for hiking, cycling, running and driving,
 
 ## Is Wanderlog Pro Worth It? Free Covers Most Trips (2026)
 
@@ -5242,7 +5330,7 @@ Updated 15 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app
 
 - Free: $0 on the [Pro page](https://wanderlog.com/pro), with unlimited places, live collaboration with friends, flight, hotel and car import, smart recommendations, and an itinerary and map in one view. The help center adds that the number of trips and people you plan with is never restricted.
 
-- Pro: "Pro Annual" on the [Pro page](https://wanderlog.com/pro), starting at $39.99 a year, with a free-trial
+- Pro: "Pro Annual" on the [Pro page](https://wanderlog.com/pro), starting at
 
 ## Lambus vs Wanderlog: Which Trip Planner Fits, Dec 2026
 
@@ -5316,7 +5404,7 @@ RoutesRoute planner; travel time between waypoints is PROTimes and distances bet
 
 AIConnector for ChatGPT, Claude and Gemini; a chatbot is a PRO featureUnlimited AI assistance is listed under Pro
 
-Limits stated on the unpaid tierNone stated; PRO lists unlimited data storage, so some cap is implied but not
+Limits stated on the unpaid tierNone stated; PRO lists unlimited data storage, so
 
 ## Polarsteps vs Wanderlog: Tracker or Planner? Dec 2026
 
@@ -5394,7 +5482,7 @@ Prefer picking places by swiping? Keep the ones you like and see them on one map
 
 ##### Polarsteps
 
-Pick Polarsteps if the point is the record: it draws the route you actually took, friends and family follow each step, and you can print the trip as a Travel Book. It is the much larger app on Google Play. Its Play listing now adds an AI itinerary planner and a transport planner, so light planning is possible, but bookings and a day-by-day
+Pick Polarsteps if the point is the record: it draws the route you actually took, friends and family follow each step, and you can print the trip as a Travel Book. It is the much larger app on Google Play. Its Play listing now adds an AI itinerary planner and a transport planner, so light planning is
 
 ## Layla AI Not Working? Reported Problems and Fixes
 
@@ -5454,7 +5542,7 @@ Reported problemWhere, when, starsDo the standard fixes cover it?
 
 App crashes and the chat and itinerary are lost; support takes days to fix the bugApp Store, 9 July 2026, 1 starUnlikely. A restart cannot bring back lost work; send the details to help@layla.ai.
 
-Freezes at a key point in planning with a spinner for hoursApp Store, 4 July 2026, 1 starThe reviewer says reopening the app
+Freezes at a key point in planning with a spinner for hoursApp Store, 4 July 2026, 1
 
 ## How to Use Mapstr: Step-by-Step Guide (Dec 2026)
 
@@ -5508,8 +5596,6 @@ These nine steps follow the order of the [Mapstr FAQ](https://en.mapstr.com/faq)
 
 ##### 4. Add a comment, a photo and an icon.
 
-- The add screen has a
-
 ## Places.travel vs Atlas Obscura for Travel Planning, Nov 2026
 
 URL: https://nomadswipe.com/alternatives/places-travel-vs-atlas-obscura-for-travel-planning.html
@@ -5562,7 +5648,7 @@ Unit of contentA single place card you swipe, one at a timeAn article, such as 1
 
 MapSaved places are pinned on a trip mapNone on the pages I read; one article links to an Apple Maps guide, which needs an iPhoneA Map tab on city guides; the app says the whole database is on one map
 
-Saving and listsSwipe right or tap Save; the saved list sorts by rating, distance or A to ZNone
+Saving and listsSwipe right or tap Save; the saved list sorts by
 
 ## Tripadvisor vs Google Maps for Trip Planning, Nov 2026
 
@@ -5616,7 +5702,7 @@ ReviewsNot a review site: each card shows category, rating, distance and open st
 
 Review rules, from help pagesNot a review siteOne review per place per visit; reviews cannot be edited, only deleted and resubmitted; most are posted within 24 to 48 hoursPublic and not anonymous; moderated for policy violations; you can edit or delete yours, and an edit changes the date shown
 
-Saving placesSwipe right or tap Save; saved places are pinned on a trip map; the list sorts by rating, distance or A to ZSave experiences, hotels and restaurantsNamed lists with icons, private or shared; follow lists made
+Saving placesSwipe right or tap Save; saved places are pinned on a trip map; the list sorts by rating, distance or A to ZSave experiences, hotels and restaurantsNamed lists with icons,
 
 ## Apps like Wikiloc: AllTrails, Komoot, Outdooractive, OsmAnd
 
@@ -5670,7 +5756,7 @@ Each cell is what the page says, not how the app behaves. Ratings, review counts
 
 #### Best hiking app as a Wikiloc alternative, checked 13 December 2026
 
-If you want a hiking app instead of Wikiloc, the six picks are
+If you want a hiking app instead
 
 ## Apps like Komoot: 5 Route Apps Compared, and Where NomadSwipe Fits
 
@@ -5710,7 +5796,7 @@ Komoot is an outdoor route planner and navigator. The [home page](https://www.ko
 
 The [features page](https://www.komoot.com/features) lists what the planner shows: heatmaps of popular paths, a ground-level trail view, elevation profiles, custom waypoints, a surface type breakdown and difficulty details. Navigation adds automatic re-routing if you leave the route. It names iOS and Android apps, Garmin and Wahoo integration and a standalone Apple Watch app. On the [product updates page](https://www.komoot.com/product-updates), October 2026 shows eight updates, among them a redesigned Wear OS app that navigates and records on the watch with everything working offline, and wildfire warnings that combine NASA satellite data with official fire services in Europe, the US and Canada.
 
-Komoot's own numbers, as printed on its [features page](https://www.komoot.com/features): a 4.7 average store rating, 40M+ downloads, 150+ countries, 8M+ routes and 850M+ photos and highlights. Google Play showed 4.5 from 443K reviews and 10M+ downloads on 15 November 2026, with the listing updated on 12 November. Those are two different measures.
+Komoot's own numbers, as printed on its [features page](https://www.komoot.com/features): a 4.7 average store rating, 40M+ downloads, 150+ countries, 8M+ routes and 850M+ photos and highlights. Google Play showed 4.5 from 443K reviews and 10M+ downloads on 15 November 2026, with the listing updated on 12
 
 ## Best Yelp Alternative: Google Maps, or Tripadvisor for Trips
 
@@ -5756,7 +5842,7 @@ The listing's ratings block, lower on the same page, showed 639K reviews rather 
 
 Pick a city and NomadSwipe deals real restaurants, sights, bars and stays one card at a time. Swipe right or tap Save to keep a place, swipe left or tap Skip to pass. Each card shows the category, the rating, how far away the place is and, where hours are known, whether it is open. Open a trip and every saved place is pinned on a travel map; the list sorts by rating, distance or A to Z. The Play listing's sample is a long weekend in New York with 16 places, all picked by swiping. Related reading: [swipe travel apps compared](https://nomadswipe.com/alternatives/swipe-travel-apps.html) and how to plan a trip on a map.
 
-What it is not: it is not a review site, and its listing describes no way to write or read reviews inside the app. It does not say where its ratings come from, so I make no claim about that. It is not a booking platform or a delivery app. It is on
+What it is not: it is not a review site, and its listing describes no way to write or read reviews inside the app. It does not say where its ratings come from, so I make no claim about that. It is not a booking platform or
 
 ## Visited Alternatives: 4 Travel Trackers Compared
 
@@ -5804,7 +5890,7 @@ The Google Play listing is titled "Visited: Travel Map with Lists", shows "Conta
 
 NomadSwipe (Android and iPhone) is our app. It is not a country tracker. There is no been-to map, no country or city counter, no stats and no lists to tick off, and it does not log your route. It is a place-discovery and trip-building app, not a review site or a booking platform.
 
-What it does: pick a city and it deals real restaurants, sights, bars and stays one card at a time. Swipe right or tap Save to keep
+What it does: pick a city and it deals real restaurants, sights, bars and stays one card at a time. Swipe
 
 ## Best Travel App for Amsterdam: Which App for Which Job (Nov 2026)
 
@@ -5854,7 +5940,7 @@ AppJob it does for a visitorWhat its own page or listing saysWhere I read it
 
 [I amsterdam City Card app](https://nomadswipe.com/alternatives/best-travel-app-for-amsterdam.html#city-card-app)Digital City Card: museums, transit, canal cruiseThe digital card works only through the app; scan its QR code at metro, bus and tram gates; show it at attraction ticket offices; map of locations and events; one transfer per card. No Play figures read[How to use the City Card](https://www.iamsterdam.com/en/tickets/i-amsterdam-city-card/how-to-use-the-city-card), [City Card page](https://www.iamsterdam.com/en/tickets/i-amsterdam-city-card)
 
-[Google Maps](https://nomadswipe.com/alternatives/best-travel-app-for-amsterdam.html#google-maps)Directions by transit, foot, bike or car; saved listsDirections for driving, walking, cycling and public transport; custom lists of saved places; "some features not available in all countries or cities". Play: 10B+
+[Google Maps](https://nomadswipe.com/alternatives/best-travel-app-for-amsterdam.html#google-maps)Directions by transit, foot, bike or car; saved listsDirections for driving, walking, cycling and public transport; custom lists of saved places; "some features not available in
 
 ## Viator Alternatives: 5 Apps Like Viator Compared (2026)
 
@@ -5906,7 +5992,7 @@ Prices are left out: this list comes from the Google Play listings, read on 14 D
 
 On Google Play the app is called Viator Tours & Attractions. Its description calls it an all-in-one vacation planner, itinerary tool and activity guide, and says you can browse tours and activities before and during your trip, open tickets offline, modify or cancel bookings, get same-day notifications with directions to departure and pickup points, contact tour guides directly and keep wishlists of what you want to book. It lists payment by card, PayPal or Apple Pay, reserve now and pay later, installments with Klarna, and a rewards scheme. The listing shows 4.9 from 85.4K reviews, 5M+ downloads, an Editors' Choice badge and an update on 6 November 2026. Looking at tickets and tours more widely? Read [Headout alternatives](https://nomadswipe.com/alternatives/headout-alternatives.html).
 
-Its Data safety section says no data is shared with third parties and that the app may collect location, personal info and five other types. Everything about
+Its Data safety section says no data is shared with third parties and that the app may collect location, personal info
 
 ## Is Citymapper Worth It? Verdict by City and Use (2026)
 
@@ -5968,7 +6054,7 @@ DestinationHow the page lists it
 
 London, Paris, Rome, Barcelona, LisbonEach named as its own entry under Europe ([cities page](https://citymapper.com/cities)).
 
-Prague, IstanbulEach named as its own entry under
+Prague, IstanbulEach
 
 ## What Happened to Maps.me? Sales, Forks and Changes
 
@@ -6018,7 +6104,7 @@ June 2021Organic Maps launches in the Play Store and App Store.[OSM wiki](https:
 
 12 Oct 2021Mail.ru Group, the 2020 seller, is renamed VK Company Limited after its social network.[Wikipedia, VK](https://en.wikipedia.org/wiki/VK_%28company%29)This is about the former owner's name; it did not change the app.
 
-Sep 2022A Maps.me wallet and a prepaid Mastercard, issued with Monavate, are announced. The release says the wallet app is part
+Sep 2022A Maps.me wallet and a prepaid Mastercard, issued with Monavate, are announced. The release
 
 ## Best GPS App to Save Locations: 6 Compared (Nov 2026)
 
@@ -6064,7 +6150,7 @@ For a query about GPS apps, the limits matter most. NomadSwipe is not a navigato
 
 The phrase covers three different jobs. A navigation app guides you along a route. A tracking app shows where a person or vehicle is. A place-saving app keeps a point you marked so you can find it again, in a list or on a map. The search results I looked at on 16 November were mostly navigation and location-tracking roundups, so if you want route guidance or to follow a person, this page is the wrong one. Here I compare only the third job: dropping or finding a place, keeping it, and being able to move the list somewhere else. For a record of places you have already been, see [apps that track places you have visited](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html).
 
-#### Quick comparison: save, limits and export per
+#### Quick
 
 ## Average Time Spent at a Museum: About 1 to 3 Hours
 
@@ -6108,7 +6194,7 @@ Two smaller numbers sit under the visit averages. In the Nancy data, each visito
 
 #### Where the figures disagree, and why
 
-- Different units. About 20 minutes is the time in one exhibition, 47 to 58 minutes is a whole visit to a mid-size institution, and two to three hours is a whole visit to a famous one. None of these contradicts the others. The same Serrell article reports 13 minutes
+- Different units. About 20 minutes is the time in one exhibition, 47 to 58 minutes is a whole visit to a mid-size institution, and two to three hours is a whole visit to a famous one. None of these contradicts the others. The
 
 ## How to Plan a Trip to Mexico City: 7 Steps and a 3-Day Plan
 
@@ -6160,7 +6246,7 @@ StepDecideWhy it comes here
 
 ##### Check entry rules for your own passport.
 
-- I read only two governments' pages in full, so this step covers British and US travellers, and everyone else should ask the Mexican embassy. The [UK government's entry page](https://www.gov.uk/foreign-travel-advice/mexico/entry-requirements) says tourists from the UK need no visa, that your passport must be valid for your whole stay, and that the Mexican Embassy recommends at least 180 days of validity because 180 days is the longest tourist stay. You get a stamp showing how many days you may stay. The [US State Department page](https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/mexico-travel-advisory.html) says a visa is required only for stays over 180 days, that air travellers need one blank passport page per stamp, and that you must declare anything above 10,000 US dollars on entry and exit. For the immigration form on arrival by air, the Mexican immigration institute, INM, says on its [digital migration form page](https://www.gob.mx/inm/articulos/forma-migratoria-multiple-digital-fmmd) (dated 2 May 2023)
+- I read only two governments' pages in full, so this step covers British and US travellers, and everyone else should ask the Mexican embassy. The [UK government's entry page](https://www.gov.uk/foreign-travel-advice/mexico/entry-requirements) says tourists from the UK need no visa, that your passport must be valid for your whole stay, and that the Mexican Embassy recommends at least 180 days of validity because 180 days is the longest tourist stay. You get a stamp showing how many days you may stay. The [US State Department page](https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/mexico-travel-advisory.html) says a visa is required only for stays over 180 days, that air travellers need one blank passport page per stamp, and that you must declare anything above 10,000 US dollars on entry and exit. For the immigration form on arrival by air, the Mexican immigration institute, INM, says on its [digital migration
 
 ## Foursquare Alternatives: 7 Options Compared (Nov 2026)
 
@@ -6204,7 +6290,7 @@ Swarm (the check-in app)"The original check-in and travel app"; location history
 
 [Apple Maps](https://nomadswipe.com/alternatives/apps-like-foursquare.html#apple-maps)Apple's map app; the guide pages cover places and guidesiPhone (the pages I read are the iPhone User Guide)Add to Places, Add to Guides, personal notesThe guide pages state no price or size[Guides](https://support.apple.com/guide/iphone/organize-places-with-custom-guides-iph0a53d4d7f/ios), [Places](https://support.apple.com/guide/iphone/add-places-and-notes-to-your-places-iph6838243e8/ios)
 
-One number for scale: Swarm, the check-in app Foursquare kept, shows 10M+ downloads on Google Play and 4.2 from [8.2K ratings on
+One number for scale: Swarm, the check-in app Foursquare kept, shows 10M+ downloads on Google Play and 4.2 from [8.2K
 
 ## Is GPSmyCity Free? What the App Charges For
 
@@ -6272,7 +6358,7 @@ Each subscription carries a 3-day free trial. GPSmyCity's About and Contact page
 
 #### Is it worth paying for?
 
-Test first, since the free part is real: install it, open the walks for your city and see whether the stops and the offline map are what you want. Pay only if you want to be guided along the route. One detail that matters: the $14.99 walks plan and the $14.99 articles plan cover different content, so pick the one that matches what you will use. For scale, the U.S. App Store shows 4.03 from 1,264
+Test first, since the free part is real: install it, open the walks for your city and see whether the stops and the offline map are what you want. Pay only if you want to be guided along the route. One detail that matters: the $14.99 walks plan and the $14.99 articles plan cover different content, so pick the one that matches what you will use. For scale, the U.S.
 
 ## Is TripIt Free? What the Free Plan Covers and What Pro Costs
 
@@ -6360,7 +6446,7 @@ NomadSwipe is a different kind of tool. You swipe through places you might visit
 
 - [How to use TripIt in 5 steps](https://nomadswipe.com/alternatives/how-to-use-tripit.html)
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about TripIt come from its public pricing page, checked on 2026-12-13.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about TripIt come from its public pricing page,
 
 ## Alternatives to Lonely Planet Books: 8 Guides and Apps (2026)
 
@@ -6420,7 +6506,7 @@ Saved places pinned on a trip map.
 
 #### What you are replacing: what Lonely Planet sells
 
-Wikipedia describes [Lonely Planet](https://en.wikipedia.org/wiki/Lonely_Planet) as a travel guidebook publisher
+Wikipedia describes [Lonely
 
 ## Most Visited Attraction on Earth: It Depends on What You Count
 
@@ -6476,7 +6562,7 @@ Times SquareNew York, USAAbout 220,000 pedestrians a day (2024); no annual total
 
 - Who gets ranked. The Art Newspaper's 2025 survey only lists museums that supplied figures, says Chinese state museums' numbers "are not released in time", and leaves out the Natural History Museum in London, so its first place goes to the Louvre.
 
-- Numbers that do not fit. China Daily (29 Oct 2025) says the Palace Museum's daily cap was cut from 80,000 to 40,000. A 40,000 cap over 365 days is 14.6 million, below the 19 million reported. That is my arithmetic; the cap's start date is not given, so the
+- Numbers that do not fit. China Daily (29 Oct 2025) says the Palace Museum's daily cap was cut from 80,000 to 40,000. A 40,000 cap over 365 days is 14.6 million, below the 19 million reported. That is my arithmetic; the cap's start
 
 ## Does Maps.me Work Offline? What Works and What Needs Data
 
@@ -6538,7 +6624,7 @@ Maps.me's help center (support.maps.me) failed to load with an SSL error on 18 N
 
 - Install the app from the store. The Play listing is "MAPS.ME: Offline maps GPS Nav" under the developer name Maps_Me, with 50M+ downloads. Apple's lookup lists the seller as Convexity Holdings AG and version 18.1.1 from 11 November 2026.
 
-- Download the map for each country or region you will visit.
+- Download the map for each
 
 ## Apps Like Journi: 5 Travel Journal and Photo Book Apps (Nov 2026)
 
@@ -6586,7 +6672,7 @@ The honest split: if you want to remember a trip, Journi and its alternatives ar
 
 #### What Journi is today
 
-Journi is two Android apps from one developer, Journi - The Photo Book Makers, and both were updated on 12 November 2026, so it is still maintained. Journi Blog - Travel Diary is the journal. Its Google Play listing shows 4.7 from 6.38K reviews and 500K+ downloads, and describes timelines of photos, notes and maps that the app builds by grouping photos by time and location data, which you can turn into a photo book. It also lets followers track your location if you invite them. Journi Print - 5min Photo Book is the printing app: 4.6 from 19.8K reviews and 1M+ downloads, with a listing that says it designs a photo book in date order
+Journi is two Android apps from one developer, Journi - The Photo Book Makers, and both were updated on 12 November 2026, so it is still maintained. Journi Blog - Travel Diary is the journal. Its Google Play listing shows 4.7 from 6.38K reviews and 500K+ downloads, and describes timelines of photos, notes and maps that the app builds by grouping photos by time and location data, which you can turn into a photo book. It also lets followers track your location if you invite them. Journi Print - 5min Photo Book is the printing app: 4.6 from 19.8K reviews and 1M+ downloads, with a listing that says it designs
 
 ## Apps Like Hopper: Google Flights, Skyscanner, KAYAK, Expedia
 
@@ -6636,7 +6722,7 @@ I read no reviews or forums, so I do not say why anyone leaves Hopper. These are
 
 - Where you pay differs. Hopper books in its own app. Skyscanner and KAYAK describe comparing other sites. Which is better depends on whether you want one app or one comparison.
 
-- The job may be hotels, not flights. Hopper's price watching is described for trips, while Booking.com's
+- The job may be hotels, not flights. Hopper's price watching
 
 ## Is Viator Reliable? Reviews, BBB and Terms (Nov 2026)
 
@@ -6688,7 +6774,7 @@ NomadSwipe (Android and iPhone) is our app. It is not a booking marketplace. You
 
 What it does: pick a destination and it deals real restaurants, sights, bars and stays one card at a time. Swipe right or tap Save to keep one, swipe left or tap Skip to pass. Cards show the category, the rating, how far away the place is and, where hours are known, whether it is open. Saved places are pinned on a trip map, with a list view sorted by rating, distance or A to Z, and a custom pin for anything the cards do not show. It works in any city worldwide.
 
-The honest split: if you have already decided to take a guided tour or buy a ticket, Viator and its alternatives are the tools, and this page's checklist applies. If you are still working out which sights and places deserve your time, NomadSwipe is built for that earlier step, and a shorter list means fewer bookings to get right. It is on Android and iPhone. Related reading: how to find things to do in a new city and how
+The honest split: if you have already decided to take a guided tour or buy a ticket, Viator and its alternatives are the tools, and this page's checklist applies. If you are still working out which sights and places deserve your time, NomadSwipe is built for that earlier step, and a shorter list means fewer bookings to get right. It is on Android and iPhone. Related reading: how to find things to do
 
 ## Most Visited Attraction in France: 9 Sites Compared (2025)
 
@@ -6742,7 +6828,7 @@ Louvre9 million (2025); TEA lists 9,046,000Announced by the museum (8.7 million 
 
 Palace of Versailles8.4 million (2025), same as 2024AFP says the "domaine" received 8.4 million; TEA lists 8,400,000 in its museum ranking. I found no split between château, gardens and showsTicketed palace
 
-Puy du Fou3 million (2025 season, to 31 Oct 2025)Announced by the park to AFP on 31 Oct 2025, a record; 2.8 million in 2024. The park is open from spring to the
+Puy du Fou3 million (2025 season, to 31 Oct 2025)Announced by the park to AFP on 31 Oct 2025, a record; 2.8 million in 2024. The park
 
 ## How to Export TripIt Data: 5 Ways (Checked Dec 2026)
 
@@ -6802,9 +6888,7 @@ Trip data as JSON or CSVScript on the TripIt API, for developersOpen-source scri
 
 ##### 1. Subscribe your calendar to the TripIt feed.
 
-- This is the only route that keeps updating. Turn the feed on first: in the app tap Account, Settings, Calendar Sync and enable the calendar feed toggle; on the website click the profile icon, Settings, Calendar Feed and enable the toggle. Copy the feed URL there, then add it by URL: in Google Calendar click the plus next to Other calendars, choose From URL, paste it and select Add Calendar; in Apple Calendar choose File, New Calendar Subscription, paste it and click Subscribe. TripIt's page also lists Outlook 2010 (Open Calendar, From Internet) and in-app routes for iOS and Android.
-
-- The limits
+- This is the only route that keeps updating. Turn the feed on first: in the app tap Account, Settings, Calendar Sync and enable the calendar feed toggle; on the website click the profile icon, Settings, Calendar Feed and enable the toggle. Copy the feed URL there, then add it by URL: in Google Calendar click the plus next to Other calendars, choose From URL, paste it and select Add Calendar; in Apple Calendar choose File, New Calendar Subscription, paste it and click Subscribe. TripIt's page also lists Outlook 2010 (Open Calendar, From Internet) and in-app routes for
 
 ## Export a Map From Google Maps: 4 Ways (Checked Dec 2026)
 
@@ -6864,9 +6948,7 @@ One locationLatitude and longitude, or a linkDrop a pin; Share on the place page
 
 - My Maps imports spreadsheets and CSV files into a layer (its help page covers the column choices), and its map menu has Export to KML/KMZ. Because the Saved CSV has no coordinates, My Maps has to look each place up by name, so check the pins before you export.
 
-#### What you get out, and what you lose
-
--
+#### What you get
 
 ## How Does Google Trips Work? It Ended in 2019
 
@@ -6918,7 +7000,7 @@ Built from the sources read on 21 November 2026. “Not confirmed” means it do
 
 Google Trips featureWhat the sources sayWhere it lives nowStatus today
 
-Reservations from GmailTrips found flight, hotel, car and restaurant reservations from Gmail (Wikipedia)Google said in 2019 that Maps shows flight and hotel reservations under Your Places, then Reservations. The current You tab help page lists lists,
+Reservations from GmailTrips found flight, hotel, car and restaurant reservations from Gmail (Wikipedia)Google said in 2019 that Maps shows flight and hotel reservations under Your Places, then Reservations. The current
 
 ## How to Export a Wanderlog Itinerary: 5 Ways (Dec 2026)
 
@@ -6982,7 +7064,7 @@ Spreadsheet, CSV or calendar fileNot on any page I readNot applicable
 
 ##### 2. Share the trip with a link or an invite.
 
-- This hands someone the live plan rather than a file. In the app open the trip and tap Share; on the website use the add-a-person button. Per the help article "Add friends to plan together", you can invite people by email or message and set whether they can only view or can also edit. The FAQ adds the wording: choose Can edit
+- This hands someone the live plan rather than a file. In the app open the trip and tap Share; on the website use the add-a-person button. Per the help article "Add friends to plan together", you can invite people by email or message and set whether they can only view or can also edit. The FAQ
 
 ## Best App to Keep Track of Places Visited: 8 Compared
 
@@ -7046,9 +7128,7 @@ AppTracks whatMap viewPlatforms (as read)OfflinePrice (as read 22 Nov 2026)
 
 Different needPlaces you want to go: swipe real places, save them, build a trip. No visited counter or statsEvery saved place pinned on one trip mapAndroid and iPhoneNot covered on this pageNot covered on this page; see the Play listing
 
-[been: track visited countries](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html#been)Countries you have visited, with a logbook"Detailed maps" per the listingAndroid phone and tablet (Play listing)Not mentioned on pages readPlay: In-App Purchases section; no price read
-
-[Travel Tracker (Countries
+[been: track visited countries](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html#been)Countries you have visited, with a logbook"Detailed maps" per the listingAndroid phone and tablet (Play listing)Not mentioned on pages readPlay: In-App Purchases section;
 
 ## Apps Like HappyCow: 5 Vegan Finders Compared (2026)
 
@@ -7110,7 +7190,7 @@ It is not a vegan directory. It has no dietary filter, so it cannot tell you whe
 
 - Limit: no vegan, vegetarian or other dietary filter.
 
-[Get NomadSwipe on Google Play](https://nomadswipe.com/go/play/inline/happycow-alternatives) [Get NomadSwipe on the App Store](https://nomadswipe.com/go/ios/cta/happycow-alternatives)
+[Get NomadSwipe on Google Play](https://nomadswipe.com/go/play/inline/happycow-alternatives)
 
 ## Is Sygic Better Than Google Maps? 2026 Review
 
@@ -7118,7 +7198,7 @@ URL: https://nomadswipe.com/alternatives/is-sygic-better-than-google-maps.html
 
 ### Is Sygic better than Google Maps? A review: yes for offline driving with Premium+
 
-NomadSwipe, our app, is a trip planner, not a navigation app; for a verdict by type of traveler, read [is Sygic worth it](https://nomadswipe.com/alternatives/is-sygic-worth-it.html). Is Sygic better than Google Maps? It depends: Sygic for driving on offline country maps if you pay for Premium+ (voice guidance, live traffic); Google Maps for walking, cycling, transit, saved lists and everyday search. Both offer offline maps, but Sygic's free version only plans and shows a route; turn-by-turn needs Premium+.
+Is Sygic better than Google Maps? It depends: Sygic for driving on offline country maps if you pay for Premium+ (voice guidance, live traffic); Google Maps for walking, cycling, transit, saved lists and everyday search. Both offer offline maps, but Sygic's free version only plans and shows a route; turn-by-turn needs Premium+. NomadSwipe, our app, is a trip planner, not a navigation app; for a verdict by type of traveler, read [is Sygic worth it](https://nomadswipe.com/alternatives/is-sygic-worth-it.html).
 
 Aquarium
 
@@ -7158,7 +7238,7 @@ Ways to get aroundBuilt for driving, with walking directions listed. Motorbike M
 
 Saved places and listsSearch addresses, places and favorites in the app. No list-sharing feature found in the pages I read.The core feature. Swipe real place cards (category, rating, distance, opening status), save them, see them on one trip map; custom pins too.Custom lists of saved places that you can share. The You tab lists saved trips.
 
-Trip planningA route planner that adds stops to a drive. No day-by-day itinerary in this app.Builds a trip from the places you save. The sample trip in its Play screenshots is a long weekend in New York with 16 places, all picked by swiping.Lists and saved trips. No day-by-day itinerary was described on the pages
+Trip planningA route planner that adds stops to a drive. No day-by-day itinerary in this app.Builds a trip from the places you save. The sample trip in its Play screenshots is a long weekend in New York with 16 places, all picked by swiping.Lists and
 
 ## How to Use Mindtrip: 9 Steps, Compared With Wanderlog
 
@@ -7216,7 +7296,7 @@ For travelers, yes. The FAQ calls Mindtrip completely free for consumers, with n
 
 NomadSwipe is our app. Different need: NomadSwipe (Android and iPhone) is for choosing places, not for chatting or booking. It shows real places as cards, you swipe to save the ones you like, and the saved places appear on a map in a trip you can build. It works in any city worldwide. A sample trip in its Play listing is a long weekend in New York with 16 places, all picked by swiping. It does not book flights or stays. It is also on the App Store for iPhone. Wanderlog, the other tool in the table, is a planner whose own pricing page lists adding places from guides, live collaboration, offline access and route optimization.
 
-Which tool for which job (Mindtrip and Wanderlog columns from their own pages and the press reports under Sources, read 23 November 2026; NomadSwipe column from the app)
+Which tool for which job (Mindtrip and Wanderlog columns from their own pages and the press reports under Sources, read 23 November
 
 ## Is Sygic Worth It? Verdict by Traveler Type
 
@@ -7266,7 +7346,7 @@ Looking for turn-by-turn driving navigationWrong appThat is Sygic GPS Navigation
 
 #### What you get, and what it costs today
 
-This is Tripomatic's pricing page, read on 23 November 2026. Its App Store text says the same thing in other words: planning, places, guides, trip alerts and sharing are free, and Premium unlocks every trip day and unlimited places, offline maps, extra map layers, exports and the
+This is Tripomatic's pricing page, read on 23 November 2026. Its App Store text says the same thing in other words: planning, places, guides, trip alerts and sharing are free, and Premium unlocks every trip day and unlimited places, offline maps,
 
 ## How to Add Multiple Cities in Wanderlog (Nov 2026)
 
@@ -7332,7 +7412,7 @@ Move a whole dayFAQ says the option to move entire days is being worked on; move
 
 Change datesTap the date range to select the new dates; places keep their order.[Source](https://help.wanderlog.com/hc/en-us/articles/4625659806363-Change-dates-of-a-trip)Wanderlog Help Center
 
-Show days on the mapLayers button at the top right
+Show days on the
 
 ## 5 Days in NYC Itinerary: Day-by-Day Plan and Closed Days
 
@@ -7386,7 +7466,7 @@ Any day (different need)NoneNoneNomadSwipe: swipe, save and map a few real food 
 
 2 Lower Manhattan and Brooklyn9/11 Memorial (daily 8 AM–8 PM) and Museum (Wed–Mon 9 AM–7 PM)Walk over the Brooklyn Bridge (promenade open at all times), then DUMBOBrooklyn Bridge Park (open 6 AM–1 AM; sunset 4:31 PM on 25 November)Memorial to the middle of the bridge 1.6 km, then to DUMBO 0.6 km and Brooklyn Bridge Park 0.9 km, all on foot by my rule. Day total 3.1 km.
 
-3 Midtown and ChelseaMoMA (10:30 AM–5:30 PM; Friday until 8:30 PM)High Line (7 AM–10 PM until 30 November; 7 AM–8 PM from 1 December)Open: the High Line at dusk, or MoMA late on a FridayMoMA to the middle of the High Line 2.8 km: subway or bus by my
+3 Midtown and ChelseaMoMA (10:30 AM–5:30 PM; Friday until 8:30 PM)High Line (7 AM–10 PM until 30 November; 7 AM–8 PM from 1 December)Open: the High Line at dusk, or MoMA late on a FridayMoMA to the middle of the High Line 2.8
 
 ## Which Is Better: Viator or GetYourGuide? Side-by-Side
 
@@ -7448,7 +7528,7 @@ If you care about the price-match promise, note that only the GetYourGuide side 
 
 #### Viator and GetYourGuide, side by side
 
-Each cell is from the page named in it and read on 25 November 2026. Where a company's own traveller page
+Each cell is from the page named in it and read on 25 November 2026.
 
 ## Klook Alternatives: 7 Apps Like Klook for Tours (2026)
 
@@ -7498,9 +7578,7 @@ Klook's Google Play listing (https://play.google.com/store/apps/details?id=com.k
 
 That mix of activities and transport is what people usually miss when they leave. If you only need tours and tickets, the marketplaces below cover it. If you also want trains, ferries or car rental in the same app, look at Trip.com or KKday.
 
-#### NomadSwipe: a different need, planning rather than booking
-
-##### Best for: deciding what
+#### NomadSwipe: a different need, planning rather than
 
 ## Is a Couple of Days 2 Days? Plan a 2-Day Trip (2026)
 
@@ -7556,7 +7634,7 @@ These are ceilings for full days. Arrival and departure days are shorter, so a l
 
 #### A fill-in template for a 2-day trip
 
-The cap is three stops a day, meals not counted. That is the top of Yopki's 2 to 3, and it is a rule of thumb, not a measured limit. Each day gets a morning anchor, an afternoon anchor and one optional stop you
+The cap is three stops a day, meals not counted. That is the top of Yopki's 2 to 3, and it is a rule of thumb, not a measured limit. Each day gets a morning anchor, an afternoon
 
 ## Similar Apps to Workaway: 7 Stay-for-Help Sites (2026)
 
@@ -7608,7 +7686,7 @@ Workaway (the baseline)Cultural exchange, volunteering, working holidays, house 
 
 Worldpackers (https://www.worldpackers.com/how_it_works) says you help your host for some hours per week and get accommodation and possibly meals and local activities. Hosts include social projects, NGOs, ecovillages, hostels and communities in more than 140 countries. Its plan page (https://www.worldpackers.com/get_verified) lists Solo Trips at US$59 for one year, Solo Pack at US$109 and Solo Pack Plus at US$139. The plans differ mainly in what its WP Safeguard repays for emergency accommodation if an experience does not go as agreed: up to US$59, US$199 or US$399. It also offers a refund if no host replies within the first 30 days, and says 97 percent of members who send 3 applications get replies.
 
-Its home page quotes two different review totals (more than 530,000 in one place and 80,000 in another), so I give neither. At the base US$59 tier the price matches Workaway's list price, so the choice comes down to which site has hosts where you are going and which refund promise you
+Its home page quotes two different review totals (more than 530,000 in one place and 80,000 in another), so I give neither. At the base US$59 tier the price matches Workaway's list price, so the choice comes down to which site has hosts where you are
 
 ## Is Tripsy Worth It? Verdict, Price and No Android, 2026
 
@@ -7652,7 +7730,7 @@ Tripsy is free to download. Its [App Store listing](https://apps.apple.com/app/i
 
 That is the number to weigh. The $19 on [the pricing page](https://tripsy.app/pro) is a sale price, and the page does not say when the sale ends, so the usual price is probably the struck-through $39 a year, which is my reading of the page rather than a stated fact. The page also has a Family tab; check it for family plan prices. The earlier [Tripsy alternatives](https://nomadswipe.com/alternatives/tripsy-alternatives.html) page quoted a different figure from a read on 2 November 2026; it now carries today’s numbers. The text does not show whether the older figure was a Family price, an earlier list price or something Tripsy has since changed, so check the live page before you buy.
 
-The free plan is narrower than the word suggests. The pricing page has a feature grid with a check or an empty
+The free plan is narrower than the word suggests. The pricing page has a feature grid
 
 ## Culture Trip Sold to U.S. News (2024): Atlas Obscura Instead
 
@@ -7718,7 +7796,7 @@ Mid-2019The online travel agency is unveiled; PhocusWire notes that some questio
 
 4 May 2020It confirms layoffs as the pandemic hits travel, proposing to cut less than half of a UK workforce of roughly 200 to 300. CNBC puts total staff at about 300 across London, New York and Tel Aviv, and reports the company's claims of 2.5 million app downloads and 15 to 20 million monthly unique visitors.[CNBC, 4 May 2020](https://www.cnbc.com/2020/05/04/culture-trip-confirms-layoffs.html)
 
-August 2020Founder and CEO Kris Naudts steps down, staying as chairman, after more than a third of the senior leadership team had left. Didier Stoessel
+August 2020Founder and CEO Kris Naudts steps down, staying as chairman, after more than a third of the senior
 
 ## App similar a Civitatis: 5 options compared, 2026
 
@@ -7774,7 +7852,7 @@ Civitatis (the reference)Guided tours, excursions, tickets and transfers; free w
 
 Sources for every cell are in the list at the end of the page. The comparison is only as current as 28 November 2026: ratings move daily and sale banners, such as the Black Friday offer on the Civitatis home page that day, change prices.
 
-#### Civitatis: what the company says about
+####
 
 ## Rome2Rio App and Login: Free Route Search, Owned by Omio
 
@@ -7840,7 +7918,7 @@ Version 2026.11.17The App Store notes list "Sign in with Google, Apple or email 
 
 ##### Ownership: Omio since 2019
 
-Wikipedia and TechCrunch agree that [Omio bought Rome2Rio in October 2019](https://techcrunch.com/2019/10/31/omio-buys-rome2rio-to-build-out-its-global-travel-aggregator-business/). Omio said the two would stay separate brands and that Rome2Rio's journey planning would be combined with the transport Omio can book. That is why tickets on Rome2Rio route to partners. The company's own guide says that when prices show in pink you can book through partners such as Omio or 12Go, and otherwise through the
+Wikipedia and TechCrunch agree that [Omio bought Rome2Rio in October 2019](https://techcrunch.com/2019/10/31/omio-buys-rome2rio-to-build-out-its-global-travel-aggregator-business/). Omio said the two would stay separate brands and that Rome2Rio's journey planning would be combined with the transport Omio can book. That is why tickets on Rome2Rio route to partners. The company's own guide says that when prices show in pink you can book through partners such as Omio
 
 ## Tutorial Sygic GPS Navigation: 8 Steps (Nov 2026)
 
@@ -7900,9 +7978,7 @@ Help articles are labelled updated 2 to 6 months before 29 November 2026, so a b
 
 ##### 6. Switch to walking directions if you are on foot
 
-- After you create a route, swipe up the bottom panel and tap Switch to walking, which usually shows a small person icon ([walking mode article](https://help.sygic.com/hc/en-us/articles/36234947658002-How-to-switch-to-Walking-mode-Pedestrian-mode)).
-
-#####
+- After you create a route, swipe up the bottom panel and tap Switch to walking, which usually shows a small
 
 ## TripIt Pro Pricing 2026: Yearly Cost and When It Is Free
 
@@ -7964,7 +8040,7 @@ Calendar and sharingSyncs plans with your calendar, helps you share plans with o
 
 DocumentsUpload 3 documents per tripUpload 25 documents per trip
 
-FlightsFinds eligibility for flight compensation, lets you rate your in-flight experienceReal-time flight alerts, fare refund monitoring, better-seat finder, alternate flights, check-in reminders, "Go Now" leave-for-the-airport prompt
+FlightsFinds eligibility for flight compensation, lets you rate your in-flight experienceReal-time flight alerts, fare refund monitoring, better-seat finder, alternate flights,
 
 ## Trip Planner With Time Zones: Which Apps Handle Them
 
@@ -8022,8 +8098,6 @@ WanderlogNothing found. Start and end times can be added to places; no zone sett
 
 This page is about clock time: the offset that changes when you fly east or drive over a state line. Transit fare zones are a different thing, price bands that some city networks use to set a ticket cost. None of the apps above was checked for fare zones, so if that is your question, look at the transit operator's own fare map.
 
-#### Road trips: Furkot crosses zones
-
 ## Apps Like Headout on Android: 5 Options (Dec 2026)
 
 URL: https://nomadswipe.com/alternatives/headout-alternatives.html
@@ -8080,9 +8154,7 @@ Headout (the reference)Tickets, tours and activities in 100+ cities; “curated,
 
 Sources for every cell are listed at the end. This is only as current as 30 November 2026: ratings move daily, and prices are left out on purpose because they change by date and by city.
 
-#### Headout: what the company says about itself
-
-The [Headout home page](https://www.headout.com/)
+#### Headout: what the company says
 
 ## Free Sites Like Roadtrippers: What Each Free Plan Allows
 
@@ -8134,7 +8206,7 @@ Wanderlog's [help article](https://help.wanderlog.com/hc/en-us/articles/13302997
 
 ##### NomadSwipe: a different need, picking places in a city
 
-If your trip is a weekend in one city rather than a drive, a route cap is not your problem; choosing places is. NomadSwipe is a trip planner for Android and iPhone. You pick a city, swipe real places one card at a time, save the ones you like, and they appear
+If your trip is a weekend in one city rather than a drive, a route cap is not your problem; choosing places is. NomadSwipe is a trip planner for Android and iPhone. You pick a city, swipe real places one card at a time, save the
 
 ## Trip Planner With Weather Forecast: Which Apps Show One
 
@@ -8198,7 +8270,7 @@ Furkot is the only planner in this list whose help says when the forecast appear
 
 #### Trip planner weather in Tripsy and Mindtrip
 
-Tripsy's [Pro page](https://tripsy.app/pro), read 1 Dec 2026, lists a "10-day weather forecast" as one of its feature
+Tripsy's [Pro page](https://tripsy.app/pro), read 1 Dec 2026, lists a "10-day weather
 
 ## Apps Like MapQuest on Android: 5 Options (Dec 2026)
 
@@ -8256,7 +8328,7 @@ The “updated” dates are each listing’s own last-update date. Ads and price
 
 #### Where NomadSwipe fits, and where it does not
 
-NomadSwipe (Android and iPhone) is our app. It is item 1 because it is the step before the route, and it does a different job: it gives no turn-by-turn directions and does not replace MapQuest on the road. You swipe real places, save the ones you like, see them on
+NomadSwipe (Android and iPhone) is our app. It is item 1 because it is the step before the route, and it does a different job: it gives no turn-by-turn directions and does not replace MapQuest on the road. You swipe real places, save the
 
 ## Is Foursquare free? Swarm app and paid tools, Dec 2026
 
@@ -8324,7 +8396,7 @@ Its Places API can be tested free in a sandbox, then it is pay-as-you-go. The pr
 
 Does Swarm show ads?
 
-The Swarm listing text read on 1 Dec 2026 does not mention ads. Foursquare's advertising and targeting products
+The Swarm listing text read on 1 Dec 2026 does not mention
 
 ## Sites Like Wanderlog: Web or App, 7 Options (Dec 2026)
 
@@ -8378,7 +8450,7 @@ OptionRuns on, as readPrice and plan limits, as readWhat it doesPlay downloads, 
 
 4. MindtripWeb; its About page offers an iOS app; Android not statedPrice not stated in the text readAI travel assistant for flights, stays, eats and events, plus trip buildingNot read
 
-5. LaylaWeb; apps not statedAbout page: planning is free, with no subscription or
+5. LaylaWeb; apps not statedAbout page: planning
 
 ## Apps Like Expedia on Android: 6 Options (Dec 2026)
 
@@ -8432,9 +8504,7 @@ AppWhat its listing says it doesAds or price, as listedBooks or comparesPlay dow
 
 5. HopperFlights, hotels, homes and rental cars; book-or-wait notifications; deals calendarListing says no ads; free to download, per the listingBooks10M+, updated 18 Nov 2026
 
-6. TripadvisorTraveler reviews; book hotels and experiences; save hotels, restaurants and experiences; itinerariesContains ads; 5% back in Trip Cash on bookingsBooks hotels and experiences100M+, updated 19 Nov 2026
-
-Expedia
+6. TripadvisorTraveler reviews; book hotels and experiences; save hotels, restaurants and experiences; itinerariesContains ads; 5% back in Trip Cash on bookingsBooks hotels and
 
 ## What Happened to Citymapper? Via Bought It (Dec 2026)
 
@@ -8496,9 +8566,7 @@ March 2023Via Transportation acquires Citymapper; terms were not disclosed. Bloo
 
 26 November 2026The Google Play listing shows its latest update.Google Play listing, read 2 Dec 2026
 
-#### What actually changed for users
-
-##### Ownership: Via since March
+#### What actually changed for
 
 ## Apps Like Trivago on Android: 8 Options (Dec 2026)
 
@@ -8548,7 +8616,7 @@ Facts as shown by each Google Play listing, Google’s hotel help page and Wikip
 
 AppWhat its listing says it doesAds or price, as listedCompares or booksPlay downloads, last update
 
-1. KayakSearches hundreds of travel sites; mobile-only hotel rates; price alerts for flights, cars and hotels; free-cancellation filter; TripsContains ads; no price statedCompares; the listing also says find, compare and book10M+, updated 18
+1. KayakSearches hundreds of travel sites; mobile-only hotel rates; price alerts for flights, cars and hotels; free-cancellation filter; TripsContains ads; no price statedCompares; the listing also says
 
 ## Apps Like Omio on Android: 8 Options (Dec 2026)
 
@@ -8590,7 +8658,7 @@ Omio is a booking app: its Google Play listing says you can compare and book tra
 
 - Wanderlog. Different need: keeping the plan together. Its listing says you can organize flight, hotel and car reservations, view places on a map and import reservations from forwarded confirmation emails. It carries an In-app purchases label.
 
-To keep comparing and buying trains and buses, pick 1 or 5. For flights, pick 3 or 6. To look up how to get between two places without buying anything, pick 4 or 7. Option 8 keeps the plan, and option 2 is the step before the route: deciding what the trip is made of. Related guides: [Rome2Rio
+To keep comparing and buying trains and buses, pick 1 or 5. For flights, pick 3 or 6. To look up how to get between two places without buying anything, pick 4 or 7. Option 8 keeps the plan, and option 2 is the step before the route: deciding what the trip
 
 ## Apps Like Skyscanner on Android: 8 Options (Dec 2026)
 
@@ -8638,7 +8706,7 @@ To keep comparing fares, pick 1, 3 or 6. To buy in one app, pick 4, 5 or 7. To w
 
 #### Where NomadSwipe fits, and where it does not
 
-NomadSwipe (Android and iPhone) is our app. It is option 2 because it does a different job from Skyscanner: it does not search flights, book anything or compare prices.
+NomadSwipe (Android and iPhone) is our app. It is option 2 because it does a different job from Skyscanner: it does not search
 
 ## Websites Like Roadside America, Android or Web (Dec 2026)
 
@@ -8690,7 +8758,7 @@ Facts as shown by each site or Google Play listing on 5 December 2026. “Not st
 
 OptionRuns on, as readPrice, as readWhat it coversSize or last update, as read
 
-Roadside America (reference)Website; apps listed for iPhone and iPadNot stated in the text readOffbeat attractions in the US and
+Roadside America (reference)Website; apps listed for iPhone and iPadNot stated in the text
 
 ## Apps Like Worldpackers: Prices and Platforms (Dec 2026)
 
@@ -8742,9 +8810,7 @@ Worldpackers' how-it-works page (https://www.worldpackers.com/how_it_works) says
 
 Its plan page (https://www.worldpackers.com/get_verified) listed three plans for travelling solo on 5 December 2026, each valid for 1 year:
 
-- Solo Trips, US$59: described as the entry-level plan, with WP Safeguard of up to US$59 refunded for emergency accommodation if the stay does not go as agreed, and a Host Response Guarantee: a refund if no host responds in the first 30 days.
-
-- Solo Pack, US$109: adds
+- Solo Trips, US$59: described as the entry-level plan, with WP Safeguard of up to US$59 refunded for emergency accommodation if the stay does not go as agreed, and a Host Response Guarantee: a refund if no host responds in the first 30
 
 ## How to Use Google Maps Offline for Walking Directions (2026)
 
@@ -8792,7 +8858,7 @@ These steps restate Google's own pages. Screen labels are as Google gives them; 
 
 - The [directions page](https://support.google.com/maps/answer/144339) says you can get walking directions, and that you can add multiple destinations in every mode except public transit and flight, up to 9 stops including the final destination. The [navigation page](https://support.google.com/maps/answer/3273406) has the Directions, mode and Start steps. None of the three pages says whether a walking route you opened online stays usable after you lose signal, so do not count on it.
 
-##### 5. Test in airplane mode before
+#####
 
 ## Apps Like Couchsurfing on Android: 8 Options (Dec 2026)
 
@@ -8840,7 +8906,7 @@ To keep the host-a-traveler model, pick 1, 3 or 4. For a niche exchange, pick 5 
 
 Facts as shown by each Google Play listing, each project’s own website and Couchsurfing’s help pages on 4 December 2026. “Not stated” means the text read did not say.
 
-AppWhat its page says it doesCost, as statedPlatformPlay
+AppWhat its
 
 ## How to Use Moovit Offline: What Works Without Data
 
@@ -8892,7 +8958,7 @@ Steps 1 and 2 follow Moovit's listings and help pages. Steps 3 to 6 are precauti
 
 ##### 6. Plan the ride before you lose signal
 
-- Directions, real-time arrivals and Live Location are described as live features, and Live Location depends on a GPS signal from the vehicle. Pick your route and departure time while online, then use the map and your
+- Directions, real-time arrivals and Live Location are described as live features, and Live Location depends on a GPS signal from the vehicle. Pick your route and departure time while online,
 
 ## How to Use OsmAnd Offline Maps: Step-by-Step (2026)
 
@@ -8948,7 +9014,7 @@ These steps restate OsmAnd's own documentation. Menu names are as the docs give 
 
 ##### 3. Download every region the trip touches
 
-- Per the docs, there is no single package for the whole world. A pre-installed Mini World Map gives an overview and basic navigation, and the optional Detailed World Map "does not replace individual country or region maps". For detail, download each country or region separately. Check free storage first: the First Steps
+- Per the docs, there is no single package for the whole world. A pre-installed Mini World Map gives an overview and basic navigation, and the optional Detailed World Map "does not replace individual country or region maps". For detail, download each country or region separately. Check
 
 ## Trip Planner With Kids: Which Apps Suit a Family (2026)
 
@@ -9008,7 +9074,7 @@ PlannerKid-friendly place findingDay planMapAndroid
 
 6. Google Maps listsNot described; place info such as hours.No day plan on the page read.Yes.Yes, Android phone and tablet.
 
-7. TripItNot described; organizes bookings.Itinerary from forwarded emails.Plots the trip on Google or Apple Maps.Yes,
+7. TripItNot described; organizes bookings.Itinerary from forwarded emails.Plots the
 
 ## Google Earth Replacement: Options Read 6 Dec 2026
 
@@ -9066,7 +9132,7 @@ Google's Earth pages (https://www.google.com/earth/about/ and https://www.google
 
 - Limit: the Pro desktop download has an end date, and the Play listing frames the app around map projects for teams.
 
-Who needs a replacement: people who rely on Earth Pro on a desktop after June 2027, or who want imagery without a Google
+Who needs a replacement: people who rely on Earth Pro on a desktop after June 2027, or
 
 ## How to Use Layla AI Offline: What Works in 2026
 
@@ -9116,7 +9182,7 @@ Layla does not publish offline steps, so these are precautions built from what i
 
 ##### 5. Copy the plan to something that opens offline
 
-- None of the Layla pages read mention a PDF or export button, so this is a phone-level workaround, not a Layla feature: screenshot each day of the itinerary while online, or
+- None of the Layla pages read mention a PDF or export button, so this is a phone-level workaround, not a Layla feature: screenshot each day
 
 ## Websites Like Atlas Obscura, Checked 7 Dec 2026
 
@@ -9164,7 +9230,7 @@ This page is about websites. For phone apps, see [Atlas Obscura alternatives (ap
 
 - Wikivoyage. A free web-based travel guide written by volunteers, covering destinations, itineraries and travel topics; the English edition has run since 2013.
 
-If you want the same “what strange thing is out there?” feeling in the US and Canada, start at 1. If you want a worldwide database with a search box, 3 is the biggest by raw count, though its categories are made by members. If you already know where you are going and want
+If you want the same “what strange thing is out there?” feeling in the US and Canada, start at 1. If you want a worldwide database with a search box, 3 is the biggest by raw count, though its categories are made by members. If you already know
 
 ## Apps Like Moovit: Transit Alternatives Compared (2026)
 
@@ -9210,9 +9276,7 @@ AppWhat it doesCoverage, as statedAds, plans and offline, as stated
 
 Moovit's Google Play listing showed 100M+ downloads, a 4.6 rating from 1.53M reviews and an update on 29 November 2026. The listing says Moovit serves "over 930 million users in 3,400+ cities", across the U.S. and 112 other countries in 45 languages. The features it lists are real-time arrivals taken from GPS devices on vehicles, step-by-step navigation with get-off alerts, service alerts, an augmented-reality way finder to locate your stop, community reports on stations and lines, bike-friendly routes, ticket purchase "in supported metro areas" and transit maps saved as PDFs for offline use. Its own website adds a country list of "public transit data in 100+ countries" and a Moovit+ plan that removes ads and adds a line tracker, route comparison, safety contacts and live arrival updates, with a start-trial button but no price on the page.
 
-- Strength: the widest city count of the apps here, on the company's own figures.
-
-- Limit: the listing is
+- Strength: the widest city count of the apps here, on the company's own
 
 ## Gaia GPS Guide Me Not Working: 7 Causes and Fixes
 
@@ -9264,9 +9328,7 @@ The steps are short. Create a route in the app or on the web, tap the route, cho
 
 In its iPhone article, Gaia says Guide Me to a track or waypoint does not provide turn-by-turn directions. You get a guidance line on the map, with distance and bearing in the banner, and the bearing is measured from True North. To get turns, create a route from your starting point to the item, or use More, then Driving Directions, which hands the trip to Apple Maps or Google Maps. On Android the choice appears for a waypoint when you have Wi-Fi or a strong cellular signal: turn-by-turn or straight-line.
 
-Fix: build a route first and run Guide Me on the route, not on the pin.
-
-##### 2. No signal
+Fix: build a route first and run Guide Me on the route, not on
 
 ## Polarsteps Export GPS: What You Can Get Out (2026)
 
@@ -9314,7 +9376,7 @@ Polarsteps's help centre has a section called Export & import data with five art
 
 The download includes your steps, photos, routes (geo-coordinates), profile information and other details you entered or Polarsteps collected. Apart from photos, it is JSON, a machine-readable text format. The archive has a user_data folder. Its trip folder holds one folder per trip with your photos sorted by step, plus locations.json with all your locations and trip.json with all your step texts. Its user folder holds one file with everything else.
 
-For a GPS export this is the useful part, with two limits. The article names no GPX, KML or CSV file, and it does not say how the points in locations.json are structured, so whether every tracker point or only your steps appear there is not stated. Polarsteps adds that it cannot support what you do with the data afterwards. If you need a GPX
+For a GPS export this is the useful part, with two limits. The article names no GPX, KML or CSV file, and it does not say how the points in locations.json are structured, so whether every tracker point or only your steps appear there is not stated. Polarsteps adds that it cannot support what you do with the data
 
 ## Apps Like Vrbo: Airbnb, Booking.com, Expedia (Dec 2026)
 
@@ -9364,7 +9426,7 @@ The features to match, per that listing: Trip Planner and group chat, Member Pri
 
 Swipe the table sideways to see every column.
 
-Read on 8 December 2026 from each company’s own pages and Google Play listings. Counts and
+Read on 8 December 2026 from each company’s own pages
 
 ## How Does TripIt App Work? What Happens After You Forward
 
@@ -9420,7 +9482,7 @@ Setup is one email; most problems start with what TripIt does next. This is the 
 
 ##### TripIt matches the email to your account by the sender address.
 
-- TripIt says it relies on the sender’s email address to link a message to an account. That is why forwarding from the airline or booking site fails: the sender is not you. Forward from your own inbox. If you forward from an address that is not
+- TripIt says it relies on the sender’s email address to link a message to an account. That is why forwarding from the airline or booking site fails: the sender is not you. Forward from your own inbox. If you forward
 
 ## Which city fits you? Four quick questions | NomadSwipe
 
@@ -9814,7 +9876,7 @@ OptionWhat it does with costTypePrice and plan limits, as statedPlatforms and Pl
 
 [NomadSwipe](https://nomadswipe.com/alternatives/trip-planner-with-cost.html#nomadswipe) (different need)None: no prices, no budget, no booking. Picks and maps placesPlace picker3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves without Premium; Premium is Monthly or LifetimeAndroid and iPhone today
 
-[Wanderlog](https://nomadswipe.com/alternatives/trip-planner-with-cost.html#wanderlog)Set a vacation budget, track expenses, split bills and record who paidBudget trackerFreemium $0; Pro from $39.99 a year. Pro extras listed: offline access, flight and car rental deals, unlimited attachments, export to Google Maps, route optimising, Gmail scanning, dark
+[Wanderlog](https://nomadswipe.com/alternatives/trip-planner-with-cost.html#wanderlog)Set a vacation budget, track expenses, split bills and record who paidBudget trackerFreemium $0; Pro from $39.99 a year. Pro extras listed: offline access, flight and car rental deals, unlimited attachments, export to Google Maps, route optimising, Gmail
 
 ## Android and Price: Apps Like Hostelworld (2026)
 
@@ -9862,7 +9924,7 @@ On cost, Hostelworld’s own support page for hostels says the payment happens i
 
 #### Hostel booking apps, side by side
 
-Swipe the table sideways to see every
+Swipe
 
 ## Is Polarsteps Worth It? Verdict and Prices, Dec 2026
 
@@ -9914,7 +9976,7 @@ Plus, monthly€8.99 a month3D maps, map styles, step stats, Play mode, up to 10
 
 Plus, yearly€29.99 a yearEverything in monthly, plus 20% off every Travel BookThe discount works only while the yearly plan is active and cannot be combined with other promotions
 
-Travel BookNo fixed price: set by pages, binding and number of
+Travel BookNo fixed price: set
 
 ## NomadSwipe Data: Free Travel Datasets, Charts and Statistics (CC BY 4.0)
 
@@ -10220,7 +10282,7 @@ FigureWhat it measuresYearSource
 
 #### Digital nomads in 2027: visa rules and our save counts
 
-Roundups on this topic mostly repackage the MBO Partners survey and Nomad List. This section adds the part they do not carry: what ten governments currently require, read from their own pages on 13 December 2026, and what NomadSwipe users
+Roundups on this topic mostly repackage the MBO Partners survey and Nomad List. This section adds the part they do not carry: what ten governments currently require, read from their own pages on 13
 
 ## NomadSwipe Travel Data Charts: Free to Embed (CC BY, 2026-12)
 
@@ -10314,6 +10376,8 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Flong-weekends-2027)
 
+Know how many leave days you have? The [PTO stretcher](https://nomadswipe.com/pto-stretcher.html) finds the 2027 breaks that turn them into the most days off, for nine of these countries.
+
 In Spanish: [Semana Santa 2027: fechas y feriados](https://nomadswipe.com/es/semana-santa-2027.html) (Holy Week dates).
 
 Dated 2026-12-15. 113 long weekends and bridge days across 13 countries.
@@ -10380,13 +10444,7 @@ Mon 1 NovAll Saints Day (Día de todos los Santos)Long weekend (no PTO)30Sat 30 
 
 Mon 6 DecConstitution Day (Día de la Constitución)Long weekend (no PTO)30Sat 4 Dec to Mon 6 Dec
 
-#### Greece (GR) long weekends 2027
-
-DateHolidayTypeDays offPTOTime off
-
-Fri 1 JanNew Year's Day (Πρωτοχρονιά)Long weekend (no PTO)30Fri 1 Jan to Sun 3 Jan
-
-Mon 15 MarClean Monday (Καθαρά Δευτέρα)Long weekend (no PTO)30Sat 13 Mar
+#### Greece
 
 ## Why People Quit Trip Apps: 260 Coded App Reviews (2026 Study)
 
@@ -10473,8 +10531,6 @@ NomadSwipe is a trip planner, free to download, that builds a trip from places y
 - NomadSwipe wrote this study and makes a competing app. Layla was left out because it has no Google Play reviews. Counts are published as coded.
 
 #### Cite this
-
-NomadSwipe (2026). Why people quit trip
 
 ## About NomadSwipe: what the app is, price, data and company
 
@@ -10574,7 +10630,7 @@ Its Data safety section says the app may share financial info, app activity and 
 
 NomadSwipe (Android and iPhone) is our app. It is not a booking app: you cannot reserve a room, a flight or a tour in it, there is no price comparison, and it makes no claim to connect to Agoda or any other app. Agoda, Booking.com and the rest answer "where do I sleep". NomadSwipe answers "what is worth my time once I am there".
 
-What it does: pick a city and it deals real restaurants, sights and bars one card at a time. Swipe right or tap Save to keep a place, swipe left or tap Skip to pass. Cards show the category, the rating, how far away it is and, where hours are known, whether it is open. Saved places are pinned on a trip map, with a list sorted by rating, distance or A to
+What it does: pick a city and it deals real restaurants, sights and bars one card at a time. Swipe right or tap Save to keep a place, swipe left or tap Skip to pass. Cards show the category, the rating, how far away it is and, where hours are known, whether it is open. Saved places are pinned on a trip map, with a list sorted
 
 ## What Happened to Atlas Obscura Trips? Dec 2026 Status
 
@@ -10632,7 +10688,7 @@ DateWhat the source showsSource
 
 20 November 2020A trade article on the press site says its "trips and experiential business" made up 60% of revenue "last year" (2019) and that, as the pandemic hit, the company replaced it with brand partnerships.[Press site](https://press.atlasobscura.com/pivoting-to-partnerships-kept-atlas-obscura-afloat-despite-a-wavering-travel-market/)
 
-27 January 2026A company post says it is "evolving from a content brand into a comprehensive travel platform".[Press
+27 January 2026A company post says it is "evolving from a content
 
 ## Websites Like Lonely Planet, Checked 10 Dec 2026
 
@@ -10680,7 +10736,7 @@ If you want the same “trusted guide to a country” feeling, start with 1, 4, 
 
 #### Lonely Planet and the websites similar to it, side by side
 
-Facts as shown by each site on 10 December 2026.
+Facts as shown by
 
 ## Travel Bucket List Apps: 6 Compared, Map First (Dec 2026)
 
@@ -10750,7 +10806,7 @@ NomadSwipe (ours)Finding places in a cityNo; it does not count countriesSaved pl
 
 #### What is the best app to keep a list of places I have visited?
 
-Visited, if you want the classic scratch-map: tick off countries, then go down to regions
+Visited, if you want the classic scratch-map: tick off
 
 ## Route Planner With Public Transport: 6 Apps Compared
 
@@ -10802,7 +10858,7 @@ PlannerWhere it runs (per page)What it routes (per page)Limit or conditionSource
 
 2. NomadSwipe (different need)Android, iPhoneNo routing. Swipe real places, save them, see them on a map, build a trip.Use a transit app for each legOur app; see the disclosure
 
-3. CitymapperWeb app, iPhone, AndroidJourneys from a start to an end, leave or arrive timeCity list not shown in
+3. CitymapperWeb app, iPhone, AndroidJourneys from a start to an end, leave or
 
 ## Gaia GPS Replacement: Android Picks and Prices (2026)
 
@@ -10856,7 +10912,7 @@ Read on 11 December 2026 from each company’s own pages and Google Play listing
 
 OptionBuilt for, as statedPrice, as statedOffline, as statedGoogle Play, 11 Dec 2026
 
-[Gaia GPS](https://nomadswipe.com/alternatives/gaia-gps-alternatives.html#gaia) (the baseline)Hiking, backpacking, off-road, ski; [300+ layers](https://www.gaiagps.com/premium/) on PremiumPremium $4.99/mo (or
+[Gaia GPS](https://nomadswipe.com/alternatives/gaia-gps-alternatives.html#gaia) (the baseline)Hiking, backpacking, off-road, ski;
 
 ## Is Wikiloc app free? Free tier vs Premium, Dec 2026
 
@@ -10926,7 +10982,7 @@ The Premium page and the Google Play listing name these as Premium features. Bot
 
 - Send to GPS: Garmin, Apple Watch, Suunto, COROS (the Play listing says Wear OS).
 
-- Live Tracking, 3D Maps, Peak Identifier with augmented reality, Weather Forecast and
+- Live Tracking, 3D Maps, Peak Identifier
 
 ## Rome or Barcelona: sights and hours compared | NomadSwipe
 
@@ -11006,9 +11062,7 @@ Within 1 km66 (31%)16 (36%)
 
 Measured from the named centres, the two cities sit close in. Within 3 km there are 186 of 216 Rome sights (86%) and 35 of 44 Barcelona sights (80%). Within 1 km the shares are 31% in Rome (66 sights) and 36% in Barcelona (16 sights). The median sight is 1.4 km from its centre in Rome and 1.3 km in Barcelona. Percentages are rounded, so the Rome column adds to 101 and the Barcelona column to 99.
 
-#### Verdict by traveller type
-
-##### If
+####
 
 ## Rome or Athens: sights and hours compared | NomadSwipe
 
@@ -11087,8 +11141,6 @@ Rome has 216 stored sights within 5 km and Athens 78. A long list fits Rome; a s
 ##### If opening hours decide your days
 
 Half of Athens's sights (40 of 78) have no stored hours, against 38 of Rome's 216. Check the flagged Athens sights before you go.
-
-##### If highly rated places matter
 
 ## Rome or Lisbon: sights and hours compared | NomadSwipe
 
@@ -11170,7 +11222,7 @@ Rome has 216 stored sights within 5 km and Lisbon 44. Rome gives far more to cho
 
 ##### If opening hours decide your days
 
-23 of Lisbon's 44 sights have no stored hours, against 38 of Rome's 216. Check the flagged Lisbon
+23 of Lisbon's 44 sights have no stored hours, against 38 of
 
 ## Lisbon or Barcelona: sights and hours compared | NomadSwipe
 
@@ -11252,8 +11304,6 @@ Lisbon has 44 stored sights within 5 km and Barcelona 44, but Lisbon's are sprea
 
 ##### If opening hours decide your days
 
-Only 21 of Lisbon's 44 sights
-
 ## Athens or Barcelona: sights and hours compared | NomadSwipe
 
 URL: https://nomadswipe.com/alternatives/athens-vs-barcelona.html
@@ -11328,9 +11378,7 @@ The Athens figures rest mostly on one block: 72 of the 78 Athens sights were fir
 
 Athens has 78 stored sights within 5 km and Barcelona 44. Both lists are short enough to check one by one against your plans. Open [NomadSwipe for Athens](https://nomadswipe.com/go/play/inline/athens-vs-barcelona) or [NomadSwipe for Barcelona](https://nomadswipe.com/go/play/inline/athens-vs-barcelona) to plan the stops.
 
-##### If opening hours decide your days
-
-Athens has the
+##### If opening hours
 
 ## FindPenguins Alternatives: 4 Apps Compared (2026)
 
@@ -11378,7 +11426,7 @@ Read on 12 December 2026 from each company’s own pages and Google Play listing
 
 OptionBuilt for, as statedPrice, as statedOffline, as statedGoogle Play, 12 Dec 2026
 
-[FindPenguins](https://nomadswipe.com/alternatives/findpenguins-alternatives.html#findpenguins) (the baseline)Tracking a trip, journaling and sharing it; printed travel bookPlan, track and share “entirely free”; in-app purchases flagged; [book from $39.99](https://findpenguins.com/travelbook)Tracker works offline1M+ downloads; updated 30 Nov
+[FindPenguins](https://nomadswipe.com/alternatives/findpenguins-alternatives.html#findpenguins) (the baseline)Tracking a trip, journaling and sharing it; printed travel bookPlan, track and share “entirely free”; in-app purchases flagged; [book from $39.99](https://findpenguins.com/travelbook)Tracker
 
 ## Organic Maps Not Working: 9 Fixes From Its Own FAQ
 
@@ -11440,7 +11488,7 @@ Each step names the FAQ page it comes from, read on 12 December 2026. Menu names
 
 - Source: FAQ: [how to use Android Auto](https://organicmaps.app/faq/app/how-to-use-android-auto/)
 
-- If track recording stops in the background, change battery optimisation. The FAQ says default battery optimisation on Samsung, Huawei, Google, Xiaomi, OnePlus and many other phones may
+- If track recording stops in the background, change battery optimisation. The FAQ says default battery optimisation on Samsung, Huawei, Google, Xiaomi,
 
 ## Apps Like GuruWalk: 4 Options Compared (2026)
 
@@ -11492,7 +11540,7 @@ OptionBuilt for, as statedPrice, as statedGoogle Play, 12 Dec 2026
 
 [NomadSwipe](https://nomadswipe.com/alternatives/guruwalk-alternatives.html#nomadswipe) (different need)Choosing places for a trip and seeing them on a map; no tours or guidesSee its store listingAndroid app on Google Play, iPhone app on the App Store
 
-[Freetour.com](https://nomadswipe.com/alternatives/guruwalk-alternatives.html#freetour)Budget and free tours with local guides, 145+ countriesFree and budget tours; “no hidden fees” on the
+[Freetour.com](https://nomadswipe.com/alternatives/guruwalk-alternatives.html#freetour)Budget and free tours with local guides, 145+ countriesFree and budget
 
 ## Avenza Maps Competitors: 6 Alternatives (2026)
 
@@ -11536,7 +11584,7 @@ Avenza Maps is a mobile mapping app that is now part of Blue Marble Geographics.
 
 Avenza’s pricing page, read the same day, splits the app into plans. Free ($0, recreational use) lets you view maps, record activities and GPS tracks, plot placemarks and photos, get notifications when you enter or leave an area and download maps from the Avenza Map Store, where additional charges may apply. Plus ($34.99 a year per device) adds a satellite basemap, more geofence options and the import of up to 20 of your own maps. Pro (from $169.99 a year per device) is the plan the page says is required for commercial, academic or professional use, and it adds unlimited imports, shapefile import and export and external GPS hardware support. Enterprise is priced per team.
 
-So there are two things to match: carrying a map offline (many apps do that for nothing) and importing your own georeferenced maps
+So there are two things to match: carrying a map offline (many apps do that for nothing)
 
 ## Pocket Earth Alternative for Android: 7 Apps (2026)
 
@@ -11582,9 +11630,7 @@ Pocket Earth is made by GeoMagik. The OpenStreetMap wiki page for it, read on 13
 
 On the same day a Google Play search for “pocket earth” showed no Pocket Earth app, and pocketearth.com did not respond that day, so the company’s own statement on Android is not among the sources. What is hard to match is the bundle: offline maps and Wikivoyage guides and Wikipedia articles in one app. Everything below trades one of those away; for the field-map side of the same question, see [Avenza Maps competitors](https://nomadswipe.com/alternatives/avenza-maps-alternatives.html).
 
-#### Pocket Earth alternatives, side by side
-
-Swipe the table
+#### Pocket Earth alternatives,
 
 ## Is Sygic Maps free? Free tier vs Premium+, Dec 2026
 
@@ -11642,7 +11688,7 @@ Motorbike Mode (add-on)49.99 € lifetime licenseAn add-on for Free and Premium+
 
 - Download: Google Play shows Install, no price, with an "In-app purchases" label.
 
-One thing to know before you rely on it: the Google Play description talks about voice GPS guidance and live traffic without naming a plan. Sygic's help article and pricing page are the ones that set the plan limits, and both put voice guidance, turn-by-turn and live traffic under Premium+.
+One thing to know before you rely on it: the Google Play description talks about voice GPS guidance and live traffic without naming a plan. Sygic's help article and pricing page are the ones that set the plan limits, and both put voice guidance,
 
 ## Best App for Vacation Itinerary: 7 Compared (Dec 2026)
 
@@ -11698,9 +11744,7 @@ Different needPlaces you want to visit: swipe, save, label, order up to 10 stops
 
 [TripIt](https://nomadswipe.com/alternatives/best-app-for-vacation-itinerary.html#tripit)Reservations forwarded by email into one itinerary; maps and directionsAndroid (Play listing); web sign-upFree sign-up; TripIt Pro $49 a year on the site, $48.99 a year on Play; 30-day trialPlay: 4.8, 97.1K reviews, 5M+ downloads
 
-[Tripsy](https://nomadswipe.com/alternatives/best-app-for-vacation-itinerary.html#tripsy)Flights, stays, activities, expenses and documents in one tripiPhone and iPad; no native Android app; browser view of itinerariesNo price read: the pricing address on its site returned not foundSite: Apple App Store Awards 2024 finalist
-
-#### The apps,
+[Tripsy](https://nomadswipe.com/alternatives/best-app-for-vacation-itinerary.html#tripsy)Flights, stays, activities, expenses and documents in one tripiPhone and iPad; no native Android app; browser view of itinerariesNo price read: the pricing address on its site returned not foundSite: Apple App Store
 
 ## Here WeGo Alternative: Android Apps and Prices (2026)
 
@@ -11746,9 +11790,7 @@ HERE’s product page, read on 14 December 2026, describes HERE WeGo as “a fre
 
 That is what the alternatives have to match: free navigation, with maps you can carry offline. What most of them trade away is a combination of price and transport modes. Where a source did not give a figure, the table says “not read” instead of guessing.
 
-#### Here WeGo alternatives, side by side
-
-Swipe the
+#### Here WeGo
 
 ## Does Organic Maps work offline? Yes, after a download
 
@@ -11812,8 +11854,6 @@ The listing was updated 2 Dec 2026 (Google Play) and the current F-Droid build i
 
 ##### Switch to airplane mode
 
-- Turn on airplane mode and
-
 ## How to Use Stippl: Plan a Trip in 5 Steps (Checked Dec 2026)
 
 URL: https://nomadswipe.com/alternatives/how-to-use-stippl.html
@@ -11870,7 +11910,7 @@ Use a trip offlineOpen the trip while onlineYou can view what you opened; changi
 
 ##### 4. Schedule the places onto days.
 
-- Open the trip, tap Plan, then the Days tab (the calendar icon). Use the add button on a day to search, pick
+- Open the trip, tap Plan, then the Days tab (the calendar icon). Use the add button
 
 ## How to Plan a Route on Sygic GPS Navigation (Checked Dec 2026)
 
@@ -11952,8 +11992,6 @@ Planning a city instead? Swipe real places and watch them land on a map.
 
 [Get the app](https://nomadswipe.com/go/app/mid/how-to-plan-a-route-on-sygic)
 
-#### Plan the places before you
-
 ## How to Use Sygic GPS Navigation Offline: 5 Steps (Checked Dec 2026)
 
 URL: https://nomadswipe.com/alternatives/how-to-use-sygic-gps-navigation-offline.html
@@ -12018,9 +12056,7 @@ Delete a mapOffline mapsAndroid: tap and hold a map. iOS: tap the pencil icon, s
 
 - A download can fail for lack of storage, an unstable connection, or a VPN, firewall, antivirus or ad blocker getting in the way, according to Sygic's help.
 
-- Deleting a country map removes offline navigation for that area; you can delete just one region of a country.
-
-- Monthly
+- Deleting a country map removes offline navigation for that area; you can delete just one
 
 ## How to Add Trips to TripIt: 3 Ways (Checked Dec 2026)
 
@@ -12092,10 +12128,6 @@ Add by handAdd a Trip, then Add a Plan, on the website or in the appMeetings, ac
 
 Planning a city instead? Swipe real places and watch them land on a map.
 
-[Get the app](https://nomadswipe.com/go/app/mid/how-to-add-trips-to-tripit)
-
-#### TripIt holds
-
 ## Layover Planner: Can You Leave the Airport? | NomadSwipe
 
 URL: https://nomadswipe.com/layover.html
@@ -12121,6 +12153,8 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 City airport Hours from landing to boarding
 
 Landing to leaving the airport (immigration, bags) 30 min45 min1 h1 h 302 h Landing time (optional)
+
+Share this result
 
 Check before you leave the airport. A separate ticket, a checked bag, a new terminal or a visa requirement can end a layover trip before it starts. Confirm with your airline that your bags are checked through and that you may re-enter the departure area. This is a planning aid, not travel or legal advice.
 
@@ -12156,7 +12190,7 @@ Buenos AiresEZE60 mindowntown[argentina.travel: by car 45 minutes to an hour (up
 
 ChicagoORD45 minthe Loop[Chicago Transit Authority: Blue Line, O'Hare to downtown, 45 min](https://www.transitchicago.com/airports/)Official page, read 14 Dec 2026
 
-LisbonLIS18 minSaldanha[Metro de Lisboa: Aeroporto to Saldanha (city centre), 18 min](https://www.metrolisboa.pt/en/lisboa-by-metro-from-airport/) Saldanha is the stop the Metro calls
+LisbonLIS18 minSaldanha[Metro de Lisboa: Aeroporto to Saldanha (city centre),
 
 ## Import a Google Maps Saved List (Takeout CSV) | NomadSwipe
 
@@ -12176,7 +12210,7 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fimport-google-maps-list)
 
-[Get the app on Google Play](https://nomadswipe.com/go/play/early/import-google-maps-list)
+[Get the app for Android or iPhone](https://nomadswipe.com/go/app/early/import-google-maps-list)
 
 The NomadSwipe app does not import this file. It is for choosing places: swipe real places in a city, save the ones you like and see them on a map (Android and iPhone).
 
@@ -12344,7 +12378,7 @@ Free to use with credit to NomadSwipe, under [CC BY 4.0](https://creativecommons
 
 - [Long weekends 2027: 113](https://nomadswipe.com/press/media/nomadswipe-stat-long-weekends-2027-1200x675.png) (PNG, 1200x675, with date and source line)
 
-- [Why people quit trip apps: 28%](https://nomadswipe.com/press/media/nomadswipe-stat-why-people-quit-1200x675.png) (PNG, 1200x675,
+- [Why people
 
 ## Kit de imprensa do NomadSwipe: descrição, dados e capturas de tela
 
@@ -12424,7 +12458,7 @@ Times are shown in the city's own time zone for each date, so a daylight saving 
 
 Know the light, now pick the places. NomadSwipe is a trip planner for Android and iPhone. You swipe through real places in a city, save the ones you like, and see your whole trip on one map.
 
-[Get NomadSwipe on Google Play](https://nomadswipe.com/go/play/inline/daylight)
+[Get NomadSwipe for Android or iPhone](https://nomadswipe.com/go/app/inline/daylight)
 
 Disclosure: NomadSwipe is our app.
 
@@ -12453,6 +12487,8 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 #### Your two cities
 
 From To
+
+Share this result
 
 Straight line, not road distance. The result is the great-circle distance over the globe's surface between two city centres. Roads, ferries, rail and flight routes are usually longer. Coordinates are approximate, so a result can be off by a few kilometres.
 
@@ -12499,6 +12535,8 @@ Rating in Wh
 Or leave Wh empty and enter capacity and volts. Wh = mAh × V ÷ 1000.
 
 Capacity (mAh) Voltage (V)
+
+Share this result
 
 Planning aid, not travel advice. Airlines can set stricter limits, including how many power banks you may carry. Check your airline before you fly.
 
@@ -12555,6 +12593,8 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 #### Your trip
 
 Enter your trip length in days.
+
+Share this result
 
 Planning figures, not carrier data. The three daily profiles are rough estimates. Packs differ by carrier, so compare the GB and validity period of the plan you pick.
 
@@ -12630,7 +12670,7 @@ NomadSwipe funciona en cualquier ciudad, dentro o fuera de México. Empieza tu v
 
 [Descargar NomadSwipe](https://nomadswipe.com/go/app/inline/es-semana-santa-2027)
 
-Si vas a Ciudad de México, hay una lista de los 10 lugares más reseñados en [Ciudad de México](https://nomadswipe.com/cities/mexico-city.md).
+Si vas a Ciudad de México, [abre el mazo de Ciudad de México en la app](https://nomadswipe.com/go/app/inline/es-semana-santa-2027?d=mexico-city).
 
 #### México: descanso obligatorio y vacaciones escolares
 
@@ -12656,7 +12696,7 @@ Para planear el viaje, NomadSwipe está en Google Play (Android) y en el App Sto
 
 - Nager.Date, feriados públicos 2027 de México, Colombia, Perú, España, Ecuador, Argentina y Chile. [date.nager.at/api/v3/PublicHolidays/2027/MX](https://date.nager.at/api/v3/PublicHolidays/2027/MX), [CO](https://date.nager.at/api/v3/PublicHolidays/2027/CO), [PE](https://date.nager.at/api/v3/PublicHolidays/2027/PE), [ES](https://date.nager.at/api/v3/PublicHolidays/2027/ES), [EC](https://date.nager.at/api/v3/PublicHolidays/2027/EC), [AR](https://date.nager.at/api/v3/PublicHolidays/2027/AR), [CL](https://date.nager.at/api/v3/PublicHolidays/2027/CL)
 
-- Cámara de Diputados, [Ley Federal del Trabajo](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf), artículo 74; PROFEDET, [¿La Semana Santa tiene días
+- Cámara de Diputados, [Ley Federal del Trabajo](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf), artículo 74; PROFEDET, [¿La Semana
 
 ## Is TripIt secure? What TripIt says it does (2026)
 
@@ -12704,7 +12744,7 @@ Read it plainly: on Play, TripIt declares no sharing with third parties, while N
 
 #### Sign-in, storage and deletion in each app's own words
 
-These cells come from each company's privacy pages.
+These cells
 
 ## Does TripIt Work Offline? Free vs Pro, Checked Dec 2026
 
@@ -12762,7 +12802,7 @@ Trip details in the appFree list: "Access plans from mobile app"Yes, staticOpen 
 
 Map view of your plansFree list: "Map view"Not statedThe help page describes a pin for each plan, and says each plan needs a valid address. It does not say whether the map works without data.
 
-DocumentsFree: 3 per trip. Pro: 25 per tripNot statedThe plan comparison lists
+DocumentsFree: 3 per trip. Pro: 25
 
 ## Best Planning App for Family: 8 Compared (Dec 2026)
 
@@ -12820,7 +12860,7 @@ Different needNot covered on this page; see the Play listingSwipe real places, s
 
 [Tripadvisor](https://nomadswipe.com/alternatives/best-planning-app-for-family.html#tripadvisor)Free to join; Play lists "Contains ads"; no subscription price readSaves hotels, restaurants and experiences; traveler reviews; most experiences with free cancellationBuilt around reviews and booking; no shared editing described on the page read
 
-[Polarsteps](https://nomadswipe.com/alternatives/best-planning-app-for-family.html#polarsteps)No price read: its premium and pricing addresses returned not found; Play lists in-app purchasesTrip plan plus route tracking; relatives follow along; privacy controls; printed Travel BookRated Teen on Play; tracking uses location; planning is a smaller part of the app
+[Polarsteps](https://nomadswipe.com/alternatives/best-planning-app-for-family.html#polarsteps)No price read: its premium and pricing addresses returned not found; Play lists in-app purchasesTrip plan plus route tracking; relatives follow along; privacy controls; printed Travel BookRated Teen on Play; tracking uses location; planning is
 
 ## Carnaval 2027: 9 de fevereiro, datas por cidade | NomadSwipe
 
@@ -12864,9 +12904,7 @@ São PauloDesfiles no Sambódromo do Anhembi: Grupo Especial sexta 5 e sábado 6
 
 - Quantos dias: de sábado, 6, a terça, 9 de fevereiro, são quatro dias seguidos. Se você puder estender até a Quarta-feira de Cinzas, 10/2, são cinco.
 
-#### Como montar o roteiro
-
-- Escolha
+####
 
 ## Preciso de visto? Guia para brasileiros em 11 países | NomadSwipe
 
@@ -12896,7 +12934,7 @@ Situação de entrada para turismo com passaporte comum brasileiro, por país, c
 
 PaísDecks de cidadePara brasileirosFonte oficial e data
 
-Grécia[Atenas](https://nomadswipe.com/cities/athens.md)Sem visto, até 90 dias
+Grécia[Atenas](https://nomadswipe.com/go/app/inline/pt-preciso-de-visto?d=athens)Sem visto, até 90 dias
 
 Isento de visto por até 90 dias em qualquer período de 180 dias, no espaço Schengen inteiro. Passaporte comum; a ETIAS ainda não existe (veja abaixo).[Regulamento (UE) 2018/1806, Anexo II (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1806)
 
@@ -12904,7 +12942,7 @@ Isento de visto por até 90 dias em qualquer período de 180 dias, no espaço Sc
 
 Conferido em 18 de dezembro de 2026
 
-Espanha[Barcelona](https://nomadswipe.com/cities/barcelona.md)Sem visto, até 90 dias
+Espanha[Barcelona](https://nomadswipe.com/go/app/inline/pt-preciso-de-visto?d=barcelona)Sem visto, até 90 dias
 
 Isento de visto por até 90 dias em qualquer período de 180 dias, no espaço Schengen inteiro. Passaporte comum; a ETIAS ainda não existe (veja abaixo).[Regulamento (UE) 2018/1806, Anexo II (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1806)
 
@@ -12912,7 +12950,7 @@ Isento de visto por até 90 dias em qualquer período de 180 dias, no espaço Sc
 
 Conferido em 18 de dezembro de 2026
 
-Itália[Roma](https://nomadswipe.com/cities/rome.md), [Bolonha](https://nomadswipe.com/cities/bologna.md), [Nápoles](https://nomadswipe.com/cities/naples.md), [Turim](https://nomadswipe.com/cities/turin.md)Sem visto, até 90 dias
+Itália[Roma](https://nomadswipe.com/go/app/inline/pt-preciso-de-visto?d=rome), [Bolonha](https://nomadswipe.com/go/app/inline/pt-preciso-de-visto?d=bologna), [Nápoles](https://nomadswipe.com/go/app/inline/pt-preciso-de-visto?d=naples), [Turim](https://nomadswipe.com/go/app/inline/pt-preciso-de-visto?d=turin)Sem visto, até 90 dias
 
 Isento de visto por até 90 dias em qualquer período de 180 dias, no espaço Schengen inteiro. Passaporte comum; a ETIAS ainda não existe (veja abaixo).[Regulamento (UE) 2018/1806, Anexo II (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1806)
 
@@ -12920,7 +12958,7 @@ Isento de visto por até 90 dias em qualquer período de 180 dias, no espaço Sc
 
 Conferido em 18 de dezembro de 2026
 
-Portugal[Lisboa](https://nomadswipe.com/cities/lisbon.md)Sem visto, até 90 dias
+Portugal[Lisboa](https://nomadswipe.com/go/app/inline/pt-preciso-de-visto?d=lisbon)Sem visto, até 90 dias
 
 Isento de visto por até 90 dias em qualquer período de 180 dias, no espaço Schengen inteiro. Passaporte comum; a ETIAS ainda não existe (veja abaixo).[Regulamento (UE) 2018/1806, Anexo II (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R1806)
 
@@ -12928,21 +12966,21 @@ Isento de visto por até 90 dias em qualquer período de 180 dias, no espaço Sc
 
 Conferido em 18 de dezembro de 2026
 
-Argentina[Buenos Aires](https://nomadswipe.com/cities/buenos-aires.md)Sem visto para turismo
+Argentina[Buenos Aires](https://nomadswipe.com/go/app/inline/pt-preciso-de-visto?d=buenos-aires)Sem visto para turismo
 
 O consulado da Argentina diz que brasileiros em viagem de turismo não precisam de visto. A página não informa o número de dias. Na entrada, a imigração pode pedir reserva de hospedagem, passagem de volta e prova de recursos.[Cancillería argentina, Consulado em Recife](https://creci.cancilleria.gob.ar/es/sobre-entrada-na-argentina-turistas-brasileiros)
 
 Conferido em 18 de dezembro de 2026
 
-México[Cidade do México](https://nomadswipe.com/cities/mexico-city.md)Visto eletrônico (via aérea)
+México[Cidade do México](https://nomadswipe.com/go/app/inline/pt-preciso-de-visto?d=mexico-city)Visto eletrônico (via aérea)
 
 Desde 5 de fevereiro de 2026, brasileiros que viajam por via aérea pedem o visto eletrônico (taxa de US$ 10, sem garantia de aprovação). Se for negado, ou se precisar de múltiplas entradas, o caminho é o visto consular.[Embaixada do México no Brasil, vistos](https://embamex.sre.gob.mx/brasil/index.php/servicios-consulares/visas)
 
 Conferido em 18 de dezembro de 2026
 
-Estados Unidos[Nova York](https://nomadswipe.com/cities/new-york-city.md), [Chicago](https://nomadswipe.com/cities/chicago.md), [São Francisco](https://nomadswipe.com/cities/san-francisco.md)Visto exigido
+Estados Unidos[Nova York](https://nomadswipe.com/go/app/inline/pt-preciso-de-visto?d=new-york-city), [Chicago](https://nomadswipe.com/go/app/inline/pt-preciso-de-visto?d=chicago), [São Francisco](https://nomadswipe.com/go/app/inline/pt-preciso-de-visto?d=san-francisco)Visto exigido
 
-O Brasil não consta da lista oficial do Programa de Isenção
+O Brasil não consta da
 
 ## Feriados prolongados e emendas 2027 no Brasil | NomadSwipe
 
@@ -13076,9 +13114,7 @@ lun 15 novIndependencia de CartagenaFin de semana largo (sin pedir día)30sáb 1
 
 FechaFeriadoTipoDías seguidosDías a pedirPeriodo
 
-vie 1 eneAño NuevoFin de semana largo (sin pedir día)30vie 1 ene al dom 3 ene
-
-vie 26 marViernes Santo
+vie 1 eneAño NuevoFin de semana largo (sin pedir día)30vie 1 ene al dom
 
 ## How NomadSwipe checks prices and facts in its guides
 
@@ -13242,7 +13278,7 @@ TripomaticWeb, iOS, AndroidDay-by-day trip planner: discover places, plan the it
 
 Google My MapsCreate on the web; view in the Google Maps mobile appCustom maps: search and save places, draw, import from spreadsheets, add photos, share maps so friends can see and edit them.No price stated on the page read
 
-PolarstepsMobile app (platforms not listed on the page read)Plan: add stays and activities and see the trip plotted on a map. Also tracks your route and turns a trip into a
+PolarstepsMobile app (platforms not listed on the page read)Plan: add stays and activities and see the trip plotted on a map. Also tracks your route
 
 ## TravelSpend Free Alternative: 6 Apps Compared (Dec 2026)
 
@@ -13294,7 +13330,7 @@ NomadSwipe (Android and iPhone, ours)Android on Google Play, iPhone on the App S
 
 WanderSpendWeb app (sign-in page at wanderspend.app); a Google Play listing titled "WanderSpend: Trip Planner" appeared in search results. iPhone not confirmed.Site says Free, Ad-free, Privacy-first. No limits are listed on the pages read.Budget plus map, timeline and documents in one trip space
 
-Trabee PocketApp Store and Google Play: the page shows a Featured badge for each; 1.2M+ downloadsGuests are limited in trips, expenses, logs and photos. Premium: second destination or extra currencies, settle-up, footprints, budget pockets, detailed statistics. No price on the page
+Trabee PocketApp Store and Google Play: the page shows a Featured badge for each; 1.2M+ downloadsGuests are limited in trips, expenses, logs and photos. Premium: second destination or extra currencies, settle-up, footprints, budget pockets, detailed
 
 ## TripCase vs TripIt: TripCase Shut Down 1 April 2025
 
@@ -13374,9 +13410,7 @@ TripIt. It is the app TripIt itself offers former TripCase users. Start on the f
 
 ##### You travel for work
 
-Check whether your company uses SAP Concur before paying: TripIt says Pro may come free through it.
-
-##### You want to leave
+Check whether your company uses SAP Concur before paying: TripIt says Pro may come free through
 
 ## How Does Polarsteps Work? Short Answer, Checked Dec 2026
 
@@ -13424,9 +13458,7 @@ The tracker is the part that makes Polarsteps different from a planner. Its help
 
 You can switch the tracker off for a while, for privacy or when you stay in one place, from your trip. Tracker points cannot be added by hand afterwards. The help page suggests a manual step on the timeline (the blue + icon) and its Snap to Roads feature to fix a gap in the route.
 
-#### Does Polarsteps work offline?
-
-Partly. The help center says
+#### Does Polarsteps work
 
 ## Is Hopper Really Cheaper? Short Answer, Checked Dec 2026
 
@@ -13470,7 +13502,7 @@ Hopper's research page that we read, [Booking Strategies For The Modern Traveler
 
 #### What the one side-by-side test found
 
-The only head-to-head we found that gives results is [The Traveler's "Hopper vs. Google Flights"](https://www.thetraveler.org/hopper-vs-google-flights-which-finds-the-better-deal/) by William Daniels, 24 June 2025. It is one writer's own searches, not a study, and it names few routes. On a Los Angeles to New York round trip about two months out, both showed a best price of
+The only head-to-head we found that gives results is [The Traveler's "Hopper vs. Google Flights"](https://www.thetraveler.org/hopper-vs-google-flights-which-finds-the-better-deal/) by William Daniels, 24 June 2025. It is one writer's own searches, not a study, and it names few routes. On a Los Angeles to New York round trip about two months out,
 
 ## Headout vs Klook: Which to Pick, Dec 2026
 
@@ -13516,9 +13548,7 @@ AppWhat its Google Play listing says it coversCancellation and refunds, from its
 
 [3. Klook](https://nomadswipe.com/alternatives/headout-vs-klook.html#klook)Activities, day tours, hotels, car rentals, trains, buses and ferries, with skip-the-line tickets on selected attractionsCancel yourself within the period stated on the booking (Bookings, then "Apply for refund"). Some activities are conditional (a handling fee, weather-only or partial cancellation) and some have no cancellation. Refund starts within 24 hours of approval, then 7 to 14 business days to a cardThe listing mentions Klook-exclusive promo codes, KlookCash and Rewards tiersAndroid; 10M+ downloads; updated 10 Dec 2026
 
-[4. GetYourGuide](https://nomadswipe.com/alternatives/headout-vs-klook.html#getyourguide)Over 200,000 experiences, tours and day tripsListing wording only: cancellation up to 24 hours before for most bookingsListing: "Reserve now, pay later"Android; 10M+ downloads; updated 16 Dec 2026
-
-[5.
+[4. GetYourGuide](https://nomadswipe.com/alternatives/headout-vs-klook.html#getyourguide)Over 200,000 experiences, tours and day tripsListing wording only: cancellation up to 24 hours before for most bookingsListing: "Reserve now, pay later"Android; 10M+
 
 ## Verdict: best travel app for cruises? Checked 2026
 
@@ -13568,7 +13598,7 @@ AppJob it does on a cruiseWhat its own page or listing saysWhere we read it
 
 [MSC for Me](https://nomadswipe.com/alternatives/best-travel-app-for-cruises.html#cruise-line-apps)Onboard booking and schedule for MSC sailingsOnline check-in and boarding pass, shore excursions, specialty dining, digital Cruise Card, onboard spending, internet package management; free to use, no internet package required on board. 5M+ downloads, 59.4K reviews, updated 19 Dec 2026Google Play listing
 
-[MarineTraffic](https://nomadswipe.com/alternatives/best-travel-app-for-cruises.html#ship-trackers)Finding where a ship isLive AIS vessel tracking on a world map; search any ship or seaport; vessel position, speed, course, destination and ETA; alerts;
+[MarineTraffic](https://nomadswipe.com/alternatives/best-travel-app-for-cruises.html#ship-trackers)Finding where a ship isLive AIS vessel tracking on a world map; search any ship or seaport; vessel position,
 
 ## Verdict: best travel app for driving? Checked 2026
 
@@ -13612,9 +13642,7 @@ AppJob it does on a driveWhat its own page or listing saysWhere we read it
 
 [NomadSwipe](https://nomadswipe.com/alternatives/best-travel-app-for-driving.html#nomadswipe) (ours)Different need: choose the places worth the stop, not the navigationAndroid and iPhone app. Swipe real places, save the ones you like, see them on a map and build a trip; works in any city worldwide. Its route builder orders up to 10 stops and opens turn-by-turn directions from your location in Google Maps; it does not navigate itself[Play listing](https://nomadswipe.com/go/play/inline/best-travel-app-for-driving)
 
-[Waze](https://nomadswipe.com/alternatives/best-travel-app-for-driving.html#navigation)Live traffic and road alerts while you driveReal-time directions, ETAs and rerouting; safety alerts for accidents, roadworks, police and more; toll prices; fuel stations and EV charging along the route; parking near the destination; ETAs by future departure or arrival time. Contains ads. 500M+ downloads, 8.92M reviews, updated 15 Dec 2026Google Play listing; [Waze Help](https://support.google.com/waze/)
-
-[Roadtrippers](https://nomadswipe.com/alternatives/best-travel-app-for-driving.html#route-planners)Multi-stop road trip route
+[Waze](https://nomadswipe.com/alternatives/best-travel-app-for-driving.html#navigation)Live traffic and road alerts while you driveReal-time directions, ETAs and rerouting; safety alerts for accidents, roadworks, police and more; toll prices; fuel stations and EV charging along the route; parking near the destination; ETAs by future departure or arrival time. Contains ads. 500M+ downloads, 8.92M reviews, updated 15 Dec 2026Google Play listing;
 
 ## Trip Planner App New Zealand: 7 Options Compared 2026
 
@@ -13658,7 +13686,7 @@ AppJob it does on a New Zealand tripWhat its own page or listing saysWhere we re
 
 [NomadSwipe](https://nomadswipe.com/alternatives/trip-planner-app-new-zealand.html#nomadswipe) (ours)Different need: choose the places worth the stop in a city, not the road or the bookingAndroid and iPhone app. Swipe real places, save the ones you like, see them on a map and build a trip; works in any city worldwide. Its route builder orders up to 10 stops and opens turn-by-turn directions in Google Maps; it does not navigate itself[Play listing](https://nomadswipe.com/go/play/inline/trip-planner-app-new-zealand)
 
-[Google Maps](https://nomadswipe.com/alternatives/trip-planner-app-new-zealand.html#roads)Driving directions, up to 9 stops, saved listsLive traffic and GPS navigation for driving, walking, cycling and public transport; custom lists of saved places; offline maps for areas with bad signal; up to 9 stops including the final destination. Contains ads. 10B+ downloads, 19.6M reviews, updated 15 Dec 2026Google Play listing;
+[Google Maps](https://nomadswipe.com/alternatives/trip-planner-app-new-zealand.html#roads)Driving directions, up to 9 stops, saved listsLive traffic and GPS navigation for driving, walking, cycling and public transport; custom lists of saved places; offline maps for areas with bad signal; up to 9 stops including the final destination. Contains ads. 10B+ downloads, 19.6M reviews,
 
 ## Save a route, reuse it next season: 6 apps checked
 
@@ -13708,7 +13736,7 @@ AppCopy or reuse a tripWhat it keeps for next seasonWhere we read it
 
 [Google Maps lists](https://nomadswipe.com/alternatives/trip-planner-save-route-reuse-next-season.html#google-maps)Copy a list: not documented on the page we readSaved places findable on any computer, phone or tablet when signed in; lists limited to 3,000 entries[Google Maps Help, Save favorite places](https://support.google.com/maps/answer/3184808?hl=en)
 
-[Google My Maps](https://nomadswipe.com/alternatives/trip-planner-save-route-reuse-next-season.html#my-maps)Copy a map: not documented on the pages we read. Documented: share, export to KML/KMZ, export a layer to CSVMaps live in Google Drive; up to 10 layers
+[Google My Maps](https://nomadswipe.com/alternatives/trip-planner-save-route-reuse-next-season.html#my-maps)Copy a map: not documented on the pages we read. Documented: share, export to KML/KMZ, export a layer to CSVMaps live in
 
 ## NomadSwipe: app simples de roteiro e planejador de viagens para iPhone e Android
 
@@ -13806,7 +13834,7 @@ Citymapper prices (in the cost section) and Wanderlog prices are from their US A
 
 A New York visit is mostly a string of short hops, so the map is the app you open most. Google Maps' Play listing says it gives live traffic data and real-time navigation for driving, walking, cycling and public transport, with real-time updates for buses and trains. It also says you can see how busy a place is before you go, and filter restaurants by cuisine, hours and price. That covers the two questions you will ask all day: where is it, and how do I get there.
 
-It also keeps a list of places. The listing says you can create custom lists of saved places and share them. If you plan to save a lot, read about [the Google
+It also keeps a list of places. The listing says you can create custom lists of saved places and share them. If you plan to save
 
 ## Verdict and price: best travel app for Spain? (2026)
 
@@ -13862,7 +13890,7 @@ AppJob on a Spain tripWhat its page or listing saysMain limit to knowWhere we re
 
 Google Maps is the map to start with because it covers the most ground in one place. Its Google Play listing (updated 15 December 2026, 10B+ downloads, contains ads) lists real-time GPS navigation for driving, walking, cycling and public transport, live traffic with automatic rerouting, and custom lists of saved places you can share. In a city that means you can save a tapas bar, a museum and your hotel to one list and see how they sit against each other.
 
-Two limits matter in Spain. First, signal. The [offline maps help page](https://support.google.com/maps/answer/6291838) says an offline area can guide you only when the whole route is inside
+Two limits matter in Spain. First, signal. The [offline maps help page](https://support.google.com/maps/answer/6291838) says an offline area can guide you only
 
 ## Travel App That Plans Your Trip: 6 Compared (2026)
 
@@ -13928,5 +13956,5 @@ Stippl's pages say you describe your trip and it builds the plan, with activitie
 
 ##### Layla: chat first, a person if you want to book
 
-Layla asks what kind of trip you want and builds an itinerary around your interests, schedule and budget. Its FAQ says planning
+Layla asks what kind of trip you want and builds an itinerary around your interests, schedule
 
