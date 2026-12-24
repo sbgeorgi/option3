@@ -36,7 +36,7 @@
   document.documentElement.setAttribute("data-p",d);
   NSGet.go=d==="android"&&!f;
   // Android leaves for Play at once: a preload tag would fetch the fonts before the redirect runs
-  if(!NSGet.go)["/static/ns/fonts/inter-latin.woff2","/static/ns/fonts/newsreader-latin.woff2"].forEach(function(u){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="";l.href=u;document.head.appendChild(l);});
+  if(!NSGet.go)["/static/ns/fonts/inter-latin-400-700.woff2","/static/ns/fonts/newsreader-latin-500-600.woff2"].forEach(function(u){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="";l.href=u;document.head.appendChild(l);});
 })();
 </script>
 <script src="/static/consent.js"></script>
