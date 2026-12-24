@@ -10,9 +10,12 @@
   function hostSlug(city, name) {
     return [slugify(city), slugify(name)].filter(Boolean).join("-").slice(0, 80).replace(/-+$/, "");
   }
+  // The deck city as the app spells it (Lisboa -> lisbon); "" for a town it does not know or would mix up (Valencia), so the link stays plain.
+  var deck = typeof module !== "undefined" ? require("./static/ns/dest.js").slug : function (c) { return window.NSDest ? window.NSDest.slug(c) : ""; };
   // ?d=<city slug>: go.js puts it in the Play referrer as nsdest=, so the app opens the card's city after install.
   function hostLink(city, name) {
-    return BASE + hostSlug(city, name) + "?d=" + slugify(city);
+    var d = deck(city);
+    return BASE + hostSlug(city, name) + (d && "?d=" + d);
   }
   if (typeof module !== "undefined") { module.exports = { slugify: slugify, hostSlug: hostSlug, hostLink: hostLink, BASE: BASE }; return; }
 

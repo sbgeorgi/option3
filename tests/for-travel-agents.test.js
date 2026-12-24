@@ -45,6 +45,9 @@ test("the form link opens its city after install and keeps path and utm values",
 test("the page lists a link for every host-card city and has no em dash", () => {
   const html = fs.readFileSync(__dirname + "/../for-travel-agents.html", "utf8");
   const d = JSON.parse(fs.readFileSync(__dirname + "/../data/host-card-places.json", "utf8"));
-  for (const c of Object.keys(d.cities)) assert.ok(html.includes(agentLink(c, "").replace(/&/g, "&amp;")), c);
+  for (const c of Object.keys(d.cities)) {
+    const link = agentLink(c, ""), slug = link.split("utm_campaign=")[1];
+    assert.ok(html.includes(`${link}&d=${slug}"`.replace(/&/g, "&amp;")), c);
+  }
   assert.ok(!/—/.test(html + fs.readFileSync(__dirname + "/../for-travel-agents.js", "utf8")));
 });

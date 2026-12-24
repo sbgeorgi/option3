@@ -16,9 +16,11 @@
   }
   // The form's link. ?d=<city slug>: go.js puts it in the Play referrer as nsdest=, so the app opens that city after install.
   // shortcut: the static table in for-travel-agents.html still lists agentLink() without d=, fold this into agentLink when the table is updated.
+  // The deck city as the app spells it (Lisboa -> lisbon); "" for a town it does not know or would mix up (Valencia), so the link stays plain.
+  var deck = typeof module !== "undefined" ? require("./static/ns/dest.js").slug : function (c) { return window.NSDest ? window.NSDest.slug(c) : ""; };
   function cityLink(city, tag) {
-    var link = agentLink(city, tag);
-    return link && link + "&d=" + slugify(city);
+    var link = agentLink(city, tag), d = deck(city);
+    return link && d ? link + "&d=" + d : link;
   }
   if (typeof module !== "undefined") { module.exports = { slugify: slugify, agentSlug: agentSlug, agentLink: agentLink, cityLink: cityLink, BASE: BASE }; return; }
 

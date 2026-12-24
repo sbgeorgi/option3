@@ -133,12 +133,13 @@ exports.handler = async (event) => {
     const t = COPY[localeOf(d, guide)];
     const link = guide ? `${t.deck(city || t.city)}${guide}` : `NomadSwipe: ${SITE}/`;
     const id = named ? slug(`${place} ${city}`) : "";
-    const qr = id.length >= 3 ? `${SITE}/go/play/venue/${id}` : "";
+    const dest = slug(city);  // go.js turns ?d= into nsdest=, so the app opens the venue's city after install
+    const qr = id.length >= 3 ? `${SITE}/go/play/venue/${id}${dest ? `?d=${dest}` : ""}` : "";
     const thanks = named ? t.thanks(place, city) : t.thanksNeutral;
     // Paste-ready text, only with a QR link: a 3-line guest welcome and a Google Business Profile post (<= 300 chars).
     const welcome = qr ? [`Welcome to ${place}!`, `Planning what to do in ${city}? NomadSwipe helps you find places to go.`, `Install it on Google Play: ${qr} (venue code: ${id})`].join("\n") : "";
-    const gbpCore = `Plan your stay in ${city} with NomadSwipe on Google Play: ${qr} (code ${id})`;
-    const gbp = qr ? (`${place}: ${gbpCore}`.length <= 300 ? `${place}: ${gbpCore}` : gbpCore) : "";
+    const gbpShort = `Plan your stay in ${city} with NomadSwipe on Google Play: ${qr}`, gbpCore = `${gbpShort} (code ${id})`;
+    const gbp = qr ? [`${place}: ${gbpCore}`, gbpCore, gbpShort].find((s) => s.length <= 300) || "" : "";
     const wHead = "Paste this at your check-in desk or in your house manual:", gHead = "Paste this into a Google Business Profile post:";
     const lines = [t.hi, thanks, link];
     if (qr) lines.push(`${t.qr}${qr}\n${t.qrNote}`, `${wHead}\n${welcome}`, `${gHead}\n${gbp}`);

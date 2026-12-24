@@ -133,7 +133,7 @@ test("pt-BR form: Portuguese reply, accent-safe slug, form page is not linked as
   assert.equal(subject, "Seu pedido de Florianópolis para Café Sol no NomadSwipe");
   assert.match(text, /^Olá,\n\nObrigado por enviar Café Sol \(Florianópolis\) ao NomadSwipe\./);
   assert.match(text, /NomadSwipe: https:\/\/nomadswipe\.com\/\n/);
-  assert.match(text, /\/go\/play\/venue\/cafe-sol-florianopolis\n/);
+  assert.match(text, /\/go\/play\/venue\/cafe-sol-florianopolis\?d=florianopolis\n/);
   assert.match(text, /Esta é uma resposta única ao seu pedido\./);
   assert.ok(!/add-place|Hi,|Thanks/.test(text + html));
 });

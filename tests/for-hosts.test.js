@@ -3,6 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const { slugify, hostSlug, hostLink, BASE } = require("../for-hosts.js");
+const destSlug = require("../static/ns/dest.js").slug;
 const SLUG = /^[a-z0-9-]{1,80}$/; // go.js
 
 test("host slugs always pass go.js SLUG, so the scan is counted", () => {
@@ -27,10 +28,18 @@ test("the card link opens its city after install and keeps the counted slug", as
   for (const c of [...Object.keys(d.cities), "São Paulo"]) {
     const link = hostLink(c, "Casa Azul"), ref = await referrer(link);
     assert.equal(new URL(link).pathname, "/go/app/host/" + hostSlug(c, "Casa Azul"));
-    assert.equal(ref.get("nsdest"), slugify(c), c);
+    assert.equal(ref.get("nsdest"), destSlug(c) || null, c);
     assert.equal(ref.get("utm_campaign"), hostSlug(c, "Casa Azul"), c);
     assert.equal(ref.get("utm_medium"), "host", c);
   }
+});
+
+test("a typed city gets the app's own spelling, or no city at all", () => {
+  assert.ok(hostLink("New York", "").endsWith("/new-york?d=new-york-city") && hostLink("Lisboa", "").endsWith("/lisboa?d=lisbon"));
+  assert.ok(hostLink("Valencia", "").endsWith("/valencia")); // the app's first Valencia is in Venezuela
+  const { cityLink, agentLink } = require("../for-travel-agents.js");
+  assert.equal(cityLink("Valencia", ""), agentLink("Valencia", ""));
+  assert.ok(cityLink("Lisboa", "").endsWith("&d=lisbon"));
 });
 
 test("every city card has 12 distinct places", () => {

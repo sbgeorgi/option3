@@ -139,10 +139,11 @@
       return { date: new Date(day.getTime() - (3 - i) * 864e5).toISOString().slice(0, 10), tz: a[1], city: a[0], bed: r.bed, wake: r.wake };
     }).concat({ date: arrive, tz: b[1], city: b[0], bed: bed, wake: wake });
     var uid = fromSel.value + '-' + toSel.value + '-' + iso;
+    var city = chose && window.NSDest ? window.NSDest.slug(b[0]) : '';
     $('jl-ics').onclick = function () {
       var stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
       window.NSIcs.save(calendar(rows, bed, wake, 'https://nomadswipe.com/jet-lag.html' + query,
-        'https://nomadswipe.com/go/app/ics/jet-lag' + (chose ? '?d=' + toSel.value : ''), uid, stamp), 'jet-lag-plan.ics');
+        'https://nomadswipe.com/go/app/ics/jet-lag' + (city ? '?d=' + city : ''), uid, stamp), 'jet-lag-plan.ics');
       if (window.gtag) window.gtag('event', 'jet_lag_ics_download');
     };
   }

@@ -82,7 +82,7 @@
       gr[1].forEach(function (it) { id++; h += '<li><label><input type="checkbox" id="pk' + id + '" value="' + esc(it) + '"' + (was.indexOf(it) >= 0 ? ' checked' : '') + '> ' + esc(it) + '</label></li>'; });
       h += '</ul>';
     });
-    h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Imprimir</button> <button type="button" class="btn sec" id="pk-share" data-share data-share-line="' + esc(line) + '" data-page-type="tool" data-copied="Link copiado">Compartilhar esta lista</button></p>';
+    h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Imprimir</button> <button type="button" class="btn sec" id="pk-share" data-share data-page-type="tool" data-share-line="' + esc(line) + '" data-copied="Link copiado">Compartilhar esta lista</button></p>';
     var picked = key.split(':')[1];
     if (chose) h += '<p><a class="btn" href="/go/app/result/pt-lista-de-mala" rel="nofollow">' + (window.NSDest && NSDest.slug(picked) ? 'Veja o que fazer em ' + esc(CITIES[picked][0]) + ' no NomadSwipe' : 'Veja o que fazer lá no NomadSwipe') + '</a></p>';
     out.innerHTML = h;

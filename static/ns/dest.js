@@ -8,7 +8,7 @@
   var KNOWN = ("lisbon new-york-city london sydney buenos-aires san-francisco athens porto barcelona chicago mexico-city tucson vienna paris rome berlin prague " +
     "budapest krakow istanbul bangkok chiang-mai bali kuala-lumpur singapore tokyo seoul rio-de-janeiro cape-town madrid warsaw amsterdam brussels dublin " +
     "copenhagen stockholm oslo helsinki zagreb hanoi manila beijing auckland bogota lima toronto cairo dubai tel-aviv jakarta " +
-    "tbilisi delhi marrakesh ho-chi-minh-city medellin sao-paulo los-angeles cancun cartagena cusco santiago").split(" "); // not miami or valencia: the app has no Miami, and its first Valencia is Venezuela's
+    "tbilisi delhi marrakesh ho-chi-minh-city medellin sao-paulo los-angeles cancun cartagena cusco santiago florianopolis").split(" "); // not miami or valencia: the app has no Miami, and its first Valencia is Venezuela's
   // site names (deck photos, jet lag, Spanish converter) -> the app's city names
   var ALIAS = { "new-york": "new-york-city", "nueva-york": "new-york-city", marrakech: "marrakesh", "bali-denpasar": "bali", "ciudad-de-mexico": "mexico-city",
     "santiago-de-chile": "santiago", lisboa: "lisbon", roma: "rome", londres: "london", tokio: "tokyo" };

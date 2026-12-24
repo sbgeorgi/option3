@@ -34,7 +34,7 @@ for (const [file, want] of [
   test(file + ": the share line names the city and the weather", async () => {
     const p = open(file, { search: "?city=lisbon&month=5&nights=7", json: weather });
     await tick();
-    assert.ok(p.el("result").innerHTML.includes('id="pk-share" data-share data-share-line="' + want + '"'), p.el("result").innerHTML.match(/data-share-line="[^"]*"/));
+    assert.ok(p.el("result").innerHTML.includes('id="pk-share" data-share data-page-type="tool" data-share-line="' + want + '"'), p.el("result").innerHTML.match(/data-share-line="[^"]*"/));
   });
 }
 

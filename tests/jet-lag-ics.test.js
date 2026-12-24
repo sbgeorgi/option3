@@ -11,7 +11,7 @@ const root = path.join(__dirname, "..");
 function run(search) {
   const els = {}, saved = [];
   const el = (id) => (els[id] ||= { value: "", add() {}, addEventListener() {} });
-  const window = { NSIcs: { fold, save: (text, name) => saved.push({ text, name }) } };
+  const window = { NSDest: { slug: require("../static/ns/dest.js").slug, apply() {} }, NSIcs: { fold, save: (text, name) => saved.push({ text, name }) } };
   vm.runInNewContext(fs.readFileSync(path.join(root, "jet-lag.js"), "utf8"), {
     window, document: { getElementById: el }, location: { search }, history: { replaceState() {} },
     Option: function () {}, URLSearchParams, Intl, Date, console,
