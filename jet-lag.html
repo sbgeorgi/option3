@@ -72,7 +72,7 @@
 .pk-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-block:12px}
 .tool label{display:flex;flex-direction:column;gap:4px;font-size:16px;font-weight:600}
 .pk-row label{flex:1 1 140px}
-.tool select,.tool input[type=number]{min-height:44px;padding:8px 10px;border:1px solid var(--ink);border-radius:2px;background:var(--paper);color:var(--ink);font:400 17px/1.3 var(--serif)}
+.tool select,.tool input[type=number],.tool input[type=date],.tool input[type=time]{min-height:44px;padding:8px 10px;border:1px solid var(--ink);border-radius:2px;background:var(--paper);color:var(--ink);font:400 17px/1.3 var(--serif)}
 .tool select:focus-visible,.tool input:focus-visible,.btn.sec:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .btn.sec{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:2px;background:var(--paper);color:var(--ink);font:600 16px/1.2 var(--serif);cursor:pointer}
 .btn.sec:hover{background:var(--ink);color:var(--paper)}
@@ -127,6 +127,7 @@
         <label>Leaving from <select id="jl-from"></select></label>
         <label>Flying to <select id="jl-to"></select></label>
         <label>Travel date <input type="date" id="jl-date"></label>
+        <label>Arrival date <input type="date" id="jl-arrive"></label>
       </div>
       <div class="pk-row">
         <label>Usual bedtime <input type="time" id="jl-bed" step="900"></label>

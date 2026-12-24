@@ -68,7 +68,7 @@
   Object.keys(CITIES).forEach(function (k) { citySel.add(new Option(CITIES[k][0], k)); });
   MONTHS.forEach(function (m, i) { monthSel.add(new Option(m.charAt(0).toUpperCase() + m.slice(1), String(i + 1))); });
   var q = new URLSearchParams(location.search);
-  citySel.value = CITIES[q.get('city')] ? q.get('city') : 'lisbon';
+  citySel.value = Object.prototype.hasOwnProperty.call(CITIES, q.get('city')) ? q.get('city') : 'lisbon';
   var qm = +q.get('month'); monthSel.value = String(qm >= 1 && qm <= 12 ? qm : new Date().getMonth() + 1);
   var qn = +q.get('nights'); nightsIn.value = String(qn >= 1 && qn <= 90 ? Math.round(qn) : 7);
 

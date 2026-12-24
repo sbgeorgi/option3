@@ -32,7 +32,7 @@ test("one bed and one wake event per plan day, in the zone of that day, across a
   assert.deepEqual([...whole.matchAll(/DTSTART:(\S+)/g)].map((m) => m[1]), [
     "20270314T030000Z", "20270314T100000Z", "20270315T010000Z", "20270315T090000Z",
     "20270316T000000Z", "20270316T080000Z", "20270316T230000Z", "20270317T070000Z"]);
-  assert.equal(whole.split("DESCRIPTION:Your jet lag plan: https://nomadswipe.com/jet-lag.html?from=new-york&to=lisbon&bed=23:00&wake=07:00&date=2027-03-16\r\n").length, 9);
+  assert.equal(whole.split("DESCRIPTION:Your jet lag plan: https://nomadswipe.com/jet-lag.html?from=new-york&to=lisbon&bed=23:00&wake=07:00&date=2027-03-16&arrive=2027-03-16\r\n").length, 9);
 });
 
 test("a bedtime after midnight falls on the next calendar day", () => {
@@ -43,6 +43,54 @@ test("a bedtime after midnight falls on the next calendar day", () => {
   far.els["jl-ics"].onclick();
   assert.match(far.saved[0].text, /DTSTART:20270108T000000Z/, "bed 00:00 on the night of 7 January");
   assert.equal(saved.length, 0);
+});
+
+// [bedtime or wake, local hour] of each event as the traveller reads it in the zone of that day.
+function events(search, homeTz, awayTz) {
+  const { els, saved } = run(search);
+  els["jl-ics"].onclick();
+  return [...saved[0].text.replace(/\r\n /g, "").matchAll(/DTSTART:(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)/g)].map((m, i) => {
+    const t = new Date(Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5]));
+    return { t: +t, local: t.toLocaleString("sv-SE", { timeZone: i < 6 ? homeTz : awayTz }).slice(0, 16) };
+  });
+}
+
+test("arrival events fall on the day the traveller lands", () => {
+  const la = "America/Los_Angeles", syd = "Australia/Sydney", ny = "America/New_York", lon = "Europe/London";
+  const arrivalDay = (from, to, a, b) => events(`?from=${from}&to=${to}&bed=23:00&wake=07:00&date=2027-03-10`, a, b).slice(6).map((e) => e.local);
+  assert.deepEqual(arrivalDay("los-angeles", "sydney", la, syd), ["2027-03-12 23:00", "2027-03-13 07:00"]);
+  assert.deepEqual(arrivalDay("sydney", "los-angeles", syd, la), ["2027-03-10 23:00", "2027-03-11 07:00"]);
+  assert.deepEqual(arrivalDay("new-york", "london", ny, lon), ["2027-03-11 23:00", "2027-03-12 07:00"]);
+});
+
+test("no arrival event before the last home event, over every pair from five home cities", () => {
+  const cities = [...fs.readFileSync(path.join(root, "jet-lag.js"), "utf8").matchAll(/'?([a-z-]+)'?: \['[^']+', '[A-Z]/g)].map((m) => m[1]);
+  assert.equal(cities.length, 38);
+  let plans = 0;
+  for (const from of ["los-angeles", "new-york", "london", "sydney", "tokyo"]) for (const to of cities) for (const extra of ["", "&arrive=2027-03-09"]) {
+    const { els, saved } = run(`?from=${from}&to=${to}&bed=23:00&wake=07:00&date=2027-03-10${extra}`);
+    if (!els["jl-ics"]?.onclick) continue;
+    els["jl-ics"].onclick();
+    const t = [...saved[0].text.matchAll(/DTSTART:(\d{8}T\d{4})/g)].map((m) => m[1]);
+    assert.ok(t[6] > t[5], `${from} to ${to}${extra}`);
+    plans++;
+  }
+  assert.ok(plans > 300);
+});
+
+test("the arrival date stays in the shared link, and one before departure is corrected out loud", () => {
+  const q = "?from=new-york&to=london&bed=23:00&wake=07:00&date=2027-03-10";
+  assert.equal(run(q + "&arrive=2027-03-10").els["jl-arrive"].value, "2027-03-10");
+  assert.equal(run(q).els["jl-arrive"].value, "2027-03-11");
+  const bad = run(q + "&arrive=2027-03-01");
+  assert.equal(bad.els["jl-arrive"].value, "2027-03-11");
+  assert.match(bad.els.result.innerHTML, /does not fit this flight/);
+});
+
+test("city names that are object keys do not crash the planner", () => {
+  const { els } = run("?from=constructor&to=__proto__");
+  assert.deepEqual([els["jl-from"].value, els["jl-to"].value], ["new-york", "lisbon"]);
+  for (const f of ["packing-list.js", "packing-list-pt.js"]) assert.match(fs.readFileSync(path.join(root, f), "utf8"), /hasOwnProperty\.call\(CITIES, q\.get\('city'\)\)/);
 });
 
 test("the page loads the shared calendar code before the planner", () => {

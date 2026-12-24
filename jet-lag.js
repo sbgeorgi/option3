@@ -40,17 +40,30 @@
     return { east: east, gap: gap, pre: pre, left: left, days: Math.ceil(left / rate) };
   }
 
+  function utcOf(tz, date, min) { // wall-clock minutes after that date's midnight in tz, as epoch ms
+    var local = Date.parse(date + 'T00:00:00Z') + min * 60000, t = local - offsetMin(tz, new Date(local)) * 60000;
+    return local - offsetMin(tz, new Date(t)) * 60000; // second pass lands on the right side of a clock change
+  }
+  function bedAt(rowBed, bed) { return (bed < 720 ? bed + 1440 : bed) + rowBed - bed; } // a bedtime before noon counts as after midnight
+  function addDays(date, n) { return new Date(Date.parse(date + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10); }
+  // The arrival date keeps `want` if its first bedtime falls after the last home wake-up and within 3 days of travel; otherwise it is guessed.
+  // shortcut: the guess knows no flight times (next day from 5 hours ahead, two days for the long way to Sydney or Bali); the field is editable.
+  function arrival(want, iso, a, b, raw, p, bed, wake) {
+    var home = utcOf(a[1], addDays(iso, -1), bedAt(p.pre[2].bed, bed) + (wake - bed + 1440) % 1440), first = iso;
+    for (var i = 0; i < 3 && utcOf(b[1], first, bedAt(bed, bed)) <= home; i++) first = addDays(first, 1);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(want) && want >= first && want <= addDays(iso, 3)) return want;
+    var guess = addDays(iso, raw >= 600 && /Sydney|Makassar/.test(b[1]) ? 2 : raw >= 300 ? 1 : 0);
+    return guess > first ? guess : first;
+  }
+
   // One bed and one wake event per plan row, at that row's zone, written as UTC (no VTIMEZONE needed). A row's wake is the morning after its bedtime.
-  // shortcut: "arrival day" is the travel date, the page does not know the flight times; a bedtime before noon counts as after midnight.
   function calendar(rows, bed, wake, link, uid, stamp) {
     var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NomadSwipe//Jet lag plan//EN', 'CALSCALE:GREGORIAN'];
     var z = function (t) { return new Date(t).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; };
     rows.forEach(function (r, i) {
-      var start = (bed < 720 ? bed + 1440 : bed) + r.bed - bed;
+      var start = bedAt(r.bed, bed);
       [['bed', 'bedtime', start, r.bed], ['wake', 'wake up', start + (wake - bed + 1440) % 1440, r.wake]].forEach(function (e) {
-        var local = Date.parse(r.date + 'T00:00:00Z') + e[2] * 60000;
-        var t = local - offsetMin(r.tz, new Date(local)) * 60000;
-        t = local - offsetMin(r.tz, new Date(t)) * 60000; // second pass lands on the right side of a clock change
+        var t = utcOf(r.tz, r.date, e[2]);
         lines.push('BEGIN:VEVENT', 'UID:jetlag-' + uid + '-' + i + '-' + e[0] + '@nomadswipe.com', 'DTSTAMP:' + stamp, 'DTSTART:' + z(t), 'DTEND:' + z(t + 900000),
           'SUMMARY:Jet lag: ' + e[1] + ' ' + hm(e[3]) + ' (' + r.city + ' time)', 'DESCRIPTION:Your jet lag plan: ' + link, 'END:VEVENT');
       });
@@ -59,17 +72,22 @@
     return lines.map(window.NSIcs.fold).join('\r\n') + '\r\n';
   }
 
-  var form = $('jl-form'), fromSel = $('jl-from'), toSel = $('jl-to'), bedIn = $('jl-bed'), wakeIn = $('jl-wake'), dateIn = $('jl-date'), out = $('result');
+  var form = $('jl-form'), fromSel = $('jl-from'), toSel = $('jl-to'), bedIn = $('jl-bed'), wakeIn = $('jl-wake'), dateIn = $('jl-date'), out = $('result'), arriveIn = $('jl-arrive');
   Object.keys(CITIES).forEach(function (k) {
     fromSel.add(new Option(CITIES[k][0], k));
     toSel.add(new Option(CITIES[k][0], k));
   });
   var q = new URLSearchParams(location.search), soon = new Date(Date.now() + 14 * 864e5);
-  fromSel.value = CITIES[q.get('from')] ? q.get('from') : 'new-york';
-  toSel.value = CITIES[q.get('to')] ? q.get('to') : 'lisbon';
+  function city(k, other) { return Object.prototype.hasOwnProperty.call(CITIES, k) ? k : other; } // not ?from=constructor
+  fromSel.value = city(q.get('from'), 'new-york');
+  toSel.value = city(q.get('to'), 'lisbon');
   bedIn.value = mins(q.get('bed')) !== null ? q.get('bed') : '23:00';
   wakeIn.value = mins(q.get('wake')) !== null ? q.get('wake') : '07:00';
   dateIn.value = /^\d{4}-\d{2}-\d{2}$/.test(q.get('date') || '') ? q.get('date') : soon.toISOString().slice(0, 10);
+  arriveIn.value = q.get('arrive') || '';
+  var picked = !!arriveIn.value; // the visitor's own arrival date holds until the route or travel date changes
+  arriveIn.addEventListener('change', function () { picked = true; });
+  [fromSel, toSel, dateIn].forEach(function (el) { el.addEventListener('change', function () { picked = false; }); });
 
   function run() {
     var a = CITIES[fromSel.value], b = CITIES[toSel.value], bed = mins(bedIn.value), wake = mins(wakeIn.value);
@@ -78,15 +96,19 @@
     var day = new Date(dateIn.value + 'T12:00:00Z');
     if (isNaN(day)) day = soon;
     var iso = day.toISOString().slice(0, 10), query = '?from=' + fromSel.value + '&to=' + toSel.value + '&bed=' + hm(bed) + '&wake=' + hm(wake) + '&date=' + iso;
-    history.replaceState(null, '', query);
     var raw = offsetMin(b[1], day) - offsetMin(a[1], day), p = plan(raw, bed, wake);
+    var want = picked ? arriveIn.value : '', arrive = arrival(want, iso, a, b, raw, p, bed, wake);
+    var moved = want && want !== arrive ? '<p><strong>That arrival date does not fit this flight, so the plan uses ' + arrive + '.</strong></p>' : '';
+    arriveIn.value = arrive;
+    query += '&arrive=' + arrive;
+    history.replaceState(null, '', query);
     if (p.gap < 60) {
-      out.innerHTML = '<p><strong>' + esc(a[0]) + ' and ' + esc(b[0]) + (p.gap ? ' are less than an hour apart' : ' share the same clock') +
+      out.innerHTML = moved + '<p><strong>' + esc(a[0]) + ' and ' + esc(b[0]) + (p.gap ? ' are less than an hour apart' : ' share the same clock') +
         ' on that date.</strong> No sleep shift needed: keep your usual ' + hm(bed) + ' to ' + hm(wake) + '.</p>' + play(b[0]);
       wire();
       return;
     }
-    var html = '<p><strong>' + esc(b[0]) + ' is ' + hours(Math.abs(raw)) + (raw > 0 ? ' ahead of ' : ' behind ') + esc(a[0]) + ' on that date.</strong> ' +
+    var html = moved + '<p><strong>' + esc(b[0]) + ' is ' + hours(Math.abs(raw)) + (raw > 0 ? ' ahead of ' : ' behind ') + esc(a[0]) + ' on that date.</strong> ' +
       (Math.abs(raw) > 720 ? 'Your body clock takes the shorter way round: ' + hours(p.gap) + ' ' + (p.east ? 'earlier' : 'later') + '.' :
         'Your body clock has to move ' + (p.east ? 'earlier' : 'later') + '.') + '</p>';
     html += '<table class="jl-t"><caption>Your sleep plan</caption><thead><tr><th scope="col">Day</th><th scope="col">Bed</th><th scope="col">Wake</th><th scope="col">Clock</th></tr></thead><tbody>';
@@ -94,7 +116,7 @@
     p.pre.forEach(function (r, i) {
       html += '<tr><td>' + names[i] + '</td><td>' + hm(r.bed) + '</td><td>' + hm(r.wake) + '</td><td>' + esc(a[0]) + ' time</td></tr>';
     });
-    html += '<tr><td>Arrival day and after</td><td>' + hm(bed) + '</td><td>' + hm(wake) + '</td><td>' + esc(b[0]) + ' time</td></tr></tbody></table>';
+    html += '<tr><td>Arrival day (' + arrive + ') and after</td><td>' + hm(bed) + '</td><td>' + hm(wake) + '</td><td>' + esc(b[0]) + ' time</td></tr></tbody></table>';
     var tips = [];
     tips.push(p.pre[2].shift >= p.gap ? 'Three days of shifting covers the whole gap, so you should land close to local time.' :
       'After three days of shifting, a gap of ' + hours(p.left) + ' remains. Expect about ' + p.days + (p.days === 1 ? ' day' : ' days') + ' in ' + esc(b[0]) + ' to feel normal.');
@@ -110,7 +132,7 @@
     if (!window.NSIcs) return;
     var rows = p.pre.map(function (r, i) {
       return { date: new Date(day.getTime() - (3 - i) * 864e5).toISOString().slice(0, 10), tz: a[1], city: a[0], bed: r.bed, wake: r.wake };
-    }).concat({ date: iso, tz: b[1], city: b[0], bed: bed, wake: wake });
+    }).concat({ date: arrive, tz: b[1], city: b[0], bed: bed, wake: wake });
     var uid = fromSel.value + '-' + toSel.value + '-' + iso;
     $('jl-ics').onclick = function () {
       var stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';

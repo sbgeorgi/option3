@@ -16,7 +16,7 @@ function load(search) {
 }
 function field(props) {
   const on = {};
-  return Object.assign({ tagName: "INPUT", value: "", addEventListener: (t, f) => { on[t] = f; }, fire: () => on.change() }, props);
+  return Object.assign({ tagName: "INPUT", value: "", addEventListener: (t, f) => { on[t] = f; }, fire: (t = "change") => on[t] && on[t]() }, props);
 }
 const select = (values, value) => field({ tagName: "SELECT", options: values.map((v) => ({ value: v })), value });
 const number = (min, max, step, value = "") => field({ type: "number", min, max, step, value });
@@ -52,6 +52,15 @@ test("keep writes on change, keeps other parameters, drops hidden and invalid fi
   assert.equal(w.urls.at(-1), "?utm_source=share_sheet&nights=5");
   nights.value = ""; nights.fire();
   assert.equal(w.urls.at(-1), "?utm_source=share_sheet");
+});
+
+test("typing three characters gives one address update", () => {
+  const w = load("");
+  const price = number("0", "", "0.01");
+  w.FormURL.keep({ price });
+  for (const v of ["1", "12", "125"]) { price.value = v; price.fire("input"); }
+  price.fire("change");
+  assert.deepEqual([...w.urls], ["?price=125"]);
 });
 
 test("every page of the six tools loads the helper before its script and has one share button", () => {

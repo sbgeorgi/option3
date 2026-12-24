@@ -43,7 +43,8 @@
     }
     Object.keys(fields).forEach(function (name) {
       var el = fields[name];
-      Array.prototype.forEach.call(el.tagName ? [el] : el, function (x) { x.addEventListener("input", write); x.addEventListener("change", write); });
+      // change only: analytics counts every history change as a page view, so no write per keystroke
+      Array.prototype.forEach.call(el.tagName ? [el] : el, function (x) { x.addEventListener("change", write); });
     });
   }
 
