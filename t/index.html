@@ -108,7 +108,7 @@ html.ios #ios{order:-1}
   var join = /[?&]join=1(?:&|$)/.test(location.search);
   if (join) $('lead').textContent = 'Install NomadSwipe and sign up. You join this trip and plan it together.';
   // iOS 1.0.2 gets nothing through the install, so an iPhone reader has to come back here (B030384).
-  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   if (ios) {
     $('lead').textContent = join ? 'Install NomadSwipe, then come back here and tap “Open the trip” to join it.' : 'Install, then come back here and tap “Open the trip”.';
     $('lead').classList.add('ios-now');
