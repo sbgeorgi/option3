@@ -25,9 +25,32 @@
     ".ns-demo__end{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:8cqw;background:var(--i,#20201E);text-align:center}" +
     ".ns-demo__end::before{display:none}.ns-demo__end p{margin:0;font:500 clamp(17px,8cqw,24px)/1.2 var(--cd,Georgia,serif)}.ns-demo__end img{display:block;width:188px;height:56px;object-fit:contain;pointer-events:auto}" +
     ".ns-demo__end img.ns-demo__qr{width:min(96px,34cqw);height:auto;padding:6px;border-radius:8px;background:#fff}.ns-demo__two{display:flex;gap:8px;justify-content:center}.ns-demo__two img{width:auto;max-width:100%;height:36px}" +
+    // the saved places (here, not in cta.css: article pages carry an inlined copy of that file)
+    ".ns-demo__kept{grid-column:1/-1;margin:8px 0 0;font:400 14px/1.3 var(--cs,Inter,sans-serif);text-align:left;color:var(--i,#20201E)}.ns-demo__kept ul{margin:0;padding:0;list-style:none}.ns-demo__kept li{margin:0;padding:0}" +
+    ".ns-demo__kept li a{display:block;padding:5px 0;color:inherit;text-decoration:underline}.ns-demo__kept p{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 0;color:var(--sb,#625E56)}" +
+    ".ns-demo__kept p a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--ln,#DDD7CC);border-radius:999px;color:var(--i,#20201E);font-weight:600;text-decoration:none}" +
+    "@media (min-width:700px){.ns-demo__kept{width:0;min-width:100%}.ns-demo__kept p span{flex-basis:100%}}" +
     "@media (prefers-reduced-motion:reduce){.ns-demo .ns-demo__stage>.ns-demo__card{transition:none}}";
 
   function ev(n, p) { if (window.NS && window.NS.ev) window.NS.ev(n, p); }
+  // Bfb40fb: what the reader saved, with a map link each, and a way to take the list to the phone. Nothing is stored or sent by the site.
+  function el(tag, text, attrs) { var n = document.createElement(tag); if (text) n.textContent = text; for (var k in attrs) n.setAttribute(k, attrs[k]); return n; }
+  function keptList(box, saved, slug) {
+    var ul = el("ul"), head = T("My saved places"), body = head + ":";
+    saved.forEach(function (p) {
+      var map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.title + " " + p.city), li = el("li"),
+        a = el("a", p.title + ", " + p.city, { href: map, target: "_blank", rel: "noopener" });
+      a.addEventListener("click", function () { ev("demo_map", { place: p.slug }); });
+      li.appendChild(a); ul.appendChild(li);
+      body += "\n\n" + p.title + ", " + p.city + "\n" + map;
+    });
+    body += "\n\nNomadSwipe: https://nomadswipe.com/go/app/keep/" + encodeURIComponent(slug);
+    var row = el("p"); // data-handoff: cta.js counts the tap (handoff_click)
+    row.appendChild(el("span", T("Send to myself:")));
+    row.appendChild(el("a", "WhatsApp", { href: "https://wa.me/?text=" + encodeURIComponent(body), target: "_blank", rel: "noopener", "data-handoff": "keep-whatsapp" }));
+    row.appendChild(el("a", T("Email"), { href: "mailto:?subject=" + encodeURIComponent(head) + "&body=" + encodeURIComponent(body), "data-handoff": "keep-email" }));
+    box.textContent = ""; box.appendChild(ul); box.appendChild(row);
+  }
   function card(p, href, slug) {
     var f = document.createElement("figure"); f.className = "ns-demo__card";
     if (p.end) {
@@ -51,7 +74,7 @@
       ctl = root.querySelector(".ns-demo__ctl"), msg = root.querySelector(".ns-demo__msg"), ask = root.closest(".ns-ask");
     if (!first || !ctl || root.dataset.nsLive || typeof window.NSDeck !== "function") return;
     root.dataset.nsLive = "1";
-    var d, keeps = 0, swiped = 0, over = 0, started = 0, hero = ask && ask.querySelector(".ns-ask__play"),
+    var d, saved = [], kept, swiped = 0, over = 0, started = 0, hero = ask && ask.querySelector(".ns-ask__play"),
       me = document.querySelector("script[data-slug]"),
       slug = (me && me.getAttribute("data-slug")) || "page", heroHref = hero ? hero.getAttribute("href") : "",
       href = heroHref && !/^\/go\/ios\//.test(heroHref) ? heroHref : "/go/play/demo/" + slug;
@@ -61,9 +84,14 @@
         visible: 2, autoMs: 2200, autoPattern: "rlr", loop: false,
         render: function (p, i) { if (i === 0 && first) { var f = first; first = null; return f; } return card(p, href, slug); },
         onTop: function (p) { if (p === END && d) { over = 1; ctl.hidden = true; d.pause(); d.auto(false); ev("demo_end", { auto: d.interacted() ? 0 : 1 }); } },
-        onSave: function () {
+        onSave: function (p) {
           mine("keep");
-          if (d.interacted() && ++keeps === 2) { if (msg) msg.textContent = MSG; if (ask) ask.classList.add("ns-ask--done"); ev("demo_done"); over = 1; d.pause(); d.auto(false); }
+          if (!d.interacted() || p.end) return;
+          saved.push(p);
+          if (saved.length < 2) return;
+          if (!kept) { kept = el("div", "", { "class": "ns-demo__kept" }); root.appendChild(kept); }
+          keptList(kept, saved, slug);
+          if (saved.length === 2) { if (msg) msg.textContent = MSG; if (ask) ask.classList.add("ns-ask--done"); ev("demo_done"); over = 1; d.pause(); d.auto(false); }
         },
         onSkip: function () { mine("skip"); }
       });
