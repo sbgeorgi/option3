@@ -38,10 +38,10 @@
   var box = root.document.getElementById("card");
   // /trip-card/ loads this file for the helpers only
   if (!box) { root.CityCard = api; return; }
-  var slug = slugify(new URLSearchParams(root.location.search).get("city"));
+  var query = new URLSearchParams(root.location.search), slug = slugify(query.get("city"));
   root.fetch("/data/host-card-places.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     var name = findCity(d.cities, slug);
-    box.innerHTML = cardHtml(slug, name, name ? d.cities[name] : []);
+    box.innerHTML = cardHtml(slug, name, name ? d.cities[name] : [], query.get("src"));
     forDevice(box);
   }, function () { box.textContent = "The card did not load. Reload to try again."; });
 })(typeof window !== "undefined" ? window : globalThis);
