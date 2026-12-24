@@ -73,19 +73,23 @@
   }
 
   // Share card: 1200x630 on a canvas, brand colours of the page. Only the count and the 180-day window up to the check date are drawn, never trip dates.
+  // A translated page passes its own words as SCHENGEN_I18N.card = { head, label, range, url }.
+  var CARD_EN = { head: "SCHENGEN 90/180 DAY CALCULATOR", label: function (n) { return n === 1 ? "day left" : "days left"; },
+    range: function (from, to) { return "of 90 in the 180 days from " + from + " to " + to; }, url: "nomadswipe.com/schengen-calculator" };
   function windowStart(asOf) { return toIso(toNum(asOf) - WINDOW + 1); }
-  function drawCard(canvas, left, asOf) {
+  function drawCard(canvas, left, asOf, words) {
+    var W = words || CARD_EN;
     canvas.width = 1200; canvas.height = 630;
     var c = canvas.getContext("2d"), serif = "Newsreader, Georgia, serif", sans = "Inter, system-ui, sans-serif";
     c.fillStyle = "#00456B"; c.fillRect(0, 0, 1200, 630);
     c.fillStyle = "#B82845"; c.fillRect(0, 0, 16, 630);
     c.textBaseline = "alphabetic"; c.textAlign = "left";
-    c.fillStyle = "#F5F3EF"; c.font = "600 34px " + sans; c.fillText("SCHENGEN 90/180 DAY CALCULATOR", 80, 100);
+    c.fillStyle = "#F5F3EF"; c.font = "600 34px " + sans; c.fillText(W.head, 80, 100);
     c.font = "700 300px " + serif; c.fillText(String(left), 80, 400);
     var w = c.measureText(String(left)).width;
-    c.font = "600 56px " + serif; c.fillText(left === 1 ? "day left" : "days left", 80 + w + 36, 400);
-    c.font = "400 34px " + sans; c.fillText("of 90 in the 180 days from " + windowStart(asOf) + " to " + asOf, 80, 470);
-    c.font = "600 40px " + sans; c.fillText("nomadswipe.com/schengen-calculator", 80, 560);
+    c.font = "600 56px " + serif; c.fillText(W.label(left), 80 + w + 36, 400);
+    c.font = "400 34px " + sans; c.fillText(W.range(windowStart(asOf), asOf), 80, 470);
+    c.font = "600 40px " + sans; c.fillText(W.url, 80, 560);
     return canvas;
   }
 
@@ -112,8 +116,8 @@
     if (trips.length !== +m[1] || trips.some(function (t) { return !t.ok; })) return null;
     return { trips: trips.map(function (t) { return { entry: t.entry, exit: t.exit }; }), asOf: m[2] === "today" ? "" : m[2] };
   }
-  function tripsCsv(trips) {
-    return "Entry,Exit,Days\r\n" + trips.map(function (t) { return t.entry + "," + t.exit + "," + (toNum(t.exit) - toNum(t.entry) + 1); }).join("\r\n") + "\r\n";
+  function tripsCsv(trips, head) {
+    return (head || "Entry,Exit,Days") + "\r\n" + trips.map(function (t) { return t.entry + "," + t.exit + "," + (toNum(t.exit) - toNum(t.entry) + 1); }).join("\r\n") + "\r\n";
   }
 
   var api = { encodeTrips: encodeTrips, decodeTrips: decodeTrips, tripsCsv: tripsCsv, toNum: toNum, toIso: toIso, stayDays: stayDays, countWindow: countWindow, firstViolation: firstViolation, check: check, aiSentence: aiSentence, aiRow: aiRow, drawCard: drawCard, nextStops: nextStops, NEXT: NEXT };
@@ -131,10 +135,17 @@
         ok: "Your planned trips stay within 90 days in every 180-day window.",
         left: function (n) { return n + " day" + (n === 1 ? "" : "s") + " left: plan where to spend them"; },
         zero: "0 days left: plan your next trip for when days free up",
-        cta: "Get NomadSwipe on Google Play", href: "/go/play/schengen/calculator"
+        cta: "Get NomadSwipe on Google Play", href: "/go/play/schengen/calculator",
+        shared: function (n) { return "A shared result: " + n + " of 90 days left. Add your own trips below to check yours."; },
+        badLink: "This trip link is damaged or was cut short, so no trips were loaded. Copy the whole link and open it again.",
+        shareBtn: "Share this result", linkBtn: "Copy a link to my trips", csvBtn: "Download CSV", csvHead: "",
+        linkNote: "Save the copied link to open this trip list again; a bookmark of this page does not keep it. The link holds your travel dates, so share it only with people who may see them.",
+        copied: "Link copied", copyPrompt: "Copy this link", shareTitle: "Schengen days left",
+        shareText: function (n) { return "I have " + n + " of 90 Schengen days left."; },
+        saved: "Image saved", savedCopied: "Image saved, link copied"
       }, window.SCHENGEN_I18N || {});
       var shared = /[?&]left=(0|[1-9]\d?)(&|$)/.exec(location.search), box = document.getElementById("shared");
-      if (shared && +shared[1] <= LIMIT && box) { box.textContent = "A shared result: " + shared[1] + " of 90 days left. Add your own trips below to check yours."; box.hidden = false; }
+      if (shared && +shared[1] <= LIMIT && box) { box.textContent = T.shared(+shared[1]); box.hidden = false; }
       var list = document.getElementById("trips"), out = document.getElementById("result"), asOf = document.getElementById("asof");
       var pad = function (n) { return (n < 10 ? "0" : "") + n; }, now = new Date();
       var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
@@ -154,20 +165,20 @@
 
       // Native share sheet with the PNG where the browser can send files, else save the PNG and copy the link.
       function shareCard(btn, left, date) {
-        var url = location.origin + location.pathname + "?left=" + left, text = "I have " + left + " of 90 Schengen days left.";
+        var url = location.origin + location.pathname + "?left=" + left, text = T.shareText(left);
         if (window.NS && NS.ev) NS.ev("share_tap", { share_kind: "schengen_card" });
         var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("700 100px Newsreader"), document.fonts.load("600 30px Inter")]).catch(function () {}) : Promise.resolve();
         ready.then(function () {
-          var canvas = drawCard(document.createElement("canvas"), left, date);
+          var canvas = drawCard(document.createElement("canvas"), left, date, T.card);
           canvas.toBlob(function (blob) {
             if (!blob) return;
             var file = new File([blob], "schengen-days-left.png", { type: "image/png" });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: "Schengen days left", text: text, url: url }).catch(function () {}); return; }
+            if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: T.shareTitle, text: text, url: url }).catch(function () {}); return; }
             var a = document.createElement("a");
             a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
             setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-            btn.textContent = "Image saved";
-            if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { btn.textContent = "Image saved, link copied"; }, function () {});
+            btn.textContent = T.saved;
+            if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { btn.textContent = T.savedCopied; }, function () {});
           }, "image/png");
         });
       }
@@ -193,21 +204,21 @@
             ' <a class="btn" href="' + T.href + '"' + (window.self !== window.top ? ' target="_blank" rel="noopener"' : "") + '>' + T.cta + '</a></p>';
           out.innerHTML = T.used(asOf.value, r.used) + free + plan + ask + (window.SCHENGEN_I18N ? "" : nextStops(r.remaining)) +
             aiRow(aiSentence(r, asOf.value, location.origin + location.pathname, T.ai), T.ai) +
-            (box ? '<p><button type="button" class="btn sec" id="share-card">Share this result</button></p>' +
-              '<p><button type="button" class="btn sec" id="trips-link">Copy a link to my trips</button> <button type="button" class="btn sec" id="trips-csv">Download CSV</button></p>' +
-              '<p class="meta">Save the copied link to open this trip list again; a bookmark of this page does not keep it. The link holds your travel dates, so share it only with people who may see them.</p>' : "");
-          // shortcut: the card is English only, so pages without the #shared line (es, pt, embed) get no button; translate drawCard to widen it.
+            (box ? '<p><button type="button" class="btn sec" id="share-card">' + T.shareBtn + '</button></p>' +
+              '<p><button type="button" class="btn sec" id="trips-link">' + T.linkBtn + '</button> <button type="button" class="btn sec" id="trips-csv">' + T.csvBtn + '</button></p>' +
+              '<p class="meta">' + T.linkNote + '</p>' : "");
+          // Pages without the #shared line (embed) get no take-away buttons.
           if (box) document.getElementById("share-card").onclick = function () { shareCard(this, r.remaining, asOf.value); };
           qr(location.origin + location.pathname + encodeTrips(trips, asOf.value === today ? "" : asOf.value));
           if (box) {
             document.getElementById("trips-link").onclick = function () {
               var b = this, url = location.origin + location.pathname + encodeTrips(trips, asOf.value === today ? "" : asOf.value);
-              var fail = function () { window.prompt("Copy this link", url); };
-              if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = "Link copied"; }, fail); else fail();
+              var fail = function () { window.prompt(T.copyPrompt, url); };
+              if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = T.copied; }, fail); else fail();
             };
             document.getElementById("trips-csv").onclick = function () {
               var a = document.createElement("a");
-              a.href = URL.createObjectURL(new Blob([tripsCsv(trips)], { type: "text/csv" })); a.download = "schengen-trips.csv"; a.click();
+              a.href = URL.createObjectURL(new Blob([tripsCsv(trips, T.csvHead)], { type: "text/csv" })); a.download = "schengen-trips.csv"; a.click();
               setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
             };
           }
@@ -229,7 +240,7 @@
       };
       function openTrips(hash) {
         var log = decodeTrips(hash);
-        if (hash && box) { box.hidden = !!log; box.textContent = log ? "" : "This trip link is damaged or was cut short, so no trips were loaded. Copy the whole link and open it again."; }
+        if (hash && box) { box.hidden = !!log; box.textContent = log ? "" : T.badLink; }
         if (!log) return false;
         list.innerHTML = ""; asOf.value = log.asOf || today;
         log.trips.forEach(function (t) { row(t.entry, t.exit); });

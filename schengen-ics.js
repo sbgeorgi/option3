@@ -29,16 +29,28 @@
     return out;
   }
 
+  // A translated page passes its own words as SCHENGEN_I18N.ics = { button, summary, check, plan, alarm }.
+  var EN = {
+    button: function (left) { return "Add exit reminders to my calendar (" + left.join(", ").replace(/, (?=\d+$)/, " and ") + " day" + (left.length === 1 ? "" : "s") + " before)"; },
+    summary: function (before, date) { return "Schengen: " + before + " day" + (before === 1 ? "" : "s") + " until your planned exit (" + date + ")"; },
+    check: "Check your 90/180 days at https://nomadswipe.com/schengen-calculator.html",
+    plan: "Plan where to go next: ",
+    alarm: function (before) { return "Schengen exit in " + before + " day" + (before === 1 ? "" : "s"); }
+  };
+  // RFC 5545 TEXT values escape backslash, semicolon and comma.
+  function esc(s) { return s.replace(/[\\;,]/g, "\\$&"); }
+
   // One all-day VEVENT per reminder still ahead, each with a morning alarm.
-  function ics(exitDay, today, stamp) {
+  function ics(exitDay, today, stamp, words) {
+    var W = words || EN;
     var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NomadSwipe//Schengen reminders//EN", "CALSCALE:GREGORIAN"];
     ahead(exitDay, today).forEach(function (before) {
       var at = exitDay - before;
       lines.push("BEGIN:VEVENT", "UID:schengen-" + ymd(exitDay) + "-" + before + "@nomadswipe.com", "DTSTAMP:" + stamp,
         "DTSTART;VALUE=DATE:" + ymd(at), "DTEND;VALUE=DATE:" + ymd(at + 1),
-        "SUMMARY:Schengen: " + before + " day" + (before === 1 ? "" : "s") + " until your planned exit (" + ymd(exitDay) + ")",
-        "DESCRIPTION:Check your 90/180 days at https://nomadswipe.com/schengen-calculator.html\\nPlan where to go next: " + PLAY,
-        "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Schengen exit in " + before + " day" + (before === 1 ? "" : "s"),
+        "SUMMARY:" + esc(W.summary(before, ymd(exitDay))),
+        "DESCRIPTION:" + esc(W.check) + "\\n" + esc(W.plan) + PLAY,
+        "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc(W.alarm(before)),
         "TRIGGER;RELATED=START:PT9H", "END:VALARM", "END:VEVENT");
     });
     lines.push("END:VCALENDAR");
@@ -63,12 +75,13 @@
     var now = new Date(), today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     var out = document.getElementById("result"), exit = nextExit(e.detail.trips, today), left = exit === null ? [] : ahead(exit, today);
     if (!out || !left.length) return;
+    var words = (typeof window !== "undefined" && window.SCHENGEN_I18N && window.SCHENGEN_I18N.ics) || EN;
     var b = document.createElement("button");
     b.type = "button";
-    b.textContent = "Add exit reminders to my calendar (" + left.join(", ").replace(/, (?=\d+$)/, " and ") + " day" + (left.length === 1 ? "" : "s") + " before)";
+    b.textContent = words.button(left);
     b.onclick = function () {
       var stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-      save(ics(exit, today, stamp), "schengen-reminders.ics");
+      save(ics(exit, today, stamp, words), "schengen-reminders.ics");
       if (window.gtag) window.gtag("event", "schengen_ics_download");
     };
     out.appendChild(b);

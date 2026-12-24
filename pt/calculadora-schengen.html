@@ -66,6 +66,7 @@
   ]
 }
 </script>
+<script>/* trip dates from a personal link leave the address bar before analytics can read it, also when a second link opens in this tab (popstate comes before hashchange) */(function(){function take(){if(/^#trips=/.test(location.hash)){window.NS_TRIPS=location.hash;history.replaceState(null,"",location.pathname+location.search)}}take();addEventListener("popstate",take);addEventListener("hashchange",take)})()</script>
 <script src="/static/consent.js"></script>
 <!-- ns-skin:start -->
 <link rel="preload" href="/static/ns/fonts/newsreader-latin-500-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -106,6 +107,8 @@
   <p class="meta">Atualizado em 15 de dezembro de 2026. Roda no seu navegador. As datas das viagens não são enviadas a nenhum servidor.</p>
   <div class="note" id="ees-etias-status"><p><strong>Situação em 15 de dezembro de 2026.</strong></p><ul><li>Brasileiros não precisam de visto para estadias curtas no Schengen: o limite é de 90 dias em qualquer período de 180 dias.</li><li>EES (Sistema de Entrada/Saída): em pleno funcionamento desde 10 de abril de 2026. Registra cada entrada e saída digitalmente e substitui o carimbo no passaporte, então um excesso de permanência é detectado automaticamente. Fonte: <a href="https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en">Comissão Europeia, Migração e Assuntos Internos</a> (em inglês).</li><li>ETIAS (autorização de viagem, exigida de viajantes isentos de visto, como os brasileiros, quando entrar em vigor): ainda não está em operação e nenhum pedido é recebido. A UE não definiu data de início e diz que a anunciará com vários meses de antecedência. Fonte oficial: <a href="https://travel-europe.europa.eu/etias_en">Travel to Europe (UE)</a> (em inglês), lida em 15 de dezembro de 2026.</li></ul><p>A regra de 90/180 dias não muda com nenhum dos dois sistemas.</p></div>
   <p class="lead">Adicione suas viagens e escolha uma data de consulta. A calculadora mostra quantos dias de permanência você usou nos 180 dias até essa data, quantos ainda tem e quando o próximo dia é liberado.</p>
+  <p class="meta" id="shared" role="status" hidden></p>
+
   <section class="tool" aria-labelledby="tool-h">
     <h2 id="tool-h">Suas viagens</h2>
     <div id="trips"></div>
@@ -155,6 +158,26 @@ window.SCHENGEN_I18N = {
   left: function (n) { return n + " dia" + (n === 1 ? "" : "s") + " restante" + (n === 1 ? "" : "s") + ": planeje onde usá-los"; },
   zero: "0 dias restantes: planeje a próxima viagem para quando dias forem liberados",
   cta: "Baixar o NomadSwipe", href: "/go/app/result/pt-calculadora-schengen",
+  shared: function (n) { return "Um resultado compartilhado: " + (n === 1 ? "resta " : "restam ") + n + " de 90 dias. Adicione suas viagens abaixo para ver o seu."; },
+  badLink: "Este link de viagens está danificado ou incompleto, então nenhuma viagem foi carregada. Copie o link inteiro e abra de novo.",
+  shareBtn: "Compartilhar este resultado", linkBtn: "Copiar um link das minhas viagens", csvBtn: "Baixar CSV",
+  csvHead: "\uFEFFEntrada,Saída,Dias", // the BOM keeps the accents right in Excel
+  linkNote: "Salve o link copiado para abrir esta lista de viagens de novo; um favorito desta página não a guarda. O link contém as datas das suas viagens: compartilhe só com quem pode vê-las.",
+  copied: "Link copiado", copyPrompt: "Copie este link", shareTitle: "Dias restantes no Schengen",
+  shareText: function (n) { return "Me " + (n === 1 ? "resta " : "restam ") + n + " de 90 dias no Schengen."; },
+  saved: "Imagem salva", savedCopied: "Imagem salva, link copiado",
+  card: {
+    head: "CALCULADORA SCHENGEN 90/180 DIAS", url: "nomadswipe.com/pt/calculadora-schengen",
+    label: function (n) { return n === 1 ? "dia restante" : "dias restantes"; },
+    range: function (from, to) { return "de 90 nos 180 dias de " + from + " a " + to; }
+  },
+  ics: {
+    button: function (left) { return "Adicionar lembretes de saída ao meu calendário (" + left.join(", ").replace(/, (?=\d+$)/, " e ") + (left.length === 1 ? " dia" : " dias") + " antes)"; },
+    summary: function (before, date) { return "Schengen: " + (before === 1 ? "falta 1 dia" : "faltam " + before + " dias") + " para a sua saída prevista (" + date + ")"; },
+    check: "Confira seus dias 90/180 em https://nomadswipe.com/pt/calculadora-schengen.html",
+    plan: "Planeje para onde ir depois: ",
+    alarm: function (before) { return "Saída do Schengen em " + before + (before === 1 ? " dia" : " dias"); }
+  },
   ai: {
     ask: "Pergunte ao ", or: " ou ao ", tail: " o que este resultado significa. A pergunta leva o resultado acima, não as suas datas.",
     sentence: function (r, asOf, url) {
@@ -165,6 +188,8 @@ window.SCHENGEN_I18N = {
   }
 };
 </script>
+<script src="/static/share.js" defer></script>
+<script src="/schengen-ics.js" defer></script>
 <script src="/schengen-calculator.js" defer></script>
 <!-- ns-cta:start -->
 <script defer src="/static/ns/cta.js" data-slug="pt-calculadora-schengen"></script>
