@@ -8,8 +8,8 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const PAGES = [
-  { f: "es/apps-transporte-barcelona.html", lang: "es-ES", slug: "es-apps-transporte-barcelona", facts: ["2,90 €", "13 €", "12,50 €", "136 lugares", "TMB App", "18 de diciembre de 2026", "no calcula rutas en transporte público"] },
-  { f: "pt/apps-transporte-lisboa.html", lang: "pt-BR", slug: "pt-apps-transporte-lisboa", facts: ["€1,90", "€7,25", "€1,72", "285 lugares", "app navegante", "18 de dezembro de 2026", "não calcula rotas de transporte público"] },
+  { f: "es/apps-transporte-barcelona.html", lang: "es-ES", slug: "es-apps-transporte-barcelona", facts: ["2,90 €", "13 €", "12,50 €", "122 lugares", "TMB App", "18 de diciembre de 2026", "no calcula rutas en transporte público"] },
+  { f: "pt/apps-transporte-lisboa.html", lang: "pt-BR", slug: "pt-apps-transporte-lisboa", facts: ["€1,90", "€7,25", "€1,72", "287 lugares", "app navegante", "18 de dezembro de 2026", "não calcula rotas de transporte público"] },
 ];
 const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/&rsquo;/g, "’").replace(/&ldquo;|&rdquo;/g, "“").replace(/&amp;/g, "&").trim();
 
@@ -63,6 +63,6 @@ for (const p of PAGES) {
 }
 
 test("deck counts quoted on the pages match the published city markdown", () => {
-  assert.match(read("cities/barcelona.md"), /of the 136 places/);
-  assert.match(read("cities/lisbon.md"), /of the 285 places/);
+  assert.match(read("cities/barcelona.md"), /of the 122 places/);
+  assert.match(read("cities/lisbon.md"), /of the 287 places/);
 });

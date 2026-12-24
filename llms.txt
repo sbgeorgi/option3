@@ -224,22 +224,23 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Puentes y fines de semana largos 2027: México, Colombia, Chile, Perú y Argentina (es-419)](https://nomadswipe.com/es/data/puentes-2027.html): feriados nacionales de 2027 de lunes a viernes, con el día a pedir en los puentes (CC BY 4.0, fuente Nager.Date)
 
 ## City place lists
-- [Rome](https://nomadswipe.com/cities/rome.md): 1579 places in the deck, top 10 as Markdown
-- [Osaka](https://nomadswipe.com/cities/osaka.md): 615 places in the deck, top 10 as Markdown
-- [Bologna](https://nomadswipe.com/cities/bologna.md): 544 places in the deck, top 10 as Markdown
-- [Athens](https://nomadswipe.com/cities/athens.md): 531 places in the deck, top 10 as Markdown
-- [Chicago](https://nomadswipe.com/cities/chicago.md): 504 places in the deck, top 10 as Markdown
-- [Cape Town](https://nomadswipe.com/cities/cape-town.md): 324 places in the deck, top 10 as Markdown
-- [New York City](https://nomadswipe.com/cities/new-york-city.md): 320 places in the deck, top 10 as Markdown
+- [Rome](https://nomadswipe.com/cities/rome.md): 106 places in the deck, top 10 as Markdown
+- [Osaka](https://nomadswipe.com/cities/osaka.md): 101 places in the deck, top 10 as Markdown
+- [Bologna](https://nomadswipe.com/cities/bologna.md): 147 places in the deck, top 10 as Markdown
+- [Athens](https://nomadswipe.com/cities/athens.md): 477 places in the deck, top 10 as Markdown
+- [Chicago](https://nomadswipe.com/cities/chicago.md): 484 places in the deck, top 10 as Markdown
+- [Cape Town](https://nomadswipe.com/cities/cape-town.md): 102 places in the deck, top 10 as Markdown
+- [New York City](https://nomadswipe.com/cities/new-york-city.md): 359 places in the deck, top 10 as Markdown
 - [Mumbai](https://nomadswipe.com/cities/mumbai.md): 319 places in the deck, top 10 as Markdown
-- [Tokyo](https://nomadswipe.com/cities/tokyo.md): 310 places in the deck, top 10 as Markdown
+- [Tokyo](https://nomadswipe.com/cities/tokyo.md): 371 places in the deck, top 10 as Markdown
 - [Naples](https://nomadswipe.com/cities/naples.md): 305 places in the deck, top 10 as Markdown
-- [Lisbon](https://nomadswipe.com/cities/lisbon.md): 285 places in the deck, top 10 as Markdown
+- [Lisbon](https://nomadswipe.com/cities/lisbon.md): 287 places in the deck, top 10 as Markdown
 - [Turin](https://nomadswipe.com/cities/turin.md): 248 places in the deck, top 10 as Markdown
-- [Mexico City](https://nomadswipe.com/cities/mexico-city.md): 184 places in the deck, top 10 as Markdown
-- [Florianópolis](https://nomadswipe.com/cities/florianopolis.md): 166 places in the deck, top 10 as Markdown
-- [San Francisco](https://nomadswipe.com/cities/san-francisco.md): 161 places in the deck, top 10 as Markdown
-- [Rio de Janeiro](https://nomadswipe.com/cities/rio-de-janeiro.md): 154 places in the deck, top 10 as Markdown
-- [Sydney](https://nomadswipe.com/cities/sydney.md): 138 places in the deck, top 10 as Markdown
-- [Barcelona](https://nomadswipe.com/cities/barcelona.md): 136 places in the deck, top 10 as Markdown
-- [Buenos Aires](https://nomadswipe.com/cities/buenos-aires.md): 76 places in the deck, top 10 as Markdown
+- [Mexico City](https://nomadswipe.com/cities/mexico-city.md): 137 places in the deck, top 10 as Markdown
+- [Florianópolis](https://nomadswipe.com/cities/florianopolis.md): 178 places in the deck, top 10 as Markdown
+- [San Francisco](https://nomadswipe.com/cities/san-francisco.md): 224 places in the deck, top 10 as Markdown
+- [Rio de Janeiro](https://nomadswipe.com/cities/rio-de-janeiro.md): 186 places in the deck, top 10 as Markdown
+- [Sydney](https://nomadswipe.com/cities/sydney.md): 130 places in the deck, top 10 as Markdown
+- [Barcelona](https://nomadswipe.com/cities/barcelona.md): 122 places in the deck, top 10 as Markdown
+- [Budapest](https://nomadswipe.com/cities/budapest.md): 35 places in the deck, top 10 as Markdown
+- [Buenos Aires](https://nomadswipe.com/cities/buenos-aires.md): 140 places in the deck, top 10 as Markdown

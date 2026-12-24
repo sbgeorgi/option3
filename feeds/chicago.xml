@@ -70,13 +70,6 @@
     <summary>Lodge. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: David’s Disney Vacation Club Rentals</title>
-    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dchicago"/>
-    <id>tag:nomadswipe.com,2026:new:poi-d38555d8</id>
-    <updated>2026-04-22T22:16:15Z</updated>
-    <summary>Travel agents. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
     <title>New in Chicago: JPL Vacation Rentals</title>
     <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dchicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-50aeef60</id>
@@ -140,10 +133,17 @@
     <summary>Vacation rentals. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Hidden Oasis</title>
+    <title>New in Chicago: Slumber Stay</title>
     <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dchicago"/>
-    <id>tag:nomadswipe.com,2026:new:poi-4596d3a8</id>
+    <id>tag:nomadswipe.com,2026:new:poi-f5a86be0</id>
     <updated>2026-04-22T22:16:12Z</updated>
-    <summary>Hotel. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Vacation rentals. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Chicago: Vacation Lake Home near Lake Geneva</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Dchicago"/>
+    <id>tag:nomadswipe.com,2026:new:poi-01d79938</id>
+    <updated>2026-04-22T22:16:12Z</updated>
+    <summary>Vacation rentals. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
 </feed>

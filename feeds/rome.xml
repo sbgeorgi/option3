@@ -4,146 +4,146 @@
   <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feeds/rome.xml"/>
   <link rel="alternate" type="text/html" href="https://nomadswipe.com/cities/rome.md"/>
   <id>https://nomadswipe.com/feeds/rome.xml</id>
-  <updated>2026-12-13T00:22:45Z</updated>
+  <updated>2026-12-23T08:14:04Z</updated>
   <author><name>NomadSwipe</name></author>
   <entry>
-    <title>New in Rome: Ops!</title>
+    <title>New in Rome: National Gallery of Modern and Contemporary Art</title>
     <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-e61016bc-c7a3-5e1d-8945-04ca05580e66</id>
-    <updated>2026-12-13T00:22:45Z</updated>
-    <summary>Vegan. Vegan restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-be432cef-1123-5e21-ac7d-10903b240afc</id>
+    <updated>2026-12-23T08:14:04Z</updated>
+    <summary>Art museum. Art museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rome: Central Museum of the Risorgimento</title>
+    <title>New in Rome: Pescado Seafood Restaurant</title>
     <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-6c2d7696-0c42-5b67-ada5-b0231d94d6b4</id>
-    <updated>2026-12-13T00:22:42Z</updated>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-e9103143-89de-5051-9061-5aa4f653dd3c</id>
+    <updated>2026-12-23T08:14:04Z</updated>
+    <summary>Seafood. Seafood restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Rome: QVINTO Roma - Restaurant Lounge Café</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-18c7327e-220b-50b5-8746-f77cdd6765c8</id>
+    <updated>2026-12-23T08:14:04Z</updated>
+    <summary>Roman. Roman. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Rome: Vatican Museums</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-323ee418-cd81-5507-bc91-095c9b5ff328</id>
+    <updated>2026-12-23T08:14:04Z</updated>
+    <summary>Art museum. Art museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Rome: Baths of Caracalla</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-5abd3bbe-9389-5a93-9686-6e3c0fd86f07</id>
+    <updated>2026-12-23T08:14:01Z</updated>
+    <summary>Historical landmark. Historical landmark. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Rome: Catacombs of Domitilla</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-30fa61f3-3d69-5c0b-81c0-9073c495f5f6</id>
+    <updated>2026-12-23T08:14:01Z</updated>
+    <summary>Historical landmark. Historical landmark. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Rome: Centrale Montemartini</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-1ef2550c-0975-5bdd-8b23-6a3d7f0bef84</id>
+    <updated>2026-12-23T08:14:01Z</updated>
+    <summary>Museum. Museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Rome: La Terrazza dei Papi Rooftop Restaurant</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-129ec187-2247-5e11-9145-f9cfa29370a4</id>
+    <updated>2026-12-23T08:14:01Z</updated>
+    <summary>Restaurant. Restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Rome: Mausoleum of Cecilia Metella</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-3492a462-0347-5c53-a767-f9148df980ad</id>
+    <updated>2026-12-23T08:14:01Z</updated>
+    <summary>Museum. Museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Rome: Museo delle Mura</title>
+    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-79ab218e-4796-5443-830e-91b9b1586b57</id>
+    <updated>2026-12-23T08:14:01Z</updated>
     <summary>History museum. History museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rome: VEG-Joy</title>
+    <title>New in Rome: Ristorante Da Michele</title>
     <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-e5038bb4-f26a-5344-8154-2ffd5cbe2a15</id>
-    <updated>2026-12-13T00:22:24Z</updated>
-    <summary>Vegan. Vegan restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-10303333-bb60-5a27-90c0-be150ffd69a6</id>
+    <updated>2026-12-23T08:14:01Z</updated>
+    <summary>Seafood. Seafood restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rome: MECCANISMO Bar &amp; Bistrot</title>
+    <title>New in Rome: The Highlander Pub Rome</title>
     <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-98c3cf90-259c-5a33-97fa-7190a213e6d6</id>
-    <updated>2026-12-13T00:22:21Z</updated>
-    <summary>Sports bar. Bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-2cc354c1-e438-5fff-816f-c83fd22c032d</id>
+    <updated>2026-12-23T08:14:01Z</updated>
+    <summary>Pub. Pub. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rome: Castel Sant'Angelo</title>
+    <title>New in Rome: Lateranense Palace</title>
     <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-c56410ed-0bdb-5cbe-8fdc-8d8c818a8692</id>
-    <updated>2026-12-13T00:22:17Z</updated>
-    <summary>Castle. Castle. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-d83a04b7-c751-5e22-9a8f-c6e18d838ec4</id>
+    <updated>2026-12-23T08:09:45Z</updated>
+    <summary>History museum. History museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rome: 5 Sapori - Pizza Artigianale | Trionfale</title>
+    <title>New in Rome: Museo Ninfeo (Horti Lamiani)</title>
     <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-64347b2a-3077-535e-9cef-4c623f960ec9</id>
-    <updated>2026-12-06T22:46:10Z</updated>
-    <summary>Pizza. Pizza delivery service. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-e874ccda-6e29-540f-bfac-ea67e3f5b695</id>
+    <updated>2026-12-23T08:09:45Z</updated>
+    <summary>History museum. History museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rome: Alice Pizza</title>
+    <title>New in Rome: Museo Storico della Liberazione</title>
     <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-53d91ccf-b491-5bf5-9b36-4f9163378c13</id>
-    <updated>2026-12-06T22:46:10Z</updated>
-    <summary>Pizza. Pizza restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-d18265f0-aecb-5cfb-a9dc-daa7962d0f31</id>
+    <updated>2026-12-23T08:09:45Z</updated>
+    <summary>Museum. Museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rome: Alice Pizza</title>
+    <title>New in Rome: Finnegan irish pub</title>
     <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-2d90a688-4c91-508d-acbd-576e95be4daa</id>
-    <updated>2026-12-06T22:46:10Z</updated>
-    <summary>Pizza. Pizza restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-8c08f04f-45ad-5f00-b6e0-1f3a2353e6ed</id>
+    <updated>2026-12-23T08:09:42Z</updated>
+    <summary>Irish pub. Irish pub. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rome: Alice Pizza</title>
+    <title>New in Rome: TheGusto Cucina con Enoteca</title>
     <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-dd712ddc-122a-5fe0-90ce-7edee169492d</id>
-    <updated>2026-12-06T22:46:10Z</updated>
-    <summary>Pizza. Pizza restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-5bab969e-2da6-5f59-8cf2-53998b80ac89</id>
+    <updated>2026-12-23T08:09:42Z</updated>
+    <summary>Italian. Italian restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rome: Bialetti</title>
+    <title>New in Rome: Chinappi Seafood Restaurant</title>
     <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-101e1994-5a2a-56e7-9058-73be905aa6dc</id>
-    <updated>2026-12-06T22:46:10Z</updated>
-    <summary>Coffee. Coffee roastery. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-febaec6f-9789-5a4a-bec7-aa1381df8fe5</id>
+    <updated>2026-12-23T07:14:54Z</updated>
+    <summary>Seafood. Seafood restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rome: Bucolica - Mercato De Calvi</title>
+    <title>New in Rome: Domò Sushi</title>
     <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-133e1687-7586-574b-92f2-c93ab0ed4e3e</id>
-    <updated>2026-12-06T22:46:10Z</updated>
-    <summary>Coffee. Coffee &amp; tea. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-d3541e57-801e-51e4-b857-8900a43d94ca</id>
+    <updated>2026-12-23T07:14:54Z</updated>
+    <summary>Sushi bar. Sushi bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rome: Caffè Vergnano</title>
+    <title>New in Rome: Kilo Restaurant</title>
     <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-5b30a790-751e-5aa9-b988-71390cf8723c</id>
-    <updated>2026-12-06T22:46:10Z</updated>
-    <summary>Coffee. Cafe. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Rome: Casa Caffè - Capsule e cialde</title>
-    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-54847354-8b7b-5489-b162-3a1ce158f067</id>
-    <updated>2026-12-06T22:46:10Z</updated>
-    <summary>Coffee. Cafe. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Rome: ENI Café</title>
-    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-73d66244-2890-54c2-ae83-5ff3b4ba0294</id>
-    <updated>2026-12-06T22:46:10Z</updated>
-    <summary>Coffee. Coffee &amp; tea. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Rome: Il Tempio della Pizza Roma</title>
-    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-5dadc89f-259d-5bc1-9e8e-4c64a3cfb0ad</id>
-    <updated>2026-12-06T22:46:10Z</updated>
-    <summary>Pizza. Pizza restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Rome: Palombini</title>
-    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-da89d3d1-15a3-5367-b75c-52f18f97bed5</id>
-    <updated>2026-12-06T22:46:10Z</updated>
-    <summary>Coffee. Cafe. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Rome: Pizza Luigi Beethoven</title>
-    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-b209a934-55ce-53e4-90c0-a86ff2dedf83</id>
-    <updated>2026-12-06T22:46:10Z</updated>
-    <summary>Pizza. Pizza restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Rome: Alice</title>
-    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-c4018bf7-c156-510e-bb50-4c5d7d1f21dd</id>
-    <updated>2026-12-06T22:46:09Z</updated>
-    <summary>Pizza. Pizza restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Rome: Alice Pizza</title>
-    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-cf6e388c-286e-5678-9906-3624814ed71e</id>
-    <updated>2026-12-06T22:46:09Z</updated>
-    <summary>Pizza. Pizza restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Rome: Alice Pizza Colli Aniene</title>
-    <link rel="alternate" type="text/html" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;referrer=utm_source%3Dcity-feed%26utm_medium%3Datom%26utm_campaign%3Drome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-d1056076-03d6-5d11-8d7c-7c43d16c2488</id>
-    <updated>2026-12-06T22:46:09Z</updated>
-    <summary>Pizza. Pizza restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-4951c76e-c993-5107-9ddd-b8a979d77d65</id>
+    <updated>2026-12-23T07:14:54Z</updated>
+    <summary>Meat. Meat restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
 </feed>
