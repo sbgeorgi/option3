@@ -73,3 +73,9 @@ test("store link and share appear with a result, the share text names value and 
   assert.ok(html.indexOf("</main>") < html.indexOf('<section class="ns-close"'), "the closing block is full width, outside main");
   for (const s of ['src="/static/share.js"', 'data-slug="pt-calculadora-iof-viagem"', 'class="ns-close"', "/go/play/closing/", "/go/ios/closing/", "qr/pt-calculadora-iof-viagem.svg"]) assert.ok(html.includes(s), s);
 });
+
+test("a shared link brings back the value and method", () => {
+  const made = { "iof-form": { valor: { value: "" }, metodo: { value: "cartao" }, addEventListener() {} }, result: {}, "iof-next": {}, share: { setAttribute() {} } };
+  require("node:vm").runInNewContext(/<script id="iof-calc">([\s\S]*?)<\/script>/.exec(html)[1], { document: { getElementById: (id) => made[id] }, Intl, URLSearchParams, location: { search: "?valor=1000&utm_source=share_sheet" } });
+  assert.match(made.result.innerHTML.replace(/\s/g, " "), /IOF: R\$ 35,00/);
+});

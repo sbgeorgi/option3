@@ -282,6 +282,10 @@ if (typeof module !== "undefined") module.exports = { parseBRL: parseBRL, iofCal
   }
   form.addEventListener("input", run);
   form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
+  // The shared link carries the value: written on change (not per keystroke), read back on open.
+  form.addEventListener("change", function () { try { history.replaceState(null, "", "?" + new URLSearchParams({ valor: form.valor.value.trim(), metodo: form.metodo.value })); } catch (e) {} });
+  var q = typeof location !== "undefined" && new URLSearchParams(location.search);
+  if (q && q.get("valor")) { form.valor.value = q.get("valor"); if (q.get("metodo")) form.metodo.value = q.get("metodo"); run(); }
 })();
 </script>
 <script src="/static/share.js" defer></script>
