@@ -20,6 +20,15 @@
     } catch (e) { return null; }
   }
 
+  // Ad and campaign parameters say nothing about the result and can push the code past the size limit.
+  function bare(url) {
+    try {
+      var u = new URL(url);
+      Array.from(u.searchParams.keys()).forEach(function (k) { if (/^utm_|clk?id$|^(gbraid|wbraid)$/.test(k)) u.searchParams.delete(k); });
+      return u.href;
+    } catch (e) { return url; }
+  }
+
   function draw() {
     var result = document.getElementById('result'), data = code(want);
     if (!result) return;
@@ -39,7 +48,7 @@
   window.NSResultQR = function (url) {
     // The same test that shows .ns-desk in cta.css.
     if (!window.matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches) return;
-    want = url || null;
+    want = url ? bare(url) : null;
     if (!want || window.qrcode) return draw();
     if (loading) return;
     loading = true;

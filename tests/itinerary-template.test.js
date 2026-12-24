@@ -51,3 +51,9 @@ test("storage that throws leaves the page working, and the copied plan ends with
   p.on["copy-btn:click"]();
   assert.ok(p.copied[0].endsWith("\nMade with https://nomadswipe.com/itinerary-template.html?utm_source=copy_sheet"));
 });
+
+test("the page and llms-full.txt never claim typed text is unsaved while the sheet stores it", () => {
+  const llms = fs.readFileSync(path.join(__dirname, "..", "llms-full.txt"), "utf8");
+  assert.match(html, /localStorage\.setItem\(KEY/);
+  for (const t of [html, llms]) assert.doesNotMatch(t, /nothing you type is saved|reloading the page clears/i);
+});

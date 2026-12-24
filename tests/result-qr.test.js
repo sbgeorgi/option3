@@ -25,7 +25,7 @@ function page({ computer = true, lang = "en", late = false } = {}) {
     createElement: () => ({}),
     head: { appendChild: (s) => scripts.push(s) },
   };
-  const ctx = vm.createContext({ window, document });
+  const ctx = vm.createContext({ window, document, URL });
   vm.runInContext(read("static/ns/result-qr.js"), ctx);
   const loadLib = () => { // the real vendored generator, with its input recorded
     const make = vm.runInContext(read("static/vendor/qrcode-generator-2.0.4.js") + ";qrcode", vm.createContext({}));
@@ -56,6 +56,14 @@ test("the QR below the result opens the result, the one above keeps /get", () =>
     p.show(none);
     assert.deepEqual([p.below.attrs.src, p.below.attrs.alt, p.below.span.textContent], ["/static/ns/qr/x.svg", "opens /get", "Scan with your phone"]);
   }
+});
+
+test("ad and campaign parameters are left out of the code, so a visit from an ad still gets the result QR", () => {
+  const p = page();
+  p.show("https://nomadswipe.com/layover.html?utm_source=facebook&utm_medium=social&utm_campaign=layover_guide&fbclid=" + "a".repeat(92) + "&gclid=x&hours=9");
+  p.loadLib();
+  assert.deepEqual(p.inputs, ["https://nomadswipe.com/layover.html?hours=9"]);
+  assert.match(p.below.attrs.src, /^data:image/);
 });
 
 test("phones load nothing, and the pt page is captioned in Portuguese", () => {

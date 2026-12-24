@@ -3446,7 +3446,7 @@ Yes: the day sheet below is a table for each day, with the date and neighborhood
 
 #### Your day sheet
 
-Type into the fields. Nothing you type is saved or sent anywhere, so reloading the page clears it.
+Type into the fields. It stays in this browser until you press Clear, and is not sent anywhere.
 
 Copy as text Print or save as PDF
 
