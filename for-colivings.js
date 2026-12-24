@@ -49,3 +49,30 @@
       function () { $("ta-link").select(); });
   });
 })();
+// "How is my link doing?" (B14a92b): the 28 day opens of one pasted link, from ns_slug_taps. One number, nothing else.
+(function () {
+  "use strict";
+  // Only the last part of a /go/app/<kind>/ link is sent; anything else is refused.
+  function linkSlug(s) {
+    var m = /\/go\/app\/(?:host|guide|coliving|agent)\/([a-z0-9-]{1,80})(?![a-z0-9-])/.exec(String(s || "").trim().toLowerCase());
+    return m ? m[1] : "";
+  }
+  if (typeof module !== "undefined") { module.exports.linkSlug = linkSlug; return; }
+  var form = document.getElementById("tc-form"), out = document.getElementById("tc-out");
+  if (!form) return;
+  var key = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0aHh1aW5uYnVkbGR3a2x4bHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNzEzMDIsImV4cCI6MjA0ODc0NzMwMn0.N0cETuqoMl0GGiEKdwpb-R2zXxU1wLE5BVoa0zocMuU"; // anon key, public by design (netlify/lib/ns-count.js)
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var slug = linkSlug(document.getElementById("tc-link").value);
+    if (!slug) { out.textContent = "Paste the whole link. It has /go/app/ in it."; return; }
+    out.textContent = "Looking it up.";
+    return fetch("https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/ns_slug_taps", { method: "POST",
+      headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ p_slug: slug }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (n) {
+        if (typeof n !== "number") throw 0;
+        out.textContent = "Opened " + n + (n === 1 ? " time" : " times") + " in the last 28 days.";
+      })
+      .catch(function () { out.textContent = "The number did not load. Try again later."; });
+  });
+})();
