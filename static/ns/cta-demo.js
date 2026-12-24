@@ -40,7 +40,8 @@
         : ios ? as : play);
       return f;
     }
-    f.innerHTML = '<img src="/static/ns/photos/' + p.slug + '-600.webp" alt="' + p.title + T(" in ") + p.city + '" decoding="async"><span class="ns-demo__cat">' + p.cat +
+    var ph = "/static/ns/photos/" + p.slug; // same src/srcset/sizes as the static card, so its photo is not fetched twice
+    f.innerHTML = '<img src="' + ph + '-420.webp" srcset="' + ph + '-420.webp 420w, ' + ph + '-600.webp 600w" sizes="(min-width:700px) 224px, 139px" alt="' + p.title + T(" in ") + p.city + '" decoding="async"><span class="ns-demo__cat">' + p.cat +
       '</span><figcaption><b>' + p.title + '</b><span class="ns-demo__row"><em>' + p.rate + "</em><i>" + p.city + "</i></span></figcaption>";
     return f;
   }

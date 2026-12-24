@@ -10,6 +10,14 @@ const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const pages = execFileSync('git', ['ls-files', '*.html', '*.css'], { cwd: root, encoding: 'utf8' })
   .split('\n').filter(f => f && !f.startsWith('_expo/'));
 
+// Ba8b123: the demo card is about 139 CSS px on a phone, so it gets 420w; the 224px computer card may still take 600w
+test('demo cards default to the 420w photo, and every one exists', () => {
+  const js = read('static/ns/cta-demo.js');
+  for (const [, s] of js.matchAll(/^\s*\["([a-z0-9-]+)",/gm)) assert.ok(fs.existsSync(path.join(root, `static/ns/photos/${s}-420.webp`)), s);
+  assert.ok(js.includes(`src="' + ph + '-420.webp"`));
+  assert.deepStrictEqual(pages.filter(f => /src="\/static\/ns\/photos\/[a-z-]+-600\.webp/.test(read(f))), []);
+});
+
 // B517d5f: the fonts are cut to the weights the pages use (Inter 400-700, Newsreader 500-600)
 test('every page asks for the cut fonts, and they stay small', () => {
   const stale = pages.filter(f => /(inter|newsreader)-latin(-ext)?\.woff2/.test(read(f)));
