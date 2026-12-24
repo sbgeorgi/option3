@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { access, readFile } from "node:fs/promises";
 import handler, { classify, inCidr, config } from "../edge-functions/agent-log.js";
 
 const U = "https://nomadswipe.com/alternatives/x.html";
@@ -92,6 +93,25 @@ test("view slug and source mapping", async () => {
   await one("/get.html", undefined, "view-direct", "get");
   await one("/iphone.html", undefined, "view-direct", "iphone");
   await one("/alternatives/x-y.html", undefined, "view-direct", "x-y", { ctx: false }); // no waitUntil: still counted
+});
+
+test("tool pages, partner pages and shared trips count; a sent link counts as share", async () => {
+  const one = async (path, referer, what, slug) => assert.deepEqual(await views(path, { referer }), [{ p_slug: slug, p_what: what, p_device: "windows" }], path);
+  await one("/passport-validity.html", "https://www.google.com/", "view-search", "passport-validity");
+  await one("/passport-validity.html?from=US&utm_source=share_sheet", undefined, "view-share", "passport-validity");
+  await one("/tourist-tax.html?utm_source=share_sheet", "https://l.instagram.com/", "view-share", "tourist-tax");
+  await one("/pt/validade-do-passaporte.html", undefined, "view-direct", "pt-validade-do-passaporte");
+  await one("/for-guides.html", "https://nomadswipe.com/support.html", "view-internal", "for-guides");
+  await one("/t/BgM5U0GUM2PG?utm_source=share_sheet", undefined, "view-share", "share-trip");
+  await one("/t/BgM5U0GUM2PG", undefined, "view-direct", "share-trip");
+  for (const p of ["/t/", "/t/a/b", "/passport-validity", "/nope.html", "/pt/nope.html", "/constructor.html"]) assert.deepEqual(await views(p), [], p);
+});
+
+test("every counted page exists", async () => {
+  const src = await readFile(new URL("../edge-functions/agent-log.js", import.meta.url), "utf8");
+  const pages = [...src.match(/const PAGES = new Set\(([\s\S]*?)\.split/)[1].matchAll(/"([^"]+)"/g)].flatMap((m) => m[1].trim().split(" "));
+  assert.ok(pages.length > 30);
+  for (const p of pages) await access(new URL(`../../${p}.html`, import.meta.url));
 });
 
 test("extension-less article path is not a view", async () => {

@@ -49,18 +49,25 @@ async function send({ agent, kind, path }, ip) {
 // Article view counts (C6): one aggregate row per human page view, no cookie, no IP. Not exported: tests drive it through the handler.
 const SEARCH = [/(^|\.)(google|yandex)\.[a-z.]{2,6}$/, /(^|\.)(bing\.com|duckduckgo\.com|search\.yahoo\.com|ecosia\.org|search\.brave\.com|startpage\.com|qwant\.com|baidu\.com)$/];
 const SLUG = /^[a-z0-9-]{1,80}$/;
+// Free tools and partner pages whose views are counted. A new page goes here and in NOT_ARTICLE (nomadswipe-growth/tools/funnel.py); anything else is not counted.
+const PAGES = new Set(("carry-on-size country-card currency day-count daylight distance-between-cities email-your-trip esim-data-calculator holidays how-many-days import-google-maps-list itinerary-template itinerary-to-map jet-lag layover packing-list passport-validity plug-and-voltage power-bank-check pto-stretcher schengen-calculator tourist-tax travel-diary trip-app-cost-calculator visa-for-indian-passport "
+  + "for-cafes for-colivings for-coworking for-creators for-guides for-hostels for-hosts for-tourism-offices for-travel-agents "
+  + "es/calculadora-schengen es/convertidor-de-moneda es/presupuesto-viaje-dolar-tarjeta pt/calculadora-esim pt/calculadora-iof-viagem pt/calculadora-schengen pt/lista-de-mala pt/para-agentes pt/power-bank-aviao pt/preciso-de-visto pt/validade-do-passaporte id/calculadora-esim").split(" "));
+const page = (p) => { const m = p.match(/^\/(.+)\.html$/); return m && PAGES.has(m[1]) ? m[1].replace("/", "-") : null; };
 function viewOf(h, url, method) {
   if (method !== "GET" || h.get("sec-fetch-mode") !== "navigate" || h.get("sec-fetch-dest") !== "document") return null;
   if (prefetched(h) || !isHuman(h.get("user-agent")) || optedOut(h)) return null;
   const u = new URL(url), p = u.pathname, m = p.match(/^\/alternatives\/([a-z0-9-]{1,80})\.html$/);
   const slug = { "/": "home", "/get": "get", "/get.html": "get", "/iphone.html": "iphone", "/alternatives/": "alternatives-hub", "/alternatives/index.html": "alternatives-hub" }[p]
-    || (m && m[1] !== "index" && SLUG.test(m[1]) ? m[1] : null);
+    || (m && m[1] !== "index" && SLUG.test(m[1]) ? m[1] : null)
+    || (/^\/t\/[^/]+$/.test(p) ? "share-trip" : page(p)); // the trip token itself is never counted
   if (!slug) return null;
   let host = "";
   try { host = new URL(h.get("referer")).hostname.toLowerCase().replace(/^www\./, ""); } catch {}
   const utm = (u.searchParams.get("utm_source") || "").toLowerCase().replace(/^www\./, "");
   // C6 order, first match wins: AI links often arrive with utm_source and no Referer
   const src = REFS.includes(host) || REFS.includes(utm) ? "ai"
+    : utm === "share_sheet" ? "share" // static/share.js: somebody sent this result
     : !host ? "direct"
     : host === u.hostname.toLowerCase().replace(/^www\./, "") ? "internal"
     : SEARCH.some((r) => r.test(host)) || host === "com.google.android.googlequicksearchbox" ? "search" : "other";
