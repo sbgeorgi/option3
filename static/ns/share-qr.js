@@ -31,3 +31,16 @@
   play.addEventListener('click', tap);
   ios.addEventListener('click', tap);
 })();
+
+// Trip link: one count per tap on "Copy the list" (share.js does the copying), any device.
+(function () {
+  var btn = document.getElementById('copy-list'), ua = navigator.userAgent;
+  if (!btn || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  var device = /Android/.test(ua) ? 'android' : /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Macintosh/.test(ua) ? 'mac' : /Windows/.test(ua) ? 'windows' : /Linux|CrOS/.test(ua) ? 'linux' : 'other';
+  var key = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0aHh1aW5uYnVkbGR3a2x4bHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNzEzMDIsImV4cCI6MjA0ODc0NzMwMn0.N0cETuqoMl0GGiEKdwpb-R2zXxU1wLE5BVoa0zocMuU';  // public by design, same as ns-count.js
+  btn.addEventListener('click', function () {
+    fetch('https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/ns_count', { method: 'POST', keepalive: true,
+      headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_slug: 'share', p_what: 'copy-list', p_device: device }) }).catch(function () {});
+  });
+})();

@@ -21,17 +21,17 @@
   }
   function share(env, btn) {
     // data-share-url: the result's link where the tool keeps it out of the address bar (day-count).
-    var url = shareUrl(btn.getAttribute("data-share-url") || env.location.href), nav = env.navigator;
+    var url = shareUrl(btn.getAttribute("data-share-url") || env.location.href), nav = env.navigator, own = btn.nsText; // nsText: a whole plain-text list built by the page, its link included
     var ev = function (method) { if (typeof env.gtag === "function") try { env.gtag("event", "share_tap", { page_type: btn.getAttribute("data-page-type") || "trip", method: method, transport_type: "beacon" }); } catch (e) {} };
     if (typeof nav.share === "function") {
       ev("native");
-      return Promise.resolve(nav.share({ title: env.document.title, text: line(env.document, btn), url: url })).catch(function (e) { if (!e || e.name !== "AbortError") return copy(); }); // cancel is not an error; other rejections fall back to copy
+      return Promise.resolve(nav.share(own ? { title: env.document.title, text: own } : { title: env.document.title, text: line(env.document, btn), url: url })).catch(function (e) { if (!e || e.name !== "AbortError") return copy(); }); // cancel is not an error; other rejections fall back to copy
     }
     return copy();
     function copy() {
     ev("copy");
     var label = btn.querySelector("span") || btn, old = label.textContent;
-    return Promise.resolve(nav.clipboard && nav.clipboard.writeText(url)).then(function () {
+    return Promise.resolve(nav.clipboard && nav.clipboard.writeText(own || url)).then(function () {
       var msg = btn.getAttribute("data-copied") || "Link copied", live = env.document.getElementById && env.document.getElementById("share-status");
       label.textContent = msg; if (live) live.textContent = msg; // live region: screen readers announce the copy
       env.setTimeout(function () { label.textContent = old; if (live) live.textContent = ""; }, 2000);

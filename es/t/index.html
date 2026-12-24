@@ -68,7 +68,7 @@ html.ios #ios{order:-1}
     <div class="dests" id="dests"></div>
   </section>
   <p class="note" id="desk" hidden><img width="132" height="132" alt="Código QR del enlace de este viaje"> <span>Escanea para abrir este viaje en tu teléfono<br><a href="/es/get" referrerpolicy="origin">O descarga NomadSwipe aquí</a></span></p>
-  <section class="stops" id="stops" hidden><h2>Los lugares, sin instalar la app</h2><ul id="stop-list"></ul></section>
+  <section class="stops" id="stops" hidden><h2>Los lugares, sin instalar la app</h2><ul id="stop-list"></ul><button type="button" class="btn btn-line share-btn" id="copy-list" data-share data-copied="Copiado"><span>Copiar la lista</span></button></section>
   <p class="lead" id="lead">Instala NomadSwipe y crea tu cuenta. El viaje te espera en Viajes, con todos los lugares ya guardados.</p>
 
   <div class="pair">
@@ -129,6 +129,9 @@ html.ios #ios{order:-1}
     var n = p.place_count || 0;
     $('meta').textContent = (p.sender_username ? 'De ' + p.sender_username + ' · ' : '') + n + (n === 1 ? ' lugar guardado' : ' lugares guardados');
     window.nsStopMaps.render($('stop-list'), p.stops, navigator.userAgent, p.places);
+    // share.js shares or copies this as one plain text; the section (and button) stays hidden without stops.
+    $('copy-list').nsText = [$('title').textContent].concat((p.stops || []).filter(function (s) { return s && s.name && window.nsStopMaps.googleUrl(s); })
+      .map(function (s) { return s.name + ': ' + window.nsStopMaps.googleUrl(s); }), location.origin + '/' + path).join('\n');
     (p.destination_names || []).forEach(function (d) {
       var s = document.createElement('span'); s.textContent = d; $('dests').appendChild(s);
     });
