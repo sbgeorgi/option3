@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import handler, { config } from "../edge-functions/trip-og.js";
 
-const PAGE = (lang) => readFileSync(new URL(`../../${lang === "en" ? "" : lang + "/"}t/index.html`, import.meta.url), "utf8");
+const PAGE = (lang, dir = "t") => readFileSync(new URL(`../../${lang === "en" ? "" : lang + "/"}${dir}/index.html`, import.meta.url), "utf8");
 const TOKEN = "AbCdEf123456";
 const PREVIEW = { trip_name: "Lisbon", sender_username: "maya", place_count: 12, destination_names: ["Alfama", "Belém", "Chiado", "Graça", "Mouraria"] };
 
@@ -12,14 +12,14 @@ async function run(path, fetchImpl, lang = "en") {
   const real = globalThis.fetch;
   globalThis.fetch = fetchImpl;
   try {
-    const res = await handler(new Request("https://nomadswipe.com" + path), { next: async () => new Response(PAGE(lang), { headers: { "content-type": "text/html; charset=utf-8" } }) });
+    const res = await handler(new Request("https://nomadswipe.com" + path), { next: async () => new Response(PAGE(lang, path.split("/")[1]), { headers: { "content-type": "text/html; charset=utf-8" } }) });
     return { res, html: await res.text() };
   } finally { globalThis.fetch = real; }
 }
 const ok = (body) => async () => ({ ok: true, json: async () => body });
 const head = (h) => h.split("\n").filter((l) => /og:title|og:description|twitter:title/.test(l)).join("\n");
 
-test("runs on /t/* and bypasses on error", () => assert.deepEqual(config, { path: "/t/*", onError: "bypass" }));
+test("runs on /t/* and /m/* and bypasses on error", () => assert.deepEqual(config, { path: ["/t/*", "/m/*"], onError: "bypass" }));
 
 test("known token gets its own title, description and twitter:title", async () => {
   const { html } = await run("/t/" + TOKEN, ok(PREVIEW));
@@ -73,4 +73,30 @@ test("first https place photo becomes the card image, escaped; no photo or http 
 test("prints the rewritten head lines", async () => {
   if (!process.env.SHOW) return;
   console.log(head((await run("/t/" + TOKEN, ok(PREVIEW))).html));
+});
+
+test("match link names the city in the page's language, and escapes it", async () => {
+  let sent;
+  const live = (body) => async (url, init) => { sent = [url, init.body]; return { ok: true, json: async () => body }; };
+  const { html } = await run("/m/ABCDEF0123", live({ city: "Lisbon", sender_name: "maya", expired: false }));
+  assert.match(html, /og:title" content="maya invited you to swipe Lisbon">/);
+  assert.match(html, /<title>maya invited you to swipe Lisbon · NomadSwipe<\/title>/);
+  assert.ok(sent[0].endsWith("/rpc/get_match_preview"));
+  assert.equal(sent[1], '{"p_code":"abcdef0123"}');
+  for (const [lang, want] of [["es", "Un amigo te invitó a deslizar en &lt;b&gt;"], ["pt", "Um amigo te convidou para deslizar em &lt;b&gt;"]]) {
+    assert.ok((await run("/m/abcdef0123", ok({ city: "<b>", sender_name: null, expired: false }), lang)).html.includes(`og:title" content="${want}">`));
+  }
+});
+
+test("ended match invite says so in every language", async () => {
+  for (const [lang, want] of [["en", "This invite has ended"], ["es", "Esta invitación terminó"], ["pt", "Este convite terminou"]]) {
+    const { html } = await run("/m/abcdef0123", ok({ city: null, sender_name: null, expired: true }), lang);
+    assert.ok(html.includes(`og:title" content="${want}">`), lang);
+  }
+});
+
+test("match link with no function yet, an error or a bad code keeps the static preview", async () => {
+  for (const [path, f] of [["/m/abcdef0123", async () => ({ ok: false, status: 404 })], ["/m/abcdef0123", async () => { throw new Error("down"); }], ["/m/abcdef0123", ok(null)], ["/m/abc", ok({ expired: true })]]) {
+    assert.equal((await run(path, f)).html, PAGE("en", "m"));
+  }
 });

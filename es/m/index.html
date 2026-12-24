@@ -93,6 +93,25 @@ html.ios #ios{order:-1}
   $('open').href = /Android/.test(ua)
     ? 'intent://' + path + '#Intent;scheme=nomadswipe;package=com.gchertkov.SwipeNomad;S.browser_fallback_url=' + encodeURIComponent(play) + ';end'
     : 'nomadswipe://' + path;
+  // City and sender from get_match_preview. Any failure (function not there yet, offline, odd reply) keeps the text above.
+  var key = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0aHh1aW5uYnVkbGR3a2x4bHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNzEzMDIsImV4cCI6MjA0ODc0NzMwMn0.N0cETuqoMl0GGiEKdwpb-R2zXxU1wLE5BVoa0zocMuU';  // public anon key, same as t/index.html
+  fetch('https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/get_match_preview', { method: 'POST',
+    headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_code: m[1].toLowerCase() })
+  }).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
+    if (p && p.expired === true) {
+      $('title').textContent = 'Esta invitación terminó';
+      $('meta').textContent = 'Pide a tu amigo una nueva o empieza a deslizar una ciudad por tu cuenta.';
+      $('lead').textContent = 'Instala NomadSwipe para empezar tu propio match.';
+      $('open').style.display = $('update').style.display = $('desk').style.display = 'none';
+      var pair = document.querySelector('.pair');
+      if (pair) pair.style.display = '';  // the desktop QR had replaced the store badges
+    } else if (p && p.expired === false && typeof p.city === 'string' && p.city) {
+      $('title').textContent = (p.sender_name || 'Un amigo') + ' te invitó a deslizar en ' + p.city;
+      $('meta').textContent = 'Deslicen ' + p.city + '. NomadSwipe muestra los lugares que les gustaron a los dos.';
+    } else return;
+    document.title = $('title').textContent + ' · NomadSwipe';
+  }).catch(function () {});
 })();
 </script>
 <script defer src="/static/vendor/qrcode-generator-2.0.4.js"></script>
