@@ -185,6 +185,7 @@
 @media print{
   body *{visibility:hidden}
   .sheet,.sheet *{visibility:visible}
+  body :not(:has(.sheet),.sheet,.sheet *){display:none!important}
   .sheet{position:absolute;left:0;top:0;width:100%;margin:0;padding:0;border:0;border-radius:0;background:var(--paper)}
   .sheet .tablewrap{overflow:visible}
   .sheet input{border:0;border-bottom:1px solid #000;border-radius:0;background:none}

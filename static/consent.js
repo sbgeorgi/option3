@@ -86,6 +86,7 @@
       '.ns-consent-btn{flex:1 1 0;min-width:88px;min-height:44px;padding:0 14px;background:#20201E;color:#fff;border:0;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}' +
       '.ns-consent-btn:focus-visible,.ns-consent a:focus-visible{outline:3px solid #20201E;outline-offset:2px}' +
       '.ns-consent-short{display:none}' +
+      '@media print{.ns-consent{display:none!important}}' +
       '@media(min-width:601px){.ns-consent p,.ns-consent-row{flex:0 1 auto}.ns-consent-btn{flex:0 0 auto;min-height:40px}}' +
       // phone: one row, text left, equal buttons right; the long sentence stays for screen readers only
       '@media(max-width:600px){.ns-consent{flex-wrap:nowrap;justify-content:space-between;gap:8px;font-size:14px;line-height:1.2}' +
