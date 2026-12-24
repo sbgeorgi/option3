@@ -104,6 +104,7 @@ html.ios #ios{order:-1}
       $('meta').textContent = 'Peça um novo a quem te enviou ou comece a deslizar uma cidade por conta própria.';
       $('lead').textContent = 'Instale o NomadSwipe para começar seu próprio match.';
       $('open').style.display = $('update').style.display = $('desk').style.display = 'none';
+      $('play').href = $('play').href.replace(/nsmatch%(25)?3D[0-9a-f]{10}%(25)?26/g, '');  // a dead code would greet the new install with an error
       var pair = document.querySelector('.pair');
       if (pair) pair.style.display = '';  // the desktop QR had replaced the store badges
     } else if (p && p.expired === false && typeof p.city === 'string' && p.city) {

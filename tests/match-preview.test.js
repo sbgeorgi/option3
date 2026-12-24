@@ -19,11 +19,13 @@ for (const [file, live, anon, over] of [
   test(file, async () => {
     let r = await run(file, ok({ city: 'Lisbon', sender_name: 'maya', expired: false }));
     assert.equal(r.els.title.textContent, live);
+    assert.match(r.els.play.href, /nsmatch/);
     assert.equal(r.document.title, live + ' · NomadSwipe');
     assert.equal((await run(file, ok({ city: 'Lisbon', sender_name: null, expired: false }))).els.title.textContent, anon);
     r = await run(file, ok({ city: null, sender_name: null, expired: true }));
     assert.equal(r.els.title.textContent, over);
     assert.equal(r.els.open.style.display, 'none');
+    assert.doesNotMatch(r.els.play.href, /nsmatch/);
     for (const reply of [async () => ({ ok: false, status: 404 }), async () => { throw new Error('offline'); }, ok(null), ok({ message: 'x' }), async () => ({ ok: true, json: async () => { throw new Error('bad'); } })]) {
       r = await run(file, reply);
       assert.equal(r.document.title, 'static');

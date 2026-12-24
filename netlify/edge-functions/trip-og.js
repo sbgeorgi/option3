@@ -34,6 +34,7 @@ const withTitle = (html, title) => html
 function send(res, out) {
   const headers = new Headers(res.headers);
   headers.delete("content-length");
+  headers.delete("etag");  // it names the static page, not this rewritten one
   return new Response(out, { status: 200, headers });
 }
 
