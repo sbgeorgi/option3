@@ -114,3 +114,51 @@ for (const [name, files, html, slug] of [
     }
   });
 }
+
+// B0a7ecc: daylight and distance put the picked city on the page's own store links, never on an unpicked default.
+const STORE = ["/go/app/inline/x", "/go/play/closing/x"];
+const tool = (files, url) => {
+  const p = dom({ url, files: ["static/ns/dest.js", ...files], setup: (el, node) => {
+    for (const h of STORE) { const a = node("a"); a.attrs.href = h; el("static").appendChild(a); }
+    for (const id of ["from", "to"]) { // enough of a <select> for FormURL
+      const s = Object.assign(el(id), { tagName: "SELECT" });
+      s.appendChild = (group) => { s.options.push(...group.children); return group; };
+    }
+  } });
+  p.stores = () => p.el("static").children.map((a) => a.attrs.href);
+  p.pick = (id, value) => { p.el(id).value = value; p.el(id).fire("change"); };
+  return p;
+};
+const withD = (d) => STORE.map((h) => h + "?d=" + d);
+
+test("daylight: a picked deck city goes on the store links", () => {
+  const load = (q) => tool(["daylight.js"], "https://nomadswipe.com/daylight.html" + q);
+  const p = load("");
+  assert.deepEqual(p.stores(), STORE);
+  p.pick("dl-city", "porto");
+  assert.deepEqual(p.stores(), withD("porto"));
+  p.pick("dl-city", "las-vegas"); // no deck
+  assert.deepEqual(p.stores(), STORE);
+  assert.deepEqual(load("?city=athens").stores(), withD("athens"));
+  const s = load("");
+  s.el("dl-form").fire("submit");
+  assert.deepEqual(s.stores(), withD("lisbon"));
+});
+
+test("distance: only a picked destination goes on the store links and into the address", () => {
+  const load = (q) => tool(["static/form-url.js", "distance-between-cities.js"], "https://nomadswipe.com/distance-between-cities.html" + q);
+  const p = load("");
+  assert.deepEqual(p.stores(), STORE);
+  p.pick("from", "Porto");
+  assert.deepEqual(p.stores(), STORE);
+  assert.equal(p.loc.search, "?from=Porto");
+  p.pick("to", "Bali (Denpasar)");
+  assert.deepEqual(p.stores(), withD("bali"));
+  p.pick("to", "Melbourne"); // not a destination in the app
+  assert.deepEqual(p.stores(), STORE);
+  assert.deepEqual(load("?to=Athens").stores(), withD("athens"));
+  for (const page of ["daylight", "distance-between-cities"]) {
+    const h = read(page + ".html");
+    assert.ok(h.indexOf("ns/dest.js") > 0 && h.indexOf("ns/dest.js") < h.indexOf(page + '.js"'), page);
+  }
+});

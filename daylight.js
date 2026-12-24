@@ -83,11 +83,15 @@
   sel.value = q.get("city") && CITIES.some(function (c) { return c[0] === q.get("city"); }) ? q.get("city") : "lisbon";
   f.value = iso(start);
   t.value = iso(parse(q.get("to")) || new Date(start.getTime() + 6 * 86400000));
+  var chose = CITIES.some(function (c) { return c[0] === q.get("city"); }); // the default city is not a pick
+  function link() { window.NSDest && NSDest.apply(chose ? sel.value : ""); } // ?d= on the store links; no-op without a deck
   function run(push) {
+    link();
     var r = rows(sel.value, parse(f.value), parse(t.value));
     out.innerHTML = r ? render(r) : "<p>Pick a city and an end date on or after the start date.</p>";
     if (push && r) history.replaceState(null, "", "?city=" + sel.value + "&from=" + f.value + "&to=" + t.value);
   }
-  form.addEventListener("submit", function (e) { e.preventDefault(); run(true); });
+  sel.addEventListener("change", function () { chose = true; link(); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); chose = true; run(true); });
   run(false);
 })();

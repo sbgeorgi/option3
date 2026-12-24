@@ -142,6 +142,7 @@ function init() {
     var b = CITIES.filter(function (c) { return c.name === to.value; })[0];
     out.textContent = "";
     var p = document.createElement("p");
+    window.NSDest && NSDest.apply(to.unpicked || a === b ? "" : b.name); // ?d= on the store links for a picked destination
     if (a === b) {
       p.textContent = "Pick two different cities."; p.className = "hint";
       out.appendChild(p);
@@ -168,9 +169,18 @@ function init() {
     });
   }
 
+  // The default destination is not a pick: no app link, and FormURL leaves it out of the address.
+  to.unpicked = true;
+  to.addEventListener("change", function () { to.unpicked = false; });
   from.addEventListener("change", show);
   to.addEventListener("change", show);
-  if (window.FormURL) { var f = { from: from, to: to }; FormURL.restore(f); FormURL.keep(f); }
+  if (window.FormURL) {
+    var f = { from: from, to: to };
+    FormURL.restore(f);
+    var asked = new URLSearchParams(location.search).get("to");
+    if (asked && asked === to.value) to.unpicked = false; // a shared link names it
+    FormURL.keep(f);
+  }
   show();
 }
 
