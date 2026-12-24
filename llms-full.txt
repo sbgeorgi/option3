@@ -1298,7 +1298,7 @@ AppBest forPriceKey difference
 
 [TripIt](https://nomadswipe.com/alternatives/kde-itinerary-alternatives.html#tripit)Keeping bookings in one itinerary with flight alertsFree tier; Pro $49 per yearForward confirmation emails; Pro adds real-time flight alerts
 
-[Wanderlog](https://nomadswipe.com/alternatives/kde-itinerary-alternatives.html#wanderlog)One itinerary and map for places and reservationsFree app with in-app purchases; Pro price not confirmedImports reservations; offline is a Pro feature
+[Wanderlog](https://nomadswipe.com/alternatives/kde-itinerary-alternatives.html#wanderlog)One itinerary and map for places and reservationsFree app with in-app purchases; Pro from $39.99 a year (read 23 December 2026)Imports reservations; offline is a Pro feature
 
 #### NomadSwipe
 
@@ -1326,7 +1326,7 @@ KDE Itinerary's page (https://apps.kde.org/itinerary/) calls it a digital travel
 
 It also searches journeys from your current location, offers alternative connections when a train is cancelled, shows live delays and vehicle status on supported trains and long-distance buses, includes a currency converter and has indoor maps of stations and airports based on OpenStreetMap. The page says KMail with KDE Connect works best for getting bookings in, and it also names Nextcloud Mail with DavDroid.
 
-It runs on Android, Plasma Mobile and Linux, and its source code is released under the LGPL-2.0-or-later license. Its Google Play listing (https://play.google.com/store/apps/details?id=org.kde.itinerary) shows an update on 18 October 2026 and an Install button; check the listing for the price. The page lists version 26.08.2 as released on
+It runs on Android, Plasma Mobile and Linux, and its source code is released under the LGPL-2.0-or-later license. Its Google Play listing (https://play.google.com/store/apps/details?id=org.kde.itinerary) shows an update on 18 October 2026 and an Install button; check the listing for the price. The page lists
 
 ## Wanderlog Alternatives: 5 Apps Compared, Prices Nov 2026
 
@@ -1360,7 +1360,7 @@ The Wanderlog alternative to pick depends on what you are leaving: Tripomatic fo
 
 - Tripomatic, if the reason is price. Its site says it is free to use with no credit card needed, and offline maps need Premium. Wanderlog's [Pro page](https://wanderlog.com/pro) lists Freemium at $0 and Pro Annual from $39.99 (about £31 / €37) a year, which adds offline access on mobile, route optimization, export to Google Maps and Gmail scanning.
 
-- Different need: NomadSwipe, if the reason is too much app. You swipe real places, save the ones you like and see them on a map. Its Play listing lists no bookings or budgets, so use it beside Wanderlog or alone for the shortlist.
+- Different need: NomadSwipe, if the reason is too much app. You swipe real places, save the ones you like and see them on a map. Its Play listing lists no budgets or booking import, so use it beside Wanderlog or alone for the shortlist.
 
 - TripIt, if the reason is bookings. [TripIt Pro](https://www.tripit.com/web/pro) is $49 (about £38 / €45) a year after a free 30-day trial and lists flight status alerts, a fare tracker and documents.
 
@@ -1370,7 +1370,7 @@ The Wanderlog alternative to pick depends on what you are leaving: Tripomatic fo
 
 Facts below were read on 20 November 2026 from each app's own page or store listing; the last row is Wanderlog for reference.
 
-Pound and euro figures use the ECB rate of 10 December 2026 ($1 = £0.77 = €0.92); stores charge their own local
+Pound and euro figures use the ECB rate of 10 December 2026 ($1 = £0.77 = €0.92); stores charge their own
 
 ## Alternatives to TripIt (2026): 6 Apps vs TripIt Pro
 
@@ -1524,7 +1524,7 @@ AppBest forPriceKey difference
 
 [NomadSwipe](https://nomadswipe.com/alternatives/polarsteps-alternatives.html#nomadswipe)Different need: shortlisting real places in one city by swipingDownload on Google Play and the App Store; optional Premium (Monthly or Lifetime), price shown in Google PlaySwipe-based discovery; Android and iPhone
 
-[Wanderlog](https://nomadswipe.com/alternatives/polarsteps-alternatives.html#wanderlog)Building an itinerary with a map viewFree to start; premium features (price not stated on its pricing page)Itinerary and map in one view
+[Wanderlog](https://nomadswipe.com/alternatives/polarsteps-alternatives.html#wanderlog)Building an itinerary with a map viewFree to start; Pro from $39.99 a year (Pro page, read 23 December 2026)Itinerary and map in one view
 
 [FindPenguins](https://nomadswipe.com/alternatives/polarsteps-alternatives.html#by-need)Tracking a trip and sharing it, like PolarstepsIts homepage says plan, track and share “entirely free”; photo book priced on a separate pageTracker with flight detection
 
@@ -1538,13 +1538,13 @@ On 8 December 2026 the closest Polarsteps alternative for tracking a trip is Fin
 
 - NomadSwipe (Android and iPhone). Different need: choosing places. You search a destination, swipe through real places, save the ones you like and see them on a map. It does not track your route.
 
-- Wanderlog, for the planner. Its pricing page calls it a free travel app and lists collaborative editing, expense splitting and reservation imports, and puts offline access among its premium features. See [Polarsteps vs Wanderlog](https://nomadswipe.com/alternatives/polarsteps-vs-wanderlog.html) for the two side by side.
+- Wanderlog, for the planner. Its Pro page lists a free plan with live collaboration and flight, hotel and car imports, and puts offline access under Pro; its Google Play listing adds expense splitting. See [Polarsteps vs Wanderlog](https://nomadswipe.com/alternatives/polarsteps-vs-wanderlog.html) for the two side by side.
 
 - TripIt, for bookings made elsewhere. Its homepage says to forward confirmation emails to plans@tripit.com; sign-up is free, and real-time flight alerts sit in TripIt Pro.
 
 Stay with Polarsteps if you want tracking and planning in one app: its homepage lists the planner, [the automatic route tracker](https://nomadswipe.com/alternatives/polarsteps-export-gps.html) and Travel Books, and its Plus page puts Plus at €8.99 a month or €29.99 a year (prices may vary by region) while planning, tracking and sharing stay free.
 
-Sources, read 8 December 2026: Polarsteps homepage (polarsteps.com), Polarsteps Plus page (polarsteps.com/plus), FindPenguins homepage (findpenguins.com), Wanderlog
+Sources, read 8 December 2026: Polarsteps homepage (polarsteps.com), Polarsteps Plus page
 
 ## 4 Stippl Alternatives Compared in 2026
 
@@ -1932,7 +1932,7 @@ AppBest forPrice, as read on 2 Nov 2026Key difference from Tripsy
 
 [TripIt](https://nomadswipe.com/alternatives/tripsy-alternatives.html#tripit)Turning confirmation emails into an itineraryFree sign-up; TripIt Pro $49 a year after a 30-day trialClosest match to Tripsy's email import, on Android
 
-[Wanderlog](https://nomadswipe.com/alternatives/tripsy-alternatives.html#wanderlog)Planning stops on a map and editing with othersFree app; offline access is marked Pro; Pro price not stated on the pages we readMap-first planning that others can edit live
+[Wanderlog](https://nomadswipe.com/alternatives/tripsy-alternatives.html#wanderlog)Planning stops on a map and editing with othersFree app; offline access is marked Pro; Pro from $39.99 a year (Pro page, 23 December 2026)Map-first planning that others can edit live
 
 [Tripomatic](https://nomadswipe.com/alternatives/tripsy-alternatives.html#tripomatic)A day-by-day plan with offline mapsFree plan with limits and ads; Premium $29.99 a year after 7 free daysRuns on web, iOS, Android and Mac
 
@@ -1946,7 +1946,7 @@ Tripsy's [home page](https://tripsy.app/) says you can "instantly turn your rese
 
 The [pricing page](https://tripsy.app/pro) lists a free plan with unlimited trips, cloud sync, unlimited guests and flight search. Tripsy Pro adds forwarded reservations, smart import from files, links and text, expenses, flight update alerts, a calendar feed and documents, at $19 for one year in a November sale ($39 struck through) or $149 as a one-time purchase ($199 struck through), as the page showed on 27 Nov 2026. Apple's store lists several in-app purchase prices, so the price you see may differ by offer.
 
-The reason to look elsewhere is the platform. Its Apple store listing requires iOS 18, iPadOS 18, macOS 15, visionOS 2 or watchOS 10, and the [Android page](https://tripsy.app/android) offers a waitlist instead of an app. On Android you can view a trip at my.tripsy.app, while editing happens in the Tripsy app. Tripsy also offers an AI-assistant
+The reason to look elsewhere is the platform. Its Apple store listing requires iOS 18, iPadOS 18, macOS 15, visionOS 2 or watchOS 10, and the [Android page](https://tripsy.app/android) offers a waitlist instead of an app. On Android you can view a trip at my.tripsy.app, while editing happens in the Tripsy app. Tripsy also offers an
 
 ## Swipe Travel Apps for Places to Visit in a City, Compared
 
@@ -3872,11 +3872,11 @@ I rank NomadSwipe second because swiping to decide is what it does best, not bec
 
 OptionGood forPlatforms and priceWhere it falls shortWhat I could verify
 
-WanderlogFull itineraries on a map: places color-coded by day or category, time and distance between stops, route optimization and real-time collaboration.Web, iOS and Android. A free app; Pro adds offline access, unlimited attachments and export to Google Maps. The sources list no Pro price.Built around a day-by-day itinerary. Offline access and the Google Maps export need Pro.[Wanderlog travel maps](https://wanderlog.com/travel-maps), [Wanderlog features and Pro](https://wanderlog.com/pricing), [MakeUseOf review](https://www.makeuseof.com/travel-planning-apps-live-maps-trip-itinerary/), read 20 November 2026.
+WanderlogFull itineraries on a map: places color-coded by day or category, time and distance between stops, route optimization and real-time collaboration.Web, iOS and Android. A free app; Pro adds offline access, unlimited attachments and export to Google Maps. Pro starts at $39.99 a year (Pro page, read 23 December 2026).Built around a day-by-day itinerary. Offline access and the Google Maps export need Pro.[Wanderlog travel maps](https://wanderlog.com/travel-maps), [Wanderlog Pro page](https://wanderlog.com/pro), [MakeUseOf review](https://www.makeuseof.com/travel-planning-apps-live-maps-trip-itinerary/), read 20 November 2026.
 
 NomadSwipeDeciding before saving: you swipe through real places in any city, the cards show category, rating, distance and opening status where known, and the places you save go to a trip with a trip map and a list sortable by rating, distance or A to Z. Custom pins cover anything the cards miss.Android and iPhone. Free plan: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium is $4.99 monthly or $49.99 lifetime.Android and iPhone, with the free-plan limits shown, and no day-by-day scheduler, so grouping days is still your job.From the Google Play listing, checked 2 and 3 November 2026. The listing was not re-checked on 20 November.
 
-Pin DropOne map for a whole trip: save places from links, screenshots and photos, tag them (eat, stay, maybe, must), and route up to four stops.iPhone, Android and web. Saving and organizing places is free for personal use, with unlimited pins and tags. Solo is $7.99 a month billed annually and unlocks unlimited multi-stop routing.Full offline maps are not available yet: pins dropped without a signal sync when you are back online.[Pin Drop for
+Pin DropOne map for a whole trip: save places from links, screenshots and photos, tag them (eat, stay, maybe, must), and route up to four stops.iPhone, Android and web. Saving and organizing places is free for personal use, with unlimited pins and tags. Solo is $7.99 a month billed annually and unlocks unlimited multi-stop routing.Full offline maps are not available yet: pins dropped without a signal sync when you
 
 ## Free Itinerary Apps: 9 Free Tiers and Trial Options Compared
 
@@ -3900,7 +3900,7 @@ Pick your own places for this trip by swiping real ones and watch them land on a
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Ffree-itinerary-planner-apps)
 
-Verdict, from pages read on 12 November 2026: most free itinerary planners stop at a limit. Roadtrippers’ Free plan allows 1 saved trip and 3 stops, Furkot asks $14 for a 1-year Pass to keep editing, and TripIt Pro is $49 a year after a 30-day trial. NomadSwipe, our app, does not build an itinerary.
+Verdict, from pages read on 12 November 2026: most free itinerary planners stop at a limit. Roadtrippers’ Free plan allows 1 saved trip and 3 stops, Furkot asks $14 for a 1-year Pass to keep editing, and TripIt Pro is $49 a year after a 30-day trial. NomadSwipe, our app, is not a full day-by-day planner, though it can put up to 10 saved places in order and open the route in Google Maps.
 
 Each tool below was read from its own site or help page on 4 November 2026. Where a page showed no price or limit, the table says so instead of guessing.
 
@@ -3914,7 +3914,7 @@ Of the planners compared here, two advertise a free trial on pages read on 12 No
 
 AppFree trial or free startPrice after
 
-[NomadSwipe](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html#nomadswipe) (Android and iPhone; ours)Swipe real places, save them and see them on a map; it does not build an itineraryPremium, Monthly or Lifetime, bought in the app
+[NomadSwipe](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html#nomadswipe) (Android and iPhone; ours)Swipe real places, save them and see them on a map; a route of up to 10 stops, not a full day-by-day plannerPremium, Monthly or Lifetime, bought in the app
 
 [TripIt Pro](https://www.tripit.com/web/pro)"Start your free 30-day trial now"$49 a year
 
@@ -3922,13 +3922,7 @@ AppFree trial or free startPrice after
 
 [Furkot](https://help.furkot.com/getting-started/furkot-pass.html)No trial by name: "We don't put a limit on time you can spend when trying Furkot out before buying Furkot Pass"$14 for a 1-year Pass; without one you can view a trip but not modify it
 
-NomadSwipe is listed first because it is our app. It does not build an itinerary. Wanderlog's homepage, read the same day, showed no trial and no price. Read each live page before you start a trial, because terms change.
-
-#### At a glance
-
-ToolOnline or appWhat the free tier gives youWhere the limit is
-
-[NomadSwipe](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html#nomadswipe)Android and iPhone apps3 trips, 2 destination searches a month, 2 custom pins a monthA daily limit on saves; Premium (Monthly or Lifetime) lifts the
+NomadSwipe is listed first because it is our app. It can put up to 10 saved places in order and open the route in Google Maps, but it is not a full day-by-day planner. Wanderlog's homepage, read the same day, showed no trial and no price. Read each live page before you start a
 
 ## Offline Trip Planner App for Android: Without Internet
 
@@ -3960,7 +3954,7 @@ NomadSwipe (Android and iPhone, ours)Up to 20 saved trips are available offline 
 
 Google MapsDownload an area and use the app as normal. Navigation works if the entire route is inside the downloaded area.Transit, bicycling and walking directions are unavailable offline. Maps expire and must be updated. Some countries and regions cannot be downloaded. The saved-lists help page does not mention offline use.Not stated on the pages read. A Wanderlog blog post lists it as free.
 
-WanderlogIts FAQ says the app keeps your trip plan so you can use it offline. Its Google Play listing says plans are stored offline.The same listing labels "Access your trip plans offline" as Pro, and a 2024 blog post says offline maps are part of Premium. The pages disagree, so test it before you fly.Basic planning is described as free. The 2024 blog post says offline access and other premium features start at $40 per year. I found no current price page.
+WanderlogIts FAQ says the app keeps your trip plan so you can use it offline. Its Google Play listing says plans are stored offline.The same listing labels "Access your trip plans offline" as Pro, and a 2024 blog post says offline maps are part of Premium. The pages disagree, so test it before you fly.Basic planning is described as free. The 2024 blog post says offline access and other premium features start at $40 per year. Its [Pro page](https://wanderlog.com/pro) showed Pro Annual from $39.99 a year on 23 December 2026.
 
 MapstrIts Google Play listing says you can check your map even when you are completely offline.The pages read do not say which plan includes it. Without Mapstr Plus, adding addresses stops at 300.Mapstr Plus is monthly or annual, priced in the app. Its FAQ says it was then only on iOS and the web, with Android coming soon, so check in the app.
 
@@ -3970,7 +3964,7 @@ OsmAndIts site says it works totally offline, with maps per country or region, a
 
 #### Which trip planner has offline maps and a today view?
 
-Of the apps I checked, Stippl is the only one whose own pages describe both an offline option and a today screen on Android. Its app opens on "today" during a trip, and its home page says you can take your plan offline. No app I read promises offline maps and a today view in
+Of the apps I checked, Stippl is the only one whose own pages describe both an offline option and a today screen on Android. Its app opens on "today" during a trip, and its home page says you can take your plan offline. No app I read
 
 ## Budapest Itinerary for 3 Days: Place by Place
 
@@ -4258,7 +4252,7 @@ The help articles I read are all dated March 2023, so a button name may have mov
 
 ##### 1. Start a trip and set the dates.
 
-- Press the Start planning button on the [plan a trip page](https://wanderlog.com/plan-a-trip). Wanderlog keeps dates, destinations, reservations and activities in one place. If your dates move, its help center has an article for changing a trip's dates (titled "Change dates of a trip").
+- Press the Start planning button on the [plan a trip page](https://wanderlog.com/plan-a-trip). Wanderlog keeps dates, destinations, reservations and activities in one place. If your dates move, its help center has an article for changing a trip's dates (titled "Change dates of a trip"). Coming from TripIt? Our [TripIt alternative comparison](https://nomadswipe.com/alternatives/tripit-alternatives.html) shows what you keep and what you give up.
 
 ##### 2. Open Explore and add places.
 
@@ -4266,7 +4260,7 @@ The help articles I read are all dated March 2023, so a button name may have mov
 
 ##### 3. Check the map.
 
-- The [App Store listing](https://apps.apple.com/app/id1476732439) says every place you add is immediately pinned on a [Google Maps](https://nomadswipe.com/alternatives/how-to-export-locations-from-google-maps.html)-based travel map. To simplify it, open the layers button on the map and tick or untick a list or day to show or hide its pins ([Hide lists or days on
+- The [App Store listing](https://apps.apple.com/app/id1476732439) says every place you add is immediately pinned on a [Google Maps](https://nomadswipe.com/alternatives/how-to-export-locations-from-google-maps.html)-based travel map. To simplify it, open the layers button on the map and tick or
 
 ## What Is Wanderlog? The Trip Planner App Explained (2026)
 
@@ -4746,7 +4740,7 @@ URL: https://nomadswipe.com/alternatives/how-to-add-places-on-wanderlog.html
 
 ### How to add places on Wanderlog: six ways
 
-How to add places on Wanderlog: tap Add a place at the bottom of a place list and type the name, take the places the app recommends, add them from Explore guides, use the Chrome extension on any article, or paste a link into Import from anywhere. Email forwarding adds bookings, not places. Only the extension carries a Pro label on the pages I read.
+How to add places on Wanderlog: tap Add a place at the bottom of a place list and type the name, take the places the app recommends, add them from Explore guides, use the Chrome extension on any article, or paste a link into Import from anywhere. Email forwarding adds bookings, not places. None of the six carries a Pro label on the live pages I read.
 
 Aquarium
 
@@ -4772,9 +4766,9 @@ This page is only about getting a place into a trip. For the rest of the planner
 
 - Different need: [NomadSwipe](https://nomadswipe.com/alternatives/how-to-add-places-on-wanderlog.html#when-nomadswipe) (Android and iPhone): you do not know the places yet, so you swipe real places in a city and save the ones you like.
 
-- Found it in an article, link or reel: Wanderlog's Chrome extension (Pro) or Import from anywhere.
+- Found it in an article, link or reel: Wanderlog's Chrome extension or Import from anywhere.
 
-Ways to add a place on Wanderlog, by source (all read 11 November 2026)
+Ways to add a place on Wanderlog, by source (read 11 November 2026; the Chrome extension row read 23 December 2026)
 
 MethodWhat the source saysPro label?Source
 
@@ -4788,7 +4782,7 @@ Recommended placesBy default the app recommends a few places at the bottom of ea
 
 Explore guidesAdd things to do from top guides with 1 clickNone stated[U.S. App Store listing](https://apps.apple.com/app/id1476732439)
 
-Chrome extensionHighlight any text that is a place on an article, right click, then select the Wanderlog extensionPro, with a 7-day free map trial[Extension page](https://wanderlog.com/extension)
+Chrome extensionSearch for places on articles and blog posts without opening a new tab, and save them to your Wanderlog tripNone stated[Chrome Web Store listing](https://chromewebstore.google.com/detail/wanderlog-search-save-goo/ppklhnpdbmedfmgidedifnpdfcdlfijn)
 
 Import from anywherePaste a link or share reels to automatically create an itineraryNone stated[U.S. App Store listing](https://apps.apple.com/app/id1476732439) (version 2.228)
 
@@ -4800,9 +4794,7 @@ Forward an email or connect GmailImports flight and hotel bookings into the plan
 
 - Wanderlog's FAQ answers "How can I add a place in my itinerary?" in one line: tap Add a place at the bottom of a place list and type the place. Lists live in the Overview, and the same FAQ says you can name them "Must see" or "Restaurants" and give each a colour and icon. The FAQ shows only a screenshot for this answer, with no separate web and app steps, so button names may differ on your screen. Pasting a long list from ChatGPT? [Check it for closed places first](https://nomadswipe.com/itinerary-to-map.html), so you only add stops that are open.
 
-##### 2. Search Wanderlog's own library.
-
-- The [plan a trip
+##### 2. Search
 
 ## Apps Similar to Rome2Rio: 5 Alternatives Compared, Nov 2026
 
@@ -4904,13 +4896,13 @@ AppWhat the listing leads withPlanning and itinerary features it listsGoogle Pla
 
 Trip.comBooking: flights, hotels, trains, car hire, tours, e-sim, insuranceNo planner described in the listing; Trip.Planner is on the website (see above)50M+ downloads, 4.7
 
-[NomadSwipe](https://nomadswipe.com/alternatives/trip-com-alternatives.html#nomadswipe) (Android and iPhone, our app)Different need: picking what to see once you are there. Not a booker: no flights, hotels, trains or tours. You swipe real places in a citySwipe real places, save them, see them on a map; sort the list; custom pins. No reservation import, budgets or route optimizer: not its job[Play listing](https://nomadswipe.com/go/play/inline/trip-com-alternatives); small, new app
+[NomadSwipe](https://nomadswipe.com/alternatives/trip-com-alternatives.html#nomadswipe) (Android and iPhone, our app)Different need: picking what to see once you are there. Not a booker: no flights, hotels, trains or tours. You swipe real places in a citySwipe real places, save them, see them on a map; sort the list; custom pins. No reservation import, budgets or route optimizer: not its job[100+ downloads](https://nomadswipe.com/go/play/inline/trip-com-alternatives), too few ratings to quote
 
 [Wanderlog](https://nomadswipe.com/alternatives/trip-com-alternatives.html#wanderlog)Planning every kind of trip, including road trips and groupsItinerary, reservations from forwarded emails or Gmail, map, drag and drop order, budgets, real-time collaboration; offline marked Pro1M+ downloads, 4.7
 
 [TripIt](https://nomadswipe.com/alternatives/trip-com-alternatives.html#tripit)Organizing a trip from bookings you already madeForward confirmations to build the itinerary, upload PDFs and boarding passes, maps and directions, calendar sync, sharing5M+ downloads, 4.7
 
-[Tripomatic](https://nomadswipe.com/alternatives/trip-com-alternatives.html#tripomatic)Day-by-day trip planner (formerly Sygic Travel)AI trip planner, travel times and walking distances, costs and notes, friend
+[Tripomatic](https://nomadswipe.com/alternatives/trip-com-alternatives.html#tripomatic)Day-by-day trip planner (formerly Sygic Travel)AI trip planner, travel times and walking distances, costs and
 
 ## Apps Like Maps.ME: 5 Offline Map Alternatives, Nov 2026
 
@@ -5048,7 +5040,7 @@ AppBest forCoverage, per its own pagesOffline, per its Play listingPaid parts on
 
 [Citymapper](https://nomadswipe.com/alternatives/citymapper-alternatives.html#citymapper)One city, with bike, scooter and ride options400+ major cities (homepage)Official subway and bus maps for some citiesContains ads and in-app purchases; ad-free CLUB was priced at £1.49 a month10M+, 4.8 from 392K reviews
 
-[NomadSwipe](https://nomadswipe.com/alternatives/citymapper-alternatives.html#nomadswipe)Different need: picking what to see once you are there (ours, Android and iPhone)No transit routes or live departures (not its job); place search by destinationNo offline maps; up to 20 saved trips offline after you open them onlineOptional Premium; limits on the plan without paymentSmall, new app
+[NomadSwipe](https://nomadswipe.com/alternatives/citymapper-alternatives.html#nomadswipe)Different need: picking what to see once you are there (ours, Android and iPhone)No transit routes or live departures (not its job); place search by destinationNo offline maps; up to 20 saved trips offline after you open them onlineOptional Premium; limits on the plan without payment100+, too few ratings to quote
 
 [Transit](https://nomadswipe.com/alternatives/citymapper-alternatives.html#transit)Live departures and crowdsourced rider data1,000+ cities (Play), 1500+ (site)Bus schedules, stop locations, subway maps, trip plannerFree to use, some features paid through Royale10M+, 4.6 from 410K reviews
 
@@ -5074,7 +5066,7 @@ Who leaves it, and why, is not something these pages say. The usual reasons are 
 
 ##### The other half of a city trip
 
-NomadSwipe is our app. It is an Android and iPhone app: pick a city and
+NomadSwipe is our app. It is an Android and iPhone app: pick
 
 ## Is Stippl Worth It? Verdict on the Pro Plan in 2026
 
@@ -5216,7 +5208,7 @@ TripCase (Sabre)Freemium per AlternativeTo; a subscription existed per TripIt's 
 
 [NomadSwipe](https://nomadswipe.com/alternatives/tripcase-alternatives.html#nomadswipe)
 
-Different need: picking what to see once you are therePlan without payment with limits; optional PremiumNot its job: it does not take bookings. You swipe real places and save themAndroid and iPhone; any city worldwide; small, new appNo booking storage and no flight alerts: not its job
+Different need: picking what to see once you are therePlan without payment with limits; optional PremiumNot its job: it does not take bookings. You swipe real places and save themAndroid and iPhone; Play: 100+ downloads (checked 24 Dec)No booking storage and no flight alerts: not its job
 
 [TripIt](https://nomadswipe.com/alternatives/tripcase-alternatives.html#tripit)Free tier; TripIt Pro $49 a yearForward emails to plans@tripit.com, or Inbox Sync4.7 from 96,762 ratings, 5M+ downloads3 documents a trip on free; flight alerts and gate reminders are Pro
 
@@ -5412,7 +5404,7 @@ URL: https://nomadswipe.com/alternatives/polarsteps-vs-wanderlog.html
 
 Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Polarsteps and Wanderlog come from their own pages and Google Play listings, read on 10 December 2026 and listed under Sources. Updated 10 December 2026.
 
-Polarsteps vs Wanderlog: choose Polarsteps to record a trip as you travel, with automatic route tracking, followers and a printed Travel Book; choose Wanderlog to plan a trip before you go, with places and itinerary on one map, live editing with friends and bookings pulled in from email. Both are free to start. Polarsteps Plus costs €29.99 a year and Wanderlog Pro starts at $39.99 a year.
+Wanderlog vs Polarsteps: choose Wanderlog to plan a trip before you go, Polarsteps to record it as you travel. Both are free to start. NomadSwipe, our app, meets a different need: choosing what to see in a city by swiping real places and saving them to a map.
 
 Aquarium
 
@@ -5420,21 +5412,21 @@ Oceanário de Lisboa4.5Lisbon
 
 SkipSave
 
-NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
+Polarsteps records a trip, Wanderlog plans it. To choose what to see, swipe real places and map your saves.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fpolarsteps-vs-wanderlog)
 
 #### Polarsteps vs Wanderlog at a glance
 
-Ranked by the job each does best. NomadSwipe is our app; the Polarsteps and Wanderlog rows come from their own pages.
+Listed by the job each does best. NomadSwipe is our app; the Polarsteps and Wanderlog rows come from their own pages.
 
 OptionBest forPlatforms
 
 1. PolarstepsRecording the route as you travel, sharing it with followers, printing a Travel BookAndroid and iPhone
 
-2. WanderlogPlanning places and an itinerary on one map with friends, bookings imported from emailAndroid, iPhone and web
+2. [NomadSwipe](https://nomadswipe.com/alternatives/polarsteps-vs-wanderlog.html#nomadswipe)Different need: choosing real places in a city by swiping, then saving them to a trip map. It does not track routes or import bookingsAndroid and iPhone
 
-3. [NomadSwipe](https://nomadswipe.com/alternatives/polarsteps-vs-wanderlog.html#nomadswipe)Choosing real places in a city by swiping, then saving them to a trip map. It does not track routes or import bookingsAndroid and iPhone
+3. WanderlogPlanning places and an itinerary on one map with friends, bookings imported from emailAndroid, iPhone and web
 
 #### Key facts
 
@@ -5480,7 +5472,7 @@ Prefer picking places by swiping? Keep the ones you like and see them on one map
 
 ##### Polarsteps
 
-Pick Polarsteps if the point is the record: it draws the route you actually took, friends and family follow each step, and you can print the trip as a Travel Book. It is the much larger app on Google Play. Its Play listing now adds an AI itinerary planner and a transport planner, so light planning is
+Pick Polarsteps if the point is the record: it draws the route you actually took, friends and family follow each step, and you can print the trip as a Travel Book. It is the much larger app on Google Play. Its Play listing now adds an AI itinerary planner and a transport planner, so light planning is possible, but bookings and a day-by-day schedule are not its focus. See [Polarsteps alternatives](https://nomadswipe.com/alternatives/polarsteps-alternatives.html).
 
 ## Layla AI Not Working? Reported Problems and Fixes
 
@@ -5488,7 +5480,7 @@ URL: https://nomadswipe.com/alternatives/layla-ai-not-working.html
 
 ### Layla AI not working? What users report, what to try and when to switch
 
-Layla AI not working? On 14 November 2026 I found no outage notice: [layla.ai](https://layla.ai/) loaded, both store listings were live and recently updated, and I found no status page. Reviewers mostly report lost chats, freezes and ignored instructions. Try the store-standard fixes below, then email help@layla.ai.
+Layla AI not working? On 14 November 2026 I found no outage notice: [layla.ai](https://layla.ai/) loaded, both store listings were live and recently updated, and I found no status page. Reviewers mostly report lost chats, freezes and ignored instructions. Try the store-standard fixes below, then email help@layla.ai. Is it a scam? The low-star store reviews I read report crashes, lost chats and wrong answers, not fraud, but that is a small sample. Different need: NomadSwipe (Android and iPhone; ours) lets you swipe real places and save them to a map.
 
 Aquarium
 
@@ -5496,7 +5488,7 @@ Oceanário de Lisboa4.5Lisbon
 
 SkipSave
 
-NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
+A different job from Layla, with no chat: swipe real places in a city and see your saves on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Flayla-ai-not-working)
 
@@ -5505,6 +5497,8 @@ Updated 14 November 2026. Disclosure: NomadSwipe (Android and iPhone) is our app
 #### Key facts
 
 - Status on 14 November 2026: the site and both store listings loaded. layla.ai/support and layla.ai/help return a 404 page, and I found no status page.
+
+- Different need: NomadSwipe (Android and iPhone; ours) is for choosing places by swiping. It does not fix Layla or book anything.
 
 - Where it runs: Google Play (Layla – AI Trip Planner, 10K+ downloads, updated 5 November 2026) and the App Store (version 1.0.41, 6 November 2026, iOS 16.6 or later). layla.ai also offers trip planning, and one reviewer built a trip in a browser.
 
@@ -5516,6 +5510,10 @@ Updated 14 November 2026. Disclosure: NomadSwipe (Android and iPhone) is our app
 
 - Documented fixes: Layla itself publishes none that I found. The steps below are Apple's and Google's own, plus what the developer told reviewers.
 
+#### Different need: where NomadSwipe fits, and where it does not
+
+NomadSwipe (Android and iPhone) is our app. You pick a city and get real places one card at a time, with category, rating, distance and whether the place is open. Swipe right, or tap Save, to keep one. Saved places are pinned on a trip map, and you can sort the list by rating, distance or A to Z, then build a trip or a day plan. The sample trip in its store listing is a long weekend in New York with 16 places. There is no chat to argue with and it does not book anything, so it is a way to choose places, not a replacement for Layla's booking. See [swipe travel apps](https://nomadswipe.com/alternatives/swipe-travel-apps.html).
+
 #### What I checked, in order
 
 This is the walk-through I did on 14 November 2026, so you can repeat it and compare.
@@ -5526,21 +5524,7 @@ This is the walk-through I did on 14 November 2026, so you can repeat it and com
 
 - Read the FAQ and contact page. The [FAQ](https://layla.ai/faq) covers pricing and booking, not errors. The [contact page](https://layla.ai/contact) gives help@layla.ai for general enquiries.
 
-- Read both store listings. Google Play: 4.7 stars, 542 reviews in the header (the review panel counted 527), 10K+ downloads. App Store: 4.7 from 218 ratings. I opened the Play review panel, and pulled Apple's 15 newest reviews through its public review feed.
-
-- Read the terms and privacy policy for support, account and subscription wording.
-
-#### What users report
-
-These are paraphrases of store reviews I read, not tests of mine. The App Store sample is the 15 newest reviews, written between 7 May and 18 September 2026: 9 gave five stars, 1 gave three and 5 gave one. The Play panel I opened was sorted by "Most relevant" and showed one clearly negative review among mostly short positive ones. A sample this small cannot say which problem is most common, so the table is a list of reported themes, not a ranking.
-
-Problems reported in store reviews (read 14 November 2026)
-
-Reported problemWhere, when, starsDo the standard fixes cover it?
-
-App crashes and the chat and itinerary are lost; support takes days to fix the bugApp Store, 9 July 2026, 1 starUnlikely. A restart cannot bring back lost work; send the details to help@layla.ai.
-
-Freezes at a key point in planning with a spinner for hoursApp Store, 4 July 2026, 1
+- Read both store listings. Google Play: 4.7 stars, 542 reviews in the header (the review panel counted
 
 ## How to Use Mapstr: Step-by-Step Guide (Dec 2026)
 
@@ -5740,7 +5724,7 @@ AppTrail catalogue, per its pagesRecord and followOffline mapsPlan your own rout
 
 [Wikiloc](https://nomadswipe.com/alternatives/wikiloc-alternatives.html#wikiloc)Community-recorded routes; 85,697,983 trails on the site; over 80 activitiesRecord on phone or watch; follow with sound alerts if you stray; live trackingTopographic maps worldwide at no charge (Play, site, help article)Premium route planner (Play)4.6, 162K reviews, 10M+ downloads
 
-[NomadSwipe](https://nomadswipe.com/alternatives/wikiloc-alternatives.html#nomadswipe)Different need: picking what to see once you are there. Real places in a city (restaurants, sights, bars, stays), not trailsNo, not its job: no recording, no navigation describedUp to 20 saved trips offline after you open them online (Play)Build a trip from saved places on a map; not a trail route plannerAndroid and iPhone; small, new app
+[NomadSwipe](https://nomadswipe.com/alternatives/wikiloc-alternatives.html#nomadswipe)Different need: picking what to see once you are there. Real places in a city (restaurants, sights, bars, stays), not trailsNo, not its job: no recording, no navigation describedUp to 20 saved trips offline after you open them online (Play)Build a trip from saved places on a map; not a trail route plannerAndroid and iPhone; 100+ downloads
 
 [AllTrails](https://nomadswipe.com/alternatives/wikiloc-alternatives.html#alltrails)over 500,000 trails with reviews, conditions and trail features (Play)Record activity; turn-by-turn navigation; wrong-turn alerts in PlusMap downloads in paid PlusCreate your own route in paid Peak; "Build custom route" on the site4.5, 389K reviews, 50M+ downloads; contains ads
 
@@ -5754,7 +5738,7 @@ Each cell is what the page says, not how the app behaves. Ratings, review counts
 
 #### Best hiking app as a Wikiloc alternative, checked 13 December 2026
 
-If you want a hiking app instead
+If you want a hiking app instead of
 
 ## Apps like Komoot: 5 Route Apps Compared, and Where NomadSwipe Fits
 
@@ -5826,7 +5810,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 - Star ratings on Google Play measure the app, not the places in it, and the same listing sometimes shows two different review counts. I quote the header figure and say so.
 
-- NomadSwipe is on Android and iPhone, shows no user reviews and takes no bookings. It is a small, new app, so it has little track record.
+- NomadSwipe is on Android and iPhone, shows no user reviews and takes no bookings. It has 100+ downloads on Google Play, so it has little track record.
 
 #### What Yelp is, from its own pages
 
@@ -5840,7 +5824,7 @@ The listing's ratings block, lower on the same page, showed 639K reviews rather 
 
 Pick a city and NomadSwipe deals real restaurants, sights, bars and stays one card at a time. Swipe right or tap Save to keep a place, swipe left or tap Skip to pass. Each card shows the category, the rating, how far away the place is and, where hours are known, whether it is open. Open a trip and every saved place is pinned on a travel map; the list sorts by rating, distance or A to Z. The Play listing's sample is a long weekend in New York with 16 places, all picked by swiping. Related reading: [swipe travel apps compared](https://nomadswipe.com/alternatives/swipe-travel-apps.html) and how to plan a trip on a map.
 
-What it is not: it is not a review site, and its listing describes no way to write or read reviews inside the app. It does not say where its ratings come from, so I make no claim about that. It is not a booking platform or
+What it is not: it is not a review site, and its listing describes no way to write or read reviews inside the app. It does not say where its ratings come from, so I make no claim about that. It is not a booking platform
 
 ## Visited Alternatives: 4 Travel Trackers Compared
 
@@ -5928,7 +5912,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 AppJob it does for a visitorWhat its own page or listing saysWhere I read it
 
-[NomadSwipe](https://nomadswipe.com/alternatives/best-travel-app-for-amsterdam.html#nomadswipe) (ours)Choosing and saving places, then seeing them on a mapSwipe real places, save the ones you like, see each pick on a trip map; works in any city worldwide; Android and iPhone. A small, new app. No tickets, no transit routing[Play listing](https://nomadswipe.com/go/play/inline/best-travel-app-for-amsterdam) and [App Store](https://nomadswipe.com/go/ios/inline/best-travel-app-for-amsterdam)
+[NomadSwipe](https://nomadswipe.com/alternatives/best-travel-app-for-amsterdam.html#nomadswipe) (ours)Choosing and saving places, then seeing them on a mapSwipe real places, save the ones you like, see each pick on a trip map; works in any city worldwide; Android and iPhone. Play: 100+ downloads. No tickets, no transit routing[Play listing](https://nomadswipe.com/go/play/inline/best-travel-app-for-amsterdam) and [App Store](https://nomadswipe.com/go/ios/inline/best-travel-app-for-amsterdam)
 
 [GVB travel app](https://nomadswipe.com/alternatives/best-travel-app-for-amsterdam.html#gvb-app)Tram, metro, bus and ferry in AmsterdamTrip planner using the national 9292 planner; disruption Alerts; live vehicle location; barcode tickets in the app; crowd indicator; Dutch and English. Play: 1M+ downloads, 4.7 from 9.32K reviews, updated 13 Oct 2026Play listing, [GVB app page](https://www.gvb.nl/en/travel-information/gvb-app)
 
@@ -5938,7 +5922,7 @@ AppJob it does for a visitorWhat its own page or listing saysWhere I read it
 
 [I amsterdam City Card app](https://nomadswipe.com/alternatives/best-travel-app-for-amsterdam.html#city-card-app)Digital City Card: museums, transit, canal cruiseThe digital card works only through the app; scan its QR code at metro, bus and tram gates; show it at attraction ticket offices; map of locations and events; one transfer per card. No Play figures read[How to use the City Card](https://www.iamsterdam.com/en/tickets/i-amsterdam-city-card/how-to-use-the-city-card), [City Card page](https://www.iamsterdam.com/en/tickets/i-amsterdam-city-card)
 
-[Google Maps](https://nomadswipe.com/alternatives/best-travel-app-for-amsterdam.html#google-maps)Directions by transit, foot, bike or car; saved listsDirections for driving, walking, cycling and public transport; custom lists of saved places; "some features not available in
+[Google Maps](https://nomadswipe.com/alternatives/best-travel-app-for-amsterdam.html#google-maps)Directions by transit, foot, bike or car; saved listsDirections for driving, walking, cycling and public transport; custom lists of saved places; "some features not available in all
 
 ## Viator Alternatives: 5 Apps Like Viator Compared (2026)
 
@@ -6142,13 +6126,11 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 NomadSwipe is our app. It is a trip planner for Android and iPhone that works in any city worldwide. You pick a city and it deals real places, one card at a time: swipe right or press Save to keep one, swipe left or press Skip to pass. The Play listing says each card shows the category, the rating, the distance and, where hours are known, whether the place is open. Every saved place is pinned on a travel map inside a trip, and you can sort the list by rating, distance or A to Z. Custom pins cover anything the cards do not show, such as your hotel.
 
-For a query about GPS apps, the limits matter most. NomadSwipe is not a navigator. The listing says you can open a place and start directions, but it does not replace a navigation app. Its listing describes no export and no import. It also lists limits that Premium removes: 3 trips, 2 destination searches a month and 2 custom pins a month. It is a small, new app, also on the App Store for iPhone.
+For a query about GPS apps, the limits matter most. NomadSwipe is not a navigator. The listing says you can open a place and start directions, but it does not replace a navigation app. Its listing describes no export and no import. It also lists limits that Premium removes: 3 trips, 2 destination searches a month and 2 custom pins a month. The listing showed 100+ downloads on 24 December. It is also on the App Store for iPhone.
 
 #### What "GPS app" means on this page
 
-The phrase covers three different jobs. A navigation app guides you along a route. A tracking app shows where a person or vehicle is. A place-saving app keeps a point you marked so you can find it again, in a list or on a map. The search results I looked at on 16 November were mostly navigation and location-tracking roundups, so if you want route guidance or to follow a person, this page is the wrong one. Here I compare only the third job: dropping or finding a place, keeping it, and being able to move the list somewhere else. For a record of places you have already been, see [apps that track places you have visited](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html).
-
-#### Quick
+The phrase covers three different jobs. A navigation app guides you along a route. A tracking app shows where a person or vehicle is. A place-saving app keeps a point you marked so you can find it again, in a list or on a map. The search results I looked at on 16 November were mostly navigation and location-tracking roundups, so if you want route guidance or to follow a person, this page is the wrong one. Here I compare only the third job: dropping or finding a place, keeping it, and being able to move the list somewhere else. For a record of places you have already been, see [apps that track places you
 
 ## Average Time Spent at a Museum: About 1 to 3 Hours
 
@@ -6274,7 +6256,7 @@ AppWhat it is for, in its own wordsPlatforms, per its store or help pagesHow you
 
 Swarm (the check-in app)"The original check-in and travel app"; location history, social map, travel journalAndroid; iPhone, Apple Watch, iMessageCheck in, or bookmark into custom listsApple shows Free; Play shows 4.2 from 420K reviews and 10M+ downloadsPlay, [Apple](https://apps.apple.com/app/id870161082)
 
-[NomadSwipe](https://nomadswipe.com/alternatives/apps-like-foursquare.html#nomadswipe)Swipe through real places in a city and pin the keepers on a trip mapAndroid (Google Play) and iPhone (App Store)Swipe right or tap Save; a shortlist per trip; custom pins; a list sorted by rating, distance or A to ZFree plan with limits: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves; Premium is optional. Small, new appIts Google Play listing
+[NomadSwipe](https://nomadswipe.com/alternatives/apps-like-foursquare.html#nomadswipe)Swipe through real places in a city and pin the keepers on a trip mapAndroid (Google Play) and iPhone (App Store)Swipe right or tap Save; a shortlist per trip; custom pins; a list sorted by rating, distance or A to ZFree plan with limits: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves; Premium is optional. 100+ downloads on Google PlayIts Google Play listing
 
 [Yelp](https://nomadswipe.com/alternatives/apps-like-foursquare.html#yelp)Local businesses, reviews, food delivery and reservationsiOS and Android (lists in the U.S. and Canada); lists viewable on desktopMy Lists: built-in "Been Here" and "Want to Go", plus your own listsPlay shows "Contains ads", 4.6 from 660K reviews, 50M+ downloads[Yelp article](https://www.yelp.com/article/my-lists-save-rank-and-share-restaurants-businesses), Play
 
@@ -6288,7 +6270,7 @@ Swarm (the check-in app)"The original check-in and travel app"; location history
 
 [Apple Maps](https://nomadswipe.com/alternatives/apps-like-foursquare.html#apple-maps)Apple's map app; the guide pages cover places and guidesiPhone (the pages I read are the iPhone User Guide)Add to Places, Add to Guides, personal notesThe guide pages state no price or size[Guides](https://support.apple.com/guide/iphone/organize-places-with-custom-guides-iph0a53d4d7f/ios), [Places](https://support.apple.com/guide/iphone/add-places-and-notes-to-your-places-iph6838243e8/ios)
 
-One number for scale: Swarm, the check-in app Foursquare kept, shows 10M+ downloads on Google Play and 4.2 from [8.2K
+One number for scale: Swarm, the check-in app Foursquare kept, shows 10M+ downloads on Google Play and 4.2
 
 ## Is GPSmyCity Free? What the App Charges For
 
@@ -7106,7 +7088,7 @@ Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other ap
 
 - Five of these eight log where you have been (Visited, been: track visited countries, Travel Tracker, Polarsteps, Google Maps Timeline). The other three save or plan places (Mapstr, Wanderlog, NomadSwipe).
 
-- Travel Tracker's Play listing lists the most checklists I read: 241 countries and territories, 50 US states, 51 European countries, 34 Chinese provinces, 36 Indian states and 63 US national parks.
+- Travel Tracker's Play listing lists the most checklists I read: 241 countries and territories, 50 US states, 51 European countries, 34 Chinese provinces, 36 Indian states and 64 US national parks.
 
 - Only two pages I read describe automatic tracking: Polarsteps (route tracking; see [Polarsteps alternatives](https://nomadswipe.com/alternatives/polarsteps-alternatives.html)) and Google's Timeline help page, which says Timeline is off by default and only available in the Google Maps app.
 
@@ -7226,7 +7208,7 @@ What I checkedSygic GPS NavigationDifferent need: saving places and building a t
 
 NomadSwipe (Android and iPhone, our app)Google Maps
 
-Offline mapsYes. Download countries or regions under Offline maps; maps for over 200 countries. Included in the free basic version.No downloadable country maps. Up to 20 saved trips are available offline after you open them online; copies expire.Yes. Download an area; offline guidance only if the whole route is inside it. Not available in some countries.
+Offline mapsYes. Download countries or regions under Offline maps; maps for 195 countries. Included in the free basic version.No downloadable country maps. Up to 20 saved trips are available offline after you open them online; copies expire.Yes. Download an area; offline guidance only if the whole route is inside it. Not available in some countries.
 
 Voice guidance and turn-by-turnPremium+ only. The free version plans a route and shows it on the map.No navigation of its own. The route builder opens directions in Google Maps.Listed as real-time, turn-by-turn voice and on-screen navigation. I read no paid plan for it.
 
@@ -7236,7 +7218,7 @@ Ways to get aroundBuilt for driving, with walking directions listed. Motorbike M
 
 Saved places and listsSearch addresses, places and favorites in the app. No list-sharing feature found in the pages I read.The core feature. Swipe real place cards (category, rating, distance, opening status), save them, see them on one trip map; custom pins too.Custom lists of saved places that you can share. The You tab lists saved trips.
 
-Trip planningA route planner that adds stops to a drive. No day-by-day itinerary in this app.Builds a trip from the places you save. The sample trip in its Play screenshots is a long weekend in New York with 16 places, all picked by swiping.Lists and
+Trip planningA route planner that adds stops to a drive. No day-by-day itinerary in this app.Builds a trip from the places you save. The sample trip in its Play screenshots is a long weekend in New York with 16 places, all picked by swiping.Lists and saved
 
 ## How to Use Mindtrip: 9 Steps, Compared With Wanderlog
 
@@ -7292,9 +7274,9 @@ For travelers, yes. The FAQ calls Mindtrip completely free for consumers, with n
 
 #### Mindtrip, NomadSwipe and Wanderlog compared
 
-NomadSwipe is our app. Different need: NomadSwipe (Android and iPhone) is for choosing places, not for chatting or booking. It shows real places as cards, you swipe to save the ones you like, and the saved places appear on a map in a trip you can build. It works in any city worldwide. A sample trip in its Play listing is a long weekend in New York with 16 places, all picked by swiping. It does not book flights or stays. It is also on the App Store for iPhone. Wanderlog, the other tool in the table, is a planner whose own pricing page lists adding places from guides, live collaboration, offline access and route optimization.
+NomadSwipe is our app. Different need: NomadSwipe (Android and iPhone) is for choosing places, not for chatting or booking. It shows real places as cards, you swipe to save the ones you like, and the saved places appear on a map in a trip you can build. It works in any city worldwide. A sample trip in its Play listing is a long weekend in New York with 16 places, all picked by swiping. It does not book flights or stays. It is also on the App Store for iPhone. Wanderlog, the other tool in the table, is a planner whose home page mentions user-shared guides and whose Pro page lists live collaboration, offline access and route optimization.
 
-Which tool for which job (Mindtrip and Wanderlog columns from their own pages and the press reports under Sources, read 23 November
+Which tool for which job (Mindtrip and Wanderlog columns from their own pages and the press reports under Sources, read
 
 ## Is Sygic Worth It? Verdict by Traveler Type
 
@@ -8072,7 +8054,7 @@ Five options, ranked by how clearly their own pages say they deal with time zone
 
 - Tripsy. Its Pro page lists Timezone Changes, and its release notes mention fixing itinerary days across time zones. It is an iPhone and iPad app with no native Android app yet.
 
-- Wanderlog. We found nothing about time zones in the help articles or features page we read. It has start and end times for places and email import of flights and hotels.
+- Wanderlog. We found nothing about time zones in the help articles or Pro page we read. It has start and end times for places and email import of flights and hotels.
 
 #### Comparison table: time zones in each planner
 
@@ -8090,7 +8072,7 @@ TripItTime zone is set by the address of each item; setting called Automatically
 
 TripsyPro list includes Timezone Changes; version notes: handling of dates and time zones improved, itinerary day grouping across zones fixed.iPhone and iPad; no native Android app yet, browser view only[Tripsy Pro](https://tripsy.app/pro), [Updates](https://tripsy.app/updates), [Android page](https://tripsy.app/android)
 
-WanderlogNothing found. Start and end times can be added to places; no zone setting described.Web and apps; features page shows a 4.7 Google Play score[Features](https://wanderlog.com/features), [Add time to a place](https://help.wanderlog.com/hc/en-us/articles/5154820301851-Add-time-to-a-place)
+WanderlogNothing found. Start and end times can be added to places; no zone setting described.Web and apps; no zone feature on the Pro page[Pro page](https://wanderlog.com/pro), [Add time to a place](https://help.wanderlog.com/hc/en-us/articles/5154820301851-Add-time-to-a-place)
 
 #### Time zones, not fare zones
 
@@ -8256,7 +8238,7 @@ PlannerWhat the page says about weatherSource
 
 4. MindtripSample chat message about rain tomorrow and indoor ideas on the home page; no forecast source named.[home](https://www.mindtrip.ai/)
 
-5. WanderlogNo trip-day forecast on the features or home page. "Weather around the world" is historical weather by country and month.[features](https://wanderlog.com/features); [weather pages](https://wanderlog.com/weather/countries)
+5. WanderlogNo trip-day forecast on the home or Pro page. "Weather around the world" is historical weather by country and month.[Pro page](https://wanderlog.com/pro); [weather pages](https://wanderlog.com/weather/countries)
 
 6. TripItNo weather mention on the home page. The features page redirected to a sign-in page, so it was not checked.[home](https://www.tripit.com/)
 
@@ -8268,7 +8250,7 @@ Furkot is the only planner in this list whose help says when the forecast appear
 
 #### Trip planner weather in Tripsy and Mindtrip
 
-Tripsy's [Pro page](https://tripsy.app/pro), read 1 Dec 2026, lists a "10-day weather
+Tripsy's [Pro page](https://tripsy.app/pro), read 1 Dec 2026, lists a "10-day
 
 ## Apps Like MapQuest on Android: 5 Options (Dec 2026)
 
@@ -8420,7 +8402,7 @@ Updated 2 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app.
 
 - Stippl. A planner for the people you travel with, on the web, iOS and Android. Its home page calls it a free AI travel planner and lists day-by-day plans, a budget tracker, stays and an eSIM.
 
-- NomadSwipe (Android and iPhone, ours). Different need: swipe-first place picking, not a full itinerary builder. You pick a city, swipe real places, save the ones you like, see them on a map and build a trip from them. It works in any city worldwide.
+- NomadSwipe (Android and iPhone, ours). Different need: swipe-first place picking, not a full day-by-day planner. You pick a city, swipe real places, save the ones you like, see them on a map and build a trip from them. It works in any city worldwide.
 
 - Tripomatic. Day-by-day city itineraries on the web, iOS and Android. Free is capped at 5 trip days a month and 25 places per trip; Premium is $29.99 a year with a 7-day trial.
 
@@ -8440,15 +8422,13 @@ Facts as shown by each site or Google Play listing on 2 December 2026. “Not st
 
 OptionRuns on, as readPrice and plan limits, as readWhat it doesPlay downloads, last update
 
-1. StipplWeb, iOS and AndroidHome page: free AI travel planner; a “Stippl Pro” exists, price not stated. Help center: two AI-planned trips per account, unlimited with ProAI trip plans, day-by-day plan, budget, stays, eSIM, shared tripsNot read
+1. StipplWeb, iOS and AndroidHome page: free AI travel planner; a “Stippl Pro” exists, price not stated. Home page FAQ: up to four AI-planned trips a month, many more with ProAI trip plans, day-by-day plan, budget, stays, eSIM, shared tripsNot read
 
-2. NomadSwipe (Android and iPhone; ours)Android and iPhoneNot stated on this pageSwipe real places, save them, see them on a map, build a trip. Different need: no itinerary builderNot quoted here
+2. NomadSwipe (Android and iPhone; ours)Android and iPhoneNot stated on this pageSwipe real places, save them, see them on a map, build a trip. Different need: route of up to 10 stops, not a full day-by-day plannerNot quoted here
 
 3. TripomaticWeb, iOS and AndroidFree: 5 trip days a month, 25 places per trip. Premium $29.99 a year, 7-day trialDay-by-day itineraries, AI planning, shared trips, offline maps with Premium1M+, updated 28 Nov 2026
 
-4. MindtripWeb; its About page offers an iOS app; Android not statedPrice not stated in the text readAI travel assistant for flights, stays, eats and events, plus trip buildingNot read
-
-5. LaylaWeb; apps not statedAbout page: planning
+4. MindtripWeb; its About page offers an iOS app; Android not statedPrice not stated in the text readAI travel assistant for flights, stays, eats and
 
 ## Apps Like Expedia on Android: 6 Options (Dec 2026)
 
@@ -8622,7 +8602,7 @@ URL: https://nomadswipe.com/alternatives/omio-alternatives.html
 
 ### Apps like Omio on Android, compared on 4 December 2026
 
-On 4 December 2026, the closest apps like Omio on Android are Trainline for trains and buses, Kiwi.com for flights mixed with buses and trains, and Rome2Rio, which Omio owns, for route search; NomadSwipe, our app, does a different job and books nothing. The condition that changes the answer is the transport mode: trains and buses, flights, or one route lookup across all of them.
+On 4 December 2026, of the apps like Omio on Android, Trainline is the closest for trains and buses. Different need: NomadSwipe (Android and iPhone), our app, books nothing; you swipe real places, save them and see them on a map. Kiwi.com mixes flights, buses and trains; Rome2Rio, which Omio owns, searches routes. Your transport mode decides.
 
 Aquarium
 
@@ -8630,7 +8610,7 @@ Oceanário de Lisboa4.5Lisbon
 
 SkipSave
 
-NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
+Omio books the ticket; NomadSwipe books nothing. Swipe real places first and see your saves on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fomio-alternatives)
 
@@ -8656,7 +8636,7 @@ Omio is a booking app: its Google Play listing says you can compare and book tra
 
 - Wanderlog. Different need: keeping the plan together. Its listing says you can organize flight, hotel and car reservations, view places on a map and import reservations from forwarded confirmation emails. It carries an In-app purchases label.
 
-To keep comparing and buying trains and buses, pick 1 or 5. For flights, pick 3 or 6. To look up how to get between two places without buying anything, pick 4 or 7. Option 8 keeps the plan, and option 2 is the step before the route: deciding what the trip
+To keep comparing and buying trains and buses, pick 1 or 5. For flights, pick 3 or 6. To look up how to get between two places without buying anything, pick 4 or 7. Option 8 keeps the plan, and option 2 is the step before the route: deciding what the trip is made of. Related guides: [Rome2Rio
 
 ## Apps Like Skyscanner on Android: 8 Options (Dec 2026)
 
@@ -9042,7 +9022,7 @@ Seven options, ranked by how clearly their own pages show kids in the plan. Read
 
 - NomadSwipe (Android and iPhone). Different need: it helps a family choose places, not filter them for kids. You swipe real places in any city, save the ones you like, see them on a map and build a trip. It has no kid or family filter, so we do not claim one.
 
-- Wanderlog. A map-first planner: places you add are pinned on a map, you reorder them by drag and drop, and the features page lists checklists for anything, such as a packing list. Its Google Play listing shows 1M+ downloads. Sources: [Wanderlog features](https://wanderlog.com/features); Google Play. More in [how to use Wanderlog](https://nomadswipe.com/alternatives/how-to-use-wanderlog.html).
+- Wanderlog. A map-first planner: places you add are pinned on a map, you reorder them by drag and drop, and its home page, read 23 December 2026, lists packing checklists. Its Google Play listing shows 1M+ downloads. Sources: [Wanderlog home page](https://wanderlog.com/); Google Play. More in [how to use Wanderlog](https://nomadswipe.com/alternatives/how-to-use-wanderlog.html).
 
 - Tripomatic (formerly Sygic Travel). Day-by-day itinerary with estimated travel times and walking distances, which suits small legs. Sygic's page also says it shows how demanding each day is going to be. Sources: Google Play; [Sygic Travel](https://www.sygic.com/travel).
 
@@ -9064,7 +9044,7 @@ PlannerKid-friendly place findingDay planMapAndroid
 
 2. NomadSwipe (different need)None: no kid filter. Swipe real places to a shortlist.Build a trip from saved places.Saved places on a map.Yes, on Android and iPhone.
 
-3. WanderlogNot described; guides and recommendations, packing-list checklists.Itinerary, drag-and-drop order.Google Maps-based map.Yes, Google Play listing.
+3. WanderlogNot described; guides and recommendations, packing checklists.Itinerary, drag-and-drop order.Google Maps-based map.Yes, Google Play listing.
 
 4. TripomaticNot described; guides such as "Best Beaches".Day-by-day, with travel times and walking distances.Itinerary shown on a map.Yes, Google Play listing.
 
@@ -9072,7 +9052,7 @@ PlannerKid-friendly place findingDay planMapAndroid
 
 6. Google Maps listsNot described; place info such as hours.No day plan on the page read.Yes.Yes, Android phone and tablet.
 
-7. TripItNot described; organizes bookings.Itinerary from forwarded emails.Plots the
+7. TripItNot described; organizes bookings.Itinerary from forwarded emails.Plots the trip
 
 ## Google Earth Replacement: Options Read 6 Dec 2026
 
@@ -10742,7 +10722,7 @@ URL: https://nomadswipe.com/alternatives/travel-bucket-list-apps.html
 
 ### Travel bucket list apps and places-visited trackers, compared on 10 December 2026
 
-To keep a list of places you have visited on a map, use Visited or Pin Traveler: both colour in the countries and cities you have been to. iBucket pairs a bucket list of goals with a trip planner, and NomadSwipe finds places when a city is still blank.
+The right travel bucket list app depends on the list: Visited or Pin Traveler for countries and cities you have been to, iBucket for goals with a trip planner, and NomadSwipe (our app) for a different need, saving real places in a city to a map. Visited and Pin Traveler both colour in where you have been; NomadSwipe does not.
 
 Aquarium
 
@@ -10750,7 +10730,7 @@ Oceanário de Lisboa4.5Lisbon
 
 SkipSave
 
-NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
+Not a visited-places tracker: NomadSwipe lets you swipe real places in a city and see your saves on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Ftravel-bucket-list-apps)
 
@@ -10770,6 +10750,8 @@ Updated 10 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app
 
 - Visited. A travel scratch map: mark countries you have been to, wish to visit or have lived in, then zoom to cities, regions and pinned places. Over 150 ready-made travel lists to build a bucket list from.
 
+- NomadSwipe (ours). Different need: finding places for the list. Swipe real places in any city, save the ones you like and see them on a map, before a trip is planned.
+
 - Pin Traveler. One map for every country, city, favourite place, photo and future trip, with wishlist pins, a globe view and a shareable map image of your stats.
 
 - iBucket. A bucket list of life goals (travel or not), a day-by-day trip planner for flights, stays and tickets, and a visited-places map with stamps and a shareable travel passport.
@@ -10778,7 +10760,9 @@ Updated 10 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app
 
 - Wanderlog. Detailed itineraries and bookings with the map beside them, plus guides shared by other travellers.
 
-- NomadSwipe. Swipe real places in any city, save the ones you like and see them on a map, before a trip is planned.
+#### Where NomadSwipe fits, and where it does not
+
+NomadSwipe (Android and iPhone) is our app. It is not a visited-places tracker: it does not colour in countries or keep travel stats, so it does not replace Visited or Pin Traveler. It helps at the step before a bucket list has names on it. You swipe real places in any city, save the ones you like, see them on a map and build a trip or day plan from them. The places you save can then go into whichever tracker you keep.
 
 #### Which travel bucket list app should you use?
 
@@ -10792,19 +10776,7 @@ AppMain jobVisited-places mapBucket listTrip planShared with others
 
 VisitedTravel tracker and scratch mapCountries, regions, cities, pins150+ ready-made travel listsNot statedNot stated
 
-Pin TravelerOne map of your travel history and plansCountries, destinations, pins, photosWishlist pinsTrips built stop by stopFinished map image to share
-
-iBucketLife goals, trips and placesCountries, regions, cities, stampsGoals of any kindDay-by-day itinerary with flights, stays, ticketsLists and trips with partner, friends, family
-
-places.isShared map for one tripNot statedLists by colour and categoryMap of saved placesInvite by link, vote on places
-
-WanderlogItineraries and bookingsNot statedNot statedItinerary and map in one viewUser-shared guides
-
-NomadSwipe (ours)Finding places in a cityNo; it does not count countriesSaved places per tripTrip map from saved placesNot its focus
-
-#### What is the best app to keep a list of places I have visited?
-
-Visited, if you want the classic scratch-map: tick off
+NomadSwipe
 
 ## Route Planner With Public Transport: 6 Apps Compared
 
@@ -10842,7 +10814,7 @@ Seven apps, ordered by how plainly their own pages describe public transport rou
 
 - Rome2rio. Built for getting between cities: its home page says routes by plane, train, bus, ferry and car, and its featured trips are city to city. Source: [Rome2rio home](https://www.rome2rio.com/). More: [Rome2rio alternatives](https://nomadswipe.com/alternatives/rome2rio-alternatives.html).
 
-- Wanderlog. A trip planner, not a transit router on the page we read: its features page lists an itinerary and map in one view and "Optimize your route" for road trips and gas, with no bus, train or metro directions mentioned. Source: [Wanderlog features](https://wanderlog.com/features).
+- Wanderlog. A trip planner, not a transit router on the page we read: its Pro page lists an itinerary and map in one view and "Optimize your route" for road trips and gas, with no bus, train or metro directions mentioned. Source: [Wanderlog Pro page](https://wanderlog.com/pro).
 
 #### Comparison table: public transport in each planner
 
@@ -10856,7 +10828,7 @@ PlannerWhere it runs (per page)What it routes (per page)Limit or conditionSource
 
 2. NomadSwipe (different need)Android, iPhoneNo routing. Swipe real places, save them, see them on a map, build a trip.Use a transit app for each legOur app; see the disclosure
 
-3. CitymapperWeb app, iPhone, AndroidJourneys from a start to an end, leave or
+3. CitymapperWeb app, iPhone, AndroidJourneys from a start to an end, leave
 
 ## Gaia GPS Replacement: Android Picks and Prices (2026)
 
@@ -13268,7 +13240,7 @@ AppPlatform, as statedWhat it does for a holiday itineraryPrice, as stated on it
 
 NomadSwipe (Android and iPhone, ours)Android on Google Play, iPhone on the App StoreDifferent need: swipe places to save and see them on a map; you plan each day yourself. Route builder: tap saved places in order, up to 10 stops, drag to reorder.See the plans section of its Google Play listing
 
-WanderlogWeb, plus a mobile app (page links its app listings)Itinerary and map in one view; add places from guides; import flight and hotel reservations by forwarding emails; split expenses; checklists; live syncing and shared editing.Page calls it "a free travel app"; Pro unlocks offline access, unlimited attachments, flight deals and export to Google Maps. No price figure on the page read.
+WanderlogWeb, plus a mobile app (page links its app listings)Itinerary and map in one view; user-shared guides; import flights, hotels and cars; live collaboration; split expenses; packing checklists.A free plan; Pro, from $39.99 a year (read 23 December 2026), unlocks offline access, unlimited attachments, flight deals and export to Google Maps.
 
 TripItWeb, plus a mobile appBuilds an itinerary from confirmation emails you forward to plans@tripit.com, whichever site you booked on.Sign-up is "free"; TripIt Pro is $49 a year after a 30-day free trial, per its Pro page.
 
@@ -13276,7 +13248,7 @@ TripomaticWeb, iOS, AndroidDay-by-day trip planner: discover places, plan the it
 
 Google My MapsCreate on the web; view in the Google Maps mobile appCustom maps: search and save places, draw, import from spreadsheets, add photos, share maps so friends can see and edit them.No price stated on the page read
 
-PolarstepsMobile app (platforms not listed on the page read)Plan: add stays and activities and see the trip plotted on a map. Also tracks your route
+PolarstepsMobile app (platforms not listed on the page read)Plan: add stays and activities and see the trip plotted on a map. Also tracks your route and turns a trip into a video or a Travel
 
 ## TravelSpend Free Alternative: 6 Apps Compared (Dec 2026)
 
@@ -13626,7 +13598,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 - Waze's Google Play listing (updated 15 December 2026, 500M+ downloads, 8.92M reviews) describes live traffic, safety alerts from other drivers, toll prices, fuel stations along the route and ETAs by future departure time; it contains ads.
 
-- Roadtrippers' plan table lists 3 stops per trip and 1 saved trip on its Free plan, and 150 stops per trip on Premium. Wanderlog's listing says to add unlimited stops for free, but its pricing page lists route optimization, offline access and export to Google Maps under its Pro (premium) features. Furkot's help page says you do not have to pay to start planning.
+- Roadtrippers' plan table lists 3 stops per trip and 1 saved trip on its Free plan, and 150 stops per trip on Premium. Wanderlog's listing says to add unlimited stops for free, but its Pro page lists route optimization, offline access and export to Google Maps under its Pro (premium) features. Furkot's help page says you do not have to pay to start planning.
 
 - None of these pages says an app is safe to operate while driving. Google Maps' own help page says to stay aware of your surroundings and follow actual traffic regulations, so set up stops before you set off.
 
@@ -13650,7 +13622,7 @@ URL: https://nomadswipe.com/alternatives/trip-planner-app-new-zealand.html
 
 Disclosure: NomadSwipe (Android and iPhone) is our app. Facts come from the pages listed under Sources, read on 21 December 2026.
 
-As of 21 December 2026, the trip planner app to start with for New Zealand is Wanderlog, paired with Google Maps for the road: State Highway 1 alone is 2,033 km (Wikipedia). The one condition that changes the answer is signal: Wanderlog's pricing page lists offline access under Pro. NomadSwipe (Android and iPhone) is a different need: choosing the places worth the stop, in any city worldwide.
+As of 21 December 2026, the trip planner app to start with for New Zealand is Wanderlog, paired with Google Maps for the road: State Highway 1 alone is 2,033 km (Wikipedia). The one condition that changes the answer is signal: Wanderlog's Pro page lists offline access under Pro. NomadSwipe (Android and iPhone) is a different need: choosing the places worth the stop, in any city worldwide.
 
 Aquarium
 
@@ -13668,7 +13640,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 - Wikipedia's State Highway 1 page gives the road a length of 2,033 km: 1,081 km on the North Island and 952 km on the South Island, maintained by NZ Transport Agency Waka Kotahi ([en.wikipedia.org](https://en.wikipedia.org/wiki/State_Highway_1_(New_Zealand)), read 21 December 2026). Interislander's site says it sails between Wellington and Picton every day, carrying passengers, cars and freight, with a sailing time of 3.5 hours ([interislander.co.nz](https://www.interislander.co.nz/), read 21 December 2026).
 
-- Wanderlog's Google Play listing (updated 10 December 2026, 1M+ downloads, 38.7K reviews) calls it a free travel app and says to add unlimited stops for free, optimize your route and export places to Google Maps. Its pricing page lists offline access and export to Google Maps under "Plan like a Pro" premium features.
+- Wanderlog's Google Play listing (updated 10 December 2026, 1M+ downloads, 38.7K reviews) calls it a free travel app and says to add unlimited stops for free, optimize your route and export places to Google Maps. Its Pro page lists offline access and export to Google Maps under Pro.
 
 - Google Maps' help page says you can add up to 9 stops, which includes the final destination ([support.google.com](https://support.google.com/maps/answer/144339)). Its offline help page says that offline, transit, bicycling and walking directions are unavailable, and that offline driving gets no traffic info or alternate routes ([support.google.com](https://support.google.com/maps/answer/6291838)).
 
@@ -13680,11 +13652,11 @@ Every cell is what the page named in the last column says on 21 December 2026. F
 
 AppJob it does on a New Zealand tripWhat its own page or listing saysWhere we read it
 
-[Wanderlog](https://nomadswipe.com/alternatives/trip-planner-app-new-zealand.html#itinerary)Itinerary plus a mapped road trip routeCalls itself a free travel app for vacations and road trips; unlimited stops, route optimization, times and distances between places, export to Google Maps (Play listing). Offline access is marked Pro in one listing line and "automatically stored offline" in another; its pricing page lists offline access as Pro. In-app purchases. 1M+ downloads, 38.7K reviewsGoogle Play listing; [wanderlog.com/pricing](https://wanderlog.com/pricing); [road trip page](https://wanderlog.com/road-trip-planner)
+[Wanderlog](https://nomadswipe.com/alternatives/trip-planner-app-new-zealand.html#itinerary)Itinerary plus a mapped road trip routeCalls itself a free travel app for vacations and road trips; unlimited stops, route optimization, times and distances between places, export to Google Maps (Play listing). Offline access is marked Pro in one listing line and "automatically stored offline" in another; its Pro page lists offline access as Pro. In-app purchases. 1M+ downloads, 38.7K reviewsGoogle Play listing; [wanderlog.com/pro](https://wanderlog.com/pro); [road trip page](https://wanderlog.com/road-trip-planner)
 
 [NomadSwipe](https://nomadswipe.com/alternatives/trip-planner-app-new-zealand.html#nomadswipe) (ours)Different need: choose the places worth the stop in a city, not the road or the bookingAndroid and iPhone app. Swipe real places, save the ones you like, see them on a map and build a trip; works in any city worldwide. Its route builder orders up to 10 stops and opens turn-by-turn directions in Google Maps; it does not navigate itself[Play listing](https://nomadswipe.com/go/play/inline/trip-planner-app-new-zealand)
 
-[Google Maps](https://nomadswipe.com/alternatives/trip-planner-app-new-zealand.html#roads)Driving directions, up to 9 stops, saved listsLive traffic and GPS navigation for driving, walking, cycling and public transport; custom lists of saved places; offline maps for areas with bad signal; up to 9 stops including the final destination. Contains ads. 10B+ downloads, 19.6M reviews,
+[Google Maps](https://nomadswipe.com/alternatives/trip-planner-app-new-zealand.html#roads)Driving directions, up to 9 stops, saved listsLive traffic and GPS navigation for driving, walking, cycling and public transport; custom lists of saved places; offline maps for areas with bad signal; up to 9 stops including the final destination. Contains ads. 10B+ downloads, 19.6M reviews, updated 15 Dec 2026Google Play
 
 ## Save a route, reuse it next season: 6 apps checked
 
@@ -13712,7 +13684,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 - Wanderlog's help center documents changing a trip's dates "without messing up the order of your itinerary" and selecting several places to copy or move between lists and days. Searches there for "duplicate" and "template" returned no articles, so a duplicate-trip option is not documented on its help pages on 21 Dec 2026.
 
-- Wanderlog's pricing page lists a free tier with unlimited places and Pro Annual from $39.99 a year, whose features include export to Google Maps.
+- Wanderlog's Pro page lists a free tier with unlimited places and Pro Annual from $39.99 a year, whose features include export to Google Maps.
 
 - Google My Maps' help pages document sharing, exporting to KML/KMZ, exporting a layer to CSV and managing maps in Google Drive. A copy-a-map action is not documented on the pages we read.
 
@@ -13822,7 +13794,7 @@ AppJob in New YorkWhat it costsWhat its page saysUpdated
 
 [Citymapper](https://nomadswipe.com/alternatives/best-travel-app-for-nyc.html#tracker)Comparing routes, step by stepAds and in-app purchases; CLUB prices are [listed below](https://nomadswipe.com/alternatives/best-travel-app-for-nyc.html#cost)Bus, subway, train, ferry, cab and bike; get-off alerts; offline official NYC subway map; 10M+ downloads18 Dec 2026
 
-[Wanderlog](https://nomadswipe.com/alternatives/best-travel-app-for-nyc.html#itinerary)Itinerary and budgetFree with Pro upgrade; Pro prices are [listed below](https://nomadswipe.com/alternatives/best-travel-app-for-nyc.html#cost)Places pinned on a map; flight and hotel imports; offline access and export to Google Maps listed as Pro on its pricing page; 1M+ downloads10 Dec 2026
+[Wanderlog](https://nomadswipe.com/alternatives/best-travel-app-for-nyc.html#itinerary)Itinerary and budgetFree with Pro upgrade; Pro prices are [listed below](https://nomadswipe.com/alternatives/best-travel-app-for-nyc.html#cost)Places pinned on a map; flight and hotel imports; offline access and export to Google Maps listed as Pro on its Pro page; 1M+ downloads10 Dec 2026
 
 [TodayTix](https://nomadswipe.com/alternatives/best-travel-app-for-nyc.html#tickets)Theatre ticketsThe listing we read shows no ticket pricesBroadway and Off-Broadway booking, lotteries and rush tickets; 1M+ downloads18 Dec 2026
 
