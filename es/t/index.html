@@ -109,6 +109,13 @@ html.ios #ios{order:-1}
   // ?join=1 is a plan-together link: the flag goes to the app and through the install (app: lib/tripShareLinks.ts).
   var join = /[?&]join=1(?:&|$)/.test(location.search);
   if (join) $('lead').textContent = 'Instala NomadSwipe y crea tu cuenta. Te unes a este viaje y lo planean juntos.';
+  // iOS 1.0.2 gets nothing through the install, so an iPhone reader has to come back here (B030384).
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  if (ios) {
+    $('lead').textContent = join ? 'Instala NomadSwipe, vuelve aquí y toca “Abrir el viaje” para unirte.' : 'Instala la app, vuelve aquí y toca “Abrir el viaje”.';
+    $('lead').classList.add('ios-now');
+    $('note').style.display = 'none';  // the lead already says it
+  }
   // Play hands the referrer to the app on first launch, so the trip survives the install.
   var play = 'https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=' + encodeURIComponent('nsshare=' + token + (join ? '&join=1' : '') + '&utm_source=nomadswipe&utm_medium=trip');
   // Android in-app browsers open https Play links as a web page; intent:// opens the Play app (same rule as netlify/edge-functions/go.js, B1c1d2b).

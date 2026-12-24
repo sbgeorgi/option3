@@ -84,6 +84,11 @@ html.ios #ios{order:-1}
     return;
   }
   var path = 'm/' + m[1].toLowerCase();
+  if (/iPhone|iPad|iPod/.test(ua)) {  // iOS 1.0.2 has no match screen (B030384)
+    $('lead').textContent = 'Os convites de match ainda não funcionam no iPhone.';
+    $('lead').classList.add('ios-now');
+    $('update').style.display = 'none';
+  }
   // The code goes through the install, so a new phone joins the match on first open (lib/matchSession.ts parseMatchReferrer).
   var play = 'https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=' + encodeURIComponent('nsmatch=' + m[1].toLowerCase() + '&utm_source=nomadswipe&utm_medium=match');
   // Android in-app browsers open https Play links as a web page; intent:// opens the Play app (same rule as t/index.html).
