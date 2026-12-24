@@ -3536,7 +3536,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 #### Can you show me a detailed graph or table for each day on this trip?
 
-Yes: the day sheet below is a table for each day, with the date and neighborhood at the top and one row per stop for time, place, notes or address and buffer after. Copy it as plain text, print it or save it as a PDF, or download the blank template as Markdown.
+Yes: the day sheet below is a table for each day, with the date and neighborhood at the top and one row per stop for time, place, notes or address and buffer after. Copy it as plain text, print it or save it as a PDF, or download the blank template as a Word or spreadsheet file.
 
 #### Your day sheet
 
@@ -3570,7 +3570,11 @@ Day 3 stops
 
 TimePlaceNotes or addressBuffer after
 
-Prefer a file? [Download the blank template as Markdown](https://nomadswipe.com/itinerary-template.md).
+Prefer a file? Download the blank template.
+
+[Word (.docx)](https://nomadswipe.com/itinerary-template.docx) [Excel or Sheets (.csv)](https://nomadswipe.com/itinerary-template.csv)
+
+[Markdown version](https://nomadswipe.com/itinerary-template.md)
 
 Build this trip your way: swipe real places and keep the ones you like.
 
@@ -3598,7 +3602,7 @@ Put the places in one neighborhood on the same day. Walking between two spots in
 
 #### How to save an itinerary as a PDF
 
-- On this page: fill in your days, select Print or save as PDF, then pick Save as PDF as the destination in the
+- On this page: fill in your days, select Print or save as PDF,
 
 ## Best Trip Planner Apps in 2026: 9 Compared to Google Maps
 

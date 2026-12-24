@@ -2,3 +2,5 @@
 * text=auto
 # iCalendar needs CRLF (RFC 5545); never normalise to LF
 *.ics -text
+# the blank itinerary CSV keeps CRLF rows
+itinerary-template.csv -text

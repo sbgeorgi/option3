@@ -109,7 +109,7 @@
           "name": "Is this template free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The template, the Markdown download and the copy and print buttons are free to use, and you do not need an account."
+            "text": "Yes. The template, the Word, spreadsheet and Markdown downloads and the copy and print buttons are free to use, and you do not need an account."
           }
         },
         {
@@ -229,7 +229,7 @@
 
 
   <h2>Can you show me a detailed graph or table for each day on this trip?</h2>
-  <p>Yes: the day sheet below is a table for each day, with the date and neighborhood at the top and one row per stop for time, place, notes or address and buffer after. Copy it as plain text, print it or save it as a PDF, or download the blank template as Markdown.</p>
+  <p>Yes: the day sheet below is a table for each day, with the date and neighborhood at the top and one row per stop for time, place, notes or address and buffer after. Copy it as plain text, print it or save it as a PDF, or download the blank template as a Word or spreadsheet file.</p>
 
   <h2 id="sheet-title">Your day sheet</h2>
   <p class="meta">Type into the fields. It stays in this browser until you press Clear, and is not sent anywhere.</p>
@@ -305,7 +305,12 @@
     </section>
   </article>
 
-  <p>Prefer a file? <a href="itinerary-template.md" download>Download the blank template as Markdown</a>.</p>
+  <p>Prefer a file? Download the blank template.</p>
+  <div class="actions">
+    <a class="btn" href="itinerary-template.docx" download data-format="docx">Word (.docx)</a>
+    <a class="btn btn-ghost" href="itinerary-template.csv" download data-format="csv">Excel or Sheets (.csv)</a>
+  </div>
+  <p><small><a href="itinerary-template.md" download data-format="md">Markdown version</a></small></p>
 
   
 <!-- ns-cta:start -->
@@ -337,7 +342,7 @@
     <li>From Google Docs or Word: use <strong>File &gt; Download &gt; PDF</strong> in Docs, or <strong>File &gt; Save As &gt; PDF</strong> in Word.</li>
   </ol>
   <h2>Questions</h2>
-  <details><summary>Is this template free?</summary><p>Yes. The template, the Markdown download and the copy and print buttons are free to use, and you do not need an account.</p></details>
+  <details><summary>Is this template free?</summary><p>Yes. The template, the Word, spreadsheet and Markdown downloads and the copy and print buttons are free to use, and you do not need an account.</p></details>
   <details><summary>Does the page collect my data?</summary><p>What you type is kept only in this browser, so it is still there when you come back, and it is not sent to us. Press Clear to remove it, for example on a shared computer. Visit statistics load only if you accept them.</p></details>
   <details><summary>How do I save it as a PDF?</summary><p>Select Print or save as PDF, then choose Save as PDF as the destination in your browser's print dialog. The print layout shows only the day sheet.</p></details>
   <details><summary>How many days does the sheet hold?</summary><p>The sheet has three days with five stops each. For a longer trip, print a second sheet, or copy the text into a notes app and add days there.</p></details>
@@ -423,6 +428,12 @@
       function () { status.textContent = 'Copied. Paste it into your notes app.'; },
       function () { status.textContent = 'The browser blocked the copy. Select the text in the fields and copy it by hand.'; }
     );
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-format]'), function (a) {
+    a.addEventListener('click', function () {
+      if (window.gtag) window.gtag('event', 'plan_export', { method: a.getAttribute('data-format'), page: 'itinerary-template' });
+    });
   });
 
   document.getElementById('print-btn').addEventListener('click', function () {
