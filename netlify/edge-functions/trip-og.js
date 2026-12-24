@@ -50,6 +50,28 @@ async function match(res, code) {
   return out === html ? res : send(res, out);
 }
 
+// First of 5 place photos that a chat preview can show: alive, jpeg/png/webp, at most 600000 bytes (Meta skips larger og:images).
+// Probed together, read in order, so a good first photo never waits for the others.
+async function cardPhoto(places) {
+  const checks = (Array.isArray(places) ? places : []).map((x) => x?.photo)
+    .filter((u) => typeof u === "string" && /^https:\/\//i.test(u)).slice(0, 5)
+    .map(async (u) => {
+      try {
+        const url = new URL(u).href; // percent-encodes spaces and non-ASCII for crawlers
+        const r = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(800) });
+        const size = Number(r.headers.get("content-length")); // missing = 0 = unknown, skipped
+        return r.status === 200 && /^image\/(jpeg|png|webp)\b/i.test(r.headers.get("content-type") || "") && size > 0 && size <= 600000 ? url : null;
+      } catch {
+        return null;
+      }
+    });
+  for (const check of checks) {
+    const url = await check;
+    if (url) return url;
+  }
+  return null;
+}
+
 export default async (request, context) => {
   const res = await context.next();
   try {
@@ -67,10 +89,10 @@ export default async (request, context) => {
     const dests = (Array.isArray(p.destination_names) ? p.destination_names : []).filter((d) => typeof d === "string").slice(0, 4).join(", ");
     const who = typeof p.sender_username === "string" && p.sender_username && !/^user_[0-9a-f]{6,}$/i.test(p.sender_username) ? from + " " + p.sender_username : "";
     const lead = esc(clip([who, dests].filter(Boolean).join(" · "), 120));
-    const photo = (Array.isArray(p.places) ? p.places : []).map((x) => x?.photo).find((u) => typeof u === "string" && /^https:\/\//i.test(u));
     let out = withTitle(html, title)
       .replace(/(<meta property="og:description" content=")([^"]*)(">)/, (_, a, d, b) => `${a}${lead ? lead + ". " : ""}${d}${b}`);
-    if (photo && out !== html) {
+    const photo = out !== html && (await cardPhoto(p.places));
+    if (photo) {
       const url = esc(photo);
       out = out
         .replace(/<meta (?:property="og:image:(?:width|height)"|name="twitter:(?:card|image)") content="[^"]*">\n?/g, "") // the card's size does not describe the photo

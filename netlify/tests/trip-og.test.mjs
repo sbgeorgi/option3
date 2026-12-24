@@ -55,17 +55,50 @@ test("unknown token, RPC error, timeout, bad JSON and non-token paths return the
   for (const [path, f] of cases) assert.equal((await run(path, f)).html, PAGE("en"), path);
 });
 
-test("first https place photo becomes the card image, escaped; no photo or http keeps today's card", async () => {
-  const page = async (places) => (await run("/t/" + TOKEN, ok({ ...PREVIEW, places }))).html;
-  const html = await page([{ photo: null }, { photo: "http://x.test/a.jpg" }, { photo: 'https://x.test/b.jpg?q="><s>&w=1' }, { photo: "https://x.test/c.jpg" }]);
-  const url = "https://x.test/b.jpg?q=&quot;&gt;&lt;s&gt;&amp;w=1";
+// The RPC answers with `places`; each HEAD answers from `photos[url]` = [status, type, length], default a small jpeg.
+const withPhotos = (places, photos = {}, seen = []) => async (url, init) => {
+  if (init.method !== "HEAD") return { ok: true, json: async () => ({ ...PREVIEW, places }) };
+  seen.push(url);
+  assert.ok(init.signal instanceof AbortSignal);
+  if (photos[url] === "timeout") throw new DOMException("timeout", "TimeoutError");
+  const [status, type, length] = photos[url] || [200, "image/jpeg", 1000];
+  return new Response(null, { status, headers: { ...(type && { "content-type": type }), ...(length != null && { "content-length": String(length) }) } });
+};
+const card = async (places, photos, seen) => (await run("/t/" + TOKEN, withPhotos(places, photos, seen))).html;
+const TODAY = 'property="og:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg"';
+
+test("dead, too big, wrong type, unsized or slow photos are skipped for the next good one, within the first 5", async () => {
+  const at = (n) => `https://x.test/${n}.jpg`;
+  const places = [1, 2, 3, 4, 5, 6].map((n) => ({ photo: at(n) }));
+  const bad = { [at(1)]: [404, "image/jpeg", 10], [at(2)]: [200, "image/jpeg", 600001], [at(3)]: [200, "text/html", 10], [at(4)]: "timeout" };
+  const seen = [];
+  assert.ok((await card(places, { ...bad, [at(5)]: [200, "image/webp", 600000] }, seen)).includes(`og:image" content="${at(5)}">`));
+  assert.deepEqual(seen, [1, 2, 3, 4, 5].map(at));
+  for (const fifth of [[200, "image/gif", 10], [200, "image/png", null], [200, null, 10]]) {
+    const html = await card(places, { ...bad, [at(5)]: fifth }); // the good 6th is past the limit
+    assert.ok(html.includes(TODAY) && !html.includes("twitter:image"), String(fifth));
+    assert.match(html, /og:title" content="Lisbon · 12 places">/);
+  }
+});
+
+test("photo address is percent-encoded for the probe and the card", async () => {
+  const seen = [];
+  const html = await card([{ photo: "https://x.test/São Paulo%201.jpg" }], {}, seen);
+  const url = "https://x.test/S%C3%A3o%20Paulo%201.jpg";
+  assert.deepEqual(seen, [url]);
+  assert.ok(html.includes(`og:image" content="${url}">`));
+});
+
+test("first good https place photo becomes the card image, escaped; no photo or http keeps today's card", async () => {
+  const html = await card([{ photo: null }, { photo: "http://x.test/a.jpg" }, { photo: 'https://x.test/b.jpg?q="><s>&w=1' }, { photo: "https://x.test/c.jpg" }]);
+  const url = "https://x.test/b.jpg?q=%22%3E%3Cs%3E&amp;w=1";
   assert.ok(html.includes(`<meta property="og:image" content="${url}">`));
   assert.ok(html.includes(`<meta name="twitter:image" content="${url}">`));
   assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'));
   assert.ok(!html.includes("<s>") && !html.includes("og-nomadswipe.jpg\">"));
   for (const places of [undefined, [], [{ photo: null }], [{ photo: "http://x.test/a.jpg" }]]) {
-    const same = await page(places);
-    assert.ok(same.includes('property="og:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg"'));
+    const same = await card(places);
+    assert.ok(same.includes(TODAY));
     assert.ok(!same.includes("twitter:image") && !same.includes("twitter:card"));
   }
 });
