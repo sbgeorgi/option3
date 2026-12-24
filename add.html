@@ -18,12 +18,17 @@
 html{background:var(--ground)}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--ground);color:#fff;font:400 clamp(17px,2.2vh,20px)/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:var(--ns-consent-h,0px)}
 main{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vh,32px) 20px}
-.panel{display:none;width:100%;max-width:880px}
+.panel{display:none;width:100%;max-width:880px;min-width:0;overflow-wrap:anywhere}
 #computer{display:block}
 [data-p=android] #computer,[data-p=ios] #computer{display:none}
 [data-p=android] #android,[data-p=ios] #iphone{display:block}
 h1{margin:0 0 clamp(14px,3vh,28px);font:500 clamp(34px,min(8vh,12vw),72px)/1.04 Newsreader,Georgia,serif;letter-spacing:-.02em}
 p{margin:0 0 .6em;max-width:34em}
+h1.long{font-size:clamp(24px,3.2vh,34px);line-height:1.15}
+#desk:not([hidden]){display:flex;align-items:center;gap:20px;margin-bottom:20px}
+#desk img{flex:none;width:200px;height:200px;background:#fff;padding:8px}
+/* one QR per screen: the place link replaces the generic /get ones */
+body:has(#desk:not([hidden])) .ns-desk{display:none!important}
 a{color:#fff;text-underline-offset:3px;text-decoration-thickness:2px}
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .row{display:flex;gap:clamp(20px,4vw,48px);align-items:center}
@@ -67,6 +72,7 @@ footer a:focus-visible{outline-color:var(--paper)}
   <section class="panel" id="computer">
     <h1>Send <span data-name>this place</span><br>to your phone.</h1>
     <p data-addr hidden></p>
+    <p id="desk" hidden><img width="200" height="200" alt="QR code that opens this place on your phone"><span>Scan to open this place on your phone<br><a href="/get">Or get NomadSwipe here</a></span></p>
 <!-- ns-cta:start -->
 <aside class="ns-ask" data-ask="early" aria-label="Try NomadSwipe">
     <div class="ns-demo" data-ns-demo>
@@ -84,13 +90,13 @@ footer a:focus-visible{outline-color:var(--paper)}
   </aside>
 <!-- ns-cta:end -->
 
-    <div class="act">
+    <div class="act pair">
       <a class="pad" data-play href="/go/play/early/add" rel="nofollow"><img src="/static/ns/play-badge.png" width="215" height="64" alt="Get it on Google Play"></a>
       <span>No app yet? Install it first.</span>
     </div>
     <a class="mail" data-handoff="whatsapp" data-send="wa" href="/get" target="_blank" rel="noopener">Send it to my phone on WhatsApp</a><br>
     <a class="mail" data-handoff="email" data-send="email" href="/get">Email myself the link</a>
-    <p>Open the link on your Android phone and tap Add to NomadSwipe.</p>
+    <p>Open the link on your phone. The place comes with it.</p>
   </section>
   <section class="panel" id="android">
     <h1>Add <span data-name>this place</span><br>to a trip.</h1>
@@ -100,8 +106,13 @@ footer a:focus-visible{outline-color:var(--paper)}
     <p>No app yet? <a data-play href="/go/play/early/add" rel="nofollow">Get NomadSwipe on Google Play</a>, then open this link again.</p>
   </section>
   <section class="panel" id="iphone">
-    <h1>NomadSwipe is on iPhone.</h1>
-    <p>Get it on the App Store, then open this link again.</p>
+    <h1 data-name>NomadSwipe is on iPhone.</h1>
+    <p data-addr hidden></p>
+    <div data-place hidden>
+      <p><button type="button" class="go" id="copy-place">Copy name and address</button></p>
+      <p class="msg" role="status" aria-live="polite"></p>
+      <p>In NomadSwipe, &ldquo;Where to?&rdquo; searches cities, not places. Type the city there, then look for this place among the ones it shows. It may not be listed.</p>
+    </div>
     <p><a class="mail" href="/go/ios/early/add" rel="nofollow">Get NomadSwipe on the App Store</a></p>
   </section>
 </main>
@@ -124,10 +135,12 @@ footer a:focus-visible{outline-color:var(--paper)}
 <script>
 (function(){
   var g=window.NSGet,q=new URLSearchParams(location.search),t=function(n,p){if(window.gtag)try{window.gtag("event",n,p)}catch(e){}},
-      name=(q.get("name")||"").trim().slice(0,120),addr=(q.get("addr")||"").trim().slice(0,200),from=(q.get("from")||"").replace(/[^a-z0-9.-]/gi,"").slice(0,60),
+      cut=function(v,n){return Array.from((v||"").trim()).slice(0,n).join("")},
+      name=cut(q.get("name"),120),addr=cut(q.get("addr"),200),from=(q.get("from")||"").replace(/[^a-z0-9.-]/gi,"").slice(0,60),
       text=name+(addr?", "+addr:""),
-      link="https://nomadswipe.com/add?name="+encodeURIComponent(name)+"&addr="+encodeURIComponent(addr)+"&from="+encodeURIComponent(from);
-  document.querySelectorAll("[data-name]").forEach(function(e){if(name)e.textContent=name});
+      make=function(n,a){return "https://nomadswipe.com/add?name="+encodeURIComponent(n)+"&addr="+encodeURIComponent(a)+"&from="+encodeURIComponent(from)},
+      link=make(name,addr);
+  document.querySelectorAll("[data-name]").forEach(function(e){if(name){e.textContent=name;if(name.length>40)e.closest("h1").classList.add("long")}});
   document.querySelectorAll("[data-addr]").forEach(function(e){if(addr){e.textContent=addr;e.hidden=false}});
   document.querySelectorAll("[data-play]").forEach(function(a){
     a.href=g.play;
@@ -136,10 +149,22 @@ footer a:focus-visible{outline-color:var(--paper)}
   document.querySelectorAll("[data-send]").forEach(function(a){
     var m=a.getAttribute("data-send"),u=link+"&s="+m;
     a.href=m==="wa"?"https://wa.me/?text="+encodeURIComponent("Add to NomadSwipe: "+(name||"a place")+" "+u)
-      :"mailto:?subject="+encodeURIComponent("Add "+(name||"a place")+" to NomadSwipe")+"&body="+encodeURIComponent("Open this on your Android phone: "+u);
+      :"mailto:?subject="+encodeURIComponent("Add "+(name||"a place")+" to NomadSwipe")+"&body="+encodeURIComponent("Open this on your phone: "+u);
     a.addEventListener("click",function(){t("handoff_click",{method:m,page_slug:"add"})});
   });
-  var b=document.getElementById("add"),msg=document.querySelector(".msg");
+  // The QR (share-qr.js, computers only) carries this place. A very long link makes a QR no phone can read, so it is shortened.
+  var desk=document.getElementById("desk");
+  if(name)desk.dataset.link=[link,make(name,""),make(cut(name,40),"")].filter(function(u,i){return i===2||u.length<=500})[0]+"&s=qr";
+  else desk.style.display="none";
+  // iPhone: the app has no way to receive a place (Where to? searches cities only), so keep it on the clipboard.
+  document.querySelectorAll("[data-place]").forEach(function(e){e.hidden=!name});
+  document.getElementById("copy-place").addEventListener("click",function(){
+    var m=document.querySelector("#iphone .msg"),no=function(){m.textContent="Could not copy. Press and hold the name or address to copy it."};
+    t("copy_place",{from:from||"direct",page_slug:"add",transport_type:"beacon"});
+    if(!navigator.clipboard)return no();
+    navigator.clipboard.writeText(text).then(function(){m.textContent="Copied."},no);
+  });
+  var b=document.getElementById("add"),msg=document.querySelector("#android .msg");
   // The app's Android share intake (lib/shareIn.ts) takes plain text and opens "Where to?" with it.
   b.addEventListener("click",function(){
     t("add_from_bookmarklet",{from:from||"direct",page_slug:"add",transport_type:"beacon"});
@@ -150,6 +175,9 @@ footer a:focus-visible{outline-color:var(--paper)}
   t("add_open",{from:from||"direct",device:g.d});
 })();
 </script>
+
+<script defer src="/static/vendor/qrcode-generator-2.0.4.js"></script>
+<script defer src="/static/ns/share-qr.js"></script>
 
 <!-- ns-cta:start -->
 <script defer src="/static/ns/cta.js" data-slug="add"></script>
