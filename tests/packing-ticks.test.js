@@ -16,6 +16,10 @@ test(file + ": ticks come back for the same list only, and unticking everything 
   assert.deepEqual(s.m, {});
 });
 
+test(file + ": a list without weather items keeps the weather ticks", () => {
+  assert.deepEqual(P.mergeTicks(["Umbrella", "Passport"], ["Passport", "Earphones"], ["Earphones"]), ["Umbrella", "Earphones"]);
+});
+
 test(file + ": blocked or damaged storage never breaks the list", () => {
   const blocked = () => { throw new Error("SecurityError"); };
   assert.deepEqual(P.readTicks(blocked, "k"), []);

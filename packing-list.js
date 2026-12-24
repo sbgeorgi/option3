@@ -58,7 +58,10 @@
   function readTicks(store, key) { try { var a = JSON.parse(store().getItem(key)); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function writeTicks(store, key, items) { try { if (items.length) store().setItem(key, JSON.stringify(items)); else store().removeItem(key); } catch (e) { /* no storage */ } }
 
-  if (typeof module !== 'undefined') { module.exports = { readTicks: readTicks, writeTicks: writeTicks, buildList: buildList, climateFor: climateFor, CITIES: CITIES }; return; }
+  // Saved ticks for items this render does not show (no weather items when the source is down) are kept.
+  function mergeTicks(saved, shown, ticked) { return saved.filter(function (s) { return shown.indexOf(s) < 0; }).concat(ticked); }
+
+  if (typeof module !== 'undefined') { module.exports = { mergeTicks: mergeTicks, readTicks: readTicks, writeTicks: writeTicks, buildList: buildList, climateFor: climateFor, CITIES: CITIES }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var form = $('pk-form'), out = $('result'), citySel = $('pk-city'), monthSel = $('pk-month'), nightsIn = $('pk-nights');
@@ -80,7 +83,10 @@
     });
     h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Print</button> <button type="button" class="btn sec" id="pk-share">Share this list</button></p>';
     out.innerHTML = h;
-    out.onchange = function () { writeTicks(store, key, Array.prototype.map.call(out.querySelectorAll('input:checked'), function (i) { return i.value; })); };
+    out.onchange = function () {
+      var vals = function (sel) { return Array.prototype.map.call(out.querySelectorAll(sel), function (i) { return i.value; }); };
+      writeTicks(store, key, mergeTicks(readTicks(store, key), vals('input'), vals('input:checked')));
+    };
     $('pk-print').onclick = function () { window.print(); };
     $('pk-share').onclick = function () {
       if (navigator.share) { navigator.share({ title: 'Packing list', url: location.href }).catch(function () {}); return; }

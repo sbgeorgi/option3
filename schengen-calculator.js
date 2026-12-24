@@ -95,17 +95,18 @@
       '<p><a href="/go/play/next/schengen-calculator" target="_blank" rel="nofollow noopener">Plan the next stop in NomadSwipe</a></p></div>';
   }
 
-  // Trip log in the link's fragment, which browsers never send to a server: #trips=2026-01-02.2026-01-10_2026-03-01.2026-03-09&asof=2026-04-01
+  // Trip log in the link's fragment, which browsers never send to a server: #trips=<count>_<as-of date or today>_<entry>.<exit>_...
+  // The count lets a link that was cut short be refused instead of showing too many days left.
   function encodeTrips(trips, asOf) {
-    return "#trips=" + trips.map(function (t) { return t.entry + "." + t.exit; }).join("_") + (asOf ? "&asof=" + asOf : "");
+    return "#trips=" + [trips.length, asOf || "today"].concat(trips.map(function (t) { return t.entry + "." + t.exit; })).join("_");
   }
-  function isDate(s) { try { return /^\d{4}-\d\d-\d\d$/.test(s) && toIso(toNum(s)) === s; } catch (e) { return false; } }
+  function isDate(s) { return toNum(s) !== null; }
   function decodeTrips(hash) {
-    var m = /^#trips=([0-9._-]+)(?:&asof=([0-9-]+))?$/.exec(hash || "");
-    if (!m) return null;
-    var trips = m[1].split("_").slice(0, 100).map(function (p) { var d = p.split("."); return { entry: d[0], exit: d[1] }; })
-      .filter(function (t) { return isDate(t.entry) && isDate(t.exit); });
-    return trips.length ? { trips: trips, asOf: isDate(m[2]) ? m[2] : "" } : null;
+    var m = /^#trips=(\d+)_(today|[\d-]+)_([\d._-]+)$/.exec(hash || "");
+    if (!m || !(m[2] === "today" || isDate(m[2]))) return null;
+    var trips = m[3].split("_").map(function (p) { var d = p.split("."); return { entry: d[0], exit: d[1], ok: d.length === 2 && isDate(d[0]) && isDate(d[1]) }; });
+    if (trips.length !== +m[1] || trips.some(function (t) { return !t.ok; })) return null;
+    return { trips: trips.map(function (t) { return { entry: t.entry, exit: t.exit }; }), asOf: m[2] === "today" ? "" : m[2] };
   }
   function tripsCsv(trips) {
     return "Entry,Exit,Days\r\n" + trips.map(function (t) { return t.entry + "," + t.exit + "," + (toNum(t.exit) - toNum(t.entry) + 1); }).join("\r\n") + "\r\n";
@@ -188,7 +189,7 @@
             aiRow(aiSentence(r, asOf.value, location.origin + location.pathname)) +
             (box ? '<p><button type="button" class="btn sec" id="share-card">Share this result</button></p>' +
               '<p><button type="button" class="btn sec" id="trips-link">Copy a link to my trips</button> <button type="button" class="btn sec" id="trips-csv">Download CSV</button></p>' +
-              '<p class="meta">Keep the link to open this trip list again. It holds your travel dates, so share it only with people who may see them.</p>' : "");
+              '<p class="meta">Save the copied link to open this trip list again; a bookmark of this page does not keep it. The link holds your travel dates, so share it only with people who may see them.</p>' : "");
           // shortcut: the card is English only, so pages without the #shared line (es, pt, embed) get no button; translate drawCard to widen it.
           if (box) document.getElementById("share-card").onclick = function () { shareCard(this, r.remaining, asOf.value); };
           if (box) {
@@ -221,18 +222,18 @@
       };
       function openTrips(hash) {
         var log = decodeTrips(hash);
+        if (hash && box) { box.hidden = !!log; box.textContent = log ? "" : "This trip link is damaged or was cut short, so no trips were loaded. Copy the whole link and open it again."; }
         if (!log) return false;
         list.innerHTML = ""; asOf.value = log.asOf || today;
         log.trips.forEach(function (t) { row(t.entry, t.exit); });
         return true;
       }
       if (!openTrips(window.NS_TRIPS)) row();
+      window.NS_TRIPS = ""; // so a later jump to another #section does not reset edited trips
       update();
       window.addEventListener("hashchange", function () { // a second trip link opened in the same tab
-        var h = location.hash;
-        if (!/^#trips=/.test(h)) return;
-        history.replaceState(null, "", location.pathname + location.search);
-        if (openTrips(h)) update();
+        if (openTrips(window.NS_TRIPS)) update();
+        window.NS_TRIPS = "";
       });
     });
   }

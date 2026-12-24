@@ -65,7 +65,7 @@
   ]
 }
 </script>
-<script>/* trip dates from a personal link leave the address bar before any analytics loads */if(/^#trips=/.test(location.hash)){window.NS_TRIPS=location.hash;history.replaceState(null,"",location.pathname+location.search)}</script>
+<script>/* trip dates from a personal link leave the address bar before analytics can read it, also when a second link opens in this tab (popstate comes before hashchange) */(function(){function take(){if(/^#trips=/.test(location.hash)){window.NS_TRIPS=location.hash;history.replaceState(null,"",location.pathname+location.search)}}take();addEventListener("popstate",take);addEventListener("hashchange",take)})()</script>
 <script src="/static/consent.js"></script>
 <!-- ns-skin:start -->
 <link rel="preload" href="/static/ns/fonts/newsreader-latin-500-600.woff2" as="font" type="font/woff2" crossorigin>
