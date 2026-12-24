@@ -64,14 +64,20 @@ test("share text is the result's first line, else the button's own text; data-sh
 });
 
 test("a shared link shows the check-yours line above the result, any other visit does not", () => {
-  const visit = (search, lang = "en") => {
+  const visit = (search, lang = "en", hash = "", opened) => {
     const added = [], result = { parentNode: { insertBefore: (p) => added.push(p) } };
-    greet({ location: { search }, document: { documentElement: { lang }, getElementById: () => result, createElement: () => ({ setAttribute() {} }) } });
+    const performance = opened && { getEntriesByType: () => [{ name: opened }] };
+    greet({ performance, location: { search, hash }, document: { documentElement: { lang }, getElementById: () => result, createElement: () => ({ setAttribute() {} }) } });
     return added.map((p) => p.textContent);
   };
   assert.deepEqual(visit("?a=1&utm_source=share_sheet"), ["A shared result. Change the details to check yours."]);
-  assert.match(visit("?utm_source=share_sheet", "pt-BR")[0], /compartilhado/);
+  assert.match(visit("?valor=10&utm_source=share_sheet", "pt-BR")[0], /compartilhado/);
   assert.deepEqual(visit("?a=1"), []);
+  // no inputs, no line: tracking keys and a plain anchor do not count; a kept #city- and dates a head script already removed do
+  assert.deepEqual(visit("?utm_source=share_sheet"), []);
+  assert.deepEqual(visit("?utm_medium=x&utm_source=share_sheet&fbclid=abc", "en", "#result"), []);
+  assert.equal(visit("?utm_source=share_sheet", "en", "#city-lisbon").length, 1);
+  assert.equal(visit("?utm_source=share_sheet", "en", "", "https://nomadswipe.com/passport-validity.html?arrive=2027-01-01&utm_source=share_sheet").length, 1);
 });
 
 for (const [html, js] of [["jet-lag.html", "jet-lag.js"], ["day-count.html", "day-count.js"], ["currency.html", "currency.js"], ["packing-list.html", "packing-list.js"],

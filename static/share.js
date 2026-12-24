@@ -10,10 +10,17 @@
   }
   var SHARED = { en: "A shared result. Change the details to check yours.", es: "Un resultado compartido. Cambia los datos para ver el tuyo.",
     pt: "Um resultado compartilhado. Mude os dados para ver o seu.", id: "Hasil yang dibagikan. Ubah datanya untuk melihat hasil Anda." };
+  // The link brings something of the sender's: a query key that is not tracking, or the #city- that shareUrl keeps.
+  function hasInputs(search, hash) {
+    return /^#city-[a-z0-9-]+$/.test(hash || "") || Array.from(new URLSearchParams(search).keys()).some(function (k) { return !/^(utm_.*|fbclid|gclid)$/.test(k); });
+  }
   // Read before the tool script rewrites the address, so share.js loads first on every tool page.
   function greet(env) {
     var doc = env.document, result = doc.getElementById("result");
     if (!result || !/[?&]utm_source=share_sheet(&|$)/.test(env.location.search)) return;
+    // Passport and day-count drop their dates from the address in the head, before this runs: the navigation entry keeps the link as opened.
+    var nav = env.performance && env.performance.getEntriesByType("navigation")[0];
+    if (!hasInputs(nav && /^https?:/.test(nav.name) ? new URL(nav.name).search : env.location.search, env.location.hash)) return;
     var p = doc.createElement("p");
     p.id = "shared"; p.className = "meta"; p.setAttribute("role", "status");
     p.textContent = SHARED[(doc.documentElement.lang || "en").slice(0, 2)] || SHARED.en;
