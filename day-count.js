@@ -61,6 +61,7 @@
     yearSel.disabled = mode === 'rolling';
     history.replaceState(null, '', '?s=' + stays.map(function (r) { return iso(r[0]) + '_' + iso(r[1]); }).join(',') + '&w=' + mode + '&y=' + year +
       (countryIn.value.trim() ? '&c=' + encodeURIComponent(countryIn.value.trim().slice(0, 60)) : ''));
+    if (window.NSResultQR) window.NSResultQR(stays.length ? location.href : null);
     var set = present(stays), w = win(mode, year, today), n = count(set, w[0], w[1]), left = LIMIT - n;
     var span = mode === 'rolling' ? 'the 365 days ending today (' + nice(w[0]) + ' to ' + nice(w[1]) + ')' : year;
     var html = bad ? '<p>' + bad + (bad === 1 ? ' stay ends' : ' stays end') + ' before it starts, so it is not counted.</p>' : '';

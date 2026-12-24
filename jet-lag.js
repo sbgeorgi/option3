@@ -90,6 +90,7 @@
   [fromSel, toSel, dateIn].forEach(function (el) { el.addEventListener('change', function () { picked = false; }); });
 
   function run() {
+    if (window.NSResultQR) window.NSResultQR(null);
     var a = CITIES[fromSel.value], b = CITIES[toSel.value], bed = mins(bedIn.value), wake = mins(wakeIn.value);
     if (bed === null) bed = 1380;
     if (wake === null) wake = 420;
@@ -128,6 +129,7 @@
     html += '<ul>' + tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
     html += '<p class="meta">A general guide, not medical advice. Ask a doctor before using sleep aids or melatonin.</p>';
     out.innerHTML = html + play(b[0], !!window.NSIcs);
+    if (window.NSResultQR) window.NSResultQR(location.href);
     wire();
     if (!window.NSIcs) return;
     var rows = p.pre.map(function (r, i) {

@@ -83,6 +83,7 @@
     });
     h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Print</button> <button type="button" class="btn sec" id="pk-share">Share this list</button></p>';
     out.innerHTML = h;
+    if (window.NSResultQR) window.NSResultQR(location.href);
     out.onchange = function () {
       var vals = function (sel) { return Array.prototype.map.call(out.querySelectorAll(sel), function (i) { return i.value; }); };
       writeTicks(store, key, mergeTicks(readTicks(store, key), vals('input'), vals('input:checked')));
@@ -100,6 +101,7 @@
     nightsIn.value = String(nights);
     history.replaceState(null, '', '?city=' + key + '&month=' + month + '&nights=' + nights);
     var tickKey = 'ns_pack:' + key + ':' + month + ':' + nights;
+    if (window.NSResultQR) window.NSResultQR(null);
     out.innerHTML = '<p>Reading the weather for ' + esc(c[0]) + '…</p>';
     var y = new Date().getFullYear();
     var url = 'https://archive-api.open-meteo.com/v1/archive?latitude=' + c[1] + '&longitude=' + c[2] + '&start_date=' + (y - 3) +

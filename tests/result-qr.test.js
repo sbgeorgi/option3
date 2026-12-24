@@ -1,0 +1,76 @@
+// Run: node --test tests/result-qr.test.js
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+
+function page({ computer = true, lang = "en" } = {}) {
+  const inputs = [], scripts = [];
+  const desk = (after) => {
+    const attrs = { src: "/static/ns/qr/x.svg", alt: "opens /get" }, span = { textContent: "Scan with your phone" };
+    const img = { getAttribute: (k) => attrs[k], setAttribute: (k, v) => { attrs[k] = v; } };
+    return { after, attrs, span, querySelector: (s) => (s === "img" ? img : span) };
+  };
+  const above = desk(false), below = desk(true);
+  const window = { matchMedia: () => ({ matches: computer }) };
+  const document = {
+    documentElement: { lang },
+    getElementById: () => ({ compareDocumentPosition: (p) => (p.after ? 4 : 2) }),
+    querySelectorAll: () => [above, below],
+    createElement: () => ({}),
+    head: { appendChild: (s) => scripts.push(s) },
+  };
+  const ctx = vm.createContext({ window, document });
+  vm.runInContext(read("static/ns/result-qr.js"), ctx);
+  const loadLib = () => { // the real vendored generator, with its input recorded
+    const make = vm.runInContext(read("static/vendor/qrcode-generator-2.0.4.js") + ";qrcode", vm.createContext({}));
+    window.qrcode = (t, l) => { const q = make(t, l), add = q.addData; q.addData = (d) => { inputs.push(d); add(d); }; return q; };
+    scripts[0].onload();
+  };
+  return { show: window.NSResultQR, above, below, scripts, inputs, loadLib };
+}
+
+const URL1 = "https://nomadswipe.com/day-count.html?s=2026-01-06_2026-03-28&w=year&y=2026";
+
+test("the QR below the result opens the result, the one above keeps /get", () => {
+  const p = page();
+  p.show(null);
+  assert.equal(p.scripts.length, 0, "no result: the generator is not loaded");
+  p.show(URL1);
+  p.show(URL1);
+  assert.equal(p.scripts.length, 1);
+  p.loadLib();
+  assert.deepEqual(p.inputs, [URL1]);
+  assert.match(p.below.attrs.src, /^data:image\/gif;base64,/);
+  assert.equal(p.below.span.textContent, "Scan to keep this on your phone");
+  assert.equal(p.above.attrs.src, "/static/ns/qr/x.svg");
+
+  for (const none of [null, "https://nomadswipe.com/schengen-calculator.html#trips=" + "2027-01-01.2027-01-02_".repeat(12)]) {
+    p.show(URL1);
+    p.show(none);
+    assert.deepEqual([p.below.attrs.src, p.below.attrs.alt, p.below.span.textContent], ["/static/ns/qr/x.svg", "opens /get", "Scan with your phone"]);
+  }
+});
+
+test("phones load nothing, and the pt page is captioned in Portuguese", () => {
+  const phone = page({ computer: false });
+  phone.show(URL1);
+  assert.equal(phone.scripts.length, 0);
+  assert.equal(phone.below.attrs.src, "/static/ns/qr/x.svg");
+  const pt = page({ lang: "pt-BR" });
+  pt.show(URL1);
+  pt.loadLib();
+  assert.equal(pt.below.span.textContent, "Escaneie para guardar no celular");
+});
+
+test("each calculator page loads the helper before its script and the script calls it", () => {
+  for (const [html, js] of [["day-count.html", "day-count.js"], ["packing-list.html", "packing-list.js"], ["pt/lista-de-mala.html", "packing-list-pt.js"],
+    ["jet-lag.html", "jet-lag.js"], ["schengen-calculator.html", "schengen-calculator.js"]]) {
+    const h = read(html);
+    assert.ok(h.indexOf("static/ns/result-qr.js") > 0 && h.indexOf("static/ns/result-qr.js") < h.indexOf(js + '"'), html);
+    assert.match(read(js), /window\.NSResultQR\(/, js);
+  }
+});
