@@ -102,6 +102,7 @@
       if (mode) {
         bar = el('div', '', 'display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;padding:6px 12px;background:#FFF4D6;color:#20201E;font:500 13px/1.35 Inter,system-ui,sans-serif;text-align:center');
         bar.id = 'ns-backup';
+        if (mode === 'open') { bar.style.padding = '2px 12px'; bar.style.background = 'transparent'; }
         bar.lang = code; bar.dir = code === 'ar' ? 'rtl' : 'ltr';
         if (mode === 'warn') {
           bar.appendChild(el('p', t[0], 'flex:1 0 100%;margin:0'));
