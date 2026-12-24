@@ -29,6 +29,13 @@
     } catch (e) { return url; }
   }
 
+  // The "copy", "email" and "WhatsApp" links go to the same result through their /go/app/ address, so the visit is still counted (go.js ?to=).
+  // The hash stays outside ?to=: browsers carry it over the redirect and the server never sees it.
+  function point(link, u) {
+    var to = '?to=' + encodeURIComponent(u.pathname + u.search) + u.hash;
+    return link.indexOf('https://nomadswipe.com/') === 0 ? link + to : link.replace(/https%3A%2F%2Fnomadswipe\.com%2Fgo%2Fapp%2F[^&]*/, function (m) { return m + encodeURIComponent(to); });
+  }
+
   function draw() {
     var result = document.getElementById('result'), data = code(want);
     if (!result) return;
@@ -39,6 +46,10 @@
       img.setAttribute('src', data || was[0]);
       img.setAttribute('alt', data ? T[1] : was[1]);
       span.textContent = data ? T[0] : was[2];
+      [].forEach.call(p.querySelectorAll('a[data-copy],a[data-handoff]'), function (a) {
+        var key = a.getAttribute('data-copy') ? 'data-copy' : 'href', old = a.nsWas || (a.nsWas = a.getAttribute(key));
+        a.setAttribute(key, data ? point(old, new URL(want)) : old);
+      });
     });
   }
 

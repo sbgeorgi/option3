@@ -84,7 +84,7 @@
     });
     h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Imprimir</button> <button type="button" class="btn sec" id="pk-share" data-share data-page-type="tool" data-copied="Link copiado">Compartilhar esta lista</button></p>';
     var picked = key.split(':')[1];
-    if (chose) h += '<p><a class="btn" href="/go/app/result/pt-lista-de-mala" rel="nofollow">' + 'Veja o que fazer em ' + esc(CITIES[picked][0]) + ' no NomadSwipe' + '</a></p>';
+    if (chose) h += '<p><a class="btn" href="/go/app/result/pt-lista-de-mala" rel="nofollow">' + (window.NSDest && NSDest.slug(picked) ? 'Veja o que fazer em ' + esc(CITIES[picked][0]) + ' no NomadSwipe' : 'Veja o que fazer lá no NomadSwipe') + '</a></p>';
     out.innerHTML = h;
     window.NSDest && NSDest.apply(chose ? picked : ''); // ?d= on the store links
     if (window.NSResultQR) window.NSResultQR(location.href);

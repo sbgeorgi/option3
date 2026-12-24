@@ -7,13 +7,20 @@ const vm = require("node:vm");
 
 const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 
+const QR = "https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fday-count";
+const COPY = "https://nomadswipe.com/go/app/copy/day-count";
+const MAIL = "mailto:?subject=x&body=Open%3A%20" + QR;
+const WA = "https://wa.me/?text=x%3A%20" + QR;
+
 function page({ computer = true, lang = "en", late = false } = {}) {
   const inputs = [], scripts = [], waiting = [];
   let there = !late;
   const desk = (after) => {
     const attrs = { src: "/static/ns/qr/x.svg", alt: "opens /get" }, span = { textContent: "Scan with your phone" };
     const img = { getAttribute: (k) => attrs[k], setAttribute: (k, v) => { attrs[k] = v; } };
-    return { after, attrs, span, querySelector: (s) => (s === "img" ? img : span) };
+    const link = (a) => ({ attrs: a, getAttribute: (k) => a[k], setAttribute: (k, v) => { a[k] = v; } });
+    const links = [link({ href: "#", "data-copy": COPY }), link({ href: MAIL, "data-handoff": "email" }), link({ href: WA, "data-handoff": "whatsapp" })];
+    return { after, attrs, span, links, querySelector: (s) => (s === "img" ? img : span), querySelectorAll: () => links };
   };
   const above = desk(false), below = desk(true);
   const window = { matchMedia: () => ({ matches: computer }) };
@@ -233,3 +240,26 @@ test("the Spanish converter gives the QR its address, with a Spanish caption, al
   late.ready();
   assert.match(late.below.attrs.src, /^data:image/);
 });
+
+test("copy, email and WhatsApp follow the result link under the code, keep their /go/app count and go back without a result", () => {
+  const p = page();
+  const links = () => p.below.links.map((l) => (l.attrs["data-handoff"] ? l.attrs.href : l.attrs["data-copy"]));
+  p.show(URL1);
+  p.loadLib();
+  const to = "?to=" + encodeURIComponent("/day-count.html?s=2026-01-06_2026-03-28&w=year&y=2026");
+  assert.deepEqual(links(), [COPY + to, MAIL + encodeURIComponent(to), WA + encodeURIComponent(to)]);
+  assert.deepEqual(p.above.links[0].attrs["data-copy"], COPY);
+  p.show("https://nomadswipe.com/schengen-calculator.html#trips=1_today_2027-01-01.2027-01-02");
+  assert.equal(links()[0], COPY + "?to=%2Fschengen-calculator.html#trips=1_today_2027-01-01.2027-01-02", "dates stay in the hash");
+  p.show(null);
+  assert.deepEqual(links(), [COPY, MAIL, WA]);
+});
+
+test("go.js ?to= opens only this site's pages, for copy and qr links", async () => {
+  const go = (await import("../netlify/edge-functions/go.js")).default;
+  const at = async (path) => (await go(new Request("https://nomadswipe.com" + path, { headers: { "user-agent": "Mozilla/5.0 (Windows NT 10.0)" } }), {})).headers.get("location");
+  assert.equal(await at("/go/app/copy/day-count?to=%2Fpt%2Flista-de-mala.html%3Fmonth%3D5"), "/pt/lista-de-mala.html?month=5");
+  assert.equal(await at("/go/app/qr/day-count?to=%2Fday-count.html"), "/day-count.html");
+  for (const bad of ["%2F%2Fevil.com%2Fa.html", "https%3A%2F%2Fevil.com", "%2F%5Cevil.com"]) assert.equal(await at("/go/app/copy/day-count?to=" + bad), "/get?s=day-count");
+});
+

@@ -84,7 +84,7 @@
     });
     h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Print</button> <button type="button" class="btn sec" id="pk-share" data-share data-page-type="tool">Share this list</button></p>';
     var picked = key.split(':')[1];
-    if (chose) h += '<p><a class="btn" href="/go/app/result/packing-list" rel="nofollow">' + 'See what to do in ' + esc(CITIES[picked][0]) + ' in NomadSwipe' + '</a></p>';
+    if (chose) h += '<p><a class="btn" href="/go/app/result/packing-list" rel="nofollow">' + (window.NSDest && NSDest.slug(picked) ? 'See what to do in ' + esc(CITIES[picked][0]) + ' in NomadSwipe' : 'See what to do there in NomadSwipe') + '</a></p>';
     out.innerHTML = h;
     window.NSDest && NSDest.apply(chose ? picked : ''); // ?d= on the store links
     if (window.NSResultQR) window.NSResultQR(location.href);
