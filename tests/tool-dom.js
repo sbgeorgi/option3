@@ -5,7 +5,7 @@ const vm = require("node:vm");
 
 const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 
-function dom({ url = "https://nomadswipe.com/tool.html", files, globals = {}, setup }) {
+function dom({ url = "https://nomadswipe.com/tool.html", files, globals = {}, found = {}, setup }) {
   const made = {}, all = [], loaded = [];
   function node(tag) {
     const n = {
@@ -20,7 +20,7 @@ function dom({ url = "https://nomadswipe.com/tool.html", files, globals = {}, se
       after(c) { this.parent.appendChild(c); },
       setAttribute(k, v) { this.attrs[k] = String(v); },
       getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },
-      closest() { return null; },
+      closest(s) { return s === "label" ? this.label || null : null; },
       querySelector(s) { return this.subs && this.subs[s] || null; },
       querySelectorAll() { return []; },
       set href(v) { this.attrs.href = v; }, get href() { return this.attrs.href; },
@@ -43,7 +43,7 @@ function dom({ url = "https://nomadswipe.com/tool.html", files, globals = {}, se
   const history = { replaceState(_, __, to) { loc.href = new URL(to, loc.href).href; } };
   const document = {
     getElementById: el, createElement: node, createTextNode: (t) => Object.assign(node("#text"), { textContent: t }),
-    querySelectorAll: (s) => (/\/go\//.test(s) ? links() : []), querySelector: () => null,
+    querySelectorAll: (s) => found[s] || (/\/go\//.test(s) ? links() : []), querySelector: () => null,
     addEventListener(e, f) { if (e === "DOMContentLoaded") loaded.push(f); },
   };
   const ctx = {

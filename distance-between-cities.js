@@ -145,6 +145,7 @@ function init() {
     if (a === b) {
       p.textContent = "Pick two different cities.";
       out.appendChild(p);
+      if (window.NSResultQR) NSResultQR(null);
       return;
     }
     var d = describe(a, b);
@@ -155,6 +156,7 @@ function init() {
     note.className = "meta";
     note.textContent = "Straight line, not road distance. Roads and routes between the two cities are usually longer.";
     out.appendChild(note);
+    if (window.NSResultQR) NSResultQR(window.FormURL ? FormURL.url({ from: from, to: to }) : location.href);
     [a, b].forEach(function (c) {
       if (!PAGES[c.name]) return;
       var g = document.createElement("p");

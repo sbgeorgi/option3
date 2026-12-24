@@ -162,6 +162,7 @@
       function update() {
         var c = CITIES[city.value];
         out.innerHTML = "";
+        if (window.NSResultQR) NSResultQR(null);
         var p = document.createElement("p");
         try {
           var needPrice = c.kind === "pct" || (c.bands && c.bands.some(function (b) { return b.id === band.value && b.pctBp; }));
@@ -176,6 +177,7 @@
             a.textContent = "See what to do in " + c.name + " in NomadSwipe";
             out.appendChild(a);
           }
+          if (window.NSResultQR) NSResultQR(window.FormURL ? FormURL.url(Object.assign({ city: city }, rest)) : location.href);
         } catch (e) { p.className = "err"; p.textContent = e.message; out.appendChild(p); }
         window.NSDest && NSDest.apply(chose ? city.value : ""); // ?d= on the store links
       }

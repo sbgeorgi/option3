@@ -35,7 +35,7 @@ test("tourist-tax: no link until a city is picked, then ?d= for it", () => {
   const load = (search) => dom({
     url: "https://nomadswipe.com/tourist-tax.html" + search, files: ["static/form-url.js", "static/ns/dest.js", "tourist-tax.js"],
     setup: (el) => {
-      for (const id of ["city", "nights", "guests", "rooms", "price", "band", "period"]) el(id).closest = () => ({ firstChild: {}, hidden: false });
+      for (const id of ["city", "nights", "guests", "rooms", "price", "band", "period"]) el(id).label = { firstChild: {}, hidden: false };
       Object.assign(el("city"), { tagName: "SELECT", value: "amsterdam", options: [{ value: "amsterdam" }, { value: "rome" }] });
       for (const id of ["band", "period"]) el(id).tagName = "SELECT";
       Object.assign(el("nights"), { value: "2" }); el("guests").value = "2"; el("rooms").value = "1"; el("price").value = "100";

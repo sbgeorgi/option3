@@ -73,10 +73,12 @@
               ol.appendChild(li);
             });
             status.textContent = "Updated all 10 cities: " + pace.value + " pace, " + chosen.length + " interests.";
+            phone();
           } catch (e) {
             answer.textContent = e.message;
             ol.innerHTML = "";
             status.textContent = e.message;
+            if (window.NSResultQR) NSResultQR(null);
           }
         });
       }
@@ -89,7 +91,7 @@
         var c = data.cities.filter(function (x) { return "#city-" + x.slug === location.hash; })[0];
         if (c) {
           var a = document.createElement("a");
-          a.className = "btn"; a.setAttribute("href", "/go/app/result/how-many-days"); a.rel = "nofollow";
+          a.className = "btn"; a.href = "/go/app/result/how-many-days"; a.rel = "nofollow";
           a.textContent = "See what to do in " + c.city + " in NomadSwipe";
           go = document.createElement("p"); go.appendChild(a);
           document.getElementById("city-" + c.slug).querySelector(".hmd-split").after(go);
@@ -98,10 +100,13 @@
       }
       window.addEventListener("hashchange", link);
       link();
+      function phone() { if (window.NSResultQR) NSResultQR(window.FormURL ? FormURL.url({ pace: pace, i: boxes }) : location.href); }
+      window.addEventListener("hashchange", phone);
 
       pace.addEventListener("change", update);
       [].forEach.call(boxes, function (b) { b.addEventListener("change", update); });
       if (window.FormURL) { var f = { pace: pace, i: boxes }; if (FormURL.restore(f)) update(); FormURL.keep(f); }
+      phone();
     });
   }
 })();

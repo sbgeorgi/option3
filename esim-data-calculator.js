@@ -31,10 +31,12 @@
         var detail = document.createElement("p");
         detail.textContent = T.detail(r);
         box.append(p, detail);
+        if (window.NSResultQR) NSResultQR(window.FormURL ? FormURL.url({ days: out, profile: form.querySelectorAll("input[name=profile]") }) : location.href);
       } catch (e) {
         p.className = "err";
         p.textContent = T.errs[e.message] || e.message;
         box.append(p);
+        if (window.NSResultQR) NSResultQR(null);
       }
     }
     form.addEventListener("input", render);
