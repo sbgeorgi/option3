@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { calc, CITIES, periodOn } = require("../tourist-tax.js");
+const { calc, CITIES, periodOn, dayOf } = require("../tourist-tax.js");
 
 test("Amsterdam: 12.5% of price excl. VAT (200 x 3 nights = 75.00)", () => {
   const r = calc("amsterdam", { nights: 3, guests: 2, priceCents: 20000 });
@@ -57,4 +57,9 @@ test("page lists every city with its official source in raw HTML", () => {
   for (const c of Object.values(CITIES)) assert.ok(html.includes('href="' + c.source + '"'), c.name);
   assert.ok(html.includes(">Add these nights as a trip</a>"));
   assert.ok(/href="\/go\/play\/inline\/tourist-tax"/.test(html));
+});
+
+test("the day is the visitor's own, also just after local midnight and late on New Year's Eve", () => {
+  assert.equal(dayOf(new Date(2027, 0, 1, 0, 30)), "2027-01-01");
+  assert.equal(dayOf(new Date(2026, 11, 31, 23, 30)), "2026-12-31");
 });

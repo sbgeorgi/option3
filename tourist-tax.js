@@ -1,4 +1,4 @@
-// Tourist tax by city. Every rate below was read from the linked official page on 2026-12-14 (AS_OF; Amsterdam 2027: KHN notice, read 2026-12-24); none is from memory.
+// Tourist tax by city. Every rate below was read from the linked official page on 2026-12-14 (AS_OF; Amsterdam 2027: city ordinance https://lokaleregelgeving.overheid.nl/CVDR703815/2, read 2026-12-24); none is from memory.
 // Money is integer cents; percentages are basis points (1250 = 12.5%). Per night = total / nights entered.
 (function () {
   var AS_OF = "2026-12-14";
@@ -13,7 +13,7 @@
         { id: "p2", label: "Nights from 1 January 2027 (16%)", bp: 1600, from: "2027-01-01" }
       ],
       rule: "12.5% of the overnight price for stays to 31 December 2026, 16% from 1 January 2027, both excluding VAT, whatever the number of guests.",
-      notes: ["The 16% comes from the city's 2027 budget, approved in November 2026, as reported by the hotel association KHN. The city page still showed only 12.5% on 24 December 2026 and lists no night cap."],
+      notes: ["The 16% is in the city's published tourist tax ordinance, valid from 1 January 2027 (article text in Dutch)."],
       source: "https://www.amsterdam.nl/en/municipal-taxes/tourist-tax/", sourceLabel: "City of Amsterdam: Tourist tax"
     },
     barcelona: {
@@ -132,11 +132,13 @@
   }
 
   // the period in force on a day ("2027-01-01"); the page starts on today's
+  // the visitor's own calendar day, not the UTC one
+  function dayOf(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function periodOn(id, day) { return CITIES[id].periods.filter(function (p) { return !p.from || p.from <= day; }).pop().id; }
 
   function eur(cents) { return "€" + (cents / 100).toFixed(2); }
 
-  var api = { AS_OF: AS_OF, CITIES: CITIES, calc: calc, eur: eur, periodOn: periodOn };
+  var api = { AS_OF: AS_OF, CITIES: CITIES, calc: calc, eur: eur, periodOn: periodOn, dayOf: dayOf };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 
   if (typeof document !== "undefined") {
@@ -152,7 +154,7 @@
         show(band, !!c.bands); show(period, !!c.periods); show(rooms, c.kind === "room"); show(guests, c.kind === "person");
         show(price, c.kind === "pct" || (c.bands || []).some(function (b) { return b.pctBp; }));
         if (c.bands) band.innerHTML = c.bands.map(function (b) { return '<option value="' + b.id + '">' + b.label + "</option>"; }).join("");
-        if (c.periods) { period.innerHTML = c.periods.map(function (b) { return '<option value="' + b.id + '">' + b.label + "</option>"; }).join(""); period.value = periodOn(city.value, new Date().toISOString().slice(0, 10)); }
+        if (c.periods) { period.innerHTML = c.periods.map(function (b) { return '<option value="' + b.id + '">' + b.label + "</option>"; }).join(""); period.value = periodOn(city.value, dayOf(new Date())); }
         guests.closest("label").firstChild.nodeValue = (c.guestsLabel || "Guests") + " ";
         price.closest("label").firstChild.nodeValue = (c.priceLabel || "Price per night (EUR)") + " ";
         update();

@@ -3058,11 +3058,11 @@ Check the city page before you book. Cities change rates, exemptions and caps, a
 
 #### Rates and sources
 
-Every rate is in euros and was read on 2026-12-14 from the official page in the last column, except Amsterdam's 2027 rate, which was read on 2026-12-24 from the hotel association KHN. Where a city page states a change for 2027 it is listed; where it does not, none is assumed. Other cities will be added once their official rates are confirmed.
+Every rate is in euros and was read on 2026-12-14 from the official page in the last column, except Amsterdam's 2027 rate, which was read on 2026-12-24 from the published city ordinance. Where a city page states a change for 2027 it is listed; where it does not, none is assumed. Other cities will be added once their official rates are confirmed.
 
 CityHow the tax is worked outNotesOfficial source
 
-Amsterdam12.5% of the overnight price for stays to 31 December 2026, 16% from 1 January 2027, both excluding VAT, whatever the number of guests.The 16% comes from the city's 2027 budget, approved in November 2026, as reported by the hotel association KHN. The city page still showed only 12.5% on 24 December 2026 and lists no night cap.[City of Amsterdam: Tourist tax](https://www.amsterdam.nl/en/municipal-taxes/tourist-tax/) [KHN: Amsterdam tourist tax 2027](https://www.khn.nl/nieuws/toeristenbelasting-amsterdam-2027-16)
+Amsterdam12.5% of the overnight price for stays to 31 December 2026, 16% from 1 January 2027, both excluding VAT, whatever the number of guests.The 16% is in the city's published tourist tax ordinance, valid from 1 January 2027 (article text in Dutch).[City of Amsterdam: Tourist tax](https://www.amsterdam.nl/en/municipal-taxes/tourist-tax/) [Amsterdam tourist tax ordinance 2027 (Dutch)](https://lokaleregelgeving.overheid.nl/CVDR703815/2)
 
 Read 2026-12-24
 
