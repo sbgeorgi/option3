@@ -56,6 +56,7 @@ function open(address) {
   };
   const window = {
     location, document, URL, URLSearchParams,
+    performance: { getEntriesByType: () => [{ name: address }] }, // share.js reads the address as opened
     history: { replaceState: (s, t, u) => { go(u); addresses.push(location.href); } },
     navigator: { share: async (d) => { shared.push(d); }, clipboard: { writeText: async (t) => { copied.push(t); } }, language: "en" },
     localStorage: { getItem: (k) => (k === "ns_consent" ? "granted" : null), setItem() {} },

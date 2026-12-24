@@ -107,6 +107,20 @@ test("tool pages, partner pages and shared trips count; a sent link counts as sh
   for (const p of ["/t/", "/t/a/b", "/passport-validity", "/nope.html", "/pt/nope.html", "/constructor.html"]) assert.deepEqual(await views(p), [], p);
 });
 
+test("private link codes are never logged, and an opted-out reader is not logged as a referral", async () => {
+  for (const [p, want] of [["/t/BgM5U0GUM2PG", "/t/"], ["/pt/t/BgM5U0GUM2PG", "/pt/t/"], ["/m/AB12CD", "/m/"], ["/t/", "/t/"], ["/tourist-tax.html", "/tourist-tax.html"]])
+    assert.equal(classify("ChatGPT-User", null, "https://nomadswipe.com" + p + "?join=x").path, want);
+  const sent = [], real = globalThis.fetch;
+  globalThis.fetch = async (url, o) => { sent.push(String(url)); return new Response("null"); };
+  try {
+    for (const extra of [{}, { "sec-gpc": "1" }]) {
+      sent.length = 0;
+      await handler(new Request(U, { headers: { "user-agent": CHROME, referer: "https://chatgpt.com/", ...extra } }), {});
+      assert.equal(sent.filter((x) => x.endsWith("/ns_agent_hit")).length, extra["sec-gpc"] ? 0 : 1);
+    }
+  } finally { globalThis.fetch = real; }
+});
+
 test("every counted page exists", async () => {
   const src = await readFile(new URL("../edge-functions/agent-log.js", import.meta.url), "utf8");
   const pages = [...src.match(/const PAGES = new Set\(([\s\S]*?)\.split/)[1].matchAll(/"([^"]+)"/g)].flatMap((m) => m[1].trim().split(" "));

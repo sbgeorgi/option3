@@ -16,10 +16,7 @@ function build(b, html, js) {
   one(/Builds a NomadSwipe city deck link for a travel advisor to send to clients, in the browser\./, b.app);
   one(/City deck links for travel advisors<\/nav>/, b.crumb + "</nav>");
   one(/<h1>.*<\/h1>/, "<h1>" + b.h1 + "</h1>");
-  // shortcut: data/for-buyers.json still says "on the QR below" for guides, from before the page drew one; move this fix there.
-  const lead = b.lead.replace("put on your end-of-tour card, in your thank-you message or on the QR below",
-    "put in your thank-you message, or download its QR code for your end-of-tour card");
-  one(/<p class="lead">.*<\/p>/, '<p class="lead">' + lead + "</p>");
+  one(/<p class="lead">.*<\/p>/, '<p class="lead">' + b.lead + "</p>");
   one(/Make a client link/, b.toolH);
   one(/Client or trip tag \(optional\)/, b.tagLabel);
   one(/placeholder="smith-honeymoon"/, 'placeholder="' + b.tagPh + '"');

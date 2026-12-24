@@ -8,7 +8,7 @@ const OAI = "https://openai.com/", PPX = "https://www.perplexity.ai/", ANT = "ht
 const RANGE_URL = { "ChatGPT-User": OAI + "chatgpt-user.json", "OAI-SearchBot": OAI + "searchbot.json", GPTBot: OAI + "gptbot.json", PerplexityBot: PPX + "perplexitybot.json", "Perplexity-User": PPX + "perplexity-user.json", "Claude-User": ANT, "Claude-SearchBot": ANT, ClaudeBot: ANT };
 
 export function classify(ua, referer, url) {
-  const u = new URL(url), path = u.pathname.slice(0, 200);
+  const u = new URL(url), path = u.pathname.replace(/^((\/[a-z]{2})?\/[tm]\/).+/, "$1").slice(0, 200); // a trip token or match code is a private link: never logged
   const bot = BOTS.find((b) => (ua || "").includes(b));
   if (bot) return { agent: bot, kind: "fetch", path };
   let host = "";
@@ -78,7 +78,7 @@ export default async (request, context) => {
   try {
     const ua = request.headers.get("user-agent");
     const hit = classify(ua, request.headers.get("referer"), request.url);
-    if (hit) {
+    if (hit && !(hit.kind === "referral" && optedOut(request.headers))) {
       if (context.waitUntil) context.waitUntil(send(hit, context.ip));
       else await send(hit, context.ip);
     }
