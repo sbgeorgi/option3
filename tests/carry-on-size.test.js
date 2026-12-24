@@ -72,7 +72,7 @@ test("data: 20+ airlines, each with an https page, a verified date and a match s
   for (const a of data.airlines) {
     assert.ok(!ids.has(a.id), a.id); ids.add(a.id);
     assert.match(a.url, /^https:\/\//, a.id);
-    assert.match(a.verified, /^2026-12-14$/, a.id);
+    assert.match(a.verified, /^2026-12-(14|24)$/, a.id);
     assert.ok(a.cabin, a.id);
     for (const l of [a.cabin, a.personal].filter(Boolean)) {
       assert.ok(l.match.length >= 1, a.id);

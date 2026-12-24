@@ -3168,7 +3168,7 @@ Measure the outside of the packed bag at its widest, with wheels, handles and po
 
 #### Carry-on size limits for 21 airlines
 
-Longest side first, as each airline publishes it. Every page was read on the date in its row.
+Longest side first; an airline may list the sides in another order. Every page was read on the date in its row.
 
 AirlineCabin bagPersonal itemSource
 
@@ -3204,15 +3204,13 @@ Ryanair55 x 40 x 20 cm, 10 kgPaid: Priority & 2 Cabin Bags40 x 30 x 20 cmInclude
 
 SAS55 x 40 x 23 cm, 8 kgNot included in Light fares within Europe40 x 30 x 15 cm[Official page](https://www.flysas.com/en/travel-info/baggage/carry-on)2026-12-14
 
-Singapore Airlines115 cm in total, 7 kgEconomy; the three sides added togetherNo size published[Official page](https://www.singaporeair.com/en_UK/us/travel-info/baggage/cabin-baggage/)2026-12-14
+Singapore Airlines115 cm in total, 7 kgEconomy; the three sides added together40 x 30 x 10 cmHandbag, laptop, camera or document bag[Official page](https://www.singaporeair.com/en_UK/us/travel-info/baggage/cabin-baggage/)2026-12-24
 
 SWISS55 x 40 x 23 cm, 8 kgNot included in Economy Basic on short and medium-haul40 x 30 x 15 cm[Official page](https://www.swiss.com/us/en/prepare/baggage/hand-baggage)2026-12-14
 
 TAP Air Portugal55 x 40 x 25 cm, 10 kg40 x 30 x 15 cm, 2 kg[Official page](https://www.flytap.com/en-gb/baggage/hand-baggage)2026-12-14
 
-WestJet56 x 36 x 23 cmNo weight limit stated41 x 33 x 15 cm[Official page](https://www.westjet.com/en-ca/baggage/carry-on)2026-12-14
-
-Wizz Air55
+WestJet56 x 36 x 23
 
 ## Country Card: Plugs, Voltage and Emergency Numbers | NomadSwipe
 
