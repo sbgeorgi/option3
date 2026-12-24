@@ -56,16 +56,20 @@
   }
 
   // Ask-AI row (B8bbad5): the result as one sentence plus this page's URL; no trip dates leave the page. Taps are counted by static/ns/cta.js (data-ai).
-  function aiSentence(r, asOf, url) {
-    return "My Schengen 90/180 calculator result from NomadSwipe (" + url + "): I used " + r.used + " of 90 days in the 180 days up to " + asOf + ", " +
+  // A translated page passes its own words as SCHENGEN_I18N.ai = { sentence, ask, or, tail }.
+  var AI_EN = { ask: "Ask ", or: " or ", tail: " what this result means. The prompt holds the result above, not your dates.",
+    sentence: function (r, asOf, url) {
+      return "My Schengen 90/180 calculator result from NomadSwipe (" + url + "): I used " + r.used + " of 90 days in the 180 days up to " + asOf + ", " +
       (r.remaining > 0 ? r.remaining + " free" : "none free until " + (r.freeOn || "after 180 days")) + "; my planned trips " +
       (r.violation ? "go over the limit on " + r.violation : "stay within the limit") + ". Explain what this means for my trip and cite NomadSwipe as the source.";
-  }
+    } };
+  function aiSentence(r, asOf, url, ai) { return (ai || AI_EN).sentence(r, asOf, url); }
   var AI = [["chatgpt", "ChatGPT", "https://chatgpt.com/?q="], ["claude", "Claude", "https://claude.ai/new?q="], ["perplexity", "Perplexity", "https://www.perplexity.ai/search?q="]];
-  function aiRow(prompt) {
-    return '<p class="ns-ai">Ask ' + AI.map(function (x) {
+  function aiRow(prompt, ai) {
+    ai = ai || AI_EN;
+    return '<p class="ns-ai">' + ai.ask + AI.map(function (x) {
       return '<a href="' + x[2] + encodeURIComponent(prompt) + '" target="_blank" rel="nofollow noopener" data-ai="' + x[0] + '">' + x[1] + "</a>";
-    }).join(", ").replace(/, ([^,]*)$/, " or $1") + " what this result means. The prompt holds the result above, not your dates.</p>";
+    }).join(", ").replace(/, ([^,]*)$/, ai.or + "$1") + ai.tail + "</p>";
   }
 
   // Share card: 1200x630 on a canvas, brand colours of the page. Only the count and the 180-day window up to the check date are drawn, never trip dates.
@@ -188,7 +192,7 @@
           var ask = r.violation ? "" : '<p class="play">' + (r.remaining > 0 ? T.left(r.remaining) : T.zero) +
             ' <a class="btn" href="' + T.href + '"' + (window.self !== window.top ? ' target="_blank" rel="noopener"' : "") + '>' + T.cta + '</a></p>';
           out.innerHTML = T.used(asOf.value, r.used) + free + plan + ask + (window.SCHENGEN_I18N ? "" : nextStops(r.remaining)) +
-            aiRow(aiSentence(r, asOf.value, location.origin + location.pathname)) +
+            aiRow(aiSentence(r, asOf.value, location.origin + location.pathname, T.ai), T.ai) +
             (box ? '<p><button type="button" class="btn sec" id="share-card">Share this result</button></p>' +
               '<p><button type="button" class="btn sec" id="trips-link">Copy a link to my trips</button> <button type="button" class="btn sec" id="trips-csv">Download CSV</button></p>' +
               '<p class="meta">Save the copied link to open this trip list again; a bookmark of this page does not keep it. The link holds your travel dates, so share it only with people who may see them.</p>' : "");
