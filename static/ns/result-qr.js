@@ -2,9 +2,12 @@
 // keeps the page's own code (it opens /get). The tool script calls NSResultQR(url), or NSResultQR(null) without a result.
 (function () {
   var SRC = '/static/vendor/qrcode-generator-2.0.4.js', want = null, loading = false;
-  var T = /^pt/.test(document.documentElement.lang)
+  var lang = document.documentElement.lang;
+  var T = /^pt/.test(lang)
     ? ['Escaneie para guardar no celular', 'QR code que abre este resultado no seu celular']
-    : ['Scan to keep this on your phone', 'QR code that opens this result on your phone'];
+    : /^es/.test(lang)
+      ? ['Escanea para guardarlo en tu celular', 'Código QR que abre este resultado en tu celular']
+      : ['Scan to keep this on your phone', 'QR code that opens this result on your phone'];
 
   // The image is 112px wide: past 53 modules (version 9) a module is under 2px and phones struggle.
   function code(url) {
@@ -29,6 +32,9 @@
       span.textContent = data ? T[0] : was[2];
     });
   }
+
+  // cta.js adds its codes after the page scripts have run: draw again once they are there.
+  if (document.addEventListener) document.addEventListener('DOMContentLoaded', function () { if (want && window.qrcode) draw(); });
 
   window.NSResultQR = function (url) {
     // The same test that shows .ns-desk in cta.css.

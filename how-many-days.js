@@ -100,7 +100,10 @@
       }
       window.addEventListener("hashchange", link);
       link();
-      function phone() { if (window.NSResultQR) NSResultQR(window.FormURL ? FormURL.url({ pace: pace, i: boxes }) : location.href); }
+      function phone() {
+        var any = Array.prototype.some.call(boxes, function (b) { return b.checked; }); // no interest, no plan: the QR goes back to /get
+        if (window.NSResultQR) NSResultQR(!any ? null : window.FormURL ? FormURL.url({ pace: pace, i: boxes }) : location.href);
+      }
       window.addEventListener("hashchange", phone);
 
       pace.addEventListener("change", update);

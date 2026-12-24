@@ -7,8 +7,9 @@ const vm = require("node:vm");
 
 const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 
-function page({ computer = true, lang = "en" } = {}) {
-  const inputs = [], scripts = [];
+function page({ computer = true, lang = "en", late = false } = {}) {
+  const inputs = [], scripts = [], waiting = [];
+  let there = !late;
   const desk = (after) => {
     const attrs = { src: "/static/ns/qr/x.svg", alt: "opens /get" }, span = { textContent: "Scan with your phone" };
     const img = { getAttribute: (k) => attrs[k], setAttribute: (k, v) => { attrs[k] = v; } };
@@ -19,7 +20,8 @@ function page({ computer = true, lang = "en" } = {}) {
   const document = {
     documentElement: { lang },
     getElementById: () => ({ compareDocumentPosition: (p) => (p.after ? 4 : 2) }),
-    querySelectorAll: () => [above, below],
+    querySelectorAll: () => (there ? [above, below] : []),
+    addEventListener: (e, f) => waiting.push(f),
     createElement: () => ({}),
     head: { appendChild: (s) => scripts.push(s) },
   };
@@ -30,7 +32,8 @@ function page({ computer = true, lang = "en" } = {}) {
     window.qrcode = (t, l) => { const q = make(t, l), add = q.addData; q.addData = (d) => { inputs.push(d); add(d); }; return q; };
     scripts[0].onload();
   };
-  return { show: window.NSResultQR, above, below, scripts, inputs, loadLib };
+  const ready = () => { there = true; waiting.forEach((f) => f()); };
+  return { show: window.NSResultQR, above, below, scripts, inputs, loadLib, ready };
 }
 
 const URL1 = "https://nomadswipe.com/day-count.html?s=2026-01-06_2026-03-28&w=year&y=2026";
@@ -182,4 +185,43 @@ test("currency", async () => {
   });
   await p.settle();
   assert.equal(urls[urls.length - 1], p.loc.href);
+});
+
+test("how many days: a reload with no interests keeps the QR on /get", () => {
+  const data = read("how-many-days.html").match(/id="hmd-data"[^>]*>([\s\S]*?)<\/script>/)[1];
+  const boxes = [{ value: "food", checked: true, addEventListener() {} }];
+  const urls = [];
+  dom({
+    url: "https://nomadswipe.com/t.html?pace=normal&i=", files: ["static/form-url.js", "how-many-days.js"], globals: { NSResultQR: (u) => urls.push(u) },
+    found: { "#hmd-form input[type=checkbox]": boxes },
+    setup: (el, node) => {
+      el("hmd-data").textContent = data;
+      Object.assign(el("hmd-pace"), select("normal"));
+      for (const c of JSON.parse(data).cities) { const s = el("city-" + c.slug); s.subs = { ".hmd-answer": node("p"), ".hmd-split": node("ol") }; }
+    },
+  });
+  assert.equal(boxes[0].checked, false);
+  assert.equal(urls[urls.length - 1], null);
+});
+
+test("the Spanish converter gives the QR its address, with a Spanish caption, also when cta.js adds the code later", async () => {
+  const h = read("es/convertidor-de-moneda.html");
+  assert.ok(h.indexOf("ns/result-qr.js") > 0 && h.indexOf("ns/result-qr.js") < h.indexOf('convertidor-de-moneda.js"'));
+  const cache = JSON.stringify({ at: Date.now(), date: 1798000000, rates: { USD: 1, EUR: 0.9 } });
+  const urls = [];
+  const p = dom({
+    url: "https://nomadswipe.com/es/convertidor-de-moneda.html?a=10&f=USD&t=EUR", files: ["es/convertidor-de-moneda.js"],
+    globals: { NSResultQR: (u) => urls.push(u), localStorage: { getItem: () => cache, setItem() {} } },
+  });
+  await p.settle();
+  assert.equal(urls[urls.length - 1], p.loc.href);
+  const es = page({ lang: "es-419" });
+  es.show(URL1);
+  es.loadLib();
+  assert.equal(es.below.span.textContent, "Escanea para guardarlo en tu celular");
+  const late = page({ late: true });
+  late.show(URL1);
+  late.loadLib();
+  late.ready();
+  assert.match(late.below.attrs.src, /^data:image/);
 });
