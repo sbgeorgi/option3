@@ -2,9 +2,9 @@
    nothing is shown while VAPID_PUBLIC_KEY is the placeholder, so the page is unchanged until the owner goes live.
    Tag: <script defer src="/static/push-remind.js" data-target="#result"></script> (data-target = the result container; optional data-when = selector that must be inside it). */
 (function () {
-  // Owner sets these two (see workers/push-reminder/README.md). The matching private key lives only in the Worker secrets.
+  // Owner sets these two (see workers/push-reminder/README.md). The matching private key lives only in the edge function secrets.
   var VAPID_PUBLIC_KEY = "REPLACE_WITH_VAPID_PUBLIC_KEY";
-  var PUSH_ENDPOINT = "https://push-reminder.REPLACE_ME.workers.dev/subscribe";
+  var PUSH_ENDPOINT = "https://xthxuinnbudldwklxlyr.supabase.co/functions/v1/push-remind/subscribe";
 
   // Android Chrome proper: Android WebView, Samsung Internet, Edge, Opera, Firefox and UC all carry a Chrome/ token too.
   function isAndroidChrome(ua) {
