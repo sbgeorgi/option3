@@ -33,6 +33,7 @@
   var NAMES = { "Mexico City": ["Ciudad de México", "Cidade do México"], "New York City": ["Nueva York", "Nova York"], London: ["Londres", "Londres"],
     Lisbon: ["Lisboa", "Lisboa"], Athens: ["Atenas", "Atenas"], Rome: ["Roma", "Roma"], Paris: ["París", "Paris"], Tokyo: ["Tokio", "Tóquio"],
     Porto: ["Oporto", "Porto"], Madrid: ["Madrid", "Madri"] };
+  var PT_ARTICLE = { "Rio de Janeiro": "o", "Mexico City": "a", Porto: "o" }; // no Rio, na Cidade do México, no Porto; other cities take em/de
   function langFor(city) {
     if (["Mexico City", "Buenos Aires", "Bogotá"].indexOf(city) >= 0) return "es";
     return ["Rio de Janeiro", "São Paulo", "Florianópolis"].indexOf(city) >= 0 ? "pt" : "en";
@@ -40,18 +41,20 @@
   function cardText(lang, city, name, link) {
     var t = TEXT[lang] || TEXT.en, i = ["es", "pt"].indexOf(t.lang.slice(0, 2)), out = { lang: t.lang };
     var vals = { n: name, c: i >= 0 && NAMES.hasOwnProperty(city) ? NAMES[city][i] : city, u: link };
+    var art = out.lang === "pt-BR" && PT_ARTICLE.hasOwnProperty(city) && PT_ARTICLE[city];
     ["hi", "hiAt", "title", "tips", "lead", "scan", "free", "alt"].forEach(function (k) {
-      out[k] = t[k].replace(/\{([ncu])\}/g, function (_, v) { return vals[v]; }); // a function, so "$&" in a name stays text
+      var line = art ? t[k].replace("em {c}", "n" + art + " {c}").replace("de {c}", "d" + art + " {c}") : t[k];
+      out[k] = line.replace(/\{([ncu])\}/g, function (_, v) { return vals[v]; }); // a function, so "$&" in a name stays text
     });
     return out;
   }
-  // ?city=&name= opens a finished card. Both only ever reach the page as text; the city must be one of the list.
+  // ?city=&name= opens a finished card. Both only ever reach the page as text; a city outside the list fills the "not listed" field.
   function fromQuery(search, cities) {
     var q = new URLSearchParams(search);
     function cut(k, n) { return Array.from((q.get(k) || "").replace(/\s+/g, " ").trim()).slice(0, n).join(""); }
     var typed = cut("city", 60), s = slugify(typed), d = deck(typed);
     var city = (s && cities.filter(function (c) { return slugify(c) === s || (d && deck(c) === d); })[0]) || "";
-    return { city: city, name: cut("name", 40) };
+    return { city: city, other: city ? "" : typed, name: cut("name", 40) };
   }
   if (typeof module !== "undefined") { module.exports = { fromQuery: fromQuery, slugify: slugify, hostSlug: hostSlug, hostLink: hostLink, cardText: cardText, langFor: langFor, BASE: BASE }; return; }
 
@@ -69,6 +72,7 @@
     sel.disabled = false; $("hc-go").disabled = false;
     var q = fromQuery(location.search, Object.keys(cities));
     if (q.name) $("hc-name").value = q.name;
+    if (q.other) { sel.value = ""; sel.dispatchEvent(new Event("change")); $("hc-other-city").value = q.other; }
     if (!q.city) return;
     sel.value = q.city; sel.dispatchEvent(new Event("change"));
     $("hc-go").click(); $("hc-out").scrollIntoView();

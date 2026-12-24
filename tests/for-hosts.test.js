@@ -48,7 +48,11 @@ test("the card speaks the guest's language: preset from the city, every string t
   assert.equal(en.hiAt, "Welcome to Casa $& Azul");
   assert.equal(es.hiAt, "Casa $& Azul te da la bienvenida");
   assert.equal(es.title, "12 lugares para probar en Ciudad de México");
-  assert.equal(pt.scan, "Escaneie e deslize pelos lugares de Cidade do México");
+  assert.equal(pt.scan, "Escaneie e deslize pelos lugares da Cidade do México");
+  const rio = cardText("pt", "Rio de Janeiro", "", "u"), sp = cardText("pt", "São Paulo", "", "u");
+  assert.equal(rio.title, "12 lugares para conhecer no Rio de Janeiro");
+  assert.ok(rio.lead.includes("reais no Rio de Janeiro,") && rio.scan.endsWith("lugares do Rio de Janeiro"));
+  assert.ok(sp.title.endsWith("em São Paulo") && sp.scan.endsWith("de São Paulo"));
   assert.equal(pt.lang, "pt-BR");
   for (const k of Object.keys(en).filter((k) => k !== "lang")) assert.ok(es[k] !== en[k] && pt[k] !== en[k], k);
   assert.equal(cardText("xx", "Lisbon", "", "u").title, "12 places to try in Lisbon");
@@ -57,7 +61,8 @@ test("the card speaks the guest's language: preset from the city, every string t
 
 test("a card link fills the form: known cities only, name capped, thank-you page keeps the pair (Bf635d3)", () => {
   const cities = Object.keys(JSON.parse(fs.readFileSync(__dirname + "/../data/host-card-places.json", "utf8")).cities);
-  assert.deepEqual(fromQuery("?city=sao+paulo&name=Casa%20Azul", cities), { city: "São Paulo", name: "Casa Azul" });
+  assert.deepEqual(fromQuery("?city=sao+paulo&name=Casa%20Azul", cities), { city: "São Paulo", other: "", name: "Casa Azul" });
+  assert.deepEqual(fromQuery("?city=Medell%C3%ADn&name=Casa", cities), { city: "", other: "Medellín", name: "Casa" });
   assert.equal(fromQuery("?city=Lisboa", cities).city, "Lisbon");
   for (const q of ["", "?city=Atlantis", "?city=%3Cimg%3E", "?city=__proto__", "?name=x"]) assert.equal(fromQuery(q, cities).city, "", q);
   assert.equal(fromQuery("?name=" + "a".repeat(200), cities).name.length, 40);
@@ -74,7 +79,7 @@ test("a card link fills the form: known cities only, name capped, thank-you page
   assert.equal(run(null), "/for-hosts.html");
   assert.equal(run("not json"), "/for-hosts.html");
   const href = run(JSON.stringify({ city: "São Paulo", name: 'A&B "x"' }));
-  assert.deepEqual(fromQuery(href.slice(href.indexOf("?")), cities), { city: "São Paulo", name: 'A&B "x"' });
+  assert.deepEqual(fromQuery(href.slice(href.indexOf("?")), cities), { city: "São Paulo", other: "", name: 'A&B "x"' });
 });
 
 test("every city card has 12 distinct places", () => {
