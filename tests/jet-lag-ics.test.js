@@ -4,20 +4,33 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const { fold } = require("../schengen-ics.js");
+const { fold, gcalUrl } = require("../schengen-ics.js");
 
 const root = path.join(__dirname, "..");
 
-function run(search) {
-  const els = {}, saved = [];
-  const el = (id) => (els[id] ||= { value: "", add() {}, addEventListener() {} });
-  const window = { NSDest: { slug: require("../static/ns/dest.js").slug, apply() {} }, NSIcs: { fold, save: (text, name) => saved.push({ text, name }) } };
+function run(search, now) {
+  const els = {}, saved = [], links = [];
+  const el = (id) => (els[id] ||= { value: "", add() {}, addEventListener() {}, after() {} });
+  const Clock = class extends Date { constructor(...a) { a.length ? super(...a) : super(Clock.now()); } static now() { return now ? Date.parse(now) : Date.now(); } };
+  const window = { NSDest: { slug: require("../static/ns/dest.js").slug, apply() {} }, NSIcs: { fold, save: (text, name) => saved.push({ text, name }), gcalUrl,
+    gcalButton: (label, url) => (links.push({ label, dates: new URL(url).searchParams.get("dates") }), {}) } };
   vm.runInNewContext(fs.readFileSync(path.join(root, "jet-lag.js"), "utf8"), {
     window, document: { getElementById: el }, location: { search }, history: { replaceState() {} },
-    Option: function () {}, URLSearchParams, Intl, Date, console,
+    Option: function () {}, URLSearchParams, Intl, Date: Clock, console,
   });
-  return { els, saved };
+  return { els, saved, links };
 }
+
+test("the Google Calendar button offers the next bedtime of the .ics, never one that has passed", () => {
+  const q = "?from=new-york&to=lisbon&bed=23:00&wake=07:00&date=2027-03-16";
+  for (const [now, want] of [["2027-03-01T00:00:00Z", "20270314T030000Z"], ["2027-03-14T12:00:00Z", "20270315T010000Z"], ["2027-03-16T12:00:00Z", "20270316T230000Z"]]) {
+    const { els, saved, links } = run(q, now);
+    assert.deepEqual(links.map((l) => l.dates.split("/")[0]), [want], now);
+    els["jl-ics"].onclick();
+    assert.ok(saved[0].text.includes("DTSTART:" + want), now);
+  }
+  assert.equal(run(q, "2027-04-01T00:00:00Z").links.length, 0, "plan over: no button");
+});
 
 test("one bed and one wake event per plan day, in the zone of that day, across a clock change", () => {
   const { els, saved } = run("?from=new-york&to=lisbon&bed=23:00&wake=07:00&date=2027-03-16");
