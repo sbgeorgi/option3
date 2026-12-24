@@ -75,14 +75,14 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var store = function () { return window.localStorage; };
-  function render(groups, note, key) {
-    var was = readTicks(store, key), h = '<p class="ok">' + esc(note) + '</p>', id = 0;
+  function render(groups, note, key, cls) {
+    var was = readTicks(store, key), h = '<p class="' + (cls || 'ok') + '">' + esc(note) + '</p>', id = 0;
     groups.forEach(function (gr) {
       h += '<h3>' + esc(gr[0]) + '</h3><ul class="pk-list">';
       gr[1].forEach(function (it) { id++; h += '<li><label><input type="checkbox" id="pk' + id + '" value="' + esc(it) + '"' + (was.indexOf(it) >= 0 ? ' checked' : '') + '> ' + esc(it) + '</label></li>'; });
       h += '</ul>';
     });
-    h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Print</button> <button type="button" class="btn sec" id="pk-share">Share this list</button></p>';
+    h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Print</button> <button type="button" class="btn sec" id="pk-share" data-share data-page-type="tool">Share this list</button></p>';
     var picked = key.split(':')[1];
     if (chose) h += '<p><a class="btn" href="/go/app/result/packing-list" rel="nofollow">' + 'See what to do in ' + esc(CITIES[picked][0]) + ' in NomadSwipe' + '</a></p>';
     out.innerHTML = h;
@@ -93,10 +93,6 @@
       writeTicks(store, key, mergeTicks(readTicks(store, key), vals('input'), vals('input:checked')));
     };
     $('pk-print').onclick = function () { window.print(); };
-    $('pk-share').onclick = function () {
-      if (navigator.share) { navigator.share({ title: 'Packing list', url: location.href }).catch(function () {}); return; }
-      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { $('pk-share').textContent = 'Link copied'; });
-    };
   }
 
   function run() {
@@ -116,7 +112,7 @@
       render(buildList(cl, nights), c[0] + ' in ' + MONTHS[month - 1] + ', ' + (y - 3) + '–' + (y - 1) + ' average: highs ' + Math.round(cl.hi) +
         ' °C, lows ' + Math.round(cl.lo) + ' °C, rain on ' + Math.round(cl.rainShare * 100) + '% of days.', tickKey);
     }).catch(function () {
-      render(buildList(null, nights), 'The weather source did not answer, so this list has no weather items. Try again in a minute.', tickKey);
+      render(buildList(null, nights), 'The weather source did not answer, so this list has no weather items. Try again in a minute.', tickKey, 'hint');
     });
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); chose = true; run(); });

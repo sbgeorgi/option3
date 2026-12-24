@@ -65,7 +65,7 @@ test("store link and share appear with a result, the share text names value and 
   require("node:vm").runInNewContext(/<script id="iof-calc">([\s\S]*?)<\/script>/.exec(html)[1], { document: { getElementById: (id) => made[id] }, Intl });
   made["iof-form"].on.input();
   assert.equal(made["iof-next"].hidden, false);
-  assert.equal(made.share.attrs["data-share-text"].replace(/\s/g, " "), "IOF de R$ 1.000,00: R$ 35,00");
+  assert.equal(made.share.attrs["data-share-line"].replace(/\s/g, " "), "IOF de R$ 1.000,00: R$ 35,00");
   made["iof-form"].valor.value = "x";
   made["iof-form"].on.input();
   assert.equal(made["iof-next"].hidden, true);

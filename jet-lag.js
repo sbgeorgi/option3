@@ -100,7 +100,7 @@
     var iso = day.toISOString().slice(0, 10), query = '?from=' + fromSel.value + '&to=' + toSel.value + '&bed=' + hm(bed) + '&wake=' + hm(wake) + '&date=' + iso;
     var raw = offsetMin(b[1], day) - offsetMin(a[1], day), p = plan(raw, bed, wake);
     var want = picked ? arriveIn.value : '', arrive = arrival(want, iso, a, b, raw, p, bed, wake);
-    var moved = want && want !== arrive ? '<p><strong>That arrival date does not fit this flight, so the plan uses ' + arrive + '.</strong></p>' : '';
+    var moved = want && want !== arrive ? '<p class="hint"><strong>That arrival date does not fit this flight, so the plan uses ' + arrive + '.</strong></p>' : '';
     arriveIn.value = arrive;
     query += '&arrive=' + arrive;
     history.replaceState(null, '', query);
@@ -148,14 +148,10 @@
   function dest(name) { if (window.NSDest) window.NSDest.apply(chose ? name : ''); } // ?d= on the store links
   function wire() {
     $('jl-print').onclick = function () { window.print(); };
-    $('jl-share').onclick = function () {
-      if (navigator.share) { navigator.share({ title: 'Jet lag plan', url: location.href }).catch(function () {}); return; }
-      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { $('jl-share').textContent = 'Link copied'; });
-    };
   }
   function hours(m) { var h = Math.floor(m / 60), r = m % 60; return h + (h === 1 ? ' hour' : ' hours') + (r ? ' ' + r + ' minutes' : ''); }
   function play(city, ics) {
-    return '<p class="pk-act"><button type="button" class="btn sec" id="jl-print">Print</button> <button type="button" class="btn sec" id="jl-share">Share this plan</button>' +
+    return '<p class="pk-act"><button type="button" class="btn sec" id="jl-print">Print</button> <button type="button" class="btn sec" id="jl-share" data-share data-page-type="tool">Share this plan</button>' +
       (ics ? ' <button type="button" class="btn sec" id="jl-ics">Add to my calendar</button>' : '') + '</p>' +
       '<p><a class="btn" href="/go/app/result/jet-lag" rel="nofollow">Plan what to see in ' + esc(city) + ' on NomadSwipe (Android or iPhone)</a></p>';
   }

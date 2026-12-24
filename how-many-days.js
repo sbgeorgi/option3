@@ -101,6 +101,9 @@
       window.addEventListener("hashchange", link);
       link();
       function phone() {
+        var btn = document.getElementById("share"), one = data.cities.filter(function (x) { return "#city-" + x.slug === location.hash; })[0] || data.cities[0];
+        var answer = btn && btn.setAttribute && document.getElementById("city-" + one.slug).querySelector(".hmd-answer");
+        if (answer) btn.setAttribute("data-share-line", answer.textContent);
         var any = Array.prototype.some.call(boxes, function (b) { return b.checked; }); // no interest, no plan: the QR goes back to /get
         if (window.NSResultQR) NSResultQR(!any ? null : window.FormURL ? FormURL.url({ pace: pace, i: boxes }) : location.href);
       }

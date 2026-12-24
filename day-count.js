@@ -75,13 +75,9 @@
       html += '<p><strong>You have reached 183 days.</strong> In many countries this makes you tax resident for that year. Talk to a tax adviser before you file.</p>';
     }
     html += '<p class="meta">Counts every day you were in the country, arrival and departure days included. Not tax advice: countries count days differently, some use a tax year that is not the calendar year, and most also look at your home, family and income.</p>';
-    html += '<p class="pk-act"><button type="button" class="btn sec" id="dc-share">Share this count</button></p>';
+    html += '<p class="pk-act"><button type="button" class="btn sec" id="dc-share" data-share data-page-type="tool" data-share-line="' + esc(n + ' of ' + LIMIT + ' days in ' + place + ' in ' + (mode === 'rolling' ? 'the last 365 days' : year)) + '.">Share this count</button></p>';
     html += '<p><a class="btn" href="/go/app/result/day-count" rel="nofollow">Plan your next stop on NomadSwipe (Android or iPhone)</a></p>';
     out.innerHTML = html;
-    $('dc-share').onclick = function () {
-      if (navigator.share) { navigator.share({ title: '183-day count', url: location.href }).catch(function () {}); return; }
-      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { $('dc-share').textContent = 'Link copied'; });
-    };
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
   modeSel.onchange = run;

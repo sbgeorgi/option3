@@ -42,3 +42,37 @@ for (const p of ["t", "es/t", "pt/t"]) test(`${p}/index.html loads consent.js be
   assert.match(h, /id="share-status"[^>]*aria-live="polite"/);
   assert.doesNotMatch(h.match(/<button[^>]*id="share"[^>]*>/)[0], /style=/);
 });
+
+const { greet } = createRequire(import.meta.url)("../../static/share.js");
+const read = (f) => readFileSync(new URL(`../../${f}`, import.meta.url), "utf8");
+
+test("share text is the result's first line, else the button's own text; data-share-line wins", async () => {
+  const run = async (first, attrs = {}) => {
+    let arg; const env = mkEnv({ share: async (a) => { arg = a; } });
+    env.document.querySelector = () => first && { textContent: first };
+    await share(env, { getAttribute: (k) => ({ "data-share-text": "A tool", ...attrs })[k] || null });
+    return arg.text;
+  };
+  assert.equal(await run("  100 USD =\n 88 EUR "), "100 USD = 88 EUR");
+  assert.equal(await run(null), "A tool");
+  assert.equal(await run("24 May to 23 May", { "data-share-line": "73 of 183 days." }), "73 of 183 days.");
+});
+
+test("a shared link shows the check-yours line above the result, any other visit does not", () => {
+  const visit = (search, lang = "en") => {
+    const added = [], result = { parentNode: { insertBefore: (p) => added.push(p) } };
+    greet({ location: { search }, document: { documentElement: { lang }, getElementById: () => result, createElement: () => ({ setAttribute() {} }) } });
+    return added.map((p) => p.textContent);
+  };
+  assert.deepEqual(visit("?a=1&utm_source=share_sheet"), ["A shared result. Change the details to check yours."]);
+  assert.match(visit("?utm_source=share_sheet", "pt-BR")[0], /compartilhado/);
+  assert.deepEqual(visit("?a=1"), []);
+});
+
+for (const [html, js] of [["jet-lag.html", "jet-lag.js"], ["day-count.html", "day-count.js"], ["currency.html", "currency.js"], ["packing-list.html", "packing-list.js"],
+  ["pt/lista-de-mala.html", "packing-list-pt.js"], ["es/convertidor-de-moneda.html", "es/convertidor-de-moneda.js"]]) test(`${html} shares through share.js`, () => {
+  const h = read(html), c = read(js);
+  assert.ok(h.indexOf('src="/static/share.js"') > 0 && h.indexOf('src="/static/share.js"') < h.indexOf(js.split("/").pop() + '"'));
+  assert.match(c, /data-share data-page-type="tool"/);
+  assert.doesNotMatch(c, /navigator\.share/);
+});
