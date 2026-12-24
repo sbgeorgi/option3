@@ -51,3 +51,31 @@ test("the page lists a link for every host-card city and has no em dash", () => 
   }
   assert.ok(!/—/.test(html + fs.readFileSync(__dirname + "/../for-travel-agents.js", "utf8")));
 });
+
+// One DOM run per link page (B57c638): the drawn QR is the code of the link just made, offered as a PNG.
+const qrcode = require("../static/vendor/qrcode-generator-2.0.4.js");
+for (const page of ["for-travel-agents", "for-guides", "for-colivings"]) {
+  test(page + ": the QR under a made link encodes that link and downloads as PNG", async () => {
+    const els = {}, dark = [];
+    const mk = () => ({ value: "", textContent: "", hidden: true, on: {}, addEventListener(k, f) { this.on[k] = f; }, appendChild() {} });
+    const canvas = { getContext: () => ({ fillRect(x, y) { if (this.fillStyle === "#000") dark.push(x + "," + y); } }), toDataURL: () => "data:image/png;base64,QR" };
+    const document = { getElementById: (id) => els[id] || (els[id] = mk()), createElement: (t) => (t === "canvas" ? canvas : mk()) };
+    new Function("document", "window", "navigator", "fetch", "qrcode", fs.readFileSync(__dirname + "/../" + page + ".js", "utf8"))(
+      document, { NSDest: { slug: require("../static/ns/dest.js").slug } }, {}, () => Promise.resolve({ ok: true, json: () => ({ cities: {} }) }), qrcode);
+    await new Promise(setImmediate);
+    document.getElementById("ta-other-city").value = "Lisboa";
+    document.getElementById("ta-tag").value = "Old Town";
+    els["ta-form"].on.submit({ preventDefault() {} });
+    const link = els["ta-link"].value, want = qrcode(0, "M"), modules = [];
+    assert.equal(link, require("../" + page + ".js").cityLink("Lisboa", "Old Town"));
+    want.addData(link); want.make();
+    for (let y = 0; y < want.getModuleCount(); y++) for (let x = 0; x < want.getModuleCount(); x++) if (want.isDark(y, x)) modules.push((x + 4) * 8 + "," + (y + 4) * 8);
+    assert.deepEqual(dark, modules);
+    assert.equal(els["ta-qr"].src, "data:image/png;base64,QR");
+    assert.equal(els["ta-png"].href, els["ta-qr"].src);
+    assert.equal(els["ta-png"].download, "nomadswipe-lisboa-old-town-qr.png");
+    const html = fs.readFileSync(__dirname + "/../" + page + ".html", "utf8");
+    for (const id of ["ta-qr", "ta-png"]) assert.ok(html.includes('id="' + id + '"'), id);
+    assert.ok(html.indexOf("qrcode-generator") < html.indexOf(page + ".js"), "the drawing library loads first");
+  });
+}

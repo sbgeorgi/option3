@@ -100,7 +100,7 @@
   <div class="ns-mast"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">NomadSwipe</a> &rsaquo; City deck links for tour guides</nav>
   <h1>City deck links for tour guides: give guests 12 places for their free afternoon</h1></div>
   <p class="meta">Updated 19 December 2026. Runs in your browser. Nothing you enter leaves this page.</p>
-  <p class="lead">Guests finish your tour and ask what to do next. Pick a city, add a tour or group tag if you like, and copy a NomadSwipe link to put on your end-of-tour card, in your thank-you message or on the QR below. The link opens NomadSwipe on Google Play on an Android phone and on the App Store on an iPhone, where guests can swipe real places in the city, keep the ones they like and see them on one map. Free, no sign-up.</p>
+  <p class="lead">Guests finish your tour and ask what to do next. Pick a city, add a tour or group tag if you like, and copy a NomadSwipe link to put in your thank-you message, or download its QR code for your end-of-tour card. The link opens NomadSwipe on Google Play on an Android phone and on the App Store on an iPhone, where guests can swipe real places in the city, keep the ones they like and see them on one map. Free, no sign-up.</p>
 <!-- ns-cta:start -->
 <p class="meta"><a href="/go/app/inline/for-guides" rel="nofollow">Get the NomadSwipe app for iPhone or Android</a></p>
 <!-- ns-cta:end -->
@@ -121,6 +121,9 @@
     </form>
     <div id="ta-out" class="ta-out ck-out" hidden>
       <input type="text" id="ta-link" readonly aria-label="Your NomadSwipe city link"> <button type="button" class="btn sec" id="ta-copy">Copy</button>
+      <h3>QR code</h3>
+      <img id="ta-qr" width="200" height="200" alt="">
+      <a id="ta-png" class="btn sec" href="#" download>Download PNG</a>
       <h3 id="ta-places-h">The 12 places in this city's list</h3>
       <ol id="ta-places"></ol>
     </div>
@@ -214,6 +217,7 @@
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
 </div></footer>
 <script src="/static/vendor/qrcode-generator-2.0.4.js" defer></script>
+<script src="/static/ns/dest.js" defer></script>
 <script src="for-guides.js" defer></script>
 
 <!-- ns-cta:start -->

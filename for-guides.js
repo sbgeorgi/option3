@@ -14,7 +14,15 @@
     var s = agentSlug(city, tag);
     return s ? BASE + s + "?src=guide&utm_source=guide&utm_medium=referral&utm_campaign=" + s : "";
   }
-  if (typeof module !== "undefined") { module.exports = { slugify: slugify, agentSlug: agentSlug, agentLink: agentLink, BASE: BASE }; return; }
+  // The form's link. ?d=<city slug>: go.js puts it in the Play referrer as nsdest=, so the app opens that city after install.
+  // shortcut: the static table in for-guides.html still lists agentLink() without d=, fold this into agentLink when the table is updated.
+  // The deck city as the app spells it (Lisboa -> lisbon); "" for a town it does not know or would mix up (Valencia), so the link stays plain.
+  var deck = typeof module !== "undefined" ? require("./static/ns/dest.js").slug : function (c) { return window.NSDest ? window.NSDest.slug(c) : ""; };
+  function cityLink(city, tag) {
+    var link = agentLink(city, tag), d = deck(city);
+    return link && d ? link + "&d=" + d : link;
+  }
+  if (typeof module !== "undefined") { module.exports = { slugify: slugify, agentSlug: agentSlug, agentLink: agentLink, cityLink: cityLink, BASE: BASE }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var data = null;
@@ -33,10 +41,19 @@
   $("ta-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var city = $("ta-city").value || $("ta-other-city").value.trim();
-    var link = agentLink(city, $("ta-tag").value);
+    var link = cityLink(city, $("ta-tag").value);
     if (!slugify(city)) { $("ta-err").textContent = "Pick a city, or type it with at least one letter."; $("ta-out").hidden = true; return; }
     $("ta-err").textContent = "";
     $("ta-link").value = link;
+    // Same drawing as for-creators.js: qrcode-generator draws a GIF, so redraw on a canvas and the download is a real PNG.
+    var qr = qrcode(0, "M"); qr.addData(link); qr.make();
+    var cell = 8, m = 4, n = qr.getModuleCount(), size = (n + 2 * m) * cell;
+    var c = document.createElement("canvas"); c.width = c.height = size;
+    var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, size, size); g.fillStyle = "#000";
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (qr.isDark(y, x)) g.fillRect((x + m) * cell, (y + m) * cell, cell, cell);
+    var png = c.toDataURL("image/png");
+    var img = $("ta-qr"); img.src = png; img.alt = "QR code that opens " + link;
+    var dl = $("ta-png"); dl.href = png; dl.download = "nomadswipe-" + agentSlug(city, $("ta-tag").value) + "-qr.png";
     var places = (data && data[city]) || [], ol = $("ta-places"); ol.textContent = "";
     places.forEach(function (p) { var li = document.createElement("li"); li.textContent = p; ol.appendChild(li); });
     $("ta-places-h").hidden = ol.hidden = !places.length;

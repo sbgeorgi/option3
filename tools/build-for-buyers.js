@@ -16,7 +16,10 @@ function build(b, html, js) {
   one(/Builds a NomadSwipe city deck link for a travel advisor to send to clients, in the browser\./, b.app);
   one(/City deck links for travel advisors<\/nav>/, b.crumb + "</nav>");
   one(/<h1>.*<\/h1>/, "<h1>" + b.h1 + "</h1>");
-  one(/<p class="lead">.*<\/p>/, '<p class="lead">' + b.lead + "</p>");
+  // shortcut: data/for-buyers.json still says "on the QR below" for guides, from before the page drew one; move this fix there.
+  const lead = b.lead.replace("put on your end-of-tour card, in your thank-you message or on the QR below",
+    "put in your thank-you message, or download its QR code for your end-of-tour card");
+  one(/<p class="lead">.*<\/p>/, '<p class="lead">' + lead + "</p>");
   one(/Make a client link/, b.toolH);
   one(/Client or trip tag \(optional\)/, b.tagLabel);
   one(/placeholder="smith-honeymoon"/, 'placeholder="' + b.tagPh + '"');
@@ -24,6 +27,10 @@ function build(b, html, js) {
   one(/mark it as a travel advisor link/, "mark it as " + b.who + " link");
   one(/<strong>Planning trips for clients\?<\/strong>[^<]*/, "<strong>" + b.ctaStrong + "</strong> " + b.ctaP);
   one(/Updated 13 December 2026/, "Updated 19 December 2026");
+  // A page held out of search (HOLD commits set noindex on the output) keeps the robots line it has on disk, so the revert still releases it.
+  const robots = /<meta name="robots" content="[^"]*">/, page = path.join(root, b.slug + ".html");
+  const kept = fs.existsSync(page) && fs.readFileSync(page, "utf8").match(robots);
+  if (kept) one(robots, kept[0]);
   html = html.replace(/for-travel-agents/g, b.slug).replace(/\/go\/app\/agent\//g, "/go/app/" + b.place + "/")
     .replace(/travel-agent/g, b.src).replace(/<a href="for-hosts.html">Guest card for rental hosts<\/a> &middot; /, '<a href="for-hosts.html">Guest card for rental hosts</a> &middot; <a href="for-travel-agents.html">Links for travel advisors</a> &middot; ');
   const out = js.replace(/for-travel-agents/g, b.slug).replace(/Travel-advisor city links \(B5ff2ae\): city \+ optional client tag/, "Buyer city links (B1319cb, built by tools/build-for-buyers.js): city + optional tag").replace(/\/go\/app\/agent\//g, "/go/app/" + b.place + "/")

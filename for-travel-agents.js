@@ -45,6 +45,15 @@
     if (!slugify(city)) { $("ta-err").textContent = "Pick a city, or type it with at least one letter."; $("ta-out").hidden = true; return; }
     $("ta-err").textContent = "";
     $("ta-link").value = link;
+    // Same drawing as for-creators.js: qrcode-generator draws a GIF, so redraw on a canvas and the download is a real PNG.
+    var qr = qrcode(0, "M"); qr.addData(link); qr.make();
+    var cell = 8, m = 4, n = qr.getModuleCount(), size = (n + 2 * m) * cell;
+    var c = document.createElement("canvas"); c.width = c.height = size;
+    var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, size, size); g.fillStyle = "#000";
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (qr.isDark(y, x)) g.fillRect((x + m) * cell, (y + m) * cell, cell, cell);
+    var png = c.toDataURL("image/png");
+    var img = $("ta-qr"); img.src = png; img.alt = "QR code that opens " + link;
+    var dl = $("ta-png"); dl.href = png; dl.download = "nomadswipe-" + agentSlug(city, $("ta-tag").value) + "-qr.png";
     var places = (data && data[city]) || [], ol = $("ta-places"); ol.textContent = "";
     places.forEach(function (p) { var li = document.createElement("li"); li.textContent = p; ol.appendChild(li); });
     $("ta-places-h").hidden = ol.hidden = !places.length;
