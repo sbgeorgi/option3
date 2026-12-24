@@ -35,3 +35,10 @@ test("data pages advertise the feed; sitemap and llms.txt list it", () => {
   assert.ok(read("sitemap.xml").includes(`<loc>${FEED}</loc>`));
   assert.ok(read("llms.txt").includes(FEED));
 });
+
+test("every dataset listed on /data/ has the fields Google requires, and no two entries are merged", () => {
+  const s = read("data/index.html");
+  const page = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(s)[1])["@graph"][0];
+  for (const x of page.hasPart) if (x["@type"] === "Dataset") assert.ok(x.description?.length >= 50 && x.creator?.name, x.url);
+  assert.equal((s.split('"hasPart"')[1].split("BreadcrumbList")[0].match(/"url": "https:\/\/nomadswipe\.com\/data\//g) || []).length, page.hasPart.length);
+});
