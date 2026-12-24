@@ -233,12 +233,13 @@ test("get.html: s or d set draws the QR and the email and WhatsApp links for the
     return { img: img.src, data, links: links.map((a) => decodeURIComponent(a.href)) };
   };
   for (const [search, link] of [["?s=itinerary-to-map&d=lisbon", "https://nomadswipe.com/go/app/qr/itinerary-to-map?d=lisbon"],
-    ["?s=top", "https://nomadswipe.com/go/app/qr/top"], ["?d=new-york-city", "https://nomadswipe.com/go/app/qr/get?d=new-york-city"]]) {
+    ["?s=top", "https://nomadswipe.com/go/app/qr/top"], ["?d=new-york-city", "https://nomadswipe.com/go/app/qr/get?d=new-york-city"],
+    ["?utm_source=a", "https://nomadswipe.com/go/app/qr/get?utm_source=a"]]) {
     const r = render(search);
     assert.equal(r.data, link); assert.equal(r.img, "data:qr");
     for (const h of r.links) assert.ok(h.endsWith(": " + link), h);
   }
-  for (const search of ["", "?utm_source=a", "?s=%22%3E&d=a%26b"]) {
+  for (const search of ["", "?utm_source=a%26b", "?s=%22%3E&d=a%26b"]) {
     const r = render(search);
     assert.equal(r.img, "static"); assert.equal(r.data, "");
     for (const h of r.links) assert.ok(h.endsWith("/go/app/qr/get"), h);

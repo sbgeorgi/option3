@@ -163,7 +163,9 @@ footer a:focus-visible{outline-color:var(--paper)}
     var s=(search.match(/[?&]s=([^&#]*)/)||[])[1]||"",d=(search.match(/[?&]d=([^&#]*)/)||[])[1]||"";
     s=/^[a-z0-9-]{1,80}$/.test(s)?s:"";
     d=d.length<=64&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d)?d:"";
-    return s||d?"https://nomadswipe.com/go/app/qr/"+(s||"get")+(d?"?d="+d:""):"";
+    var q=(search.match(/[?&]utm_(?:source|medium|campaign|content)=[A-Za-z0-9_.-]{1,64}(?=&|$)/g)||[]).map(function(x){return x.slice(1)});
+    if(d)q.unshift("d="+d);
+    return s||q.length?"https://nomadswipe.com/go/app/qr/"+(s||"get")+(q.length?"?"+q.join("&"):""):"";
   }
   /* nsPhone:end */
   document.addEventListener("DOMContentLoaded",function(){
