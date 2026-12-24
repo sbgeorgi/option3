@@ -124,6 +124,7 @@
     <p><label>When <select id="period"></select></label></p>
     <p><label>Price per night (EUR) <input type="number" id="price" min="0" step="0.01" value="200" inputmode="decimal"></label></p>
     <div id="result" aria-live="polite"></div>
+    <p><button type="button" class="btn sec" id="share" data-page-type="tool" data-copied="Link copied" data-share-text="Tourist tax for this stay"><span>Share this result</span></button><span id="share-status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></p>
   </section>
 
   <div class="cta">
@@ -169,6 +170,8 @@
   <p>Planning aid, not tax advice. Rates, exemptions and caps are set by each city and can change; check the city page before you travel.</p>
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
 </div></footer>
+<script src="/static/form-url.js" defer></script>
+<script src="/static/share.js" defer></script>
 <script src="tourist-tax.js" defer></script>
 
 <!-- ns-cta:start -->

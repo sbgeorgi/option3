@@ -149,6 +149,7 @@
       </fieldset>
     </form>
     <div id="result" aria-live="polite"><p>Masukkan jumlah hari perjalanan.</p></div>
+    <p><button type="button" class="btn sec" id="share" data-page-type="tool" data-copied="Tautan disalin" data-share-text="Data eSIM untuk perjalanan"><span>Bagikan hasil ini</span></button><span id="share-status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></p>
   </section>
 
   <div class="note">
@@ -205,6 +206,8 @@ window.ESIM_I18N = {
   detail: function (r) { return r.days + " hari x " + this.num(r.rate) + " GB per hari = " + this.num(r.total) + " GB total"; }
 };
 </script>
+<script src="/static/form-url.js" defer></script>
+<script src="/static/share.js" defer></script>
 <script src="/esim-data-calculator.js" defer></script>
 <!-- ns-cta:start -->
 <script defer src="/static/ns/cta.js" data-slug="id-calculadora-esim"></script>

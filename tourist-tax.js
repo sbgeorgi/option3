@@ -174,7 +174,10 @@
       }
       [nights, guests, rooms, price, band, period].forEach(function (el) { el.addEventListener("input", update); });
       city.addEventListener("change", sync);
-      sync();
+      var F = window.FormURL, rest = { nights: nights, guests: guests, rooms: rooms, price: price, band: band, period: period };
+      if (F) F.restore({ city: city });
+      sync(); // builds this city's lodging and period options
+      if (F) { if (F.restore(rest)) update(); F.keep(Object.assign({ city: city }, rest)); }
     });
   }
 })();

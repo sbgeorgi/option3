@@ -119,28 +119,27 @@ function init() {
   var from = document.getElementById("from");
   var to = document.getElementById("to");
   var out = document.getElementById("result");
-  var names = CITIES.map(function (c) { return c.name; });
 
   [from, to].forEach(function (sel) {
     var deckGroup = document.createElement("optgroup");
     var worldGroup = document.createElement("optgroup");
     deckGroup.label = "NomadSwipe deck cities";
     worldGroup.label = "World cities";
-    CITIES.forEach(function (c, i) {
+    CITIES.forEach(function (c) {
       var o = document.createElement("option");
-      o.value = String(i);
+      o.value = c.name;
       o.textContent = c.name + ", " + c.country;
       (c.deck ? deckGroup : worldGroup).appendChild(o);
     });
     sel.appendChild(deckGroup);
     sel.appendChild(worldGroup);
   });
-  from.value = String(names.indexOf("Lisbon"));
-  to.value = String(names.indexOf("New York"));
+  from.value = "Lisbon";
+  to.value = "New York";
 
   function show() {
-    var a = CITIES[Number(from.value)];
-    var b = CITIES[Number(to.value)];
+    var a = CITIES.filter(function (c) { return c.name === from.value; })[0];
+    var b = CITIES.filter(function (c) { return c.name === to.value; })[0];
     out.textContent = "";
     var p = document.createElement("p");
     if (a === b) {
@@ -169,6 +168,7 @@ function init() {
 
   from.addEventListener("change", show);
   to.addEventListener("change", show);
+  if (window.FormURL) { var f = { from: from, to: to }; FormURL.restore(f); FormURL.keep(f); }
   show();
 }
 

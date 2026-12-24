@@ -40,6 +40,11 @@
     form.addEventListener("input", render);
     form.addEventListener("change", render);
     form.addEventListener("submit", function (e) { e.preventDefault(); render(); });
+    if (window.FormURL) {
+      var f = { days: out, profile: form.querySelectorAll("input[name=profile]") };
+      if (FormURL.restore(f) && out.value) render();
+      FormURL.keep(f);
+    }
   }
 
   if (typeof module !== "undefined") module.exports = { need: need, PROFILES: PROFILES };

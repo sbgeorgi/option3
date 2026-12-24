@@ -190,6 +190,7 @@
       </fieldset>
     </form>
     <div id="result" aria-live="polite"><p>Informe os dias de viagem.</p></div>
+    <p><button type="button" class="btn sec" id="share" data-page-type="tool" data-copied="Link copiado" data-share-text="Dados de eSIM para a viagem"><span>Compartilhar o resultado</span></button><span id="share-status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></p>
   </section>
 
   <div class="note">
@@ -246,6 +247,8 @@ window.ESIM_I18N = {
   detail: function (r) { return r.days + " " + (r.days === 1 ? "dia" : "dias") + " x " + this.num(r.rate) + " GB por dia = " + this.num(r.total) + " GB no total"; }
 };
 </script>
+<script src="/static/form-url.js" defer></script>
+<script src="/static/share.js" defer></script>
 <script src="/esim-data-calculator.js" defer></script>
 <!-- ns-cta:start -->
 <script defer src="/static/ns/cta.js" data-slug="pt-calculadora-esim"></script>

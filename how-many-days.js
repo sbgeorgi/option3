@@ -83,6 +83,7 @@
 
       pace.addEventListener("change", update);
       [].forEach.call(boxes, function (b) { b.addEventListener("change", update); });
+      if (window.FormURL) { var f = { pace: pace, i: boxes }; if (FormURL.restore(f)) update(); FormURL.keep(f); }
     });
   }
 })();

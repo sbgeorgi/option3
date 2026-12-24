@@ -126,6 +126,7 @@
       <label>Landing time (optional) <input type="time" id="landing"></label>
     </div>
     <div id="result" aria-live="polite"><noscript>This planner needs JavaScript. The airport-to-centre minutes are listed in the table below.</noscript></div>
+    <p><button type="button" class="btn sec" id="share" data-page-type="tool" data-copied="Link copied" data-share-text="My layover plan"><span>Share this result</span></button><span id="share-status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></p>
   </section>
 
   <div class="note">
@@ -196,6 +197,8 @@
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
 </div></footer>
 <script src="/static/ns/dest.js" defer></script>
+<script src="/static/form-url.js" defer></script>
+<script src="/static/share.js" defer></script>
 <script src="layover.js" defer></script>
 
 <!-- ns-cta:start -->

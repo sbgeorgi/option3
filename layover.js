@@ -107,7 +107,9 @@
       Object.keys(j.cities).sort().forEach(function (n) {
         var o = document.createElement("option"); o.value = n; o.textContent = n + " (" + j.cities[n].airport + ")"; sel.appendChild(o);
       });
-      sel.value = "Lisbon"; pick();
+      sel.value = "Lisbon";
+      if (window.FormURL) { var f = { city: sel, hours: hrs, clear: clr, landing: land }; FormURL.restore(f); FormURL.keep(f); }
+      pick();
     }).catch(function () { res.textContent = "The planner data did not load. Reload the page to try again."; });
 
     sel.addEventListener("change", pick);

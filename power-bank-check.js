@@ -60,6 +60,8 @@
       wh.addEventListener("input", update);
       mah.addEventListener("input", update);
       volt.addEventListener("input", update);
+      var f = { wh: wh, mah: mah, volt: volt };
+      if (window.FormURL) { FormURL.restore(f); FormURL.keep(f); }
       update();
     });
   }

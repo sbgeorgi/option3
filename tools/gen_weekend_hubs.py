@@ -81,7 +81,8 @@ def render(tpl, slug, title, desc, ld, main):
                ".wk th,.wk td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}"
                .join(["<style>\n", "\n</style>"]), t, count=1, flags=re.S)
     t = re.sub(r"<main id=\"main\" class=\"wrap\">.*?</main>", lambda m: main, t, count=1, flags=re.S)
-    t = t.replace('<script src="distance-between-cities.js" defer></script>\n', "")
+    for src in ("/static/form-url.js", "/static/share.js", "distance-between-cities.js"):
+        t = t.replace(f'<script src="{src}" defer></script>\n', "")
     t = t.replace("Straight-line distance, not road distance. Coordinates are approximate city centres.",
                   "Straight-line distance, not travel time. Coordinates are approximate city centres.")
     t = t.replace("Distance Between Two Cities in km and Miles | NomadSwipe", title + " | NomadSwipe")
