@@ -171,6 +171,7 @@
   // places: [{name, lat, lon, note}]. KML coordinates are lon,lat.
   function buildKml(places, title) {
     return '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>' + xml(title || "Itinerary") + "</name>" +
+      "<description>https://nomadswipe.com/itinerary-to-map.html</description>" +
       places.map(function (p) {
         return "<Placemark><name>" + xml(p.name) + "</name>" + (p.note ? "<description>" + xml(p.note) + "</description>" : "") +
           "<Point><coordinates>" + p.lon + "," + p.lat + ",0</coordinates></Point></Placemark>";
