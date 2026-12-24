@@ -2628,7 +2628,7 @@ URL: https://nomadswipe.com/holidays.html
 
 ### Public Holidays During Your Trip: Check Any Country’s Dates
 
-Updated 8 December 2026. Holiday dates come from the free Nager.Date service, and from government lists for India, Malaysia, Thailand and Pakistan; your choices stay in your browser.
+Updated 8 December 2026. Holiday dates come from the free Nager.Date service, and from government lists for India, Malaysia, Thailand and Pakistan; your country and dates go into the link only when you share the list.
 
 A public holiday on your trip can mean a shut bank, a closed museum or a bus that runs like a Sunday. Choose the country and your first and last day, and this page lists the public holidays that fall inside, with the weekday, so you can move a bank visit, book ahead or plan around the crowds.
 
@@ -2946,7 +2946,7 @@ Check the embassy before you book. Each destination sets its own passport rules,
 
 - Valid on arrival: the passport must not expire before the day you arrive.
 
-- Schengen area: the passport must be valid for at least 3 months after the day you plan to leave the Schengen area. This is the rule most European trips use, so it is shown with your departure date.
+- Schengen area: the passport must be valid for at least 3 months after the day you plan to leave the Schengen area. This is the rule most European trips use, so it is shown with your departure date. The passport must also have been issued less than 10 years before the day you enter ([EU rule](https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm)).
 
 - Valid 6 months after arrival: some countries ask for 6 months of validity counted from arrival. Check whether your destination does.
 
@@ -3302,7 +3302,7 @@ URL: https://nomadswipe.com/itinerary-to-map.html
 
 ### Check a ChatGPT Itinerary for Closed Places, Then Map It
 
-Updated 14 December 2026. Only the place names you paste are sent, to the Open-Meteo geocoding service. Opening hours are checked in your browser against a snapshot of the NomadSwipe deck. Nothing is stored.
+Updated 14 December 2026. Only the place names you paste are sent, to the Open-Meteo and Photon map search services. Opening hours are checked in your browser against a snapshot of the NomadSwipe deck. Places found are remembered in this browser only.
 
 Paste a ChatGPT plan, a note or a list of places, one per line. The page picks out the place names, checks the ones it knows against their stored opening hours for the day and time you planned, finds them on a map and gives you a KML file for Google My Maps and a CSV.
 
@@ -3540,7 +3540,7 @@ Yes: the day sheet below is a table for each day, with the date and neighborhood
 
 #### Your day sheet
 
-Type into the fields. It stays in this browser until you press Clear, and is not sent anywhere.
+Type into the fields. It stays in this browser until you press Clear, and is not sent anywhere unless you press See these stops on a map, which sends the city and stop names to map search services.
 
 Copy as text Print or save as PDF Clear
 

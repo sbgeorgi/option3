@@ -54,7 +54,7 @@
         {
           "@type": "Question",
           "name": "O Schengen exige 6 meses de validade do passaporte?",
-          "acceptedAnswer": { "@type": "Answer", "text": "A regra que a maioria das viagens à Europa usa é de pelo menos 3 meses de validade depois do dia em que você pretende sair do espaço Schengen, e não de 6 meses. A regra dos 6 meses contados da chegada vale para alguns outros países, então vale conferir o seu destino." }
+          "acceptedAnswer": { "@type": "Answer", "text": "A regra que a maioria das viagens à Europa usa é de pelo menos 3 meses de validade depois do dia em que você pretende sair do espaço Schengen, e não de 6 meses. O passaporte também precisa ter sido emitido há menos de 10 anos no dia da entrada. A regra dos 6 meses contados da chegada vale para alguns outros países, então vale conferir o seu destino." }
         },
         {
           "@type": "Question",
@@ -138,7 +138,7 @@
   <h3>Quanto tempo de validade o passaporte precisa ter para viajar?</h3>
   <p>Depende do destino. Alguns países pedem apenas que o passaporte esteja válido no dia da chegada, o espaço Schengen pede validade de pelo menos 3 meses depois do dia em que você pretende sair, e alguns países pedem 6 meses de validade contados da chegada. Confirme a regra do seu destino com a embaixada ou o consulado e com a companhia aérea.</p>
   <h3>O Schengen exige 6 meses de validade do passaporte?</h3>
-  <p>A regra que a maioria das viagens à Europa usa é de pelo menos 3 meses de validade depois do dia em que você pretende sair do espaço Schengen, e não de 6 meses. A regra dos 6 meses contados da chegada vale para alguns outros países, então vale conferir o seu destino.</p>
+  <p>A regra que a maioria das viagens à Europa usa é de pelo menos 3 meses de validade depois do dia em que você pretende sair do espaço Schengen, e não de 6 meses. O passaporte também precisa ter sido emitido há menos de 10 anos no dia da entrada. A regra dos 6 meses contados da chegada vale para alguns outros países, então vale conferir o seu destino.</p>
   <h3>Como os meses de validade são contados?</h3>
   <p>Em meses de calendário. Se o mês de destino for mais curto, vale o último dia dele: por exemplo, uma saída em 31 de agosto exige validade até 30 de novembro.</p>
 
@@ -163,6 +163,7 @@ window.PASSPORT_I18N = {
   issueOld: "O passaporte foi emitido 10 anos ou mais antes da sua chegada; o Schengen exige menos de 10 anos no dia da entrada.",
   issueUnchecked: "Data de emissão não conferida: o Schengen também exige passaporte emitido há menos de 10 anos no dia da entrada.",
   fail: function (l) { return l + ": não atende."; },
+  errIssueOrder: "A data de emissão precisa ser anterior à chegada e à data de validade.",
   errOrder: "A data de saída é anterior à data de chegada.",
   start: "Informe a data de validade do passaporte e a data de chegada para começar.",
   labels: { arrival: "Válido na chegada", schengen: "Schengen: válido por 3 meses depois da saída", six: "Válido por 6 meses depois da chegada" },

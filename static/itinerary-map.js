@@ -238,6 +238,8 @@
   }
 
   // #text=<encoded places> prefills the box (the "Send places" browser add-on); a hash never reaches the server.
+  // The page's head script moves #text= out of the address into history.state.
+  function openedHash(l, h) { return l.hash || (h && h.state && h.state.hash) || ""; }
   function hashParam(h, k) { return new URLSearchParams(String(h).replace(/^#/, "")).get(k) || ""; }
   function textFromHash(h) { return hashParam(h, "text"); }
   // #city=<town> comes with the map_places MCP tool: a name that lacks the town is looked up in it, then the town itself.
@@ -247,13 +249,13 @@
     return !town || p.split(",").map(plain).indexOf(town) > -1 || p.slice(-town.length - 1) === " " + town ? queriesFor(line) : [line + ", " + city, city];
   }
 
-  var api = { parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, hashParam: hashParam, queriesIn: queriesIn, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
+  var api = { parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, hashParam: hashParam, openedHash: openedHash, queriesIn: queriesIn, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
     queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, photonUrl: photonUrl, fromPhoton: fromPhoton, deckSummary: deckSummary, MAX_LINES: MAX_LINES };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  var linkHash = location.hash || (typeof history !== "undefined" && history.state && history.state.hash) || "";
+  var linkHash = openedHash(location, typeof history === "undefined" ? null : history);
   var found = [], map, layer, deck, linked = [], preset = {}; // preset: line -> {latitude, longitude} from .ics GEO, skips the geocoder
   var SRC = "Source: NomadSwipe deck, hours as of ";
 

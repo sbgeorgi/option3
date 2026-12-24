@@ -25,6 +25,7 @@
     if (!valid(arrival)) throw new Error(T.errArrival || "Enter a valid arrival date.");
     if (departure && !valid(departure)) throw new Error(T.errDeparture || "Enter a valid departure date.");
     if (issued && !valid(issued)) throw new Error(T.errIssued || "Enter a valid passport issue date.");
+    if (issued && (issued > arrival || issued >= expiry)) throw new Error(T.errIssueOrder || "The issue date must be before your arrival and before the expiry date.");
     if (departure && departure < arrival) throw new Error(T.errOrder || "The departure date is before the arrival date.");
     var rules = [
       { id: "arrival", label: L.arrival || "Valid on arrival", need: arrival },

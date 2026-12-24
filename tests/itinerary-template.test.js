@@ -123,6 +123,13 @@ test("the map button passes city and stop names in the hash only, as text, cappe
   assert.match(none.status, /at least one stop/);
 });
 
+test("the map page reads the places its head script moved into history.state", () => {
+  const { openedHash, hashParam } = require("../static/itinerary-map.js");
+  assert.equal(hashParam(openedHash({ hash: "" }, { state: { hash: "#text=Belem%20Tower" } }), "text"), "Belem Tower");
+  assert.equal(openedHash({ hash: "" }, { state: null }), "");
+  assert.match(fs.readFileSync(path.join(__dirname, "..", "static/itinerary-map.js"), "utf8"), /linkHash = openedHash\(location, /);
+});
+
 test("the map page moves the places out of the address before analytics loads", () => {
   const map = fs.readFileSync(path.join(__dirname, "..", "itinerary-to-map.html"), "utf8");
   const inline = /<script>(\/\* places from a link[\s\S]*?)<\/script>/.exec(map);

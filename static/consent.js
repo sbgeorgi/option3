@@ -33,8 +33,12 @@
     gtag('js', new Date());
     var cfg = { anonymize_ip: true };
     if (cleanUrl(location.href) !== location.href) cfg.page_location = cleanUrl(location.href);
-    // Stay dates: set whatever the address says now, so a later replaceState cannot put them into page_location.
-    if (/^\/day-count(\.html)?\/?$/.test(location.pathname)) cfg.page_location = location.origin + location.pathname;
+    // Travel dates: set whatever the address says now (campaign tags only), so neither a shared link nor a later replaceState puts them into page_location.
+    if (/^\/(day-count|holidays|jet-lag|daylight)(\.html)?\/?$/.test(location.pathname)) {
+      var utm = new URLSearchParams(location.search);
+      Array.from(utm.keys()).forEach(function (k) { if (!/^(utm_|gclid$)/.test(k)) utm.delete(k); });
+      cfg.page_location = location.origin + location.pathname + (utm.toString() ? '?' + utm : '');
+    }
     if (cleanUrl(document.referrer) !== document.referrer) cfg.page_referrer = cleanUrl(document.referrer);
     gtag('config', ID, cfg);
     var s = document.createElement('script');

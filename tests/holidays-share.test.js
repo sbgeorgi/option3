@@ -47,6 +47,7 @@ test("the shared link opened fresh redraws the same holidays", async () => {
   assert.equal(a.el("share").attrs["data-share-line"], "2 public holidays in Portugal, 20 March 2027 to 5 April 2027");
   a.on["doc:click"]({ target: { closest: () => a.el("share") } });
   const link = new URL(a.copied[0]);
+  assert.ok(!Object.keys(a.on).some((k) => /^hl-(country|from|to):change$/.test(k)), "typing writes no dates into the address");
   const b = await open(link.search);
   assert.equal(b.el("result").innerHTML, a.el("result").innerHTML);
   assert.match(b.el("result").innerHTML, /Good Friday[\s\S]*Easter Sunday/);

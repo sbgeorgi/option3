@@ -111,10 +111,12 @@ test("analytics gets day-count's address without its query, whatever the address
     const document = { documentElement: el(), head: el(), body: el(), cookie: "", referrer: "", readyState: "complete", createElement: el, addEventListener() {},
       querySelector: () => null, querySelectorAll: () => [], getElementById: () => null };
     const window = { addEventListener() {} }, u = new URL(href);
-    vm.runInNewContext(read("static/consent.js"), { window, document, location: u, localStorage: { getItem: () => "granted", setItem() {} }, navigator: { language: "en", userAgent: "" }, URL });
+    vm.runInNewContext(read("static/consent.js"), { window, document, location: u, localStorage: { getItem: () => "granted", setItem() {} }, navigator: { language: "en", userAgent: "" }, URL, URLSearchParams });
     return Array.from(window.dataLayer.find((a) => a[0] === "config")).pop().page_location;
   };
   assert.equal(config(`${O}/day-count.html`), `${O}/day-count.html`);
   assert.equal(config(`${O}/day-count?s=${STAYS}`), `${O}/day-count`);
   assert.equal(config(`${O}/layover.html?hours=9`), undefined);
+  for (const page of ["holidays.html", "jet-lag.html", "daylight"]) // travel dates go, the campaign tags stay
+    assert.equal(config(`${O}/${page}?country=PT&first=2027-03-20&from=2027-03-20&utm_source=x&last=2027-04-05`), `${O}/${page}?utm_source=x`);
 });

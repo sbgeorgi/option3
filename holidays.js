@@ -75,9 +75,8 @@
     list.sort(function (p, q) { return p.name.localeCompare(q.name); });
     sel.innerHTML = '<option value="">Choose a country</option>' + list.map(function (c) { return '<option value="' + esc(c.countryCode) + '">' + esc(c.name) + '</option>'; }).join('');
     sel.disabled = false;
-    if (window.FormURL) { // country and dates live in the address, so a shared link redraws the list
+    if (window.FormURL) { // a shared link redraws the list; typed dates are never written to the address (analytics reads it)
       var opened = FormURL.restore(fields);
-      FormURL.keep(fields);
       if (opened && sel.value && $('hl-from').value && $('hl-to').value) run();
     }
   }).catch(function () {

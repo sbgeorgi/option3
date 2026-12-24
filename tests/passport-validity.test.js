@@ -43,4 +43,6 @@ test("Schengen needs an issue date less than 10 years before the day of entry", 
   const unchecked = schengen("");
   assert.deepEqual([unchecked.ok, unchecked.issueOk], [true, null]);
   assert.throws(() => schengen("2017-02-29"), /issue date/);
+  assert.throws(() => schengen("2027-03-11"), /issue date must be before/); // after arrival
+  assert.throws(() => check("2027-03-05", "2027-03-10", "", "2027-03-05"), /issue date must be before/); // on the expiry date
 });
