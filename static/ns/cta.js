@@ -108,6 +108,7 @@
     // WhatsApp under the email link, own grid row in column 2 (the end card's .ns-desk has a fixed-height stack, so it is left out)
     [].forEach.call(q(".cta .ns-desk,.ns-ask .ns-desk"), function (r) {
       if (r.querySelector('[data-handoff="whatsapp"]')) return;
+      [].forEach.call(r.querySelectorAll("a+a"), function (x) { x.style.cssText = "grid-column:2;margin-top:8px"; }); // a second link stays out of the QR's column
       var w = d.createElement("a");
       w.setAttribute("data-handoff", "whatsapp");
       w.href = "https://wa.me/?text=" + encodeURIComponent(T("NomadSwipe for my phone")) + "%3A%20https%3A%2F%2Fnomadswipe.com%2F" + (QS ? "go%2Fapp%2Fqr%2F" + QS : "go%2Fapp%2Fqr%2Fget");
