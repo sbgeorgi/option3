@@ -70,6 +70,7 @@
   var q = new URLSearchParams(location.search);
   citySel.value = Object.prototype.hasOwnProperty.call(CITIES, q.get('city')) ? q.get('city') : 'lisbon';
   var qm = +q.get('month'); monthSel.value = String(qm >= 1 && qm <= 12 ? qm : new Date().getMonth() + 1);
+  var chose = Object.prototype.hasOwnProperty.call(CITIES, q.get('city')); // the default city is not a pick: no app link until a link or the visitor names one
   var qn = +q.get('nights'); nightsIn.value = String(qn >= 1 && qn <= 90 ? Math.round(qn) : 7);
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -82,7 +83,10 @@
       h += '</ul>';
     });
     h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Imprimir</button> <button type="button" class="btn sec" id="pk-share">Compartilhar esta lista</button></p>';
+    var picked = key.split(':')[1];
+    if (chose) h += '<p><a class="btn" href="/go/app/result/pt-lista-de-mala" rel="nofollow">' + 'Veja o que fazer em ' + esc(CITIES[picked][0]) + ' no NomadSwipe' + '</a></p>';
     out.innerHTML = h;
+    window.NSDest && NSDest.apply(chose ? picked : ''); // ?d= on the store links
     if (window.NSResultQR) window.NSResultQR(location.href);
     out.onchange = function () {
       var vals = function (sel) { return Array.prototype.map.call(out.querySelectorAll(sel), function (i) { return i.value; }); };
@@ -99,7 +103,7 @@
     var key = citySel.value, c = CITIES[key], month = +monthSel.value;
     var nights = Math.min(90, Math.max(1, Math.round(+nightsIn.value) || 7));
     nightsIn.value = String(nights);
-    history.replaceState(null, '', '?city=' + key + '&month=' + month + '&nights=' + nights);
+    history.replaceState(null, '', '?' + (chose ? 'city=' + key + '&' : '') + 'month=' + month + '&nights=' + nights); // an unpicked default city stays out of the address
     var tickKey = 'ns_pack_pt:' + key + ':' + month + ':' + nights;
     if (window.NSResultQR) window.NSResultQR(null);
     out.innerHTML = '<p>Lendo o clima de ' + esc(c[0]) + '…</p>';
@@ -115,6 +119,6 @@
       render(buildList(null, nights), 'A fonte de clima não respondeu, então esta lista não tem itens de clima. Tente de novo em um minuto.', tickKey);
     });
   }
-  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); chose = true; run(); });
   run();
 })();

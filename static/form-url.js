@@ -29,16 +29,26 @@
     return done;
   }
 
+  function query(fields) {
+    var q = new URLSearchParams(root.location.search); // other parameters (utm) stay
+    Object.keys(fields).forEach(function (name) {
+      var el = fields[name];
+      if (!el.tagName) q.set(name, Array.prototype.filter.call(el, function (b) { return b.checked; }).map(function (b) { return b.value; }).join(","));
+      else if (!el.unpicked && allowed(el, el.value) && !(el.closest && el.closest("[hidden]"))) q.set(name, el.value);
+      else q.delete(name);
+    });
+    return q.toString();
+  }
+
+  // The page address for the fields as they stand now (for the result QR, before "change" has written it).
+  function url(fields) {
+    var l = root.location, s = query(fields);
+    return l.origin + l.pathname + (s ? "?" + s : "") + l.hash;
+  }
+
   function keep(fields) { // call after the page's own listeners, so dependent fields are rebuilt before they are read
     function write() {
-      var q = new URLSearchParams(root.location.search); // other parameters (utm) stay
-      Object.keys(fields).forEach(function (name) {
-        var el = fields[name];
-        if (!el.tagName) q.set(name, Array.prototype.filter.call(el, function (b) { return b.checked; }).map(function (b) { return b.value; }).join(","));
-        else if (allowed(el, el.value) && !(el.closest && el.closest("[hidden]"))) q.set(name, el.value);
-        else q.delete(name);
-      });
-      var s = q.toString();
+      var s = query(fields);
       try { root.history.replaceState(null, "", (s ? "?" + s : root.location.pathname) + root.location.hash); } catch (e) {} // Safari caps the call rate
     }
     Object.keys(fields).forEach(function (name) {
@@ -48,7 +58,7 @@
     });
   }
 
-  var api = { allowed: allowed, restore: restore, keep: keep };
+  var api = { allowed: allowed, restore: restore, keep: keep, url: url };
   if (root.location) root.FormURL = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : {});

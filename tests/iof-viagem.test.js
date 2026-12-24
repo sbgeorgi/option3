@@ -58,3 +58,18 @@ test("Play CTA goes through /pt/get.html; sitemap and internal links list the pa
   assert.ok(read("pt/calculadora-esim.html").includes('href="/pt/calculadora-iof-viagem.html"'));
   assert.ok(read("llms.txt").includes(PAGE));
 });
+
+test("store link and share appear with a result, the share text names value and IOF", () => {
+  const el = (extra) => Object.assign({ on: {}, attrs: {}, addEventListener(e, f) { this.on[e] = f; }, setAttribute(k, v) { this.attrs[k] = v; } }, extra);
+  const made = { "iof-form": el({ valor: { value: "1.000,00" }, metodo: { value: "cartao" } }), result: el(), "iof-next": el({ hidden: true }), share: el() };
+  require("node:vm").runInNewContext(/<script id="iof-calc">([\s\S]*?)<\/script>/.exec(html)[1], { document: { getElementById: (id) => made[id] }, Intl });
+  made["iof-form"].on.input();
+  assert.equal(made["iof-next"].hidden, false);
+  assert.equal(made.share.attrs["data-share-text"].replace(/\s/g, " "), "IOF de R$ 1.000,00: R$ 35,00");
+  made["iof-form"].valor.value = "x";
+  made["iof-form"].on.input();
+  assert.equal(made["iof-next"].hidden, true);
+  assert.match(html, /id="iof-next" hidden>[\s\S]*id="share"[\s\S]*href="\/go\/app\/result\/pt-calculadora-iof-viagem"[^>]*>Salve os lugares da viagem no NomadSwipe</);
+  assert.ok(html.indexOf("</main>") < html.indexOf('<section class="ns-close"'), "the closing block is full width, outside main");
+  for (const s of ['src="/static/share.js"', 'data-slug="pt-calculadora-iof-viagem"', 'class="ns-close"', "/go/play/closing/", "/go/ios/closing/", "qr/pt-calculadora-iof-viagem.svg"]) assert.ok(html.includes(s), s);
+});

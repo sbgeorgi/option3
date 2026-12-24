@@ -56,6 +56,7 @@
       var hours = parseFloat(hrs.value), city = sel.value, c = data.cities[city];
       window.NSDest && NSDest.apply(city); // the picked city rides in the Play referrer (nsdest)
       res.replaceChildren();
+      if (window.NSResultQR) NSResultQR(null);
       if (!(hours >= 1 && hours <= 48)) { res.appendChild(el("p", "Enter a layover between 1 and 48 hours.", "err")); return; }
       var r = plan(data, city, hours, parseInt(clr.value, 10)), ul = el("ul", null, "pk-list");
       [["Leave the airport by", when(r.leaveAirport)],
@@ -65,6 +66,7 @@
         var li = el("li"); li.appendChild(el("strong", row[0] + ": ")); li.appendChild(document.createTextNode(row[1])); ul.appendChild(li);
       });
       res.appendChild(ul);
+      if (window.NSResultQR) NSResultQR(window.FormURL ? FormURL.url({ city: sel, hours: hrs, clear: clr, landing: land }) : location.href);
       if (!r.ok) {
         res.appendChild(el("p", "Not enough time to leave safely. After the 3 h buffer, immigration and two trips of about " + dur(r.travel) + " you would have " + dur(Math.max(0, r.window)) + " in the city, and we only suggest leaving with at least " + dur(data.min_window_min) + ". Stay airside.", "err"));
       } else {

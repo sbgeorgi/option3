@@ -41,6 +41,7 @@
     var amt = Math.max(0, +amtIn.value || 0), from = fromSel.value, to = toSel.value, days = Math.floor(+daysIn.value || 0), city = citySel.value;
     var v = conv(amt, from, to, data.rates);
     history.replaceState(null, '', '?a=' + amt + '&f=' + from + '&t=' + to + (city ? '&c=' + encodeURIComponent(city) : '') + (days >= 1 ? '&d=' + days : ''));
+    if (window.NSResultQR) NSResultQR(v === null ? null : location.href);
     if (v === null) { out.innerHTML = '<p>That currency is not in today\'s rates.</p>'; return; }
     var html = '<p class="dc-big"><strong>' + esc(money(amt, from)) + ' = ' + esc(money(v, to)) + '</strong></p>';
     html += '<p class="meta">1 ' + from + ' = ' + esc(conv(1, from, to, data.rates).toPrecision(5)) + ' ' + to + ' &middot; European Central Bank rate of ' + esc(data.date) + '. Cards and exchange desks add their own margin.</p>';

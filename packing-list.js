@@ -70,6 +70,7 @@
   var q = new URLSearchParams(location.search);
   citySel.value = Object.prototype.hasOwnProperty.call(CITIES, q.get('city')) ? q.get('city') : 'lisbon';
   var qm = +q.get('month'); monthSel.value = String(qm >= 1 && qm <= 12 ? qm : new Date().getMonth() + 1);
+  var chose = Object.prototype.hasOwnProperty.call(CITIES, q.get('city')); // the default city is not a pick: no app link until a link or the visitor names one
   var qn = +q.get('nights'); nightsIn.value = String(qn >= 1 && qn <= 90 ? Math.round(qn) : 7);
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -82,7 +83,10 @@
       h += '</ul>';
     });
     h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Print</button> <button type="button" class="btn sec" id="pk-share">Share this list</button></p>';
+    var picked = key.split(':')[1];
+    if (chose) h += '<p><a class="btn" href="/go/app/result/packing-list" rel="nofollow">' + 'See what to do in ' + esc(CITIES[picked][0]) + ' in NomadSwipe' + '</a></p>';
     out.innerHTML = h;
+    window.NSDest && NSDest.apply(chose ? picked : ''); // ?d= on the store links
     if (window.NSResultQR) window.NSResultQR(location.href);
     out.onchange = function () {
       var vals = function (sel) { return Array.prototype.map.call(out.querySelectorAll(sel), function (i) { return i.value; }); };
@@ -99,7 +103,7 @@
     var key = citySel.value, c = CITIES[key], month = +monthSel.value;
     var nights = Math.min(90, Math.max(1, Math.round(+nightsIn.value) || 7));
     nightsIn.value = String(nights);
-    history.replaceState(null, '', '?city=' + key + '&month=' + month + '&nights=' + nights);
+    history.replaceState(null, '', '?' + (chose ? 'city=' + key + '&' : '') + 'month=' + month + '&nights=' + nights); // an unpicked default city stays out of the address
     var tickKey = 'ns_pack:' + key + ':' + month + ':' + nights;
     if (window.NSResultQR) window.NSResultQR(null);
     out.innerHTML = '<p>Reading the weather for ' + esc(c[0]) + '…</p>';
@@ -115,6 +119,6 @@
       render(buildList(null, nights), 'The weather source did not answer, so this list has no weather items. Try again in a minute.', tickKey);
     });
   }
-  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); chose = true; run(); });
   run();
 })();
