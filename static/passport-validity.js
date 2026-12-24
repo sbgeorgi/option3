@@ -20,6 +20,8 @@
     KEYS.forEach(function (k) { fields[k].addEventListener("input", link); fields[k].addEventListener("change", link); });
     link();
     var hello = filled && document.getElementById("shared"); // share.js's line for a shared link
-    if (hello) hello.textContent = "Trip dates filled in from a shared link. Enter your own passport dates to check yours.";
+    if (hello) hello.textContent = /^pt/.test(document.documentElement.lang)
+        ? "Datas da viagem preenchidas por um link compartilhado. Informe as datas do seu passaporte para conferir o seu."
+        : "Trip dates filled in from a shared link. Enter your own passport dates to check yours.";
   });
 })();

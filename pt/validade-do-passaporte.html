@@ -66,6 +66,7 @@
   ]
 }
 </script>
+<script src="/static/passport-validity.js"></script>
 <script src="/static/consent.js"></script>
 <!-- ns-skin:start -->
 <link rel="preload" href="/static/ns/fonts/newsreader-latin-500-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -86,6 +87,7 @@
 #result p{margin:6px 0}
 #result .err{padding:8px 12px;border-radius:2px;background:var(--ink);color:var(--paper);font-weight:600}
 #result .ok{font-weight:600}
+#share{padding-block:8px}
 </style>
 <style>
 .tool select{min-height:44px;padding:8px 10px;border:1px solid var(--ink);border-radius:2px;background:var(--paper);color:var(--ink);font:400 17px/1.3 var(--serif);max-width:100%}
@@ -110,7 +112,7 @@
 <main id="main" class="wrap">
   <div class="ns-mast"><nav class="crumbs" aria-label="Trilha de navegação"><a href="/">NomadSwipe</a> &rsaquo; Validade do passaporte</nav>
   <h1>Validade do passaporte: confira a regra dos 6 meses</h1></div>
-  <p class="meta">Roda no seu navegador. As suas datas não são enviadas a nenhum servidor.</p>
+  <p class="meta">Roda no seu navegador. As datas do seu passaporte não são enviadas a nenhum servidor. Um link que você compartilhar leva só as datas de chegada e de saída.</p>
   <p class="lead">Informe a data de validade do passaporte e as datas da viagem. A ferramenta mostra se o passaporte atende a três regras comuns: válido na chegada, válido por 3 meses depois da saída (a regra do espaço Schengen) e válido por 6 meses depois da chegada.</p>
 
   <section class="tool" aria-labelledby="pp-h">
@@ -120,6 +122,7 @@
     <p><label>Data de chegada <input type="date" id="arrive"></label></p>
     <p><label>Data de saída <input type="date" id="depart"></label></p>
     <div id="result" aria-live="polite"></div>
+    <p><button type="button" class="btn sec" id="share" data-page-type="tool" data-copied="Link copiado" data-share-line="Validade do passaporte para a nossa viagem: informe as datas do seu passaporte."><span>Envie esta consulta a quem vai viajar com você</span></button><span id="share-status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></p>
   </section>
 
   <div class="note">
@@ -172,6 +175,8 @@ window.PASSPORT_I18N = {
   row: function (l, ok, need) { return l + ": " + (ok ? "atende" : "não atende") + ". O passaporte precisa ser válido até " + need + " ou depois."; }
 };
 </script>
+<script src="/static/share.js" defer></script>
+<script src="/static/form-url.js" defer></script>
 <script src="/passport-validity.js" defer></script>
 
 <!-- ns-cta:start -->
