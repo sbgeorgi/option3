@@ -250,12 +250,14 @@
   }
 
   // The link that opens this same list on another device (#send-map). URLSearchParams matches hashParam.
-  var SITE = "https://nomadswipe.com/itinerary-to-map.html", QR_MAX = 1200; // above this a phone camera struggles with the QR
+  var SITE = "https://nomadswipe.com/itinerary-to-map.html", TEXT_MAX = 4000, QR_MAX = 1200; // above this a phone camera struggles with the QR
   function mapLink(names, city) {
-    var q = { text: names.map(function (n) { return String(n || "").replace(/\s+/g, " ").trim(); }).filter(Boolean).slice(0, MAX_LINES).join("\n") };
+    var list = names.map(function (n) { return String(n || "").replace(/\s+/g, " ").trim(); }).filter(Boolean).slice(0, MAX_LINES);
+    while (list.join("\n").length > TEXT_MAX) list.pop(); // the opening page reads no more than this
+    var q = { text: list.join("\n") };
     if (city) q.city = city;
     var url = SITE + "#" + new URLSearchParams(q);
-    return { url: url, qr: url.length <= QR_MAX };
+    return { url: url, qr: url.length <= QR_MAX, n: list.length };
   }
 
   var api = { mapLink: mapLink, parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, hashParam: hashParam, openedHash: openedHash, queriesIn: queriesIn, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
@@ -379,7 +381,7 @@
       qrBox.appendChild(img);
     }
     var said = (phone ? "The link opens the same places." : qrBox.firstChild ? "Scan with your phone's camera, or copy the link." : "Copy the link and send it to your phone.")
-      + (found.length > MAX_LINES ? " The link holds the first " + MAX_LINES + " places." : "");
+      + (link.n < found.length ? " The link holds the first " + link.n + " places." : "");
     note.textContent = said;
     btn.textContent = share ? "Share link" : "Copy link";
     btn.onclick = function () {
@@ -442,7 +444,8 @@
       $("exports").hidden = !found.length;
       deckCards(hits, lines.length);
       draw();
-      sendMap(city || (cities && cities.length === 1 ? cities[0] : ""));
+      // Only the city these lookups used, so the other device asks the same questions. Stops with their own coordinates get no link: it carries names only.
+      if (!lines.some(function (l) { return preset[l]; })) sendMap(city);
     } catch (e) {
       status.textContent = e.message || "Lookup failed. Check your connection and try again.";
     }
@@ -465,7 +468,7 @@
     if ($("deck-cards")) $("deck-cards").hidden = true;
     $("exports").hidden = !found.length;
     draw();
-    sendMap();
+    if ($("send-map")) $("send-map").hidden = true; // a link holds names, not these coordinates
   }
 
   async function importFile(f) {
@@ -495,7 +498,7 @@
         });
       };
       var pre = textFromHash(linkHash);
-      if (pre) { $("text").value = pre.slice(0, 4000); linked = $("text").value.split("\n"); run(); }
+      if (pre) { $("text").value = pre.slice(0, TEXT_MAX); linked = $("text").value.split("\n"); run(); }
       draw();
       $("kml").onclick = function () { download("itinerary.kml", "application/vnd.google-earth.kml+xml", buildKml(found)); };
       $("csv").onclick = function () { download("itinerary.csv", "text/csv", buildCsv(found)); };

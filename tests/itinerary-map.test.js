@@ -85,4 +85,7 @@ test("send-map link round-trips names and city through hashParam, and drops the 
   const base = mapLink(["a"]).url.length - 1;
   assert.equal(mapLink(["a".repeat(1200 - base)]).qr, true);
   assert.equal(mapLink(["a".repeat(1201 - base)]).qr, false);
+  const long = mapLink(Array.from({ length: 40 }, (_, i) => i + "x".repeat(114)));
+  assert.ok(long.n < 40 && hashParam(openedHash(new URL(long.url), null), "text").length <= 4000);
+  assert.equal(hashParam(openedHash(new URL(long.url), null), "text").split("\n").length, long.n);
 });
