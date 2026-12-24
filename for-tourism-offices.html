@@ -52,6 +52,22 @@
   <button type="submit">Send request</button>
 </form>
 <script>/* Bf635d3: the thank-you page links the finished guest card */document.querySelector('form[name="add-place"]').addEventListener("submit",function(){try{sessionStorage.setItem("ns-venue",JSON.stringify({city:this.elements.city.value,name:this.elements.place_name.value}))}catch(e){}});</script>
+<h2 id="claim">Already listed? Correct, claim or remove it</h2>
+  <p>Tell us which place is yours to correct its hours or website, to say it has closed, or to ask us to remove it. It is free. We check by email first: reply to our message from an address on your website's domain. Nothing changes until then.</p>
+  <form class="ns-req" name="claim-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks-claim-place.html">
+  <input type="hidden" name="form-name" value="claim-place">
+  <p class="ns-hp"><label>Do not fill this in: <input name="bot-field"></label></p>
+  <label for="claim_place_name">Place name</label><input id="claim_place_name" name="place_name" type="text" maxlength="120" required>
+  <label for="claim_city">City</label><input id="claim_city" name="city" type="text" maxlength="60" required>
+  <label for="business_email">Business email</label><input id="business_email" name="business_email" type="email" autocomplete="email" required>
+  <label for="role">Your role</label><select id="role" name="role"><option value="owner">Owner</option><option value="manager">Manager</option><option value="marketing">Marketing</option><option value="other">Other</option></select>
+  <label for="card_link">Website (optional)</label><input id="card_link" name="card_link" type="url" placeholder="https://">
+  <label for="hours">Opening hours, as they should read (optional)</label><input id="hours" name="hours" type="text" maxlength="160" placeholder="Mon-Fri 8:00-17:00">
+  <label><input type="checkbox" name="permanently_closed" value="yes" style="width:auto"> This place has closed permanently</label>
+  <label><input type="checkbox" name="message" value="Remove my place" style="width:auto"> Remove my place from NomadSwipe</label>
+  <label><input type="checkbox" name="owner_confirms" value="yes" style="width:auto" required> I speak for this place and these details are correct</label>
+  <button type="submit">Send claim</button>
+</form>
 </main>
 <footer><div class="wrap">
   <p>&copy; <span id="year">2026</p>
