@@ -23,9 +23,9 @@
     // data-share-url: the result's link where the tool keeps it out of the address bar (day-count).
     var url = shareUrl(btn.getAttribute("data-share-url") || env.location.href), nav = env.navigator, own = btn.nsText; // nsText: a whole plain-text list built by the page, its link included
     var ev = function (method) { if (typeof env.gtag === "function") try { env.gtag("event", "share_tap", { page_type: btn.getAttribute("data-page-type") || "trip", method: method, transport_type: "beacon" }); } catch (e) {} };
-    if (typeof nav.share === "function") {
+    if (!own && typeof nav.share === "function") { // own text (btn.nsText) is always copied
       ev("native");
-      return Promise.resolve(nav.share(own ? { title: env.document.title, text: own } : { title: env.document.title, text: line(env.document, btn), url: url })).catch(function (e) { if (!e || e.name !== "AbortError") return copy(); }); // cancel is not an error; other rejections fall back to copy
+      return Promise.resolve(nav.share({ title: env.document.title, text: line(env.document, btn), url: url })).catch(function (e) { if (!e || e.name !== "AbortError") return copy(); }); // cancel is not an error; other rejections fall back to copy
     }
     return copy();
     function copy() {

@@ -34,9 +34,9 @@ for (const f of ['t/index.html', 'trip-card/index.html']) {
   assert(h.indexOf('stop-maps.js') > 0 && h.indexOf('id="stop-list"') > 0 && h.indexOf('id="stop-list"') < h.search(/play\.google\.com|id="lead"/), f);
 }
 // "Copy the list": inside the stops section (hidden with it), and share.js copies the page's text as is.
-for (const f of ['t/index.html', 'es/t/index.html', 'pt/t/index.html']) assert(/<ul id="stop-list"><\/ul><button[^>]*id="copy-list" data-share /.test(fs.readFileSync(f, 'utf8')), f);
+for (const f of ['t/index.html', 'es/t/index.html', 'pt/t/index.html']) assert(/<ul id="stop-list"><\/ul><button[^>]*id="copy-list" data-share data-page-type="trip-list" [\s\S]*'utm_source=share_sheet'\)\.join/.test(fs.readFileSync(f, 'utf8')), f);
 let copied;
-require('../static/share.js').share({ location: { href: 'https://nomadswipe.com/t/abc' }, document: {}, setTimeout() {}, navigator: { clipboard: { writeText: t => { copied = t; return Promise.resolve(); } } } },
+require('../static/share.js').share({ location: { href: 'https://nomadswipe.com/t/abc' }, document: {}, setTimeout() {}, navigator: { share: () => assert.fail('share sheet opened'), clipboard: { writeText: t => { copied = t; return Promise.resolve(); } } } },
   { nsText: 'Trip\nA: u', getAttribute: () => null, querySelector: () => ({}) });
 assert.strictEqual(copied, 'Trip\nA: u');
 console.log('stop-maps ok');

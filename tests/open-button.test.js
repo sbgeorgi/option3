@@ -39,7 +39,7 @@ test('share QR encodes the exact link, on computers only', () => {
     let data; const img = { setAttribute(k) { img[k] = true; } }, box = { hidden: true, style: {}, querySelector: () => img };
     const badges = [{ style: {} }, { style: {} }];
     const qrcode = () => ({ addData(d) { data = d; }, make() {}, createDataURL: () => 'data:qr' });
-    vm.runInNewContext(src, { document: { getElementById: () => box, querySelectorAll: () => badges }, navigator: { userAgent, maxTouchPoints }, location: { href }, qrcode });
+    vm.runInNewContext(src, { document: { getElementById: id => id === 'copy-list' ? null : box, querySelectorAll: () => badges }, navigator: { userAgent, maxTouchPoints }, location: { href }, qrcode });
     assert.equal(box.hidden, k !== 'desktop', k);
     assert.equal(data, k === 'desktop' ? href : undefined, k);
     assert.equal(!!img['data-link-qr'], k === 'desktop', k);
@@ -105,7 +105,7 @@ for (const [f, lead] of [['t/index.html', /join this trip and plan it together/]
 }
 test('a broken link keeps its store badges', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'static/ns/share-qr.js'), 'utf8');
-  vm.runInNewContext(src, { document: { getElementById: () => ({ style: { display: 'none' } }) }, navigator: { userAgent: UA.desktop[0], maxTouchPoints: 0 } });
+  vm.runInNewContext(src, { document: { getElementById: id => id === 'copy-list' ? null : { style: { display: 'none' } } }, navigator: { userAgent: UA.desktop[0], maxTouchPoints: 0 } });
 });
 test('iPhone in Facebook, Messenger or Instagram gets the Open in Safari note on /m/ and /t/', () => {
   for (const [f, url] of [['m/index.html', '/m/ABCDEF0123'], ['m/index.html', '/m/bad'], ['t/index.html', '/t/abcdefgh12'], ['pt/t/index.html', '/t/abcdefgh12'], ['es/t/index.html', '/t/abcdefgh12']]) {
