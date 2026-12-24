@@ -1,9 +1,8 @@
 """Print cards (Bac8af0): one A6 page per deck city at /print/<city>.html, and a "Print this card" link in the footer of
 that city's itinerary page. The browser makes the PDF (@page size A6); the QR is an inline SVG made with segno.
 
-QR target: https://nomadswipe.com/go/app/print/<city>?placement=print. /go/app/<placement>/<slug> is the site's counted,
-device-routed link (netlify/edge-functions/go.js): the path carries the placement the counter reads, the query repeats it
-for anyone reading the URL. Deck cities and counts come from data/city-places-2026-12.json.
+QR target: https://nomadswipe.com/go/app/print/<city>?d=<city>. /go/app/<placement>/<slug> is the site's counted,
+device-routed link (netlify/edge-functions/go.js); ?d= opens the app on that city, only for cities in static/ns/dest.js KNOWN. Deck cities and counts come from data/city-places-2026-12.json.
 
 Usage (from the site root): python -X utf8 build/build_print_cards.py     (rerun is safe: cards are rewritten, footer link added once)
 """
@@ -28,7 +27,9 @@ def slug_of(city):
 
 
 def qr_url(slug):
-    return f"https://nomadswipe.com/go/app/print/{slug}?placement=print"
+    dest = open(os.path.join(ROOT, "static", "ns", "dest.js"), encoding="utf-8").read()
+    known = " ".join(re.findall(r'"([^"]*)"', re.search(r"var KNOWN = \((.*?)\)\.split", dest, re.S).group(1))).split()
+    return f"https://nomadswipe.com/go/app/print/{slug}" + (f"?d={slug}" if slug in known else "")
 
 
 def qr_svg(url):
@@ -82,7 +83,7 @@ body{{margin:0;background:#F5F3EF;color:#20201E;font:16px/1.4 Inter,system-ui,-a
 <main class="card" data-qr-url="{url}">
 <div class="brand">NomadSwipe</div>
 <h1>{city}</h1>
-<p class="lead">{places} {city} places to swipe through, with photos, opening hours and one map.</p>
+<p class="lead">{places}{city} places to swipe through, then see on one map.</p>
 <div class="qr">{svg}</div>
 <p class="scan">Scan to get the free app</p>
 <p class="sub">nomadswipe.com &middot; Android and iPhone</p>
@@ -99,7 +100,7 @@ def main():
     for c in deck["cities"]:
         slug = slug_of(c["city"])
         url = qr_url(slug)
-        page = PAGE.format(city=html.escape(c["city"]), places=c["places"], url=html.escape(url), svg=qr_svg(url))
+        page = PAGE.format(city=html.escape(c["city"]), places=f"{c['places']} " if c["places"] >= 50 else "", url=html.escape(url), svg=qr_svg(url))
         with open(os.path.join(ROOT, "print", slug + ".html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(page)
         stems = [os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, "alternatives", f"{slug}-*itinerary.html"))] + ALIAS.get(slug, [])

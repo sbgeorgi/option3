@@ -92,7 +92,7 @@
     if (remaining > 14) return "";
     return '<div class="next"><p><strong>Where to go next:</strong> these countries are outside the Schengen area, so days there do not use your 90 days: ' +
       NEXT.join(", ") + '. Each sets its own visa-free stay by passport, so check its official entry rule before you go.</p>' +
-      '<p><a href="/go/play/next/schengen-calculator" rel="nofollow">Plan the next stop in NomadSwipe</a></p></div>';
+      '<p><a href="/go/play/next/schengen-calculator" target="_blank" rel="nofollow noopener">Plan the next stop in NomadSwipe</a></p></div>';
   }
 
   var api = { toNum: toNum, toIso: toIso, stayDays: stayDays, countWindow: countWindow, firstViolation: firstViolation, check: check, aiSentence: aiSentence, aiRow: aiRow, drawCard: drawCard, nextStops: nextStops, NEXT: NEXT };
@@ -112,7 +112,7 @@
         zero: "0 days left: plan your next trip for when days free up",
         cta: "Get NomadSwipe on Google Play", href: "/go/play/schengen/calculator"
       }, window.SCHENGEN_I18N || {});
-      var shared = /[?&]left=(\d{1,2})(&|$)/.exec(location.search), box = document.getElementById("shared");
+      var shared = /[?&]left=(0|[1-9]\d?)(&|$)/.exec(location.search), box = document.getElementById("shared");
       if (shared && +shared[1] <= LIMIT && box) { box.textContent = "A shared result: " + shared[1] + " of 90 days left. Add your own trips below to check yours."; box.hidden = false; }
       var list = document.getElementById("trips"), out = document.getElementById("result"), asOf = document.getElementById("asof");
       var pad = function (n) { return (n < 10 ? "0" : "") + n; }, now = new Date();
@@ -144,8 +144,8 @@
             var a = document.createElement("a");
             a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
             setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-            if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
-            btn.textContent = "Image saved, link copied";
+            btn.textContent = "Image saved";
+            if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { btn.textContent = "Image saved, link copied"; }, function () {});
           }, "image/png");
         });
       }
@@ -166,7 +166,7 @@
           var plan = r.violation ? T.over(r.violation) : '<p class="ok">' + T.ok + '</p>';
           // Play ask only when the plan is valid; counted /go/ link (site convention), cta.js fires play_click from the path.
           var ask = r.violation ? "" : '<p class="play">' + (r.remaining > 0 ? T.left(r.remaining) : T.zero) +
-            ' <a class="btn" href="' + T.href + '">' + T.cta + '</a></p>';
+            ' <a class="btn" href="' + T.href + '"' + (window.self !== window.top ? ' target="_blank" rel="noopener"' : "") + '>' + T.cta + '</a></p>';
           out.innerHTML = T.used(asOf.value, r.used) + free + plan + ask + (window.SCHENGEN_I18N ? "" : nextStops(r.remaining)) +
             aiRow(aiSentence(r, asOf.value, location.origin + location.pathname)) +
             (box ? '<p><button type="button" class="btn sec" id="share-card">Share this result</button></p>' : "");

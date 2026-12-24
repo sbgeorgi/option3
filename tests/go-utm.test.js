@@ -74,3 +74,8 @@ test("a city page keeps its city when the link brings its own utm_content", asyn
   const ref = new URL(r.headers.get("location")).searchParams.get("referrer");
   assert.equal(ref, "utm_source=nomadswipe.com&utm_medium=top&utm_campaign=rome-2-day-itinerary&utm_content=btn&nsdest=rome");
 });
+
+test("every localised get page builds the phone link with the same code as the English one", () => {
+  const fs = require("node:fs"), block = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8").replace(/\r\n/g, "\n").split("/* nsPhone:start */")[1].split("/* nsPhone:end */")[0];
+  for (const l of ["es", "de", "fr", "it", "pt"]) assert.equal(block(l + "/get.html"), block("get.html"), l);
+});

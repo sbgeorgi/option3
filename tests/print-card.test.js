@@ -7,6 +7,7 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 const slug = (c) => c.normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const known = read("static/ns/dest.js").match(/var KNOWN = \(([\s\S]*?)\)\.split/)[1].match(/[a-z][a-z-]+/g);
 const cities = JSON.parse(read("data/city-places-2026-12.json")).cities.map((c) => c.city);
 
 test("every deck city has an A6 card whose QR is the counted print link", () => {
@@ -14,7 +15,9 @@ test("every deck city has an A6 card whose QR is the counted print link", () => 
   for (const c of cities) {
     const s = slug(c), html = read(`print/${s}.html`);
     assert.match(html, /@page\{size:A6;margin:0\}/, s);
-    assert.ok(html.includes(`data-qr-url="https://nomadswipe.com/go/app/print/${s}?placement=print"`), s);
+    const url = `https://nomadswipe.com/go/app/print/${s}` + (known.includes(s) ? `?d=${s}` : "");
+    assert.ok(html.includes(`data-qr-url="${url}"`), s);
+    assert.doesNotMatch(html, /opening hours|with photos/, s); // not true for every place in the decks
     assert.match(html, /<svg [^>]*aria-label="QR code[^"]*go\/app\/print\/[^>]*><path /, s);
     assert.match(html, /<meta name="robots" content="noindex,follow">/, s);
   }
