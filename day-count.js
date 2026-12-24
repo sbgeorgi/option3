@@ -36,21 +36,32 @@
       '<button type="button" class="btn sec dc-x" aria-label="Remove this stay">Remove</button>';
     li.querySelector('.dc-a').value = a || '';
     li.querySelector('.dc-b').value = b || '';
-    li.querySelector('.dc-x').onclick = function () { if (rows.children.length > 1) li.remove(); };
+    li.querySelector('.dc-x').onclick = function () { if (rows.children.length > 1) { li.remove(); own = true; keep(); } };
     rows.appendChild(li);
   }
   $('dc-add').onclick = function () { addRow(); };
 
-  // The stays never stay in the address (analytics reads it) and are stored nowhere: a link's ?s= arrives in history.state (day-count.html), which a reload keeps.
+  // The stays never stay in the address (analytics reads it): a link's ?s= arrives in history.state (day-count.html), which a reload keeps.
+  // They are also saved in this browser's localStorage, and nowhere else. A link wins over the saved ones and replaces them only once the visitor edits.
+  var KEEP = 'ns_day_count', kept = $('dc-kept');
+  function pairs(s) {
+    return String(s || '').split(',').map(function (p) { return p.split('_'); }).filter(function (p) { return dn(p[0]) !== null && dn(p[1]) !== null; });
+  }
+  function load() { // null without storage (private window), with nothing saved, or with data that does not parse
+    try { var k = JSON.parse(localStorage.getItem(KEEP)); return k && typeof k.s === 'string' && pairs(k.s).length ? k : null; } catch (e) { return null; }
+  }
   var q = new URLSearchParams(location.search), c = (q.get('c') || '').trim().slice(0, 60), y = q.get('y') || '';
-  var init = ((history.state || {}).s || q.get('s') || '').split(',').map(function (p) { return p.split('_'); })
-    .filter(function (p) { return dn(p[0]) !== null && dn(p[1]) !== null; });
+  var link = (history.state || {}).s || q.get('s') || '', saved = load(), from = (!link && saved) || {};
+  var own = !!saved && (!link || link === saved.s); // the stays on screen are the saved ones
+  c = c || String(from.c || '').slice(0, 60);
+  y = y || String(from.y || '');
+  var init = pairs(link || from.s);
   // An address left by a count, without its dates: ask for them, never show the example under it.
   var missing = !init.length && (q.has('c') || q.has('w'));
   if (missing) init = [[]];
   else if (!init.length) init = [[iso(dn(thisYear + '-01-06')), iso(dn(thisYear + '-03-28'))], [iso(dn(thisYear + '-06-01')), iso(dn(thisYear + '-07-15'))]];
-  init.slice(0, 30).forEach(function (p) { addRow(p[0], p[1]); });
-  modeSel.value = q.get('w') === 'rolling' ? 'rolling' : 'year';
+  init.slice(0, own ? 500 : 30).forEach(function (p) { addRow(p[0], p[1]); });
+  modeSel.value = (q.get('w') || from.w) === 'rolling' ? 'rolling' : 'year';
   yearSel.value = /^\d{4}$/.test(y) && +y >= thisYear - 2 && +y <= thisYear + 1 ? y : String(thisYear);
   countryIn.value = c;
 
@@ -86,6 +97,31 @@
     html += '<p><a class="btn" href="/go/app/result/day-count" rel="nofollow">Plan your next stop on NomadSwipe (Android or iPhone)</a></p>';
     out.innerHTML = html;
   }
+  function keep() {
+    if (!own) return; // the example or a shared link: nothing to save until a date changes
+    var s = Array.prototype.map.call(rows.children, function (li) { return [li.querySelector('.dc-a').value, li.querySelector('.dc-b').value]; })
+      .filter(function (p) { return dn(p[0]) !== null && dn(p[1]) !== null; }).map(function (p) { return p.join('_'); }).join(',');
+    if (!s) return; // half-typed dates never wipe what is saved
+    history.replaceState({ s: s }, '', location.href); // a reload shows these, not the ones counted last
+    try {
+      localStorage.setItem(KEEP, JSON.stringify({ s: s, w: modeSel.value, y: yearSel.value, c: countryIn.value.trim().slice(0, 60) }));
+      kept.hidden = false;
+    } catch (e) { /* storage blocked or full */ }
+  }
+  kept.hidden = !saved;
+  form.addEventListener('change', function (e) { if (e.target.type === 'date') own = true; keep(); });
+  $('dc-clear').onclick = function () {
+    try { localStorage.removeItem(KEEP); } catch (e) { return; }
+    kept.hidden = true;
+    if (!own) return; // a shared link's stays stay on screen
+    own = false;
+    rows.innerHTML = '';
+    addRow();
+    countryIn.value = '';
+    history.replaceState({ s: '' }, '', location.pathname);
+    if (window.NSResultQR) window.NSResultQR(null, true);
+    out.innerHTML = '<p class="meta">Saved stays cleared. Add your arrival and departure dates, then count.</p>';
+  };
   form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
   modeSel.onchange = run;
   if (missing) out.innerHTML = '<p class="meta">The dates are not in this address. Add your arrival and departure dates, then count.</p>';

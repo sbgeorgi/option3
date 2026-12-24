@@ -101,7 +101,7 @@
 <main id="main" class="wrap">
   <div class="ns-mast"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">NomadSwipe</a> &rsaquo; 183-day counter</nav>
   <h1>183-Day Rule Calculator: Tax Residency Day Counter</h1></div>
-  <p class="meta">Updated 8 December 2026. Runs in your browser. Nothing you enter leaves this page.</p>
+  <p class="meta">Updated 8 December 2026. Runs in your browser. Your stays are not sent to us; they are saved on this device only.</p>
   <p class="lead">The 183-day rule says that spending more than half a year in one country can make you tax resident there. This counter adds up the days from your stays in one country, counts each day once, and shows how many of 183 you have used in a calendar year or in the last 365 days, how many are left, and the date you would reach 183 if you stayed on from today.</p>
 <!-- ns-cta:start -->
 <p class="meta"><a href="/go/app/inline/day-count" rel="nofollow">Get the NomadSwipe app for iPhone or Android</a></p>
@@ -118,6 +118,7 @@
       </div>
       <ol id="dc-rows" class="pk-list"></ol>
       <p><button type="button" class="btn sec" id="dc-add">Add a stay</button> <button type="submit" class="btn sec">Count my days</button></p>
+      <p class="meta pk-act" id="dc-kept" hidden>Your stays are saved on this device only. <button type="button" class="btn sec" id="dc-clear">Clear saved stays</button></p>
     </form>
     <div id="result" aria-live="polite"></div>
     <p class="meta" style="overflow-wrap:anywhere">Link straight to a result: <a href="day-count.html?s=2026-01-10_2026-03-20,2026-09-01_2026-10-15&amp;w=year&amp;y=2026&amp;c=Portugal">day-count.html?s=2026-01-10_2026-03-20,2026-09-01_2026-10-15&amp;w=year&amp;y=2026&amp;c=Portugal</a> &middot; s: your stays, each as arrived_left, separated by commas; w: year or rolling (the last 365 days); y: the calendar year; c: the country.</p>
@@ -143,7 +144,7 @@
   <h2>How the days are counted</h2>
   <p>Every date between your arrival and the day you left counts, both ends included, and a day covered by two stays counts once. Calendar-year mode counts 1 January to 31 December of the year you pick. Rolling mode counts the 365 days that end today, which is how some countries and many visa rules look at it.</p>
   <p>183 is a common line, not a universal one. Spain, Portugal, Thailand and many others use 183 days in a calendar or tax year. The UK uses a tax year that starts on 6 April and adds tests on homes and work. Some countries count only nights, or skip days in transit. Use this counter to keep track, and check the rules for your country with its tax office or an adviser.</p>
-  <p>Your stays are never sent to us or saved. To come back to a count and add to it, press Share this count and keep the link: it holds your dates. For short stays in Europe, the <a href="schengen-calculator.html">Schengen 90/180-day calculator</a> counts the other limit that applies to most visitors.</p>
+  <p>Your stays are never sent to us. This browser saves them on your device, so they are here when you come back; Clear saved stays, under the form, removes them. To open a count on another device, press Share this count and keep the link: it holds your dates. For short stays in Europe, the <a href="schengen-calculator.html">Schengen 90/180-day calculator</a> counts the other limit that applies to most visitors.</p>
 
   <div class="cta">
     <p><strong>Know where you can stay, then plan what to see.</strong> NomadSwipe is a trip planner for Android and iPhone. You swipe through real places in a city, save the ones you like, and see your whole trip on one map.</p>
