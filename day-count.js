@@ -41,35 +41,18 @@
   }
   $('dc-add').onclick = function () { addRow(); };
 
-  // The stays never stay in the address (analytics reads it): a link's ?s= arrives in history.state (day-count.html), counted stays are kept in this browser,
-  // one entry per country (latest last) with its mode and year.
-  function same(a, b) { return a.toLowerCase() === b.toLowerCase(); }
-  function stored() { try { var a = JSON.parse(localStorage.getItem('ns_stays')); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-  var q = new URLSearchParams(location.search), st = history.state || {}, linked = (!st.own && st.s) || q.get('s');
-  var c = (q.get('c') || '').trim().slice(0, 60), counted = q.has('c') || q.has('w'), list = stored();
-  // A counted address names its country (no country included): another country's stays never show under it.
-  var mine = linked ? null : counted ? list.filter(function (e) { return same(e.c, c); })[0] : list[list.length - 1];
-  var was = mine || {}, w = q.get('w') || was.w, y = q.get('y') || was.y;
-  // Someone else's link never replaces stays this browser already holds unless the visitor asks.
-  var keep = !!linked && list.length > 0 && !list.some(function (e) { return same(e.c, c) && e.s === linked; });
-  var init = (linked || st.s || was.s || '').split(',').map(function (p) { return p.split('_'); })
+  // The stays never stay in the address (analytics reads it) and are stored nowhere: a link's ?s= arrives in history.state (day-count.html), which a reload keeps.
+  var q = new URLSearchParams(location.search), c = (q.get('c') || '').trim().slice(0, 60), y = q.get('y') || '';
+  var init = ((history.state || {}).s || q.get('s') || '').split(',').map(function (p) { return p.split('_'); })
     .filter(function (p) { return dn(p[0]) !== null && dn(p[1]) !== null; });
-  var missing = !init.length && counted && !linked;
+  // An address left by a count, without its dates: ask for them, never show the example under it.
+  var missing = !init.length && (q.has('c') || q.has('w'));
   if (missing) init = [[]];
   else if (!init.length) init = [[iso(dn(thisYear + '-01-06')), iso(dn(thisYear + '-03-28'))], [iso(dn(thisYear + '-06-01')), iso(dn(thisYear + '-07-15'))]];
   init.slice(0, 30).forEach(function (p) { addRow(p[0], p[1]); });
-  modeSel.value = w === 'rolling' ? 'rolling' : 'year';
-  yearSel.value = /^\d{4}$/.test(y || '') && +y >= thisYear - 2 && +y <= thisYear + 1 ? y : String(thisYear);
-  countryIn.value = c || was.c || '';
-
-  function save() {
-    var s = history.state && history.state.s, place = countryIn.value.trim().slice(0, 60), year = +yearSel.value;
-    if (!s) return;
-    var next = stored().filter(function (e) { return !same(e.c, place); });
-    // The current year is saved as '', so next January's visit counts the new year.
-    next.push({ c: place, s: s, w: modeSel.value, y: year === thisYear ? '' : String(year) });
-    try { localStorage.setItem('ns_stays', JSON.stringify(next)); } catch (e) {}
-  }
+  modeSel.value = q.get('w') === 'rolling' ? 'rolling' : 'year';
+  yearSel.value = /^\d{4}$/.test(y) && +y >= thisYear - 2 && +y <= thisYear + 1 ? y : String(thisYear);
+  countryIn.value = c;
 
   function run() {
     var stays = [], bad = 0;
@@ -83,7 +66,7 @@
     yearSel.disabled = mode === 'rolling';
     var s = stays.map(function (r) { return iso(r[0]) + '_' + iso(r[1]); }).join(',');
     var rest = 'w=' + mode + '&y=' + year + (countryIn.value.trim() ? '&c=' + encodeURIComponent(countryIn.value.trim().slice(0, 60)) : '');
-    history.replaceState({ s: s, own: !linked }, '', '?' + rest);
+    history.replaceState({ s: s }, '', '?' + rest);
     var link = location.origin + location.pathname + '?s=' + s + '&' + rest;
     if (window.NSResultQR) window.NSResultQR(stays.length ? link : null, true);
     var set = present(stays), w = win(mode, year, today), n = count(set, w[0], w[1]), left = LIMIT - n;
@@ -100,19 +83,12 @@
     }
     html += '<p class="meta">Counts every day you were in the country, arrival and departure days included. Not tax advice: countries count days differently, some use a tax year that is not the calendar year, and most also look at your home, family and income.</p>';
     html += '<p class="pk-act"><button type="button" class="btn sec" id="dc-share" data-share data-page-type="tool" data-share-url="' + esc(link) + '" data-share-line="' + esc(n + ' of ' + LIMIT + ' days in ' + place + ' in ' + (mode === 'rolling' ? 'the last 365 days' : year)) + '.">Share this count</button></p>';
-    if (keep) html += '<p class="meta">These stays came from a link. Your saved stays are unchanged. <button type="button" class="btn sec" id="dc-keep">Save these as my stays</button></p>';
     html += '<p><a class="btn" href="/go/app/result/day-count" rel="nofollow">Plan your next stop on NomadSwipe (Android or iPhone)</a></p>';
     out.innerHTML = html;
-    if (keep) $('dc-keep').onclick = function () { keep = false; linked = null; save(); this.textContent = 'Saved'; this.disabled = true; };
   }
-  form.addEventListener('submit', function (e) { e.preventDefault(); run(); if (!keep) save(); });
-  // Switching the mode recounts at once, so it is remembered at once, for stays already saved.
-  modeSel.onchange = function () {
-    run();
-    var place = countryIn.value.trim().slice(0, 60);
-    if (stored().some(function (e) { return same(e.c, place) && e.s === history.state.s; })) save();
-  };
-  if (missing) out.innerHTML = '<p class="meta">No stays' + (c ? ' in ' + esc(c) : '') + ' are saved in this browser. Add your arrival and departure dates, then count.</p>';
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  modeSel.onchange = run;
+  if (missing) out.innerHTML = '<p class="meta">The dates are not in this address. Add your arrival and departure dates, then count.</p>';
   else run();
 
   // Self-check (silent unless wrong): overlapping stays count once; both ends count; calendar window clips at year end.
