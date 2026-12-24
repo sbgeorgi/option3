@@ -54,13 +54,9 @@ function arrive(url) {
   return { location, state: history.state };
 }
 
-test("day-count keeps the stays out of the address and still shares, emails and restores them", () => {
-  const { location, state } = arrive(`${O}/day-count.html?s=${STAYS}&w=rolling&y=2026&utm_source=share_sheet`);
-  assert.equal(location.href, `${O}/day-count.html?w=rolling&y=2026&utm_source=share_sheet`);
-
-  const store = {}, qr = [];
-  // tool-dom has no rows to query, so the stay rows the script creates are given their two date fields.
-  const run = (url, st) => {
+// Runs day-count.js on a page at `url`, with `store` as this browser's localStorage.
+function counter(store, qr = []) {
+  return (url, st = null) => {
     const p = dom({
       url, files: [],
       globals: { NSResultQR: (u, dated) => qr.push([u, dated]), localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } } },
@@ -78,6 +74,13 @@ test("day-count keeps the stays out of the address and still shares, emails and 
     vm.runInContext(read("day-count.js"), p.ctx);
     return p;
   };
+}
+
+test("day-count keeps the stays out of the address and still shares, emails and restores them", () => {
+  const { location, state } = arrive(`${O}/day-count.html?s=${STAYS}&w=rolling&y=2026&utm_source=share_sheet`);
+  assert.equal(location.href, `${O}/day-count.html?w=rolling&y=2026&utm_source=share_sheet`);
+
+  const store = {}, qr = [], run = counter(store, qr);
 
   const p = run(location.href, state);
   assert.doesNotMatch(p.loc.href, /2026-0|[?&]s=/);
@@ -91,6 +94,60 @@ test("day-count keeps the stays out of the address and still shares, emails and 
   p.el("dc-form").fire("submit");
   const back = run(`${O}/day-count.html`, null);
   assert.equal(back.ctx.history.state.s, STAYS, "a later visit gets the counted stays back");
+});
+
+const OWN = "2025-01-01_2025-01-10";
+const rowsOf = (p) => p.el("dc-rows").children.map((li) => li.subs[".dc-a"].value + "_" + li.subs[".dc-b"].value);
+// Types one stay and the form's settings, then presses "Count my days".
+function countStay(p, country, stay, { year, mode } = {}) {
+  const [a, b] = stay.split("_"), li = p.el("dc-rows").children[0];
+  p.el("dc-rows").children = [li];
+  li.subs[".dc-a"].value = a;
+  li.subs[".dc-b"].value = b;
+  p.el("dc-country").value = country;
+  if (year) p.el("dc-year").value = String(year);
+  if (mode) p.el("dc-mode").value = mode;
+  p.el("dc-form").fire("submit");
+}
+
+test("day-count never shows one country's stays, or example ones, under another country's address", () => {
+  const run = counter({});
+  countStay(run(`${O}/day-count.html`), "Spain", OWN, { year: 2025 });
+  for (const visit of [run, counter({})]) {
+    const p = visit(`${O}/day-count.html?w=year&y=2025&c=Portugal`);
+    assert.match(p.el("result").innerHTML, /No stays in Portugal are saved/);
+    assert.doesNotMatch(p.el("result").innerHTML, /of 183/);
+    assert.deepEqual(rowsOf(p), ["_"]);
+  }
+  assert.match(run(`${O}/day-count.html?w=year&y=2025`).el("result").innerHTML, /No stays are saved/, "no country is not Spain either");
+  countStay(run(`${O}/day-count.html?w=year&y=2025&c=Portugal`), "Portugal", "2025-02-01_2025-02-05");
+  assert.match(run(`${O}/day-count.html?w=year&y=2025&c=spain`).el("result").innerHTML, /<strong>10<\/strong> of 183 days in spain/);
+  assert.match(run(`${O}/day-count.html?w=year&y=2025&c=Portugal`).el("result").innerHTML, /<strong>5<\/strong> of 183 days in Portugal/);
+});
+
+test("day-count brings back the country, year and mode with the stays", () => {
+  const run = counter({}), last = new Date().getUTCFullYear() - 1;
+  countStay(run(`${O}/day-count.html`), "Spain", OWN, { year: last });
+  let p = run(`${O}/day-count.html`);
+  assert.deepEqual([p.el("dc-country").value, p.el("dc-year").value, p.el("dc-mode").value], ["Spain", String(last), "year"]);
+  countStay(p, "Spain", OWN, { year: last + 1, mode: "rolling" });
+  p = run(`${O}/day-count.html`);
+  assert.deepEqual([p.el("dc-year").value, p.el("dc-mode").value], [String(last + 1), "rolling"]);
+});
+
+test("counting a shared link does not replace the visitor's saved stays unless asked", () => {
+  const store = {}, run = counter(store);
+  countStay(run(`${O}/day-count.html`), "", OWN);
+  const before = store.ns_stays;
+  const p = run(`${O}/day-count.html?w=year&y=2026`, { s: STAYS });
+  p.el("dc-form").fire("submit");
+  assert.equal(store.ns_stays, before);
+  const reload = run(p.loc.href, p.ctx.history.state);
+  reload.el("dc-form").fire("submit");
+  assert.equal(store.ns_stays, before, "nor after a reload");
+  assert.match(reload.el("result").innerHTML, /id="dc-keep"/);
+  reload.el("dc-keep").onclick.call(reload.el("dc-keep"));
+  assert.equal(run(`${O}/day-count.html`).ctx.history.state.s, STAYS);
 });
 
 test("analytics gets day-count's address without its query, whatever the address says at load", () => {
