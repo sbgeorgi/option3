@@ -10,7 +10,7 @@ const INSTRUCTIONS = "Read-only search of NomadSwipe city place cards, plus map_
 // Skills over MCP (extension io.modelcontextprotocol/skills): one skill, a single SKILL.md, digest computed on first use.
 const SKILL_NAME = "nomadswipe-trip-planning", SKILL_URI = `skill://${SKILL_NAME}/SKILL.md`;
 const SKILL_DESC = "Plan a city trip with NomadSwipe place cards: when to call search_city_places and get_place, how to link city decks, and where to get the app.";
-const DECKS = ["athens", "barcelona", "bologna", "buenos-aires", "cape-town", "chicago", "florianopolis", "lisbon", "mexico-city", "mumbai", "naples", "new-york-city", "osaka", "rio-de-janeiro", "rome", "san-francisco", "sydney", "tokyo", "turin"];
+const DECKS = ["athens", "barcelona", "bologna", "budapest", "buenos-aires", "cape-town", "chicago", "florianopolis", "lisbon", "mexico-city", "mumbai", "naples", "new-york-city", "osaka", "rio-de-janeiro", "rome", "san-francisco", "sydney", "tokyo", "turin"];
 const SKILL_MD = `---
 name: ${SKILL_NAME}
 description: ${JSON.stringify(SKILL_DESC)}
