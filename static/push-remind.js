@@ -3,7 +3,7 @@
    Tag: <script defer src="/static/push-remind.js" data-target="#result"></script> (data-target = the result container; optional data-when = selector that must be inside it). */
 (function () {
   // The public key comes from GET <function>/key (workers/push-reminder/README.md). The private key stays in Supabase Vault.
-  var VAPID_PUBLIC_KEY = "REPLACE_WITH_VAPID_PUBLIC_KEY";
+  var VAPID_PUBLIC_KEY = "BO1ImBO9ztIore0uz5g8CuappXoFekMtu6ylWVjqTEXY93kjUbLaE2sZPqiGv-EAQ0vM2Zi1nor8v8Dpys_zFx0";
   var PUSH_ENDPOINT = "https://xthxuinnbudldwklxlyr.supabase.co/functions/v1/push-remind/subscribe";
 
   // Android Chrome proper: Android WebView, Samsung Internet, Edge, Opera, Firefox and UC all carry a Chrome/ token too.

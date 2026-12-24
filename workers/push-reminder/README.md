@@ -13,7 +13,7 @@ It replaces the Cloudflare Worker that was here and `nomadswipe-growth/workers/w
 ## Caller IP
 
 The per-caller cap reads `cf-connecting-ip` (fallback: last `x-forwarded-for` entry) and stores only SHA-256 of the service key plus the address; the cron job nulls it within 7 hours.
-Cloudflare sets `cf-connecting-ip` itself and replaces what a caller sends, as long as every request passes through Cloudflare. No Supabase document found on 2026-12-24 states this for Edge Functions: **confirm on the deployed function** (send 6 sign-ups with a different forged `cf-connecting-ip` and `x-forwarded-for` each; the sixth must answer 429; then one sign-up from a second network must answer 204, else all visitors share one value and one cap). IPv6 callers are capped per /64. The Origin check does not stop scripts, and a caller with many addresses can still fill the global caps.
+Cloudflare sets `cf-connecting-ip` itself and replaces what a caller sends, as long as every request passes through Cloudflare. Checked on the deployed function 2026-12-24: the sixth sign-up from one network answers 429 whatever `x-forwarded-for` says, a second network still gets 204, a forged `cf-connecting-ip` is refused by Cloudflare with 403. IPv6 callers are capped per /64. The Origin check does not stop scripts, and a caller with many addresses can still fill the global caps.
 
 ## Keys and deploy
 

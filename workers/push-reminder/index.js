@@ -165,7 +165,7 @@ export async function sendDue(env, io = fetch, now = Date.now()) {
 }
 
 // Salted with a key only the function has, so the stored value cannot be turned back into an address.
-// cf-connecting-ip is written by the Cloudflare edge in front of the function (README: confirm on the deployed function).
+// cf-connecting-ip is written by the Cloudflare edge in front of the function and a forged one is refused with 403 (checked live 2026-12-24).
 async function ipHash(request, env) {
   let ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",").pop().trim() || "unknown";
   if (ip.includes(":") && !ip.includes(".")) { // one IPv6 line owns a whole /64: cap that, not each address
