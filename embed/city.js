@@ -24,7 +24,8 @@
     var credit = '<p class="credit">Places from <a href="https://nomadswipe.com/?utm_source=' + cleanSrc(src) + '&amp;utm_content=embed-' + esc(slug) +
       '" target="_blank" rel="noopener">NomadSwipe</a>, the travel planner for nomads</p>';
     if (!name) return '<h1>NomadSwipe city card</h1><p>That city is not in the card list yet.</p>' + credit;
-    var items = places.slice(0, 5).map(function (p, i) { return "<li><span>" + (i + 1) + "</span>" + esc(p) + "</li>"; }).join("");
+    var items = places.slice(0, 5).map(function (p, i) { return '<li><span>' + (i + 1) + '</span><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(p + ", " + name) +
+        '" target="_blank" rel="noopener">' + esc(p) + "</a></li>"; }).join("");
     return "<h1>Top 5 places in " + esc(name) + "</h1><ol>" + items + "</ol>" +
       '<a class="get" href="' + esc(playUrl(slug, src)) + '" target="_blank" rel="noopener nofollow">Get the app</a>' + credit;
   }

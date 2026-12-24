@@ -31,3 +31,10 @@ test("embed pages are noindex, framing allowed, docs snippet points at the card"
   assert.match(r("netlify.toml"), /for = "\/embed\/\*"[\s\S]*frame-ancestors \*[\s\S]*X-Robots-Tag = "noindex"/);
   assert.ok(!r("sitemap.xml").includes("/embed/"));
 });
+
+test("each place name links to Google Maps with name and city, URL-encoded", () => {
+  const h = cardHtml("x", "São Paulo", ['A&B "C" #1', "2", "3", "4", "5", "6"]);
+  assert.equal((h.match(/<a href="https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=[^"]+" target="_blank" rel="noopener">/g) || []).length, 5);
+  assert.ok(h.includes("query=A%26B%20%22C%22%20%231%2C%20S%C3%A3o%20Paulo\""));
+  assert.ok(h.includes(">A&amp;B &quot;C&quot; #1</a></li>"));
+});
