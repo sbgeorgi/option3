@@ -103,7 +103,7 @@
     var moved = want && want !== arrive ? '<p class="hint"><strong>That arrival date does not fit this flight, so the plan uses ' + arrive + '.</strong></p>' : '';
     arriveIn.value = arrive;
     query += '&arrive=' + arrive;
-    history.replaceState(null, '', query);
+    history.replaceState(null, '', chose ? query : query.replace(/&to=[^&]*/, '')); // an unpicked default city stays out of the address
     if (p.gap < 60) {
       out.innerHTML = moved + '<p><strong>' + esc(a[0]) + ' and ' + esc(b[0]) + (p.gap ? ' are less than an hour apart' : ' share the same clock') +
         ' on that date.</strong> No sleep shift needed: keep your usual ' + hm(bed) + ' to ' + hm(wake) + '.</p>' + play(b[0]);

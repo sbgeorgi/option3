@@ -63,7 +63,7 @@ function page(file, search) {
     get innerHTML() { return this.html || ""; },
   });
   const ctx = {
-    document: { getElementById: el, querySelectorAll: () => links }, location: { search, href: "" }, history: { replaceState() {} },
+    document: { getElementById: el, querySelectorAll: () => links }, location: { search, href: "" }, history: { replaceState(_, __, u) { ctx.address = u; } },
     navigator: { language: "es-MX" }, localStorage: { getItem: () => JSON.stringify({ at: Date.now(), date: "2026-12-23", rates: { EUR: 1, USD: 1.1, PLN: 4.3, MXN: 19 } }), setItem() {} },
     Option: function (text, value) { this.text = text; this.value = value; }, URLSearchParams, Intl, console,
   };
@@ -71,7 +71,7 @@ function page(file, search) {
   vm.runInNewContext(fs.readFileSync(path.join(root, "static", "ns", "dest.js"), "utf8"), ctx);
   ctx.NSDest = ctx.window.NSDest;
   vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8"), ctx);
-  return { el, link: () => links[0] && links[0].h };
+  return { el, link: () => links[0] && links[0].h, address: () => ctx.address };
 }
 const tick = () => new Promise((r) => setImmediate(r)); // the converters render after their rates promise
 
@@ -99,8 +99,11 @@ test("jet-lag.js: no ?d= on the default route, ?d= for a named or submitted dest
   assert.equal(page("jet-lag.js", "?to=marrakech").link(), base + "?d=marrakesh");
   assert.equal(page("jet-lag.js", "?to=valencia").link(), base);
   const p = page("jet-lag.js", "");
+  assert.doesNotMatch(p.address(), /to=/); // a reload must not turn the default into a pick (B227547)
+  assert.equal(page("jet-lag.js", p.address()).link(), base);
   p.el("jl-form").on.submit({ preventDefault() {} });
   assert.equal(p.link(), base + "?d=lisbon");
+  assert.equal(page("jet-lag.js", p.address()).link(), base + "?d=lisbon");
 });
 
 test("every jet lag, converter and result page city is known or deliberately left out, and the pages load dest.js first", () => {
