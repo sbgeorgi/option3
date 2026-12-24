@@ -68,7 +68,24 @@
     }).join(", ").replace(/, ([^,]*)$/, " or $1") + " what this result means. The prompt holds the result above, not your dates.</p>";
   }
 
-  var api = { toNum: toNum, toIso: toIso, stayDays: stayDays, countWindow: countWindow, firstViolation: firstViolation, check: check, aiSentence: aiSentence, aiRow: aiRow };
+  // Share card: 1200x630 on a canvas, brand colours of the page. Only the count and the 180-day window up to the check date are drawn, never trip dates.
+  function windowStart(asOf) { return toIso(toNum(asOf) - WINDOW + 1); }
+  function drawCard(canvas, left, asOf) {
+    canvas.width = 1200; canvas.height = 630;
+    var c = canvas.getContext("2d"), serif = "Newsreader, Georgia, serif", sans = "Inter, system-ui, sans-serif";
+    c.fillStyle = "#00456B"; c.fillRect(0, 0, 1200, 630);
+    c.fillStyle = "#B82845"; c.fillRect(0, 0, 16, 630);
+    c.textBaseline = "alphabetic"; c.textAlign = "left";
+    c.fillStyle = "#F5F3EF"; c.font = "600 34px " + sans; c.fillText("SCHENGEN 90/180 DAY CALCULATOR", 80, 100);
+    c.font = "700 300px " + serif; c.fillText(String(left), 80, 400);
+    var w = c.measureText(String(left)).width;
+    c.font = "600 56px " + serif; c.fillText(left === 1 ? "day left" : "days left", 80 + w + 36, 400);
+    c.font = "400 34px " + sans; c.fillText("of 90 in the 180 days from " + windowStart(asOf) + " to " + asOf, 80, 470);
+    c.font = "600 40px " + sans; c.fillText("nomadswipe.com/schengen-calculator", 80, 560);
+    return canvas;
+  }
+
+  var api = { toNum: toNum, toIso: toIso, stayDays: stayDays, countWindow: countWindow, firstViolation: firstViolation, check: check, aiSentence: aiSentence, aiRow: aiRow, drawCard: drawCard };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 
   if (typeof document !== "undefined") {
@@ -85,6 +102,8 @@
         zero: "0 days left: plan your next trip for when days free up",
         cta: "Get NomadSwipe on Google Play", href: "/go/play/schengen/calculator"
       }, window.SCHENGEN_I18N || {});
+      var shared = /[?&]left=(\d{1,2})(&|$)/.exec(location.search), box = document.getElementById("shared");
+      if (shared && +shared[1] <= LIMIT && box) { box.textContent = "A shared result: " + shared[1] + " of 90 days left. Add your own trips below to check yours."; box.hidden = false; }
       var list = document.getElementById("trips"), out = document.getElementById("result"), asOf = document.getElementById("asof");
       var pad = function (n) { return (n < 10 ? "0" : "") + n; }, now = new Date();
       asOf.value = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
@@ -99,6 +118,26 @@
         div.querySelector(".out").value = exit || "";
         div.querySelector(".rm").onclick = function () { div.remove(); update(); };
         list.appendChild(div);
+      }
+
+      // Native share sheet with the PNG where the browser can send files, else save the PNG and copy the link.
+      function shareCard(btn, left, date) {
+        var url = location.origin + location.pathname + "?left=" + left, text = "I have " + left + " of 90 Schengen days left.";
+        if (window.NS && NS.ev) NS.ev("share_tap", { share_kind: "schengen_card" });
+        var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("700 100px Newsreader"), document.fonts.load("600 30px Inter")]).catch(function () {}) : Promise.resolve();
+        ready.then(function () {
+          var canvas = drawCard(document.createElement("canvas"), left, date);
+          canvas.toBlob(function (blob) {
+            if (!blob) return;
+            var file = new File([blob], "schengen-days-left.png", { type: "image/png" });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: "Schengen days left", text: text, url: url }).catch(function () {}); return; }
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+            if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
+            btn.textContent = "Image saved, link copied";
+          }, "image/png");
+        });
       }
 
       function update() {
@@ -119,7 +158,10 @@
           var ask = r.violation ? "" : '<p class="play">' + (r.remaining > 0 ? T.left(r.remaining) : T.zero) +
             ' <a class="btn" href="' + T.href + '">' + T.cta + '</a></p>';
           out.innerHTML = T.used(asOf.value, r.used) + free + plan + ask +
-            aiRow(aiSentence(r, asOf.value, location.origin + location.pathname));
+            aiRow(aiSentence(r, asOf.value, location.origin + location.pathname)) +
+            (box ? '<p><button type="button" class="btn sec" id="share-card">Share this result</button></p>' : "");
+          // shortcut: the card is English only, so pages without the #shared line (es, pt, embed) get no button; translate drawCard to widen it.
+          if (box) document.getElementById("share-card").onclick = function () { shareCard(this, r.remaining, asOf.value); };
           document.dispatchEvent(new CustomEvent("schengen:result", { detail: { trips: trips, asOf: asOf.value, result: r } }));
         } catch (e) {
           out.innerHTML = "";
@@ -131,7 +173,7 @@
       list.addEventListener("input", update);
       asOf.addEventListener("input", update);
       var copy = document.getElementById("copy-formula"), code = document.getElementById("count-formula");
-      copy.onclick = function () {
+      if (copy) copy.onclick = function () { // only the English page has the formula block
         var done = function (msg) { copy.textContent = msg; };
         if (!navigator.clipboard) { var r = document.createRange(); r.selectNodeContents(code); window.getSelection().removeAllRanges(); window.getSelection().addRange(r); return done("Select and copy (Ctrl+C)"); }
         navigator.clipboard.writeText(code.textContent).then(function () { done("Copied"); }, function () { done("Copy failed: select the formula"); });
