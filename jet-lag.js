@@ -57,7 +57,7 @@
   }
 
   // One bed and one wake event per plan row, at that row's zone, written as UTC (no VTIMEZONE needed). A row's wake is the morning after its bedtime.
-  function calendar(rows, bed, wake, link, uid, stamp) {
+  function calendar(rows, bed, wake, link, app, uid, stamp) {
     var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NomadSwipe//Jet lag plan//EN', 'CALSCALE:GREGORIAN'];
     var z = function (t) { return new Date(t).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; };
     rows.forEach(function (r, i) {
@@ -65,7 +65,7 @@
       [['bed', 'bedtime', start, r.bed], ['wake', 'wake up', start + (wake - bed + 1440) % 1440, r.wake]].forEach(function (e) {
         var t = utcOf(r.tz, r.date, e[2]);
         lines.push('BEGIN:VEVENT', 'UID:jetlag-' + uid + '-' + i + '-' + e[0] + '@nomadswipe.com', 'DTSTAMP:' + stamp, 'DTSTART:' + z(t), 'DTEND:' + z(t + 900000),
-          'SUMMARY:Jet lag: ' + e[1] + ' ' + hm(e[3]) + ' (' + r.city + ' time)', 'DESCRIPTION:Your jet lag plan: ' + link, 'END:VEVENT');
+          'SUMMARY:Jet lag: ' + e[1] + ' ' + hm(e[3]) + ' (' + r.city + ' time)', 'DESCRIPTION:Your jet lag plan: ' + link + '\\nPlan what to see on NomadSwipe: ' + app, 'END:VEVENT');
       });
     });
     lines.push('END:VCALENDAR');
@@ -141,7 +141,8 @@
     var uid = fromSel.value + '-' + toSel.value + '-' + iso;
     $('jl-ics').onclick = function () {
       var stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
-      window.NSIcs.save(calendar(rows, bed, wake, 'https://nomadswipe.com/jet-lag.html' + query, uid, stamp), 'jet-lag-plan.ics');
+      window.NSIcs.save(calendar(rows, bed, wake, 'https://nomadswipe.com/jet-lag.html' + query,
+        'https://nomadswipe.com/go/app/ics/jet-lag' + (chose ? '?d=' + toSel.value : ''), uid, stamp), 'jet-lag-plan.ics');
       if (window.gtag) window.gtag('event', 'jet_lag_ics_download');
     };
   }

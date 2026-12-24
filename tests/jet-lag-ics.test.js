@@ -32,7 +32,10 @@ test("one bed and one wake event per plan day, in the zone of that day, across a
   assert.deepEqual([...whole.matchAll(/DTSTART:(\S+)/g)].map((m) => m[1]), [
     "20270314T030000Z", "20270314T100000Z", "20270315T010000Z", "20270315T090000Z",
     "20270316T000000Z", "20270316T080000Z", "20270316T230000Z", "20270317T070000Z"]);
-  assert.equal(whole.split("DESCRIPTION:Your jet lag plan: https://nomadswipe.com/jet-lag.html?from=new-york&to=lisbon&bed=23:00&wake=07:00&date=2027-03-16&arrive=2027-03-16\r\n").length, 9);
+  assert.equal(whole.split("DESCRIPTION:Your jet lag plan: https://nomadswipe.com/jet-lag.html?from=new-york&to=lisbon&bed=23:00&wake=07:00&date=2027-03-16&arrive=2027-03-16\\nPlan what to see on NomadSwipe: https://nomadswipe.com/go/app/ics/jet-lag?d=lisbon\r\n").length, 9);
+  const unpicked = run("?from=new-york&date=2027-03-16");
+  unpicked.els["jl-ics"].onclick();
+  assert.ok(unpicked.saved[0].text.replace(/\r\n /g, "").includes("https://nomadswipe.com/go/app/ics/jet-lag\r\n"), "default city: no ?d=");
 });
 
 test("a bedtime after midnight falls on the next calendar day", () => {

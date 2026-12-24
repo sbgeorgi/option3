@@ -87,7 +87,8 @@
         "SUMMARY:" + text(w.days + " days off (" + w.cost + " leave day" + (w.cost > 1 ? "s" : "") + ")"),
         "DESCRIPTION:" + text("Take off: " + w.leave.map(nice).join(", ") +
           (w.holidays.length ? "\nHolidays inside: " + w.holidays.map(function (h) { return h[1] + " (" + nice(h[0]) + ")"; }).join(", ") : "") +
-          "\nYour result: " + link), "END:VEVENT");
+          "\nYour result: " + link +
+          "\nPlan it in NomadSwipe: https://nomadswipe.com/go/app/ics/pto-stretcher"), "END:VEVENT");
     });
     lines.push("END:VCALENDAR");
     return lines.map(fold).join("\r\n") + "\r\n";

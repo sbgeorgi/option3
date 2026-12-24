@@ -80,4 +80,5 @@ test("calendar has one all-day event per break, exclusive end, stable UID, CRLF,
   assert.ok(whole.includes("DTSTART;VALUE=DATE:20271225\r\nDTEND;VALUE=DATE:20280101\r\n"));
   assert.ok(whole.includes("UID:pto-AR-20271225-20271231@nomadswipe.com\r\n"));
   assert.ok(whole.includes("Güemes\\; Day\\, a \\\\ b"));
+  assert.equal(whole.split("\\nYour result: https://nomadswipe.com/pto-stretcher.html?c=AR&days=10\\nPlan it in NomadSwipe: https://nomadswipe.com/go/app/ics/pto-stretcher\r\n").length, wins.length + 1);
 });
