@@ -23,6 +23,7 @@ const RPC = "https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/submit_venue_r
 const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0aHh1aW5uYnVkbGR3a2x4bHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNzEzMDIsImV4cCI6MjA0ODc0NzMwMn0.N0cETuqoMl0GGiEKdwpb-R2zXxU1wLE5BVoa0zocMuU"; // public by design, same key as edge-functions/mcp.js
 const EMAIL = /^[^\s@<>"',;]{1,64}@[^\s@<>"',;]{1,255}$/;
 const SITE = "https://nomadswipe.com";
+const REPLY_TO = "support@nomadswipe.com";
 const str = (v, n = 120) => (typeof v === "string" ? v.replace(/[\r\n\t]+/g, " ").trim().slice(0, n) : "");
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const slug = (s) => s.toLowerCase().normalize("NFKD").replace(/\p{M}+/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
@@ -34,7 +35,10 @@ const COPY = {
     thanks: (p, c) => `Thanks for sending ${p} (${c}) to NomadSwipe.`, thanksNeutral: "Thanks for your request on NomadSwipe.",
     deck: (c) => `The ${c} deck: `,
     qr: "Your own install link, for a QR code on a table card or a menu: ",
-    qrNote: "The link opens NomadSwipe on Google Play. The printable A6 card with this QR is made on request: reply to this email.",
+    qrNote: "The link opens NomadSwipe on Google Play.",
+    card: "Print a free A5 guest card for your place, with a QR code: ",
+    claimThanks: (p, c) => `We received your claim for ${p} (${c}).`, claimNeutral: "We received your claim on NomadSwipe.",
+    confirm: "To confirm it, reply to this email from an address on your website's domain. Nothing changes until then.",
     foot: "This is a one-time reply to your request.",
     subject: (p, c) => `Your ${c} request for ${p} on NomadSwipe`, subjectNeutral: "Thanks for your request on NomadSwipe",
   },
@@ -43,7 +47,10 @@ const COPY = {
     thanks: (p, c) => `Obrigado por enviar ${p} (${c}) ao NomadSwipe.`, thanksNeutral: "Obrigado pelo seu pedido no NomadSwipe.",
     deck: (c) => `O guia de ${c} no NomadSwipe: `,
     qr: "Seu link de instalação próprio, para um QR code em um cartão de mesa ou cardápio: ",
-    qrNote: "O link abre o NomadSwipe no Google Play. O cartão A6 para imprimir com este QR é feito sob pedido: responda a este e-mail.",
+    qrNote: "O link abre o NomadSwipe no Google Play.",
+    card: "Imprima um cartão A5 grátis para os clientes do seu espaço, com QR code (página em inglês): ",
+    claimThanks: (p, c) => `Recebemos sua solicitação sobre ${p} (${c}).`, claimNeutral: "Recebemos sua solicitação no NomadSwipe.",
+    confirm: "Para confirmar, responda a este e-mail a partir de um endereço no domínio do seu site. Nada muda até lá.",
     foot: "Esta é uma resposta única ao seu pedido.",
     subject: (p, c) => `Seu pedido de ${c} para ${p} no NomadSwipe`, subjectNeutral: "Obrigado pelo seu pedido no NomadSwipe",
   },
@@ -52,7 +59,10 @@ const COPY = {
     thanks: (p, c) => `Gracias por enviar ${p} (${c}) a NomadSwipe.`, thanksNeutral: "Gracias por tu solicitud en NomadSwipe.",
     deck: (c) => `La guía de ${c} en NomadSwipe: `,
     qr: "Tu propio enlace de instalación, para un código QR en una tarjeta de mesa o en el menú: ",
-    qrNote: "El enlace abre NomadSwipe en Google Play. La tarjeta A6 para imprimir con este QR se hace por pedido: responde a este correo.",
+    qrNote: "El enlace abre NomadSwipe en Google Play.",
+    card: "Imprime gratis una tarjeta A5 para los clientes de tu lugar, con código QR (página en inglés): ",
+    claimThanks: (p, c) => `Recibimos tu solicitud sobre ${p} (${c}).`, claimNeutral: "Recibimos tu solicitud en NomadSwipe.",
+    confirm: "Para confirmarla, responde a este correo desde una dirección en el dominio de tu sitio web. Nada cambia hasta entonces.",
     foot: "Esta es una respuesta única a tu solicitud.",
     subject: (p, c) => `Tu solicitud de ${c} para ${p} en NomadSwipe`, subjectNeutral: "Gracias por tu solicitud en NomadSwipe",
   },
@@ -70,7 +80,7 @@ function sitePath(referrer) {
 // shortcut: any on-site page other than home and the form/thanks pages counts as a city guide, tighten when the guide URLs are fixed.
 function guideUrl(referrer) {
   const p = sitePath(referrer);
-  return p && !NOT_GUIDES.includes(p) ? SITE + p : "";
+  return p && !NOT_GUIDES.includes(p) && !p.startsWith("/for-") ? SITE + p : "";
 }
 // Reply language: the form's own locale field, else the /pt/ or /es/ page it was sent from, else (no on-site page) the city.
 function localeOf(d, guide) {
@@ -135,26 +145,35 @@ exports.handler = async (event) => {
     const id = named ? slug(`${place} ${city}`) : "";
     const dest = slug(city);  // go.js turns ?d= into nsdest=, so the app opens the venue's city after install
     const qr = id.length >= 3 ? `${SITE}/go/play/venue/${id}${dest ? `?d=${dest}` : ""}` : "";
-    const thanks = named ? t.thanks(place, city) : t.thanksNeutral;
+    // A claim gets the confirm step instead of the add-a-place copy; no guest card for a closed or removed place.
+    const claim = p.form_name === "claim-place";
+    const gone = claim && !!(str(d.permanently_closed) || str(d.message));
+    const card = named && !gone ? `${SITE}/for-hosts.html?${new URLSearchParams({ city, name: place })}` : "";
+    const thanks = claim ? (named ? t.claimThanks(place, city) : t.claimNeutral) : named ? t.thanks(place, city) : t.thanksNeutral;
     // Paste-ready text, only with a QR link: a 3-line guest welcome and a Google Business Profile post (<= 300 chars).
     const welcome = qr ? [`Welcome to ${place}!`, `Planning what to do in ${city}? NomadSwipe helps you find places to go.`, `Install it on Google Play: ${qr} (venue code: ${id})`].join("\n") : "";
     const gbpShort = `Plan your stay in ${city} with NomadSwipe on Google Play: ${qr}`, gbpCore = `${gbpShort} (code ${id})`;
     const gbp = qr ? [`${place}: ${gbpCore}`, gbpCore, gbpShort].find((s) => s.length <= 300) || "" : "";
     const wHead = "Paste this at your check-in desk or in your house manual:", gHead = "Paste this into a Google Business Profile post:";
-    const lines = [t.hi, thanks, link];
-    if (qr) lines.push(`${t.qr}${qr}\n${t.qrNote}`, `${wHead}\n${welcome}`, `${gHead}\n${gbp}`);
+    const extras = qr && !claim;
+    const lines = [t.hi, thanks];
+    if (claim) lines.push(t.confirm);
+    lines.push(link);
+    if (extras) lines.push(`${t.qr}${qr}\n${t.qrNote}`, `${wHead}\n${welcome}`, `${gHead}\n${gbp}`);
+    if (card) lines.push(`${t.card}${card}`);
     lines.push(t.foot, t.sign);
     const linkHtml = guide ? `${esc(t.deck(city || t.city))}<a href="${esc(guide)}">${esc(guide)}</a>` : `NomadSwipe: <a href="${SITE}/">${SITE}/</a>`;
-    const html = `<p>${t.hi}</p><p>${esc(thanks)}</p><p>${linkHtml}</p>`
-      + (qr ? `<p>${t.qr}<a href="${esc(qr)}">${esc(qr)}</a><br>${t.qrNote}</p>` : "")
-      + (qr ? `<p>${wHead}<br>${esc(welcome).replace(/\n/g, "<br>")}</p><p>${gHead}<br>${esc(gbp)}</p>` : "")
+    const html = `<p>${t.hi}</p><p>${esc(thanks)}</p>` + (claim ? `<p>${esc(t.confirm)}</p>` : "") + `<p>${linkHtml}</p>`
+      + (extras ? `<p>${t.qr}<a href="${esc(qr)}">${esc(qr)}</a><br>${t.qrNote}</p>` : "")
+      + (extras ? `<p>${wHead}<br>${esc(welcome).replace(/\n/g, "<br>")}</p><p>${gHead}<br>${esc(gbp)}</p>` : "")
+      + (card ? `<p>${t.card}<a href="${esc(card)}">${esc(card)}</a></p>` : "")
       + `<p>${t.foot}</p><p>${t.sign}</p>`;
 
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       signal: AbortSignal.timeout(8000),
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [to], subject: named ? t.subject(place, city) : t.subjectNeutral, text: lines.join("\n\n"), html }),
+      body: JSON.stringify({ from, to: [to], reply_to: REPLY_TO, subject: named ? t.subject(place, city) : t.subjectNeutral, text: lines.join("\n\n"), html }),
     });
     if (!r.ok) console.log("submission-created: Resend answered", r.status);
   } catch (e) { console.log("submission-created: failed", e && e.message); }

@@ -142,7 +142,7 @@ test("es-419 by referrer path alone, claim-place too", async () => {
   const { calls } = await run(ev("claim-place", { place_name: "Hostal Roma", city: "Ciudad de México", business_email: "a@example.mx", referrer: "https://nomadswipe.com/es/add-place.html" }));
   const { subject, text } = calls[0].body;
   assert.equal(subject, "Tu solicitud de Ciudad de México para Hostal Roma en NomadSwipe");
-  assert.match(text, /^Hola,\n\nGracias por enviar Hostal Roma \(Ciudad de México\) a NomadSwipe\./);
+  assert.match(text, /^Hola,\n\nRecibimos tu solicitud sobre Hostal Roma \(Ciudad de México\)\.\n\nPara confirmarla, responde/);
   assert.match(text, /Esta es una respuesta única a tu solicitud\./);
 });
 
@@ -202,4 +202,38 @@ test("a failed save still returns 200, sends the reply and logs no personal data
 test("honeypot and unknown forms are not saved", async () => {
   for (const event of [ev("add-place", { ...VENUE, "bot-field": "x" }), ev("venue-codes", { email: "v@x.com", "bot-field": "x" }), ev("contact", VENUE), ev("constructor", VENUE)])
     assert.equal((await run(event)).saves.length, 0);
+});
+
+// B76545a, Badab25: confirm step for claims, prefilled guest-card link instead of an email request
+test("venue mail links the prefilled guest card, encoded and escaped, with reply_to", async () => {
+  for (const locale of [undefined, "pt-BR", "es-419"]) {
+    const { calls } = await run(ev("add-place", { ...VENUE, place_name: "A&B <x>?#", city: "São Paulo", locale }));
+    const { text, html, reply_to } = calls[0].body;
+    const card = "https://nomadswipe.com/for-hosts.html?city=S%C3%A3o+Paulo&name=A%26B+%3Cx%3E%3F%23";
+    assert.equal(reply_to, "support@nomadswipe.com");
+    assert.ok(text.includes(card), text);
+    assert.ok(html.includes(`href="${card.replace("&", "&amp;")}"`), html);
+    assert.ok(!/A6|reply to this email|responda a este|responde a este correo/.test(text + html));
+  }
+});
+
+test("claim-place asks to reply from the website domain and drops the add-a-place copy", async () => {
+  const claim = { place_name: "Hostel <X>", city: "Amsterdam", business_email: "b@example.com", referrer: "https://nomadswipe.com/for-hostels.html" };
+  const { text, html, reply_to } = (await run(ev("claim-place", claim))).calls[0].body;
+  assert.equal(reply_to, "support@nomadswipe.com");
+  assert.match(text, /We received your claim for Hostel <X> \(Amsterdam\)\./);
+  assert.match(text, /reply to this email from an address on your website's domain\. Nothing changes until then\./);
+  assert.ok(html.includes("Hostel &lt;X&gt;") && !html.includes("<X>") && html.includes("Nothing changes until then."));
+  assert.match(text, /for-hosts\.html\?city=Amsterdam&name=Hostel\+%3CX%3E/);
+  assert.ok(!/Thanks for sending|Paste this|\/go\/play\/venue|deck: |for-hostels/.test(text + html), text);
+  // closed or removal request: no guest card
+  for (const extra of [{ permanently_closed: "yes" }, { message: "Remove my place" }])
+    assert.ok(!/for-hosts/.test((await run(ev("claim-place", { ...claim, ...extra }))).calls[0].body.text));
+});
+
+test("buyer pages are not linked as city guides", async () => {
+  for (const page of ["for-cafes.html", "for-coworking", "for-hostels.html", "for-tourism-offices"]) {
+    const { text } = (await run(ev("add-place", { ...VENUE, referrer: `https://nomadswipe.com/${page}` }))).calls[0].body;
+    assert.match(text, /NomadSwipe: https:\/\/nomadswipe\.com\/\n/, page);
+  }
 });
