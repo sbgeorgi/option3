@@ -251,3 +251,12 @@ test("in-app browsers of Telegram and WhatsApp count as people, their link previ
   for (const ua of [android + " Telegram-Android/11.3.3 (Google Pixel 8; Android 14; SDK 34; HIGH)", android + " WhatsApp/2.24.20.89"]) assert.equal(isHuman(ua), true, ua);
   for (const ua of ["TelegramBot (like TwitterBot)", "WhatsApp/2.24.20.89 A", "WhatsApp/2.23.18.78 i"]) assert.equal(isHuman(ua), false, ua);
 });
+
+test("iPhone venue and coliving taps open their custom product pages; other places keep the plain link (Ba59957)", async () => {
+  const to = async (path) => (await run(path, { ua: IPHONE })).res.headers.get("location");
+  for (const kind of ["app", "play", "ios"]) {
+    assert.equal(await to(`/go/${kind}/venue/x`), `${APPSTORE}?ppid=96f4a65b-bb83-4544-9caa-97508dc62812&ct=venue-x`);
+    assert.equal(await to(`/go/${kind}/coliving/lisbon`), `${APPSTORE}?ppid=84563925-33d7-4eea-a75f-d3490704c8a3&ct=coliving-lisbon`);
+    for (const place of ["mid", "venues", "constructor"]) assert.equal(await to(`/go/${kind}/${place}/x`), `${APPSTORE}?ct=${place}-x`);
+  }
+});

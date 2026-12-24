@@ -19,7 +19,9 @@ const IN_APP = /; wv\)|FBAN|FBAV|Instagram|GSA\/|Line\//;
 const INTENT = (https) => `intent://details?${https.split("?")[1]}#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(https)};end`;
 const APPSTORE = "https://apps.apple.com/app/id6825559595";
 // App Store Connect campaign token (ct, <=40 chars) = placement-slug. No provider token (pt) exists in the repo or notes yet: add &pt= here when the owner supplies it.
-const AS = (place, slug) => `${APPSTORE}?ct=${`${place || "go"}-${slug || "unknown"}`.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40)}`;
+// Approved App Store custom product pages by placement (ids: nomadswipe-growth/tools/asc_cpp.py list): Venue guests, Nomad communities.
+const PPID = new Map([["venue", "96f4a65b-bb83-4544-9caa-97508dc62812"], ["coliving", "84563925-33d7-4eea-a75f-d3490704c8a3"]]);
+const AS = (place, slug) => `${APPSTORE}?${PPID.has(place) ? `ppid=${PPID.get(place)}&` : ""}ct=${`${place || "go"}-${slug || "unknown"}`.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40)}`;
 const PLACE = /^[a-z0-9]{2,12}$/, SLUG = /^[a-z0-9-]{1,80}$/, DEST = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export default async (request, context) => {
