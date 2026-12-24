@@ -68,15 +68,18 @@
   function file() {
     return new File([JSON.stringify({ app: 'nomadswipe-trip', v: 1, stops: saved() }, null, 1)], NAME, { type: 'application/json' });
   }
+  // The tap that keeps the file also restarts Safari's 7 days, so our count restarts with it and the warning rests.
+  function kept() { set(SEEN, String(Date.now())); tick(); }
   function download() {
     var a = d.createElement('a'), url = URL.createObjectURL(file());
     a.href = url; a.download = NAME;
     d.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    kept();
   }
   function send() {
     // A cancelled share sheet rejects; nothing to do.
-    nav.share({ files: [file()], text: T[lang()][7] + ' ' + PAGE }).catch(function () {});
+    nav.share({ files: [file()], text: T[lang()][7] + ' ' + PAGE }).then(kept, function () {});
   }
   function canSend() {
     try { return !!(nav.share && nav.canShare && nav.canShare({ files: [file()] })); } catch (e) { return false; }

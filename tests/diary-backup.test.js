@@ -13,7 +13,7 @@ const tripOf = (...stops) => JSON.stringify({ stops, save: false });
 const fileOf = (stops) => JSON.stringify({ app: 'nomadswipe-trip', v: 1, stops });
 const old = String(Date.now() - 6 * 864e5);
 
-function page({ store = {}, ua = SAFARI, vendor = 'Apple Computer, Inc.', language = 'en-US', search = '', yes = true } = {}) {
+function page({ store = {}, ua = SAFARI, vendor = 'Apple Computer, Inc.', language = 'en-US', search = '', yes = true, share = async () => {} } = {}) {
   const out = { store: { ...store }, alerts: 0, asks: 0, reloaded: false, downloads: [], shared: [] };
   const el = (name) => ({ name, children: [], style: { setProperty() {} }, classList: { toggle() {} }, on: {}, offsetHeight: 40, textContent: '',
     appendChild(c) { this.children.push(c); c.parent = this; }, insertBefore(c) { this.children.unshift(c); c.parent = this; },
@@ -23,7 +23,7 @@ function page({ store = {}, ua = SAFARI, vendor = 'Apple Computer, Inc.', langua
   const localStorage = { getItem: (k) => (k in out.store ? out.store[k] : null), setItem: (k, v) => { out.store[k] = String(v); }, removeItem: (k) => { delete out.store[k]; } };
   let tick;
   new Function('document', 'navigator', 'location', 'localStorage', 'alert', 'confirm', 'setInterval', 'setTimeout', 'URL', 'File', read('static/ns/diary-backup.js'))(
-    document, { userAgent: ua, vendor, language, share: async (d) => out.shared.push(d), canShare: () => true },
+    document, { userAgent: ua, vendor, language, share: (d) => { out.shared.push(d); return share(); }, canShare: () => true },
     { search, pathname: '/travel-diary', replace: () => { out.reloaded = true; } }, localStorage, () => out.alerts++, () => { out.asks++; return yes; },
     (f) => { tick = f; }, () => {}, { createObjectURL: (f) => f.parts.join(''), revokeObjectURL() {} },
     function (parts) { this.parts = parts; });
@@ -47,8 +47,15 @@ function page({ store = {}, ua = SAFARI, vendor = 'Apple Computer, Inc.', langua
   assert.deepStrictEqual(p.buttons().map((b) => b.textContent), ['Download trip file', 'Share trip file']);
   p.buttons()[0].click();
   assert.deepStrictEqual(JSON.parse(p.downloads[0]), JSON.parse(fileOf([lisbon])));
-  p.buttons()[1].click();
-  assert.strictEqual(p.shared[0].files.length, 1);
+  // The file is kept (downloaded or shared): the warning rests for another FROM_DAY days. A cancelled share keeps it.
+  assert.strictEqual(p.bar(), undefined);
+  for (const [share, gone] of [[async () => {}, true], [async () => { throw new Error('AbortError'); }, false]]) {
+    p = page({ store: { [KEY]: tripOf(lisbon), [SEEN]: old }, share });
+    p.buttons()[1].click();
+    await new Promise(setImmediate);
+    assert.strictEqual(!p.bar(), gone);
+    assert.strictEqual(p.shared[0].files.length, 1);
+  }
   p.store[KEY] = undefined; delete p.store[KEY]; p.tick();
   assert.strictEqual(p.buttons()[0].textContent, 'Open a saved trip file');
   assert.strictEqual(p.store[SEEN], undefined);
