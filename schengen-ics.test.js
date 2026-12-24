@@ -1,5 +1,6 @@
 const assert = require("assert");
 const { nextExit, ahead, ics } = require("./schengen-ics.js");
+const { encodeTrips, decodeTrips } = require("./schengen-calculator.js"); // before the document stub, so the page code stays off
 const trips = [{ entry: "2027-01-01", exit: "2027-02-20" }, { entry: "2027-05-01", exit: "2027-05-10" }];
 const day = (iso) => Math.round(Date.parse(iso + "T00:00:00Z") / 86400000);
 assert.strictEqual(nextExit(trips, "2027-01-15"), day("2027-02-20"));
@@ -26,4 +27,27 @@ const show = (exit, asOf, violation) => { added.length = 0; onResult({ detail: {
 assert.deepStrictEqual(show(inDays(60), inDays(55), null), ["Add exit reminders to my calendar (30, 7 and 1 days before)"]);
 assert.deepStrictEqual(show(inDays(3), inDays(0), null), ["Add exit reminders to my calendar (1 day before)"]);
 assert.deepStrictEqual(show(inDays(60), inDays(0), inDays(50)), []);
+
+// The reminders open the calculator with the stays filled in (Bca7ed3), in the .ics and in Google Calendar, in every language.
+const inDay = day(inDays(0)), iso = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
+const unfolded = (link, words) => ics(inDay + 60, inDays(0), "x", words, link).replace(/\r\n /g, "");
+const base = "https://nomadswipe.com/es/calculadora-schengen.html", link = base + encodeTrips(trips, "");
+const es = { summary: () => "s", alarm: () => "a", check: "Revisa en " + base, plan: "Plan: " };
+assert.ok(unfolded(link, es).includes("DESCRIPTION:Revisa en " + link + "\\nPlan: "));
+assert.ok(ics(inDay + 60, inDays(0), "x", es, link).split("\r\n").every((l) => Buffer.byteLength(l) <= 75));
+assert.deepStrictEqual(decodeTrips(link.slice(base.length)).trips, trips);
+assert.ok(unfolded(link).includes("Check your 90/180 days at " + link + "\\n"));
+assert.ok(unfolded().includes("Check your 90/180 days at https://nomadswipe.com/schengen-calculator.html\\n"));
+let opened; global.window = { open: (u) => { opened = u; } };
+Object.defineProperty(global, "navigator", { value: { userAgent: "Android" }, configurable: true });
+const gcal = (link) => {
+  added.length = 0;
+  onResult({ detail: { trips: [{ entry: inDays(0), exit: iso(inDay + 60) }], result: {}, resultLink: link } });
+  added[1].onclick();
+  return new URL(opened).searchParams.get("details").split("\n")[0];
+};
+assert.strictEqual(gcal(link), "Check your 90/180 days at " + link);
+const long = base + encodeTrips(Array(100).fill(trips[0]), "");
+assert.strictEqual(gcal(long), "Check your 90/180 days at https://nomadswipe.com/schengen-calculator.html");
+assert.ok(opened.length <= 2000);
 console.log("schengen-ics ok");

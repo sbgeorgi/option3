@@ -209,12 +209,12 @@
               '<p class="meta">' + T.linkNote + '</p>' : "");
           // Pages without the #shared line (embed) get no take-away buttons.
           if (box) document.getElementById("share-card").onclick = function () { shareCard(this, r.remaining, asOf.value); };
-          qr(location.origin + location.pathname + encodeTrips(trips, asOf.value === today ? "" : asOf.value));
+          var resultLink = location.origin + location.pathname + encodeTrips(trips, asOf.value === today ? "" : asOf.value);
+          qr(resultLink);
           if (box) {
             document.getElementById("trips-link").onclick = function () {
-              var b = this, url = location.origin + location.pathname + encodeTrips(trips, asOf.value === today ? "" : asOf.value);
-              var fail = function () { window.prompt(T.copyPrompt, url); };
-              if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = T.copied; }, fail); else fail();
+              var b = this, fail = function () { window.prompt(T.copyPrompt, resultLink); };
+              if (navigator.clipboard) navigator.clipboard.writeText(resultLink).then(function () { b.textContent = T.copied; }, fail); else fail();
             };
             document.getElementById("trips-csv").onclick = function () {
               var a = document.createElement("a");
@@ -222,7 +222,7 @@
               setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
             };
           }
-          document.dispatchEvent(new CustomEvent("schengen:result", { detail: { trips: trips, asOf: asOf.value, result: r } }));
+          document.dispatchEvent(new CustomEvent("schengen:result", { detail: { trips: trips, asOf: asOf.value, result: r, resultLink: resultLink } }));
         } catch (e) {
           out.innerHTML = "";
           out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: (T.errs || {})[e.message] || e.message }));

@@ -41,8 +41,11 @@
   // RFC 5545 TEXT values escape backslash, semicolon and comma.
   function esc(s) { return s.replace(/[\\;,]/g, "\\$&"); }
 
+  // The words end in the bare calculator address; resultLink (the same calculator with these stays filled in) takes its place.
+  function withResult(check, resultLink) { return resultLink ? check.replace(/https:\/\/nomadswipe\.com\/\S+/, resultLink) : check; }
+
   // One all-day VEVENT per reminder still ahead, each with a morning alarm.
-  function ics(exitDay, today, stamp, words) {
+  function ics(exitDay, today, stamp, words, resultLink) {
     var W = words || EN;
     var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NomadSwipe//Schengen reminders//EN", "CALSCALE:GREGORIAN"];
     ahead(exitDay, today).forEach(function (before) {
@@ -50,7 +53,7 @@
       lines.push("BEGIN:VEVENT", "UID:schengen-" + ymd(exitDay) + "-" + before + "@nomadswipe.com", "DTSTAMP:" + stamp,
         "DTSTART;VALUE=DATE:" + ymd(at), "DTEND;VALUE=DATE:" + ymd(at + 1),
         "SUMMARY:" + esc(W.summary(before, ymd(exitDay))),
-        "DESCRIPTION:" + esc(W.check) + "\\n" + esc(W.plan) + PLAY,
+        "DESCRIPTION:" + esc(withResult(W.check, resultLink)) + "\\n" + esc(W.plan) + PLAY,
         "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc(W.alarm(before)),
         "TRIGGER;RELATED=START:PT9H", "END:VALARM", "END:VEVENT");
     });
@@ -95,18 +98,21 @@
     var out = document.getElementById("result"), exit = nextExit(e.detail.trips, today), left = exit === null ? [] : ahead(exit, today);
     if (!out || !left.length) return;
     var words = (typeof window !== "undefined" && window.SCHENGEN_I18N && window.SCHENGEN_I18N.ics) || EN;
+    var link = e.detail.resultLink;
     var b = document.createElement("button");
     b.type = "button";
     b.textContent = words.button(left);
     b.onclick = function () {
       var stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-      save(ics(exit, today, stamp, words), "schengen-reminders.ics");
+      save(ics(exit, today, stamp, words, link), "schengen-reminders.ics");
       if (window.gtag) window.gtag("event", "schengen_ics_download");
     };
     out.appendChild(b);
     var before = left.indexOf(7) < 0 ? 1 : 7, at = exit - before;
-    var g = gcalButton((words.gcal || EN.gcal)(before), gcalUrl(words.summary(before, ymd(exit)), ymd(at), ymd(at + 1),
-      words.check + "\n" + words.plan + PLAY), "schengen_gcal_open");
+    var page = function (check) { return gcalUrl(words.summary(before, ymd(exit)), ymd(at), ymd(at + 1), check + "\n" + words.plan + PLAY); };
+    var url = page(withResult(words.check, link));
+    // A long trip log would make an address Google refuses; then the event links the empty calculator.
+    var g = gcalButton((words.gcal || EN.gcal)(before), url.length > 2000 ? page(words.check) : url, "schengen_gcal_open");
     if (g) out.appendChild(g);
   });
 })();
