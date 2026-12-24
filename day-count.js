@@ -106,7 +106,12 @@
     if (keep) $('dc-keep').onclick = function () { keep = false; linked = null; save(); this.textContent = 'Saved'; this.disabled = true; };
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); run(); if (!keep) save(); });
-  modeSel.onchange = run;
+  // Switching the mode recounts at once, so it is remembered at once, for stays already saved.
+  modeSel.onchange = function () {
+    run();
+    var place = countryIn.value.trim().slice(0, 60);
+    if (stored().some(function (e) { return same(e.c, place) && e.s === history.state.s; })) save();
+  };
   if (missing) out.innerHTML = '<p class="meta">No stays' + (c ? ' in ' + esc(c) : '') + ' are saved in this browser. Add your arrival and departure dates, then count.</p>';
   else run();
 

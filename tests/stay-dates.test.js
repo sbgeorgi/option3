@@ -130,7 +130,9 @@ test("day-count brings back the country, year and mode with the stays", () => {
   countStay(run(`${O}/day-count.html`), "Spain", OWN, { year: last });
   let p = run(`${O}/day-count.html`);
   assert.deepEqual([p.el("dc-country").value, p.el("dc-year").value, p.el("dc-mode").value], ["Spain", String(last), "year"]);
-  countStay(p, "Spain", OWN, { year: last + 1, mode: "rolling" });
+  countStay(p, "Spain", OWN, { year: last + 1 });
+  p.el("dc-mode").value = "rolling";
+  p.el("dc-mode").onchange();
   p = run(`${O}/day-count.html`);
   assert.deepEqual([p.el("dc-year").value, p.el("dc-mode").value], [String(last + 1), "rolling"]);
 });
