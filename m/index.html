@@ -105,9 +105,9 @@ html.ios #ios{order:-1}
     headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
     body: JSON.stringify({ p_code: m[1].toLowerCase() })
   }).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
-    if (p && p.expired === true) {
-      $('title').textContent = 'This invite has ended';
-      $('meta').textContent = 'Ask your friend for a new one, or start swiping a city on your own.';
+    if (p && (p.expired === true || p.full === true)) {  // full: 12 people are in (get_match_preview)
+      $('title').textContent = p.full ? 'This invite is full' : 'This invite has ended';
+      $('meta').textContent = p.full ? '12 people are already in this match. Start swiping a city on your own and invite your friends.' : 'Ask your friend for a new one, or start swiping a city on your own.';
       if (!ios) $('lead').textContent = 'Install NomadSwipe to start your own match.';
       $('open').style.display = $('update').style.display = $('desk').style.display = 'none';
       $('play').href = $('play').href.replace(/nsmatch%(25)?3D[0-9a-f]{10}%(25)?26/g, '');  // a dead code would greet the new install with an error

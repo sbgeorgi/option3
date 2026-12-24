@@ -5,11 +5,11 @@ const API = "https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/";
 const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0aHh1aW5uYnVkbGR3a2x4bHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNzEzMDIsImV4cCI6MjA0ODc0NzMwMn0.N0cETuqoMl0GGiEKdwpb-R2zXxU1wLE5BVoa0zocMuU"; // public anon key, same constant as t/index.html
 const TOKEN = /^\/t\/([A-Za-z0-9_-]{8,32})\/?$/;
 const CODE = /^\/m\/([0-9a-fA-F]{10})\/?$/;
-// [a friend, "invited you to swipe", live description, ended title, ended description]
+// [a friend, "invited you to swipe", live description, ended title, ended description, full title, full description]
 const MATCH = {
-  en: ["A friend", "invited you to swipe", "Swipe the same city deck and see the places you both liked.", "This invite has ended", "Ask your friend for a new one, or start swiping a city on your own."],
-  es: ["Un amigo", "te invitó a deslizar en", "Deslicen la misma ciudad y vean los lugares que les gustaron a los dos.", "Esta invitación terminó", "Pide a tu amigo una nueva o empieza a deslizar una ciudad por tu cuenta."],
-  pt: ["Um amigo", "te convidou para deslizar em", "Deslizem a mesma cidade e vejam os lugares que os dois curtiram.", "Este convite terminou", "Peça um novo a quem te enviou ou comece a deslizar uma cidade por conta própria."],
+  en: ["A friend", "invited you to swipe", "Swipe the same city deck and see the places you both liked.", "This invite has ended", "Ask your friend for a new one, or start swiping a city on your own.", "This invite is full", "12 people are already in this match. Start swiping a city on your own and invite your friends."],
+  es: ["Un amigo", "te invitó a deslizar en", "Deslicen la misma ciudad y vean los lugares que les gustaron a los dos.", "Esta invitación terminó", "Pide a tu amigo una nueva o empieza a deslizar una ciudad por tu cuenta.", "Esta invitación está completa", "Ya hay 12 personas en este match. Empieza a deslizar una ciudad por tu cuenta e invita a tus amigos."],
+  pt: ["Um amigo", "te convidou para deslizar em", "Deslizem a mesma cidade e vejam os lugares que os dois curtiram.", "Este convite terminou", "Peça um novo a quem te enviou ou comece a deslizar uma cidade por conta própria.", "Este convite está lotado", "Já há 12 pessoas neste match. Comece a deslizar uma cidade por conta própria e convide seus amigos."],
 };
 const WORDS = { en: ["place", "places", "From"], es: ["lugar", "lugares", "De"], pt: ["lugar", "lugares", "De"] };
 
@@ -43,10 +43,11 @@ async function match(res, code) {
   const ended = p?.expired === true;
   if (!ended && !(p?.expired === false && typeof p.city === "string" && p.city.trim())) return res;
   const html = await res.clone().text();
-  const [friend, invited, desc, over, again] = MATCH[lang(html)] || MATCH.en;
-  const title = esc(ended ? over : clip(`${p.sender_name || friend} ${invited} ${p.city.trim()}`, 90));
+  const full = p.full === true;
+  const [friend, invited, desc, over, again, packed, how] = MATCH[lang(html)] || MATCH.en;
+  const title = esc(ended ? over : full ? packed : clip(`${p.sender_name || friend} ${invited} ${p.city.trim()}`, 90));
   const out = withTitle(html, title)
-    .replace(/(<meta property="og:description" content=")[^"]*(">)/, (_, a, b) => `${a}${esc(ended ? again : desc)}${b}`);
+    .replace(/(<meta property="og:description" content=")[^"]*(">)/, (_, a, b) => `${a}${esc(ended ? again : full ? how : desc)}${b}`);
   return out === html ? res : send(res, out);
 }
 

@@ -128,6 +128,13 @@ test("ended match invite says so in every language", async () => {
   }
 });
 
+test("full match invite says so in every language", async () => {
+  for (const [lang, want] of [["en", "This invite is full"], ["es", "Esta invitación está completa"], ["pt", "Este convite está lotado"]]) {
+    const { html } = await run("/m/abcdef0123", ok({ city: "Lisbon", sender_name: "maya", expired: false, full: true }), lang);
+    assert.ok(html.includes(`og:title" content="${want}">`), lang);
+  }
+});
+
 test("match link with no function yet, an error or a bad code keeps the static preview", async () => {
   for (const [path, f] of [["/m/abcdef0123", async () => ({ ok: false, status: 404 })], ["/m/abcdef0123", async () => { throw new Error("down"); }], ["/m/abcdef0123", ok(null)], ["/m/abc", ok({ expired: true })]]) {
     assert.equal((await run(path, f)).html, PAGE("en", "m"));
