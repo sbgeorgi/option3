@@ -7,12 +7,12 @@
 <meta name="description" content="Add your trips to see Schengen days used, days left and when the next day frees up. Runs in your browser. Planning aid, not legal advice.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://nomadswipe.com/schengen-calculator.html">
+  <meta name="apple-itunes-app" content="app-id=6825559595, app-argument=https://nomadswipe.com/schengen-calculator.html">
 <link rel="alternate" type="application/atom+xml" title="NomadSwipe guides" href="/feed.xml">
 <link rel="alternate" hreflang="x-default" href="https://nomadswipe.com/schengen-calculator.html">
 <link rel="alternate" hreflang="en" href="https://nomadswipe.com/schengen-calculator.html">
 <link rel="alternate" hreflang="pt-BR" href="https://nomadswipe.com/pt/calculadora-schengen.html">
 <link rel="alternate" hreflang="es-419" href="https://nomadswipe.com/es/calculadora-schengen.html">
-  <meta name="apple-itunes-app" content="app-id=6825559595, app-argument=https://nomadswipe.com/schengen-calculator.html">
 <meta name="theme-color" content="#00456B">
 <link rel="icon" type="image/png" sizes="192x192" href="static/icon-192.png">
 <meta property="og:type" content="website">
@@ -107,6 +107,20 @@
   <div class="note" id="ees-etias-status"><p><strong>Status as of 10 December 2026.</strong></p><ul><li>EES (Entry/Exit System): fully operational since 10 April 2026. It records each entry and exit digitally and replaces passport stamps, so an overstay is detected automatically. Source: <a href="https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en">European Commission, Migration and Home Affairs</a>.</li><li>ETIAS (travel authorisation): not in operation, and no applications are collected. The EU has set no start date and says it will announce one several months ahead. Source: <a href="https://travel-europe.europa.eu/etias_en">Travel to Europe (EU)</a>.</li></ul><p>The 90/180 rule is unchanged by either system. Change log: 10 December 2026, added this status block.</p></div>
   <p class="lead">Add your trips and pick a check date. The calculator shows how many stay days you have used in the 180 days up to that date, how many you have left, and when the next day frees up.</p>
 <!-- ns-cta:start -->
+<p class="meta"><a href="/go/app/inline/schengen-calculator" rel="nofollow">Get the NomadSwipe app for iPhone or Android</a></p>
+<!-- ns-cta:end -->
+
+
+  <p class="meta" id="shared" role="status" hidden></p>
+
+  <section class="tool" aria-labelledby="tool-h">
+    <h2 id="tool-h">Your trips</h2>
+    <div id="trips"></div>
+    <p><button type="button" class="btn sec" id="add-trip">Add trip</button></p>
+    <p><label>Check as of <input type="date" id="asof"></label></p>
+    <div id="result" aria-live="polite"></div>
+  </section>
+<!-- ns-cta:start -->
 <aside class="ns-ask" data-ask="early" aria-label="Try NomadSwipe">
     <div class="ns-demo" data-ns-demo>
       <div class="ns-demo__stage">
@@ -124,16 +138,6 @@
 <!-- ns-cta:end -->
 
 
-  <p class="meta" id="shared" role="status" hidden></p>
-
-  <section class="tool" aria-labelledby="tool-h">
-    <h2 id="tool-h">Your trips</h2>
-    <div id="trips"></div>
-    <p><button type="button" class="btn sec" id="add-trip">Add trip</button></p>
-    <p><label>Check as of <input type="date" id="asof"></label></p>
-    <div id="result" aria-live="polite"></div>
-  </section>
-
   <div class="note">
     <p><strong>Planning aid, not legal advice.</strong> This calculator applies the 90-days-in-any-180-days rule as the European Commission describes it. Check the official sources before you travel, and confirm your own situation with the border authority or your embassy. Holders of EU residence permits or long-stay visas are not subject to this rule.</p>
   </div>
@@ -148,7 +152,6 @@
     <p><code id="count-formula">=COUNTIFS(A:A,"&gt;="&amp;(B1-179),A:A,"&lt;="&amp;B1)</code> <button type="button" class="btn sec" id="copy-formula">Copy formula</button></p>
     <p>The result must be 90 or less. Days left: 90 minus the result.</p>
   </details>
-  <h2>Check the official sources</h2>
   
 <!-- ns-cta:start -->
 <aside class="ns-mid" data-ask="mid" aria-label="Get NomadSwipe">
@@ -157,6 +160,7 @@
 </aside>
 <!-- ns-cta:end -->
 <h2>Check the official sources</h2>
+  <h2>Check the official sources</h2>
   <p>Use the <a href="https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-calculator_en">European Commission short-stay calculator</a> to confirm your dates before you travel. This page is a planning aid and can differ from the official tool if your dates or visa type are unusual.</p>
 
   <div class="cta">

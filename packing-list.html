@@ -7,10 +7,10 @@
 <meta name="description" content="Free packing list for your trip: pick a city, month and number of nights. Weather items come from three years of real daily weather. Printable and shareable.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://nomadswipe.com/packing-list.html">
+  <meta name="apple-itunes-app" content="app-id=6825559595, app-argument=https://nomadswipe.com/packing-list.html">
 <link rel="alternate" hreflang="x-default" href="https://nomadswipe.com/packing-list.html">
 <link rel="alternate" hreflang="en" href="https://nomadswipe.com/packing-list.html">
 <link rel="alternate" hreflang="pt-BR" href="https://nomadswipe.com/pt/lista-de-mala.html">
-  <meta name="apple-itunes-app" content="app-id=6825559595, app-argument=https://nomadswipe.com/packing-list.html">
 <meta name="theme-color" content="#00456B">
 <link rel="icon" type="image/png" sizes="192x192" href="static/icon-192.png">
 <meta property="og:type" content="website">
@@ -105,6 +105,23 @@
   <p class="meta">Updated 8 December 2026. Runs in your browser. Weather data from Open-Meteo.</p>
   <p class="lead">Make a packing list for your trip: pick a city, the month you travel and how many nights you stay. You get a checklist sized to your trip, with weather items based on the real highs, lows and rainy days in that city and month over the last three years.</p>
 <!-- ns-cta:start -->
+<p class="meta"><a href="/go/app/inline/packing-list" rel="nofollow">Get the NomadSwipe app for iPhone or Android</a></p>
+<!-- ns-cta:end -->
+
+
+  <section class="tool" aria-labelledby="tool-h">
+    <h2 id="tool-h">Your trip</h2>
+    <form id="pk-form">
+      <div class="pk-row">
+        <label>City <select id="pk-city"></select></label>
+        <label>Month <select id="pk-month"></select></label>
+        <label>Nights <input type="number" id="pk-nights" min="1" max="90" step="1" inputmode="numeric"></label>
+      </div>
+      <button type="submit" class="btn sec">Make my list</button>
+    </form>
+    <div id="result" aria-live="polite"></div>
+  </section>
+<!-- ns-cta:start -->
 <aside class="ns-ask" data-ask="early" aria-label="Try NomadSwipe">
     <div class="ns-demo" data-ns-demo>
       <div class="ns-demo__stage">
@@ -121,19 +138,6 @@
   </aside>
 <!-- ns-cta:end -->
 
-
-  <section class="tool" aria-labelledby="tool-h">
-    <h2 id="tool-h">Your trip</h2>
-    <form id="pk-form">
-      <div class="pk-row">
-        <label>City <select id="pk-city"></select></label>
-        <label>Month <select id="pk-month"></select></label>
-        <label>Nights <input type="number" id="pk-nights" min="1" max="90" step="1" inputmode="numeric"></label>
-      </div>
-      <button type="submit" class="btn sec">Make my list</button>
-    </form>
-    <div id="result" aria-live="polite"></div>
-  </section>
 
   <p><strong>Not sure when to go?</strong> Subscribe to the best-time calendar <a href="webcal://nomadswipe.com/best-time.ics">in your calendar app</a> or <a href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnomadswipe.com%2Fbest-time.ics" target="_blank" rel="noopener nofollow">in Google Calendar</a>: on the 1st of each month it names the five cities with highs of 21 to 27 °C and the fewest rainy days, each linked to its packing list. Works in Google Calendar, Apple Calendar and Outlook (<a href="/best-time.ics">download the .ics</a>).</p>
 
@@ -169,11 +173,11 @@
 <script src="/static/ns/result-qr.js" defer></script>
 <script src="/static/ns/dest.js" defer></script>
 <script src="packing-list.js" defer></script>
+<script defer src="/static/ns/gcal-first.js"></script>
 
 <!-- ns-cta:start -->
 <script defer src="/static/ns/cta.js" data-slug="packing-list"></script>
-<script defer src="/static/push-remind.js" data-target="#result" data-when='.pk-list'></script>
 <!-- ns-cta:end -->
-<script defer src="/static/ns/gcal-first.js"></script>
+<script defer src="/static/push-remind.js" data-target="#result" data-when='.pk-list'></script>
 </body>
 </html>

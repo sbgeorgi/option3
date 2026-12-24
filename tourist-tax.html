@@ -97,6 +97,23 @@
   <p class="meta">Runs in your browser. Nothing you enter is sent to any server.</p>
   <p class="lead">Pick a city, enter your nights and guests, and see the tourist tax for the stay: the total and the cost per night. Each city has its own formula, and every rate comes from the official page linked below, read on 2026-12-14, except Amsterdam's 2027 rate (hotel association notice, read on 2026-12-24).</p>
 <!-- ns-cta:start -->
+<p class="meta"><a href="/go/app/inline/tourist-tax" rel="nofollow">Get the NomadSwipe app for iPhone or Android</a></p>
+<!-- ns-cta:end -->
+
+
+  <section class="tool" aria-labelledby="tt-h">
+    <h2 id="tt-h">Your stay</h2>
+    <p><label>City <select id="city"><option value="amsterdam">Amsterdam</option><option value="barcelona">Barcelona</option><option value="brussels">Brussels</option><option value="lisbon">Lisbon</option><option value="paris">Paris</option><option value="porto">Porto</option><option value="rome">Rome</option><option value="vienna">Vienna</option></select></label></p>
+    <p><label>Nights <input type="number" id="nights" min="1" max="365" step="1" value="3" inputmode="numeric"></label></p>
+    <p><label>Guests <input type="number" id="guests" min="1" max="50" step="1" value="2" inputmode="numeric"></label></p>
+    <p><label>Rooms <input type="number" id="rooms" min="1" max="50" step="1" value="1" inputmode="numeric"></label></p>
+    <p><label>Type of lodging <select id="band"></select></label></p>
+    <p><label>When <select id="period"></select></label></p>
+    <p><label>Price per night (EUR) <input type="number" id="price" min="0" step="0.01" value="200" inputmode="decimal"></label></p>
+    <div id="result" aria-live="polite"></div>
+    <p><button type="button" class="btn sec" id="share" data-page-type="tool" data-copied="Link copied" data-share-text="Tourist tax for this stay"><span>Share this result</span></button><span id="share-status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></p>
+  </section>
+<!-- ns-cta:start -->
 <aside class="ns-ask" data-ask="early" aria-label="Try NomadSwipe">
     <div class="ns-demo" data-ns-demo>
       <div class="ns-demo__stage">
@@ -113,19 +130,6 @@
   </aside>
 <!-- ns-cta:end -->
 
-
-  <section class="tool" aria-labelledby="tt-h">
-    <h2 id="tt-h">Your stay</h2>
-    <p><label>City <select id="city"><option value="amsterdam">Amsterdam</option><option value="barcelona">Barcelona</option><option value="brussels">Brussels</option><option value="lisbon">Lisbon</option><option value="paris">Paris</option><option value="porto">Porto</option><option value="rome">Rome</option><option value="vienna">Vienna</option></select></label></p>
-    <p><label>Nights <input type="number" id="nights" min="1" max="365" step="1" value="3" inputmode="numeric"></label></p>
-    <p><label>Guests <input type="number" id="guests" min="1" max="50" step="1" value="2" inputmode="numeric"></label></p>
-    <p><label>Rooms <input type="number" id="rooms" min="1" max="50" step="1" value="1" inputmode="numeric"></label></p>
-    <p><label>Type of lodging <select id="band"></select></label></p>
-    <p><label>When <select id="period"></select></label></p>
-    <p><label>Price per night (EUR) <input type="number" id="price" min="0" step="0.01" value="200" inputmode="decimal"></label></p>
-    <div id="result" aria-live="polite"></div>
-    <p><button type="button" class="btn sec" id="share" data-page-type="tool" data-copied="Link copied" data-share-text="Tourist tax for this stay"><span>Share this result</span></button><span id="share-status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></p>
-  </section>
 
   <div class="cta">
     <p><strong>Got your nights? Put them on a trip.</strong> NomadSwipe is a trip planner for Android and iPhone. You swipe through real places in a city, save the ones you like, and see your whole trip on one map.</p>
