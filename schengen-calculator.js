@@ -172,7 +172,7 @@
         });
       }
 
-      function qr(url) { if (box && window.NSResultQR) window.NSResultQR(url); }
+      function qr(url) { if (box && window.NSResultQR) window.NSResultQR(url, true); } // url holds the trip dates
       function update() {
         qr(null);
         var rows = Array.prototype.map.call(list.querySelectorAll(".trip"), function (r) {

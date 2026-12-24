@@ -1,6 +1,6 @@
 /* Share button (#share or [data-share]): the result's first line plus the page link. Native share sheet when present, else copy the link and flash a "Link copied" state. Fires share_tap {method: native|copy} through gtag when it exists (consent.js defines it on every page that loads it). */
 (function (root) {
-  function shareUrl(href) { var u = new URL(href); u.hash = ""; u.searchParams.set("utm_source", "share_sheet"); return u.toString(); }
+  function shareUrl(href) { var u = new URL(href); if (!/^#city-[a-z0-9-]+$/.test(u.hash)) u.hash = ""; u.searchParams.set("utm_source", "share_sheet"); return u.toString(); }
   // The result's first line, without notes, errors and placeholders. A tool sets data-share-line where that line would carry dates or say too little.
   function line(doc, btn) {
     var own = btn.getAttribute("data-share-line");
@@ -20,7 +20,8 @@
     result.parentNode.insertBefore(p, result);
   }
   function share(env, btn) {
-    var url = shareUrl(env.location.href), nav = env.navigator;
+    // data-share-url: the result's link where the tool keeps it out of the address bar (day-count).
+    var url = shareUrl(btn.getAttribute("data-share-url") || env.location.href), nav = env.navigator;
     var ev = function (method) { if (typeof env.gtag === "function") try { env.gtag("event", "share_tap", { page_type: btn.getAttribute("data-page-type") || "trip", method: method, transport_type: "beacon" }); } catch (e) {} };
     if (typeof nav.share === "function") {
       ev("native");

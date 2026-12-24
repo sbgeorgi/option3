@@ -11,6 +11,11 @@ const mkEnv = (nav) => { const events = [], timers = []; return { events, timers
 test("utm_source=share_sheet added, existing utm and hash handled", () => {
   assert.equal(shareUrl("https://nomadswipe.com/t/a?utm_medium=x#h"), "https://nomadswipe.com/t/a?utm_medium=x&utm_source=share_sheet");
 });
+test("a shared link keeps the #city- the text names, and no other hash", () => {
+  const at = (hash) => new URL(shareUrl("https://nomadswipe.com/how-many-days.html?pace=slow" + hash)).hash;
+  assert.equal(at("#city-buenos-aires"), "#city-buenos-aires");
+  for (const hash of ["#city-", "#city-Lisbon", "#city-lisbon&x=1", "#trips=1_today_2027-01-01.2027-01-02", "#access_token=a"]) assert.equal(at(hash), "");
+});
 test("navigator.share present: native sheet + share_tap native", async () => {
   let arg; const env = mkEnv({ share: async (a) => { arg = a; } });
   await share(env, mkBtn());

@@ -60,6 +60,7 @@
   ]
 }
 </script>
+<script>/* stay dates from a shared link leave the address bar before analytics can read it (day-count.js takes them from history.state) */(function(){var q=new URLSearchParams(location.search),s=q.get("s");if(s===null)return;q.delete("s");var r=q.toString();history.replaceState({s:s},"",location.pathname+(r?"?"+r:"")+location.hash)})()</script>
 <script src="/static/consent.js"></script>
 <!-- ns-skin:start -->
 <link rel="preload" href="/static/ns/fonts/newsreader-latin-500-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -137,7 +138,7 @@
   <h2>How the days are counted</h2>
   <p>Every date between your arrival and the day you left counts, both ends included, and a day covered by two stays counts once. Calendar-year mode counts 1 January to 31 December of the year you pick. Rolling mode counts the 365 days that end today, which is how some countries and many visa rules look at it.</p>
   <p>183 is a common line, not a universal one. Spain, Portugal, Thailand and many others use 183 days in a calendar or tax year. The UK uses a tax year that starts on 6 April and adds tests on homes and work. Some countries count only nights, or skip days in transit. Use this counter to keep track, and check the rules for your country with its tax office or an adviser.</p>
-  <p>Your stays stay in the page address and are never sent anywhere, so you can bookmark the count and add to it later. For short stays in Europe, the <a href="schengen-calculator.html">Schengen 90/180-day calculator</a> counts the other limit that applies to most visitors.</p>
+  <p>Your stays are saved in this browser when you count them and are never sent anywhere, so you can come back and add to them later. For short stays in Europe, the <a href="schengen-calculator.html">Schengen 90/180-day calculator</a> counts the other limit that applies to most visitors.</p>
 
   <div class="cta">
     <p><strong>Know where you can stay, then plan what to see.</strong> NomadSwipe is a trip planner for Android and iPhone. You swipe through real places in a city, save the ones you like, and see your whole trip on one map.</p>
