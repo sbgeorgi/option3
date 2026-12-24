@@ -27,9 +27,9 @@ test("each airport source is cited and dated 19 Dec 2026", () => {
 });
 
 test("19 deck cities: each appears in a confirmed table or in the unconfirmed list, never both", () => {
-  const slugs = [...main.matchAll(/href="\/cities\/([a-z-]+)\.md"/g)].map((m) => m[1]);
+  const slugs = [...main.matchAll(/href="\/go\/app\/inline\/[a-z-]+\?d=([a-z-]+)"/g)].map((m) => m[1]);
   const unconf = main.slice(main.indexOf("não conseguimos confirmar</h2>"), main.indexOf("O que ficou de fora"));
-  const inUnconf = new Set([...unconf.matchAll(/\/cities\/([a-z-]+)\.md/g)].map((m) => m[1]));
+  const inUnconf = new Set([...unconf.matchAll(/\?d=([a-z-]+)"/g)].map((m) => m[1]));
   const confirmed = new Set(slugs.filter((s) => !inUnconf.has(s)));
   assert.equal(inUnconf.size, 13);
   assert.equal(confirmed.size, 6);
