@@ -85,7 +85,17 @@
     return canvas;
   }
 
-  var api = { toNum: toNum, toIso: toIso, stayDays: stayDays, countWindow: countWindow, firstViolation: firstViolation, check: check, aiSentence: aiSentence, aiRow: aiRow, drawCard: drawCard };
+  // Countries outside the Schengen area: days there do not count toward 90/180. Entry rules differ by passport, so no stay length is claimed.
+  var NEXT = ["United Kingdom", "Ireland", "Albania", "Montenegro", "Serbia", "North Macedonia", "Bosnia and Herzegovina", "Georgia", "Turkey", "Morocco"];
+  // "Where to go next" panel when 14 or fewer days are free; "" otherwise.
+  function nextStops(remaining) {
+    if (remaining > 14) return "";
+    return '<div class="next"><p><strong>Where to go next:</strong> these countries are outside the Schengen area, so days there do not use your 90 days: ' +
+      NEXT.join(", ") + '. Each sets its own visa-free stay by passport, so check its official entry rule before you go.</p>' +
+      '<p><a href="/go/play/next/schengen-calculator" rel="nofollow">Plan the next stop in NomadSwipe</a></p></div>';
+  }
+
+  var api = { toNum: toNum, toIso: toIso, stayDays: stayDays, countWindow: countWindow, firstViolation: firstViolation, check: check, aiSentence: aiSentence, aiRow: aiRow, drawCard: drawCard, nextStops: nextStops, NEXT: NEXT };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 
   if (typeof document !== "undefined") {
@@ -157,7 +167,7 @@
           // Play ask only when the plan is valid; counted /go/ link (site convention), cta.js fires play_click from the path.
           var ask = r.violation ? "" : '<p class="play">' + (r.remaining > 0 ? T.left(r.remaining) : T.zero) +
             ' <a class="btn" href="' + T.href + '">' + T.cta + '</a></p>';
-          out.innerHTML = T.used(asOf.value, r.used) + free + plan + ask +
+          out.innerHTML = T.used(asOf.value, r.used) + free + plan + ask + (window.SCHENGEN_I18N ? "" : nextStops(r.remaining)) +
             aiRow(aiSentence(r, asOf.value, location.origin + location.pathname)) +
             (box ? '<p><button type="button" class="btn sec" id="share-card">Share this result</button></p>' : "");
           // shortcut: the card is English only, so pages without the #shared line (es, pt, embed) get no button; translate drawCard to widen it.
