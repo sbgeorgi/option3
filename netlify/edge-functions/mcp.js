@@ -64,7 +64,9 @@ const TOOLS = [
 ];
 
 // photo_url is omitted on purpose: card images are third-party scraped URLs, not NomadSwipe-owned public assets.
-const slug = (c) => String(c || "").toLowerCase().trim().replace(/\s+/g, "-");
+const rawSlug = (c) => String(c || "").toLowerCase().trim().replace(/\s+/g, "-");
+const ALIAS = { "new-york": "new-york-city", nyc: "new-york-city", rio: "rio-de-janeiro" };
+const slug = (c) => { const s = rawSlug(c); return Object.hasOwn(ALIAS, s) ? ALIAS[s] : s; };
 const pageUrl = (c) => DECKS.includes(slug(c)) ? `https://nomadswipe.com/cities/${slug(c)}.md` : undefined; // undefined drops out of JSON
 const card = (r) => ({ id: r.id, name: r.name, city: r.city, category: r.category, description: r.description, page_url: pageUrl(r.city), play_link: PLAY, app_store_link: APPSTORE });
 const rpc = async (fn, body) => {
@@ -92,9 +94,9 @@ async function call(name, a) {
     if (!city) return text({ error: "city is required" }, true);
     // shortcut: counts come from the static monthly snapshot; no category or best-month data exists in the site tree, so those fields are omitted.
     const snap = await (await fetch("https://nomadswipe.com/data/city-places-2026-12.json", { signal: AbortSignal.timeout(5000) })).json();
-    const row = snap.cities.find((c) => c.city.toLowerCase() === city.toLowerCase());
+    const row = snap.cities.find((c) => slug(c.city) === slug(city));
     return row ? text({ city: row.city, place_count: row.places, as_of: snap.as_of, radius_km: snap.radius_km, page_url: pageUrl(row.city), get_the_app: PLAY, app_store_link: APPSTORE })
-      : text({ error: "no summary for that city" }, true);
+      : text({ city, place_count: null, page_url: pageUrl(city), note: "No monthly count for this city. Use search_city_places to list its places; NomadSwipe works in any city.", get_the_app: PLAY, app_store_link: APPSTORE });
   }
   if (name === "get_place") {
     const id = typeof a.id === "string" ? a.id.slice(0, 200) : "";

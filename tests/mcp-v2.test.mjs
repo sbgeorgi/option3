@@ -26,3 +26,14 @@ test("get_city_summary returns place_count", async () => {
   assert.equal(o.page_url, "https://nomadswipe.com/cities/lisbon.md");
   assert.match(o.app_store_link, /apps\.apple\.com/);
 });
+test("get_city_summary answers every deck city, common spellings and unknown cities", async () => {
+  const ask = async (city) => { const { result } = await rpc("tools/call", { name: "get_city_summary", arguments: { city } }); assert.ok(!result.isError, city); return JSON.parse(result.content[0].text); };
+  const rome = await ask("Rome");
+  assert.equal(rome.place_count, null);
+  assert.equal(rome.page_url, "https://nomadswipe.com/cities/rome.md");
+  assert.match(rome.app_store_link, /apps\.apple\.com/);
+  assert.match(rome.note, /search_city_places/);
+  assert.equal(typeof (await ask("New York")).place_count, "number");
+  assert.equal((await ask("Rio")).page_url, "https://nomadswipe.com/cities/rio-de-janeiro.md");
+  assert.equal("page_url" in (await ask("Constructor")), false);
+});
