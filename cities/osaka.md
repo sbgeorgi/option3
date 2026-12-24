@@ -15,6 +15,6 @@
 
 Source: NomadSwipe place deck, https://nomadswipe.com/cities/osaka.md
 
-Swipe all 615 Osaka places in the app on Google Play: https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=utm_source%3Dllms-full%26utm_medium%3Dgeo%26utm_campaign%3Dcity-md
+Swipe all 615 Osaka places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=osaka
 
 Follow new and closed places in Osaka in any feed reader: https://nomadswipe.com/feeds/osaka.xml

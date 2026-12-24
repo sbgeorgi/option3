@@ -1,6 +1,6 @@
 {
  "verified": "2026-12-14",
- "sources": "Each airline's own site, read 2026-12-14. Airlines whose page could not be read were left out.",
+ "sources": "Each airline's own site, read on the date given for each airline. Airlines whose page could not be read were left out.",
  "airlines": [
   {
    "id": "aircanada",
@@ -571,7 +571,7 @@
    "id": "singapore",
    "name": "Singapore Airlines",
    "url": "https://www.singaporeair.com/en_UK/us/travel-info/baggage/cabin-baggage/",
-   "verified": "2026-12-14",
+   "verified": "2026-12-24",
    "cabin": {
     "d": null,
     "u": "cm",
@@ -584,7 +584,21 @@
      "7kg"
     ]
    },
-   "personal": null
+   "personal": {
+    "d": [
+     40,
+     30,
+     10
+    ],
+    "u": "cm",
+    "sum": null,
+    "w": null,
+    "wu": null,
+    "note": "Handbag, laptop, camera or document bag",
+    "match": [
+     "40x30x10cm"
+    ]
+   }
   },
   {
    "id": "swiss",

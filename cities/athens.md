@@ -16,6 +16,6 @@
 Two-day plan for Athens: https://nomadswipe.com/alternatives/athens-two-day-itinerary.html
 Source: NomadSwipe place deck, https://nomadswipe.com/cities/athens.md
 
-Swipe all 531 Athens places in the app on Google Play: https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=utm_source%3Dllms-full%26utm_medium%3Dgeo%26utm_campaign%3Dcity-md
+Swipe all 531 Athens places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=athens
 
 Follow new and closed places in Athens in any feed reader: https://nomadswipe.com/feeds/athens.xml
