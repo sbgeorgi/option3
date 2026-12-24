@@ -13,6 +13,21 @@
   }[(de.lang || "").slice(0, 2)] || {};
   function T(s) { return TR[s] || s; }
   window.NS = { slug: slug, ev: ev, t: T };
+  // which in-app browser the page is open in (play_click param inapp); quiz.js reads it as window.nsInApp
+  function inAppBrowser(ua) {
+    ua = ua || "";
+    if (/Pinterest/.test(ua)) return "pinterest";
+    if (/com\.google\.ios\.youtube|YouTube/.test(ua)) return "youtube";
+    if (/Reddit/.test(ua)) return "reddit";
+    if (/FBAN|FBAV|FB_IAB/.test(ua)) return "facebook";
+    if (/Instagram/.test(ua)) return "instagram";
+    if (/musical_ly|BytedanceWebview/.test(ua)) return "tiktok";
+    if (/LinkedInApp/.test(ua)) return "linkedin";
+    if (/Twitter/.test(ua)) return "x";
+    if (/; wv\)/.test(ua)) return "other";
+    return "none";
+  }
+  window.nsInApp = inAppBrowser;
   var QS = /^[a-z0-9-]{1,80}$/.test(slug) ? slug : ""; // article QR and handoffs carry the slug (/go/app/qr/SLUG); other pages keep /get
   var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), android = /Android|CrOS/.test(ua);
   if (ios) de.classList.add("ns-ios"); else if (/Macintosh/.test(ua)) de.classList.add("ns-mac"); else if (android) de.classList.add("ns-android");
@@ -54,14 +69,14 @@
     if (a.getAttribute("data-handoff")) return ev("handoff_click", { method: a.getAttribute("data-handoff") });
     var h = a.getAttribute("href"), g = /^\/go\/(play|app|ios)\/([a-z0-9]+)\/([a-z0-9-]+)/.exec(h);
     if (g) {
-      if (g[1] === "play" || (g[1] === "app" && android)) { if (android) played(); return ev("play_click", { placement: g[2], campaign: g[3], repeat: de.classList.contains("ns-played") ? 1 : 0 }); }
+      if (g[1] === "play" || (g[1] === "app" && android)) { if (android) played(); return ev("play_click", { placement: g[2], campaign: g[3], repeat: de.classList.contains("ns-played") ? 1 : 0, inapp: inAppBrowser(ua) }); }
       if (g[1] === "ios" || (g[1] === "app" && ios)) copyCity();
       return ev("handoff_click", { method: (g[1] === "ios" || ios ? "as-" : "get-") + g[2] });
     }
     if (h.charAt(0) === "/") return;
     var own = h.indexOf(PK) > -1, m = /[?&]utm_medium=([^&]+)/.exec(h), c = /[?&]utm_campaign=([^&]+)/.exec(h);
     if (own && android) played();
-    ev("play_click", { placement: own ? (m ? decodeURIComponent(m[1]) : "inline") : "competitor", campaign: own && c ? decodeURIComponent(c[1]) : "" });
+    ev("play_click", { placement: own ? (m ? decodeURIComponent(m[1]) : "inline") : "competitor", campaign: own && c ? decodeURIComponent(c[1]) : "", inapp: inAppBrowser(ua) });
   }, true);
   // computers: QR to /go/app/qr/site (placement=qr, counted by device) + copy link (/go/app/copy/<page slug>, counted when a phone opens it) + email row after the button of every authored .cta block; phones keep the direct Play link. cta.css decides the width (900px+); this gate decides the device
   var cs = /^[a-z0-9-]{1,80}$/.test(slug) ? slug : "site";

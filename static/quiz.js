@@ -202,7 +202,7 @@
     var go = root.getAttribute("data-go"); // the iframe embed: stores refuse to load inside a frame, so open a new tab
     play.href = (go || PLAY) + "?d=" + key;
     if (go) { play.target = "_blank"; play.rel = "noopener"; }
-    play.addEventListener("click", function () { track("play_click", { city: key, quiz: "city_quiz" }); });
+    play.addEventListener("click", function () { track("play_click", { city: key, quiz: "city_quiz", inapp: window.nsInApp ? window.nsInApp(navigator.userAgent) : "none" }); });
     root.appendChild(play);
     if (!go) { // not in the embed: partners give it 520px and the button does not fit (Bf0657a)
       loadQr();
