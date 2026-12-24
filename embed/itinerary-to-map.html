@@ -40,6 +40,7 @@ body{margin:0;display:flow-root;font:16px/1.4 system-ui,-apple-system,Segoe UI,s
 .fix{margin-block:12px;padding:12px 16px;border:2px solid var(--ink);border-radius:2px;background:var(--paper)}
 .fix[hidden]{display:none}
 .fix img{display:block;height:56px;width:auto}
+.fix a+a img{margin-top:8px}
 .get-app{display:inline-block;margin-block:8px}
 .get-app img{display:block;height:56px;width:auto}
 </style>
@@ -53,6 +54,7 @@ body{margin:0;display:flow-root;font:16px/1.4 system-ui,-apple-system,Segoe UI,s
     <label for="text">Paste your itinerary (up to 40 place lines are used)
       <textarea id="text" rows="8" placeholder="Day 1&#10;- Sagrada Fam&iacute;lia&#10;- Park G&uuml;ell, Barcelona&#10;- Gothic Quarter"></textarea>
     </label>
+    <p id="ics-row" hidden><label for="ics">Or load the calendar file (.ics) TripIt gives you; it is read in your browser, never uploaded <input type="file" id="ics" accept=".ics,text/calendar"></label></p>
     <p class="acts"><button type="button" class="btn sec" id="go">Show on map</button></p>
     <p id="status" role="status" aria-live="polite"></p>
     <div id="map" role="region" aria-label="Map of your places"></div>
@@ -61,6 +63,7 @@ body{margin:0;display:flow-root;font:16px/1.4 system-ui,-apple-system,Segoe UI,s
     <div class="fix" id="fix" hidden>
       <p><strong>Fix this trip in the app.</strong> Swap the flagged stops in NomadSwipe: swipe real places in the city, save the ones you like and see the trip on one map.</p>
       <a href="/go/play/inline/itinerary-to-map" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
+      <a href="/go/ios/inline/itinerary-to-map" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
     </div>
     <p class="acts" id="exports" hidden>
       <button type="button" class="btn sec" id="kml">Download KML (Google My Maps)</button>
@@ -78,6 +81,8 @@ body{margin:0;display:flow-root;font:16px/1.4 system-ui,-apple-system,Segoe UI,s
   };
   var k = new URLSearchParams(location.search).get("preset"), t = document.getElementById("text");
   if (P[k] && t && !t.value) t.value = P[k];
+  if (k === "tripit") document.getElementById("ics-row").hidden = false;
+  if (/Android/i.test(navigator.userAgent)) document.querySelector('#fix a[href^="/go/ios/"]').hidden = true;
 })();
 </script>
 <script>// tell the framing guide our height, so the tool never scrolls inside its frame

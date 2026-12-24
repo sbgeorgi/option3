@@ -21,4 +21,9 @@ for (const [p, preset] of Object.entries(pages)) {
   assert(h.includes('href="/itinerary-to-map.html"'), p + " keeps the full-page link");
   assert(new RegExp("preset: *\\b" + preset).test(e) || e.includes(preset + ":"), "preset " + preset + " defined");
 }
+// B4f87d6: the TripIt frame takes the .ics file; the picker stays hidden for every other preset
+assert(/<p id="ics-row" hidden>[^]*?<input type="file" id="ics"/.test(e) && e.includes('k === "tripit") document.getElementById("ics-row").hidden = false'), "embed: .ics picker for the tripit preset only");
+// B7455a0: iPhone readers get the App Store beside every Play badge on the strip and fix cards
+for (const [f, link] of [["embed/itinerary-to-map.html", "inline/itinerary-to-map"], ["itinerary-to-map.html", "inline/itinerary-to-map"], ["alternatives/google-my-maps-alternatives.html", "strip/google-my-maps-alternatives"], ["alternatives/is-sygic-better-than-google-maps.html", "strip/is-sygic-better-than-google-maps"], ["alternatives/wanderlog-alternatives.html", "strip/wanderlog-alternatives"]])
+  assert(r(f).includes('href="/go/ios/' + link + '"'), f + " has the App Store badge");
 console.log("itinerary embed OK");

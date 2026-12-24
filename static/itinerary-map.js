@@ -490,7 +490,7 @@
       // An edited or cleared box makes the link stale; Show on map builds the new one.
       var stale = function () { if ($("send-map")) $("send-map").hidden = true; };
       $("text").oninput = stale;
-      if ($("ics")) $("ics").onchange = function () { // the embed page has no file picker
+      if ($("ics")) $("ics").onchange = function () { // the embed shows its picker for ?preset=tripit only
         var f = this.files[0]; if (!f) return;
         f.text().then(function (t) { // parsed in the browser, nothing is uploaded
           var r = parseIcs(t), out = icsText(r.stops); preset = out.preset; linked = [];
