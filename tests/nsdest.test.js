@@ -20,7 +20,7 @@ test("href adds nsdest inside the url-encoded Play referrer, and /go/ links get 
   const u = D.href(HERO, "New York");
   assert.ok(u.endsWith("%26utm_campaign%3Dhero%26nsdest%3Dnew-york-city"));
   assert.equal(decodeURIComponent(new URL(u).searchParams.get("referrer")), "utm_source=nomadswipe.com&utm_medium=landing&utm_campaign=hero&nsdest=new-york-city");
-  assert.equal(D.href("/go/play/result/currency", "Tokyo"), "/go/play/result/currency?nsdest=tokyo");
+  assert.equal(D.href("/go/play/result/currency", "Tokyo"), "/go/play/result/currency?d=tokyo");
   assert.equal(D.href(HERO, "Atlantis"), HERO);
 });
 

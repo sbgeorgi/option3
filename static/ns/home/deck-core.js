@@ -8,6 +8,7 @@
      loop: true                             // deal the places again when they run out
      renderEnd() -> HTMLElement             // optional: after the first real interaction each place is dealt once more, then this card stays on top
      onEnd(cardEl)                          // the end card is the top card
+     destSel: "#play"                       // Play link(s) that get nsdest=<city slug> when the visitor (not attract mode) saves a card; needs /static/ns/dest.js
      app: MediaQueryList                    // while it matches, drag physics follow the phone app: 14deg per screen width, commit at 24% of it, fly-off 1.35x it, --drag = 0..1 progress to the commit point
    });
    d.swipe("right"|"left")   d.auto(true|false)  attract mode, stops for good on the first real interaction
@@ -40,6 +41,7 @@
       if (busy || el._end) return; busy = true;
       var rect = el.getBoundingClientRect(), A = app(), w = A ? innerWidth * 1.35 : stage.clientWidth * 1.25 + 120, sign = dir === "right" ? 1 : -1;
       el.dataset.out = dir; cards.shift(); setDrag(0);
+      if (dir === "right" && touched && o.destSel && window.NSDest) NSDest.apply(el._place.city, o.destSel); // nsdest: the app opens this city's deck after install
       if (dir === "right") o.onSave && o.onSave(el._place, el, rect); else o.onSkip && o.onSkip(el._place, el);
       var ms = still ? 1 : Math.max(220, Math.min(420, 360 - Math.abs(vx || 0) * 120));
       el.style.transition = "transform " + ms + "ms cubic-bezier(.3,.7,.3,1), opacity " + ms + "ms linear";
