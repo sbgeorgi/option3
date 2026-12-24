@@ -93,7 +93,7 @@ async function call(name, a) {
     // shortcut: counts come from the static monthly snapshot; no category or best-month data exists in the site tree, so those fields are omitted.
     const snap = await (await fetch("https://nomadswipe.com/data/city-places-2026-12.json", { signal: AbortSignal.timeout(5000) })).json();
     const row = snap.cities.find((c) => c.city.toLowerCase() === city.toLowerCase());
-    return row ? text({ city: row.city, place_count: row.places, as_of: snap.as_of, radius_km: snap.radius_km, page_url: pageUrl(row.city), get_the_app: PLAY })
+    return row ? text({ city: row.city, place_count: row.places, as_of: snap.as_of, radius_km: snap.radius_km, page_url: pageUrl(row.city), get_the_app: PLAY, app_store_link: APPSTORE })
       : text({ error: "no summary for that city" }, true);
   }
   if (name === "get_place") {

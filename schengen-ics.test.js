@@ -9,7 +9,7 @@ assert.strictEqual(nextExit(trips, "2027-06-01"), null);
 const cal = ics(day("2027-02-20"), "2027-01-15", "20270115T000000Z");
 assert.strictEqual((cal.match(/BEGIN:VEVENT/g) || []).length, 3);
 assert.ok(cal.includes("DTSTART;VALUE=DATE:20270121") && cal.includes("DTSTART;VALUE=DATE:20270213") && cal.includes("DTSTART;VALUE=DATE:20270219"));
-assert.ok(cal.replace(/\r\n /g, "").includes("utm_content=schengen-ics") && cal.endsWith("END:VCALENDAR\r\n"));
+assert.ok(cal.replace(/\r\n /g, "").includes("https://nomadswipe.com/go/app/ics/schengen-ics") && !cal.includes("play.google") && cal.endsWith("END:VCALENDAR\r\n"));
 // reminders already past are left out: 10 days before exit keeps only the 7- and 1-day ones
 assert.strictEqual((ics(day("2027-02-20"), "2027-02-10", "x").match(/BEGIN:VEVENT/g) || []).length, 2);
 assert.deepStrictEqual(ahead(day("2027-02-20"), "2027-02-19"), [1]);

@@ -24,4 +24,5 @@ test("get_city_summary returns place_count", async () => {
   const o = JSON.parse(r.result.content[0].text);
   assert.equal(typeof o.place_count, "number");
   assert.equal(o.page_url, "https://nomadswipe.com/cities/lisbon.md");
+  assert.match(o.app_store_link, /apps\.apple\.com/);
 });

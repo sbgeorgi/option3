@@ -1,7 +1,7 @@
 // Schengen calculator: "Add reminders to my calendar" downloads an .ics with 30-, 7- and 1-day reminders before the planned
 // exit of the current or next trip. Built in the browser from the dates already on the page: no account, no server (B2a9254).
 (function () {
-  var PLAY = "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=ics&utm_content=schengen-ics";
+  var PLAY = "https://nomadswipe.com/go/app/ics/schengen-ics";
   var DAY = 86400000;
 
   function ymd(n) { return new Date(n * DAY).toISOString().slice(0, 10).replace(/-/g, ""); }
