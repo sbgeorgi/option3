@@ -48,6 +48,8 @@
     });
     return out;
   }
+  // What a host sends before the guest arrives: the card's own lines in its language, then the card's link.
+  function guestMessage(t, name, link) { return (name ? t.hiAt : t.hi) + ". " + t.lead + " " + t.free + ".\n" + link; }
   // ?city=&name= opens a finished card. Both only ever reach the page as text; a city outside the list fills the "not listed" field.
   function fromQuery(search, cities) {
     var q = new URLSearchParams(search);
@@ -56,7 +58,7 @@
     var city = (s && cities.filter(function (c) { return slugify(c) === s || (d && deck(c) === d); })[0]) || "";
     return { city: city, other: city ? "" : typed, name: cut("name", 40) };
   }
-  if (typeof module !== "undefined") { module.exports = { fromQuery: fromQuery, slugify: slugify, hostSlug: hostSlug, hostLink: hostLink, cardText: cardText, langFor: langFor, BASE: BASE }; return; }
+  if (typeof module !== "undefined") { module.exports = { fromQuery: fromQuery, slugify: slugify, hostSlug: hostSlug, hostLink: hostLink, cardText: cardText, langFor: langFor, guestMessage: guestMessage, BASE: BASE }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var data = null;
@@ -107,9 +109,19 @@
     var scan = el("div", "hc-scan"); scan.appendChild(el("strong", "", t.scan));
     scan.appendChild(el("span", "", t.free)); scan.appendChild(el("span", "hc-url", link.replace("https://", "")));
     foot.appendChild(scan); card.appendChild(foot);
+    var msg = guestMessage(t, name, link), box2 = $("hc-msg");
+    box2.value = msg; box2.lang = t.lang; box2.hidden = true; $("hc-copied").textContent = "";
+    $("hc-wa").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    $("hc-link").textContent = link;
     $("hc-out").hidden = false;
   });
   $("hc-print").addEventListener("click", function () { window.print(); });
+  $("hc-copy").addEventListener("click", function () {
+    var m = $("hc-msg"), said = $("hc-copied");
+    function byHand() { m.hidden = false; m.focus(); m.select(); said.textContent = "Copy did not work. The message is selected below: copy it by hand."; }
+    if (!navigator.clipboard) return byHand();
+    navigator.clipboard.writeText(m.value).then(function () { said.textContent = "Copied."; }, byHand);
+  });
 })();
 // "How is my link doing?" (B14a92b): the 28 day opens of one pasted link, from ns_slug_taps. One number, nothing else.
 (function () {

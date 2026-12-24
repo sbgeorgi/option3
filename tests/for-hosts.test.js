@@ -97,3 +97,28 @@ test("no city card names a known chain (B521494)", () => {
   const chain = /casa de to[nñ]o|sushi roll|mr\.? sushi|califa|sanborns|\bvips\b|\bra sushi|luke.s lobster|cafe grumpy|ramen danbo/i;
   assert.deepEqual(Object.values(d.cities).flat().filter((n) => chain.test(n)), []);
 });
+
+test("the guest message carries the card's exact link; a refused clipboard shows it for copying (B1895e2)", async () => {
+  const els = {}, mk = () => ({ value: "", textContent: "", hidden: true, on: {}, addEventListener(k, f) { this.on[k] = f; },
+    appendChild() {}, dispatchEvent() {}, focus() {}, select() { this.selected = true; } });
+  const document = { getElementById: (id) => els[id] || (els[id] = mk()), createElement: mk };
+  const navigator = { clipboard: { writeText: () => Promise.reject(new Error("denied")) } };
+  const window = { NSDest: { slug: destSlug } };
+  const qrcode = () => ({ addData() {}, make() {}, createSvgTag: () => "" });
+  new Function("document", "window", "navigator", "fetch", "location", "qrcode", fs.readFileSync(__dirname + "/../for-hosts.js", "utf8"))(
+    document, window, navigator, () => Promise.resolve({ ok: true, json: () => ({ cities: {} }) }), { search: "" }, qrcode);
+  await new Promise(setImmediate);
+  Object.assign(document.getElementById("hc-other-city"), { value: "Lisboa" });
+  Object.assign(document.getElementById("hc-name"), { value: "Casa & Azul #1" });
+  document.getElementById("hc-lang").value = "es";
+  els["hc-form"].on.submit({ preventDefault() {} });
+  const link = hostLink("Lisboa", "Casa & Azul #1"), sent = new URL(els["hc-wa"].href);
+  assert.equal(sent.origin + sent.pathname, "https://wa.me/");
+  assert.equal(sent.searchParams.get("text"), els["hc-msg"].value);
+  assert.ok(els["hc-msg"].value.startsWith("Casa & Azul #1 te da la bienvenida. Desliza") && els["hc-msg"].value.endsWith("\n" + link));
+  assert.equal(els["hc-link"].textContent, link);
+  assert.equal(els["hc-msg"].hidden, true);
+  els["hc-copy"].on.click();
+  await new Promise(setImmediate);
+  assert.ok(!els["hc-msg"].hidden && els["hc-msg"].selected);
+});
