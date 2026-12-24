@@ -95,3 +95,39 @@ test("docx and csv carry the .md headings and tables, and each format sends one 
   for (const f of ["docx", "csv", "md"]) p.on[f + ":click"]();
   assert.deepEqual(p.sent, ["docx", "csv", "md"]);
 });
+
+test("the map button passes city and stop names in the hash only, as text, capped", () => {
+  const { textFromHash, hashParam } = require("../static/itinerary-map.js");
+  const press = (city, stops) => {
+    const on = {}, made = {}, location = {};
+    const el = (id) => made[id] || (made[id] = { value: id === "city" ? city : "", addEventListener(e, f) { on[id + ":" + e] = f; } });
+    const rows = stops.map((v) => ({ querySelectorAll: () => [{ value: "9:00" }, { value: v }] }));
+    vm.runInNewContext(script, {
+      document: { documentElement: { classList: { add() {} } }, getElementById: el, querySelector: () => el("sheet"),
+        querySelectorAll: (s) => (s === ".day tbody tr" ? rows : []) },
+      window: {}, navigator: {}, localStorage: memory(), location, URLSearchParams,
+    });
+    on["map-btn:click"]();
+    return { href: location.href, status: el("status").textContent };
+  };
+  const url = new URL(press("Lisbon & <b>", ["Belem <img src=x>", "", "A #1 cafe"]).href, "https://nomadswipe.com/");
+  assert.equal(url.pathname, "/itinerary-to-map.html");
+  assert.equal(url.search, "");
+  assert.equal(textFromHash(url.hash), "Belem <img src=x>\nA #1 cafe");
+  assert.equal(hashParam(url.hash, "city"), "Lisbon & <b>");
+  const big = new URL(press("c".repeat(500), Array(200).fill("x".repeat(100))).href, "https://nomadswipe.com/");
+  assert.equal(textFromHash(big.hash).length, 4000);
+  assert.equal(hashParam(big.hash, "city").length, 80);
+  const none = press("Lisbon", ["", ""]);
+  assert.equal(none.href, undefined);
+  assert.match(none.status, /at least one stop/);
+});
+
+test("the map page moves the places out of the address before analytics loads", () => {
+  const map = fs.readFileSync(path.join(__dirname, "..", "itinerary-to-map.html"), "utf8");
+  const inline = /<script>(\/\* places from a link[\s\S]*?)<\/script>/.exec(map);
+  assert.ok(inline && inline.index < map.indexOf("/static/consent.js"));
+  const seen = [];
+  vm.runInNewContext(inline[1], { location: { hash: "#text=%3Cb%3E", pathname: "/itinerary-to-map.html", search: "" }, history: { replaceState: (s, _, u) => seen.push(s.hash, u) } });
+  assert.deepEqual(seen, ["#text=%3Cb%3E", "/itinerary-to-map.html"]);
+});

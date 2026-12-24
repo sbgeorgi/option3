@@ -232,9 +232,10 @@
   <p>Yes: the day sheet below is a table for each day, with the date and neighborhood at the top and one row per stop for time, place, notes or address and buffer after. Copy it as plain text, print it or save it as a PDF, or download the blank template as a Word or spreadsheet file.</p>
 
   <h2 id="sheet-title">Your day sheet</h2>
-  <p class="meta">Type into the fields. It stays in this browser until you press Clear, and is not sent anywhere.</p>
+  <p class="meta">Type into the fields. It stays in this browser until you press Clear, and is not sent anywhere unless you press See these stops on a map, which sends the city and stop names to map search services.</p>
   <div class="actions">
     <button type="button" class="btn" id="copy-btn">Copy as text</button>
+    <button type="button" class="btn btn-ghost" id="map-btn">See these stops on a map</button>
     <button type="button" class="btn btn-ghost" id="print-btn">Print or save as PDF</button>
     <button type="button" class="btn btn-ghost" id="clear-btn">Clear</button>
     <p id="status" class="meta" role="status"></p>
@@ -369,7 +370,7 @@
 </section>
 <!-- ns-cta:end -->
 <footer><div class="wrap">
-  <p>This template is free to use. Nothing you type on this page is sent anywhere.</p>
+  <p>This template is free to use. Nothing you type on this page is sent anywhere unless you press See these stops on a map.</p>
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
 </div></footer>
 <script>
@@ -428,6 +429,19 @@
       function () { status.textContent = 'Copied. Paste it into your notes app.'; },
       function () { status.textContent = 'The browser blocked the copy. Select the text in the fields and copy it by hand.'; }
     );
+  });
+
+  // City and stop names travel in the hash, which the browser never sends to a server.
+  document.getElementById('map-btn').addEventListener('click', function () {
+    var stops = [];
+    document.querySelectorAll('.day tbody tr').forEach(function (row) {
+      var v = val(row.querySelectorAll('input')[1]);
+      if (v) stops.push(v);
+    });
+    if (!stops.length) { status.textContent = 'Type at least one stop in the Place column first.'; return; }
+    var p = new URLSearchParams({ text: stops.join('\n').slice(0, 4000) }), city = val(document.getElementById('city')).slice(0, 80);
+    if (city) p.set('city', city);
+    location.href = '/itinerary-to-map.html#' + p;
   });
 
   Array.prototype.forEach.call(document.querySelectorAll('a[data-format]'), function (a) {

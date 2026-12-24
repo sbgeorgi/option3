@@ -253,6 +253,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var linkHash = location.hash || (typeof history !== "undefined" && history.state && history.state.hash) || "";
   var found = [], map, layer, deck, linked = [], preset = {}; // preset: line -> {latitude, longitude} from .ics GEO, skips the geocoder
   var SRC = "Source: NomadSwipe deck, hours as of ";
 
@@ -356,7 +357,7 @@
     var lines = stops.map(function (x) { return x.name; }), flagged = 0, snap = await loadDeck();
     // The link's city counts while any line of the link is still in the box; after that the box is the user's own list.
     var kept = $("text").value.split("\n").some(function (l) { return l.trim() && linked.indexOf(l) > -1; });
-    var city = kept ? hashParam(location.hash, "city").replace(/\s+/g, " ").trim() : "", all = $("text").value + "\n" + city;
+    var city = kept ? hashParam(linkHash, "city").replace(/\s+/g, " ").trim().slice(0, 80) : "", all = $("text").value + "\n" + city;
     var cities = snap ? citiesIn(all, snap.places) : null, hits = [], bias = null;
     if (window.nsListDest) nsListDest.tag(all); // Play links carry the city the list names (nsdest)
     list.innerHTML = ""; found = [];
@@ -448,7 +449,7 @@
           $("status").textContent = out.text ? r.stops.length + " events read from the file (flights skipped). Press Show on map." : "No events with a date and a place found in that file.";
         });
       };
-      var pre = textFromHash(location.hash);
+      var pre = textFromHash(linkHash);
       if (pre) { $("text").value = pre.slice(0, 4000); linked = $("text").value.split("\n"); run(); }
       draw();
       $("kml").onclick = function () { download("itinerary.kml", "application/vnd.google-earth.kml+xml", buildKml(found)); };

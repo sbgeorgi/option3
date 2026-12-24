@@ -38,6 +38,7 @@
   "author": { "@type": "Organization", "name": "NomadSwipe", "url": "https://nomadswipe.com/" }
 }
 </script>
+<script>/* places from a link leave the address bar before analytics can read it (itinerary-map.js takes them from history.state) */if(/[#&]text=/.test(location.hash))history.replaceState({hash:location.hash},"",location.pathname+location.search);</script>
 <script src="/static/consent.js"></script>
 <!-- ns-skin:start -->
 <link rel="preload" href="/static/ns/fonts/newsreader-latin-500-600.woff2" as="font" type="font/woff2" crossorigin>
