@@ -51,3 +51,9 @@ test("every city card has 12 distinct places", () => {
     assert.ok(p.every((n) => typeof n === "string" && n.length > 1 && n.length < 90), c);
   }
 });
+
+test("no city card names a known chain (B521494)", () => {
+  const d = JSON.parse(fs.readFileSync(__dirname + "/../data/host-card-places.json", "utf8"));
+  const chain = /casa de to[nñ]o|sushi roll|mr\.? sushi|califa|sanborns|\bvips\b|\bra sushi|luke.s lobster|cafe grumpy|ramen danbo/i;
+  assert.deepEqual(Object.values(d.cities).flat().filter((n) => chain.test(n)), []);
+});

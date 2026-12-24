@@ -5,7 +5,6 @@
    "Luís I Bridge",
    "MMIPO - Museu da Misericórdia do Porto",
    "Buga Ramen Clérigos",
-   "Bar of Soap - Porto",
    "Palácio da Bolsa",
    "Livraria Lello",
    "3D Fun Art Museum Porto",
@@ -13,7 +12,8 @@
    "Bar Américain",
    "Praça da Liberdade",
    "O Grande Museu das Casinhas de Bonecas- Experiência Turística no Porto",
-   "Muu Steakhouse"
+   "Muu Steakhouse",
+   "World of Discoveries"
   ],
   "Athens": [
    "Allou Fun Park",
@@ -46,30 +46,30 @@
   "New York City": [
    "Thai Villa",
    "MoMA PS1",
-   "Luke's Lobster Brooklyn Bridge Park",
    "Carmine's - 44th Street - NYC",
    "At Nine Restaurant & Bar",
    "Time Out Market New York",
-   "Cafe Grumpy - Financial District",
    "Up Thai",
-   "Ramen DANBO Park Slope",
    "THEP Thai Restaurant",
    "Adrienne's Pizzabar",
-   "BK Seafood Market"
+   "BK Seafood Market",
+   "Empire State Building",
+   "The Museum of Modern Art",
+   "Washington Square Park"
   ],
   "Chicago": [
    "The Art Institute of Chicago",
    "Maggie Daley Park Climbing Wall",
    "Cafe Ba-Ba-Reeba!",
    "Three Dots and a Dash",
-   "Landmark's Century Centre Cinema",
    "Haymarket Pub & Brewery",
    "Field Museum",
    "Fatpour Wicker Park: Ultimate Chicago Sports Bar",
    "Sunda New Asian - River North",
    "BITES Asian Kitchen + Bar",
    "Tuscan Market & Wine Shop",
-   "Cafecito"
+   "Cafecito",
+   "Oz Park"
   ],
   "Lisbon": [
    "Oceanário de Lisboa",
@@ -79,25 +79,25 @@
    "Jam Club",
    "Praça Dom Pedro IV",
    "Gelato Davvero Time Out Market",
-   "Copenhagen Coffee Lab & Bakery",
    "Belém Tower",
    "Museu Nacional do Azulejo",
    "Jardim da Estrela",
-   "Las Gringas"
+   "Las Gringas",
+   "Chapitô à Mesa"
   ],
   "Tucson": [
    "Arizona-Sonora Desert Museum",
    "Sabino Canyon Recreation Area",
    "Prep & Pastry",
-   "RA Sushi - Tucson",
    "Midtown Vegan Deli & Market",
    "Cup Cafe",
    "The Mini Time Machine Museum of Miniatures",
    "Tucson Mountain Park",
-   "El Charro Café Downtown",
    "Guadalajara's Grill & Tequila Bar",
    "Savaya Coffee Market - Synergy Plaza",
-   "Franklin Auto Museum"
+   "Franklin Auto Museum",
+   "HUB Restaurant & Ice Creamery",
+   "Frog & Firkin"
   ],
   "Buenos Aires": [
    "Café Tortoni",
@@ -109,23 +109,23 @@
    "Restaurante Palacio Espanol",
    "Buque Museo Fragata ARA Presidente Sarmiento",
    "Maria Fedele",
-   "Pony Line",
    "Museo de los Niños",
-   "O'live"
+   "O'live",
+   "Don Julio Parrilla"
   ],
   "Mexico City": [
-   "La casa de Toño en Vista Norte",
    "Palacio Postal",
    "Parker & Lenox",
-   "Sushi Roll Xola",
    "Estatua Ecuestre de Carlos IV",
    "Mora Mora Market Roma Norte",
    "Ripley's Believe It or Not!",
    "Taquería Brasil Copacabana (Vértiz)",
    "Monumento, Acueducto de Chapultepec",
    "Interactive Museum of Economics, MIDE",
-   "El Califa",
-   "Mr. Sushi Tezontle"
+   "Museo Nacional de Antropología",
+   "Bosque de Chapultepec",
+   "Bellini Restaurante Giratorio",
+   "Cityzen"
   ],
   "Barcelona": [
    "La Pedrera - Casa Milà",
@@ -268,7 +268,6 @@
    "EAT ME RESTAURANT"
   ],
   "Bogotá": [
-   "USHIN JAPANESE & GRILL",
    "Museo Nacional de Colombia",
    "Parque de la 93",
    "Restaurante Casa San Isidro",
@@ -279,7 +278,8 @@
    "Harry Sasson",
    "THEATRON",
    "The True Colombian Experience",
-   "Plaza de Mercado de Las Cruces"
+   "Plaza de Mercado de Las Cruces",
+   "Todo Es Color Di Rosa"
   ]
  }
 }
