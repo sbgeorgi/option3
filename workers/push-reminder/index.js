@@ -167,7 +167,11 @@ export async function sendDue(env, io = fetch, now = Date.now()) {
 // Salted with a key only the function has, so the stored value cannot be turned back into an address.
 // cf-connecting-ip is written by the Cloudflare edge in front of the function (README: confirm on the deployed function).
 async function ipHash(request, env) {
-  const ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",").pop().trim() || "unknown";
+  let ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",").pop().trim() || "unknown";
+  if (ip.includes(":") && !ip.includes(".")) { // one IPv6 line owns a whole /64: cap that, not each address
+    const [head, tail] = ip.split("::");
+    ip = [...head.split(":"), ...(tail === undefined ? [] : ["0", "0", "0", "0"])].slice(0, 4).join(":");
+  }
   return b64u(await crypto.subtle.digest("SHA-256", enc.encode(`${env.SUPABASE_SERVICE_ROLE_KEY}|${ip}`)));
 }
 
@@ -182,10 +186,12 @@ async function save(request, env, io, rec, now) {
     return true;
   }
   const hash = await ipHash(request, env), lastHour = `&created_at=gt.${new Date(now - 3600e3).toISOString()}`;
+  const fromIp = () => count(env, io, `&ip_hash=eq.${hash}${lastHour}`);
+  if (await fromIp() >= MAX_PER_IP) return false; // no insert: a capped caller's burst must not fill the hourly cap for others
   await db(env, io, "POST", "", { ...row, ip_hash: hash, created_at: new Date(now).toISOString(), due_at: new Date(nextFriday(now, tz)).toISOString() }, "resolution=merge-duplicates");
   let ok = false;
   try {
-    ok = await count(env, io, `&ip_hash=eq.${hash}${lastHour}`) <= MAX_PER_IP
+    ok = await fromIp() <= MAX_PER_IP
       && await count(env, io, lastHour) <= MAX_PER_HOUR && await count(env, io, "") <= MAX_ROWS;
   } finally {
     if (!ok) await db(env, io, "DELETE", byEndpoint(row.endpoint));

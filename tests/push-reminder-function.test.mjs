@@ -140,6 +140,19 @@ test("per-IP cap holds under a parallel burst, stores only a hash, and frees up 
   assert.match(w.rows.get(EP + 0).ip_hash, /^[\w-]{43}$/);
 });
 
+test("a capped caller's burst does not lock out others; an IPv6 /64 is one caller", async () => {
+  const { env } = await vapidEnv(), w = world(), s = await subscription();
+  const io = async (u, i) => { if (i.method === "DELETE") await new Promise((r) => setTimeout(r, 20)); return w.io(u, i); }; // rows over the cap linger a moment
+  const add = (i, ip) => handle(post("subscribe", { subscription: { ...s, endpoint: EP + i }, url: URL_X, tz: "UTC" }, from(ip)), env, io, NOW).then((r) => r.status);
+  for (let i = 0; i < MAX_PER_IP; i++) assert.equal(await add(i, `2001:db8:1:2::${i + 1}`), 204);
+  assert.equal(await add("same64", "2001:db8:1:2:a:b:c:d"), 429);
+  assert.equal(await add("next64", "2001:db8:1:3::1"), 204);
+  const burst = Array.from({ length: 150 }, (_, i) => add("b" + i, "2001:db8:1:2::9"));
+  const others = await Promise.all(Array.from({ length: 10 }, (_, i) => add("o" + i, "198.51.100." + i)));
+  assert.deepEqual([...new Set(others)], [204]);
+  assert.deepEqual([...new Set(await Promise.all(burst))], [429]);
+});
+
 test("send is refused without the exact secret; only the database check is asked", async () => {
   const { env } = await vapidEnv(), w = world(), asked = [];
   const io = (u, i) => { asked.push(new URL(u).pathname); return w.io(u, i); };

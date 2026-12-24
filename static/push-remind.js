@@ -54,7 +54,12 @@
       if (perm !== "granted") throw new Error("denied");
       return navigator.serviceWorker.register("/sw.js").then(function () { return navigator.serviceWorker.ready; });
     }).then(function (reg) {
-      return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID_PUBLIC_KEY) });
+      var opt = { userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID_PUBLIC_KEY) };
+      return reg.pushManager.subscribe(opt).catch(function (e) {
+        if (e.name !== "InvalidStateError") throw e; // subscribed under an older key: drop that one and retry
+        return reg.pushManager.getSubscription().then(function (old) { return old && old.unsubscribe(); })
+          .then(function () { return reg.pushManager.subscribe(opt); });
+      });
     }).then(function (sub) {
       return fetch(PUSH_ENDPOINT, {
         method: "POST", headers: { "Content-Type": "application/json" },
