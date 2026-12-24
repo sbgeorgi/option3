@@ -2,7 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const { slugify, hostSlug, hostLink, cardText, langFor, BASE } = require("../for-hosts.js");
+const { slugify, hostSlug, hostLink, cardText, langFor, fromQuery, BASE } = require("../for-hosts.js");
 const destSlug = require("../static/ns/dest.js").slug;
 const SLUG = /^[a-z0-9-]{1,80}$/; // go.js
 
@@ -53,6 +53,28 @@ test("the card speaks the guest's language: preset from the city, every string t
   for (const k of Object.keys(en).filter((k) => k !== "lang")) assert.ok(es[k] !== en[k] && pt[k] !== en[k], k);
   assert.equal(cardText("xx", "Lisbon", "", "u").title, "12 places to try in Lisbon");
   assert.ok(fs.readFileSync(__dirname + "/../for-hosts.html", "utf8").includes('id="hc-lang"'));
+});
+
+test("a card link fills the form: known cities only, name capped, thank-you page keeps the pair (Bf635d3)", () => {
+  const cities = Object.keys(JSON.parse(fs.readFileSync(__dirname + "/../data/host-card-places.json", "utf8")).cities);
+  assert.deepEqual(fromQuery("?city=sao+paulo&name=Casa%20Azul", cities), { city: "São Paulo", name: "Casa Azul" });
+  assert.equal(fromQuery("?city=Lisboa", cities).city, "Lisbon");
+  for (const q of ["", "?city=Atlantis", "?city=%3Cimg%3E", "?city=__proto__", "?name=x"]) assert.equal(fromQuery(q, cities).city, "", q);
+  assert.equal(fromQuery("?name=" + "a".repeat(200), cities).name.length, 40);
+  const js = fs.readFileSync(__dirname + "/../for-hosts.js", "utf8");
+  assert.equal(js.match(/innerHTML/g).length, 1); // only the QR svg, built from the slug-only link
+
+  // the thank-you page script, run with a stored pair and with none
+  const script = fs.readFileSync(__dirname + "/../thanks-add-place.html", "utf8").match(/<script>([\s\S]*?)<\/script>/)[1];
+  const run = (stored) => {
+    const a = { href: "/for-hosts.html" };
+    new Function("sessionStorage", "document", script)({ getItem: () => stored }, { getElementById: () => a });
+    return a.href;
+  };
+  assert.equal(run(null), "/for-hosts.html");
+  assert.equal(run("not json"), "/for-hosts.html");
+  const href = run(JSON.stringify({ city: "São Paulo", name: 'A&B "x"' }));
+  assert.deepEqual(fromQuery(href.slice(href.indexOf("?")), cities), { city: "São Paulo", name: 'A&B "x"' });
 });
 
 test("every city card has 12 distinct places", () => {

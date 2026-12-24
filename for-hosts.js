@@ -45,7 +45,15 @@
     });
     return out;
   }
-  if (typeof module !== "undefined") { module.exports = { slugify: slugify, hostSlug: hostSlug, hostLink: hostLink, cardText: cardText, langFor: langFor, BASE: BASE }; return; }
+  // ?city=&name= opens a finished card. Both only ever reach the page as text; the city must be one of the list.
+  function fromQuery(search, cities) {
+    var q = new URLSearchParams(search);
+    function cut(k, n) { return Array.from((q.get(k) || "").replace(/\s+/g, " ").trim()).slice(0, n).join(""); }
+    var typed = cut("city", 60), s = slugify(typed), d = deck(typed);
+    var city = (s && cities.filter(function (c) { return slugify(c) === s || (d && deck(c) === d); })[0]) || "";
+    return { city: city, name: cut("name", 40) };
+  }
+  if (typeof module !== "undefined") { module.exports = { fromQuery: fromQuery, slugify: slugify, hostSlug: hostSlug, hostLink: hostLink, cardText: cardText, langFor: langFor, BASE: BASE }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var data = null;
@@ -59,6 +67,11 @@
     Object.keys(cities).forEach(function (c) { var o = document.createElement("option"); o.value = o.textContent = c; sel.appendChild(o); });
     var other = document.createElement("option"); other.value = ""; other.textContent = "My city is not listed"; sel.appendChild(other);
     sel.disabled = false; $("hc-go").disabled = false;
+    var q = fromQuery(location.search, Object.keys(cities));
+    if (q.name) $("hc-name").value = q.name;
+    if (!q.city) return;
+    sel.value = q.city; sel.dispatchEvent(new Event("change"));
+    $("hc-go").click(); $("hc-out").scrollIntoView();
   }, function () { $("hc-err").textContent = "The city list did not load. Reload the page to try again."; });
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }

@@ -12,6 +12,15 @@
 <body style="font-family:Inter,system-ui,sans-serif;max-width:560px;margin:48px auto;padding:0 16px">
   <h1>Thanks, request received</h1>
   <p>We will review your place for the NomadSwipe deck. If you left an email, we may reply there.</p>
+  <p><a id="ns-card" href="/for-hosts.html" style="display:inline-block;min-height:44px;line-height:44px;padding:0 16px;border:1px solid;border-radius:2px;font-weight:600">Print your card now</a><br>
+  A free A5 guest card for your place, with a QR code.</p>
+  <script>
+    // The request form keeps {city, name} in this tab only; without it the link opens the empty card form.
+    try {
+      var v = JSON.parse(sessionStorage.getItem("ns-venue"));
+      if (v) document.getElementById("ns-card").href = "/for-hosts.html?" + new URLSearchParams({ city: v.city || "", name: v.name || "" });
+    } catch (e) {}
+  </script>
   <p><a href="/alternatives/">Back to the city guides</a> &middot; <a href="/">NomadSwipe home</a></p>
   <p><a href="/go/play/inline/thanks-add-place" rel="nofollow">Get NomadSwipe on Google Play</a></p>
 </body>
