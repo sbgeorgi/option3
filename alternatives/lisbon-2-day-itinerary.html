@@ -334,6 +334,7 @@
     <p><label>Message (optional)<br><textarea name="message" rows="3"></textarea></label></p>
     <p><button type="submit">Send request</button></p>
   </form>
+<script>/* Bf635d3: the thank-you page links the finished guest card */document.querySelector('form[name="add-place"]').addEventListener("submit",function(){try{sessionStorage.setItem("ns-venue",JSON.stringify({city:this.elements.city.value,name:this.elements.place_name.value}))}catch(e){}});</script>
 </section>
 <section class="ns-claim" aria-label="Claim this place" style="max-width:640px;margin:0 auto 32px;padding:0 16px;font-family:Inter,system-ui,sans-serif">
   <details>

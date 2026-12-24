@@ -281,9 +281,9 @@
      60
     ],
     [
-     "Pony Line",
-     -34.59021,
-     -58.38254,
+     "Don Julio Parrilla",
+     -34.58623,
+     -58.42435,
      "food and drink",
      60
     ],
@@ -345,11 +345,11 @@
      60
     ],
     [
-     "Landmark's Century Centre Cinema",
-     41.93338,
-     -87.64558,
-     "activity",
-     90
+     "Oz Park",
+     41.92089,
+     -87.64565,
+     "park",
+     60
     ],
     [
      "Haymarket Pub & Brewery",
@@ -465,9 +465,9 @@
      60
     ],
     [
-     "Copenhagen Coffee Lab & Bakery",
-     38.71474,
-     -9.15195,
+     "Chapitô à Mesa",
+     38.71162,
+     -9.13395,
      "food and drink",
      60
     ],
@@ -515,11 +515,11 @@
    "note": "Traffic and Metro transfers vary a lot; treat as a rough figure.",
    "places": [
     [
-     "La casa de Toño en Vista Norte",
-     19.50215,
-     -99.12137,
-     "food and drink",
-     60
+     "Museo Nacional de Antropología",
+     19.426,
+     -99.18628,
+     "museum",
+     75
     ],
     [
      "Palacio Postal",
@@ -536,10 +536,10 @@
      60
     ],
     [
-     "Sushi Roll Xola",
-     19.39788,
-     -99.1371,
-     "food and drink",
+     "Bosque de Chapultepec",
+     19.41948,
+     -99.18942,
+     "park",
      60
     ],
     [
@@ -585,16 +585,16 @@
      75
     ],
     [
-     "El Califa",
-     19.37679,
-     -99.1607,
+     "Bellini Restaurante Giratorio",
+     19.3946,
+     -99.17418,
      "food and drink",
      60
     ],
     [
-     "Mr. Sushi Tezontle",
-     19.38434,
-     -99.08272,
+     "Cityzen",
+     19.42844,
+     -99.16593,
      "food and drink",
      60
     ]
@@ -628,11 +628,11 @@
      75
     ],
     [
-     "Luke's Lobster Brooklyn Bridge Park",
-     40.70348,
-     -73.99413,
-     "food and drink",
-     60
+     "Empire State Building",
+     40.74845,
+     -73.98569,
+     "landmark",
+     45
     ],
     [
      "Carmine's - 44th Street - NYC",
@@ -656,11 +656,11 @@
      45
     ],
     [
-     "Cafe Grumpy - Financial District",
-     40.70395,
-     -74.01196,
-     "food and drink",
-     60
+     "The Museum of Modern Art",
+     40.7616,
+     -73.97762,
+     "museum",
+     75
     ],
     [
      "Up Thai",
@@ -670,10 +670,10 @@
      60
     ],
     [
-     "Ramen DANBO Park Slope",
-     40.67615,
-     -73.97459,
-     "food and drink",
+     "Washington Square Park",
+     40.7309,
+     -73.9973,
+     "park",
      60
     ],
     [
@@ -734,11 +734,11 @@
      60
     ],
     [
-     "Bar of Soap - Porto",
-     41.1514,
-     -8.6071,
-     "food and drink",
-     60
+     "World of Discoveries",
+     41.14348,
+     -8.6208,
+     "museum",
+     75
     ],
     [
      "Palácio da Bolsa",
@@ -833,9 +833,9 @@
      60
     ],
     [
-     "RA Sushi - Tucson",
-     32.32548,
-     -110.92892,
+     "HUB Restaurant & Ice Creamery",
+     32.22192,
+     -110.96761,
      "food and drink",
      60
     ],
@@ -868,9 +868,9 @@
      60
     ],
     [
-     "El Charro Café Downtown",
-     32.2257,
-     -110.97456,
+     "Frog & Firkin",
+     32.23138,
+     -110.95829,
      "food and drink",
      60
     ],

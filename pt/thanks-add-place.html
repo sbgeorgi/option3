@@ -12,6 +12,8 @@
 <body style="font-family:Inter,system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 16px">
   <h1>Obrigado, pedido recebido</h1>
   <p>Vamos avaliar seu lugar para o guia do NomadSwipe. Se você deixou um e-mail, podemos responder por lá.</p>
+  <p><a id="ns-card" href="/for-hosts.html">Imprima seu cartão agora</a><br>Um cartão A5 grátis para seus hóspedes, com um código QR. A página para criá-lo está em inglês.</p>
+  <script>try{var v=JSON.parse(sessionStorage.getItem("ns-venue"));if(v)document.getElementById("ns-card").href="/for-hosts.html?"+new URLSearchParams({city:v.city||"",name:v.name||""})}catch(e){}</script>
   <p><a href="/go/play/inline/thanks-add-place" rel="nofollow">Baixar o NomadSwipe no Google Play</a></p>
   <p><a href="/">Início do NomadSwipe</a></p>
 </body>
