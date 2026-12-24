@@ -50,6 +50,7 @@
     html += '<p class="pk-act"><button type="button" class="btn sec" id="cx-share">Share this conversion</button></p>';
     html += '<p><a class="btn" href="/go/app/result/currency" rel="nofollow">See what to do' + (city ? ' in ' + esc(city) : ' there') + ' on NomadSwipe (Android or iPhone)</a></p>';
     out.innerHTML = html;
+    window.NSDest && NSDest.apply(city); // the picked city rides in the Play referrer (nsdest)
     $('cx-share').onclick = function () {
       if (navigator.share) { navigator.share({ title: 'Currency conversion', url: location.href }).catch(function () {}); return; }
       if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { $('cx-share').textContent = 'Link copied'; });
