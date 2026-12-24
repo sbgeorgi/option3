@@ -14,7 +14,13 @@
     var s = agentSlug(city, tag);
     return s ? BASE + s + "?src=travel-agent&utm_source=travel-agent&utm_medium=referral&utm_campaign=" + s : "";
   }
-  if (typeof module !== "undefined") { module.exports = { slugify: slugify, agentSlug: agentSlug, agentLink: agentLink, BASE: BASE }; return; }
+  // The form's link. ?d=<city slug>: go.js puts it in the Play referrer as nsdest=, so the app opens that city after install.
+  // shortcut: the static table in for-travel-agents.html still lists agentLink() without d=, fold this into agentLink when the table is updated.
+  function cityLink(city, tag) {
+    var link = agentLink(city, tag);
+    return link && link + "&d=" + slugify(city);
+  }
+  if (typeof module !== "undefined") { module.exports = { slugify: slugify, agentSlug: agentSlug, agentLink: agentLink, cityLink: cityLink, BASE: BASE }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var data = null;
@@ -33,7 +39,7 @@
   $("ta-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var city = $("ta-city").value || $("ta-other-city").value.trim();
-    var link = agentLink(city, $("ta-tag").value);
+    var link = cityLink(city, $("ta-tag").value);
     if (!slugify(city)) { $("ta-err").textContent = "Pick a city, or type it with at least one letter."; $("ta-out").hidden = true; return; }
     $("ta-err").textContent = "";
     $("ta-link").value = link;

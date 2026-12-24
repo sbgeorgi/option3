@@ -10,7 +10,11 @@
   function hostSlug(city, name) {
     return [slugify(city), slugify(name)].filter(Boolean).join("-").slice(0, 80).replace(/-+$/, "");
   }
-  if (typeof module !== "undefined") { module.exports = { slugify: slugify, hostSlug: hostSlug, BASE: BASE }; return; }
+  // ?d=<city slug>: go.js puts it in the Play referrer as nsdest=, so the app opens the card's city after install.
+  function hostLink(city, name) {
+    return BASE + hostSlug(city, name) + "?d=" + slugify(city);
+  }
+  if (typeof module !== "undefined") { module.exports = { slugify: slugify, hostSlug: hostSlug, hostLink: hostLink, BASE: BASE }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var data = null;
@@ -32,11 +36,10 @@
     e.preventDefault();
     var city = $("hc-city").value || $("hc-other-city").value.trim();
     var name = $("hc-name").value.trim();
-    var slug = hostSlug(city, name);
     if (!slugify(city)) { $("hc-err").textContent = "Pick your city, or type it with at least one letter."; return; }
     $("hc-err").textContent = "";
     var places = data[city] || [];
-    var link = BASE + slug;
+    var link = hostLink(city, name);
     var card = $("hc-card"); card.textContent = "";
     card.appendChild(el("p", "hc-kicker", name ? "Welcome to " + name : "Welcome"));
     card.appendChild(el("h3", "", "12 places to try in " + city));

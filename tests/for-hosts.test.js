@@ -2,7 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const { slugify, hostSlug, BASE } = require("../for-hosts.js");
+const { slugify, hostSlug, hostLink, BASE } = require("../for-hosts.js");
 const SLUG = /^[a-z0-9-]{1,80}$/; // go.js
 
 test("host slugs always pass go.js SLUG, so the scan is counted", () => {
@@ -13,6 +13,24 @@ test("host slugs always pass go.js SLUG, so the scan is counted", () => {
   assert.equal(hostSlug("São Paulo", "Casa Azul!"), "sao-paulo-casa-azul");
   assert.equal(hostSlug("!!!", ""), "");
   assert.ok("host".match(/^[a-z0-9]{2,12}$/) && BASE === "https://nomadswipe.com/go/app/host/"); // go.js PLACE
+});
+
+async function referrer(link) {
+  const go = (await import(require("node:url").pathToFileURL(__dirname + "/../netlify/edge-functions/go.js"))).default;
+  const ua = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
+  const r = await go(new Request(link, { headers: { "user-agent": ua } }), {});
+  return new URLSearchParams(new URL(r.headers.get("location")).searchParams.get("referrer"));
+}
+
+test("the card link opens its city after install and keeps the counted slug", async () => {
+  const d = JSON.parse(fs.readFileSync(__dirname + "/../data/host-card-places.json", "utf8"));
+  for (const c of [...Object.keys(d.cities), "São Paulo"]) {
+    const link = hostLink(c, "Casa Azul"), ref = await referrer(link);
+    assert.equal(new URL(link).pathname, "/go/app/host/" + hostSlug(c, "Casa Azul"));
+    assert.equal(ref.get("nsdest"), slugify(c), c);
+    assert.equal(ref.get("utm_campaign"), hostSlug(c, "Casa Azul"), c);
+    assert.equal(ref.get("utm_medium"), "host", c);
+  }
 });
 
 test("every city card has 12 distinct places", () => {
