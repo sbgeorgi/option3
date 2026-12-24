@@ -2918,7 +2918,7 @@ URL: https://nomadswipe.com/passport-validity.html
 
 ### Passport validity checker
 
-Runs in your browser. Your dates are not sent to any server.
+Runs in your browser. Your passport dates are not sent to any server. A link you share carries only your arrival and departure dates.
 
 Enter your passport expiry date and your trip dates. The checker shows whether the passport meets three common validity rules: valid on arrival, valid for 3 months after departure (the Schengen area rule), and valid for 6 months after arrival.
 
