@@ -421,7 +421,7 @@
       if (!drag || e.pointerId !== drag.id) return;
       if (!drag.on) {
         if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
-        drag.on = true; host.classList.add('g2-drag'); try { host.setPointerCapture(e.pointerId); } catch (x) {}
+        drag.on = true; wantDetail(); host.classList.add('g2-drag'); try { host.setPointerCapture(e.pointerId); } catch (x) {}
         if (tween) { var o = tween; tween = null; o.res(false); } auto = 0; /* PATCH v3: a drag cancels the flight (resolves false) and the auto-rotate */
         drag.lx = e.clientX; drag.ly = e.clientY;
       }
@@ -440,7 +440,7 @@
     function onKey(e) {
       if (!isInteractive || e.target !== host) return;
       var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!d) return;
-      e.preventDefault();
+      e.preventDefault(); wantDetail();
       var b = tween ? tween.to : view, step = 14 / Math.sqrt(view.zoom);
       flyTo({ lat: b.lat + d[1] * step, lon: b.lon + d[0] * step / Math.max(Math.cos(b.lat * RAD), .3), zoom: b.zoom }, 260);
     }
@@ -455,6 +455,9 @@
     var setupDone = false, readyRes, failRej;
     var readyP = new Promise(function (ok, bad) { readyRes = ok; failRej = bad; });
     resize();
+    // Bb0e7a6: the 234 KB detailed map comes at once on a fast link (Safari has no navigator.connection: counted as fast), else at the first drag, arrow key or save
+    var wantDetail, detail = new Promise(function (ok) { wantDetail = ok; }), nc = navigator.connection;
+    if (!nc || (nc.effectiveType === '4g' && !nc.saveData)) wantDetail();
     Promise.resolve(opts.after).then(function () { return loadLibs(base); }).then(function () { // opts.after: a promise to wait for before any map work
       setup(); setupDone = true;
       // routes for pins added before the libs arrived
@@ -465,7 +468,7 @@
       return loadJSON(base + 'vendor/land-110m.json');
     }).then(function (j) {
       land110 = pieces(geoms(tj.feature(j, j.objects.land)), 0); dirty = baseDirty = true; wake();
-      return loadJSON(base + 'vendor/countries-50m.json').then(function (c) {
+      return detail.then(function () { return loadJSON(base + 'vendor/countries-50m.json'); }).then(function (c) {
         return readyP.then(function () { return c; });
       });
     }).then(function (c) {
@@ -476,7 +479,7 @@
 
     var api = {
       ready: readyP,
-      flyTo: flyTo, frame: frame, addPin: addPin,
+      flyTo: flyTo, frame: frame, addPin: addPin, detail: wantDetail,
       pins: function () { return pinsList.map(function (P) { return { el: P.el, place: P.place }; }); },
       project: function (lat, lon) {
         if (!setupDone || !W) return { x: W / 2, y: H / 2, visible: false };

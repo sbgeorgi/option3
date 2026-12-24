@@ -843,6 +843,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
   function toast() { var t = $("toast"); t.classList.remove("on"); void t.offsetWidth; t.classList.add("on"); }
   async function onSave(p, el, rect) {
     el.style.visibility = "hidden";
+    if (!$("stack").dataset.auto) g.detail(); // the visitor's own save, not autoplay
     closeMini(); g.autoRotate(0); await g.ready;
     if (tripKey !== "mine") await selectTrip("mine", { instant: true });
     var n = ++nav, v = viewFor(p, ZL, GEO.T.x, GEO.T.y);

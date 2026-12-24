@@ -18,6 +18,17 @@ test('demo cards default to the 420w photo, and every one exists', () => {
   assert.deepStrictEqual(pages.filter(f => /src="\/static\/ns\/photos\/[a-z-]+-600\.webp/.test(read(f))), []);
 });
 
+// Bb0e7a6: run the globe's own gate line against each kind of connection
+test('the detailed map waits on a slow or data-saving link', () => {
+  const js = read('static/ns/home/globe2.patched.js');
+  const gate = js.match(/if \((!nc \|\|.*)\) wantDetail\(\);/)[1];
+  const now = nc => Function('nc', 'return ' + gate)(nc);
+  assert.ok(now(undefined) && now({ effectiveType: '4g' }));
+  assert.ok(!now({ effectiveType: '3g' }) && !now({ effectiveType: '4g', saveData: true }));
+  assert.match(js, /detail\.then\(function \(\) \{ return loadJSON\(base \+ 'vendor\/countries-50m\.json'\)/);
+  for (const p of ['index.html', 'pt/index.html']) assert.ok(read(p).includes('dataset.auto) g.detail()'), p);
+});
+
 // B517d5f: the fonts are cut to the weights the pages use (Inter 400-700, Newsreader 500-600)
 test('every page asks for the cut fonts, and they stay small', () => {
   const stale = pages.filter(f => /(inter|newsreader)-latin(-ext)?\.woff2/.test(read(f)));
