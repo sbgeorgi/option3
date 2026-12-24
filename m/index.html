@@ -109,7 +109,9 @@ html.ios #ios{order:-1}
       $('title').textContent = p.full ? 'This invite is full' : 'This invite has ended';
       $('meta').textContent = p.full ? '12 people are already in this match. Start swiping a city on your own and invite your friends.' : 'Ask your friend for a new one, or start swiping a city on your own.';
       if (!ios) $('lead').textContent = 'Install NomadSwipe to start your own match.';
-      $('open').style.display = $('update').style.display = $('desk').style.display = 'none';
+      $('update').style.display = $('desk').style.display = 'none';
+      if (p.full) $('open').textContent = 'Already in this match? Open it';  // one of the 12 may be reading this
+      else $('open').style.display = 'none';
       $('play').href = $('play').href.replace(/nsmatch%(25)?3D[0-9a-f]{10}%(25)?26/g, '');  // a dead code would greet the new install with an error
       var pair = document.querySelector('.pair');
       if (pair) pair.style.display = '';  // the desktop QR had replaced the store badges

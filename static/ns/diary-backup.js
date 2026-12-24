@@ -44,7 +44,7 @@
   }
   function str(v) { return typeof v === 'string' ? v : null; }
   function stop(s) {
-    if (!s || !str(s.id) || !str(s.name) || !Number.isFinite(s.latitude) || !Number.isFinite(s.longitude)) return null;
+    if (!s || !str(s.id) || !str(s.name) || !Number.isFinite(s.latitude) || !Number.isFinite(s.longitude) || Math.abs(s.latitude) > 90 || Math.abs(s.longitude) > 180) return null;
     return { id: s.id, name: s.name, country: str(s.country), state: str(s.state), latitude: s.latitude, longitude: s.longitude,
       population: Number.isFinite(s.population) ? s.population : null };
   }
@@ -138,8 +138,8 @@
       if (saved().length) {
         var seen = Number(get(SEEN));
         if (!seen) set(SEEN, String(seen = Date.now()));
-        if (safari && Date.now() - seen >= FROM_DAY * 864e5) mode = 'warn';
-        else if (asked) mode = 'open';
+        if (asked) mode = 'open';
+        else if (safari && Date.now() - seen >= FROM_DAY * 864e5) mode = 'warn';
       } else {
         set(SEEN, null);
         if (safari || asked) mode = 'open';

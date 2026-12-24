@@ -68,6 +68,8 @@ function page({ store = {}, ua = SAFARI, vendor = 'Apple Computer, Inc.', langua
   assert.strictEqual(page({ ...chrome, store: { [KEY]: tripOf(lisbon), [SEEN]: old } }).bar(), undefined);
   assert.strictEqual(page(chrome).bar(), undefined);
   assert.ok(page({ ...chrome, search: '?restore' }).bar());
+  // The address sent with the file opens a file, also when the 5-day warning is due.
+  assert.strictEqual(page({ store: { [KEY]: tripOf(lisbon), [SEEN]: old }, search: '?restore' }).buttons()[0].textContent, 'Open a saved trip file');
 
   // A good file into an empty browser.
   p = page();
@@ -77,7 +79,7 @@ function page({ store = {}, ua = SAFARI, vendor = 'Apple Computer, Inc.', langua
   // Bad files never touch a saved trip.
   const kept = tripOf(porto);
   const bad = ['', 'not json', 'null', '[]', '{"stops":[]}', fileOf([]), fileOf('x'), fileOf([lisbon, { id: '3' }]), fileOf([null]),
-    fileOf([{ ...lisbon, latitude: '1' }]), fileOf(Array(5).fill(lisbon)), JSON.stringify({ stops: [lisbon] })];
+    fileOf([{ ...lisbon, latitude: '1' }]), fileOf([{ ...lisbon, latitude: 999 }]), fileOf([{ ...lisbon, longitude: 1e300 }]), fileOf(Array(5).fill(lisbon)), JSON.stringify({ stops: [lisbon] })];
   for (const text of bad) {
     p = page({ store: { [KEY]: kept }, search: '?restore' });
     await p.open(text);
