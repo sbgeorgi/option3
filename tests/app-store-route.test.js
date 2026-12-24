@@ -17,6 +17,7 @@ const BUTTONS = {
   "id/libur-panjang-2027.html": "id-libur-panjang-2027",
   "es/apps-transporte-barcelona.html": "es-apps-transporte-barcelona",
   "pt/apps-transporte-lisboa.html": "pt-apps-transporte-lisboa",
+  "pt/data/travel-planning-statistics.html": "pt-travel-planning-statistics",
 };
 const SCRIPT_ONLY = { "press.html": "press", "press/faq.html": "press-faq", "press/ideas.html": "press-ideas" };
 
