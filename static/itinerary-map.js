@@ -249,7 +249,16 @@
     return !town || p.split(",").map(plain).indexOf(town) > -1 || p.slice(-town.length - 1) === " " + town ? queriesFor(line) : [line + ", " + city, city];
   }
 
-  var api = { parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, hashParam: hashParam, openedHash: openedHash, queriesIn: queriesIn, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
+  // The link that opens this same list on another device (#send-map). URLSearchParams matches hashParam.
+  var SITE = "https://nomadswipe.com/itinerary-to-map.html", QR_MAX = 1200; // above this a phone camera struggles with the QR
+  function mapLink(names, city) {
+    var q = { text: names.map(function (n) { return String(n || "").replace(/\s+/g, " ").trim(); }).filter(Boolean).slice(0, MAX_LINES).join("\n") };
+    if (city) q.city = city;
+    var url = SITE + "#" + new URLSearchParams(q);
+    return { url: url, qr: url.length <= QR_MAX };
+  }
+
+  var api = { mapLink: mapLink, parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, hashParam: hashParam, openedHash: openedHash, queriesIn: queriesIn, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
     queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, photonUrl: photonUrl, fromPhoton: fromPhoton, deckSummary: deckSummary, MAX_LINES: MAX_LINES };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
@@ -353,6 +362,34 @@
     map.invalidateSize();
   }
 
+  // The link lives only in the QR pixels and the clipboard: names never reach the address bar or an event. The embed has no block.
+  function sendMap(city) {
+    var box = $("send-map");
+    if (!box) return;
+    box.hidden = !found.length;
+    if (!found.length) return;
+    var link = mapLink(found.map(function (p) { return p.name; }), city), ua = navigator.userAgent;
+    var phone = /Android|iPhone|iPad|iPod|Mobile/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+    var share = phone && !!navigator.share, qrBox = $("send-qr"), btn = $("send-copy"), note = $("send-note");
+    qrBox.textContent = "";
+    if (!phone && link.qr && typeof qrcode !== "undefined") {
+      var qr = qrcode(0, "L"), img = document.createElement("img");
+      qr.addData(link.url); qr.make();
+      img.src = qr.createDataURL(4, 16); img.alt = "QR code that opens this map on your phone";
+      qrBox.appendChild(img);
+    }
+    var said = (phone ? "Send this map to another device." : qrBox.firstChild ? "Scan with your phone's camera, or copy the link." : "Copy the link and send it to your phone.")
+      + (found.length > MAX_LINES ? " The link holds the first " + MAX_LINES + " places." : "");
+    note.textContent = said;
+    btn.textContent = share ? "Share link" : "Copy link";
+    btn.onclick = function () {
+      if (share) return void navigator.share({ url: link.url }).catch(function () {});
+      var manual = function () { window.prompt("Copy this link", link.url); };
+      if (!navigator.clipboard) return manual();
+      navigator.clipboard.writeText(link.url).then(function () { note.textContent = "Link copied. " + said; }, manual);
+    };
+  }
+
   async function run() {
     var status = $("status"), list = $("results"), go = $("go");
     var sd = $("start-day").value, stops = parseStops($("text").value, MAX_LINES, sd === "" ? null : +sd);
@@ -364,6 +401,7 @@
     if (window.nsListDest) nsListDest.tag(all); // Play links carry the city the list names (nsdest)
     list.innerHTML = ""; found = [];
     $("exports").hidden = true; $("fix").hidden = true;
+    sendMap();
     if (!lines.length) { status.textContent = "Paste some text with place names first."; return; }
     go.disabled = true;
     if ($("deck-cards")) $("deck-cards").hidden = true;
@@ -404,6 +442,7 @@
       $("exports").hidden = !found.length;
       deckCards(hits, lines.length);
       draw();
+      sendMap(city || (cities && cities.length === 1 ? cities[0] : ""));
     } catch (e) {
       status.textContent = e.message || "Lookup failed. Check your connection and try again.";
     }
@@ -426,6 +465,7 @@
     if ($("deck-cards")) $("deck-cards").hidden = true;
     $("exports").hidden = !found.length;
     draw();
+    sendMap();
   }
 
   async function importFile(f) {
@@ -442,11 +482,14 @@
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", function () {
       $("go").onclick = run;
+      // An edited or cleared box makes the link stale; Show on map builds the new one.
+      var stale = function () { if ($("send-map")) $("send-map").hidden = true; };
+      $("text").oninput = stale;
       if ($("ics")) $("ics").onchange = function () { // the embed page has no file picker
         var f = this.files[0]; if (!f) return;
         f.text().then(function (t) { // parsed in the browser, nothing is uploaded
           var r = parseIcs(t), out = icsText(r.stops); preset = out.preset; linked = [];
-          $("text").value = out.text;
+          $("text").value = out.text; stale();
           if (r.startWd !== null) $("start-day").value = r.startWd;
           $("status").textContent = out.text ? r.stops.length + " events read from the file (flights skipped). Press Show on map." : "No events with a date and a place found in that file.";
         });

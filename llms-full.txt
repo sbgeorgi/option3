@@ -3334,6 +3334,8 @@ Fix this trip in the app. Swap the flagged stops in NomadSwipe: swipe real place
 
 Download KML (Google My Maps) Download CSV
 
+Open this map on your phone. Scan the QR code or copy the link. Copy link
+
 #### What the reality check covers
 
 The check uses a snapshot of the NomadSwipe deck, with hours as of 2026-12-14: 2,303 places with stored hours in Porto, Athens, Chiang Mai, New York City, Chicago, Lisbon, Tucson, Buenos Aires, Mexico City and Barcelona. A stop is flagged when its stored hours show it closed at the time you planned, or closed all day on the weekday you planned. Put a time on the line (“8:00 PM: ...”) and a weekday on the day heading, or pick the weekday of Day 1; with a time but no weekday, a stop is flagged only if it is open on no day at that time.

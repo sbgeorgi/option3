@@ -74,6 +74,7 @@
 .fix{margin-block:12px;padding:12px 16px;border:2px solid var(--ink);border-radius:2px;background:var(--paper)}
 .fix[hidden]{display:none}
 .fix img{display:block;height:56px;width:auto}
+#send-qr img{display:block;width:280px;max-width:100%;height:auto;image-rendering:pixelated}
 .get-app{display:inline-block;margin-block:8px}
 .get-app img{display:block;height:56px;width:auto}
 </style>
@@ -135,6 +136,11 @@
       <button type="button" class="btn sec" id="kml">Download KML (Google My Maps)</button>
       <button type="button" class="btn sec" id="csv">Download CSV</button>
     </p>
+    <div class="fix" id="send-map" hidden>
+      <p><strong>Open this map on your phone.</strong> <span id="send-note" role="status"></span></p>
+      <div id="send-qr"></div>
+      <p class="acts"><button type="button" class="btn sec" id="send-copy">Copy link</button></p>
+    </div>
   </section>
   <h2>What the reality check covers</h2>
   <p>The check uses a snapshot of the NomadSwipe deck, with hours as of 2026-12-14: 2,303 places with stored hours in Porto, Athens, Chiang Mai, New York City, Chicago, Lisbon, Tucson, Buenos Aires, Mexico City and Barcelona. A stop is flagged when its stored hours show it closed at the time you planned, or closed all day on the weekday you planned. Put a time on the line (&ldquo;8:00 PM: ...&rdquo;) and a weekday on the day heading, or pick the weekday of Day 1; with a time but no weekday, a stop is flagged only if it is open on no day at that time.</p>
@@ -175,6 +181,7 @@
 <script src="/static/list-dest.js" defer></script>
 <script src="static/takeout-import.js" defer></script>
 <script src="/static/ns/stop-maps.js" defer></script>
+<script src="/static/vendor/qrcode-generator-2.0.4.js" defer></script>
 <script src="static/itinerary-map.js" defer></script>
 
 <!-- ns-cta:start -->
