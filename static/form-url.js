@@ -1,8 +1,9 @@
 /* Tool inputs in the address, the way jet-lag.js does it: restore(fields) reads ?name=value on load, keep(fields) writes them with replaceState on change.
-   fields = {name: select | number or time input | list of radios or checkboxes}. A query value is used only when the field already allows it, and is only ever assigned to .value or .checked. */
+   fields = {name: select | number, date or time input | list of radios or checkboxes}. A query value is used only when the field already allows it, and is only ever assigned to .value or .checked. */
 (function (root) {
   function allowed(el, v) {
     if (el.tagName === "SELECT") return Array.prototype.some.call(el.options, function (o) { return o.value === v; });
+    if (el.type === "date") return /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v));
     if (el.type === "time") return /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
     if (el.type !== "number" || !/^\d{1,9}(\.\d{1,6})?$/.test(v)) return false;
     var n = Number(v), min = parseFloat(el.min), max = parseFloat(el.max), step = parseFloat(el.step);

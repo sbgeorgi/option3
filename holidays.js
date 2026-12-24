@@ -63,7 +63,8 @@
 
   function $(id) { return document.getElementById(id); }
   var form = $('hl-form'), sel = $('hl-country'), out = $('result'), store = window.localStorage;
-  function say(html) { out.innerHTML = html; }
+  var fields = { country: sel, first: $('hl-from'), last: $('hl-to') }, share = $('share'), shareRow = $('share-row');
+  function say(html) { shareRow.hidden = true; out.innerHTML = html; }
   function fetchJSON(u) { return fetch(u); }
 
   Promise.all([getJSON('AvailableCountries', 'ns-hol-countries', fetchJSON, store), extras(fetchJSON, store)]).then(function (r) {
@@ -74,6 +75,11 @@
     list.sort(function (p, q) { return p.name.localeCompare(q.name); });
     sel.innerHTML = '<option value="">Choose a country</option>' + list.map(function (c) { return '<option value="' + esc(c.countryCode) + '">' + esc(c.name) + '</option>'; }).join('');
     sel.disabled = false;
+    if (window.FormURL) { // country and dates live in the address, so a shared link redraws the list
+      var opened = FormURL.restore(fields);
+      FormURL.keep(fields);
+      if (opened && sel.value && $('hl-from').value && $('hl-to').value) run();
+    }
   }).catch(function () {
     say('<p role="alert"><strong>The holiday list could not be loaded.</strong> The data service did not answer, so no country list is available right now. Check your connection and reload the page, or try again later.</p>');
   });
@@ -81,6 +87,7 @@
   function run() {
     var cc = sel.value, from = $('hl-from').value, to = $('hl-to').value;
     if (!cc) { say('<p role="alert">Choose a country first.</p>'); return; }
+    var link = window.FormURL && FormURL.url(fields);
     say('<p>Checking holidays&hellip;</p>');
     datedLinks(from, to);
     inTrip(cc, from, to, fetchJSON, store).then(function (list) {
@@ -99,6 +106,11 @@
         h += '<li><strong>' + esc(nice(x.date, true)) + '</strong>: ' + esc(x.name) + (x.localName && x.localName !== x.name ? ' (' + esc(x.localName) + ')' : '') + (tags.length ? ' <em>' + esc(tags.join(', ')) + '</em>' : '') + '</li>';
       });
       say(h + '</ul>' + tail);
+      if (window.FormURL) { // the link of the list on screen, even if a field is changed afterwards
+        share.setAttribute('data-share-url', link);
+        share.setAttribute('data-share-line', list.length + ' public holiday' + (list.length > 1 ? 's' : '') + ' in ' + name + ', ' + span);
+        shareRow.hidden = false;
+      }
     }).catch(function (e) {
       var known = /^(Pick|The last|Keep)/.test(e.message);
       say('<p role="alert"><strong>' + (known ? esc(e.message) : 'The holidays could not be loaded.') + '</strong>' + (known ? '' : ' The data service did not answer. Check your connection and try again in a minute.') + '</p>');

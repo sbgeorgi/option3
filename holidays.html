@@ -100,7 +100,7 @@
 <main id="main" class="wrap">
   <div class="ns-mast"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">NomadSwipe</a> &rsaquo; Trip holidays</nav>
   <h1>Public Holidays During Your Trip: Check Any Country’s Dates</h1></div>
-  <p class="meta">Updated 8 December 2026. Holiday dates come from the free Nager.Date service, and from government lists for India, Malaysia, Thailand and Pakistan; your choices stay in your browser.</p>
+  <p class="meta">Updated 8 December 2026. Holiday dates come from the free Nager.Date service, and from government lists for India, Malaysia, Thailand and Pakistan; your country and dates go into the page address, so you can share the list.</p>
   <p class="lead">A public holiday on your trip can mean a shut bank, a closed museum or a bus that runs like a Sunday. Choose the country and your first and last day, and this page lists the public holidays that fall inside, with the weekday, so you can move a bank visit, book ahead or plan around the crowds.</p>
 <!-- ns-cta:start -->
 <aside class="ns-ask" data-ask="early" aria-label="Try NomadSwipe">
@@ -131,6 +131,7 @@
       <p><button type="submit" class="btn sec">Show holidays</button></p>
     </form>
     <div id="result" aria-live="polite"></div>
+    <p id="share-row" hidden><button type="button" class="btn sec" id="share" data-page-type="tool" data-copied="Link copied" data-share-text="Public holidays during my trip"><span>Share this list</span></button><span id="share-status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></p>
   </section>
   <noscript><p>This tool needs JavaScript to load the holiday dates.</p></noscript>
 
@@ -163,6 +164,8 @@
 <footer><div class="wrap">
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
 </div></footer>
+<script src="/static/form-url.js" defer></script>
+<script src="/static/share.js" defer></script>
 <script src="holidays.js" defer></script>
 
 <!-- ns-cta:start -->
