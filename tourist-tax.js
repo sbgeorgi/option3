@@ -1,4 +1,4 @@
-// Tourist tax by city. Every rate below was read from the linked official page on 2026-12-14 (AS_OF); none is from memory.
+// Tourist tax by city. Every rate below was read from the linked official page on 2026-12-14 (AS_OF; Amsterdam 2027: KHN notice, read 2026-12-24); none is from memory.
 // Money is integer cents; percentages are basis points (1250 = 12.5%). Per night = total / nights entered.
 (function () {
   var AS_OF = "2026-12-14";
@@ -7,9 +7,13 @@
   // cap = most nights taxed per stay. Texts are shown on the page and in the raw-HTML rules table.
   var CITIES = {
     amsterdam: {
-      name: "Amsterdam", kind: "pct", bp: 1250, priceLabel: "Price per night for the whole booking, excl. VAT (EUR)",
-      rule: "12.5% of the overnight price, excluding VAT, whatever the number of guests.",
-      notes: ["The city page lists no night cap and no 2027 change."],
+      name: "Amsterdam", kind: "pct", asOf: "2026-12-24", priceLabel: "Price per night for the whole booking, excl. VAT (EUR)",
+      periods: [
+        { id: "p1", label: "Nights to 31 December 2026 (12.5%)", bp: 1250 },
+        { id: "p2", label: "Nights from 1 January 2027 (16%)", bp: 1600, from: "2027-01-01" }
+      ],
+      rule: "12.5% of the overnight price for stays to 31 December 2026, 16% from 1 January 2027, both excluding VAT, whatever the number of guests.",
+      notes: ["The 16% comes from the city's 2027 budget, approved in November 2026, as reported by the hotel association KHN. The city page still showed only 12.5% on 24 December 2026 and lists no night cap."],
       source: "https://www.amsterdam.nl/en/municipal-taxes/tourist-tax/", sourceLabel: "City of Amsterdam: Tourist tax"
     },
     barcelona: {
@@ -83,7 +87,7 @@
       name: "Vienna", kind: "pct", priceLabel: "Price per night for the whole booking, excl. VAT and breakfast (EUR)",
       periods: [
         { id: "p1", label: "Stay from 1 July 2026 to 30 June 2027 (5%)", bp: 500 },
-        { id: "p2", label: "Stay from 1 July 2027 (8%)", bp: 800 }
+        { id: "p2", label: "Stay from 1 July 2027 (8%)", bp: 800, from: "2027-07-01" }
       ],
       rule: "5% of the stay price for stays from 1 July 2026 to 30 June 2027, 8% from 1 July 2027, both excluding VAT and breakfast. The 11% lump-sum deduction of the old 3.2% rate no longer applies.",
       notes: ["Exempt: minors on school trips, in vocational training or in youth hostels; students at Vienna universities; people living in the lodging for more than 3 months without a break."],
@@ -127,9 +131,12 @@
     return { totalCents: total, perNightCents: Math.round(total / nights), taxedNights: taxed, detail: detail };
   }
 
+  // the period in force on a day ("2027-01-01"); the page starts on today's
+  function periodOn(id, day) { return CITIES[id].periods.filter(function (p) { return !p.from || p.from <= day; }).pop().id; }
+
   function eur(cents) { return "€" + (cents / 100).toFixed(2); }
 
-  var api = { AS_OF: AS_OF, CITIES: CITIES, calc: calc, eur: eur };
+  var api = { AS_OF: AS_OF, CITIES: CITIES, calc: calc, eur: eur, periodOn: periodOn };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 
   if (typeof document !== "undefined") {
@@ -145,7 +152,7 @@
         show(band, !!c.bands); show(period, !!c.periods); show(rooms, c.kind === "room"); show(guests, c.kind === "person");
         show(price, c.kind === "pct" || (c.bands || []).some(function (b) { return b.pctBp; }));
         if (c.bands) band.innerHTML = c.bands.map(function (b) { return '<option value="' + b.id + '">' + b.label + "</option>"; }).join("");
-        if (c.periods) period.innerHTML = c.periods.map(function (b) { return '<option value="' + b.id + '">' + b.label + "</option>"; }).join("");
+        if (c.periods) { period.innerHTML = c.periods.map(function (b) { return '<option value="' + b.id + '">' + b.label + "</option>"; }).join(""); period.value = periodOn(city.value, new Date().toISOString().slice(0, 10)); }
         guests.closest("label").firstChild.nodeValue = (c.guestsLabel || "Guests") + " ";
         price.closest("label").firstChild.nodeValue = (c.priceLabel || "Price per night (EUR)") + " ";
         update();
@@ -160,7 +167,7 @@
           p.className = "ok";
           p.textContent = "Total tourist tax: " + eur(r.totalCents) + ". Per night: " + eur(r.perNightCents) + " (total divided by the " + (+nights.value) + " nights entered).";
           out.appendChild(p);
-          var d = document.createElement("p"); d.className = "meta"; d.textContent = r.detail + ". Rates as of " + AS_OF + "."; out.appendChild(d);
+          var d = document.createElement("p"); d.className = "meta"; d.textContent = r.detail + ". Rates as of " + (CITIES[city.value].asOf || AS_OF) + "."; out.appendChild(d);
         } catch (e) { p.className = "err"; p.textContent = e.message; out.appendChild(p); }
       }
       [nights, guests, rooms, price, band, period].forEach(function (el) { el.addEventListener("input", update); });

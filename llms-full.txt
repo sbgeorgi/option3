@@ -3020,7 +3020,7 @@ URL: https://nomadswipe.com/tourist-tax.html
 
 Runs in your browser. Nothing you enter is sent to any server.
 
-Pick a city, enter your nights and guests, and see the tourist tax for the stay: the total and the cost per night. Each city has its own formula, and every rate comes from the official page linked below, read on 2026-12-14.
+Pick a city, enter your nights and guests, and see the tourist tax for the stay: the total and the cost per night. Each city has its own formula, and every rate comes from the official page linked below, read on 2026-12-14, except Amsterdam's 2027 rate (hotel association notice, read on 2026-12-24).
 
 Aquarium
 
@@ -3058,13 +3058,13 @@ Check the city page before you book. Cities change rates, exemptions and caps, a
 
 #### Rates and sources
 
-Every rate is in euros and was read on 2026-12-14 from the official page in the last column. Where that page states a change for 2027 it is listed; where it does not, none is assumed. Other cities will be added once their official rates are confirmed.
+Every rate is in euros and was read on 2026-12-14 from the official page in the last column, except Amsterdam's 2027 rate, which was read on 2026-12-24 from the hotel association KHN. Where a city page states a change for 2027 it is listed; where it does not, none is assumed. Other cities will be added once their official rates are confirmed.
 
 CityHow the tax is worked outNotesOfficial source
 
-Amsterdam12.5% of the overnight price, excluding VAT, whatever the number of guests.The city page lists no night cap and no 2027 change.[City of Amsterdam: Tourist tax](https://www.amsterdam.nl/en/municipal-taxes/tourist-tax/)
+Amsterdam12.5% of the overnight price for stays to 31 December 2026, 16% from 1 January 2027, both excluding VAT, whatever the number of guests.The 16% comes from the city's 2027 budget, approved in November 2026, as reported by the hotel association KHN. The city page still showed only 12.5% on 24 December 2026 and lists no night cap.[City of Amsterdam: Tourist tax](https://www.amsterdam.nl/en/municipal-taxes/tourist-tax/) [KHN: Amsterdam tourist tax 2027](https://www.khn.nl/nieuws/toeristenbelasting-amsterdam-2027-16)
 
-Read 2026-12-14
+Read 2026-12-24
 
 BarcelonaPer person per night (day or part of a day): the Catalan tax plus the Barcelona city surcharge, for up to 7 nights in a row in the same accommodation. Rates for stays from 1 April 2026 to 31 March 2027: 5-star or luxury hotel 12.00; 4-star hotel 8.40; tourist-use dwelling 9.50; youth hostel 6.00; other campsite or establishment 7.00.From 1 April 2027 the city surcharge rises (6.00 for 5-star hotels, 6.40 for 4-star, 6.00 for the other types listed here). The page does not give the 2027-28 general rate, so this calculator covers stays up to 31 March 2027. Exemptions are not covered here; check the Catalan Tax Agency.[Catalan Tax Agency: rates from 1 April 2026](https://atc.gencat.cat/web/.content/atc_tributs/ieet/documents/IEET-info-rates-en.pdf)
 

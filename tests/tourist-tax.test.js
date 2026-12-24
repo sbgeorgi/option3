@@ -3,12 +3,18 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { calc, CITIES } = require("../tourist-tax.js");
+const { calc, CITIES, periodOn } = require("../tourist-tax.js");
 
 test("Amsterdam: 12.5% of price excl. VAT (200 x 3 nights = 75.00)", () => {
   const r = calc("amsterdam", { nights: 3, guests: 2, priceCents: 20000 });
   assert.equal(r.totalCents, 7500);
   assert.equal(r.perNightCents, 2500);
+});
+
+test("Amsterdam: 16% from 1 January 2027, and the page starts on the period in force", () => {
+  assert.equal(calc("amsterdam", { nights: 3, priceCents: 20000, period: "p2" }).totalCents, 9600);
+  assert.deepEqual(["2026-12-31", "2027-01-01"].map((d) => periodOn("amsterdam", d)), ["p1", "p2"]);
+  assert.deepEqual(["2027-06-30", "2027-07-01"].map((d) => periodOn("vienna", d)), ["p1", "p2"]);
 });
 
 test("Paris: 4-star is 8.45 per adult per night (2 adults x 3 nights = 50.70)", () => {
