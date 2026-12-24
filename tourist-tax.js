@@ -183,9 +183,10 @@
       }
       [nights, guests, rooms, price, band, period].forEach(function (el) { el.addEventListener("input", update); });
       var chose = false; // the first city in the list is not a pick
-      city.addEventListener("change", function () { chose = true; sync(); });
+      city.addEventListener("change", function () { chose = true; city.unpicked = false; sync(); });
       var F = window.FormURL, rest = { nights: nights, guests: guests, rooms: rooms, price: price, band: band, period: period };
       if (F) chose = F.restore({ city: city });
+      city.unpicked = !chose; // keeps the default city out of the address, so a reload or the QR does not count it as picked
       sync(); // builds this city's lodging and period options
       if (F) { if (F.restore(rest)) update(); F.keep(Object.assign({ city: city }, rest)); }
     });

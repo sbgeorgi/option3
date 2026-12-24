@@ -34,7 +34,7 @@
     Object.keys(fields).forEach(function (name) {
       var el = fields[name];
       if (!el.tagName) q.set(name, Array.prototype.filter.call(el, function (b) { return b.checked; }).map(function (b) { return b.value; }).join(","));
-      else if (allowed(el, el.value) && !(el.closest && el.closest("[hidden]"))) q.set(name, el.value);
+      else if (!el.unpicked && allowed(el, el.value) && !(el.closest && el.closest("[hidden]"))) q.set(name, el.value);
       else q.delete(name);
     });
     return q.toString();

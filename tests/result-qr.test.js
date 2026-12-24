@@ -137,7 +137,8 @@ test("tourist tax", () => {
   const { p, last } = run(["tourist-tax.js"], fields, (el) => {
     for (const id of [...ids, "city", "band", "period"]) el(id).label = { firstChild: {}, hidden: false };
   });
-  assert.match(last(), /\?city=amsterdam&nights=2/);
+  assert.match(last(), /\?nights=2/);
+  assert.doesNotMatch(last(), /city=/);
   p.el("nights").value = "";
   p.el("nights").fire("input");
   assert.equal(last(), null);

@@ -71,3 +71,46 @@ test("how-many-days: the city jumped to gets the link, none without one", () => 
   const h = read("how-many-days.html");
   assert.ok(h.indexOf("ns/dest.js") > 0 && h.indexOf("ns/dest.js") < h.indexOf('how-many-days.js"'));
 });
+
+// The default city is not a pick: not after a reload of the address the page wrote, and not on the phone that opens the QR.
+for (const [name, files, html, slug] of [
+  ["packing list", ["packing-list.js"], "packing", "packing-list"],
+  ["pt packing list", ["packing-list-pt.js"], "packing", "pt-lista-de-mala"],
+  ["tourist tax", ["static/form-url.js", "tourist-tax.js"], "tax", "tourist-tax"],
+]) {
+  test(name + ": load, reload and QR visit keep the default city unpicked, a real pick survives them", async () => {
+    let qr;
+    const load = async (url) => {
+      const p = dom({
+        url, files: ["static/ns/dest.js", ...files], globals: { NSResultQR: (u) => { if (u) qr = u; } },
+        setup: html === "tax" ? (el) => {
+          for (const id of ["city", "nights", "guests", "rooms", "price", "band", "period"]) el(id).label = { firstChild: {}, hidden: false };
+          Object.assign(el("city"), { tagName: "SELECT", value: "amsterdam", options: [{ value: "amsterdam" }, { value: "rome" }] });
+          Object.assign(el("nights"), { tagName: "INPUT", type: "number", value: "2", min: "", max: "", step: "" });
+          el("guests").value = "2"; el("rooms").value = "1"; el("price").value = "100";
+          for (const id of ["band", "period"]) el(id).tagName = "SELECT";
+          el("band").value = "h3"; // the stub does not pick the first rebuilt option
+          for (const id of ["guests", "rooms", "price"]) Object.assign(el(id), { tagName: "INPUT", type: "number" });
+        } : undefined,
+      });
+      await p.settle();
+      return p;
+    };
+    const first = await load("https://nomadswipe.com/t.html");
+    if (html === "tax") first.el("nights").fire("change"); // any change writes the address
+    assert.deepEqual(result(first, slug), []);
+    for (const url of [first.loc.href, qr]) {
+      assert.doesNotMatch(url, /city=/);
+      assert.deepEqual(result(await load(url), slug), [], url);
+    }
+    const city = html === "tax" ? "city" : "pk-city", p = await load("https://nomadswipe.com/t.html");
+    p.el(city).value = "rome";
+    if (html === "tax") p.el(city).fire("change");
+    else p.el("pk-form").fire("submit");
+    await p.settle();
+    for (const url of [p.loc.href, qr]) {
+      assert.match(url, /city=rome/);
+      assert.equal(result(await load(url), slug).length, 1, url);
+    }
+  });
+}

@@ -103,7 +103,7 @@
     var key = citySel.value, c = CITIES[key], month = +monthSel.value;
     var nights = Math.min(90, Math.max(1, Math.round(+nightsIn.value) || 7));
     nightsIn.value = String(nights);
-    history.replaceState(null, '', '?city=' + key + '&month=' + month + '&nights=' + nights);
+    history.replaceState(null, '', '?' + (chose ? 'city=' + key + '&' : '') + 'month=' + month + '&nights=' + nights); // an unpicked default city stays out of the address
     var tickKey = 'ns_pack_pt:' + key + ':' + month + ':' + nights;
     if (window.NSResultQR) window.NSResultQR(null);
     out.innerHTML = '<p>Lendo o clima de ' + esc(c[0]) + '…</p>';
