@@ -75,20 +75,25 @@
 
   var nice = function (s) { return new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); };
 
+  var ymd = function (s) { return s.replace(/-/g, ""); };
+  var dayAfter = function (s) { return iso((Date.parse(s) - Y0) / DAY + 1); };
+  var title = function (w) { return w.days + " days off (" + w.cost + " leave day" + (w.cost > 1 ? "s" : "") + ")"; };
+  function details(w, link) {
+    return "Take off: " + w.leave.map(nice).join(", ") +
+      (w.holidays.length ? "\nHolidays inside: " + w.holidays.map(function (h) { return h[1] + " (" + nice(h[0]) + ")"; }).join(", ") : "") +
+      "\nYour result: " + link +
+      "\nPlan it in NomadSwipe: https://nomadswipe.com/go/app/ics/pto-stretcher";
+  }
+
   // One all-day event per break. DTEND is the day after the last day off. The UID depends only on country and dates, so a second import updates.
   function calendar(wins, cc, link, stamp, fold) {
     var text = function (s) { return String(s).replace(/[\\;,]/g, "\\$&").replace(/\r?\n/g, "\\n"); };
-    var ymd = function (s) { return s.replace(/-/g, ""); };
     var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NomadSwipe//PTO stretcher//EN", "CALSCALE:GREGORIAN"];
     wins.forEach(function (w) {
-      var after = iso((Date.parse(w.end) - Y0) / DAY + 1);
       lines.push("BEGIN:VEVENT", "UID:pto-" + cc + "-" + ymd(w.start) + "-" + ymd(w.end) + "@nomadswipe.com", "DTSTAMP:" + stamp,
-        "DTSTART;VALUE=DATE:" + ymd(w.start), "DTEND;VALUE=DATE:" + ymd(after), "TRANSP:TRANSPARENT",
-        "SUMMARY:" + text(w.days + " days off (" + w.cost + " leave day" + (w.cost > 1 ? "s" : "") + ")"),
-        "DESCRIPTION:" + text("Take off: " + w.leave.map(nice).join(", ") +
-          (w.holidays.length ? "\nHolidays inside: " + w.holidays.map(function (h) { return h[1] + " (" + nice(h[0]) + ")"; }).join(", ") : "") +
-          "\nYour result: " + link +
-          "\nPlan it in NomadSwipe: https://nomadswipe.com/go/app/ics/pto-stretcher"), "END:VEVENT");
+        "DTSTART;VALUE=DATE:" + ymd(w.start), "DTEND;VALUE=DATE:" + ymd(dayAfter(w.end)), "TRANSP:TRANSPARENT",
+        "SUMMARY:" + text(title(w)),
+        "DESCRIPTION:" + text(details(w, link)), "END:VEVENT");
     });
     lines.push("END:VCALENDAR");
     return lines.map(fold).join("\r\n") + "\r\n";
@@ -111,6 +116,12 @@
       out.insertAdjacentHTML("beforeend", '<p class="pk-act">' + (window.NSIcs ? '<button type="button" class="btn sec" id="pto-ics">Add to calendar</button> ' : "") +
         '<button type="button" class="btn sec" id="pto-link">Copy link to this result</button></p>');
       var url = location.origin + location.pathname + q, ics = document.getElementById("pto-ics");
+      var rows = out.querySelectorAll("ol.pto > li");
+      if (window.NSIcs) wins.forEach(function (w, i) { // one per break, Android only
+        var g = window.NSIcs.gcalButton("Add to Google Calendar", window.NSIcs.gcalUrl(title(w), ymd(w.start), ymd(dayAfter(w.end)),
+          details(w, "https://nomadswipe.com/pto-stretcher.html" + q)), "pto_gcal_open");
+        if (g && rows[i]) { g.className = "btn sec"; rows[i].append(document.createElement("br"), g); }
+      });
       if (ics) ics.onclick = function () {
         var stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
         window.NSIcs.save(calendar(wins, sel.value, "https://nomadswipe.com/pto-stretcher.html" + q, stamp, window.NSIcs.fold), "pto-2027.ics");

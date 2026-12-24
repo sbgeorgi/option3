@@ -140,6 +140,12 @@
     }).concat({ date: arrive, tz: b[1], city: b[0], bed: bed, wake: wake });
     var uid = fromSel.value + '-' + toSel.value + '-' + iso;
     var city = chose && window.NSDest ? window.NSDest.slug(b[0]) : '';
+    var first = rows[0], at = utcOf(first.tz, first.date, bedAt(first.bed, bed));
+    var z = function (t) { return new Date(t).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; };
+    var g = window.NSIcs.gcalButton && window.NSIcs.gcalButton('Add first bedtime to Google Calendar', window.NSIcs.gcalUrl(
+      'Jet lag: bedtime ' + hm(first.bed) + ' (' + first.city + ' time)', z(at), z(at + 900000),
+      'Your jet lag plan: https://nomadswipe.com/jet-lag.html' + query), 'jet_lag_gcal_open');
+    if (g) { g.className = 'btn sec'; $('jl-ics').after(' ', g); }
     $('jl-ics').onclick = function () {
       var stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
       window.NSIcs.save(calendar(rows, bed, wake, 'https://nomadswipe.com/jet-lag.html' + query,

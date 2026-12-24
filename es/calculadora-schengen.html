@@ -259,6 +259,7 @@ window.SCHENGEN_I18N = {
     range: function (from, to) { return "de 90 en los 180 días del " + from + " al " + to; }
   },
   ics: {
+    gcal: function (before) { return "Añadir a Google Calendar el aviso de " + before + (before === 1 ? " día" : " días") + " antes"; },
     button: function (left) { return "Agregar recordatorios de salida a mi calendario (" + left.join(", ").replace(/, (?=\d+$)/, " y ") + (left.length === 1 ? " día" : " días") + " antes)"; },
     summary: function (before, date) { return "Schengen: " + (before === 1 ? "falta 1 día" : "faltan " + before + " días") + " para tu salida prevista (" + date + ")"; },
     check: "Revisa tus días 90/180 en https://nomadswipe.com/es/calculadora-schengen.html",

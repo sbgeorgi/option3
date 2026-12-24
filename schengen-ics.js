@@ -35,7 +35,8 @@
     summary: function (before, date) { return "Schengen: " + before + " day" + (before === 1 ? "" : "s") + " until your planned exit (" + date + ")"; },
     check: "Check your 90/180 days at https://nomadswipe.com/schengen-calculator.html",
     plan: "Plan where to go next: ",
-    alarm: function (before) { return "Schengen exit in " + before + " day" + (before === 1 ? "" : "s"); }
+    alarm: function (before) { return "Schengen exit in " + before + " day" + (before === 1 ? "" : "s"); },
+    gcal: function (before) { return "Add the " + before + "-day reminder to Google Calendar"; }
   };
   // RFC 5545 TEXT values escape backslash, semicolon and comma.
   function esc(s) { return s.replace(/[\\;,]/g, "\\$&"); }
@@ -64,7 +65,25 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
-  var api = { nextExit: nextExit, ahead: ahead, ics: ics, fold: fold, save: save };
+  // Android cannot import an .ics file, so it also gets Google Calendar's "new event" page. start/end: YYYYMMDD or YYYYMMDDTHHMMSSZ.
+  function gcalUrl(title, start, end, details) {
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title) +
+      "&dates=" + start + "/" + end + "&details=" + encodeURIComponent(details);
+  }
+  // null off Android. A button, not a link: Analytics records the address of clicked outbound links, and this one holds travel dates.
+  function gcalButton(label, url, event) {
+    if (!/Android/.test((typeof navigator !== "undefined" && navigator.userAgent) || "")) return null;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    b.onclick = function () {
+      window.open(url, "_blank", "noopener");
+      if (window.gtag) window.gtag("event", event);
+    };
+    return b;
+  }
+
+  var api = { nextExit: nextExit, ahead: ahead, ics: ics, fold: fold, save: save, gcalUrl: gcalUrl, gcalButton: gcalButton };
   if (typeof window !== "undefined") window.NSIcs = api; // jet-lag.js writes its calendar file with fold and save
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
@@ -85,5 +104,9 @@
       if (window.gtag) window.gtag("event", "schengen_ics_download");
     };
     out.appendChild(b);
+    var before = left.indexOf(7) < 0 ? 1 : 7, at = exit - before;
+    var g = gcalButton((words.gcal || EN.gcal)(before), gcalUrl(words.summary(before, ymd(exit)), ymd(at), ymd(at + 1),
+      words.check + "\n" + words.plan + PLAY), "schengen_gcal_open");
+    if (g) out.appendChild(g);
   });
 })();
