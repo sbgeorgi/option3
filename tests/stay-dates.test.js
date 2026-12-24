@@ -91,7 +91,7 @@ test("day-count keeps the stays out of the address and still shares, emails and 
   assert.equal(/data-share-url="([^"]+)"/.exec(p.el("result").innerHTML)[1].replace(/&amp;/g, "&"), result);
 
   p.el("dc-form").fire("submit");
-  assert.deepEqual(store, {}, "dates of stays are stored nowhere");
+  assert.deepEqual(store, {}, "the example and a shared link store nothing");
   const shared = run(p.loc.href, p.ctx.history.state);
   assert.equal(shared.el("result").innerHTML, p.el("result").innerHTML, "a reload shows the same count");
 });

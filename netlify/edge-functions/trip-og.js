@@ -7,9 +7,9 @@ const TOKEN = /^\/t\/([A-Za-z0-9_-]{8,32})\/?$/;
 const CODE = /^\/m\/([0-9a-fA-F]{10})\/?$/;
 // [a friend, "invited you to swipe", live description, ended title, ended description, full title, full description]
 const MATCH = {
-  en: ["A friend", "invited you to swipe", "Swipe the same city deck and see the places you both liked.", "This invite has ended", "Ask your friend for a new one, or start swiping a city on your own.", "This invite is full", "12 people are already in this match. Start swiping a city on your own and invite your friends."],
-  es: ["Un amigo", "te invitó a deslizar en", "Deslicen la misma ciudad y vean los lugares que les gustaron a los dos.", "Esta invitación terminó", "Pide a tu amigo una nueva o empieza a deslizar una ciudad por tu cuenta.", "Esta invitación está completa", "Ya hay 12 personas en este match. Empieza a deslizar una ciudad por tu cuenta e invita a tus amigos."],
-  pt: ["Um amigo", "te convidou para deslizar em", "Deslizem a mesma cidade e vejam os lugares que os dois curtiram.", "Este convite terminou", "Peça um novo a quem te enviou ou comece a deslizar uma cidade por conta própria.", "Este convite está lotado", "Já há 12 pessoas neste match. Comece a deslizar uma cidade por conta própria e convide seus amigos."],
+  en: ["A friend", "invited you to swipe", "Swipe the same city deck and see the places you have in common.", "This invite has ended", "Ask your friend for a new one, or start swiping a city on your own.", "This invite is full", "12 people are already in this match. Start swiping a city on your own and invite your friends."],
+  es: ["Un amigo", "te invitó a deslizar en", "Deslicen la misma ciudad y vean los lugares que tienen en común.", "Esta invitación terminó", "Pide a tu amigo una nueva o empieza a deslizar una ciudad por tu cuenta.", "Esta invitación está completa", "Ya hay 12 personas en este match. Empieza a deslizar una ciudad por tu cuenta e invita a tus amigos."],
+  pt: ["Um amigo", "te convidou para deslizar em", "Deslizem a mesma cidade e vejam os lugares que vocês têm em comum.", "Este convite terminou", "Peça um novo a quem te enviou ou comece a deslizar uma cidade por conta própria.", "Este convite está lotado", "Já há 12 pessoas neste match. Comece a deslizar uma cidade por conta própria e convide seus amigos."],
 };
 const WORDS = { en: ["place", "places", "From"], es: ["lugar", "lugares", "De"], pt: ["lugar", "lugares", "De"] };
 

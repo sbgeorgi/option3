@@ -5,10 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Convite para deslizar juntos · NomadSwipe</title>
-<meta name="description" content="Deslize a mesma cidade que seu amigo e veja os lugares que os dois curtiram.">
+<meta name="description" content="Deslize a mesma cidade que seu amigo e veja os lugares que vocês têm em comum.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Um amigo te convidou para deslizar no NomadSwipe">
-<meta property="og:description" content="Deslizem a mesma cidade e vejam os lugares que os dois curtiram.">
+<meta property="og:description" content="Deslizem a mesma cidade e vejam os lugares que vocês têm em comum.">
 <meta property="og:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
 <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png">
 <link rel="stylesheet" href="/static/ns/fonts/fonts.css">
@@ -50,7 +50,7 @@ html.ios #ios{order:-1}
   <section class="card">
     <div class="kicker" id="kicker">Match de viagem</div>
     <h1 id="title">Um amigo te convidou para deslizar</h1>
-    <div class="meta" id="meta">Deslizem a mesma cidade. O NomadSwipe mostra os lugares que os dois curtiram.</div>
+    <div class="meta" id="meta">Deslizem a mesma cidade. O NomadSwipe mostra os lugares que vocês têm em comum.</div>
   </section>
   <p class="lead" id="lead">Instale o NomadSwipe e depois abra este link de novo no celular para entrar no match.</p>
 
@@ -118,7 +118,7 @@ html.ios #ios{order:-1}
       if (pair) pair.style.display = '';  // the desktop QR had replaced the store badges
     } else if (p && p.expired === false && typeof p.city === 'string' && p.city) {
       $('title').textContent = (p.sender_name || 'Um amigo') + ' te convidou para deslizar em ' + p.city;
-      $('meta').textContent = 'Deslizem ' + p.city + '. O NomadSwipe mostra os lugares que os dois curtiram.';
+      $('meta').textContent = 'Deslizem ' + p.city + '. O NomadSwipe mostra os lugares que vocês têm em comum.';
     } else return;
     document.title = $('title').textContent + ' · NomadSwipe';
   }).catch(function () {});

@@ -52,10 +52,11 @@
   }
   var q = new URLSearchParams(location.search), c = (q.get('c') || '').trim().slice(0, 60), y = q.get('y') || '';
   var link = (history.state || {}).s || q.get('s') || '', saved = load(), from = (!link && saved) || {};
-  var own = !!saved && (!link || link === saved.s); // the stays on screen are the saved ones
+  function counted(s) { return pairs(s).filter(function (p) { return dn(p[1]) >= dn(p[0]); }).map(function (p) { return p.join('_'); }).join(','); }
+  var own = !!saved && (!link || link === saved.s || link === counted(saved.s)); // the stays on screen are the saved ones; Count leaves out a stay that ends before it starts
   c = c || String(from.c || '').slice(0, 60);
   y = y || String(from.y || '');
-  var init = pairs(link || from.s);
+  var init = pairs(own ? saved.s : link);
   // An address left by a count, without its dates: ask for them, never show the example under it.
   var missing = !init.length && (q.has('c') || q.has('w'));
   if (missing) init = [[]];

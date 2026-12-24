@@ -91,6 +91,20 @@ test("Clear removes the saved stays and empties their rows, not a shared link's"
   assert.equal(q.rows(), THEIRS);
 });
 
+test("a saved stay that ends before it starts survives Count and a reload as the visitor's own", () => {
+  const BAD = MINE + ",2026-05-10_2026-05-01", store = saved({ s: BAD });
+  const again = open(store, PAGE + "?s=" + MINE);
+  assert.equal(again.rows(), BAD);
+  assert.equal(again.el("dc-kept").hidden, false);
+  again.el("dc-country").value = "Spain";
+  again.change("text");
+  assert.equal(stored(store).c, "Spain");
+});
+
+test("the page and llms-full.txt never claim stays are unsaved while the counter stores them", () => {
+  for (const f of ["day-count.html", "llms-full.txt"]) assert.doesNotMatch(read(f), /never sent to us or saved/, f);
+});
+
 test("unreadable or blocked storage leaves the page as before", () => {
   const no = () => { throw new Error("blocked"); };
   for (const store of [storage({ ns_day_count: "{oops" }), saved({ s: 5 }), saved({ s: "x_y" }), saved(null), { getItem: no, setItem: no, removeItem: no }]) {

@@ -5,10 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Te invitaron a deslizar juntos · NomadSwipe</title>
-<meta name="description" content="Desliza la misma ciudad que tu amigo y mira los lugares que les gustaron a los dos.">
+<meta name="description" content="Desliza la misma ciudad que tu amigo y mira los lugares que tienen en común.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Un amigo te invitó a deslizar en NomadSwipe">
-<meta property="og:description" content="Deslicen la misma ciudad y vean los lugares que les gustaron a los dos.">
+<meta property="og:description" content="Deslicen la misma ciudad y vean los lugares que tienen en común.">
 <meta property="og:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
 <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png">
 <link rel="stylesheet" href="/static/ns/fonts/fonts.css">
@@ -50,7 +50,7 @@ html.ios #ios{order:-1}
   <section class="card">
     <div class="kicker" id="kicker">Match de viaje</div>
     <h1 id="title">Un amigo te invitó a deslizar</h1>
-    <div class="meta" id="meta">Deslicen la misma ciudad. NomadSwipe muestra los lugares que les gustaron a los dos.</div>
+    <div class="meta" id="meta">Deslicen la misma ciudad. NomadSwipe muestra los lugares que tienen en común.</div>
   </section>
   <p class="lead" id="lead">Instala NomadSwipe y vuelve a abrir este enlace en tu teléfono para unirte al match.</p>
 
@@ -118,7 +118,7 @@ html.ios #ios{order:-1}
       if (pair) pair.style.display = '';  // the desktop QR had replaced the store badges
     } else if (p && p.expired === false && typeof p.city === 'string' && p.city) {
       $('title').textContent = (p.sender_name || 'Un amigo') + ' te invitó a deslizar en ' + p.city;
-      $('meta').textContent = 'Deslicen ' + p.city + '. NomadSwipe muestra los lugares que les gustaron a los dos.';
+      $('meta').textContent = 'Deslicen ' + p.city + '. NomadSwipe muestra los lugares que tienen en común.';
     } else return;
     document.title = $('title').textContent + ' · NomadSwipe';
   }).catch(function () {});
