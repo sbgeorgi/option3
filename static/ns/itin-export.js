@@ -1,4 +1,4 @@
-// Day-plan export (Bfd2023): reads the plan JSON next to the buttons, builds an .ics (iPhone/desktop calendars) and a Notes-ready text.
+// Day-plan export (Bfd2023): reads the plan JSON next to the buttons, builds an .ics (iPhone/desktop calendars) and a Notes-ready text, also sent to a travel partner.
 (function (root) {
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function ymd(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
@@ -8,6 +8,7 @@
   function hm(m) { return pad(Math.floor(m / 60) % 24) + pad(m % 60) + "00"; }
   function fold(line) { var out = [], s = line; while (s.length > 74) { out.push(s.slice(0, 74)); s = " " + s.slice(74); } out.push(s); return out.join("\r\n"); }
   function dateLabel(d) { return d.toDateString(); }
+  function appLine(plan) { return "Plan it in NomadSwipe: https://nomadswipe.com/go/app/ics/" + plan.slug; }
 
   // plan: {slug, title, days: [{label, stops: [{time, place, addr}], note}]}; start: Date (first day); now: Date
   function buildIcs(plan, start, now) {
@@ -19,7 +20,7 @@
       if (!timed.length) {
         L.push("BEGIN:VEVENT", "UID:" + plan.slug + "-d" + (i + 1) + "@nomadswipe.com", "DTSTAMP:" + stamp,
           "DTSTART;VALUE=DATE:" + ymd(d), "DTEND;VALUE=DATE:" + ymd(addDays(d, 1)),
-          "SUMMARY:" + esc(day.label), "DESCRIPTION:" + esc((day.note || "") + "\nFrom https://nomadswipe.com/alternatives/" + plan.slug + ".html"), "END:VEVENT");
+          "SUMMARY:" + esc(day.label), "DESCRIPTION:" + esc((day.note || "") + "\nFrom https://nomadswipe.com/alternatives/" + plan.slug + ".html\n" + appLine(plan)), "END:VEVENT");
         return;
       }
       timed.forEach(function (s, j) {
@@ -28,14 +29,14 @@
         L.push("BEGIN:VEVENT", "UID:" + plan.slug + "-d" + (i + 1) + "-s" + (j + 1) + "@nomadswipe.com", "DTSTAMP:" + stamp,
           "DTSTART:" + ymd(d) + "T" + hm(a), "DTEND:" + ymd(addDays(d, Math.floor(b / 1440))) + "T" + hm(b % 1440),
           "SUMMARY:" + esc(s.place), "LOCATION:" + esc(s.addr || s.place),
-          "DESCRIPTION:" + esc(day.label + "\nFrom https://nomadswipe.com/alternatives/" + plan.slug + ".html"), "END:VEVENT");
+          "DESCRIPTION:" + esc(day.label + "\nFrom https://nomadswipe.com/alternatives/" + plan.slug + ".html\n" + appLine(plan)), "END:VEVENT");
       });
     });
     L.push("END:VCALENDAR");
     return L.map(fold).join("\r\n") + "\r\n";
   }
 
-  function buildNotes(plan, start) {
+  function buildNotes(plan, start, sent) {
     var out = [plan.title, ""];
     plan.days.forEach(function (day, i) {
       out.push(day.label + (start ? " (" + dateLabel(addDays(start, i)) + ")" : ""));
@@ -43,11 +44,19 @@
       if (day.note) out.push(day.note);
       out.push("");
     });
-    out.push("https://nomadswipe.com/alternatives/" + plan.slug + ".html");
+    out.push("https://nomadswipe.com/alternatives/" + plan.slug + ".html" + (sent ? "?utm_source=share_sheet" : ""), appLine(plan));
     return out.join("\n");
   }
 
-  if (typeof module !== "undefined" && module.exports) { module.exports = { buildIcs: buildIcs, buildNotes: buildNotes }; return; }
+  // Share sheet with the whole plan, else copy. A cancelled share is not an error and not a copy.
+  function sendPlan(nav, title, text, copy, ev) {
+    function byCopy() { ev("copy"); copy(text); }
+    if (typeof nav.share !== "function") return Promise.resolve(byCopy());
+    ev("native");
+    return Promise.resolve(nav.share({ title: title, text: text })).catch(function (e) { if (!e || e.name !== "AbortError") byCopy(); });
+  }
+
+  if (typeof module !== "undefined" && module.exports) { module.exports = { buildIcs: buildIcs, buildNotes: buildNotes, sendPlan: sendPlan }; return; }
 
   function nextSaturday() { var d = new Date(); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7)); return d; }
   function track(method, slug) { if (root.gtag) root.gtag("event", "plan_export", { method: method, page: slug }); }
@@ -63,11 +72,19 @@
         a.download = plan.slug + ".ics"; document.body.appendChild(a); a.click(); a.remove();
         msg.textContent = "Calendar file ready: open it to add the stops."; track("ics", plan.slug);
       });
-      box.querySelector("[data-plan-notes]").addEventListener("click", function () {
-        var text = buildNotes(plan, start());
-        function done() { msg.textContent = "Copied. Paste it into Notes or any app."; track("notes", plan.slug); }
+      function copy(text, done) {
         if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
-        function fallback() { var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) { msg.textContent = "Copy failed: select the table text instead."; } t.remove(); }
+        function fallback() { var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { if (!document.execCommand("copy")) throw 0; done(); } catch (e) { msg.textContent = "Copy failed: select the table text instead."; } t.remove(); }
+      }
+      box.querySelector("[data-plan-notes]").addEventListener("click", function () {
+        copy(buildNotes(plan, start()), function () { msg.textContent = "Copied. Paste it into Notes or any app."; track("notes", plan.slug); });
+      });
+      var send = box.querySelector("[data-plan-send]");
+      if (send) send.addEventListener("click", function () {
+        msg.textContent = "";
+        sendPlan(navigator, plan.title, buildNotes(plan, start(), true), function (text) {
+          copy(text, function () { msg.textContent = "Copied. Paste it into a message to your travel partner."; });
+        }, function (method) { if (root.gtag) root.gtag("event", "share_tap", { page_type: "plan", method: method, page: plan.slug, transport_type: "beacon" }); });
       });
       box.hidden = false;
     });

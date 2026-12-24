@@ -4,7 +4,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { buildIcs, buildNotes } = require("../static/ns/itin-export.js");
+const { buildIcs, buildNotes, sendPlan } = require("../static/ns/itin-export.js");
 const root = path.join(__dirname, "..");
 const PAGES = ["5-days-in-nyc-itinerary", "chicago-2-day-itinerary", "las-vegas-2-day-itinerary", "buenos-aires-2-day-itinerary", "abu-dhabi-2-day-itinerary"];
 
@@ -43,4 +43,31 @@ test("timed stops get start, end and escaped text; day 2 is the next date", () =
 test("all-day days use DATE values", () => {
   const ics = buildIcs({ slug: "y", title: "T", days: [{ label: "Day 1: Harbor", stops: [], note: "Morning: a" }] }, new Date(2027, 1, 28), new Date(0));
   assert.ok(ics.includes("DTSTART;VALUE=DATE:20270228\r\nDTEND;VALUE=DATE:20270301"));
+});
+
+test("calendar and notes link the app; only the sent text tags the page link", () => {
+  const plan = { slug: "x-2-day-itinerary", title: "T", days: [{ label: "Day 1", stops: [{ time: "9:00", place: "A" }] }, { label: "Day 2", stops: [], note: "n" }] };
+  const app = "https://nomadswipe.com/go/app/ics/x-2-day-itinerary", page = "https://nomadswipe.com/alternatives/x-2-day-itinerary.html";
+  const ics = buildIcs(plan, new Date(2027, 0, 1), new Date(0)).replace(/\r\n /g, "");
+  assert.equal(ics.split("From " + page + "\\nPlan it in NomadSwipe: " + app + "\r\n").length - 1, 2, "timed and all-day events");
+  assert.ok(buildNotes(plan, null).endsWith(page + "\nPlan it in NomadSwipe: " + app));
+  assert.ok(buildNotes(plan, null, true).endsWith(page + "?utm_source=share_sheet\nPlan it in NomadSwipe: " + app));
+});
+
+test("send uses the share sheet, copies without one, and a cancelled share does neither", async () => {
+  async function send(share) {
+    const copied = [], events = [];
+    await sendPlan(share ? { share } : {}, "T", "the plan", (t) => copied.push(t), (m) => events.push(m));
+    return { copied, events };
+  }
+  let got;
+  assert.deepEqual(await send((d) => { got = d; return Promise.resolve(); }), { copied: [], events: ["native"] });
+  assert.deepEqual(got, { title: "T", text: "the plan" });
+  assert.deepEqual(await send(() => Promise.reject(Object.assign(new Error(), { name: "AbortError" }))), { copied: [], events: ["native"] });
+  assert.deepEqual(await send(() => Promise.reject(new Error("no"))), { copied: ["the plan"], events: ["native", "copy"] });
+  assert.deepEqual(await send(null), { copied: ["the plan"], events: ["copy"] });
+});
+
+test("each day-plan page has the send button", () => {
+  for (const slug of PAGES) assert.match(fs.readFileSync(path.join(root, "alternatives", slug + ".html"), "utf8"), /data-plan-send>Send this plan</, slug);
 });
