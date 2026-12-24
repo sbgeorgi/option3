@@ -37,7 +37,15 @@
     return lines.map(fold).join("\r\n") + "\r\n";
   }
 
-  var api = { nextExit: nextExit, ahead: ahead, ics: ics };
+  function save(text, name) {
+    var url = URL.createObjectURL(new Blob([text], { type: "text/calendar" }));
+    var a = Object.assign(document.createElement("a"), { href: url, download: name });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  var api = { nextExit: nextExit, ahead: ahead, ics: ics, fold: fold, save: save };
+  if (typeof window !== "undefined") window.NSIcs = api; // jet-lag.js writes its calendar file with fold and save
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
 
@@ -52,10 +60,7 @@
     b.textContent = "Add exit reminders to my calendar (" + left.join(", ").replace(/, (?=\d+$)/, " and ") + " day" + (left.length === 1 ? "" : "s") + " before)";
     b.onclick = function () {
       var stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-      var url = URL.createObjectURL(new Blob([ics(exit, today, stamp)], { type: "text/calendar" }));
-      var a = Object.assign(document.createElement("a"), { href: url, download: "schengen-reminders.ics" });
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      save(ics(exit, today, stamp), "schengen-reminders.ics");
       if (window.gtag) window.gtag("event", "schengen_ics_download");
     };
     out.appendChild(b);

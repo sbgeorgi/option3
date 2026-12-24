@@ -40,6 +40,25 @@
     return { east: east, gap: gap, pre: pre, left: left, days: Math.ceil(left / rate) };
   }
 
+  // One bed and one wake event per plan row, at that row's zone, written as UTC (no VTIMEZONE needed). A row's wake is the morning after its bedtime.
+  // shortcut: "arrival day" is the travel date, the page does not know the flight times; a bedtime before noon counts as after midnight.
+  function calendar(rows, bed, wake, link, uid, stamp) {
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NomadSwipe//Jet lag plan//EN', 'CALSCALE:GREGORIAN'];
+    var z = function (t) { return new Date(t).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; };
+    rows.forEach(function (r, i) {
+      var start = (bed < 720 ? bed + 1440 : bed) + r.bed - bed;
+      [['bed', 'bedtime', start, r.bed], ['wake', 'wake up', start + (wake - bed + 1440) % 1440, r.wake]].forEach(function (e) {
+        var local = Date.parse(r.date + 'T00:00:00Z') + e[2] * 60000;
+        var t = local - offsetMin(r.tz, new Date(local)) * 60000;
+        t = local - offsetMin(r.tz, new Date(t)) * 60000; // second pass lands on the right side of a clock change
+        lines.push('BEGIN:VEVENT', 'UID:jetlag-' + uid + '-' + i + '-' + e[0] + '@nomadswipe.com', 'DTSTAMP:' + stamp, 'DTSTART:' + z(t), 'DTEND:' + z(t + 900000),
+          'SUMMARY:Jet lag: ' + e[1] + ' ' + hm(e[3]) + ' (' + r.city + ' time)', 'DESCRIPTION:Your jet lag plan: ' + link, 'END:VEVENT');
+      });
+    });
+    lines.push('END:VCALENDAR');
+    return lines.map(window.NSIcs.fold).join('\r\n') + '\r\n';
+  }
+
   var form = $('jl-form'), fromSel = $('jl-from'), toSel = $('jl-to'), bedIn = $('jl-bed'), wakeIn = $('jl-wake'), dateIn = $('jl-date'), out = $('result');
   Object.keys(CITIES).forEach(function (k) {
     fromSel.add(new Option(CITIES[k][0], k));
@@ -58,11 +77,13 @@
     if (wake === null) wake = 420;
     var day = new Date(dateIn.value + 'T12:00:00Z');
     if (isNaN(day)) day = soon;
-    history.replaceState(null, '', '?from=' + fromSel.value + '&to=' + toSel.value + '&bed=' + hm(bed) + '&wake=' + hm(wake) + '&date=' + day.toISOString().slice(0, 10));
+    var iso = day.toISOString().slice(0, 10), query = '?from=' + fromSel.value + '&to=' + toSel.value + '&bed=' + hm(bed) + '&wake=' + hm(wake) + '&date=' + iso;
+    history.replaceState(null, '', query);
     var raw = offsetMin(b[1], day) - offsetMin(a[1], day), p = plan(raw, bed, wake);
     if (p.gap < 60) {
       out.innerHTML = '<p><strong>' + esc(a[0]) + ' and ' + esc(b[0]) + (p.gap ? ' are less than an hour apart' : ' share the same clock') +
         ' on that date.</strong> No sleep shift needed: keep your usual ' + hm(bed) + ' to ' + hm(wake) + '.</p>' + play(b[0]);
+      wire();
       return;
     }
     var html = '<p><strong>' + esc(b[0]) + ' is ' + hours(Math.abs(raw)) + (raw > 0 ? ' ahead of ' : ' behind ') + esc(a[0]) + ' on that date.</strong> ' +
@@ -84,7 +105,20 @@
     tips.push('Skip caffeine after 14:00 local time and alcohol on the flight.');
     html += '<ul>' + tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
     html += '<p class="meta">A general guide, not medical advice. Ask a doctor before using sleep aids or melatonin.</p>';
-    out.innerHTML = html + play(b[0]);
+    out.innerHTML = html + play(b[0], !!window.NSIcs);
+    wire();
+    if (!window.NSIcs) return;
+    var rows = p.pre.map(function (r, i) {
+      return { date: new Date(day.getTime() - (3 - i) * 864e5).toISOString().slice(0, 10), tz: a[1], city: a[0], bed: r.bed, wake: r.wake };
+    }).concat({ date: iso, tz: b[1], city: b[0], bed: bed, wake: wake });
+    var uid = fromSel.value + '-' + toSel.value + '-' + iso;
+    $('jl-ics').onclick = function () {
+      var stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+      window.NSIcs.save(calendar(rows, bed, wake, 'https://nomadswipe.com/jet-lag.html' + query, uid, stamp), 'jet-lag-plan.ics');
+      if (window.gtag) window.gtag('event', 'jet_lag_ics_download');
+    };
+  }
+  function wire() {
     $('jl-print').onclick = function () { window.print(); };
     $('jl-share').onclick = function () {
       if (navigator.share) { navigator.share({ title: 'Jet lag plan', url: location.href }).catch(function () {}); return; }
@@ -92,8 +126,9 @@
     };
   }
   function hours(m) { var h = Math.floor(m / 60), r = m % 60; return h + (h === 1 ? ' hour' : ' hours') + (r ? ' ' + r + ' minutes' : ''); }
-  function play(city) {
-    return '<p class="pk-act"><button type="button" class="btn sec" id="jl-print">Print</button> <button type="button" class="btn sec" id="jl-share">Share this plan</button></p>' +
+  function play(city, ics) {
+    return '<p class="pk-act"><button type="button" class="btn sec" id="jl-print">Print</button> <button type="button" class="btn sec" id="jl-share">Share this plan</button>' +
+      (ics ? ' <button type="button" class="btn sec" id="jl-ics">Add to my calendar</button>' : '') + '</p>' +
       '<p><a class="btn" href="/go/app/result/jet-lag" rel="nofollow">Plan what to see in ' + esc(city) + ' on NomadSwipe (Android or iPhone)</a></p>';
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
