@@ -310,7 +310,7 @@
       var p = document.createElement("p"), a = document.createElement("a");
       p.className = "deck-card";
       p.textContent = c.n + " of your " + total + " places are in our " + c.city + " deck. ";
-      a.href = "/go/app/deckcard/itinerary-to-map-" + c.slug;
+      a.href = "/go/app/deckcard/itinerary-to-map-" + c.slug + "?d=" + c.slug; // go.js puts it in the Play referrer, the app opens that deck
       a.rel = "nofollow";
       a.textContent = "Swipe them in NomadSwipe";
       p.appendChild(a);
@@ -401,7 +401,7 @@
     var kept = $("text").value.split("\n").some(function (l) { return l.trim() && linked.indexOf(l) > -1; });
     var city = kept ? hashParam(linkHash, "city").replace(/\s+/g, " ").trim().slice(0, 80) : "", all = $("text").value + "\n" + city;
     var cities = snap ? citiesIn(all, snap.places) : null, hits = [], bias = null;
-    if (window.nsListDest) nsListDest.tag(all); // Play links carry the city the list names (nsdest)
+    var dest = window.nsListDest && nsListDest.tag(all); // Play links carry the city the list names (nsdest)
     list.innerHTML = ""; found = [];
     $("exports").hidden = true; $("fix").hidden = true;
     sendMap();
@@ -443,6 +443,7 @@
       if (flagged) status.textContent += " " + flagged + " stop" + (flagged > 1 ? "s" : "") + " to check against stored opening hours.";
       $("fix").hidden = !flagged;
       $("exports").hidden = !found.length;
+      if (window.nsListDest && !dest && hits.some(Boolean)) nsListDest.tag(deckSummary(hits)[0].city); // no city in the text: the one most places belong to
       deckCards(hits, lines.length);
       draw();
       // Only the city these lookups used, so the other device asks the same questions. Stops with their own coordinates get no link: it carries names only.

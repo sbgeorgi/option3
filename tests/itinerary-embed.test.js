@@ -3,6 +3,7 @@ const fs = require("fs"), path = require("path"), assert = require("assert");
 const r = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 const e = r("embed/itinerary-to-map.html"), full = r("itinerary-to-map.html");
 assert(/<script src="\/static\/itinerary-map\.js"/.test(e), "embed loads the converter script");
+assert(/<script src="\/static\/list-dest\.js" defer><\/script>\n<script src="\/static\/itinerary-map\.js"/.test(e), "embed tags its app links with the list's city");
 for (const id of ["text", "go", "status", "map", "results", "deck-cards", "fix", "exports", "kml", "csv", "start-day"])
   assert(e.includes('id="' + id + '"') && full.includes('id="' + id + '"'), "same DOM id as the full page: " + id);
 assert(/noindex/.test(e) && e.includes('rel="canonical" href="https://nomadswipe.com/itinerary-to-map.html"'));
