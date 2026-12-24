@@ -95,7 +95,23 @@
       '<p><a href="/go/play/next/schengen-calculator" target="_blank" rel="nofollow noopener">Plan the next stop in NomadSwipe</a></p></div>';
   }
 
-  var api = { toNum: toNum, toIso: toIso, stayDays: stayDays, countWindow: countWindow, firstViolation: firstViolation, check: check, aiSentence: aiSentence, aiRow: aiRow, drawCard: drawCard, nextStops: nextStops, NEXT: NEXT };
+  // Trip log in the link's fragment, which browsers never send to a server: #trips=2026-01-02.2026-01-10_2026-03-01.2026-03-09&asof=2026-04-01
+  function encodeTrips(trips, asOf) {
+    return "#trips=" + trips.map(function (t) { return t.entry + "." + t.exit; }).join("_") + (asOf ? "&asof=" + asOf : "");
+  }
+  function isDate(s) { try { return /^\d{4}-\d\d-\d\d$/.test(s) && toIso(toNum(s)) === s; } catch (e) { return false; } }
+  function decodeTrips(hash) {
+    var m = /^#trips=([0-9._-]+)(?:&asof=([0-9-]+))?$/.exec(hash || "");
+    if (!m) return null;
+    var trips = m[1].split("_").slice(0, 100).map(function (p) { var d = p.split("."); return { entry: d[0], exit: d[1] }; })
+      .filter(function (t) { return isDate(t.entry) && isDate(t.exit); });
+    return trips.length ? { trips: trips, asOf: isDate(m[2]) ? m[2] : "" } : null;
+  }
+  function tripsCsv(trips) {
+    return "Entry,Exit,Days\r\n" + trips.map(function (t) { return t.entry + "," + t.exit + "," + (toNum(t.exit) - toNum(t.entry) + 1); }).join("\r\n") + "\r\n";
+  }
+
+  var api = { encodeTrips: encodeTrips, decodeTrips: decodeTrips, tripsCsv: tripsCsv, toNum: toNum, toIso: toIso, stayDays: stayDays, countWindow: countWindow, firstViolation: firstViolation, check: check, aiSentence: aiSentence, aiRow: aiRow, drawCard: drawCard, nextStops: nextStops, NEXT: NEXT };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 
   if (typeof document !== "undefined") {
@@ -116,7 +132,8 @@
       if (shared && +shared[1] <= LIMIT && box) { box.textContent = "A shared result: " + shared[1] + " of 90 days left. Add your own trips below to check yours."; box.hidden = false; }
       var list = document.getElementById("trips"), out = document.getElementById("result"), asOf = document.getElementById("asof");
       var pad = function (n) { return (n < 10 ? "0" : "") + n; }, now = new Date();
-      asOf.value = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+      var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+      asOf.value = today;
 
       function row(entry, exit) {
         var div = document.createElement("div");
@@ -169,9 +186,23 @@
             ' <a class="btn" href="' + T.href + '"' + (window.self !== window.top ? ' target="_blank" rel="noopener"' : "") + '>' + T.cta + '</a></p>';
           out.innerHTML = T.used(asOf.value, r.used) + free + plan + ask + (window.SCHENGEN_I18N ? "" : nextStops(r.remaining)) +
             aiRow(aiSentence(r, asOf.value, location.origin + location.pathname)) +
-            (box ? '<p><button type="button" class="btn sec" id="share-card">Share this result</button></p>' : "");
+            (box ? '<p><button type="button" class="btn sec" id="share-card">Share this result</button></p>' +
+              '<p><button type="button" class="btn sec" id="trips-link">Copy a link to my trips</button> <button type="button" class="btn sec" id="trips-csv">Download CSV</button></p>' +
+              '<p class="meta">Keep the link to open this trip list again. It holds your travel dates, so share it only with people who may see them.</p>' : "");
           // shortcut: the card is English only, so pages without the #shared line (es, pt, embed) get no button; translate drawCard to widen it.
           if (box) document.getElementById("share-card").onclick = function () { shareCard(this, r.remaining, asOf.value); };
+          if (box) {
+            document.getElementById("trips-link").onclick = function () {
+              var b = this, url = location.origin + location.pathname + encodeTrips(trips, asOf.value === today ? "" : asOf.value);
+              var fail = function () { window.prompt("Copy this link", url); };
+              if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = "Link copied"; }, fail); else fail();
+            };
+            document.getElementById("trips-csv").onclick = function () {
+              var a = document.createElement("a");
+              a.href = URL.createObjectURL(new Blob([tripsCsv(trips)], { type: "text/csv" })); a.download = "schengen-trips.csv"; a.click();
+              setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+            };
+          }
           document.dispatchEvent(new CustomEvent("schengen:result", { detail: { trips: trips, asOf: asOf.value, result: r } }));
         } catch (e) {
           out.innerHTML = "";
@@ -188,7 +219,21 @@
         if (!navigator.clipboard) { var r = document.createRange(); r.selectNodeContents(code); window.getSelection().removeAllRanges(); window.getSelection().addRange(r); return done("Select and copy (Ctrl+C)"); }
         navigator.clipboard.writeText(code.textContent).then(function () { done("Copied"); }, function () { done("Copy failed: select the formula"); });
       };
-      row(); update();
+      function openTrips(hash) {
+        var log = decodeTrips(hash);
+        if (!log) return false;
+        list.innerHTML = ""; asOf.value = log.asOf || today;
+        log.trips.forEach(function (t) { row(t.entry, t.exit); });
+        return true;
+      }
+      if (!openTrips(window.NS_TRIPS)) row();
+      update();
+      window.addEventListener("hashchange", function () { // a second trip link opened in the same tab
+        var h = location.hash;
+        if (!/^#trips=/.test(h)) return;
+        history.replaceState(null, "", location.pathname + location.search);
+        if (openTrips(h)) update();
+      });
     });
   }
 })();

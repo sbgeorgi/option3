@@ -41,7 +41,7 @@ for (const page of ["schengen-calculator.html", "es/calculadora-schengen.html", 
     const el = () => ({ value: "", innerHTML: "", rows: [], addEventListener() {}, appendChild(d) { this.rows.push(d); }, querySelector: () => el(), querySelectorAll: () => [] });
     const document = { createElement: el, addEventListener: (_, fn) => fn(), dispatchEvent() {},
       getElementById: (id) => (new RegExp('id="' + id + '"').test(html) ? (els[id] = els[id] || el()) : null) };
-    vm.runInNewContext(fs.readFileSync(path.join(root, "schengen-calculator.js"), "utf8"), { document, window: {}, location: { search: "" }, console });
+    vm.runInNewContext(fs.readFileSync(path.join(root, "schengen-calculator.js"), "utf8"), { document, window: { addEventListener() {} }, location: { search: "" }, console });
     assert.equal(els.trips.rows.length, 1);
     assert.match(els.result.innerHTML, /class="meta"/);
   });

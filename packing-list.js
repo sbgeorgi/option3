@@ -54,7 +54,11 @@
     return c ? { hi: hi / c, lo: lo / c, rainShare: wet / c, days: c } : null;
   }
 
-  if (typeof module !== 'undefined') { module.exports = { buildList: buildList, climateFor: climateFor, CITIES: CITIES }; return; }
+  // Ticked items stay on this device, per city, month and nights. Storage can be blocked or full: the list then works without memory.
+  function readTicks(store, key) { try { var a = JSON.parse(store().getItem(key)); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function writeTicks(store, key, items) { try { if (items.length) store().setItem(key, JSON.stringify(items)); else store().removeItem(key); } catch (e) { /* no storage */ } }
+
+  if (typeof module !== 'undefined') { module.exports = { readTicks: readTicks, writeTicks: writeTicks, buildList: buildList, climateFor: climateFor, CITIES: CITIES }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var form = $('pk-form'), out = $('result'), citySel = $('pk-city'), monthSel = $('pk-month'), nightsIn = $('pk-nights');
@@ -66,15 +70,17 @@
   var qn = +q.get('nights'); nightsIn.value = String(qn >= 1 && qn <= 90 ? Math.round(qn) : 7);
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function render(groups, note) {
-    var h = '<p class="ok">' + esc(note) + '</p>', id = 0;
+  var store = function () { return window.localStorage; };
+  function render(groups, note, key) {
+    var was = readTicks(store, key), h = '<p class="ok">' + esc(note) + '</p>', id = 0;
     groups.forEach(function (gr) {
       h += '<h3>' + esc(gr[0]) + '</h3><ul class="pk-list">';
-      gr[1].forEach(function (it) { id++; h += '<li><label><input type="checkbox" id="pk' + id + '"> ' + esc(it) + '</label></li>'; });
+      gr[1].forEach(function (it) { id++; h += '<li><label><input type="checkbox" id="pk' + id + '" value="' + esc(it) + '"' + (was.indexOf(it) >= 0 ? ' checked' : '') + '> ' + esc(it) + '</label></li>'; });
       h += '</ul>';
     });
     h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Print</button> <button type="button" class="btn sec" id="pk-share">Share this list</button></p>';
     out.innerHTML = h;
+    out.onchange = function () { writeTicks(store, key, Array.prototype.map.call(out.querySelectorAll('input:checked'), function (i) { return i.value; })); };
     $('pk-print').onclick = function () { window.print(); };
     $('pk-share').onclick = function () {
       if (navigator.share) { navigator.share({ title: 'Packing list', url: location.href }).catch(function () {}); return; }
@@ -87,6 +93,7 @@
     var nights = Math.min(90, Math.max(1, Math.round(+nightsIn.value) || 7));
     nightsIn.value = String(nights);
     history.replaceState(null, '', '?city=' + key + '&month=' + month + '&nights=' + nights);
+    var tickKey = 'ns_pack:' + key + ':' + month + ':' + nights;
     out.innerHTML = '<p>Reading the weather for ' + esc(c[0]) + '…</p>';
     var y = new Date().getFullYear();
     var url = 'https://archive-api.open-meteo.com/v1/archive?latitude=' + c[1] + '&longitude=' + c[2] + '&start_date=' + (y - 3) +
@@ -95,9 +102,9 @@
       var cl = climateFor(d.daily, month);
       if (!cl) throw new Error('no days');
       render(buildList(cl, nights), c[0] + ' in ' + MONTHS[month - 1] + ', ' + (y - 3) + '–' + (y - 1) + ' average: highs ' + Math.round(cl.hi) +
-        ' °C, lows ' + Math.round(cl.lo) + ' °C, rain on ' + Math.round(cl.rainShare * 100) + '% of days.');
+        ' °C, lows ' + Math.round(cl.lo) + ' °C, rain on ' + Math.round(cl.rainShare * 100) + '% of days.', tickKey);
     }).catch(function () {
-      render(buildList(null, nights), 'The weather source did not answer, so this list has no weather items. Try again in a minute.');
+      render(buildList(null, nights), 'The weather source did not answer, so this list has no weather items. Try again in a minute.', tickKey);
     });
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
