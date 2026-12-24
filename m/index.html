@@ -83,7 +83,8 @@ html.ios #ios{order:-1}
     return;
   }
   var path = 'm/' + m[1].toLowerCase();
-  if (/iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1)) {  // iOS 1.0.2 has no match screen (B030384)
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+  if (ios) {  // iOS 1.0.2 has no match screen (B030384)
     $('lead').textContent = 'Match invites do not work on iPhone yet.';
     $('lead').classList.add('ios-now');
     $('update').style.display = 'none';
@@ -107,7 +108,7 @@ html.ios #ios{order:-1}
     if (p && p.expired === true) {
       $('title').textContent = 'This invite has ended';
       $('meta').textContent = 'Ask your friend for a new one, or start swiping a city on your own.';
-      $('lead').textContent = 'Install NomadSwipe to start your own match.';
+      if (!ios) $('lead').textContent = 'Install NomadSwipe to start your own match.';
       $('open').style.display = $('update').style.display = $('desk').style.display = 'none';
       $('play').href = $('play').href.replace(/nsmatch%(25)?3D[0-9a-f]{10}%(25)?26/g, '');  // a dead code would greet the new install with an error
       var pair = document.querySelector('.pair');

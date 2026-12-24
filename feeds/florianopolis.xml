@@ -4,29 +4,8 @@
   <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feeds/florianopolis.xml"/>
   <link rel="alternate" type="text/html" href="https://nomadswipe.com/cities/florianopolis.md"/>
   <id>https://nomadswipe.com/feeds/florianopolis.xml</id>
-  <updated>2026-12-24T00:25:37Z</updated>
+  <updated>2026-12-23T08:48:35Z</updated>
   <author><name>NomadSwipe</name></author>
-  <entry>
-    <title>New in Florianópolis: Álvaro de Carvalho Theater</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-4021c55a-85e4-5d07-a322-52b5d0ba21df</id>
-    <updated>2026-12-24T00:25:37Z</updated>
-    <summary>Entertainment. Theaters &amp; performance venues. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Florianópolis: Italo-Brazilian Circle of Santa Catarina</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-d637c0e8-ac41-5393-ab8d-a79c321b5984</id>
-    <updated>2026-12-24T00:25:37Z</updated>
-    <summary>Cultural center. Cultural center. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Florianópolis: LayBack Park</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-cf7608ef-2503-511c-8d06-078a3c6cbeef</id>
-    <updated>2026-12-24T00:25:37Z</updated>
-    <summary>Skate park. Skate park. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
   <entry>
     <title>New in Florianópolis: Praia da Armação</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
@@ -74,63 +53,42 @@
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-295634a3-4d7c-50b2-84d9-2f66eba5b434</id>
     <updated>2026-12-23T06:00:41Z</updated>
-    <summary>Beach. Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
     <title>New in Florianópolis: Gravata Beach</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-8aa9d381-40e4-52d9-83df-8280107a537e</id>
     <updated>2026-12-23T06:00:41Z</updated>
-    <summary>Beach. Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
     <title>New in Florianópolis: Joaquina Beach</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-c91efebd-fc7a-558e-a81f-c6388dd736fb</id>
     <updated>2026-12-23T06:00:41Z</updated>
-    <summary>Beach. Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
     <title>New in Florianópolis: Mole Beach</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-2e07b76d-ceef-558f-95dd-fea106957df1</id>
     <updated>2026-12-23T06:00:41Z</updated>
-    <summary>Beach. Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
     <title>New in Florianópolis: Praia Barra da Lagoa</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-8b82199b-ba8d-5a2e-94a0-f02aaa480307</id>
     <updated>2026-12-23T06:00:41Z</updated>
-    <summary>Beach. Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
     <title>New in Florianópolis: Praia da Galheta</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-a350bacf-861d-531a-b026-fa2ed0daf733</id>
     <updated>2026-12-23T06:00:41Z</updated>
-    <summary>Beach. Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Florianópolis: China In Box Floripa - Restaurante de Comida Chinesa</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-15c18208-b41b-5e8a-a6fe-62ac493e22af</id>
-    <updated>2026-12-02T00:46:14Z</updated>
-    <summary>Chinese. Chinese restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Florianópolis: Dolce Vita Restaurante</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-c26b4281-82a0-5133-af3b-80798a18dbb2</id>
-    <updated>2026-12-02T00:46:14Z</updated>
-    <summary>Seafood. Seafood restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Florianópolis: Pousada Native</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-2fa23057-bb5d-56fc-a842-7173bba1fb3d</id>
-    <updated>2026-12-02T00:46:14Z</updated>
-    <summary>Bed and breakfast. Bed &amp; breakfast. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
     <title>New in Florianópolis: Casa no Centro, Beira-mar Norte é Destino Floripa</title>
@@ -140,10 +98,52 @@
     <summary>Vacation rental. Vacation rentals. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Florianópolis: ORI Boteco Santa Monica</title>
+    <title>New in Florianópolis: Brew House Catarina</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-7eef9a55-fb2e-56c8-b793-99515834f244</id>
-    <updated>2026-12-02T00:46:13Z</updated>
-    <summary>Cocktail. Cocktail bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-499c67d1-feac-5bf3-9bcd-9462ed6af9fa</id>
+    <updated>2026-12-02T00:46:12Z</updated>
+    <summary>Brewery. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Florianópolis: Green Island Sports Bar</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-3c2188f1-f3ad-5ed1-b6bc-134a36a0ed14</id>
+    <updated>2026-12-02T00:46:12Z</updated>
+    <summary>Sports bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Florianópolis: Residencial Chamonix</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-1c830b0a-d437-5e37-9c27-8c8ca155c83d</id>
+    <updated>2026-12-02T00:46:12Z</updated>
+    <summary>Condominium. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Florianópolis: Tri Hotel Florianópolis</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-d39d71ea-2d30-5b60-a3b6-99edddd761c4</id>
+    <updated>2026-12-02T00:46:12Z</updated>
+    <summary>Cabin. Hotel. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Florianópolis: Floripa Comedy Club</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-7f118dde-7956-5717-9f22-d45906240e44</id>
+    <updated>2026-12-02T00:46:11Z</updated>
+    <summary>Comedy club. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Florianópolis: Rei de Copas Sport Bar</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-3f7940f1-47a6-5994-9003-c2553b713cf9</id>
+    <updated>2026-12-02T00:46:11Z</updated>
+    <summary>Sports bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Florianópolis: Bob's Burger - Mercado Público Florianópolis</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/florianopolis?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-florianopolis"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-1298ec74-d33b-54a6-84a7-fd88146c5c70</id>
+    <updated>2026-12-02T00:46:05Z</updated>
+    <summary>Fast food. Fast food restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
 </feed>

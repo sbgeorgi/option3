@@ -35,41 +35,6 @@
     <summary>Market. Shopping center. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>Closed in Rio de Janeiro: Arpoador</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
-    <id>tag:nomadswipe.com,2026:closed:poi-v2-335c0cbd-5b94-55e7-b2c6-4913d5496abf</id>
-    <updated>2026-12-24T06:44:57Z</updated>
-    <summary>Marked closed on 24 Dec 2026. Beach. Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>Closed in Rio de Janeiro: Centro Cultural Banco do Brasil (CCBB)</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
-    <id>tag:nomadswipe.com,2026:closed:poi-v2-4083a8ea-d0ef-5e48-8254-e483539d3b86</id>
-    <updated>2026-12-24T06:44:57Z</updated>
-    <summary>Marked closed on 24 Dec 2026. Cultural center. Cultural center. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>Closed in Rio de Janeiro: Museu da República (Palácio do Catete)</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
-    <id>tag:nomadswipe.com,2026:closed:poi-v2-d8411d2f-baa2-50a0-b8cf-5d9f179dcbf9</id>
-    <updated>2026-12-24T06:44:57Z</updated>
-    <summary>Marked closed on 24 Dec 2026. Museum. Museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>Closed in Rio de Janeiro: Praia do Leme</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
-    <id>tag:nomadswipe.com,2026:closed:poi-v2-e944ff45-3806-5dd3-a278-cdfbaf68db5e</id>
-    <updated>2026-12-24T06:44:57Z</updated>
-    <summary>Marked closed on 24 Dec 2026. Beach. Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>Closed in Rio de Janeiro: Theatro Municipal do Rio de Janeiro</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
-    <id>tag:nomadswipe.com,2026:closed:poi-v2-4c6a5953-2af7-51fc-9d14-8bc62608469b</id>
-    <updated>2026-12-24T06:44:57Z</updated>
-    <summary>Marked closed on 24 Dec 2026. Entertainment. Theaters &amp; performance venues. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
     <title>New in Rio de Janeiro: Arcos da Lapa</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-8b4ca3c5-82a1-5e0e-87ce-49ebb00446ac</id>
@@ -84,66 +49,101 @@
     <summary>Landmark. Rio's samba school parade avenue. Carnival 2027 parades: Série Ouro 5-6 February, Grupo Especial 7-9 February, Champions' Parade 13 February 2027. Photo: Ben Tavener from Curitiba, Brazil, CC BY 2.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
+    <title>New in Rio de Janeiro: Praia da Joatinga</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
+    <id>tag:nomadswipe.com,2026:new:osm-way-15065599</id>
+    <updated>2026-12-23T08:48:35Z</updated>
+    <summary>Beach. Beach. Photo: Rodrigo Soldon from Rio de Janeiro, Brazil, CC BY 2.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
     <title>New in Rio de Janeiro: Praia de Icaraí</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
     <id>tag:nomadswipe.com,2026:new:osm-way-29146976</id>
-    <updated>2026-12-24T03:59:55Z</updated>
+    <updated>2026-12-23T08:48:35Z</updated>
     <summary>Beach. Beach. Photo: Marinelson Almeida - Traveling through Brazil from Niteroi, Brasil, CC BY 2.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Rio de Janeiro: João Caetano Theater</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-8c03274a-46f7-52df-a600-7fb6972f2e37</id>
-    <updated>2026-12-24T03:59:52Z</updated>
-    <summary>Entertainment. Theaters &amp; performance venues. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
     <title>New in Rio de Janeiro: Praia de Ipanema</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
     <id>tag:nomadswipe.com,2026:new:osm-way-42364539</id>
-    <updated>2026-12-24T03:59:49Z</updated>
+    <updated>2026-12-23T08:48:35Z</updated>
     <summary>Beach. Beach. Photo: rasaints, CC BY-SA 3.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rio de Janeiro: Galpão Gamboa</title>
+    <title>New in Rio de Janeiro: Arpoador</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-1bfd8d4c-70d2-5301-a698-3691d54f40c9</id>
-    <updated>2026-12-24T03:59:46Z</updated>
-    <summary>Entertainment. Theaters &amp; performance venues. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-335c0cbd-5b94-55e7-b2c6-4913d5496abf</id>
+    <updated>2026-12-23T06:00:41Z</updated>
+    <summary>Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rio de Janeiro: Churumello Circus</title>
+    <title>New in Rio de Janeiro: Itaipu Beach</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-759c7fdb-fe4a-5cda-9232-4b37009eee29</id>
-    <updated>2026-12-24T03:59:26Z</updated>
-    <summary>Entertainment. Arts &amp; entertainment. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-08960c94-9a19-5350-a5e5-9f007b2f9192</id>
+    <updated>2026-12-23T06:00:41Z</updated>
+    <summary>Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rio de Janeiro: Favela Museum</title>
+    <title>New in Rio de Janeiro: Praia da Barra</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-1fa57434-64c5-5ce1-8aae-636156dcd22c</id>
-    <updated>2026-12-24T03:59:23Z</updated>
-    <summary>Art museum. Art museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-1bbf26f6-85e5-5ed5-9d2c-a1cc29bfe1d0</id>
+    <updated>2026-12-23T06:00:41Z</updated>
+    <summary>Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rio de Janeiro: municipal arts center calouste gulbenkian</title>
+    <title>New in Rio de Janeiro: Praia do Flamengo</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-20c7bb0e-0ef7-5a24-8179-d8e6844a6131</id>
-    <updated>2026-12-24T03:59:20Z</updated>
-    <summary>Entertainment. Arts &amp; entertainment. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-ccaf2e24-2b92-53ee-89f0-2054608f9973</id>
+    <updated>2026-12-23T06:00:41Z</updated>
+    <summary>Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rio de Janeiro: Museu de Arte Contemporânea de Niterói</title>
+    <title>New in Rio de Janeiro: Praia do Leme</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-08c1cb64-bdcc-54fd-a0f9-4ddd442bf674</id>
-    <updated>2026-12-24T03:59:18Z</updated>
-    <summary>Art museum. Art museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-e944ff45-3806-5dd3-a278-cdfbaf68db5e</id>
+    <updated>2026-12-23T06:00:41Z</updated>
+    <summary>Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Rio de Janeiro: Big Ben Pub - Karaokê com Banda ao Vivo</title>
+    <title>New in Rio de Janeiro: Praia Do Vidigal</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-92b9fd86-ac52-552f-bfe1-ad0626258ce9</id>
-    <updated>2026-12-24T03:58:37Z</updated>
-    <summary>Entertainment. Karaoke. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-0533578c-8829-542e-993f-e65b3070c0b4</id>
+    <updated>2026-12-23T06:00:41Z</updated>
+    <summary>Beach. Attractions &amp; activities. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Rio de Janeiro: Quebra Mar da Barra</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-e10f923b-8943-5880-be4f-5a33fbf32b9d</id>
+    <updated>2026-12-23T06:00:41Z</updated>
+    <summary>Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Rio de Janeiro: Sossego Beach</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-afe226f9-d6c1-5bb4-a1b3-c78a67fcae21</id>
+    <updated>2026-12-23T06:00:41Z</updated>
+    <summary>Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Rio de Janeiro: Janete Costa Museum of Popular Art</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-940b2ae4-2371-561d-b4aa-ae82332cf6bd</id>
+    <updated>2026-12-11T23:19:40Z</updated>
+    <summary>Art gallery. Museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Rio de Janeiro: Urbi et Orbi - Operator Travel and Tourism</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-182a1b9f-dba8-52ee-8fbf-f347b3bee01f</id>
+    <updated>2026-12-11T23:19:37Z</updated>
+    <summary>Tours. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>New in Rio de Janeiro: ART &amp; arte &amp; Art &amp; ArT Galeria SV45</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rio-de-janeiro?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rio-de-janeiro"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-21ccce24-5ba5-5904-b977-4935b66269fd</id>
+    <updated>2026-12-11T23:19:37Z</updated>
+    <summary>Art gallery. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
 </feed>
