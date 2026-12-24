@@ -82,6 +82,20 @@ test("a card link fills the form: known cities only, name capped, thank-you page
   assert.deepEqual(fromQuery(href.slice(href.indexOf("?")), cities), { city: "São Paulo", other: "", name: 'A&B "x"' });
 });
 
+test("partner pages with a website offer the city card, and the snippet names the buyer type (Be832a4)", () => {
+  const page = fs.readFileSync(__dirname + "/../embed/index.html", "utf8"), script = page.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const snippet = (search) => {
+    const box = { value: page.match(/<textarea id="embed-code"[^>]*>([\s\S]*?)<\/textarea>/)[1] };
+    new Function("document", "location", "fetch", script)({ getElementById: () => box }, { search }, () => new Promise(() => {}));
+    return box.value;
+  };
+  for (const [file, src] of [["for-hosts", "host"], ["for-hostels", "hostel"], ["for-colivings", "coliving"], ["for-guides", "guide"]]) {
+    assert.ok(fs.readFileSync(__dirname + "/../" + file + ".html", "utf8").includes('<a href="/embed/?src=' + src + '">Add five places for your city</a>'), file);
+    assert.ok(snippet("?src=" + src).includes("/embed/city.html?city=lisbon&src=" + src), src);
+  }
+  for (const q of ["", "?src=%22%3E", "?src=" + "a".repeat(25)]) assert.ok(!snippet(q).includes("src=a") && snippet(q) === snippet(""), q);
+});
+
 test("every city card has 12 distinct places", () => {
   const d = JSON.parse(fs.readFileSync(__dirname + "/../data/host-card-places.json", "utf8"));
   assert.ok(Object.keys(d.cities).length >= 5);

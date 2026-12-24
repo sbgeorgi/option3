@@ -19,6 +19,9 @@ a{color:#00456B}
 <p id="cities">Loading...</p>
 <p>Live preview: <a href="/embed/test.html">three cities</a>. A WordPress shortcode version is the NomadSwipe City Card plugin.</p>
 <script>
+// ?src=<buyer type> from a partner page goes into the snippet, the same shape city.js accepts for its links.
+var src = new URLSearchParams(location.search).get("src") || "";
+if (/^[a-z0-9-]{1,24}$/.test(src)) { var code = document.getElementById("embed-code"); code.value = code.value.replace("city=lisbon", "city=lisbon&src=" + src); }
 fetch("/data/host-card-places.json").then(function (r) { return r.json(); }).then(function (d) {
   document.getElementById("cities").textContent = Object.keys(d.cities).map(function (c) {
     return c + " (" + c.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ")";

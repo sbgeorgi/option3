@@ -31,6 +31,8 @@ function build(b, html, js) {
   const robots = /<meta name="robots" content="[^"]*">/, page = path.join(root, b.slug + ".html");
   const kept = fs.existsSync(page) && fs.readFileSync(page, "utf8").match(robots);
   if (kept) one(robots, kept[0]);
+  // Buyers with a website can frame the city card; src names the buyer type in the snippet /embed/ hands out (Be832a4).
+  one(/  <p>See also: /, '  <p><strong>Have a website?</strong> <a href="/embed/?src=' + b.src + '">Add five places for your city</a>.</p>\n  <p>See also: ');
   html = html.replace(/for-travel-agents/g, b.slug).replace(/\/go\/app\/agent\//g, "/go/app/" + b.place + "/")
     .replace(/travel-agent/g, b.src).replace(/<a href="for-hosts.html">Guest card for rental hosts<\/a> &middot; /, '<a href="for-hosts.html">Guest card for rental hosts</a> &middot; <a href="for-travel-agents.html">Links for travel advisors</a> &middot; ');
   const out = js.replace(/for-travel-agents/g, b.slug).replace(/Travel-advisor city links \(B5ff2ae\): city \+ optional client tag/, "Buyer city links (B1319cb, built by tools/build-for-buyers.js): city + optional tag").replace(/\/go\/app\/agent\//g, "/go/app/" + b.place + "/")
