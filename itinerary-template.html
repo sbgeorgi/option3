@@ -236,6 +236,7 @@
   <div class="actions">
     <button type="button" class="btn" id="copy-btn">Copy as text</button>
     <button type="button" class="btn btn-ghost" id="print-btn">Print or save as PDF</button>
+    <button type="button" class="btn btn-ghost" id="clear-btn">Clear</button>
     <p id="status" class="meta" role="status"></p>
   </div>
 
@@ -373,6 +374,22 @@
 
   function val(el) { return el.value.trim(); }
 
+  // The typed sheet stays on this device, so a reload or a store tap does not lose it. Storage can throw (private mode).
+  var KEY = 'ns_itinerary', fields = [].slice.call(document.querySelectorAll('.sheet input'));
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY));
+    if (Array.isArray(saved)) fields.forEach(function (f, i) { if (typeof saved[i] === 'string') f.value = saved[i]; });
+  } catch (e) { /* no storage */ }
+  document.querySelector('.sheet').addEventListener('input', function () {
+    try { localStorage.setItem(KEY, JSON.stringify(fields.map(function (f) { return f.value; }))); } catch (e) { /* no storage */ }
+  });
+  document.getElementById('clear-btn').addEventListener('click', function () {
+    if (!window.confirm('Clear the whole sheet?')) return;
+    fields.forEach(function (f) { f.value = ''; });
+    try { localStorage.removeItem(KEY); } catch (e) { /* no storage */ }
+    status.textContent = 'Sheet cleared.';
+  });
+
   // Plain text of the sheet: header fields, then each day and its filled stops.
   function planText() {
     var lines = [];
@@ -393,6 +410,7 @@
         lines.push('- ' + parts.join(' | '));
       });
     });
+    lines.push('', 'Made with https://nomadswipe.com/itinerary-template.html?utm_source=copy_sheet');
     return lines.join('\n');
   }
 
