@@ -51,14 +51,18 @@
       return "landing + " + dur(m) + (land.value ? " (" + clock(land.value, m) + ")" : "");
     }
 
+    function shareLine(t) { var b = $("share"); if (b && b.setAttribute) b.setAttribute("data-share-line", t); }
+
     function render() {
       if (!data) return;
       var hours = parseFloat(hrs.value), city = sel.value, c = data.cities[city];
       window.NSDest && NSDest.apply(city); // the picked city rides in the Play referrer (nsdest)
       res.replaceChildren();
+      shareLine(""); // no stale line after a bad entry
       if (window.NSResultQR) NSResultQR(null);
       if (!(hours >= 1 && hours <= 48)) { res.appendChild(el("p", "Enter a layover between 1 and 48 hours.", "err")); return; }
       var r = plan(data, city, hours, parseInt(clr.value, 10)), ul = el("ul", null, "pk-list");
+      shareLine(hours + " h layover in " + city + " (" + c.airport + "): " + (r.ok ? dur(r.window) + " in the city" : "not enough time to leave the airport"));
       [["Leave the airport by", when(r.leaveAirport)],
        ["In the centre (" + c.arrive + ")", when(r.inCentre)],
        ["Leave the centre by", when(r.leaveCentre)],

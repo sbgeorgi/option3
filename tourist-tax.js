@@ -159,9 +159,11 @@
         price.closest("label").firstChild.nodeValue = (c.priceLabel || "Price per night (EUR)") + " ";
         update();
       }
+      function shareLine(t) { var b = $("share"); if (b && b.setAttribute) b.setAttribute("data-share-line", t); }
       function update() {
         var c = CITIES[city.value];
         out.innerHTML = "";
+        shareLine(""); // no stale line after a bad entry
         if (window.NSResultQR) NSResultQR(null);
         var p = document.createElement("p");
         try {
@@ -170,6 +172,7 @@
           p.className = "ok";
           p.textContent = "Total tourist tax: " + eur(r.totalCents) + ". Per night: " + eur(r.perNightCents) + " (total divided by the " + (+nights.value) + " nights entered).";
           out.appendChild(p);
+          shareLine("Tourist tax in " + c.name + ": " + eur(r.totalCents) + " (" + r.detail + ")");
           var d = document.createElement("p"); d.className = "meta"; d.textContent = r.detail + ". Rates as of " + (CITIES[city.value].asOf || AS_OF) + "."; out.appendChild(d);
           if (chose) {
             var a = document.createElement("a");

@@ -75,14 +75,14 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var store = function () { return window.localStorage; };
-  function render(groups, note, key, cls) {
+  function render(groups, note, key, cls, line) {
     var was = readTicks(store, key), h = '<p class="' + (cls || 'ok') + '">' + esc(note) + '</p>', id = 0;
     groups.forEach(function (gr) {
       h += '<h3>' + esc(gr[0]) + '</h3><ul class="pk-list">';
       gr[1].forEach(function (it) { id++; h += '<li><label><input type="checkbox" id="pk' + id + '" value="' + esc(it) + '"' + (was.indexOf(it) >= 0 ? ' checked' : '') + '> ' + esc(it) + '</label></li>'; });
       h += '</ul>';
     });
-    h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Print</button> <button type="button" class="btn sec" id="pk-share" data-share data-page-type="tool">Share this list</button></p>';
+    h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Print</button> <button type="button" class="btn sec" id="pk-share" data-share data-share-line="' + esc(line) + '" data-page-type="tool">Share this list</button></p>';
     var picked = key.split(':')[1];
     if (chose) h += '<p><a class="btn" href="/go/app/result/packing-list" rel="nofollow">' + (window.NSDest && NSDest.slug(picked) ? 'See what to do in ' + esc(CITIES[picked][0]) + ' in NomadSwipe' : 'See what to do there in NomadSwipe') + '</a></p>';
     out.innerHTML = h;
@@ -101,6 +101,7 @@
     nightsIn.value = String(nights);
     history.replaceState(null, '', '?' + (chose ? 'city=' + key + '&' : '') + 'month=' + month + '&nights=' + nights); // an unpicked default city stays out of the address
     var tickKey = 'ns_pack:' + key + ':' + month + ':' + nights;
+    var head = 'Packing list: ' + c[0] + ', ' + nights + (nights === 1 ? ' night' : ' nights') + ' in ' + MONTHS[month - 1];
     if (window.NSResultQR) window.NSResultQR(null);
     out.innerHTML = '<p>Reading the weather for ' + esc(c[0]) + '…</p>';
     var y = new Date().getFullYear();
@@ -110,9 +111,9 @@
       var cl = climateFor(d.daily, month);
       if (!cl) throw new Error('no days');
       render(buildList(cl, nights), c[0] + ' in ' + MONTHS[month - 1] + ', ' + (y - 3) + '–' + (y - 1) + ' average: highs ' + Math.round(cl.hi) +
-        ' °C, lows ' + Math.round(cl.lo) + ' °C, rain on ' + Math.round(cl.rainShare * 100) + '% of days.', tickKey);
+        ' °C, lows ' + Math.round(cl.lo) + ' °C, rain on ' + Math.round(cl.rainShare * 100) + '% of days.', tickKey, '', head + ' (average highs ' + Math.round(cl.hi) + ' °C, lows ' + Math.round(cl.lo) + ' °C, rain on ' + Math.round(cl.rainShare * 100) + '% of days)');
     }).catch(function () {
-      render(buildList(null, nights), 'The weather source did not answer, so this list has no weather items. Try again in a minute.', tickKey, 'hint');
+      render(buildList(null, nights), 'The weather source did not answer, so this list has no weather items. Try again in a minute.', tickKey, 'hint', head);
     });
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); chose = true; run(); });
