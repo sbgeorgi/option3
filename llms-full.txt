@@ -3334,7 +3334,7 @@ Fix this trip in the app. Swap the flagged stops in NomadSwipe: swipe real place
 
 Download KML (Google My Maps) Download CSV
 
-Open this map on your phone. Scan the QR code or copy the link. Copy link
+Open this map on another device. Scan the QR code or copy the link. Copy link
 
 #### What the reality check covers
 

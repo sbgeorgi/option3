@@ -378,7 +378,7 @@
       img.src = qr.createDataURL(4, 16); img.alt = "QR code that opens this map on your phone";
       qrBox.appendChild(img);
     }
-    var said = (phone ? "Send this map to another device." : qrBox.firstChild ? "Scan with your phone's camera, or copy the link." : "Copy the link and send it to your phone.")
+    var said = (phone ? "The link opens the same places." : qrBox.firstChild ? "Scan with your phone's camera, or copy the link." : "Copy the link and send it to your phone.")
       + (found.length > MAX_LINES ? " The link holds the first " + MAX_LINES + " places." : "");
     note.textContent = said;
     btn.textContent = share ? "Share link" : "Copy link";
