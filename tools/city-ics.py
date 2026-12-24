@@ -60,9 +60,9 @@ def calendar(slug, city, country, cc, n, closed):
         desc = f"National public holiday in {country}: banks, offices and many shops close, and opening hours can change. Source: {src}."
         if d in FRIDAY_DAYS:
             desc += f" In NomadSwipe's stored hours for {city}, {closed} of {n} places are listed as closed on Fridays (9 December 2026)."
-        desc += f" Plan {city} by swiping real places: {SITE}/go/app/ics/{slug}"
+        desc += f" Plan {city} by swiping real places: {SITE}/go/app/ics/{slug}?d={slug}"
         L += ["BEGIN:VEVENT", f"UID:{slug}-{d}-{i}@nomadswipe.com", f"DTSTAMP:{STAMP}", f"DTSTART;VALUE=DATE:{d.replace('-', '')}", f"DTEND;VALUE=DATE:{end}",
-              f"SUMMARY:{esc(city + ': ' + name)}", f"DESCRIPTION:{esc(desc)}", f"URL:{SITE}/go/app/ics/{slug}", "CATEGORIES:Public holiday", "TRANSP:TRANSPARENT", "END:VEVENT"]
+              f"SUMMARY:{esc(city + ': ' + name)}", f"DESCRIPTION:{esc(desc)}", f"URL:{SITE}/go/app/ics/{slug}?d={slug}", "CATEGORIES:Public holiday", "TRANSP:TRANSPARENT", "END:VEVENT"]
     L.append("END:VCALENDAR")
     return "".join(fold(x) + "\r\n" for x in L)
 
@@ -95,7 +95,7 @@ def check(root="."):
         for s, e in zip(starts, ends):
             d = date.fromisoformat(f"{s[:4]}-{s[4:6]}-{s[6:]}")
             assert len(s) == 8 and "20261225" <= s <= "20271231" and e == (d + timedelta(days=1)).strftime("%Y%m%d"), (s, e)
-        assert sum(x.startswith("DESCRIPTION:") and "Source: " in x and f"/go/app/ics/{slug}" in x for x in unfolded) == len(ev), "source line and app link on every event"
+        assert sum(x.startswith("DESCRIPTION:") and "Source: " in x and f"/go/app/ics/{slug}?d={slug}" in x for x in unfolded) == len(ev), "source line and app link on every event"
         assert f'href="/data/calendars/{slug}-2027.ics"' in page and f'href="webcal://nomadswipe.com/data/calendars/{slug}-2027.ics"' in page, f"{slug}: not linked on data/city-calendars.html"
         assert f'href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnomadswipe.com%2Fdata%2Fcalendars%2F{slug}-2027.ics"' in page, f"{slug}: no Google Calendar link"
     print("ok:", len(CITIES), "calendars,", sum(len(HOL[c[3]]) for c in CITIES), "events")

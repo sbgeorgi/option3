@@ -20,8 +20,8 @@ DESCRIPTION:National public holiday in United States: banks\, offices and m
  ager.at)\, national holidays\, read 14 December 2026. In NomadSwipe's stor
  ed hours for Chicago\, 3 of 186 places are listed as closed on Fridays (9 
  December 2026). Plan Chicago by swiping real places: https://nomadswipe.co
- m/go/app/ics/chicago
-URL:https://nomadswipe.com/go/app/ics/chicago
+ m/go/app/ics/chicago?d=chicago
+URL:https://nomadswipe.com/go/app/ics/chicago?d=chicago
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -36,8 +36,8 @@ DESCRIPTION:National public holiday in United States: banks\, offices and m
  ager.at)\, national holidays\, read 14 December 2026. In NomadSwipe's stor
  ed hours for Chicago\, 3 of 186 places are listed as closed on Fridays (9 
  December 2026). Plan Chicago by swiping real places: https://nomadswipe.co
- m/go/app/ics/chicago
-URL:https://nomadswipe.com/go/app/ics/chicago
+ m/go/app/ics/chicago?d=chicago
+URL:https://nomadswipe.com/go/app/ics/chicago?d=chicago
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -50,8 +50,8 @@ SUMMARY:Chicago: Martin Luther King\, Jr. Day
 DESCRIPTION:National public holiday in United States: banks\, offices and m
  any shops close\, and opening hours can change. Source: Nager.Date (date.n
  ager.at)\, national holidays\, read 14 December 2026. Plan Chicago by swip
- ing real places: https://nomadswipe.com/go/app/ics/chicago
-URL:https://nomadswipe.com/go/app/ics/chicago
+ ing real places: https://nomadswipe.com/go/app/ics/chicago?d=chicago
+URL:https://nomadswipe.com/go/app/ics/chicago?d=chicago
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -64,8 +64,8 @@ SUMMARY:Chicago: Presidents Day
 DESCRIPTION:National public holiday in United States: banks\, offices and m
  any shops close\, and opening hours can change. Source: Nager.Date (date.n
  ager.at)\, national holidays\, read 14 December 2026. Plan Chicago by swip
- ing real places: https://nomadswipe.com/go/app/ics/chicago
-URL:https://nomadswipe.com/go/app/ics/chicago
+ ing real places: https://nomadswipe.com/go/app/ics/chicago?d=chicago
+URL:https://nomadswipe.com/go/app/ics/chicago?d=chicago
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -78,8 +78,8 @@ SUMMARY:Chicago: Memorial Day
 DESCRIPTION:National public holiday in United States: banks\, offices and m
  any shops close\, and opening hours can change. Source: Nager.Date (date.n
  ager.at)\, national holidays\, read 14 December 2026. Plan Chicago by swip
- ing real places: https://nomadswipe.com/go/app/ics/chicago
-URL:https://nomadswipe.com/go/app/ics/chicago
+ ing real places: https://nomadswipe.com/go/app/ics/chicago?d=chicago
+URL:https://nomadswipe.com/go/app/ics/chicago?d=chicago
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -92,8 +92,8 @@ SUMMARY:Chicago: Juneteenth National Independence Day
 DESCRIPTION:National public holiday in United States: banks\, offices and m
  any shops close\, and opening hours can change. Source: Nager.Date (date.n
  ager.at)\, national holidays\, read 14 December 2026. Plan Chicago by swip
- ing real places: https://nomadswipe.com/go/app/ics/chicago
-URL:https://nomadswipe.com/go/app/ics/chicago
+ ing real places: https://nomadswipe.com/go/app/ics/chicago?d=chicago
+URL:https://nomadswipe.com/go/app/ics/chicago?d=chicago
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -106,8 +106,8 @@ SUMMARY:Chicago: Independence Day
 DESCRIPTION:National public holiday in United States: banks\, offices and m
  any shops close\, and opening hours can change. Source: Nager.Date (date.n
  ager.at)\, national holidays\, read 14 December 2026. Plan Chicago by swip
- ing real places: https://nomadswipe.com/go/app/ics/chicago
-URL:https://nomadswipe.com/go/app/ics/chicago
+ ing real places: https://nomadswipe.com/go/app/ics/chicago?d=chicago
+URL:https://nomadswipe.com/go/app/ics/chicago?d=chicago
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -120,8 +120,8 @@ SUMMARY:Chicago: Labour Day
 DESCRIPTION:National public holiday in United States: banks\, offices and m
  any shops close\, and opening hours can change. Source: Nager.Date (date.n
  ager.at)\, national holidays\, read 14 December 2026. Plan Chicago by swip
- ing real places: https://nomadswipe.com/go/app/ics/chicago
-URL:https://nomadswipe.com/go/app/ics/chicago
+ ing real places: https://nomadswipe.com/go/app/ics/chicago?d=chicago
+URL:https://nomadswipe.com/go/app/ics/chicago?d=chicago
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -134,8 +134,8 @@ SUMMARY:Chicago: Columbus Day
 DESCRIPTION:National public holiday in United States: banks\, offices and m
  any shops close\, and opening hours can change. Source: Nager.Date (date.n
  ager.at)\, national holidays\, read 14 December 2026. Plan Chicago by swip
- ing real places: https://nomadswipe.com/go/app/ics/chicago
-URL:https://nomadswipe.com/go/app/ics/chicago
+ ing real places: https://nomadswipe.com/go/app/ics/chicago?d=chicago
+URL:https://nomadswipe.com/go/app/ics/chicago?d=chicago
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -148,8 +148,8 @@ SUMMARY:Chicago: Veterans Day
 DESCRIPTION:National public holiday in United States: banks\, offices and m
  any shops close\, and opening hours can change. Source: Nager.Date (date.n
  ager.at)\, national holidays\, read 14 December 2026. Plan Chicago by swip
- ing real places: https://nomadswipe.com/go/app/ics/chicago
-URL:https://nomadswipe.com/go/app/ics/chicago
+ ing real places: https://nomadswipe.com/go/app/ics/chicago?d=chicago
+URL:https://nomadswipe.com/go/app/ics/chicago?d=chicago
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -162,8 +162,8 @@ SUMMARY:Chicago: Thanksgiving Day
 DESCRIPTION:National public holiday in United States: banks\, offices and m
  any shops close\, and opening hours can change. Source: Nager.Date (date.n
  ager.at)\, national holidays\, read 14 December 2026. Plan Chicago by swip
- ing real places: https://nomadswipe.com/go/app/ics/chicago
-URL:https://nomadswipe.com/go/app/ics/chicago
+ ing real places: https://nomadswipe.com/go/app/ics/chicago?d=chicago
+URL:https://nomadswipe.com/go/app/ics/chicago?d=chicago
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -176,8 +176,8 @@ SUMMARY:Chicago: Christmas Day
 DESCRIPTION:National public holiday in United States: banks\, offices and m
  any shops close\, and opening hours can change. Source: Nager.Date (date.n
  ager.at)\, national holidays\, read 14 December 2026. Plan Chicago by swip
- ing real places: https://nomadswipe.com/go/app/ics/chicago
-URL:https://nomadswipe.com/go/app/ics/chicago
+ ing real places: https://nomadswipe.com/go/app/ics/chicago?d=chicago
+URL:https://nomadswipe.com/go/app/ics/chicago?d=chicago
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
