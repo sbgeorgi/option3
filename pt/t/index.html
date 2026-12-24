@@ -68,7 +68,7 @@ html.ios #ios{order:-1}
     <div class="dests" id="dests"></div>
   </section>
   <p class="note" id="desk" hidden><img width="132" height="132" alt="Código QR do link desta viagem"> <span>Escaneie para abrir esta viagem no seu celular<br><a href="/pt/get" referrerpolicy="origin">Ou baixe o NomadSwipe aqui</a></span></p>
-  <section class="stops" id="stops" hidden><h2>Os lugares, sem instalar o app</h2><ul id="stop-list"></ul><button type="button" class="btn btn-line share-btn" id="copy-list" data-share data-page-type="trip-list" data-copied="Copiado"><span>Copiar a lista</span></button></section>
+  <section class="stops" id="stops" hidden><h2>Os lugares, sem instalar o app</h2><p class="note" id="capped" hidden></p><ul id="stop-list"></ul><button type="button" class="btn btn-line share-btn" id="copy-list" data-share data-page-type="trip-list" data-copied="Copiado"><span>Copiar a lista</span></button></section>
   <p class="lead" id="lead">Instale o NomadSwipe e crie sua conta. A viagem estará em Viagens, com todos os lugares já salvos.</p>
 
   <div class="pair">
@@ -135,7 +135,15 @@ html.ios #ios{order:-1}
     $('title').textContent = p.trip_name || 'Uma viagem no NomadSwipe';
     var n = p.place_count || 0;
     $('meta').textContent = (p.sender_username ? 'De ' + p.sender_username + ' · ' : '') + n + (n === 1 ? ' lugar salvo' : ' lugares salvos');
-    window.nsStopMaps.render($('stop-list'), p.stops, navigator.userAgent, p.places);
+    if (!n) {  // B757dae: nothing was saved, so do not promise saved places
+      var cities = (p.destination_names || []).length;
+      $('lead').textContent = (cities ? 'Seu amigo escolheu cidades, mas ainda não salvou lugares. ' : 'Esta viagem ainda não tem lugares salvos. ') +
+        'Instale o NomadSwipe' + (ios ? ', volte aqui e toque em “Abrir a viagem”' : '') + (cities ? ' para começar por essas cidades.' : ' para começar a planejar.') + (join ? ' Você entra nesta viagem e vocês planejam juntos.' : '');
+      $('lead').setAttribute('data-empty-trip', '');
+    }
+    var shown = window.nsStopMaps.render($('stop-list'), p.stops, navigator.userAgent, p.places);
+    // the RPC sends at most 100 stops; place_count is the full number
+    if (n > 100 && shown) { $('capped').textContent = 'Os primeiros ' + shown + ' de ' + n + ' lugares.'; $('capped').hidden = false; }
     // share.js copies this as one plain text; the section (and button) stays hidden without stops.
     $('copy-list').nsText = [$('title').textContent].concat((p.stops || []).filter(function (s) { return s && s.name && window.nsStopMaps.googleUrl(s); })
       .map(function (s) { return s.name + ': ' + window.nsStopMaps.googleUrl(s); }), location.origin + '/' + path + (join ? '&' : '?') + 'utm_source=share_sheet').join('\n');

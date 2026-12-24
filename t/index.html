@@ -67,7 +67,7 @@ html.ios #ios{order:-1}
     <div class="dests" id="dests"></div>
   </section>
   <p class="note" id="desk" hidden><img width="132" height="132" alt="QR code of this trip link"> <span>Scan to open this trip on your phone<br><a href="/get" referrerpolicy="origin">Or get NomadSwipe here</a></span></p>
-  <section class="stops" id="stops" hidden><h2>The places, no app needed</h2><ul id="stop-list"></ul><button type="button" class="btn btn-line share-btn" id="copy-list" data-share data-page-type="trip-list" data-copied="Copied"><span>Copy the list</span></button></section>
+  <section class="stops" id="stops" hidden><h2>The places, no app needed</h2><p class="note" id="capped" hidden></p><ul id="stop-list"></ul><button type="button" class="btn btn-line share-btn" id="copy-list" data-share data-page-type="trip-list" data-copied="Copied"><span>Copy the list</span></button></section>
   <p class="lead" id="lead">Install NomadSwipe and sign up. The trip is waiting in your Trips, with every place already saved.</p>
   <div class="pair">
     <a id="play" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
@@ -133,8 +133,16 @@ html.ios #ios{order:-1}
     $('title').textContent = p.trip_name || 'A NomadSwipe trip';
     var n = p.place_count || 0;
     $('meta').textContent = (p.sender_username ? 'From ' + p.sender_username + ' · ' : '') + n + (n === 1 ? ' saved place' : ' saved places');
+    if (!n) {  // B757dae: nothing was saved, so do not promise saved places
+      var cities = (p.destination_names || []).length;
+      $('lead').textContent = (cities ? 'Your friend has picked cities but saved no places yet. ' : 'No places are saved in this trip yet. ') +
+        'Install NomadSwipe' + (ios ? ', then come back here and tap “Open the trip”' : '') + (cities ? ' to start in those cities.' : ' to start planning.') + (join ? ' You join this trip and plan it together.' : '');
+      $('lead').setAttribute('data-empty-trip', '');
+    }
     // get_trip_share_preview returns stops as [{name, lat, lng}] (migration 20261219140000); without the field the section stays hidden.
-    window.nsStopMaps.render($('stop-list'), p.stops, navigator.userAgent, p.places);
+    var shown = window.nsStopMaps.render($('stop-list'), p.stops, navigator.userAgent, p.places);
+    // the RPC sends at most 100 stops; place_count is the full number
+    if (n > 100 && shown) { $('capped').textContent = 'First ' + shown + ' of ' + n + ' places.'; $('capped').hidden = false; }
     // share.js copies this as one plain text; the section (and button) stays hidden without stops.
     $('copy-list').nsText = [$('title').textContent].concat((p.stops || []).filter(function (s) { return s && s.name && window.nsStopMaps.googleUrl(s); })
       .map(function (s) { return s.name + ': ' + window.nsStopMaps.googleUrl(s); }), location.origin + '/' + path + (join ? '&' : '?') + 'utm_source=share_sheet').join('\n');
