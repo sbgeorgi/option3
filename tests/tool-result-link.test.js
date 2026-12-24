@@ -7,8 +7,8 @@ const { dom, read } = require("./tool-dom.js");
 const result = (p, slug) => p.links().map((a) => a.attrs.href).filter((h) => h.startsWith("/go/app/result/" + slug));
 
 for (const [js, html, slug, text] of [
-  ["packing-list.js", "packing-list.html", "packing-list", "See what to do in Valencia in NomadSwipe"],
-  ["packing-list-pt.js", "pt/lista-de-mala.html", "pt-lista-de-mala", "Veja o que fazer em Valência no NomadSwipe"],
+  ["packing-list.js", "packing-list.html", "packing-list", "See what to do there in NomadSwipe"],
+  ["packing-list-pt.js", "pt/lista-de-mala.html", "pt-lista-de-mala", "Veja o que fazer lá no NomadSwipe"],
 ]) {
   test(slug + ": link for the picked city only, ?d= only for a deck city", async () => {
     const load = async (search) => {

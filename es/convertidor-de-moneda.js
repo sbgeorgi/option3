@@ -55,14 +55,10 @@
     if (days >= 1 && amt > 0) {
       html += '<p>Tu presupuesto por día' + (city ? ' en ' + esc(city) : '') + ': <strong>' + esc(money(v / days, to)) + '</strong> al día durante ' + days + (days === 1 ? ' día' : ' días') + '.</p>';
     }
-    html += '<p class="pk-act"><button type="button" class="btn sec" id="cx-share">Compartir esta conversión</button></p>';
+    html += '<p class="pk-act"><button type="button" class="btn sec" id="cx-share" data-share data-page-type="tool" data-copied="Enlace copiado">Compartir esta conversión</button></p>';
     html += '<p><a class="btn" href="/go/app/result/es-convertidor-de-moneda" rel="nofollow">Mira qué hacer' + (city ? ' en ' + esc(city) : ' allá') + ' con NomadSwipe</a></p>';
     out.innerHTML = html;
     window.NSDest && NSDest.apply(city); // la ciudad elegida va en el enlace a la app (?d= / nsdest)
-    $('cx-share').onclick = function () {
-      if (navigator.share) { navigator.share({ title: 'Conversión de moneda', url: location.href }).catch(function () {}); return; }
-      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { $('cx-share').textContent = 'Enlace copiado'; });
-    };
   }
 
   function day(unix) {

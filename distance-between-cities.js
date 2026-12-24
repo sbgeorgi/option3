@@ -143,7 +143,7 @@ function init() {
     out.textContent = "";
     var p = document.createElement("p");
     if (a === b) {
-      p.textContent = "Pick two different cities.";
+      p.textContent = "Pick two different cities."; p.className = "hint";
       out.appendChild(p);
       if (window.NSResultQR) NSResultQR(null);
       return;

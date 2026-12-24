@@ -75,16 +75,16 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var store = function () { return window.localStorage; };
-  function render(groups, note, key) {
-    var was = readTicks(store, key), h = '<p class="ok">' + esc(note) + '</p>', id = 0;
+  function render(groups, note, key, cls) {
+    var was = readTicks(store, key), h = '<p class="' + (cls || 'ok') + '">' + esc(note) + '</p>', id = 0;
     groups.forEach(function (gr) {
       h += '<h3>' + esc(gr[0]) + '</h3><ul class="pk-list">';
       gr[1].forEach(function (it) { id++; h += '<li><label><input type="checkbox" id="pk' + id + '" value="' + esc(it) + '"' + (was.indexOf(it) >= 0 ? ' checked' : '') + '> ' + esc(it) + '</label></li>'; });
       h += '</ul>';
     });
-    h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Imprimir</button> <button type="button" class="btn sec" id="pk-share">Compartilhar esta lista</button></p>';
+    h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Imprimir</button> <button type="button" class="btn sec" id="pk-share" data-share data-page-type="tool" data-copied="Link copiado">Compartilhar esta lista</button></p>';
     var picked = key.split(':')[1];
-    if (chose) h += '<p><a class="btn" href="/go/app/result/pt-lista-de-mala" rel="nofollow">' + 'Veja o que fazer em ' + esc(CITIES[picked][0]) + ' no NomadSwipe' + '</a></p>';
+    if (chose) h += '<p><a class="btn" href="/go/app/result/pt-lista-de-mala" rel="nofollow">' + (window.NSDest && NSDest.slug(picked) ? 'Veja o que fazer em ' + esc(CITIES[picked][0]) + ' no NomadSwipe' : 'Veja o que fazer lá no NomadSwipe') + '</a></p>';
     out.innerHTML = h;
     window.NSDest && NSDest.apply(chose ? picked : ''); // ?d= on the store links
     if (window.NSResultQR) window.NSResultQR(location.href);
@@ -93,10 +93,6 @@
       writeTicks(store, key, mergeTicks(readTicks(store, key), vals('input'), vals('input:checked')));
     };
     $('pk-print').onclick = function () { window.print(); };
-    $('pk-share').onclick = function () {
-      if (navigator.share) { navigator.share({ title: 'Lista de mala', url: location.href }).catch(function () {}); return; }
-      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { $('pk-share').textContent = 'Link copiado'; });
-    };
   }
 
   function run() {
@@ -116,7 +112,7 @@
       render(buildList(cl, nights), c[0] + ', ' + MONTHS[month - 1] + ', média de ' + (y - 3) + '–' + (y - 1) + ': máximas de ' + Math.round(cl.hi) +
         ' °C, mínimas de ' + Math.round(cl.lo) + ' °C, chuva em ' + Math.round(cl.rainShare * 100) + '% dos dias.', tickKey);
     }).catch(function () {
-      render(buildList(null, nights), 'A fonte de clima não respondeu, então esta lista não tem itens de clima. Tente de novo em um minuto.', tickKey);
+      render(buildList(null, nights), 'A fonte de clima não respondeu, então esta lista não tem itens de clima. Tente de novo em um minuto.', tickKey, 'hint');
     });
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); chose = true; run(); });

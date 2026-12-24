@@ -41,13 +41,18 @@
   }
   $('dc-add').onclick = function () { addRow(); };
 
-  var q = new URLSearchParams(location.search), init = (q.get('s') || '').split(',').map(function (p) { return p.split('_'); })
+  // The stays never stay in the address (analytics reads it) and are stored nowhere: a link's ?s= arrives in history.state (day-count.html), which a reload keeps.
+  var q = new URLSearchParams(location.search), c = (q.get('c') || '').trim().slice(0, 60), y = q.get('y') || '';
+  var init = ((history.state || {}).s || q.get('s') || '').split(',').map(function (p) { return p.split('_'); })
     .filter(function (p) { return dn(p[0]) !== null && dn(p[1]) !== null; });
-  if (!init.length) init = [[iso(dn(thisYear + '-01-06')), iso(dn(thisYear + '-03-28'))], [iso(dn(thisYear + '-06-01')), iso(dn(thisYear + '-07-15'))]];
+  // An address left by a count, without its dates: ask for them, never show the example under it.
+  var missing = !init.length && (q.has('c') || q.has('w'));
+  if (missing) init = [[]];
+  else if (!init.length) init = [[iso(dn(thisYear + '-01-06')), iso(dn(thisYear + '-03-28'))], [iso(dn(thisYear + '-06-01')), iso(dn(thisYear + '-07-15'))]];
   init.slice(0, 30).forEach(function (p) { addRow(p[0], p[1]); });
   modeSel.value = q.get('w') === 'rolling' ? 'rolling' : 'year';
-  yearSel.value = /^\d{4}$/.test(q.get('y') || '') && +q.get('y') >= thisYear - 2 && +q.get('y') <= thisYear + 1 ? q.get('y') : String(thisYear);
-  countryIn.value = (q.get('c') || '').slice(0, 60);
+  yearSel.value = /^\d{4}$/.test(y) && +y >= thisYear - 2 && +y <= thisYear + 1 ? y : String(thisYear);
+  countryIn.value = c;
 
   function run() {
     var stays = [], bad = 0;
@@ -59,9 +64,11 @@
     });
     var mode = modeSel.value, year = +yearSel.value, place = countryIn.value.trim().slice(0, 60) || 'this country';
     yearSel.disabled = mode === 'rolling';
-    history.replaceState(null, '', '?s=' + stays.map(function (r) { return iso(r[0]) + '_' + iso(r[1]); }).join(',') + '&w=' + mode + '&y=' + year +
-      (countryIn.value.trim() ? '&c=' + encodeURIComponent(countryIn.value.trim().slice(0, 60)) : ''));
-    if (window.NSResultQR) window.NSResultQR(stays.length ? location.href : null);
+    var s = stays.map(function (r) { return iso(r[0]) + '_' + iso(r[1]); }).join(',');
+    var rest = 'w=' + mode + '&y=' + year + (countryIn.value.trim() ? '&c=' + encodeURIComponent(countryIn.value.trim().slice(0, 60)) : '');
+    history.replaceState({ s: s }, '', '?' + rest);
+    var link = location.origin + location.pathname + '?s=' + s + '&' + rest;
+    if (window.NSResultQR) window.NSResultQR(stays.length ? link : null, true);
     var set = present(stays), w = win(mode, year, today), n = count(set, w[0], w[1]), left = LIMIT - n;
     var span = mode === 'rolling' ? 'the 365 days ending today (' + nice(w[0]) + ' to ' + nice(w[1]) + ')' : year;
     var html = bad ? '<p>' + bad + (bad === 1 ? ' stay ends' : ' stays end') + ' before it starts, so it is not counted.</p>' : '';
@@ -75,17 +82,14 @@
       html += '<p><strong>You have reached 183 days.</strong> In many countries this makes you tax resident for that year. Talk to a tax adviser before you file.</p>';
     }
     html += '<p class="meta">Counts every day you were in the country, arrival and departure days included. Not tax advice: countries count days differently, some use a tax year that is not the calendar year, and most also look at your home, family and income.</p>';
-    html += '<p class="pk-act"><button type="button" class="btn sec" id="dc-share">Share this count</button></p>';
+    html += '<p class="pk-act"><button type="button" class="btn sec" id="dc-share" data-share data-page-type="tool" data-share-url="' + esc(link) + '" data-share-line="' + esc(n + ' of ' + LIMIT + ' days in ' + place + ' in ' + (mode === 'rolling' ? 'the last 365 days' : year)) + '.">Share this count</button></p>';
     html += '<p><a class="btn" href="/go/app/result/day-count" rel="nofollow">Plan your next stop on NomadSwipe (Android or iPhone)</a></p>';
     out.innerHTML = html;
-    $('dc-share').onclick = function () {
-      if (navigator.share) { navigator.share({ title: '183-day count', url: location.href }).catch(function () {}); return; }
-      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { $('dc-share').textContent = 'Link copied'; });
-    };
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
   modeSel.onchange = run;
-  run();
+  if (missing) out.innerHTML = '<p class="meta">The dates are not in this address. Add your arrival and departure dates, then count.</p>';
+  else run();
 
   // Self-check (silent unless wrong): overlapping stays count once; both ends count; calendar window clips at year end.
   var s = present([[dn('2026-01-01'), dn('2026-01-10')], [dn('2026-01-05'), dn('2026-01-20')], [dn('2026-12-30'), dn('2027-01-02')]]);

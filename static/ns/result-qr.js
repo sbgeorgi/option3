@@ -1,7 +1,8 @@
 // Computers only: the QR below a calculator result opens that result (Bf55b2d). No result, or a link too long to scan,
 // keeps the page's own code (it opens /get). The tool script calls NSResultQR(url), or NSResultQR(null) without a result.
+// A url holding dates of stays comes with dated = true: NSResultQR(url, true).
 (function () {
-  var SRC = '/static/vendor/qrcode-generator-2.0.4.js', want = null, loading = false;
+  var SRC = '/static/vendor/qrcode-generator-2.0.4.js', want = null, dated = false, loading = false;
   var lang = document.documentElement.lang;
   var T = /^pt/.test(lang)
     ? ['Escaneie para guardar no celular', 'QR code que abre este resultado no seu celular']
@@ -29,6 +30,13 @@
     } catch (e) { return url; }
   }
 
+  // The "copy", "email" and "WhatsApp" links go to the same result through their /go/app/ address, so the visit is still counted (go.js ?to=).
+  // The hash stays outside ?to=: browsers carry it over the redirect and the server never sees it.
+  function point(link, u) {
+    var to = '?to=' + encodeURIComponent(u.pathname + u.search) + u.hash;
+    return link.indexOf('https://nomadswipe.com/') === 0 ? link + to : link.replace(/https%3A%2F%2Fnomadswipe\.com%2Fgo%2Fapp%2F[^&]*/, function (m) { return m + encodeURIComponent(to); });
+  }
+
   function draw() {
     var result = document.getElementById('result'), data = code(want);
     if (!result) return;
@@ -39,16 +47,27 @@
       img.setAttribute('src', data || was[0]);
       img.setAttribute('alt', data ? T[1] : was[1]);
       span.textContent = data ? T[0] : was[2];
+      [].forEach.call(p.querySelectorAll('a[data-copy],a[data-handoff]'), function (a) {
+        var key = a.getAttribute('data-copy') ? 'data-copy' : 'href', old = a.nsWas || (a.nsWas = a.getAttribute(key));
+        var to = data ? point(old, new URL(want)) : old, hide = !!data && dated && key === 'href';
+        // Google Analytics reports a clicked link's href by itself, so stay dates never go into one: the click opens the result instead.
+        a.setAttribute(key, hide ? old : to);
+        if (key === 'href') a.onclick = hide ? function (e) {
+          e.preventDefault();
+          if (a.getAttribute('target') === '_blank') window.open(to, '_blank', 'noopener'); else window.location.href = to;
+        } : null;
+      });
     });
   }
 
   // cta.js adds its codes after the page scripts have run: draw again once they are there.
   if (document.addEventListener) document.addEventListener('DOMContentLoaded', function () { if (want && window.qrcode) draw(); });
 
-  window.NSResultQR = function (url) {
+  window.NSResultQR = function (url, holdsStayDates) {
     // The same test that shows .ns-desk in cta.css.
     if (!window.matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches) return;
     want = url ? bare(url) : null;
+    dated = !!holdsStayDates;
     if (!want || window.qrcode) return draw();
     if (loading) return;
     loading = true;

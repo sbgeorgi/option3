@@ -2628,7 +2628,7 @@ Every date between your arrival and the day you left counts, both ends included,
 
 183 is a common line, not a universal one. Spain, Portugal, Thailand and many others use 183 days in a calendar or tax year. The UK uses a tax year that starts on 6 April and adds tests on homes and work. Some countries count only nights, or skip days in transit. Use this counter to keep track, and check the rules for your country with its tax office or an adviser.
 
-Your stays stay in the page address and are never sent anywhere, so you can bookmark the count and add to it later. For short stays in Europe, the [Schengen 90/180-day calculator](https://nomadswipe.com/schengen-calculator.html) counts the other limit that applies to most visitors.
+Your stays are never sent to us or saved. To come back to a count and add to it, press Share this count and keep the link: it holds your dates. For short stays in Europe, the [Schengen 90/180-day calculator](https://nomadswipe.com/schengen-calculator.html) counts the other limit that applies to most visitors.
 
 Know where you can stay, then plan what to see. NomadSwipe is a trip planner for Android and iPhone. You swipe through real places in a city, save the ones you like, and see your whole trip on one map.
 

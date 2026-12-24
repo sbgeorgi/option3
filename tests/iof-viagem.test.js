@@ -65,11 +65,17 @@ test("store link and share appear with a result, the share text names value and 
   require("node:vm").runInNewContext(/<script id="iof-calc">([\s\S]*?)<\/script>/.exec(html)[1], { document: { getElementById: (id) => made[id] }, Intl });
   made["iof-form"].on.input();
   assert.equal(made["iof-next"].hidden, false);
-  assert.equal(made.share.attrs["data-share-text"].replace(/\s/g, " "), "IOF de R$ 1.000,00: R$ 35,00");
+  assert.equal(made.share.attrs["data-share-line"].replace(/\s/g, " "), "IOF de R$ 1.000,00: R$ 35,00");
   made["iof-form"].valor.value = "x";
   made["iof-form"].on.input();
   assert.equal(made["iof-next"].hidden, true);
   assert.match(html, /id="iof-next" hidden>[\s\S]*id="share"[\s\S]*href="\/go\/app\/result\/pt-calculadora-iof-viagem"[^>]*>Salve os lugares da viagem no NomadSwipe</);
   assert.ok(html.indexOf("</main>") < html.indexOf('<section class="ns-close"'), "the closing block is full width, outside main");
   for (const s of ['src="/static/share.js"', 'data-slug="pt-calculadora-iof-viagem"', 'class="ns-close"', "/go/play/closing/", "/go/ios/closing/", "qr/pt-calculadora-iof-viagem.svg"]) assert.ok(html.includes(s), s);
+});
+
+test("a shared link brings back the value and method", () => {
+  const made = { "iof-form": { valor: { value: "" }, metodo: { value: "cartao" }, addEventListener() {} }, result: {}, "iof-next": {}, share: { setAttribute() {} } };
+  require("node:vm").runInNewContext(/<script id="iof-calc">([\s\S]*?)<\/script>/.exec(html)[1], { document: { getElementById: (id) => made[id] }, Intl, URLSearchParams, location: { search: "?valor=1000&utm_source=share_sheet" } });
+  assert.match(made.result.innerHTML.replace(/\s/g, " "), /IOF: R\$ 35,00/);
 });

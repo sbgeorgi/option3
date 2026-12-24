@@ -33,6 +33,8 @@
     gtag('js', new Date());
     var cfg = { anonymize_ip: true };
     if (cleanUrl(location.href) !== location.href) cfg.page_location = cleanUrl(location.href);
+    // Stay dates: set whatever the address says now, so a later replaceState cannot put them into page_location.
+    if (/^\/day-count(\.html)?\/?$/.test(location.pathname)) cfg.page_location = location.origin + location.pathname;
     if (cleanUrl(document.referrer) !== document.referrer) cfg.page_referrer = cleanUrl(document.referrer);
     gtag('config', ID, cfg);
     var s = document.createElement('script');

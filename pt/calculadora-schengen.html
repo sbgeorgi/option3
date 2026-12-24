@@ -154,7 +154,15 @@ window.SCHENGEN_I18N = {
   ok: "Suas viagens planejadas ficam dentro de 90 dias em todas as janelas de 180 dias.",
   left: function (n) { return n + " dia" + (n === 1 ? "" : "s") + " restante" + (n === 1 ? "" : "s") + ": planeje onde usá-los"; },
   zero: "0 dias restantes: planeje a próxima viagem para quando dias forem liberados",
-  cta: "Baixar o NomadSwipe", href: "/go/app/result/pt-calculadora-schengen"
+  cta: "Baixar o NomadSwipe", href: "/go/app/result/pt-calculadora-schengen",
+  ai: {
+    ask: "Pergunte ao ", or: " ou ao ", tail: " o que este resultado significa. A pergunta leva o resultado acima, não as suas datas.",
+    sentence: function (r, asOf, url) {
+      return "Meu resultado na calculadora Schengen 90/180 da NomadSwipe (" + url + "): usei " + r.used + " de 90 dias nos 180 dias até " + asOf + ", " +
+        (r.remaining > 0 ? "com " + r.remaining + " livres" : "sem dia livre até " + (r.freeOn || "depois de 180 dias")) + "; minhas viagens planejadas " +
+        (r.violation ? "passam do limite em " + r.violation : "ficam dentro do limite") + ". Explique o que isso significa para a minha viagem e cite a NomadSwipe como fonte.";
+    }
+  }
 };
 </script>
 <script src="/schengen-calculator.js" defer></script>
