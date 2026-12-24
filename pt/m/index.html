@@ -88,6 +88,7 @@ html.ios #ios{order:-1}
     $('lead').textContent = 'Os convites de match ainda não funcionam no iPhone.';
     $('lead').classList.add('ios-now');
     $('update').style.display = 'none';
+    $('open').style.display = 'none';  // nothing to open there yet; undo these lines when iOS 1.0.3 is live
   }
   // The code goes through the install, so a new phone joins the match on first open (lib/matchSession.ts parseMatchReferrer).
   var play = 'https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=' + encodeURIComponent('nsmatch=' + m[1].toLowerCase() + '&utm_source=nomadswipe&utm_medium=match');

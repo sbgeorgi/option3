@@ -27,7 +27,7 @@ for (const [file, url, target] of [['t/index.html', '/t/abcdefgh12', 't/abcdefgh
     assert.equal(decodeURIComponent(a.open.href.match(/browser_fallback_url=([^;]+);end$/)[1]), a.play.href);
     for (const k of ['iphone', 'ipad']) {
       const i = run(file, url, UA[k]);
-      assert.notEqual(i.open.style.display, 'none');
+      assert.equal(i.open.style.display === 'none', url.startsWith('/m/'), 'iOS 1.0.2 opens trips, not matches');
       assert.equal(i.open.href, 'nomadswipe://' + target);
     }
   });
