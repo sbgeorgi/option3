@@ -670,6 +670,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
 <div class="mini" id="mini" role="dialog" aria-label="Saved place"></div>
 <div id="fl-layer"></div>
 
+<script src="/static/ns/dest.js"></script>
 <script src="/static/ns/home/deck-core.js"></script>
 <script src="/static/ns/home/globe2.patched.js"></script>
 <script>
@@ -984,7 +985,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     if (STATE === "trip" || STATE === "pin") deckPlaces = ORDER.slice(4).concat(ORDER.slice(0, 4)).map(function (s) { return BY[s]; });
     if (STATE === "flight") deckPlaces = ORDER.slice(1).concat(ORDER.slice(0, 1)).map(function (s) { return BY[s]; });
     deck = NSDeck($("stack"), deckPlaces, {
-      render: renderCard, renderEnd: renderEnd, onEnd: onEnd, onSave: onSave, onSkip: onSkip, app: ph, autoMs: 4300, autoPattern: "rrlr",
+      render: renderCard, renderEnd: renderEnd, onEnd: onEnd, onSave: onSave, onSkip: onSkip, app: ph, autoMs: 4300, autoPattern: "rrlr", destSel: "#play",
       onDrag: function (x) { root.style.setProperty("--drag", x.toFixed(3)); }
     });
     var pic = [].slice.call($("stack").querySelectorAll("img.pic")).filter(function (i) { return i.src.indexOf(deckPlaces[0].photo600) > -1; })[0];

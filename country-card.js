@@ -22,6 +22,13 @@
 
   if (typeof module !== "undefined" && module.exports) module.exports = { toObject: toObject, lines: lines };
 
+  // ISO code -> a city the app has a deck for (capital, or the main arrival city for TR, AU, NZ, CA, US, BR, ZA, AE, IL)
+  var GATEWAY = { FR: "Paris", IT: "Rome", ES: "Madrid", PT: "Lisbon", GB: "London", DE: "Berlin", GR: "Athens", AT: "Vienna", CZ: "Prague", HU: "Budapest",
+    PL: "Warsaw", NL: "Amsterdam", BE: "Brussels", IE: "Dublin", DK: "Copenhagen", SE: "Stockholm", NO: "Oslo", FI: "Helsinki", HR: "Zagreb", TR: "Istanbul",
+    JP: "Tokyo", KR: "Seoul", TH: "Bangkok", VN: "Hanoi", MY: "Kuala Lumpur", SG: "Singapore", PH: "Manila", CN: "Beijing", NZ: "Auckland", MX: "Mexico City",
+    AR: "Buenos Aires", BR: "Rio de Janeiro", CO: "Bogota", PE: "Lima", CA: "Toronto", US: "New York City", AU: "Sydney", ZA: "Cape Town", EG: "Cairo",
+    AE: "Dubai", IL: "Tel Aviv" };
+
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", function () {
       var sel = document.getElementById("country"), card = document.getElementById("card"),
@@ -42,6 +49,7 @@
         h.textContent = current.name;
         card.replaceChildren(h, dl);
         status.textContent = "";
+        window.NSDest && NSDest.apply(GATEWAY[sel.value] || ""); // the app's decks are cities, so the country maps to its gateway city (nsdest)
       }
 
       function copyText() {

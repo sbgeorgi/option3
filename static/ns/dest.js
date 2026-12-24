@@ -1,0 +1,36 @@
+/* NSDest: puts the city a visitor picked into the Play install referrer as nsdest=<slug>, so the app opens that city's deck after install
+   (app: lib/tripShareLinks.ts parseInstallDest; it finds the city whose folded name equals the slug with dashes as spaces).
+   NSDest.slug("Kraków") -> "krakow"; "" when the app has no city of that name (checked 2026-12-14 against global_destinations).
+   NSDest.href(url, name)  Play url with nsdest added, or /go/ url with ?d= (go.js turns it into nsdest); url unchanged when the city is not known.
+   NSDest.apply(name, sel) rewrites every Play or /go/play|app link (or those matching sel) for that city; name unknown or empty restores the original links. */
+(function () {
+  "use strict";
+  var KNOWN = ("lisbon new-york-city london sydney buenos-aires san-francisco athens porto barcelona chicago mexico-city tucson vienna paris rome berlin prague " +
+    "budapest krakow istanbul bangkok chiang-mai bali kuala-lumpur singapore tokyo seoul rio-de-janeiro cape-town madrid warsaw amsterdam brussels dublin " +
+    "copenhagen stockholm oslo helsinki zagreb hanoi manila beijing auckland bogota lima toronto cairo dubai tel-aviv jakarta").split(" ");
+  var ALIAS = { "new-york": "new-york-city" }; // the deck photos say "New York"; the app's city is "New York City"
+
+  function slug(name) {
+    var s = String(name || "").normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    s = ALIAS[s] || s;
+    return KNOWN.indexOf(s) >= 0 ? s : "";
+  }
+
+  function href(url, name) {
+    var s = slug(name);
+    if (!s) return url;
+    if (url.indexOf("/go/") === 0) return url + (url.indexOf("?") < 0 ? "?" : "&") + "d=" + s;
+    return /[?&]referrer=[^&]*$/.test(url) ? url + "%26nsdest%3D" + s : url; // referrer is the last parameter on every site Play link
+  }
+
+  function apply(name, sel) {
+    [].forEach.call(document.querySelectorAll(sel || 'a[href^="/go/play/"],a[href^="/go/app/"],a[href*="play.google.com"]'), function (a) {
+      if (!a.dataset.h0) a.dataset.h0 = a.getAttribute("href");
+      a.setAttribute("href", href(a.dataset.h0, name));
+    });
+  }
+
+  var api = { slug: slug, href: href, apply: apply };
+  if (typeof window !== "undefined") window.NSDest = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})();

@@ -6,9 +6,13 @@ import { device, isHuman, optedOut, prefetched, count, later } from "../lib/ns-c
 const CITY = /^(?:([a-z0-9]+(?:-[a-z0-9]+)*)-(?:\d+|two|three)-day-itinerary|best-travel-app-for-([a-z0-9-]+)|how-to-plan-a-trip-to-([a-z0-9-]+))$/;
 const cityOf = (slug) => { const m = CITY.exec(slug || ""); return m && (m[1] || m[2] || m[3]); };
 // extra rides only in the install referrer: the app reads nsdates there to date the first trip (lib/tripShareLinks.ts, B6ec232).
-const PLAY = (medium, campaign, dest, extra = "") => {
+// utm_* a share link arrived with (Bb23ac4) replace the defaults in the Play referrer; anything outside UTM_IN is dropped.
+const UTM_IN = /^[A-Za-z0-9_.-]{1,64}$/;
+const utmIn = (sp) => Object.fromEntries(["utm_source", "utm_medium", "utm_campaign", "utm_content"].filter((k) => UTM_IN.test(sp.get(k) || "")).map((k) => [k, sp.get(k)]));
+const PLAY = (medium, campaign, dest, extra = "", inc = {}) => {
   const city = cityOf(campaign);
-  const q = `utm_source=nomadswipe.com&utm_medium=${medium}&utm_campaign=${campaign}${city ? `&utm_content=city-${city}` : ""}`;
+  const q = Object.entries({ utm_source: "nomadswipe.com", utm_medium: medium, utm_campaign: campaign, ...(city && { utm_content: `city-${city}` }), ...inc }).map((p) => p.join("=")).join("&");
+  if (!dest && inc.utm_content) dest = city;  // the link's own utm_content replaced city-<slug>: keep the city in nsdest
   // nsdest=<city slug> in the referrer: the app opens its first deck on that city (lib/tripShareLinks.ts parseInstallDest)
   return `https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&${q}&referrer=${encodeURIComponent((dest ? `${q}&nsdest=${dest}` : q) + extra)}`;
 };
@@ -21,7 +25,8 @@ const APPSTORE = "https://apps.apple.com/app/id6825559595";
 // App Store Connect campaign token (ct, <=40 chars) = placement-slug. No provider token (pt) exists in the repo or notes yet: add &pt= here when the owner supplies it.
 // Approved App Store custom product pages by placement (ids: nomadswipe-growth/tools/asc_cpp.py list): Venue guests, Nomad communities.
 const PPID = new Map([["venue", "96f4a65b-bb83-4544-9caa-97508dc62812"], ["coliving", "84563925-33d7-4eea-a75f-d3490704c8a3"]]);
-const AS = (place, slug) => `${APPSTORE}?${PPID.has(place) ? `ppid=${PPID.get(place)}&` : ""}ct=${`${place || "go"}-${slug || "unknown"}`.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40)}`;
+// A share link's utm_source-utm_medium takes the place of placement-slug in ct.
+const AS = (place, slug, inc = {}) => `${APPSTORE}?${PPID.has(place) ? `ppid=${PPID.get(place)}&` : ""}ct=${(inc.utm_source && inc.utm_medium ? `${inc.utm_source}-${inc.utm_medium}` : `${place || "go"}-${slug || "unknown"}`).toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40)}`;
 const PLACE = /^[a-z0-9]{2,12}$/, SLUG = /^[a-z0-9-]{1,80}$/, DEST = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export default async (request, context) => {
@@ -32,22 +37,25 @@ const url = new URL(request.url), d = url.searchParams.get("d") || "", dest = DE
     const [kind, place, slug, ...extra] = url.pathname.replace(/^\/go\/?/, "").split("/");
     const ref = DATES.test(dates) ? "&nsdates=" + dates : "";
     const ok = PLACE.test(place || "") && SLUG.test(slug || "") && !extra.length;
+    const inc = utmIn(url.searchParams);
+    // computers go to /get: what must reach the phone link rides in its query (get.html nsPhoneLink)
+    const get = (...q) => { const all = [...q, ...Object.entries(inc).map((p) => p.join("="))].filter(Boolean).join("&"); return all ? "/get?" + all : "/get"; };
     let what = null;
     if (kind === "play") {
-      loc = ok ? PLAY(place, slug, dest, ref) : PLAY("go", "unknown"); what = place;
-      if (device(ua) === "ios") { loc = AS(place, slug); what = "as-" + place; }  // iPhone readers on a Play link get the App Store (B09a022)
+      loc = ok ? PLAY(place, slug, dest, ref, inc) : PLAY("go", "unknown", "", "", inc); what = place;
+      if (device(ua) === "ios") { loc = AS(place, slug, inc); what = "as-" + place; }  // iPhone readers on a Play link get the App Store (B09a022)
     }
     else if (kind === "app") {
       const dev = device(ua);
-      if (dev === "ios") { loc = AS(place, slug); what = "as-" + place; }  // iPhone readers never get a Play link, even on a bad path
-      else if (!ok) loc = dev === "android" ? PLAY("go", "unknown") : `/get${dest ? "?d=" + dest : ""}`;  // Macintosh covers iPadOS Safari: /get checks maxTouchPoints and shows App Store, QR or Add to Dock
-      else if (dev === "android") { loc = PLAY(place, slug, dest, ref); what = place; }
-      else if (/CrOS/.test(ua)) { loc = PLAY("chromeos", slug, "", ref); what = place; }  // Chromebooks run Play apps (B68c345)
-      else { loc = `/get?s=${slug}${dest ? "&d=" + dest : ""}`; what = "get-" + place; }
+      if (dev === "ios") { loc = AS(place, slug, inc); what = "as-" + place; }  // iPhone readers never get a Play link, even on a bad path
+      else if (!ok) loc = dev === "android" ? PLAY("go", "unknown", "", "", inc) : get(dest && "d=" + dest);  // Macintosh covers iPadOS Safari: /get checks maxTouchPoints and shows App Store, QR or Add to Dock
+      else if (dev === "android") { loc = PLAY(place, slug, dest, ref, inc); what = place; }
+      else if (/CrOS/.test(ua)) { loc = PLAY("chromeos", slug, "", ref, inc); what = place; }  // Chromebooks run Play apps (B68c345)
+      else { loc = get("s=" + slug, dest && "d=" + dest); what = "get-" + place; }
     } else if (kind === "ios") {
-      loc = AS(place, slug); what = "as-" + place;
-      if (device(ua) === "android") { loc = ok ? PLAY(place, slug) : PLAY("go", "unknown"); what = ok ? place : null; }  // Android readers on an App Store link get Play (B09a022)
-      else if (ok && place !== "get" && slug !== "get" && /^(windows|linux)$/.test(device(ua))) { loc = `/get?s=${slug}`; what = "get-" + place; }  // no App Store on these computers: show the QR page; its own badge (place get) still opens the store (B939ae2)
+      loc = AS(place, slug, inc); what = "as-" + place;
+      if (device(ua) === "android") { loc = ok ? PLAY(place, slug, "", "", inc) : PLAY("go", "unknown", "", "", inc); what = ok ? place : null; }  // Android readers on an App Store link get Play (B09a022)
+      else if (ok && place !== "get" && slug !== "get" && /^(windows|linux)$/.test(device(ua))) { loc = get("s=" + slug); what = "get-" + place; }  // no App Store on these computers: show the QR page; its own badge (place get) still opens the store (B939ae2)
     }
     else loc = "/";
     // WebKit sends no Sec-Fetch-User (WebKit bug 247697): every iOS browser and Mac Safari use navigate + dest=document instead (B45e8a6)
