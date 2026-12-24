@@ -214,7 +214,7 @@ Tap a place for its photos, rating and opening hours, then use the buttons for d
 
 ##### Can I plan a trip together with friends?
 
-Yes. Inviting a friend to view a trip is free. To plan the trip together, you and the friend you invite both need Premium: collaborators can edit the trip's destinations, and trip chat with friends on shared trips is part of Premium.
+Yes. Inviting a friend to view a trip is free. To let friends edit the trip's destinations, the trip owner needs Premium; the friends you invite can use the free plan. Trip chat with friends on shared trips is part of Premium.
 
 ##### How do I report or block a user or content?
 
@@ -10468,7 +10468,7 @@ NomadSwipe is on Google Play for Android and on the App Store for iPhone. There 
 
 #### Price
 
-The app costs nothing to download. The free plan includes 3 trips, 2 destination searches and 2 custom pins a month, plus a limited number of swipes. Premium removes those limits, as a monthly plan or a one-time Lifetime purchase; Google Play shows the current price before you pay.
+The app costs nothing to download. The free plan includes 3 trips, 2 destination searches and 2 custom pins a month, plus a daily limit on saves. Premium removes those limits, as a monthly plan or a one-time Lifetime purchase; Google Play or the App Store shows the current price before you pay.
 
 Prefer picking places by swiping? Keep the ones you like and see them on one map.
 
@@ -13624,7 +13624,7 @@ URL: https://nomadswipe.com/alternatives/best-travel-app-for-driving.html
 
 Disclosure: NomadSwipe (Android and iPhone) is our app. Facts come from the pages listed under Sources, read on 21 December 2026.
 
-The best travel app for driving is Google Maps: on 21 December 2026 its Google Play listing describes real-time turn-by-turn navigation and its help page allows up to 9 stops. Waze is the other pick, for live traffic and road alerts. NomadSwipe (Android and iPhone) is a different need: choosing the places worth the stop. It does not navigate itself, but its route builder orders up to 10 stops and opens turn-by-turn directions in Google Maps.
+The best travel app for driving is Google Maps: on 21 December 2026 its Google Play listing describes real-time turn-by-turn navigation and its help page allows up to 9 stops. Waze is the other pick, for live traffic and road alerts. NomadSwipe (Android and iPhone) is a different need: choosing the places worth the stop. It does not navigate itself, but its route builder orders up to 10 stops and opens turn-by-turn directions in Google Maps (on iPhone, Apple Maps or Google Maps).
 
 Aquarium
 
@@ -13660,7 +13660,7 @@ AppJob it does on a driveWhat its own page or listing saysWhere we read it
 
 [Waze](https://nomadswipe.com/alternatives/best-travel-app-for-driving.html#navigation)Live traffic and road alerts while you driveReal-time directions, ETAs and rerouting; safety alerts for accidents, roadworks, police and more; toll prices; fuel stations and EV charging along the route; parking near the destination; ETAs by future departure or arrival time. Contains ads. 500M+ downloads, 8.92M reviews, updated 15 Dec 2026Google Play listing; [Waze Help](https://support.google.com/waze/)
 
-[Roadtrippers](https://nomadswipe.com/alternatives/best-travel-app-for-driving.html#route-planners)Multi-stop road trip route plannerAutopilot builds an itinerary from what it learned from over 42 million trips (roadtrippers.com). Plan table: Free plan has 1 saved trip and 3 stops per trip; Premium has unlimited saved trips and 150 stops. Annual prices listed:
+[Roadtrippers](https://nomadswipe.com/alternatives/best-travel-app-for-driving.html#route-planners)Multi-stop road trip route plannerAutopilot builds an itinerary from what it learned from over 42 million trips (roadtrippers.com). Plan table: Free plan has 1 saved trip and 3 stops per trip; Premium has unlimited saved
 
 ## Trip Planner App New Zealand: 7 Options Compared 2026
 
@@ -13716,7 +13716,7 @@ URL: https://nomadswipe.com/alternatives/trip-planner-save-route-reuse-next-seas
 
 Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about other apps come from the help pages and listings named under How we checked, read on 21 December 2026.
 
-TripIt is the planner which documents a copy action: on 21 December 2026 its Copy Plan article copies a travel plan into a new or existing trip. Wanderlog and Google Maps lists keep your places but document no duplicate-trip option. NomadSwipe (Android and iPhone) is a different need: it builds a route of up to 10 stops from places you pick, but has no copy-a-trip feature.
+TripIt is the planner which documents a copy action: on 21 December 2026 its Copy Plan article copies a travel plan into a new or existing trip. Wanderlog and Google Maps lists keep your places but document no duplicate-trip option. NomadSwipe (Android and iPhone) is a different need: it builds a route of up to 10 stops from places you pick, but has no feature to duplicate your own trip.
 
 Aquarium
 
@@ -13758,7 +13758,7 @@ AppCopy or reuse a tripWhat it keeps for next seasonWhere we read it
 
 [Google My Maps](https://nomadswipe.com/alternatives/trip-planner-save-route-reuse-next-season.html#my-maps)Copy a map: not documented on the pages we read. Documented: share, export to KML/KMZ, export a layer to CSVMaps live in Google Drive; up to 10 layers a map[My Maps Help, Share, download, or print](https://support.google.com/mymaps/answer/3109452?hl=en)
 
-[Polarsteps](https://nomadswipe.com/alternatives/trip-planner-save-route-reuse-next-season.html#polarsteps)Says it is not possible to duplicate a trip or Travel Book; trips can be merged by adding stepsPast trips stay to relive; the help center mentions a Trip Reel
+[Polarsteps](https://nomadswipe.com/alternatives/trip-planner-save-route-reuse-next-season.html#polarsteps)Says it is not possible to duplicate a trip or Travel Book; trips can be merged by adding stepsPast trips stay to relive; the help center
 
 ## Verdict: best travel app for NYC? Checked Dec 2026
 
