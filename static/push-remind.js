@@ -2,7 +2,7 @@
    nothing is shown while VAPID_PUBLIC_KEY is the placeholder, so the page is unchanged until the owner goes live.
    Tag: <script defer src="/static/push-remind.js" data-target="#result"></script> (data-target = the result container; optional data-when = selector that must be inside it). */
 (function () {
-  // Owner sets these two (see workers/push-reminder/README.md). The matching private key lives only in the edge function secrets.
+  // The public key comes from GET <function>/key (workers/push-reminder/README.md). The private key stays in Supabase Vault.
   var VAPID_PUBLIC_KEY = "REPLACE_WITH_VAPID_PUBLIC_KEY";
   var PUSH_ENDPOINT = "https://xthxuinnbudldwklxlyr.supabase.co/functions/v1/push-remind/subscribe";
 
@@ -65,9 +65,12 @@
       track("push_subscribed");
       note.textContent = "Done. We will remind you on Friday evening.";
       btn.remove();
-    }).catch(function () {
+    }).catch(function (e) {
       btn.disabled = false;
-      note.textContent = "Could not set the reminder. Notifications may be blocked for this site.";
+      var m = String(e && e.message);
+      note.textContent = m === "save 429" ? "Too many reminders right now. Please try again in an hour."
+        : m.indexOf("save ") === 0 ? "Could not save the reminder. Please try again later."
+        : "Could not set the reminder. Notifications may be blocked for this site.";
     });
   }
 
