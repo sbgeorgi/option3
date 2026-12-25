@@ -10,7 +10,7 @@ const PLAY_ID = "https://play.google.com/store/apps/details?id=com.gchertkov.Swi
 
 // Runs the real cta.js in a vm with a minimal DOM stub. Returns the exposed nsInApp, a click() that
 // feeds the captured document click handler an anchor with the given href, and the gtag events sent.
-function loadCta(ua) {
+function loadCta(ua, search = "") {
   const events = [];
   const listeners = {};
   const doc = {
@@ -27,16 +27,19 @@ function loadCta(ua) {
   const sandbox = {
     document: doc,
     navigator: { userAgent: ua, platform: "Linux", maxTouchPoints: 0 },
-    location: { search: "" },
+    location: { search },
     matchMedia: () => ({ matches: false }),
     sessionStorage: { getItem: () => null, setItem() {} },
     gtag: (cmd, name, params) => { if (cmd === "event") events.push({ name, params }); },
   };
   sandbox.window = sandbox;
   vm.runInNewContext(SRC, sandbox);
-  const click = (href) => listeners.click({
-    target: { closest: (sel) => (sel.includes("play.google.com") ? { getAttribute: (k) => (k === "href" ? href : null) } : null) },
-  });
+  const click = (href) => {
+    listeners.click({
+      target: { closest: (sel) => (sel.includes("play.google.com") ? { getAttribute: (k) => (k === "href" ? href : null), setAttribute: (k, v) => { href = v; } } : null) },
+    });
+    return href;
+  };
   return { nsInApp: sandbox.nsInApp, click, events };
 }
 
@@ -96,4 +99,15 @@ test("play_click on a direct Play link carries inapp, and none outside in-app br
   desk.click("https://play.google.com/store/apps/details?id=com.example.other");
   assert.equal(desk.events[0].params.inapp, "none");
   assert.equal(desk.events[0].params.placement, "competitor");
+});
+
+test("a store tap on a shared tool result carries utm_source=share, keeping ?d= (B8dc041)", () => {
+  const shared = loadCta(UA.desktop, "?from=US&utm_source=share_sheet");
+  assert.equal(shared.click("/go/app/inline/tourist-tax"), "/go/app/inline/tourist-tax?utm_source=share&utm_medium=tool");
+  assert.equal(shared.click("/go/app/inline/tourist-tax?d=lisbon"), "/go/app/inline/tourist-tax?d=lisbon&utm_source=share&utm_medium=tool");
+  assert.equal(shared.click("/go/app/inline/tourist-tax?d=lisbon&utm_source=share&utm_medium=tool"), "/go/app/inline/tourist-tax?d=lisbon&utm_source=share&utm_medium=tool", "a second tap adds nothing");
+  assert.equal(shared.click(PLAY_ID), PLAY_ID);
+  assert.equal(shared.events.length, 4, "the taps are still counted");
+  assert.equal(loadCta(UA.desktop, "?utm_source=share_sheets").click("/go/app/inline/tourist-tax"), "/go/app/inline/tourist-tax");
+  assert.equal(loadCta(UA.desktop).click("/go/app/inline/tourist-tax"), "/go/app/inline/tourist-tax");
 });
