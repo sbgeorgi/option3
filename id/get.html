@@ -21,7 +21,8 @@
       s=/^[a-z0-9-]{1,40}$/.test(q)?q:"direct",
       f=(location.search.match(/[?&]as=(android|ios|computer)(?:&|#|$)/)||[])[1],
       d=f||(/Android/.test(ua)?"android":/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":"computer");
-  window.NSGet={s:s,d:d,play:"/go/play/get/id"};
+  var c=(location.search.match(/[?&]d=([a-z0-9]+(?:-[a-z0-9]+)*)(?=&|$)/)||[])[1]||"";
+  window.NSGet={s:s,d:d,play:"/go/play/get/id"+(c&&c.length<=64?"?d="+c:"")};
   document.documentElement.setAttribute("data-p",d);
   NSGet.go=d==="android"&&!f;
 })();

@@ -32,7 +32,12 @@
       s=/^[a-z0-9-]{1,80}$/.test(q)?q:"direct",
       f=(location.search.match(/[?&]as=(android|ios|computer)(?:&|#|$)/)||[])[1],
       d=f||(/Android|CrOS/.test(ua)?"android":/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":"computer");
-  window.NSGet={s:s,d:d,play:"https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=get&utm_campaign="+s+"&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3D"+s};
+  // the city from ?d=, else from a city page's slug in ?s= (the CITY patterns of netlify/edge-functions/go.js): the app opens its first deck there
+  var c=(location.search.match(/[?&]d=([a-z0-9]+(?:-[a-z0-9]+)*)(?=&|$)/)||[])[1]||"",
+      m=/^(?:([a-z0-9]+(?:-[a-z0-9]+)*)-(?:\d+|two|three)-day-itinerary|\d+-days-in-([a-z0-9-]+)-itinerary|(?:best-travel-app-for|how-to-plan-a-trip-to|best-time|how-much-is-a-week-in|what-is-closed-on-monday-in)-([a-z0-9-]+))$/.exec(s)||[];
+  c=c&&c.length<=64?c:m[1]||m[2]||m[3]||"";
+  if(c==="nyc")c="new-york-city";
+  window.NSGet={s:s,d:d,city:c,play:"https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=get&utm_campaign="+s+"&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3D"+s+(c?"%26nsdest%3D"+c:"")};
   document.documentElement.setAttribute("data-p",d);
   NSGet.go=d==="android"&&!f;
   // Android leaves for Play at once: a preload tag would fetch the fonts before the redirect runs
@@ -169,6 +174,9 @@ footer a:focus-visible{outline-color:var(--paper)}
   }
   /* nsPhone:end */
   document.addEventListener("DOMContentLoaded",function(){
+    // a computer reader from a city page sees that city; only names dest.js knows
+    var city=window.NSDest&&g.city?NSDest.slug(g.city):"",h=city&&document.querySelector("#computer h1");
+    if(h)h.firstChild.data="Plan "+({"sao-paulo":"S\u00e3o Paulo",medellin:"Medell\u00edn",bogota:"Bogot\u00e1",cancun:"Canc\u00fan",florianopolis:"Florian\u00f3polis"}[city]||city.split("-").map(function(w){return w==="de"?w:w[0].toUpperCase()+w.slice(1)}).join(" "));
     var link=nsPhoneLink(location.search);
     if(!link)return;
     document.querySelectorAll("#computer a[data-handoff]").forEach(function(a){
@@ -193,6 +201,7 @@ footer a:focus-visible{outline-color:var(--paper)}
 })();
 </script>
 <script src="/static/vendor/qrcode-generator-2.0.4.js" defer></script>
+<script src="/static/ns/dest.js" defer></script>
 <script src="/static/ns/handoff.js" defer></script>
 </body>
 </html>
