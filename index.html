@@ -550,6 +550,12 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
 .shell.side .demo{grid-column:2;grid-row:1/4;align-self:center}
 .shell.side .mapbar{grid-column:1;grid-row:3}
 .shell.side .list{flex-direction:row;flex-wrap:wrap}
+/* .wings (set by fitCard): too short for the buttons under the card and too narrow for .side, so they flank it instead of covering the footer */
+.shell.wings .demo{grid-template-columns:auto auto auto;width:auto;justify-content:start;column-gap:var(--fg)}
+.shell.wings .stack{grid-column:2;width:var(--cw);margin-bottom:18px} /* room for the two cards peeking out below */
+.shell.wings .rb{grid-row:1;align-self:center}
+.shell.wings .rb.skip{grid-column:1}.shell.wings .rb.save{grid-column:3}
+@media (min-width:900px) and (min-aspect-ratio:3/2){.qr p,.qr a{white-space:normal}} /* the sentence wraps inside the text column, before the globe */
 @media (min-width:600px) and (not ((min-width:900px) and (min-aspect-ratio:3/2))){
   .kept{display:none}
   .intro h1{margin-top:10px} /* the full-width headline runs under the "Your map" pill: air below the logo row */
@@ -736,18 +742,24 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
   }
   function shown(el) { return el && getComputedStyle(el).display !== "none" && el.getBoundingClientRect().width > 0; }
   function fitCard() { // tablets and computers: the card takes the height the other rows leave
+    var sh = document.querySelector(".shell"), pl = document.querySelector(".pl"), fx = pl.querySelector(".facts");
+    sh.classList.remove("side", "wings"); pl.style.minWidth = "";
     if (ph.matches) { root.style.removeProperty("--cw"); return; }
     var rb = parseFloat(getComputedStyle(root).getPropertyValue("--rb")) || 64, put = function (v) { root.style.setProperty("--cw", Math.round(v) + "px"); };
     put(150);
     if (!desk.matches) { put(Math.max(140, Math.min(300, 150 + (R(document.querySelector(".fill")).height - 70) / 1.15))); return; } // tablets: what the filler keeps after a 70px strip of globe for the pins
-    var m = document.querySelector("main"), mh = m.clientHeight, sh = document.querySelector(".shell"), sw = R(sh).width;
-    sh.classList.remove("side");
+    if (fx) pl.style.minWidth = fx.offsetWidth + "px"; // the facts line hangs under the badges and can be wider: keep the QR off it
+    var m = document.querySelector("main"), mh = m.clientHeight, sw = R(sh).width;
     var gap = parseFloat(getComputedStyle(m).rowGap) || 16, act = document.querySelector(".action"), used = R(getComputedStyle(act).display === "contents" ? document.querySelector(".pl") : act).bottom - R(document.querySelector(".intro")).top; // card under the text: it takes what the text and install rows leave (the whole install row while the QR stays in it, under 800px tall); the map row sits beside it
     var w = Math.min(Math.max(360, nsH() / 3), (mh - used - gap - 16 - rb) / 1.15, sw - 28 - 230);
     if (sw >= 700 && w < 250) { // too short for that: the card beside the text, its width is what the headline leaves
       sh.classList.add("side");
       var hw = 0; document.querySelectorAll(".intro h1 .ln").forEach(function (s) { var r = document.createRange(); r.selectNodeContents(s); hw = Math.max(hw, r.getBoundingClientRect().width); });
       w = Math.min(380, sw - 28 - Math.max(440, hw + 8), (mh - 16 - rb - 4) / 1.15);
+    } else {
+      var room = R(document.querySelector("footer")).top - 4 - R(document.querySelector(".demo")).top, under = (room - 16 - rb) / 1.15; // the largest card whose buttons still clear the footer
+      if (under >= 190) w = Math.min(w, under);
+      else { sh.classList.add("wings"); w = Math.min((room - 18) / 1.15, sw - 28 - 2 * (rb + 14) - 180); } // 180px stays for the map count beside it
     }
     put(Math.max(190, w));
   }
