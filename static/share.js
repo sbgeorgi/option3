@@ -40,7 +40,7 @@
     ["input", "change", "click"].forEach(function (t) { doc.addEventListener(t, use, true); });
     // shortcut: a field edited but not submitted while a default list still loads counts it, fix if tool_result outruns real use
     var seen = new env.MutationObserver(function (records) {
-      if (records && records.every(function (r) { var n = r.target.closest ? r.target : r.target.parentNode; return n && n.closest("button"); })) return; // "Link copied" on a button in the output
+      if (records && records.every(function (r) { var n = r.target.closest ? r.target : r.target.parentNode; return n && n.closest("button, #share-status"); })) return; // "Link copied" on a button in the output
       if (!used || !result.textContent.trim() || result.querySelector("[data-no-result]")) return;
       seen.disconnect();
       if (typeof env.gtag === "function") try { env.gtag("event", "tool_result", { page_type: "tool", transport_type: "beacon" }); } catch (e) {}

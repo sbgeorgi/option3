@@ -144,7 +144,7 @@ test("tool_result: focusing a field before a late default render is not use", ()
 test("tool_result: 'Link copied' on a button in the output is not an answer", () => {
   const r = rig(), button = r.el("button"), label = { parentNode: button };
   r.out.msg = true; r.fire("change", r.el("input")); r.out.msg = false; // edited, not submitted
-  r.changed([{ target: button }, { target: label }]);
+  r.changed([{ target: button }, { target: label }, { target: r.el("#share-status") }]);
   assert.equal(r.events.length, 0);
   r.changed([{ target: label }, { target: r.el() }]);
   assert.deepEqual(r.events, counted);
