@@ -933,7 +933,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
   var smooth = function (a, b, t) { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
   function makeFlier(p, srcEl, rect, to) {
     var w = srcEl.offsetWidth || rect.width, h = srcEl.offsetHeight || rect.height;
-    var s0 = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }, e = to;
+    var s0 = { x: rect.left + rect.width / 2, y: rect.top + scrollY + rect.height / 2 }, e = to;
     var pin = desk.matches ? 50 : innerWidth < 600 ? 32 : 40, sEnd = pin / w;
     var f = document.createElement("div"); f.className = "fl"; f.style.width = w + "px"; f.style.height = h + "px";
     var c = srcEl.cloneNode(true); c.removeAttribute("style"); c.removeAttribute("data-depth"); c.removeAttribute("data-out"); c.inert = true;
