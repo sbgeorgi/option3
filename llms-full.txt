@@ -3164,7 +3164,7 @@ Plan 4 days in Chiang Mai at a normal pace (5 places a day) to cover 20 deck pla
 
 - Day 1:
 
-## Tourist Tax Calculator for 8 European Cities | NomadSwipe
+## Tourist Tax Calculator for 11 European Cities | NomadSwipe
 
 URL: https://nomadswipe.com/tourist-tax.html
 
@@ -3172,17 +3172,19 @@ URL: https://nomadswipe.com/tourist-tax.html
 
 Runs in your browser. Nothing you enter is sent to any server.
 
-Pick a city, enter your nights and guests, and see the tourist tax for the stay: the total and the cost per night. Each city has its own formula, and every rate comes from the official page linked below, read on 2026-12-14, except Amsterdam's 2027 rate (hotel association notice, read on 2026-12-24).
+Pick a city, enter your nights and guests, and see the tourist tax for the stay: the total and the cost per night. Each city has its own formula, and every rate comes from the official page linked below, read on 2026-12-14. Florence, Prague, Venice and Amsterdam's 2027 rate were read on 2026-12-24.
 
 [Get the NomadSwipe app for iPhone or Android](https://nomadswipe.com/go/app/inline/tourist-tax)
 
 #### Your stay
 
-City AmsterdamBarcelonaBrusselsLisbonParisPortoRomeVienna
+City AmsterdamBarcelonaBrusselsFlorenceLisbonParisPortoPragueRomeVeniceVienna
 
 Nights
 
 Guests
+
+Children aged 10 to 16 (reduced rate)
 
 Rooms
 
@@ -3214,7 +3216,7 @@ Check the city page before you book. Cities change rates, exemptions and caps, a
 
 #### Rates and sources
 
-Every rate is in euros and was read on 2026-12-14 from the official page in the last column, except Amsterdam's 2027 rate, which was read on 2026-12-24 from the published city ordinance. Where a city page states a change for 2027 it is listed; where it does not, none is assumed. Other cities will be added once their official rates are confirmed.
+Every rate is in euros, except Prague, which is in Czech koruna (CZK). Each was read on the date shown in the last column from the official page there; Amsterdam's 2027 rate comes from the published city ordinance. Where a city page states a change for 2027 it is listed; where it does not, none is assumed. Other cities will be added once their official rates are confirmed.
 
 CityHow the tax is worked outNotesOfficial source
 
@@ -3232,9 +3234,7 @@ BrusselsPer accommodation unit (a bedroom or a space arranged for sleeping) per 
 
 Read 2026-12-14
 
-Lisbon4.00 per guest over the age of 13 per overnight stay, for up to 7 nights per stay. In force from 1 September 2024.The city notice states no 2027 change.[Lisbon City Council: Tourist tax on overnight stays rises to 4 euros](https://www.lisboa.pt/en/cidade-informa/news/detail/tourist-tax-on-overnight-stays-rises-to-4-euros)
-
-Read
+FlorencePer person per night, up to 7 consecutive nights, at the rates in force from 1 February 2025: 1-star hotel or tourist residence 3.50; 2-star 4.50; 3-star 6.00;
 
 ## Carry-On Size Checker for 21 Airlines | NomadSwipe
 
@@ -3306,7 +3306,7 @@ URL: https://nomadswipe.com/country-card.html
 
 ### Country card: plugs, voltage and emergency numbers
 
-Pick a country. Runs in your browser. Your choice is not sent to any server.
+Pick a country. Runs in your browser. The country you pick is kept in the page address, so a shared link opens the same card.
 
 One card per country: plug types, voltage and frequency, the emergency number, the driving side and the currency. Copy it as text or print it before you go.
 
@@ -3318,7 +3318,7 @@ Country
 
 nomadswipe.com/country-card.html
 
-Copy as text Print
+Copy as text Print Share this result
 
 Aquarium
 
@@ -9610,6 +9610,12 @@ This plan uses the sights stored in NomadSwipe for Athens. The count covers 62 s
 
 - War Museum Athens: military museum, rated 4.3 from 544 reviews, hours stored, 1.8 km.
 
+Take this plan with you. Pick your first day, then add each day and its stops to your calendar, or copy them into Notes. The plan has no set times.
+
+First day
+
+Add to calendar (.ics) Copy to Notes Send this plan
+
 Build this trip your way: swipe real places and keep the ones you like.
 
 [Get the app](https://nomadswipe.com/go/app/mid/athens-two-day-itinerary)
@@ -9644,13 +9650,7 @@ No. The plan lists stored places and their hours and reviews. NomadSwipe works i
 
 ##### Are the opening hours in this guide up to date?
 
-The guide shows only whether hours are stored for a sight. It does not state the hours themselves; check the sight before you go.
-
-#### Build your own two days
-
-Swipe the Athens places you like in NomadSwipe, then see them on one map.
-
-What does a week cost? See [how much a week in Athens costs](https://nomadswipe.com/alternatives/how-much-is-a-week-in-athens.html), with sourced
+The guide shows only whether hours are stored for a sight. It does not state the hours
 
 ## Rome Itinerary 2 Days: 12 Real Places on a Map
 
@@ -9704,6 +9704,12 @@ Check each sight's hours before you go. 14 of the 41 sights in this count have n
 
 - Historical Museum of the Grenadiers of Sardinia: military museum, no hours stored, 0.5 km.
 
+Take this plan with you. Pick your first day, then add each day and its stops to your calendar, or copy them into Notes. The plan has no set times.
+
+First day
+
+Add to calendar (.ics) Copy to Notes Send this plan
+
 Build this trip your way: swipe real places and keep the ones you like.
 
 [Get the app](https://nomadswipe.com/go/app/mid/rome-2-day-itinerary)
@@ -9742,7 +9748,7 @@ The guide shows only whether hours are stored for a sight. It does not state the
 
 #### Build your own two days
 
-Swipe the Rome places you like in NomadSwipe, then see them on one map.
+Swipe the Rome places you like
 
 ## Barcelona Itinerary 2 Days: 11 Real Places on a Map
 
@@ -9793,6 +9799,12 @@ This plan uses the sights stored in NomadSwipe for Barcelona. The count covers 2
 - Parc de Can Sabaté: park, hours stored, 3.3 km.
 
 - Centre d'Art Tecla Sala: art museum, hours stored, 4.3 km.
+
+Take this plan with you. Pick your first day, then add each day and its stops to your calendar, or copy them into Notes. The plan has no set times.
+
+First day
+
+Add to calendar (.ics) Copy to Notes Send this plan
 
 Build this trip your way: swipe real places and keep the ones you like.
 
@@ -12391,6 +12403,8 @@ A daylight planner shows when the sun rises and sets on each day of a trip, so y
 [Get the NomadSwipe app for iPhone or Android](https://nomadswipe.com/go/app/inline/daylight)
 
 #### Your trip
+
+Share this result
 
 Link straight to a result: [daylight.html?city=porto&from=2027-04-01&to=2027-04-07](https://nomadswipe.com/daylight.html?city=porto&from=2027-04-01&to=2027-04-07) · city: a city from the list above, in lower case with hyphens (new-york-city); from and to: dates as year-month-day, up to 31 days shown.
 
