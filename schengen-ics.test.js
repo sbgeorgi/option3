@@ -28,7 +28,7 @@ assert.deepStrictEqual(show(inDays(60), inDays(55), null), ["Add exit reminders 
 assert.deepStrictEqual(show(inDays(3), inDays(0), null), ["Add exit reminders to my calendar (1 day before)"]);
 assert.deepStrictEqual(show(inDays(60), inDays(0), inDays(50)), []);
 
-// The reminders open the calculator with the stays filled in (Bca7ed3), in the .ics and in Google Calendar, in every language.
+// The reminders open the calculator with the stays filled in (Bca7ed3), in the .ics file, in every language. The Google Calendar event keeps the bare link.
 const inDay = day(inDays(0)), iso = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
 const unfolded = (link, words) => ics(inDay + 60, inDays(0), "x", words, link).replace(/\r\n /g, "");
 const base = "https://nomadswipe.com/es/calculadora-schengen.html", link = base + encodeTrips(trips, "");
@@ -46,8 +46,5 @@ const gcal = (link) => {
   added[1].onclick();
   return new URL(opened).searchParams.get("details").split("\n")[0];
 };
-assert.strictEqual(gcal(link), "Check your 90/180 days at " + link);
-const long = base + encodeTrips(Array(100).fill(trips[0]), "");
-assert.strictEqual(gcal(long), "Check your 90/180 days at https://nomadswipe.com/schengen-calculator.html");
-assert.ok(opened.length <= 2000);
+assert.strictEqual(gcal(link), "Check your 90/180 days at https://nomadswipe.com/schengen-calculator.html"); // no stays go to Google
 console.log("schengen-ics ok");
