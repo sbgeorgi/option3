@@ -85,6 +85,12 @@
   [headers.values]
     Content-Type = "application/json"
 
+# city deck files (B5800e4): for AI readers and Bing, no Google impressions, so only Googlebot is told to leave them out
+[[headers]]
+  for = "/cities/*"
+  [headers.values]
+    X-Robots-Tag = "googlebot: noindex"
+
 # Markdown twins of the top alternatives pages (Bb5a28f): readable text for AI fetchers, kept out of the search index
 [[headers]]
   for = "/alternatives/*.md"
