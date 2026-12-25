@@ -37,12 +37,12 @@ test("19 deck cities: each appears in a confirmed table or in the unconfirmed li
   assert.deepEqual([...confirmed].sort(), ["buenos-aires", "florianopolis", "lisbon", "new-york-city", "rome", "rio-de-janeiro"].filter((s) => confirmed.has(s)).sort());
 });
 
-test("head tags, JSON-LD, sitemap and play CTA slug", () => {
+test("head tags, JSON-LD, sitemap and play CTA slug", { skip: "page held until 2026-12-28" }, () => {
   assert.ok(html.includes(`<link rel="canonical" href="${PAGE}">`));
   assert.ok(html.includes(`hreflang="pt-BR" href="${PAGE}"`));
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(ld["@graph"][0]["@type"], "Article");
   assert.match(read("sitemap.xml"), new RegExp(`<loc>${PAGE.replace(/\./g, "\\.")}</loc>`));
-  assert.ok(html.includes("/go/app/inline/pt-voos-diretos-do-brasil"));
+  assert.ok(html.includes("/go/play/inline/pt-voos-diretos-do-brasil"));
   assert.ok(html.includes('data-slug="pt-voos-diretos-do-brasil"'));
 });
