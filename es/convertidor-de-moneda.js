@@ -51,7 +51,7 @@
     if (window.NSResultQR) NSResultQR(v === null ? null : location.href);
     if (v === null) { out.innerHTML = '<p>Esa moneda no está en las tasas de hoy.</p>'; return; }
     var html = '<p class="dc-big"><strong>' + esc(money(amt, from)) + ' = ' + esc(money(v, to)) + '</strong></p>';
-    html += '<p class="meta">1 ' + from + ' = ' + esc(conv(1, from, to, data.rates).toPrecision(5)) + ' ' + to + ' &middot; tasa de mercado del ' + esc(data.date) + '. Las tarjetas y casas de cambio agregan su margen.' + (from === 'ARS' || to === 'ARS' ? ' Peso argentino: solo tasa oficial.' : '') + '</p>';
+    html += '<p class="meta">1 ' + from + ' = ' + esc(new Intl.NumberFormat('es', { maximumSignificantDigits: 5 }).format(conv(1, from, to, data.rates))) + ' ' + to + ' &middot; tasa de mercado del ' + esc(data.date) + '. Las tarjetas y casas de cambio agregan su margen.' + (from === 'ARS' || to === 'ARS' ? ' Peso argentino: solo tasa oficial.' : '') + '</p>';
     if (days >= 1 && amt > 0) {
       html += '<p>Tu presupuesto por día' + (city ? ' en ' + esc(city) : '') + ': <strong>' + esc(money(v / days, to)) + '</strong> al día durante ' + days + (days === 1 ? ' día' : ' días') + '.</p>';
     }

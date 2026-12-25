@@ -46,7 +46,7 @@
     if (window.NSResultQR) NSResultQR(v === null ? null : location.href);
     if (v === null) { out.innerHTML = '<p>That currency is not in today\'s rates.</p>'; return; }
     var html = '<p class="dc-big"><strong>' + esc(money(amt, from)) + ' = ' + esc(money(v, to)) + '</strong></p>';
-    html += '<p class="meta">1 ' + from + ' = ' + esc(conv(1, from, to, data.rates).toPrecision(5)) + ' ' + to + ' &middot; rate of ' + esc(data.date) + (from === 'ARS' || to === 'ARS' ? ' (official peso rate only)' : '') + '. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>. Cards and exchange desks add their own margin.</p>';
+    html += '<p class="meta">1 ' + from + ' = ' + esc(new Intl.NumberFormat('en', { maximumSignificantDigits: 5 }).format(conv(1, from, to, data.rates))) + ' ' + to + ' &middot; rate of ' + esc(data.date) + (from === 'ARS' || to === 'ARS' ? ' (official peso rate only)' : '') + '. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>. Cards and exchange desks add their own margin.</p>';
     if (days >= 1 && amt > 0) {
       html += '<p>Your per-day budget' + (city ? ' in ' + esc(city) : '') + ': <strong>' + esc(money(v / days, to)) + '</strong> a day for ' + days + (days === 1 ? ' day' : ' days') + '.</p>';
     }

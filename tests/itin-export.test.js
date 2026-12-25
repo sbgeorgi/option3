@@ -101,4 +101,6 @@ test("the first day offered is a weekday the plan works on", () => {
   assert.equal(nextWeekday(planOf("how-to-plan-a-trip-to-mexico-city").weekday, friday).getDay(), 1);
   assert.equal(nextWeekday(planOf("budapest-3-day-itinerary").weekday, friday).toDateString(), "Fri Jan 01 2027");
   assert.equal(planOf("rome-2-day-itinerary").weekday, undefined);
+  // Saturday would put the Fed Money Museum (Chicago) and the Met (New York, day 5) on a closed day.
+  for (const slug of ["chicago-2-day-itinerary", "5-days-in-nyc-itinerary"]) assert.equal(planOf(slug).weekday, 5, slug);
 });
