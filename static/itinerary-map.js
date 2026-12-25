@@ -33,6 +33,7 @@
       var dm = /^\W*day\s*(\d+)/i.exec(raw);
       if (dm) { day = +dm[1]; headWd = dayOf(raw); return; } // "Day 2: ..." lines are headings, not places
       if (/^\W*week\s*\d+/i.test(raw)) return;
+      if (/nomadswipe\.com\/itinerary-to-map/i.test(raw)) return; // the prompt pack's closing map link is not a place
       if (/^[\W_]*(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday)[\W_]*$/i.test(raw)) { headWd = dayOf(raw); return; }
       var s = raw
         .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")      // markdown links keep their text
