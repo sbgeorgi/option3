@@ -177,7 +177,7 @@
 <link rel="stylesheet" href="/static/ns/fonts/fonts.css">
 <script src="/static/consent.js"></script>
 <script>(function(){var d=document,r=d.documentElement;r.classList.add("js");
-window.nsH=function(){return innerHeight-(window.nsR||0)};
+window.nsH=function(){return matchMedia("(min-width:600px) and (max-height:500px)").matches?680:innerHeight-(window.nsR||0)};
 function lift(){var s=d.querySelector("body>.ns-consent");if(s)r.appendChild(s)}
 window.nsReady=new Promise(function(ok){function go(){var h=parseFloat(r.style.getPropertyValue("--ns-consent-h"))||0;
 if(h>0){window.nsR=h;r.style.setProperty("--nsr",h+"px");r.classList.add("ns-room");lift();
@@ -571,6 +571,14 @@ html:not(.js) .stack,html:not(.js) .ctl,html:not(.js) .trips,html:not(.js) .coun
 :root{--vh:calc((100dvh - var(--nsr,0px))/100)}
 #nsroom{display:contents}
 html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain:layout;overflow:hidden}
+/* phones held sideways: the same one-screen page, 680px high (nsH in the head says the same), and it scrolls (B2e6366) */
+@media (min-width:600px) and (max-height:500px){
+  :root{--vh:6.8px}
+  html,body{height:auto;overflow-y:auto;overflow-x:hidden}
+  body{overflow:visible;padding-bottom:var(--nsr,0px)}
+  #nsroom,html.ns-room #nsroom{display:block;position:relative;inset:auto;height:680px;contain:layout;overflow:hidden}
+  .shell .qr{display:none} /* a code to scan is no use on the phone itself */
+}
 #sheet{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(560px,calc(100vw - 24px));border-radius:22px;box-shadow:0 24px 60px rgba(0,24,48,.45);overflow:hidden;margin:auto}
 #sheet::backdrop{background:rgba(0,24,48,.62)}
 #sheet .sh{max-height:min(86dvh,720px);overflow:auto;padding:0 22px 22px;font:400 15px/1.55 var(--sans);overscroll-behavior:contain}
@@ -738,7 +746,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
   /* ---------- geometry of the stage ---------- */
   function R(el) { // layout rect without the entrance slide
     var r = el.getBoundingClientRect(), dy = new DOMMatrix(getComputedStyle(el.closest(".e") || el).transform).m42 || 0;
-    return { left: r.left, right: r.right, top: r.top - dy, bottom: r.bottom - dy, width: r.width, height: r.height };
+    return { left: r.left, right: r.right, top: r.top - dy + scrollY, bottom: r.bottom - dy + scrollY, width: r.width, height: r.height };
   }
   function shown(el) { return el && getComputedStyle(el).display !== "none" && el.getBoundingClientRect().width > 0; }
   function fitCard() { // tablets and computers: the card takes the height the other rows leave
@@ -769,7 +777,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     var W = innerWidth, H = nsH(), D, fill, cy;
     fitCard();
     if (desk.matches) {
-      var pr = $("probe").getBoundingClientRect(); D = pr.width; A = { x: pr.left / W, y: pr.top / H }; GEO.T = { x: pr.left, y: pr.top }; fill = D / Math.min(W, H);
+      var pr = $("probe").getBoundingClientRect(); D = pr.width; A = { x: pr.left / W, y: (pr.top + scrollY) / H }; GEO.T = { x: pr.left, y: pr.top + scrollY }; fill = D / Math.min(W, H);
     } else {
       fill = W < 600 ? 1.22 : 1.08;
       if (ph.matches) { // phones: the globe dome sits under the chips, the card overlaps its lower part; pins live in the band above the card
@@ -852,7 +860,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     var bad = [".stack", "#skip", "#save", ".kept", ".mapbar", ".action", ".pl", ".qr", ".trips", ".count", "header", ".intro"].map(function (s) { var e = document.querySelector(s); return shown(e) ? R(e) : null; }).filter(Boolean);
     document.querySelectorAll("#globe .g2-pin,#globe .g2-label").forEach(function (e) { // the neighbours' pins and labels stay readable too
       if (!shown(e)) return; var r = e.getBoundingClientRect();
-      if (q.x > r.left - 6 && q.x < r.right + 6 && q.y > r.top - 6 && q.y < r.bottom + 6) return; bad.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+      var t = r.top + scrollY, u = r.bottom + scrollY; if (q.x > r.left - 6 && q.x < r.right + 6 && q.y > t - 6 && q.y < u + 6) return; bad.push({ left: r.left, right: r.right, top: t, bottom: u });
     });
     function clear(px, py) { return bad.every(function (r) { return px + mw < r.left - 4 || px > r.right + 4 || py + mh < r.top - 4 || py > r.bottom + 4; }); }
     function fit(c) { return [Math.max(mg, Math.min(W - mw - mg, c[0])), Math.max(mg, Math.min(H - mh - mg, c[1]))]; }
