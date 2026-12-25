@@ -10,7 +10,7 @@ const PLAY_ID = "https://play.google.com/store/apps/details?id=com.gchertkov.Swi
 
 // Runs the real cta.js in a vm with a minimal DOM stub. Returns the exposed nsInApp, a click() that
 // feeds the captured document click handler an anchor with the given href, and the gtag events sent.
-function loadCta(ua, search = "") {
+function loadCta(ua, search = "", opened) {
   const events = [];
   const listeners = {};
   const doc = {
@@ -32,6 +32,7 @@ function loadCta(ua, search = "") {
     sessionStorage: { getItem: () => null, setItem() {} },
     gtag: (cmd, name, params) => { if (cmd === "event") events.push({ name, params }); },
   };
+  if (opened) sandbox.performance = { getEntriesByType: () => [{ name: opened }] };
   sandbox.window = sandbox;
   vm.runInNewContext(SRC, sandbox);
   const click = (href) => {
@@ -108,6 +109,8 @@ test("a store tap on a shared tool result carries utm_source=share, keeping ?d= 
   assert.equal(shared.click("/go/app/inline/tourist-tax?d=lisbon&utm_source=share&utm_medium=tool"), "/go/app/inline/tourist-tax?d=lisbon&utm_source=share&utm_medium=tool", "a second tap adds nothing");
   assert.equal(shared.click(PLAY_ID), PLAY_ID);
   assert.equal(shared.events.length, 4, "the taps are still counted");
+  const rewritten = loadCta(UA.desktop, "?month=5&nights=4", "https://nomadswipe.com/packing-list.html?month=5&nights=4&utm_source=share_sheet#city-lisbon");
+  assert.equal(rewritten.click("/go/play/bar/packing-list"), "/go/play/bar/packing-list?utm_source=share&utm_medium=tool", "a tool that cleans its address on load keeps the tag");
   assert.equal(loadCta(UA.desktop, "?utm_source=share_sheets").click("/go/app/inline/tourist-tax"), "/go/app/inline/tourist-tax");
   assert.equal(loadCta(UA.desktop).click("/go/app/inline/tourist-tax"), "/go/app/inline/tourist-tax");
 });

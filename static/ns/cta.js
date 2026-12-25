@@ -27,6 +27,8 @@
     if (/; wv\)/.test(ua)) return "other";
     return "none";
   }
+  // the address as opened: packing list, jet lag, currency and day count drop the tag from location before this file runs
+  var pf = window.performance, nav = pf && pf.getEntriesByType && pf.getEntriesByType("navigation")[0], SHARED = /[?&]utm_source=share_sheet([&#]|$)/.test((nav && nav.name) || window.location.search);
   window.nsInApp = inAppBrowser;
   var QS = /^[a-z0-9-]{1,80}$/.test(slug) ? slug : ""; // article QR and handoffs carry the slug (/go/app/qr/SLUG); other pages keep /get
   var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), android = /Android|CrOS/.test(ua);
@@ -68,7 +70,7 @@
     if (a.getAttribute("data-home")) return ev("home_click", { placement: a.getAttribute("data-home") });
     if (a.getAttribute("data-handoff")) return ev("handoff_click", { method: a.getAttribute("data-handoff") });
     // on a result somebody shared (static/share.js) the store link says so: go.js passes these to the Play referrer and the App Store ct (B8dc041)
-    if (/[?&]utm_source=share_sheet(&|$)/.test(location.search) && /^\/go\//.test(a.getAttribute("href")) && !/[?&]utm_source=/.test(a.getAttribute("href"))) a.setAttribute("href", a.getAttribute("href") + (/\?/.test(a.getAttribute("href")) ? "&" : "?") + "utm_source=share&utm_medium=tool");
+    if (SHARED && /^\/go\//.test(a.getAttribute("href")) && !/[?&]utm_source=/.test(a.getAttribute("href"))) a.setAttribute("href", a.getAttribute("href") + (/\?/.test(a.getAttribute("href")) ? "&" : "?") + "utm_source=share&utm_medium=tool");
     var h = a.getAttribute("href"), g = /^\/go\/(play|app|ios)\/([a-z0-9]+)\/([a-z0-9-]+)/.exec(h);
     if (g) {
       if (g[1] === "play" || (g[1] === "app" && android)) { if (android) played(); return ev("play_click", { placement: g[2], campaign: g[3], repeat: de.classList.contains("ns-played") ? 1 : 0, inapp: inAppBrowser(ua) }); }
