@@ -34,7 +34,6 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Data updates feed (Atom)](https://nomadswipe.com/data/feed.xml): one entry per new data page, monthly dataset refresh or correction on /data/
 - [Trip planner app cost calculator](https://nomadswipe.com/trip-app-cost-calculator.html): enter trips per year and days per trip to see what Wanderlog Pro, TripIt Pro and Stippl PRO cost a year, a trip and a travel day, against the free tier
 - [Alternatives hub](https://nomadswipe.com/alternatives/): honest comparisons with other trip planners
-- [Travel app questions, answered](https://nomadswipe.com/questions.html): 35 questions people search, each with a short answer and a link to the guide that owns it. 19 Dec 2026.
 - [Tripbase Alternatives: 5 Sites and Apps Compared (Dec 2026)](https://nomadswipe.com/alternatives/tripbase-alternatives.html): Tripbase alternatives read from each site on 12 Dec 2026: Nomads.com, Mindtrip, Wanderlog, Lonely Planet, plus NomadSwipe (ours).
 - [Trip101 Alternatives: 5 Sites and Apps Compared (Dec 2026)](https://nomadswipe.com/alternatives/trip101-alternatives.html): Trip101 alternatives read from each site on 12 Dec 2026: Tripadvisor, Atlas Obscura, Lonely Planet, Wanderlog, plus NomadSwipe (ours).
 - [Best App to Keep Track of Places Visited: 8 Compared](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html): Best app to keep track of places visited: Visited, Been, Polarsteps, Google Maps Timeline and more, compared from pages read 22 Nov 2026.
@@ -164,7 +163,6 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Venue promo codes](https://nomadswipe.com/venue-codes.html)
 - [Privacy policy](https://nomadswipe.com/privacypolicy.html)
 - [Terms](https://nomadswipe.com/terms.html)
-- [Cafes: list your place in a free city deck](https://nomadswipe.com/for-cafes.html)
 - [How to Use Wanderlog: Step-by-Step Guide for 2026](https://nomadswipe.com/alternatives/how-to-use-wanderlog.html): Nine steps from new trip to map, itinerary and offline, and what needs Pro, from Wanderlog help pages read 9 Nov 2026
 - [What Is Wanderlog? The Trip Planner App Explained (2026)](https://nomadswipe.com/alternatives/what-is-wanderlog.html): What is Wanderlog? A free trip planner app and website for places, days, map, bookings and budget; who it suits, what Pro adds and costs. NomadSwipe is ours.
 - [Wanderlog Guide: Every Wanderlog Question Answered in One Place (2026)](https://nomadswipe.com/alternatives/wanderlog-guide.html): Hub for 13 Wanderlog answers: what it is, how to use it, adding places and cities, export, Pro, and Polarsteps, Lambus and other alternatives. NomadSwipe is ours.
