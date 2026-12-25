@@ -65,3 +65,32 @@ test('no place: no copy button, and the QR stays the /get one', () => {
   assert.equal(p.ids.desk.style.display, 'none');
   assert.equal(p.names[0].textContent, '');
 });
+
+// B04139e: every listing request form takes optional opening hours and a photo; approval needs both.
+for (const page of ['for-cafes.html', 'for-coworking.html', 'for-hostels.html', 'for-tourism-offices.html', 'es/add-place.html', 'pt/add-place.html']) {
+  test(page + ': the request form takes optional hours and a photo with permission', () => {
+    const src = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
+    const [form] = src.match(/<form[^>]*name="add-place"[\s\S]*?<\/form>/);
+    assert.match(form, /^<form[^>]*enctype="multipart\/form-data"/);
+    const field = (n) => (form.match(new RegExp('<input[^>]*name="' + n + '"[^>]*>')) || [''])[0];
+    assert.match(field('hours'), /maxlength="160"/);
+    assert.match(field('photo'), /type="file" accept="image\/jpeg,image\/png,image\/webp"/);
+    assert.match(field('photo_ok'), /type="checkbox" value="yes"/);
+    for (const n of ['hours', 'photo', 'photo_ok', 'email']) assert.doesNotMatch(field(n), /\srequired\b/);
+    assert.match(form, /7 MB/);
+    const ids = [...src.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), []);
+
+    // The page script: choosing a photo makes the permission tick required, and an oversized file blocks the send.
+    const script = [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('photo_ok'));
+    let change, error = '';
+    const photo = { files: [], dataset: { big: 'too big' }, addEventListener(k, f) { change = f; }, setCustomValidity(m) { error = m; } };
+    const ok = { required: false };
+    vm.runInNewContext(script, { document: { querySelector: () => ({ elements: { photo, photo_ok: ok } }) } });
+    for (const [files, required, message] of [[[{ size: 1000 }], true, ''], [[{ size: 7340033 }], true, 'too big'], [[], false, '']]) {
+      photo.files = files; change();
+      assert.equal(ok.required, required);
+      assert.equal(error, message);
+    }
+  });
+}

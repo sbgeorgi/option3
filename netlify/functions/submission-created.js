@@ -94,7 +94,17 @@ function localeOf(d, guide) {
 }
 
 // Best effort: a failure is logged without personal data and never stops the reply email.
+// An upload arrives as a URL, or an object holding one. Only an https URL goes on, never the file name, and only with the tick.
+function photoNote(d) {
+  if (!str(d.photo_ok)) return "";
+  try {
+    const u = new URL(d.photo?.url ?? d.photo);
+    return u.protocol === "https:" && u.href.length <= 500 ? `Photo (OK to show): ${u.href}` : "";
+  } catch (e) { return ""; }
+}
+
 async function save(form, d) {
+  const note = photoNote(d); // goes into message, which partner_inbox shows
   const data = {
     email: str(form === "claim-place" ? d.business_email : d.email, 254),
     person_name: str(d.name),
@@ -102,7 +112,7 @@ async function save(form, d) {
     city: str(d.city, 80),
     venue_type: str(d.venue_type, 60),
     link: str(d.maps_url || d.card_link || d.channel_url, 500),
-    message: str(d.message, 2000),
+    message: [str(d.message, note ? 1999 - note.length : 2000), note].filter(Boolean).join(" "),
     role: str(d.role, 40),
     hours: str(d.hours, 160),
     permanently_closed: str(d.permanently_closed, 3),

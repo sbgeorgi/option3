@@ -41,17 +41,21 @@
   </ul>
 <h2 id="request">Request a listing</h2>
   <p>Send one request per place. It works for a cafe where people stop for coffee, breakfast or a work hour; pick the closest type if yours is different.</p>
-  <form class="ns-req" name="add-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks-add-place.html">
+  <form class="ns-req" name="add-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/thanks-add-place.html">
   <input type="hidden" name="form-name" value="add-place">
   <p class="ns-hp"><label>Do not fill this in: <input name="bot-field"></label></p>
   <label for="place_name">Place name</label><input id="place_name" name="place_name" type="text" required>
   <label for="city">City</label><input id="city" name="city" type="text" required>
   <label for="venue_type">Type of place</label><select id="venue_type" name="venue_type"><option value="cafe" selected>cafe</option><option value="coworking">coworking</option><option value="hostel">hostel</option><option value="coliving">coliving</option><option value="restaurant">restaurant</option><option value="tourism-office">tourism-office</option><option value="other">other</option></select>
   <label for="maps_url">Google Maps link (optional)</label><input id="maps_url" name="maps_url" type="url">
-  <label for="email">Email (optional)</label><input id="email" name="email" type="email">
+  <label for="add_hours">Opening hours (optional)</label><input id="add_hours" name="hours" type="text" maxlength="160" placeholder="Mon-Fri 8:00-17:00">
+  <label for="photo">Photo of the place (optional; JPG, PNG or WebP, up to 7 MB)</label><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" data-big="This photo is over 7 MB. Please choose a smaller one.">
+  <label><input name="photo_ok" type="checkbox" value="yes" style="width:auto"> You may show this photo</label>
+  <label for="email">Email (optional, so we can say your card is live)</label><input id="email" name="email" type="email">
   <label for="message">Message (optional)</label><textarea id="message" name="message" rows="4"></textarea>
   <button type="submit">Send request</button>
 </form>
+<script>/* B04139e: a photo needs the permission tick; Netlify refuses a request over 8 MB */(function(f){var p=f.elements.photo,ok=f.elements.photo_ok;p.addEventListener("change",function(){ok.required=p.files.length>0;p.setCustomValidity(p.files[0]&&p.files[0].size>7340032?p.dataset.big:"")})})(document.querySelector('form[name="add-place"]'))</script>
 <script>/* Bf635d3: the thank-you page links the finished guest card */document.querySelector('form[name="add-place"]').addEventListener("submit",function(){try{sessionStorage.setItem("ns-venue",JSON.stringify({city:this.elements.city.value,name:this.elements.place_name.value}))}catch(e){}});</script>
 <h2 id="claim">Already listed? Correct, claim or remove it</h2>
   <p>Tell us which place is yours to correct its hours or website, to say it has closed, or to ask us to remove it. It is free. We check by email first: reply to our message from an address on your website's domain. Nothing changes until then.</p>

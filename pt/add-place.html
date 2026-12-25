@@ -12,7 +12,7 @@
 <body style="font-family:Inter,system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 16px">
   <h1>Tem um lugar no Rio de Janeiro ou em Florianópolis? Envie ao NomadSwipe, grátis</h1>
   <p>Você é dono ou gerente de um café, coworking, hostel, restaurante ou posto de turismo? Envie e vamos avaliar para incluir no guia da cidade. Sem pagamento e sem conta.</p>
-  <form name="add-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/pt/thanks-add-place.html">
+  <form name="add-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/pt/thanks-add-place.html">
     <input type="hidden" name="form-name" value="add-place">
     <input type="hidden" name="locale" value="pt-BR">
     <p hidden><label>Não preencha isto <input name="bot-field"></label></p>
@@ -20,10 +20,14 @@
     <p><label>Cidade<br><input name="city" required maxlength="60" list="cities"></label><datalist id="cities"><option value="Rio de Janeiro"><option value="Florianópolis"></datalist></p>
     <p><label>Tipo<br><select name="venue_type"><option value="cafe">Café</option><option value="coworking">Coworking</option><option value="hostel">Hostel</option><option value="coliving">Coliving</option><option value="restaurant">Restaurante</option><option value="tourism-office">Posto de turismo</option><option value="other">Outro</option></select></label></p>
     <p><label>Link do Google Maps (opcional)<br><input type="url" name="maps_url"></label></p>
-    <p><label>E-mail (opcional)<br><input type="email" name="email" autocomplete="email"></label></p>
+    <p><label>Horário de funcionamento (opcional)<br><input name="hours" maxlength="160" placeholder="Seg a sex 8:00-17:00"></label></p>
+    <p><label>Foto do lugar (opcional; JPG, PNG ou WebP, até 7 MB)<br><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" data-big="A foto tem mais de 7 MB. Escolha uma menor."></label></p>
+    <p><label><input name="photo_ok" type="checkbox" value="yes" style="width:auto"> Vocês podem mostrar esta foto</label></p>
+    <p><label>E-mail (opcional, para avisarmos quando seu cartão estiver no ar)<br><input type="email" name="email" autocomplete="email"></label></p>
     <p><label>Mensagem (opcional)<br><textarea name="message" rows="3"></textarea></label></p>
     <p><button type="submit">Enviar pedido</button></p>
   </form>
+<script>/* B04139e: a photo needs the permission tick; Netlify refuses a request over 8 MB */(function(f){var p=f.elements.photo,ok=f.elements.photo_ok;p.addEventListener("change",function(){ok.required=p.files.length>0;p.setCustomValidity(p.files[0]&&p.files[0].size>7340032?p.dataset.big:"")})})(document.querySelector('form[name="add-place"]'))</script>
 <script>/* Bf635d3: the thank-you page links the finished guest card */document.querySelector('form[name="add-place"]').addEventListener("submit",function(){try{sessionStorage.setItem("ns-venue",JSON.stringify({city:this.elements.city.value,name:this.elements.place_name.value}))}catch(e){}});</script>
   <details>
     <summary><strong>Reivindicar este lugar</strong> &mdash; já está no NomadSwipe e é seu?</summary>

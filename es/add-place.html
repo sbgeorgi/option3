@@ -12,7 +12,7 @@
 <body style="font-family:Inter,system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 16px">
   <h1>¿Tienes un lugar en la Ciudad de México? Envíalo a NomadSwipe, gratis</h1>
   <p>¿Eres dueño o encargado de un café, coworking, hostal, restaurante u oficina de turismo? Envíalo y lo revisaremos para la guía de la ciudad. Sin pago y sin cuenta.</p>
-  <form name="add-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/es/thanks-add-place.html">
+  <form name="add-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/es/thanks-add-place.html">
     <input type="hidden" name="form-name" value="add-place">
     <input type="hidden" name="locale" value="es-419">
     <p hidden><label>No llenes esto <input name="bot-field"></label></p>
@@ -20,10 +20,14 @@
     <p><label>Ciudad<br><input name="city" required maxlength="60" list="cities"></label><datalist id="cities"><option value="Ciudad de México"></datalist></p>
     <p><label>Tipo<br><select name="venue_type"><option value="cafe">Café</option><option value="coworking">Coworking</option><option value="hostel">Hostal</option><option value="coliving">Coliving</option><option value="restaurant">Restaurante</option><option value="tourism-office">Oficina de turismo</option><option value="other">Otro</option></select></label></p>
     <p><label>Enlace de Google Maps (opcional)<br><input type="url" name="maps_url"></label></p>
-    <p><label>Correo (opcional)<br><input type="email" name="email" autocomplete="email"></label></p>
+    <p><label>Horario (opcional)<br><input name="hours" maxlength="160" placeholder="Lun a vie 8:00-17:00"></label></p>
+    <p><label>Foto del lugar (opcional; JPG, PNG o WebP, hasta 7 MB)<br><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" data-big="La foto pesa más de 7 MB. Elige una más liviana."></label></p>
+    <p><label><input name="photo_ok" type="checkbox" value="yes" style="width:auto"> Pueden mostrar esta foto</label></p>
+    <p><label>Correo (opcional, para avisarte cuando tu tarjeta ya esté publicada)<br><input type="email" name="email" autocomplete="email"></label></p>
     <p><label>Mensaje (opcional)<br><textarea name="message" rows="3"></textarea></label></p>
     <p><button type="submit">Enviar solicitud</button></p>
   </form>
+<script>/* B04139e: a photo needs the permission tick; Netlify refuses a request over 8 MB */(function(f){var p=f.elements.photo,ok=f.elements.photo_ok;p.addEventListener("change",function(){ok.required=p.files.length>0;p.setCustomValidity(p.files[0]&&p.files[0].size>7340032?p.dataset.big:"")})})(document.querySelector('form[name="add-place"]'))</script>
 <script>/* Bf635d3: the thank-you page links the finished guest card */document.querySelector('form[name="add-place"]').addEventListener("submit",function(){try{sessionStorage.setItem("ns-venue",JSON.stringify({city:this.elements.city.value,name:this.elements.place_name.value}))}catch(e){}});</script>
   <details>
     <summary><strong>Reclamar este lugar</strong> &mdash; ¿ya está en NomadSwipe y es tuyo?</summary>

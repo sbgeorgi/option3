@@ -237,3 +237,25 @@ test("buyer pages are not linked as city guides", async () => {
     assert.match(text, /NomadSwipe: https:\/\/nomadswipe\.com\/\n/, page);
   }
 });
+
+test("an uploaded photo goes into message only as an https URL, and only with the permission tick", async () => {
+  const stored = async (extra) => (await run(ev("add-place", { ...VENUE, message: "hi", ...extra }), {})).saves[0].body.p_data;
+  const url = "https://files.example.org/up/abc/photo.jpg";
+  for (const photo of [url, { url, filename: "<b>evil</b>.jpg", type: "image/jpeg", size: 9 }]) {
+    const data = await stored({ photo, photo_ok: "yes", hours: "9-5" });
+    assert.equal(data.message, `hi Photo (OK to show): ${url}`);
+    assert.equal(data.hours, "9-5");
+    assert.ok(!JSON.stringify(data).includes("evil"));
+  }
+  // No photo, no tick, or not an https URL: stored exactly as a request without one.
+  const plain = await stored({});
+  assert.equal(plain.message, "hi");
+  for (const extra of [{ photo: url }, { photo_ok: "yes" }, { photo: "", photo_ok: "yes" }, { photo: "photo.jpg", photo_ok: "yes" },
+    { photo: "http://files.example.org/a.jpg", photo_ok: "yes" }, { photo: "javascript:alert(1)", photo_ok: "yes" }, { photo: { filename: url }, photo_ok: "yes" }]) {
+    assert.deepEqual(await stored(extra), plain, JSON.stringify(extra));
+  }
+  // A long message is cut, never the URL (the database keeps 2000 characters).
+  const long = await stored({ message: "x".repeat(5000), photo: url, photo_ok: "yes" });
+  assert.equal(long.message.length, 2000);
+  assert.ok(long.message.endsWith(url));
+});
