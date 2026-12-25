@@ -10,7 +10,9 @@
   function dateLabel(d) { return d.toDateString(); }
   function appLine(plan) { return "Plan it in NomadSwipe: https://nomadswipe.com/go/app/ics/" + plan.slug; }
 
-  // plan: {slug, title, days: [{label, stops: [{time, place, addr}], note}]}; start: Date (first day); now: Date
+  function stopLine(s) { return "- " + (s.time ? s.time + " " : "") + s.place + (s.addr ? ", " + s.addr : ""); }
+
+  // plan: {slug, title, weekday, days: [{label, stops: [{time, place, addr}], note}]}; start: Date (first day); now: Date
   function buildIcs(plan, start, now) {
     var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NomadSwipe//Day plan//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:" + esc(plan.title)];
     var stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
@@ -20,7 +22,7 @@
       if (!timed.length) {
         L.push("BEGIN:VEVENT", "UID:" + plan.slug + "-d" + (i + 1) + "@nomadswipe.com", "DTSTAMP:" + stamp,
           "DTSTART;VALUE=DATE:" + ymd(d), "DTEND;VALUE=DATE:" + ymd(addDays(d, 1)),
-          "SUMMARY:" + esc(day.label), "DESCRIPTION:" + esc((day.note || "") + "\nFrom https://nomadswipe.com/alternatives/" + plan.slug + ".html\n" + appLine(plan)), "END:VEVENT");
+          "SUMMARY:" + esc(day.label), "DESCRIPTION:" + esc(stops.map(stopLine).concat(day.note || []).join("\n") + "\nFrom https://nomadswipe.com/alternatives/" + plan.slug + ".html\n" + appLine(plan)), "END:VEVENT");
         return;
       }
       timed.forEach(function (s, j) {
@@ -40,7 +42,7 @@
     var out = [plan.title, ""];
     plan.days.forEach(function (day, i) {
       out.push(day.label + (start ? " (" + dateLabel(addDays(start, i)) + ")" : ""));
-      (day.stops || []).forEach(function (s) { out.push("- " + (s.time ? s.time + " " : "") + s.place + (s.addr ? ", " + s.addr : "")); });
+      out.push.apply(out, (day.stops || []).map(stopLine));
       if (day.note) out.push(day.note);
       out.push("");
     });
@@ -56,16 +58,17 @@
     return Promise.resolve(nav.share({ title: title, text: text })).catch(function (e) { if (!e || e.name !== "AbortError") byCopy(); });
   }
 
-  if (typeof module !== "undefined" && module.exports) { module.exports = { buildIcs: buildIcs, buildNotes: buildNotes, sendPlan: sendPlan }; return; }
+  if (typeof module !== "undefined" && module.exports) { module.exports = { buildIcs: buildIcs, buildNotes: buildNotes, sendPlan: sendPlan, nextWeekday: nextWeekday }; return; }
 
-  function nextSaturday() { var d = new Date(); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7)); return d; }
+  // The next date on that weekday (0 = Sunday), never today. A plan fitted to set weekdays names one; the rest start on a Saturday.
+  function nextWeekday(day, from) { var d = from ? new Date(from) : new Date(); d.setDate(d.getDate() + ((day - d.getDay() + 7) % 7 || 7)); return d; }
   function track(method, slug) { if (root.gtag) root.gtag("event", "plan_export", { method: method, page: slug }); }
   function init() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-ns-plan]"), function (box) {
       var plan; try { plan = JSON.parse(box.querySelector("[data-plan-json]").textContent); } catch (e) { return; }
       var input = box.querySelector("[data-plan-start]"), msg = box.querySelector("[data-plan-msg]");
-      var s = nextSaturday(); input.value = s.getFullYear() + "-" + pad(s.getMonth() + 1) + "-" + pad(s.getDate());
-      function start() { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : nextSaturday(); }
+      var first = plan.weekday === undefined ? 6 : plan.weekday, s = nextWeekday(first); input.value = s.getFullYear() + "-" + pad(s.getMonth() + 1) + "-" + pad(s.getDate());
+      function start() { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : nextWeekday(first); }
       box.querySelector("[data-plan-ics]").addEventListener("click", function () {
         var a = document.createElement("a");
         a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(buildIcs(plan, start(), new Date()));

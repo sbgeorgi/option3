@@ -97,6 +97,14 @@
 </ul>
 
 
+<div class="ns-plan-out" data-ns-plan hidden style="margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--white)">
+  <p><strong>Take this plan with you.</strong> Pick your first day, then add each day and its stops to your calendar, or copy them into Notes. The plan has no set times.</p>
+  <p><label>First day <input type="date" data-plan-start></label></p>
+  <p><button type="button" class="btn" data-plan-ics>Add to calendar (.ics)</button> <button type="button" class="btn" data-plan-notes>Copy to Notes</button> <button type="button" class="btn" data-plan-send>Send this plan</button></p>
+  <p data-plan-msg aria-live="polite"></p>
+  <script type="application/json" data-plan-json>{"slug": "athens-two-day-itinerary", "title": "Athens in 2 days", "days": [{"label": "Day 1: The Acropolis and the old town", "stops": [{"place": "Acropolis Museum"}, {"place": "Parthenon"}, {"place": "Erechtheion"}, {"place": "Temple of Olympian Zeus"}, {"place": "National Garden"}]}, {"label": "Day 2: Museums and the galleries", "stops": [{"place": "National Archaeological Museum"}, {"place": "Taf The Art Foundation"}, {"place": "Museum of Illusions Athens"}, {"place": "Byzantine and Christian Museum"}, {"place": "Kotsanas Museum of Ancient Greek Technology"}, {"place": "War Museum Athens"}]}]}</script>
+</div>
+<script defer src="/static/ns/itin-export.js"></script>
 <!-- ns-cta:start -->
 <aside class="ns-mid" data-ask="mid" aria-label="Get NomadSwipe">
   <p class="ns-mid__say">Build this trip your way: swipe real places and keep the ones you like.</p>

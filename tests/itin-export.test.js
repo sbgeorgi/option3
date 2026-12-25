@@ -4,9 +4,15 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { buildIcs, buildNotes, sendPlan } = require("../static/ns/itin-export.js");
+const { buildIcs, buildNotes, sendPlan, nextWeekday } = require("../static/ns/itin-export.js");
 const root = path.join(__dirname, "..");
 const PAGES = ["5-days-in-nyc-itinerary", "chicago-2-day-itinerary", "las-vegas-2-day-itinerary", "buenos-aires-2-day-itinerary", "abu-dhabi-2-day-itinerary"];
+// B6c584f: plans with no set times, copied from each page's own text.
+const UNTIMED = ["lisbon-2-day-itinerary", "rome-2-day-itinerary", "barcelona-2-day-itinerary", "athens-two-day-itinerary", "budapest-3-day-itinerary", "how-to-plan-a-trip-to-mexico-city"];
+PAGES.push(...UNTIMED);
+const words = (html) => html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, "")
+  .replace(/&([a-z])(acute|grave|uml|circ|tilde|cedil);/gi, (_, c, m) => (c + { acute: "\u0301", grave: "\u0300", uml: "\u0308", circ: "\u0302", tilde: "\u0303", cedil: "\u0327" }[m]).normalize("NFC"))
+  .replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/\s+/g, " ");
 
 function planOf(slug) {
   const s = fs.readFileSync(path.join(root, "alternatives", slug + ".html"), "utf8");
@@ -25,7 +31,7 @@ test("each day-plan page has a plan whose .ics parses", () => {
     assert.ok(ics.startsWith("BEGIN:VCALENDAR\r\n") && ics.endsWith("END:VCALENDAR\r\n"), slug);
     const begins = (ics.match(/BEGIN:VEVENT/g) || []).length;
     assert.equal(begins, (ics.match(/END:VEVENT/g) || []).length, slug);
-    const expected = plan.days.reduce((n, d) => n + (d.stops.length || 1), 0);
+    const expected = plan.days.reduce((n, d) => n + (d.stops.filter((x) => x.time).length || 1), 0) /* untimed stops share one all-day entry */;
     assert.equal(begins, expected, slug);
     for (const line of ics.split("\r\n")) assert.ok(line.length <= 75, slug + " folded: " + line);
   }
@@ -70,4 +76,29 @@ test("send uses the share sheet, copies without one, and a cancelled share does 
 
 test("each day-plan page has the send button", () => {
   for (const slug of PAGES) assert.match(fs.readFileSync(path.join(root, "alternatives", slug + ".html"), "utf8"), /data-plan-send>Send this plan</, slug);
+});
+
+test("untimed plans: every stop and address is on the page, in order, and listed in that day's calendar entry", () => {
+  for (const slug of UNTIMED) {
+    const plan = planOf(slug), page = words(fs.readFileSync(path.join(root, "alternatives", slug + ".html"), "utf8"));
+    const events = buildIcs(plan, new Date(2027, 0, 4), new Date(0)).replace(/\r\n /g, "").split("BEGIN:VEVENT").slice(1);
+    assert.equal(events.length, plan.days.length, slug + " one all-day entry a day");
+    plan.days.forEach((day, i) => {
+      let at = -1;
+      const listed = day.stops.map((s) => {
+        for (const v of [s.place, s.addr].filter(Boolean)) assert.ok(page.includes(v), slug + " page has " + v);
+        const found = events[i].indexOf("- " + s.place.replace(/[;,]/g, "\\$&"));
+        assert.ok(found > at, slug + " day " + (i + 1) + " lists " + s.place + " in order");
+        at = found;
+      });
+      assert.ok(listed.length, slug);
+    });
+  }
+});
+
+test("the first day offered is a weekday the plan works on", () => {
+  const friday = new Date(2026, 11, 25);
+  assert.equal(nextWeekday(planOf("how-to-plan-a-trip-to-mexico-city").weekday, friday).getDay(), 1);
+  assert.equal(nextWeekday(planOf("budapest-3-day-itinerary").weekday, friday).toDateString(), "Fri Jan 01 2027");
+  assert.equal(planOf("rome-2-day-itinerary").weekday, undefined);
 });

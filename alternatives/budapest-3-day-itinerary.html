@@ -247,7 +247,15 @@
   </table>
   </div>
 
-  <h2>Which days of the week this works</h2>
+  <div class="ns-plan-out" data-ns-plan hidden style="margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--white)">
+  <p><strong>Take this plan with you.</strong> Pick your first day, then add each day and its stops to your calendar, or copy them into Notes. The plan has no set times. Start on a Tuesday, Wednesday, Thursday or Friday, so each day falls on a weekday it works.</p>
+  <p><label>First day <input type="date" data-plan-start></label></p>
+  <p><button type="button" class="btn" data-plan-ics>Add to calendar (.ics)</button> <button type="button" class="btn" data-plan-notes>Copy to Notes</button> <button type="button" class="btn" data-plan-send>Send this plan</button></p>
+  <p data-plan-msg aria-live="polite"></p>
+  <script type="application/json" data-plan-json>{"slug": "budapest-3-day-itinerary", "title": "Budapest in 3 days", "weekday": 5, "days": [{"label": "Day 1: Castle Hill in Buda", "stops": [{"place": "Buda Hill Funicular", "addr": "Clark Ádám Tér 1013"}, {"place": "Buda Castle", "addr": "Vízváros, Clark Ádám tér 1, 1013, Hungary"}, {"place": "Hungarian National Gallery", "addr": "Szent Gyorgy ter 2 1014"}, {"place": "Matthias Fountain", "addr": "Szent Gyorgy ter 2 1014"}, {"place": "Fisherman's Bastion", "addr": "Szentharomsag ter 5 1014"}, {"place": "Hospital in the Rock Nuclear Bunker Museum", "addr": "Toth Arpad setany 26 1014"}, {"place": "Coyote Coffee&Deli", "addr": "Markovits Iván utca 4 1011"}, {"place": "Riso Restaurant&Terrace", "addr": "41 Lovas út 1012"}]}, {"label": "Day 2: the Parliament, Vörösmarty tér and the Pest side", "stops": [{"place": "Hungarian Parliament Building", "addr": "Kossuth Lajos tér 1 1055"}, {"place": "Dose Espresso Budapest", "addr": "Hercegprímás utca 21 1054"}, {"place": "Little Princess statue", "addr": "Vigado ter 4 1051"}, {"place": "Il Pastaio", "addr": "Vörösmarty Tér 2. 1051"}, {"place": "Vaci Street", "addr": "Váci utca 1056"}, {"place": "Liberty Bridge", "addr": "Szabadsag hid 1093"}, {"place": "Hungarian National Museum", "addr": "Muzeum korut 14-16 1088"}, {"place": "Beer Brothers", "addr": "Kossuth Lajos utca 20 1053"}]}, {"label": "Day 3: Andrássy út, the museums and the zoo", "stops": [{"place": "Dorado Café", "addr": "Klauzál utca 35 1072"}, {"place": "House of Terror Museum", "addr": "Andrássy út 60 1062"}, {"place": "Ristorante Millennium da Pippo", "addr": "Andrássy út 76 1062"}, {"place": "Ferenc Hopp Museum of Asiatic Arts", "addr": "Andrassy ut 103 1062"}, {"place": "Museum of Fine Arts", "addr": "Terézváros, Dózsa György út 41, 1146, Magyarország"}, {"place": "Budapest Zoo and Botanical Garden", "addr": "Állatkerti körút 6-12. 1146"}, {"place": "Bp BARbq", "addr": "Akácfa utca 24 1072"}, {"place": "HOPAHOLIC Craft Beer Bar & Food Budapest", "addr": "Akácfa utca 38 1072"}]}]}</script>
+</div>
+<script defer src="/static/ns/itin-export.js"></script>
+<h2>Which days of the week this works</h2>
   <ul class="tips">
     <li><strong>Day 1:</strong> Tuesday to Sunday. The Hungarian National Gallery is closed on Mondays by the stored hours.</li>
     <li><strong>Day 2:</strong> Tuesday to Saturday. The National Museum is closed on Mondays and Dose Espresso is closed on Sundays.</li>
