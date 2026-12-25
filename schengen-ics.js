@@ -109,7 +109,7 @@
     };
     out.appendChild(b);
     var before = left.indexOf(7) < 0 ? 1 : 7, at = exit - before;
-    // The bare calculator link: the page promises that trip dates reach no server, and this event opens at Google.
+    // The bare calculator link: this event opens at Google, which gets the reminder and exit day (the page says so) but not the other stays.
     var url = gcalUrl(words.summary(before, ymd(exit)), ymd(at), ymd(at + 1), words.check + "\n" + words.plan + PLAY);
     var g = gcalButton((words.gcal || EN.gcal)(before), url, "schengen_gcal_open");
     if (g) out.appendChild(g);
