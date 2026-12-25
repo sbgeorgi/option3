@@ -161,6 +161,7 @@
     for (var i = 0; i < LANGS.length; i++) if (lang.indexOf(LANGS[i].code) === 0) c = LANGS[i];
     if (location.pathname.indexOf('/travel-diary') === 0) return; // the diary is the app and picks its own language
     if (!c || location.pathname.indexOf('/' + c.code + '/') === 0) return;
+    if ((document.documentElement && document.documentElement.lang || '').toLowerCase().indexOf(c.code) === 0) return; // the page is already in this language (confirmed.html translates itself)
     try { if (localStorage.getItem(c.key)) return; } catch (e) {}
     var bar = document.createElement('div'), a = document.createElement('a'), x = document.createElement('button');
     bar.setAttribute('role', 'region');

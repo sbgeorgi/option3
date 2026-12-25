@@ -20,13 +20,13 @@ function el(tag) {
   };
 }
 
-function run(lang, pathname, store, alternates = []) {
+function run(lang, pathname, store, alternates = [], pageLang = "en") {
   const body = el("body");
   const sandbox = {
     navigator: { language: lang }, location: { pathname, hostname: "nomadswipe.com" },
     localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } },
     document: {
-      readyState: "complete", body, head: el("head"), documentElement: el("html"), cookie: "",
+      readyState: "complete", body, head: el("head"), documentElement: Object.assign(el("html"), { lang: pageLang }), cookie: "",
       createElement: el, addEventListener() {}, getElementById() { return null; },
       querySelectorAll: () => alternates.map(([hreflang, href]) => ({ getAttribute: (k) => (k === "hreflang" ? hreflang : href) })),
     },
@@ -53,6 +53,11 @@ test("pt-BR visitor on an English page gets the bar with the /pt/ link", () => {
 
 test("non-Portuguese visitor gets no bar", () => {
   assert.equal(findBar(run("en-US", "/", {})), undefined);
+});
+
+test("a page already in the visitor's language gets no bar (confirmed.html translates itself)", () => {
+  assert.equal(findBar(run("pt-BR", "/confirmed.html", {}, [], "pt-BR")), undefined);
+  assert.ok(findBar(run("pt-BR", "/confirmed.html", {}, [], "en")));
 });
 
 test("pt visitor on a /pt/ page gets no bar", () => {
