@@ -149,7 +149,7 @@ test("distance", () => {
 });
 
 test("tourist tax", () => {
-  const ids = ["guests", "rooms", "price", "nights"];
+  const ids = ["guests", "half", "rooms", "price", "nights"];
   const fields = Object.fromEntries(ids.map((id) => [id, input("2")]));
   fields.city = select("amsterdam");
   const { p, last } = run(["tourist-tax.js"], fields, (el) => {

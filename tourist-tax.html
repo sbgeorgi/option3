@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tourist Tax Calculator for 8 European Cities | NomadSwipe</title>
-<meta name="description" content="Free tourist tax calculator for Amsterdam, Barcelona, Brussels, Lisbon, Paris, Porto, Rome and Vienna: enter nights and guests, see the total and the cost per night, with the official source and date for each rate.">
+<title>Tourist Tax Calculator for 11 European Cities | NomadSwipe</title>
+<meta name="description" content="Free tourist tax calculator for Amsterdam, Barcelona, Brussels, Florence, Lisbon, Paris, Porto, Prague, Rome, Venice and Vienna: enter nights and guests, see the total and the cost per night, with the official source and date for each rate.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://nomadswipe.com/tourist-tax.html">
   <meta name="apple-itunes-app" content="app-id=6825559595, app-argument=https://nomadswipe.com/tourist-tax.html">
@@ -13,14 +13,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NomadSwipe">
 <meta property="og:url" content="https://nomadswipe.com/tourist-tax.html">
-<meta property="og:title" content="Tourist Tax Calculator for 8 European Cities | NomadSwipe">
-<meta property="og:description" content="Free tourist tax calculator for Amsterdam, Barcelona, Brussels, Lisbon, Paris, Porto, Rome and Vienna: enter nights and guests, see the total and the cost per night, with the official source and date for each rate.">
+<meta property="og:title" content="Tourist Tax Calculator for 11 European Cities | NomadSwipe">
+<meta property="og:description" content="Free tourist tax calculator for Amsterdam, Barcelona, Brussels, Florence, Lisbon, Paris, Porto, Prague, Rome, Venice and Vienna: enter nights and guests, see the total and the cost per night, with the official source and date for each rate.">
 <meta property="og:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tourist Tax Calculator for 8 European Cities | NomadSwipe">
-<meta name="twitter:description" content="Free tourist tax calculator for Amsterdam, Barcelona, Brussels, Lisbon, Paris, Porto, Rome and Vienna: enter nights and guests, see the total and the cost per night, with the official source and date for each rate.">
+<meta name="twitter:title" content="Tourist Tax Calculator for 11 European Cities | NomadSwipe">
+<meta name="twitter:description" content="Free tourist tax calculator for Amsterdam, Barcelona, Brussels, Florence, Lisbon, Paris, Porto, Prague, Rome, Venice and Vienna: enter nights and guests, see the total and the cost per night, with the official source and date for each rate.">
 <meta name="twitter:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
 <script type="application/ld+json">
 {
@@ -31,7 +31,7 @@
       "@id": "https://nomadswipe.com/tourist-tax.html#app",
       "name": "Tourist Tax Calculator",
       "url": "https://nomadswipe.com/tourist-tax.html",
-      "description": "Calculates the tourist tax for a stay in Amsterdam, Barcelona, Brussels, Lisbon, Paris, Porto, Rome or Vienna from the nights, guests and lodging type, using each city's official rates. Planning aid, not tax advice.",
+      "description": "Calculates the tourist tax for a stay in Amsterdam, Barcelona, Brussels, Florence, Lisbon, Paris, Porto, Prague, Rome, Venice or Vienna from the nights, guests and lodging type, using each city's official rates. Planning aid, not tax advice.",
       "applicationCategory": "TravelApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
@@ -95,7 +95,7 @@
   <div class="ns-mast"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">NomadSwipe</a> &rsaquo; Tourist tax</nav>
   <h1>Tourist tax calculator</h1></div>
   <p class="meta">Runs in your browser. Nothing you enter is sent to any server.</p>
-  <p class="lead">Pick a city, enter your nights and guests, and see the tourist tax for the stay: the total and the cost per night. Each city has its own formula, and every rate comes from the official page linked below, read on 2026-12-14, except Amsterdam's 2027 rate (hotel association notice, read on 2026-12-24).</p>
+  <p class="lead">Pick a city, enter your nights and guests, and see the tourist tax for the stay: the total and the cost per night. Each city has its own formula, and every rate comes from the official page linked below, read on 2026-12-14. Florence, Prague, Venice and Amsterdam's 2027 rate were read on 2026-12-24.</p>
 <!-- ns-cta:start -->
 <p class="meta"><a href="/go/app/inline/tourist-tax" rel="nofollow">Get the NomadSwipe app for iPhone or Android</a></p>
 <!-- ns-cta:end -->
@@ -103,9 +103,10 @@
 
   <section class="tool" aria-labelledby="tt-h">
     <h2 id="tt-h">Your stay</h2>
-    <p><label>City <select id="city"><option value="amsterdam">Amsterdam</option><option value="barcelona">Barcelona</option><option value="brussels">Brussels</option><option value="lisbon">Lisbon</option><option value="paris">Paris</option><option value="porto">Porto</option><option value="rome">Rome</option><option value="vienna">Vienna</option></select></label></p>
+    <p><label>City <select id="city"><option value="amsterdam">Amsterdam</option><option value="barcelona">Barcelona</option><option value="brussels">Brussels</option><option value="florence">Florence</option><option value="lisbon">Lisbon</option><option value="paris">Paris</option><option value="porto">Porto</option><option value="prague">Prague</option><option value="rome">Rome</option><option value="venice">Venice</option><option value="vienna">Vienna</option></select></label></p>
     <p><label>Nights <input type="number" id="nights" min="1" max="365" step="1" value="3" inputmode="numeric"></label></p>
     <p><label>Guests <input type="number" id="guests" min="1" max="50" step="1" value="2" inputmode="numeric"></label></p>
+    <p><label hidden>Children aged 10 to 16 (reduced rate) <input type="number" id="half" min="0" max="50" step="1" value="0" inputmode="numeric"></label></p>
     <p><label>Rooms <input type="number" id="rooms" min="1" max="50" step="1" value="1" inputmode="numeric"></label></p>
     <p><label>Type of lodging <select id="band"></select></label></p>
     <p><label>When <select id="period"></select></label></p>
@@ -142,17 +143,20 @@
   </div>
 
   <h2>Rates and sources</h2>
-  <p>Every rate is in euros and was read on 2026-12-14 from the official page in the last column, except Amsterdam's 2027 rate, which was read on 2026-12-24 from the published city ordinance. Where a city page states a change for 2027 it is listed; where it does not, none is assumed. Other cities will be added once their official rates are confirmed.</p>
+  <p>Every rate is in euros, except Prague, which is in Czech koruna (CZK). Each was read on the date shown in the last column from the official page there; Amsterdam's 2027 rate comes from the published city ordinance. Where a city page states a change for 2027 it is listed; where it does not, none is assumed. Other cities will be added once their official rates are confirmed.</p>
   <div class="tablewrap"><table>
     <thead><tr><th scope="col">City</th><th scope="col">How the tax is worked out</th><th scope="col">Notes</th><th scope="col">Official source</th></tr></thead>
     <tbody>
       <tr><th scope="row">Amsterdam</th><td>12.5% of the overnight price for stays to 31 December 2026, 16% from 1 January 2027, both excluding VAT, whatever the number of guests.</td><td>The 16% is in the city's published tourist tax ordinance, valid from 1 January 2027 (article text in Dutch).</td><td><a href="https://www.amsterdam.nl/en/municipal-taxes/tourist-tax/" rel="noopener">City of Amsterdam: Tourist tax</a><br><a href="https://lokaleregelgeving.overheid.nl/CVDR703815/2" rel="noopener">Amsterdam tourist tax ordinance 2027 (Dutch)</a><br>Read 2026-12-24</td></tr>
       <tr><th scope="row">Barcelona</th><td>Per person per night (day or part of a day): the Catalan tax plus the Barcelona city surcharge, for up to 7 nights in a row in the same accommodation. Rates for stays from 1 April 2026 to 31 March 2027: 5-star or luxury hotel 12.00; 4-star hotel 8.40; tourist-use dwelling 9.50; youth hostel 6.00; other campsite or establishment 7.00.</td><td>From 1 April 2027 the city surcharge rises (6.00 for 5-star hotels, 6.40 for 4-star, 6.00 for the other types listed here). The page does not give the 2027-28 general rate, so this calculator covers stays up to 31 March 2027. Exemptions are not covered here; check the Catalan Tax Agency.</td><td><a href="https://atc.gencat.cat/web/.content/atc_tributs/ieet/documents/IEET-info-rates-en.pdf" rel="noopener">Catalan Tax Agency: rates from 1 April 2026</a><br>Read 2026-12-14</td></tr>
       <tr><th scope="row">Brussels</th><td>Per accommodation unit (a bedroom or a space arranged for sleeping) per overnight stay, municipal surcharges included, from tax year 2026: 5.00 for a hotel or other standard establishment, 4.00 for a homestay. The tax is on the unit, not on the number of guests.</td><td>No tax is due for stays of more than 90 days. Campsites are left out: the two official pages disagree on their 2026 rate.</td><td><a href="https://be.brussels/en/taxes-finances/taxes/taxes-businesses-and-professional-activities/regional-tax-tourist-accommodation-establishments" rel="noopener">Brussels-Capital Region: Regional tax on tourist accommodation establishments</a><br>Read 2026-12-14</td></tr>
+      <tr><th scope="row">Florence</th><td>Per person per night, up to 7 consecutive nights, at the rates in force from 1 February 2025: 1-star hotel or tourist residence 3.50; 2-star 4.50; 3-star 6.00; 4-star 7.00; 5-star 8.00; B&amp;B, guest house, holiday apartment or short tourist rental 6.00; historic residence 7.00; hostel 4.00; campsite 3.50. Children under 12 are exempt.</td><td>Residents of Florence do not pay. Other exemptions and reductions are on the city page. Aparthotel (residence) and farm stay rates are not offered here.</td><td><a href="https://www.comune.firenze.it/imposta-di-soggiorno-informati" rel="noopener">Comune di Firenze: Imposta di soggiorno (in Italian)</a><br>Read 2026-12-24</td></tr>
       <tr><th scope="row">Lisbon</th><td>4.00 per guest over the age of 13 per overnight stay, for up to 7 nights per stay. In force from 1 September 2024.</td><td>The city notice states no 2027 change.</td><td><a href="https://www.lisboa.pt/en/cidade-informa/news/detail/tourist-tax-on-overnight-stays-rises-to-4-euros" rel="noopener">Lisbon City Council: Tourist tax on overnight stays rises to 4 euros</a><br>Read 2026-12-14</td></tr>
       <tr><th scope="row">Paris</th><td>Per adult per night, all parts included (city, department, Grand Paris, Ile-de-France Mobilites): palace 15.93; 5 stars 11.70; 4 stars 8.45; 3 stars 5.53; 2 stars 3.25; 1 star 2.60. Unclassified lodging: 5% of the per-person nightly price plus the additional parts (16.25% in all), capped at 15.93.</td><td>Unclassified: the per-person price is the booking price divided by all travellers, children included. Here it is divided by the adults you enter, so with children the result can run high. The City of Paris states that the 2027 grid is identical to 2026, subject to later legislation.</td><td><a href="https://taxedesejour.paris.fr/includes/download/rv3R1V-Les-tarifs-en-vigueur-a-partir-du-1er-janvier-2026.pdf?lang=en" rel="noopener">Ville de Paris: rates from 1 January 2026</a><br>Read 2026-12-14</td></tr>
       <tr><th scope="row">Porto</th><td>3.00 per guest per night, up to 7 consecutive nights (21 at most). Guests aged 12 and under are exempt.</td><td>Further exemptions (medical stays, disability of 60% or more and others) need proof; see the city page.</td><td><a href="https://atividadeseconomicas.cm-porto.pt/alojamento-local/taxa-municipal-turistica-do-porto" rel="noopener">Porto City Council: Taxa Municipal Turistica</a><br>Read 2026-12-14</td></tr>
+      <tr><th scope="row">Prague</th><td>50 CZK per person per night (each day of the stay except the day of arrival), from 1 January 2022. Guests under 18 are exempt. A stay of more than 60 nights with one provider is not taxed.</td><td>The law and the city ordinance also exempt some other guests; see the page.</td><td><a href="https://www.praha7.cz/potrebuji-zaridit/mistni-poplatky/mistni-poplatek-z-pobytu/" rel="noopener">Prague 7 city district: local fee for stays (in Czech)</a><br>Read 2026-12-24</td></tr>
       <tr><th scope="row">Rome</th><td>Per person per night by type of lodging, for up to 10 nights: 1-star hotel 4.00; 2-star 5.00; 3-star 6.00; 4-star 7.50; 5-star 10.00; bed and breakfast 6.00; short-term rental 6.00; hostel 3.50. Tariff table of the Giunta Capitolina decision of 17 July 2023, in force since 1 October 2023. Children under 10 are exempt.</td><td>The tariff table counts 10 consecutive nights in the calendar year in the same property; the 2024 regulation says up to 10 nights in all in a calendar year. Other lodging types (farm stays, guest houses, campsites) are not offered here.</td><td><a href="https://www.comune.roma.it/web-resources/cms/documents/Nuove_tariffe_contributo_di_soggiorno_dal_01.10.2023_logo.pdf" rel="noopener">Roma Capitale: new tariffs from 1 October 2023</a><br>Read 2026-12-14</td></tr>
+      <tr><th scope="row">Venice</th><td>Overnight tax per person per night, for up to 5 consecutive nights. Hotels in the historic centre, Giudecca and the main hotel islands, 1 February to 31 December: 1 star 1.00; 2 stars 2.00; 3 stars 3.50; 4 stars 4.50; 5 stars 5.00. Tourist rentals anywhere in the municipality: 5.00, 4.00 or 3.00 by cadastral category. January rates are lower. Children under 10 are exempt and those aged 10 to 16 pay a reduced rate. Rates for stays to 31 March 2027.</td><td>The city's day-visitor access fee is a different charge and is not calculated here. The city has published new rates from 1 April 2027; they are not used here. Other lodging types and the lower hotel rates for the Lido, the other lagoon islands and the mainland are not offered here. A stay that crosses 1 February or 31 December has nights in two seasons: work out each part on its own.</td><td><a href="https://www.comune.venezia.it/it/content/tariffe-ids-dal-19052020" rel="noopener">Comune di Venezia: Tariffe IDS (in Italian)</a><br>Read 2026-12-24</td></tr>
       <tr><th scope="row">Vienna</th><td>5% of the stay price for stays from 1 July 2026 to 30 June 2027, 8% from 1 July 2027, both excluding VAT and breakfast. The 11% lump-sum deduction of the old 3.2% rate no longer applies.</td><td>Exempt: minors on school trips, in vocational training or in youth hostels; students at Vienna universities; people living in the lodging for more than 3 months without a break.</td><td><a href="https://www.wien.gv.at/amtswege/ortstaxe" rel="noopener">City of Vienna: Ortstaxe</a><br>Read 2026-12-14</td></tr>
     </tbody>
   </table></div>

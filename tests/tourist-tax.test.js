@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { calc, CITIES, periodOn, dayOf } = require("../tourist-tax.js");
+const { calc, eur, CITIES, periodOn, dayOf } = require("../tourist-tax.js");
 
 test("Amsterdam: 12.5% of price excl. VAT (200 x 3 nights = 75.00)", () => {
   const r = calc("amsterdam", { nights: 3, guests: 2, priceCents: 20000 });
@@ -45,6 +45,30 @@ test("Vienna: 5% to June 2027, 8% after", () => {
   assert.equal(calc("vienna", { nights: 2, priceCents: 10000, period: "p2" }).totalCents, 1600);
 });
 
+test("Florence: 4-star 7.00, 7-night cap (9 nights, 2 guests = 98.00)", () => {
+  const r = calc("florence", { nights: 9, guests: 2, band: "h4" });
+  assert.equal(r.totalCents, 9800);
+  assert.equal(r.taxedNights, 7);
+});
+
+test("Prague: 50 CZK per adult per night in koruna; over 60 nights pays nothing", () => {
+  const r = calc("prague", { nights: 3, guests: 2 });
+  assert.equal(r.totalCents, 30000);
+  assert.equal(eur(r.totalCents, CITIES.prague.currency), "300.00 CZK");
+  assert.ok(r.detail.endsWith("50.00 CZK"));
+  assert.equal(calc("prague", { nights: 60, guests: 1 }).totalCents, 300000);
+  assert.equal(calc("prague", { nights: 61, guests: 1 }).totalCents, 0);
+});
+
+test("Venice: 4-star with a child at the reduced rate, 5-night cap, January rates", () => {
+  // 2 adults x 4.50 x 5 nights + 1 child x 2.20 x 5 = 56.00
+  assert.equal(calc("venice", { nights: 7, guests: 2, half: 1, band: "h4", period: "high" }).totalCents, 5600);
+  // January rental A/2: 2 x 2.80 x 3 = 16.80
+  assert.equal(calc("venice", { nights: 3, guests: 2, band: "r2", period: "low" }).totalCents, 1680);
+  assert.equal(calc("paris", { nights: 3, guests: 2, band: "s4", period: "low" }).totalCents, 5070);
+  assert.deepEqual(["2026-12-31", "2027-01-15", "2027-02-01"].map((d) => periodOn("venice", d)), ["high", "low", "high"]);
+});
+
 test("invalid input throws a message the page can show", () => {
   assert.throws(() => calc("rome", { nights: 0, guests: 2, band: "h3" }), /Nights/);
   assert.throws(() => calc("rome", { nights: 2, guests: 2, band: "x" }), /type of lodging/);
@@ -53,7 +77,7 @@ test("invalid input throws a message the page can show", () => {
 
 test("page lists every city with its official source in raw HTML", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "tourist-tax.html"), "utf8");
-  assert.equal(Object.keys(CITIES).length, 8);
+  assert.equal(Object.keys(CITIES).length, 11);
   for (const c of Object.values(CITIES)) assert.ok(html.includes('href="' + c.source + '"'), c.name);
   assert.ok(html.includes(">Add these nights as a trip</a>"));
   assert.ok(/href="\/go\/play\/inline\/tourist-tax"/.test(html));

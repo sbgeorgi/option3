@@ -1,4 +1,4 @@
-// Tourist tax by city. Every rate below was read from the linked official page on 2026-12-14 (AS_OF; Amsterdam 2027: city ordinance https://lokaleregelgeving.overheid.nl/CVDR703815/2, read 2026-12-24); none is from memory.
+// Tourist tax by city. Every rate below was read from the linked official page on 2026-12-14 (AS_OF; Florence, Prague and Venice 2026-12-24; Amsterdam 2027: city ordinance https://lokaleregelgeving.overheid.nl/CVDR703815/2, read 2026-12-24); none is from memory.
 // Money is integer cents; percentages are basis points (1250 = 12.5%). Per night = total / nights entered.
 (function () {
   var AS_OF = "2026-12-14";
@@ -39,6 +39,23 @@
       notes: ["No tax is due for stays of more than 90 days.", "Campsites are left out: the two official pages disagree on their 2026 rate."],
       source: "https://be.brussels/en/taxes-finances/taxes/taxes-businesses-and-professional-activities/regional-tax-tourist-accommodation-establishments", sourceLabel: "Brussels-Capital Region: Regional tax on tourist accommodation establishments"
     },
+    florence: {
+      name: "Florence", kind: "person", cap: 7, asOf: "2026-12-24", guestsLabel: "Guests aged 12 and over",
+      bands: [
+        { id: "h1", label: "1-star hotel or tourist residence", cents: 350 },
+        { id: "h2", label: "2-star hotel or tourist residence", cents: 450 },
+        { id: "h3", label: "3-star hotel or tourist residence", cents: 600 },
+        { id: "h4", label: "4-star hotel or tourist residence", cents: 700 },
+        { id: "h5", label: "5-star hotel or tourist residence", cents: 800 },
+        { id: "rent", label: "B&B, guest house, holiday apartment or short tourist rental", cents: 600 },
+        { id: "historic", label: "Historic residence", cents: 700 },
+        { id: "hostel", label: "Hostel", cents: 400 },
+        { id: "camp", label: "Campsite", cents: 350 }
+      ],
+      rule: "Per person per night, up to 7 consecutive nights, at the rates in force from 1 February 2025: 1-star hotel or tourist residence 3.50; 2-star 4.50; 3-star 6.00; 4-star 7.00; 5-star 8.00; B&B, guest house, holiday apartment or short tourist rental 6.00; historic residence 7.00; hostel 4.00; campsite 3.50. Children under 12 are exempt.",
+      notes: ["Residents of Florence do not pay. Other exemptions and reductions are on the city page.", "Aparthotel (residence) and farm stay rates are not offered here."],
+      source: "https://www.comune.firenze.it/imposta-di-soggiorno-informati", sourceLabel: "Comune di Firenze: Imposta di soggiorno (in Italian)"
+    },
     lisbon: {
       name: "Lisbon", kind: "person", cap: 7, cents: 400, guestsLabel: "Guests over 13",
       rule: "4.00 per guest over the age of 13 per overnight stay, for up to 7 nights per stay. In force from 1 September 2024.",
@@ -67,6 +84,12 @@
       notes: ["Further exemptions (medical stays, disability of 60% or more and others) need proof; see the city page."],
       source: "https://atividadeseconomicas.cm-porto.pt/alojamento-local/taxa-municipal-turistica-do-porto", sourceLabel: "Porto City Council: Taxa Municipal Turistica"
     },
+    prague: {
+      name: "Prague", kind: "person", cents: 5000, currency: "CZK", exemptOverNights: 60, asOf: "2026-12-24", guestsLabel: "Guests aged 18 and over",
+      rule: "50 CZK per person per night (each day of the stay except the day of arrival), from 1 January 2022. Guests under 18 are exempt. A stay of more than 60 nights with one provider is not taxed.",
+      notes: ["The law and the city ordinance also exempt some other guests; see the page."],
+      source: "https://www.praha7.cz/potrebuji-zaridit/mistni-poplatky/mistni-poplatek-z-pobytu/", sourceLabel: "Prague 7 city district: local fee for stays (in Czech)"
+    },
     rome: {
       name: "Rome", kind: "person", cap: 10, guestsLabel: "Guests aged 10 and over",
       bands: [
@@ -82,6 +105,26 @@
       rule: "Per person per night by type of lodging, for up to 10 nights. Tariff table of the Giunta Capitolina decision of 17 July 2023, in force since 1 October 2023. Children under 10 are exempt.",
       notes: ["The tariff table counts 10 consecutive nights in the calendar year in the same property; the 2024 regulation says up to 10 nights in all in a calendar year.", "Other lodging types (farm stays, guest houses, campsites) are not offered here."],
       source: "https://www.comune.roma.it/web-resources/cms/documents/Nuove_tariffe_contributo_di_soggiorno_dal_01.10.2023_logo.pdf", sourceLabel: "Roma Capitale: new tariffs from 1 October 2023"
+    },
+    venice: {
+      name: "Venice", kind: "person", cap: 5, asOf: "2026-12-24", guestsLabel: "Guests aged 17 and over", halfLabel: "Children aged 10 to 16 (reduced rate)",
+      periods: [
+        { id: "high", label: "Nights from 1 February to 31 December" },
+        { id: "low", label: "Nights in January (low season)", month: "01" }
+      ],
+      bands: [
+        { id: "h1", label: "1-star hotel, historic centre", cents: 100, halfCents: 50, lowCents: 70, lowHalfCents: 30 },
+        { id: "h2", label: "2-star hotel, historic centre", cents: 200, halfCents: 100, lowCents: 140, lowHalfCents: 70 },
+        { id: "h3", label: "3-star hotel, historic centre", cents: 350, halfCents: 170, lowCents: 240, lowHalfCents: 120 },
+        { id: "h4", label: "4-star hotel, historic centre", cents: 450, halfCents: 220, lowCents: 310, lowHalfCents: 160 },
+        { id: "h5", label: "5-star hotel, historic centre", cents: 500, halfCents: 250, lowCents: 350, lowHalfCents: 170 },
+        { id: "r1", label: "Tourist rental, cadastral category A/1, A/8, A/9", cents: 500, halfCents: 250, lowCents: 350, lowHalfCents: 170 },
+        { id: "r2", label: "Tourist rental, A/2, A/3, A/6, A/7, A/11", cents: 400, halfCents: 200, lowCents: 280, lowHalfCents: 140 },
+        { id: "r3", label: "Tourist rental, A/4, A/5", cents: 300, halfCents: 150, lowCents: 210, lowHalfCents: 100 }
+      ],
+      rule: "Overnight tax per person per night, for up to 5 consecutive nights. Hotels in the historic centre, Giudecca and the main hotel islands, 1 February to 31 December: 1 star 1.00; 2 stars 2.00; 3 stars 3.50; 4 stars 4.50; 5 stars 5.00. Tourist rentals anywhere in the municipality: 5.00, 4.00 or 3.00 by cadastral category. January rates are lower. Children under 10 are exempt and those aged 10 to 16 pay a reduced rate. Rates for stays to 31 March 2027.",
+      notes: ["The city's day-visitor access fee is a different charge and is not calculated here.", "The city has published new rates from 1 April 2027; they are not used here.", "Other lodging types and the lower hotel rates for the Lido, the other lagoon islands and the mainland are not offered here. A stay that crosses 1 February or 31 December has nights in two seasons: work out each part on its own."],
+      source: "https://www.comune.venezia.it/it/content/tariffe-ids-dal-19052020", sourceLabel: "Comune di Venezia: Tariffe IDS (in Italian)"
     },
     vienna: {
       name: "Vienna", kind: "pct", priceLabel: "Price per night for the whole booking, excl. VAT and breakfast (EUR)",
@@ -118,14 +161,21 @@
       if (c.exemptOverNights && nights > c.exemptOverNights) { taxed = 0; total = 0; detail = "stays of more than " + c.exemptOverNights + " nights pay no tax"; }
       else {
         if (c.cap) taxed = Math.min(nights, c.cap);
-        var per = band ? band.cents : c.cents;
+        var low = !!c.periods && o.period === "low"; // Venice January; the hidden select keeps its value across cities
+        var per = band ? (low ? band.lowCents : band.cents) : c.cents;
         if (band && band.pctBp) {
           var pp = Math.round(o.priceCents);
           if (!isFinite(pp) || pp < 0) throw new Error("Enter the nightly price as a number, 0 or more.");
           per = Math.min(band.capCents, Math.round(pp / unit * band.pctBp / 10000));
         }
         total = per * unit * taxed;
-        detail = unit + (c.kind === "room" ? " room" : " guest") + (unit > 1 ? "s" : "") + " x " + taxed + " night" + (taxed > 1 ? "s" : "") + " x " + eur(per);
+        detail = unit + (c.kind === "room" ? " room" : " guest") + (unit > 1 ? "s" : "") + " x " + taxed + " night" + (taxed > 1 ? "s" : "") + " x " + eur(per, c.currency);
+        var half = c.halfLabel && o.half ? whole(o.half, "Children", 0, 50) : 0;
+        if (half) {
+          var perHalf = low ? band.lowHalfCents : band.halfCents;
+          total += perHalf * half * taxed;
+          detail += " + " + half + " at the reduced rate x " + taxed + " night" + (taxed > 1 ? "s" : "") + " x " + eur(perHalf);
+        }
       }
     }
     return { totalCents: total, perNightCents: Math.round(total / nights), taxedNights: taxed, detail: detail };
@@ -134,9 +184,10 @@
   // the period in force on a day ("2027-01-01"); the page starts on today's
   // the visitor's own calendar day, not the UTC one
   function dayOf(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-  function periodOn(id, day) { return CITIES[id].periods.filter(function (p) { return !p.from || p.from <= day; }).pop().id; }
+  function periodOn(id, day) { return CITIES[id].periods.filter(function (p) { return p.month ? day.slice(5, 7) === p.month : !p.from || p.from <= day; }).pop().id; }
 
-  function eur(cents) { return "€" + (cents / 100).toFixed(2); }
+  // euros unless the city taxes in its own currency (no conversion)
+  function eur(cents, currency) { return currency ? (cents / 100).toFixed(2) + " " + currency : "€" + (cents / 100).toFixed(2); }
 
   var api = { AS_OF: AS_OF, CITIES: CITIES, calc: calc, eur: eur, periodOn: periodOn, dayOf: dayOf };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -144,7 +195,7 @@
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", function () {
       var $ = function (i) { return document.getElementById(i); };
-      var city = $("city"), nights = $("nights"), guests = $("guests"), rooms = $("rooms"), price = $("price"), band = $("band"), period = $("period"), out = $("result");
+      var city = $("city"), nights = $("nights"), guests = $("guests"), rooms = $("rooms"), price = $("price"), half = $("half"), band = $("band"), period = $("period"), out = $("result");
       var order = Object.keys(CITIES);
       city.innerHTML = order.map(function (k) { return '<option value="' + k + '">' + CITIES[k].name + "</option>"; }).join("");
 
@@ -152,6 +203,7 @@
       function sync() {
         var c = CITIES[city.value];
         show(band, !!c.bands); show(period, !!c.periods); show(rooms, c.kind === "room"); show(guests, c.kind === "person");
+        show(half, !!c.halfLabel);
         show(price, c.kind === "pct" || (c.bands || []).some(function (b) { return b.pctBp; }));
         if (c.bands) band.innerHTML = c.bands.map(function (b) { return '<option value="' + b.id + '">' + b.label + "</option>"; }).join("");
         if (c.periods) { period.innerHTML = c.periods.map(function (b) { return '<option value="' + b.id + '">' + b.label + "</option>"; }).join(""); period.value = periodOn(city.value, dayOf(new Date())); }
@@ -168,11 +220,11 @@
         var p = document.createElement("p");
         try {
           var needPrice = c.kind === "pct" || (c.bands && c.bands.some(function (b) { return b.id === band.value && b.pctBp; }));
-          var r = calc(city.value, { nights: +nights.value, guests: +guests.value, rooms: +rooms.value, band: band.value, period: period.value, priceCents: needPrice ? Math.round(parseFloat(price.value) * 100) : 0 });
+          var r = calc(city.value, { nights: +nights.value, guests: +guests.value, half: +half.value, rooms: +rooms.value, band: band.value, period: period.value, priceCents: needPrice ? Math.round(parseFloat(price.value) * 100) : 0 });
           p.className = "ok";
-          p.textContent = "Total tourist tax: " + eur(r.totalCents) + ". Per night: " + eur(r.perNightCents) + " (total divided by the " + (+nights.value) + " nights entered).";
+          p.textContent = "Total tourist tax: " + eur(r.totalCents, c.currency) + ". Per night: " + eur(r.perNightCents, c.currency) + " (total divided by the " + (+nights.value) + " nights entered).";
           out.appendChild(p);
-          shareLine("Tourist tax in " + c.name + ": " + eur(r.totalCents) + " (" + r.detail + ")");
+          shareLine("Tourist tax in " + c.name + ": " + eur(r.totalCents, c.currency) + " (" + r.detail + ")");
           var d = document.createElement("p"); d.className = "meta"; d.textContent = r.detail + ". Rates as of " + (CITIES[city.value].asOf || AS_OF) + "."; out.appendChild(d);
           if (chose) {
             var a = document.createElement("a");
@@ -184,10 +236,10 @@
         } catch (e) { p.className = "err"; p.textContent = e.message; out.appendChild(p); }
         window.NSDest && NSDest.apply(chose ? city.value : ""); // ?d= on the store links
       }
-      [nights, guests, rooms, price, band, period].forEach(function (el) { el.addEventListener("input", update); });
+      [nights, guests, half, rooms, price, band, period].forEach(function (el) { el.addEventListener("input", update); });
       var chose = false; // the first city in the list is not a pick
       city.addEventListener("change", function () { chose = true; city.unpicked = false; sync(); });
-      var F = window.FormURL, rest = { nights: nights, guests: guests, rooms: rooms, price: price, band: band, period: period };
+      var F = window.FormURL, rest = { nights: nights, guests: guests, half: half, rooms: rooms, price: price, band: band, period: period };
       if (F) chose = F.restore({ city: city });
       city.unpicked = !chose; // keeps the default city out of the address, so a reload or the QR does not count it as picked
       sync(); // builds this city's lodging and period options

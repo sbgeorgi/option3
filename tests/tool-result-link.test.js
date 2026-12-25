@@ -35,7 +35,7 @@ test("tourist-tax: no link until a city is picked, then ?d= for it", () => {
   const load = (search) => dom({
     url: "https://nomadswipe.com/tourist-tax.html" + search, files: ["static/form-url.js", "static/ns/dest.js", "tourist-tax.js"],
     setup: (el) => {
-      for (const id of ["city", "nights", "guests", "rooms", "price", "band", "period"]) el(id).label = { firstChild: {}, hidden: false };
+      for (const id of ["city", "nights", "guests", "half", "rooms", "price", "band", "period"]) el(id).label = { firstChild: {}, hidden: false };
       Object.assign(el("city"), { tagName: "SELECT", value: "amsterdam", options: [{ value: "amsterdam" }, { value: "rome" }] });
       for (const id of ["band", "period"]) el(id).tagName = "SELECT";
       Object.assign(el("nights"), { value: "2" }); el("guests").value = "2"; el("rooms").value = "1"; el("price").value = "100";
@@ -84,13 +84,13 @@ for (const [name, files, html, slug] of [
       const p = dom({
         url, files: ["static/ns/dest.js", ...files], globals: { NSResultQR: (u) => { if (u) qr = u; } },
         setup: html === "tax" ? (el) => {
-          for (const id of ["city", "nights", "guests", "rooms", "price", "band", "period"]) el(id).label = { firstChild: {}, hidden: false };
+          for (const id of ["city", "nights", "guests", "half", "rooms", "price", "band", "period"]) el(id).label = { firstChild: {}, hidden: false };
           Object.assign(el("city"), { tagName: "SELECT", value: "amsterdam", options: [{ value: "amsterdam" }, { value: "rome" }] });
           Object.assign(el("nights"), { tagName: "INPUT", type: "number", value: "2", min: "", max: "", step: "" });
           el("guests").value = "2"; el("rooms").value = "1"; el("price").value = "100";
           for (const id of ["band", "period"]) el(id).tagName = "SELECT";
           el("band").value = "h3"; // the stub does not pick the first rebuilt option
-          for (const id of ["guests", "rooms", "price"]) Object.assign(el(id), { tagName: "INPUT", type: "number" });
+          for (const id of ["guests", "half", "rooms", "price"]) Object.assign(el(id), { tagName: "INPUT", type: "number" });
         } : undefined,
       });
       await p.settle();
