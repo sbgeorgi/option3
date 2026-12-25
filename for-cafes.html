@@ -39,14 +39,14 @@
     <li>Nothing to install or integrate: you send the request below and we add the place.</li>
     <li>Listing is at our discretion. We check each request, and not every place is added.</li>
   </ul>
-<h2>Request a listing</h2>
+<h2 id="request">Request a listing</h2>
   <p>Send one request per place. It works for a cafe where people stop for coffee, breakfast or a work hour; pick the closest type if yours is different.</p>
   <form class="ns-req" name="add-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks-add-place.html">
   <input type="hidden" name="form-name" value="add-place">
   <p class="ns-hp"><label>Do not fill this in: <input name="bot-field"></label></p>
   <label for="place_name">Place name</label><input id="place_name" name="place_name" type="text" required>
   <label for="city">City</label><input id="city" name="city" type="text" required>
-  <label for="venue_type">Type of place</label><select id="venue_type" name="venue_type"><option value="cafe" selected>cafe</option><option value="coworking">coworking</option><option value="hostel">hostel</option><option value="restaurant">restaurant</option><option value="tourism-office">tourism-office</option><option value="other">other</option></select>
+  <label for="venue_type">Type of place</label><select id="venue_type" name="venue_type"><option value="cafe" selected>cafe</option><option value="coworking">coworking</option><option value="hostel">hostel</option><option value="coliving">coliving</option><option value="restaurant">restaurant</option><option value="tourism-office">tourism-office</option><option value="other">other</option></select>
   <label for="maps_url">Google Maps link (optional)</label><input id="maps_url" name="maps_url" type="url">
   <label for="email">Email (optional)</label><input id="email" name="email" type="email">
   <label for="message">Message (optional)</label><textarea id="message" name="message" rows="4"></textarea>

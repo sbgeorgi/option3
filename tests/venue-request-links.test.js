@@ -24,3 +24,23 @@ for (const [page, form, thanks] of [
 test("pt/suporte.html links the venue page", () => {
   assert.ok(rd("pt/suporte.html").includes('href="/pt/estabelecimentos.html"'));
 });
+
+// Buyer and data pages offer venue owners the request form itself (Be26b3c).
+for (const [page, form] of [
+  ["for-hosts.html", "for-cafes.html"],
+  ["for-colivings.html", "for-cafes.html"],
+  ["for-guides.html", "for-cafes.html"],
+  ["for-travel-agents.html", "for-cafes.html"],
+  ["data/coworking-spaces-by-city.html", "for-coworking.html"],
+]) {
+  test(page + ": links the request form on " + form, () => {
+    assert.ok(rd(page).includes('href="/' + form + '#request"'));
+    assert.match(rd(form), /<h2 id="request">[\s\S]{0,400}<form[^>]*name="add-place"/);
+  });
+}
+
+test("every add-place form page offers the coliving type", () => {
+  for (const f of ["for-cafes.html", "for-coworking.html", "for-hostels.html", "for-tourism-offices.html", "pt/add-place.html", "es/add-place.html"]) {
+    assert.match(rd(f), /name="venue_type"[^\n]*<option value="coliving">/, f);
+  }
+});
