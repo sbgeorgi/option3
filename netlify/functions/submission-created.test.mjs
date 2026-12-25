@@ -269,3 +269,11 @@ test("the photo form is saved and answered as add-place", async () => {
   assert.equal(b.calls.length, 1);
   assert.deepEqual(b.calls[0].body, a.calls[0].body);
 });
+
+test("a photo URL cannot carry quotes, brackets or a login into the reviewer's SQL", async () => {
+  const send = async (photo) => (await run(ev("add-place-photo", { ...VENUE, photo, photo_ok: "yes" }))).saves[0].body;
+  const bad = JSON.stringify(await send("https://files.example.org/a','[]'::jsonb);drop--"));
+  assert.ok(!/[';()\[\]]/.test(bad.match(/OK to show\): ([^"]*)/)[1]), bad);
+  assert.ok(bad.includes("https://files.example.org/a%27%2c%27%5b%5d%27"), bad);
+  assert.ok(!JSON.stringify(await send("https://user@files.example.org/a.jpg")).includes("OK to show"));
+});

@@ -99,7 +99,9 @@ function photoNote(d) {
   if (!str(d.photo_ok)) return "";
   try {
     const u = new URL(d.photo?.url ?? d.photo);
-    return u.protocol === "https:" && u.href.length <= 500 ? `Photo (OK to show): ${u.href}` : "";
+    // quotes and brackets are encoded: a reviewer pastes this URL into SQL
+    const href = u.href.replace(/[^\w.~:\/?=&%+-]/g, (c) => "%" + c.charCodeAt(0).toString(16).padStart(2, "0"));
+    return u.protocol === "https:" && !u.username && href.length <= 500 ? `Photo (OK to show): ${href}` : "";
   } catch (e) { return ""; }
 }
 
