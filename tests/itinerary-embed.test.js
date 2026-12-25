@@ -31,4 +31,12 @@ assert(/<p id="ics-row" hidden>[^]*?<input type="file" id="ics"/.test(e) && e.in
 // B7455a0: iPhone readers get the App Store beside every Play badge on the strip and fix cards
 for (const [f, link] of [["embed/itinerary-to-map.html", "inline/itinerary-to-map"], ["itinerary-to-map.html", "inline/itinerary-to-map"], ["alternatives/google-my-maps-alternatives.html", "strip/google-my-maps-alternatives"], ["alternatives/is-sygic-better-than-google-maps.html", "strip/is-sygic-better-than-google-maps"], ["alternatives/wanderlog-alternatives.html", "strip/wanderlog-alternatives"]])
   assert(r(f).includes('href="/go/ios/' + link + '"'), f + " has the App Store badge");
+// B8b046b: the same frame, no preset and lazy, lower down on 5 offline-map articles
+for (const p of ["how-to-use-osmand-offline-maps", "organic-maps-not-working", "maps-me-alternatives", "save-places-for-a-trip", "mapstr-alternatives"]) {
+  const h = r("alternatives/" + p + ".html");
+  assert(h.split('src="/embed/itinerary-to-map.html"').length === 2, p + " frames the converter once, with no preset");
+  assert(h.indexOf("embed/itinerary-to-map") > h.indexOf("<h2"), p + ": the frame does not push the article's start down");
+  assert(/src="\/embed\/itinerary-to-map\.html" title="[^"]+" loading="lazy"/.test(h), p + ": titled and lazy");
+  assert(h.includes('href="/itinerary-to-map.html"') && h.includes("Math.min(e.data.nsEmbedH,6000)"), p + ": full-page link and auto height");
+}
 console.log("itinerary embed OK");
