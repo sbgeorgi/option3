@@ -135,7 +135,7 @@
     }
     function render(write) {
       address("", write);
-      if (!data || !sel.value) return say('<p class="meta">Pick a country and enter your leave days to see the best 2027 breaks.</p>');
+      if (!data || !sel.value) return say('<p class="meta" data-no-result>Pick a country and enter your leave days to see the best 2027 breaks.</p>');
       try {
         var c = data.countries[sel.value], wins = plan(c.holidays, +days.value), used = {};
         var total = wins.reduce(function (s, w) { return s + w.days; }, 0), cost = wins.reduce(function (s, w) { return s + w.cost; }, 0);
@@ -149,7 +149,7 @@
         var q = "?c=" + sel.value + "&days=" + Math.floor(+days.value);
         address(q, write);
         actions(wins, q);
-      } catch (e) { say('<p class="err">' + esc(e.message) + "</p>"); }
+      } catch (e) { say('<p class="err" data-no-result>' + esc(e.message) + "</p>"); }
     }
     fetch("data/pto-stretcher-2027.json").then(function (r) { return r.json(); }).then(function (d) {
       data = d;
@@ -158,7 +158,7 @@
       if (from.c) sel.value = from.c;
       if (from.days) days.value = from.days;
       sel.disabled = false; render();
-    }).catch(function () { say('<p class="err">The holiday data did not load. Reload the page to try again.</p>'); });
+    }).catch(function () { say('<p class="err" data-no-result>The holiday data did not load. Reload the page to try again.</p>'); });
     var typed = function () { render(true); };
     sel.addEventListener("input", typed); days.addEventListener("input", typed);
   });

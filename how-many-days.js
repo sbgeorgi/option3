@@ -72,12 +72,14 @@
               li.textContent = "Day " + (i + 1) + ": " + dayLine(d, labels);
               ol.appendChild(li);
             });
+            status.removeAttribute("data-no-result");
             status.textContent = "Updated all 10 cities: " + pace.value + " pace, " + chosen.length + " interests.";
             phone();
           } catch (e) {
             answer.textContent = e.message;
             ol.innerHTML = "";
             status.textContent = e.message;
+            status.setAttribute("data-no-result", "");
             if (window.NSResultQR) NSResultQR(null);
           }
         });

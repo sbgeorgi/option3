@@ -44,8 +44,8 @@
     var v = conv(amt, from, to, data.rates);
     history.replaceState(null, '', '?a=' + amt + '&f=' + from + '&t=' + to + (city ? '&c=' + encodeURIComponent(city) : '') + (days >= 1 ? '&d=' + days : ''));
     if (window.NSResultQR) NSResultQR(v === null ? null : location.href);
-    if (v === null) { out.innerHTML = '<p>That currency is not in today\'s rates.</p>'; return; }
-    var html = '<p class="dc-big"><strong>' + esc(money(amt, from)) + ' = ' + esc(money(v, to)) + '</strong></p>';
+    if (v === null) { out.innerHTML = '<p data-no-result>That currency is not in today\'s rates.</p>'; return; }
+    var html = '<p class="dc-big"' + (amt > 0 ? '' : ' data-no-result') + '><strong>' + esc(money(amt, from)) + ' = ' + esc(money(v, to)) + '</strong></p>';
     html += '<p class="meta">1 ' + from + ' = ' + esc(new Intl.NumberFormat('en', { maximumSignificantDigits: 5 }).format(conv(1, from, to, data.rates))) + ' ' + to + ' &middot; rate of ' + esc(data.date) + (from === 'ARS' || to === 'ARS' ? ' (official peso rate only)' : '') + '. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>. Cards and exchange desks add their own margin.</p>';
     if (days >= 1 && amt > 0) {
       html += '<p>Your per-day budget' + (city ? ' in ' + esc(city) : '') + ': <strong>' + esc(money(v / days, to)) + '</strong> a day for ' + days + (days === 1 ? ' day' : ' days') + '.</p>';
@@ -67,7 +67,7 @@
     ready(d);
   }).catch(function () {
     if (cached && cached.rates) { ready(cached); return; } // stale rates beat none
-    out.innerHTML = '<p>Today\'s rates could not be loaded. Check your connection and reload the page.</p>';
+    out.innerHTML = '<p data-no-result>Today\'s rates could not be loaded. Check your connection and reload the page.</p>';
   });
 
   citySel.onchange = function () { var c = CITIES.filter(function (x) { return x[0] === citySel.value; })[0]; if (c && data) toSel.value = c[1]; run(); };

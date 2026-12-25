@@ -191,10 +191,10 @@
         });
         var trips = rows.filter(function (t) { return t.entry && t.exit; });
         if (rows.some(function (t) { return !!t.entry !== !!t.exit; })) {
-          out.innerHTML = '<p class="err">' + T.both + '</p>';
+          out.innerHTML = '<p class="err" data-no-result>' + T.both + '</p>';
           return;
         }
-        if (!trips.length) { out.innerHTML = '<p class="meta">' + T.add + '</p>'; return; }
+        if (!trips.length) { out.innerHTML = '<p class="meta" data-no-result>' + T.add + '</p>'; return; }
         try {
           var r = check(trips, asOf.value);
           var free = r.remaining > 0 ? T.free(r.remaining) : T.none(r.freeOn);
@@ -225,7 +225,7 @@
           document.dispatchEvent(new CustomEvent("schengen:result", { detail: { trips: trips, asOf: asOf.value, result: r, resultLink: resultLink } }));
         } catch (e) {
           out.innerHTML = "";
-          out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: (T.errs || {})[e.message] || e.message }));
+          out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: (T.errs || {})[e.message] || e.message })).setAttribute("data-no-result", "");
         }
       }
 

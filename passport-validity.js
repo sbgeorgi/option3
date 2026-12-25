@@ -61,12 +61,12 @@
           }).join("");
         } catch (e) {
           out.innerHTML = "";
-          out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: e.message }));
+          out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: e.message })).setAttribute("data-no-result", "");
         }
       }
 
       [expiry, arrive, depart, issue].forEach(function (el) { el.addEventListener("input", update); });
-      out.innerHTML = '<p class="meta">' + (T.start || "Enter your passport expiry date and your arrival date to start.") + "</p>";
+      out.innerHTML = '<p class="meta" data-no-result>' + (T.start || "Enter your passport expiry date and your arrival date to start.") + "</p>";
     });
   }
 })();

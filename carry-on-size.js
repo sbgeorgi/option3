@@ -63,7 +63,7 @@
       if (!data) return;
       var dims = ["co-l", "co-w", "co-h"].map(function (i) { return parseFloat($(i).value); }), wv = parseFloat($("co-kg").value);
       res.replaceChildren();
-      if (dims.some(function (v) { return !(v > 0 && v < 300); })) { res.appendChild(el("p", "Enter length, width and height of your bag, packed, with wheels and handles.", "err")); return; }
+      if (dims.some(function (v) { return !(v > 0 && v < 300); })) { res.appendChild(el("p", "Enter length, width and height of your bag, packed, with wheels and handles.", "err")).setAttribute("data-no-result", ""); return; }
       var bag = { dims: dims, unit: $("co-u").value, weight: wv > 0 ? wv : null, wunit: $("co-wu").value };
       var tbl = el("table", null, "jl-t co-t"), cap = el("caption", "Your bag against " + data.airlines.length + " airlines"), n = 0;
       tbl.appendChild(cap);
@@ -84,6 +84,6 @@
 
     ["co-l", "co-w", "co-h", "co-kg", "co-u", "co-wu"].forEach(function (i) { $(i).addEventListener("input", render); });
     fetch("/data/carry-on-limits.json").then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (j) { data = j; render(); }).catch(function () { res.textContent = "The airline data did not load. Reload the page to try again."; });
+      .then(function (j) { data = j; render(); }).catch(function () { res.innerHTML = "<span data-no-result>The airline data did not load. Reload the page to try again.</span>"; });
   });
 })();

@@ -88,26 +88,98 @@ for (const [html, js] of [["jet-lag.html", "jet-lag.js"], ["day-count.html", "da
   assert.doesNotMatch(c, /navigator\.share/);
 });
 
-test("tool_result fires once, only for a real result after the visitor used the tool", () => {
-  const on = {}, events = [], state = { text: "Default", err: false };
-  let changed, stopped = 0;
-  const inside = {}, field = {}, button = { closest: () => ({}) }, plain = { closest: () => null };
-  const result = { get textContent() { return state.text; }, querySelector: () => (state.err ? {} : null), contains: (t) => t === inside };
-  const env = {
-    document: { getElementById: (id) => (id === "result" ? result : null), addEventListener: (t, f) => { on[t] = f; } },
-    MutationObserver: class { constructor(f) { changed = () => { if (!stopped) f(); }; } observe() {} disconnect() { stopped++; } },
+// A page with an output (#result, or [data-result]) on which finished() is watching. msg: a data-no-result element is in it.
+const rig = (at = "id") => {
+  const on = {}, events = [], out = { text: "Default", msg: false, err: false };
+  let changed = () => {}, stopped = false;
+  const inside = {}, el = (...is) => ({ closest: (s) => (s.split(", ").some((x) => is.includes(x)) ? {} : null) });
+  const result = { get textContent() { return out.text; }, contains: (t) => t === inside,
+    querySelector: (s) => ((s === "[data-no-result]" && out.msg) || (s === ".err" && out.err) ? {} : null) };
+  finished({
+    document: { getElementById: (id) => (at === "id" && id === "result" ? result : null), querySelector: (s) => (at === "data" && s === "[data-result]" ? result : null), addEventListener: (t, f) => { on[t] = f; } },
+    MutationObserver: class { constructor(f) { changed = () => { if (!stopped) f(); }; } observe() {} disconnect() { stopped = true; } },
     gtag: (...a) => events.push(a),
-  };
-  finished(env);
-  changed(); // default render
-  on.click({ type: "click", target: inside }); changed(); // Copy inside the result
-  on.click({ type: "click", target: plain }); changed(); // a tap on the page
-  on.input({ type: "input", target: field, isTrusted: false }); changed(); // set by a script
-  assert.equal(events.length, 0);
-  on.click({ type: "click", target: button });
-  state.err = true; changed();
-  state.err = false; state.text = " "; changed();
-  assert.equal(events.length, 0);
-  state.text = "12 days left"; changed(); changed();
-  assert.deepEqual(events, [["event", "tool_result", { page_type: "tool", transport_type: "beacon" }]]);
+  });
+  const fire = (type, target, more) => { on[type]?.({ type, target, ...more }); changed(); };
+  return { events, out, inside, el, fire, changed: () => changed() };
+};
+const counted = [["event", "tool_result", { page_type: "tool", transport_type: "beacon" }]];
+
+test("tool_result fires once, only after the visitor used the tool", () => {
+  const r = rig();
+  r.changed(); // default render
+  r.fire("click", r.inside); // Copy inside the output
+  r.fire("click", r.el()); // a tap on the page
+  r.fire("input", r.el("input"), { isTrusted: false }); // set by a script
+  assert.equal(r.events.length, 0);
+  r.fire("click", r.el("button")); r.changed();
+  assert.deepEqual(r.events, counted);
+});
+test("tool_result counts a negative verdict styled with class err", () => {
+  const r = rig();
+  r.out.err = true; r.out.text = "No: a 200 Wh power bank is refused.";
+  r.fire("change", r.el("input"));
+  assert.deepEqual(r.events, counted);
+});
+test("tool_result skips a data-no-result message and an empty output", () => {
+  const r = rig();
+  r.out.msg = true; r.fire("input", r.el("input"));
+  r.out.msg = false; r.out.text = " "; r.changed();
+  assert.equal(r.events.length, 0);
+  r.out.text = "12 days left"; r.changed();
+  assert.deepEqual(r.events, counted);
+});
+test("tool_result: clicks on the consent box and the share button are not use", () => {
+  const r = rig();
+  r.fire("click", r.el("button", ".ns-consent"));
+  r.fire("click", r.el("button", "#share"));
+  r.fire("click", r.el("button", "[data-share]"));
+  assert.equal(r.events.length, 0);
+});
+test("tool_result watches [data-result] where a page has no #result", () => {
+  const r = rig("data");
+  r.fire("change", r.el("select"));
+  assert.deepEqual(r.events, counted);
+  assert.match(read("country-card.html"), /id="card" data-result/);
+});
+
+// Each line (or the one after it) that writes a message which is not an answer marks it data-no-result.
+const NO_ANSWER = {
+  "day-count.js": ["Saved stays cleared", "The dates are not in this address", 'class="dc-big"'],
+  "holidays.js": ["holiday list could not be loaded", "Choose a country first", "Checking holidays", "No dates listed for", "The holidays could not be loaded"],
+  "currency.js": ["is not in today", "could not be loaded", 'class="dc-big"'],
+  "es/convertidor-de-moneda.js": ["no está en las tasas", "No se pudieron cargar", 'class="dc-big"'],
+  "power-bank-check.js": ["T.empty +", "T.errs[e.message]"],
+  "layover.js": ["Enter a layover between", "did not load"],
+  "country-card.js": ["did not load"],
+  "carry-on-size.js": ["Enter length, width and height", "did not load"],
+  "trip-app-cost-calculator.js": ["Pick at least one app", "p.textContent = e.message"],
+  "es/presupuesto-viaje-dolar-tarjeta.js": ["Completá el presupuesto"],
+  "packing-list.js": ["Reading the weather for"],
+  "packing-list-pt.js": ["Lendo o clima de"],
+  "pto-stretcher.js": ["Pick a country and enter", "esc(e.message)", "did not load"],
+  "daylight.js": ["Pick a city and an end date"],
+  "distance-between-cities.js": ["Pick two different cities"],
+  "tourist-tax.js": ["p.textContent = e.message"],
+  "esim-data-calculator.js": ["T.errs[e.message] ||"],
+  "how-many-days.js": ["status.textContent = e.message"],
+  "schengen-calculator.js": ["T.both +", "T.add +", "(T.errs || {})[e.message]"],
+  "passport-validity.js": ["T.start ||", "textContent: e.message"],
+  "pt/calculadora-iof-viagem.html": ["Informe o valor em reais.</p>", "Informe um valor em reais maior"],
+};
+test("every known message that is not an answer keeps data-no-result", () => {
+  for (const [file, markers] of Object.entries(NO_ANSWER)) {
+    const lines = read(file).split("\n");
+    for (const m of markers) {
+      const hits = lines.flatMap((l, i) => (l.includes(m) ? [l + (lines[i + 1] || "")] : []));
+      assert.ok(hits.length, `${file}: "${m}" not found`);
+      for (const h of hits) assert.match(h, /data-no-result/, `${file}: "${m}"`);
+    }
+  }
+});
+
+for (const [html, js] of [["schengen-calculator.html", "schengen-calculator.js"], ["carry-on-size.html", "carry-on-size.js"], ["trip-app-cost-calculator.html", "trip-app-cost-calculator.js"],
+  ["es/presupuesto-viaje-dolar-tarjeta.html", "es/presupuesto-viaje-dolar-tarjeta.js"]]) test(`${html} loads share.js before its tool script`, () => {
+  const h = read(html), sh = h.indexOf('src="/static/share.js" defer');
+  assert.ok(sh > 0 && sh < h.indexOf(js.split("/").pop() + '"'));
 });

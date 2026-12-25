@@ -14,7 +14,7 @@ function open(file, { values = {}, search = "", json, globals = {} } = {}) {
   const els = {}, on = {};
   const node = (id) => ({ value: values[id] || "", innerHTML: "", attrs: {}, firstChild: { nodeValue: "" },
     setAttribute(k, v) { this.attrs[k] = v; },
-    addEventListener(e, f) { on[id + ":" + e] = f; }, closest() { return node(""); }, add() {}, appendChild() {}, replaceChildren() {} });
+    addEventListener(e, f) { on[id + ":" + e] = f; }, closest() { return node(""); }, add() {}, appendChild: (c) => c, replaceChildren() {} });
   const el = (id) => els[id] || (els[id] = node(id));
   const document = { getElementById: el, createElement: () => node(""), createTextNode: () => node(""), addEventListener(e, f) { if (e === "DOMContentLoaded") on.ready = f; } };
   const fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve(json) });

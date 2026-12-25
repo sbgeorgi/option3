@@ -35,6 +35,7 @@
       } catch (e) {
         p.className = "err";
         p.textContent = T.errs[e.message] || e.message;
+        p.setAttribute("data-no-result", "");
         box.append(p);
         if (window.NSResultQR) NSResultQR(null);
       }

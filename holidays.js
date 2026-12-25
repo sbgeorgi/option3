@@ -80,14 +80,14 @@
       if (opened && sel.value && $('hl-from').value && $('hl-to').value) run();
     }
   }).catch(function () {
-    say('<p role="alert"><strong>The holiday list could not be loaded.</strong> The data service did not answer, so no country list is available right now. Check your connection and reload the page, or try again later.</p>');
+    say('<p role="alert" data-no-result><strong>The holiday list could not be loaded.</strong> The data service did not answer, so no country list is available right now. Check your connection and reload the page, or try again later.</p>');
   });
 
   function run() {
     var cc = sel.value, from = $('hl-from').value, to = $('hl-to').value;
-    if (!cc) { say('<p role="alert">Choose a country first.</p>'); return; }
+    if (!cc) { say('<p role="alert" data-no-result>Choose a country first.</p>'); return; }
     var link = window.FormURL && FormURL.url(fields);
-    say('<p>Checking holidays&hellip;</p>');
+    say('<p data-no-result>Checking holidays&hellip;</p>');
     datedLinks(from, to);
     inTrip(cc, from, to, fetchJSON, store).then(function (list) {
       var name = sel.options[sel.selectedIndex].text, span = nice(from) + ' to ' + nice(to);
@@ -95,7 +95,7 @@
       if (ex) for (var y = +from.slice(0, 4); y <= +to.slice(0, 4); y++) if (ex.years.indexOf(y) < 0) miss = true;
       var tail = ex ? (miss ? '<p><strong>Only ' + esc(ex.years.join(', ')) + ' is listed for ' + esc(name) + '.</strong> Holidays in other years of your trip are not shown.</p>' : '') +
         '<p class="meta">' + esc(ex.note) + ' Source: <a href="' + esc(ex.source) + '" rel="noopener">' + esc(ex.sourceName) + '</a>.</p>' : '';
-      if (!list.length) { say('<h3>' + (miss ? 'No dates listed for ' : 'No public holidays in ') + esc(name) + '</h3>' + (miss ? '' : '<p>None fall between ' + esc(span) + '.</p>') + tail); return; }
+      if (!list.length) { say('<h3' + (miss ? ' data-no-result' : '') + '>' + (miss ? 'No dates listed for ' : 'No public holidays in ') + esc(name) + '</h3>' + (miss ? '' : '<p>None fall between ' + esc(span) + '.</p>') + tail); return; }
       var h = '<h3>' + list.length + ' public holiday' + (list.length > 1 ? 's' : '') + ' in ' + esc(name) + '</h3><p>Between ' + esc(span) + '. Banks, offices and some shops may close on these days, and public transport often runs a weekend or holiday timetable.</p><ul class="pk-list">';
       list.forEach(function (x) {
         var tags = [];
@@ -112,7 +112,7 @@
       }
     }).catch(function (e) {
       var known = /^(Pick|The last|Keep)/.test(e.message);
-      say('<p role="alert"><strong>' + (known ? esc(e.message) : 'The holidays could not be loaded.') + '</strong>' + (known ? '' : ' The data service did not answer. Check your connection and try again in a minute.') + '</p>');
+      say('<p role="alert" data-no-result><strong>' + (known ? esc(e.message) : 'The holidays could not be loaded.') + '</strong>' + (known ? '' : ' The data service did not answer. Check your connection and try again in a minute.') + '</p>');
     });
   }
   // The store links carry the trip dates; /go/play puts them in the Play install referrer, so the app's first trip arrives dated.

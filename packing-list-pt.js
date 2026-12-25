@@ -103,7 +103,7 @@
     var tickKey = 'ns_pack_pt:' + key + ':' + month + ':' + nights;
     var head = 'Lista de mala: ' + c[0] + ', ' + nights + (nights === 1 ? ' noite' : ' noites') + ' em ' + MONTHS[month - 1];
     if (window.NSResultQR) window.NSResultQR(null);
-    out.innerHTML = '<p>Lendo o clima de ' + esc(c[0]) + '…</p>';
+    out.innerHTML = '<p data-no-result>Lendo o clima de ' + esc(c[0]) + '…</p>';
     var y = new Date().getFullYear();
     var url = 'https://archive-api.open-meteo.com/v1/archive?latitude=' + c[1] + '&longitude=' + c[2] + '&start_date=' + (y - 3) +
       '-01-01&end_date=' + (y - 1) + '-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto';

@@ -26,17 +26,20 @@
     p.textContent = SHARED[(doc.documentElement.lang || "en").slice(0, 2)] || SHARED.en;
     result.parentNode.insertBefore(p, result);
   }
-  // tool_result, once per page: #result changed to a non-error result after the visitor used the tool (never the default render).
+  // tool_result, once per page: the output changed to a real answer after the visitor used the tool (never the default render).
+  // Output is #result, else [data-result]. Every message that is not an answer carries data-no-result (class err also styles real verdicts).
   function finished(env) {
-    var doc = env.document, result = doc.getElementById("result"), used = false;
+    var doc = env.document, result = doc.getElementById("result") || (doc.querySelector && doc.querySelector("[data-result]")), used = false;
     if (!result || !env.MutationObserver) return;
     function use(e) {
-      if (e.isTrusted === false || result.contains(e.target)) return; // a Copy or Share button inside the result is not a new answer
-      if (e.type !== "click" || (e.target.closest && e.target.closest("button, input, select, [role=button]"))) used = true;
+      var t = e.target;
+      // a Copy or Share button inside the result is not a new answer; neither is the consent box or the share button
+      if (e.isTrusted === false || result.contains(t) || (t.closest && t.closest(".ns-consent, #share, [data-share]"))) return;
+      if (e.type !== "click" || (t.closest && t.closest("button, input, select, [role=button]"))) used = true;
     }
-    ["input", "change", "submit", "click"].forEach(function (t) { doc.addEventListener(t, use, true); });
+    ["input", "change", "click"].forEach(function (t) { doc.addEventListener(t, use, true); });
     var seen = new env.MutationObserver(function () {
-      if (!used || !result.textContent.trim() || result.querySelector(".err")) return;
+      if (!used || !result.textContent.trim() || result.querySelector("[data-no-result]")) return;
       seen.disconnect();
       if (typeof env.gtag === "function") try { env.gtag("event", "tool_result", { page_type: "tool", transport_type: "beacon" }); } catch (e) {}
     });

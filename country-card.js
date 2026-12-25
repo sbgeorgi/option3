@@ -88,7 +88,7 @@
         sel.value = Object.prototype.hasOwnProperty.call(data, asked) ? asked : data.US ? "US" : sel.options[0].value;
         render();
       }).catch(function () {
-        card.textContent = "The country list did not load. Reload the page to try again.";
+        card.innerHTML = "<span data-no-result>The country list did not load. Reload the page to try again.</span>";
       });
     });
   }

@@ -29,7 +29,7 @@
   function run() {
     var usd = parseFloat($('pv-usd').value), days = parseInt($('pv-days').value, 10);
     var r = calc(usd, parseFloat($('pv-off').value), parseFloat($('pv-pct').value), parseFloat($('pv-mep').value), days);
-    if (!r) { out.innerHTML = '<p>Completá el presupuesto y las tres cotizaciones con números mayores a cero (el recargo puede ser 0).</p>'; return; }
+    if (!r) { out.innerHTML = '<p data-no-result>Completá el presupuesto y las tres cotizaciones con números mayores a cero (el recargo puede ser 0).</p>'; return; }
     var city = CITIES.filter(function (c) { return c[0] === citySel.value; })[0];
     var h = '<h3>' + esc(city ? 'Presupuesto para ' + city[0] : 'Tu presupuesto') + ': USD ' + esc(rate(usd)) + (days >= 1 ? ' en ' + days + ' días' : '') + '</h3>';
     h += '<table><thead><tr><th scope="col">Cotización</th><th scope="col">Pesos por dólar</th><th scope="col">Costo en pesos</th>' + (r.perDay ? '<th scope="col">Por día</th>' : '') + '</tr></thead><tbody>';

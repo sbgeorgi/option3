@@ -60,7 +60,7 @@
       res.replaceChildren();
       shareLine(""); // no stale line after a bad entry
       if (window.NSResultQR) NSResultQR(null);
-      if (!(hours >= 1 && hours <= 48)) { res.appendChild(el("p", "Enter a layover between 1 and 48 hours.", "err")); return; }
+      if (!(hours >= 1 && hours <= 48)) { res.appendChild(el("p", "Enter a layover between 1 and 48 hours.", "err")).setAttribute("data-no-result", ""); return; }
       var r = plan(data, city, hours, parseInt(clr.value, 10)), ul = el("ul", null, "pk-list");
       shareLine(hours + " h layover in " + city + " (" + c.airport + "): " + (r.ok ? dur(r.window) + " in the city" : "not enough time to leave the airport"));
       [["Leave the airport by", when(r.leaveAirport)],
@@ -116,7 +116,7 @@
       sel.value = "Lisbon";
       if (window.FormURL) { var f = { city: sel, hours: hrs, clear: clr, landing: land }; FormURL.restore(f); FormURL.keep(f); }
       pick();
-    }).catch(function () { res.textContent = "The planner data did not load. Reload the page to try again."; });
+    }).catch(function () { res.innerHTML = "<span data-no-result>The planner data did not load. Reload the page to try again.</span>"; });
 
     sel.addEventListener("change", pick);
     [hrs, clr, land].forEach(function (e) { e.addEventListener("input", render); });

@@ -52,7 +52,7 @@
         if (window.NSResultQR) NSResultQR(null);
         try {
           var w = toWh(wh.value, mah.value, volt.value);
-          if (w === null) { out.innerHTML = '<p class="meta">' + T.empty + '</p>'; return; }
+          if (w === null) { out.innerHTML = '<p class="meta" data-no-result>' + T.empty + '</p>'; return; }
           var r = verdict(w);
           shareLine("Power bank " + T.fmt(Math.round(w * 100) / 100) + " Wh: " + (T.labels[r.tier] || r.label));
           out.innerHTML = '<p class="verdict' + (r.tier === "ok" ? " ok" : r.tier === "no" ? " err" : "") + '"><strong>' + (T.labels[r.tier] || r.label) + '</strong></p>' +
@@ -60,7 +60,7 @@
           if (window.NSResultQR) NSResultQR(window.FormURL ? FormURL.url({ wh: wh, mah: mah, volt: volt }) : location.href);
         } catch (e) {
           out.innerHTML = "";
-          out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: T.errs[e.message] || e.message }));
+          out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: T.errs[e.message] || e.message })).setAttribute("data-no-result", "");
         }
       }
 

@@ -144,7 +144,7 @@ function init() {
     var p = document.createElement("p");
     window.NSDest && NSDest.apply(to.unpicked || a === b ? "" : b.name); // ?d= on the store links for a picked destination
     if (a === b) {
-      p.textContent = "Pick two different cities."; p.className = "hint";
+      p.textContent = "Pick two different cities."; p.className = "hint"; p.setAttribute("data-no-result", "");
       out.appendChild(p);
       if (window.NSResultQR) NSResultQR(null);
       return;

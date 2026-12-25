@@ -24,18 +24,19 @@
     function render() {
       box.textContent = "";
       var picked = Array.prototype.slice.call(form.querySelectorAll("input[name=app]:checked")).map(function (x) { return x.value; });
-      if (!picked.length) { var n = document.createElement("p"); n.textContent = "Pick at least one app."; box.append(n); return; }
+      if (!picked.length) { var n = document.createElement("p"); n.textContent = "Pick at least one app."; n.setAttribute("data-no-result", ""); box.append(n); return; }
       try {
         picked.forEach(function (k) {
           var r = cost(form.trips.value, form.days.value, k, form.stippl.value), p = document.createElement("p");
           p.className = "ok";
+          if (r.year === null && picked.length === 1) p.setAttribute("data-no-result", ""); // only a price prompt
           p.textContent = r.year === null
             ? r.name + ": no public price. Type the yearly price shown in the app to compare."
             : r.name + ": $" + r.year.toFixed(2) + " a year = $" + r.perTrip.toFixed(2) + " a trip, $" + r.perDay.toFixed(2) + " a travel day. Free tier: $0.";
           box.append(p);
         });
       } catch (e) {
-        var p = document.createElement("p"); p.className = "err"; p.textContent = e.message; box.append(p);
+        var p = document.createElement("p"); p.className = "err"; p.textContent = e.message; p.setAttribute("data-no-result", ""); box.append(p);
       }
     }
     form.addEventListener("input", render);

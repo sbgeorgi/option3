@@ -89,7 +89,7 @@
   function run(push) {
     link();
     var r = rows(sel.value, parse(f.value), parse(t.value));
-    out.innerHTML = r ? render(r) : "<p>Pick a city and an end date on or after the start date.</p>";
+    out.innerHTML = r ? render(r) : "<p data-no-result>Pick a city and an end date on or after the start date.</p>";
     var q = "?city=" + sel.value + "&from=" + f.value + "&to=" + t.value;
     if (push && r) history.replaceState(null, "", q);
     shareRow.hidden = !r;

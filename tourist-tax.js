@@ -233,7 +233,7 @@
             out.appendChild(a);
           }
           if (window.NSResultQR) NSResultQR(window.FormURL ? FormURL.url(Object.assign({ city: city }, rest)) : location.href);
-        } catch (e) { p.className = "err"; p.textContent = e.message; out.appendChild(p); }
+        } catch (e) { p.className = "err"; p.textContent = e.message; p.setAttribute("data-no-result", ""); out.appendChild(p); }
         window.NSDest && NSDest.apply(chose ? city.value : ""); // ?d= on the store links
       }
       [nights, guests, half, rooms, price, band, period].forEach(function (el) { el.addEventListener("input", update); });

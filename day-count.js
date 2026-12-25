@@ -84,7 +84,7 @@
     var set = present(stays), w = win(mode, year, today), n = count(set, w[0], w[1]), left = LIMIT - n;
     var span = mode === 'rolling' ? 'the 365 days ending today (' + nice(w[0]) + ' to ' + nice(w[1]) + ')' : year;
     var html = bad ? '<p>' + bad + (bad === 1 ? ' stay ends' : ' stays end') + ' before it starts, so it is not counted.</p>' : '';
-    html += '<p class="dc-big"><strong>' + n + '</strong> of ' + LIMIT + ' days in ' + esc(place) + ' in ' + span + '.</p>';
+    html += '<p class="dc-big"' + (stays.length ? '' : ' data-no-result') + '><strong>' + n + '</strong> of ' + LIMIT + ' days in ' + esc(place) + ' in ' + span + '.</p>';
     if (left > 0) {
       html += '<p>You have <strong>' + left + (left === 1 ? ' day' : ' days') + '</strong> left before 183.';
       var r = (mode === 'rolling' || year === thisYear) ? reach(set, mode, year, today) : null;
@@ -121,11 +121,11 @@
     countryIn.value = '';
     history.replaceState({ s: '' }, '', location.pathname);
     if (window.NSResultQR) window.NSResultQR(null, true);
-    out.innerHTML = '<p class="meta">Saved stays cleared. Add your arrival and departure dates, then count.</p>';
+    out.innerHTML = '<p class="meta" data-no-result>Saved stays cleared. Add your arrival and departure dates, then count.</p>';
   };
   form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
   modeSel.onchange = run;
-  if (missing) out.innerHTML = '<p class="meta">The dates are not in this address. Add your arrival and departure dates, then count.</p>';
+  if (missing) out.innerHTML = '<p class="meta" data-no-result>The dates are not in this address. Add your arrival and departure dates, then count.</p>';
   else run();
 
   // Self-check (silent unless wrong): overlapping stays count once; both ends count; calendar window clips at year end.

@@ -37,7 +37,7 @@ function open(address) {
     getAttribute(n) { return n in this.attrs ? this.attrs[n] : null; },
     setAttribute(n, v) { this.attrs[n] = String(v); },
     addEventListener(t, f) { (this.on[t] = this.on[t] || []).push(f); },
-    querySelector: () => null, closest: () => null, appendChild() {},
+    querySelector: () => null, closest: () => null, appendChild: (c) => c,
     fire(t) { (this.on[t] || []).forEach((f) => f()); },
   });
   ["expiry", "issued", "arrive", "depart", "result", "share"].forEach((id) => { els[id] = element(id); });

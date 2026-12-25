@@ -49,8 +49,8 @@
     var v = conv(amt, from, to, data.rates);
     history.replaceState(null, '', '?a=' + amt + '&f=' + from + '&t=' + to + (city ? '&c=' + encodeURIComponent(city) : '') + (days >= 1 ? '&d=' + days : ''));
     if (window.NSResultQR) NSResultQR(v === null ? null : location.href);
-    if (v === null) { out.innerHTML = '<p>Esa moneda no está en las tasas de hoy.</p>'; return; }
-    var html = '<p class="dc-big"><strong>' + esc(money(amt, from)) + ' = ' + esc(money(v, to)) + '</strong></p>';
+    if (v === null) { out.innerHTML = '<p data-no-result>Esa moneda no está en las tasas de hoy.</p>'; return; }
+    var html = '<p class="dc-big"' + (amt > 0 ? '' : ' data-no-result') + '><strong>' + esc(money(amt, from)) + ' = ' + esc(money(v, to)) + '</strong></p>';
     html += '<p class="meta">1 ' + from + ' = ' + esc(new Intl.NumberFormat('es', { maximumSignificantDigits: 5 }).format(conv(1, from, to, data.rates))) + ' ' + to + ' &middot; tasa de mercado del ' + esc(data.date) + '. Las tarjetas y casas de cambio agregan su margen.' + (from === 'ARS' || to === 'ARS' ? ' Peso argentino: solo tasa oficial.' : '') + '</p>';
     if (days >= 1 && amt > 0) {
       html += '<p>Tu presupuesto por día' + (city ? ' en ' + esc(city) : '') + ': <strong>' + esc(money(v / days, to)) + '</strong> al día durante ' + days + (days === 1 ? ' día' : ' días') + '.</p>';
@@ -76,7 +76,7 @@
     ready(d);
   }).catch(function () {
     if (cached && cached.rates) { ready(cached); return; } // tasas viejas mejor que nada
-    out.innerHTML = '<p>No se pudieron cargar las tasas de hoy. Revisa tu conexión y recarga la página.</p>';
+    out.innerHTML = '<p data-no-result>No se pudieron cargar las tasas de hoy. Revisa tu conexión y recarga la página.</p>';
   });
 
   citySel.onchange = function () { var c = CITIES.filter(function (x) { return x[0] === citySel.value; })[0]; if (c && data) toSel.value = c[1]; run(); };
