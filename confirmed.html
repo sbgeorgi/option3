@@ -29,20 +29,40 @@
   <div class="ns-mast">
     <h1>Account Confirmed!</h1>
   </div>
-  <p class="lead">
+  <p class="lead" id="cfLead">
       Your account is now active. <strong>Please return to the NomadSwipe app on your phone to log in!</strong>
   </p>
-  <p><a class="open" href="nomadswipe://">Open NomadSwipe</a></p>
-  <p class="src">No app yet? Install it, then come back and tap Open NomadSwipe.</p>
-  <div class="pl"><a id="play" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;hl=en&amp;utm_source=nomadswipe.com&amp;utm_medium=early&amp;utm_campaign=confirmed&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dearly%26utm_campaign%3Dconfirmed"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a><a id="ios" href="https://apps.apple.com/app/id6825559595"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a></div>
-  <style>.open{display:inline-block;min-height:48px;line-height:48px;padding:0 28px;border-radius:999px;background:var(--go);color:#fff;font-weight:700;text-decoration:none}.pl{display:flex;flex-wrap:wrap;gap:10px;margin-block:12px}.pl a{display:block}.pl img{display:block;height:56px;width:auto}html.ns-ios #ios{order:-1}</style>
+  <p><a class="open" id="cfOpen" href="nomadswipe://">Open NomadSwipe</a></p>
+  <p class="src" id="cfGet">No app yet? Install it, then come back and tap Open NomadSwipe.</p>
+  <div class="pl"><a id="play" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=early&amp;utm_campaign=confirmed&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dearly%26utm_campaign%3Dconfirmed"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a><a id="ios" href="https://apps.apple.com/app/id6825559595"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a></div>
+  <style>.open{display:inline-block;min-height:48px;line-height:48px;padding:0 28px;border-radius:999px;background:var(--go);color:#fff;font-weight:700;text-decoration:none}.pl{display:flex;flex-wrap:wrap;gap:10px;margin-block:12px}.pl a{display:block}.pl img{display:block;height:56px;width:auto}html.ns-ios #ios{order:-1}.pl img.gp{height:72px;margin:-8px 0}</style>
   <script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.documentElement.classList.add('ns-ios')</script>
+  <script>
+  (function(){
+    var T={
+      pt:['Conta confirmada!','Sua conta est\u00e1 ativa. <strong>Volte ao app NomadSwipe no celular para entrar!</strong>','Abrir o NomadSwipe','Ainda n\u00e3o tem o app? Instale, depois volte aqui e toque em Abrir o NomadSwipe.','pt-br','Dispon\u00edvel no Google Play','pt','Baixar na App Store'],
+      es:['\u00a1Cuenta confirmada!','Tu cuenta ya est\u00e1 activa. <strong>\u00a1Vuelve a la app NomadSwipe en tu celular para iniciar sesi\u00f3n!</strong>','Abrir NomadSwipe','\u00bfA\u00fan no tienes la app? Inst\u00e1lala, luego vuelve aqu\u00ed y toca Abrir NomadSwipe.','es-419','Descargar en Google Play','es','Desc\u00e1rgalo en el App Store']
+    };
+    var l=(navigator.language||'').slice(0,2).toLowerCase(),t=T.hasOwnProperty(l)&&T[l],d=document;
+    if(!t)return;
+    d.documentElement.lang=l==='pt'?'pt-BR':'es';
+    d.title=t[0]+' NomadSwipe';
+    d.querySelector('h1').textContent=t[0];
+    d.getElementById('cfLead').innerHTML=t[1];
+    d.getElementById('cfOpen').textContent=t[2];
+    d.getElementById('cfGet').textContent=t[3];
+    var g=d.querySelector('#play img'),a=d.querySelector('#ios img');
+    g.src='https://play.google.com/intl/en_us/badges/static/images/badges/'+t[4]+'_badge_web_generic.png';
+    g.width=186;g.height=72;g.className='gp';g.alt=t[5];
+    a.src='/static/ns/app-store-badge-'+t[6]+'.svg';a.alt=t[7];
+  })();
+  </script>
   </main>
 
 <footer><div class="wrap">
   <p>&copy; 2026 NomadSwipe</p>
   <p><a href="mailto:privacy@nomadswipe.com">privacy@nomadswipe.com</a> <a href="https://nomadswipe.com/">nomadswipe.com</a></p>
-  <p><a href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;hl=en&amp;utm_source=nomadswipe.com&amp;utm_medium=early&amp;utm_campaign=confirmed&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dearly%26utm_campaign%3Dconfirmed" target="_blank" rel="noopener noreferrer">Google Play</a> <a href="https://apps.apple.com/app/id6825559595" target="_blank" rel="noopener noreferrer">App Store</a> <a href="account-deletion.html">Account Deletion</a></p>
+  <p><a href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=early&amp;utm_campaign=confirmed&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dearly%26utm_campaign%3Dconfirmed" target="_blank" rel="noopener noreferrer">Google Play</a> <a href="https://apps.apple.com/app/id6825559595" target="_blank" rel="noopener noreferrer">App Store</a> <a href="account-deletion.html">Account Deletion</a></p>
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
 </div></footer>
 <div hidden>
