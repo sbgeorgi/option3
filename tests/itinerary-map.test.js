@@ -77,8 +77,9 @@ test("deck summary counts matches per city, most first, and drops misses", () =>
 test("send-map link round-trips names and city through hashParam, and drops the QR over the cap", () => {
   const { mapLink, hashParam, openedHash } = require("../static/itinerary-map.js");
   const link = mapLink(["Torre de Belém", "Fish & Chips #1 + Co", "Two\nLines", ""], "São Paulo");
-  assert.ok(link.url.startsWith("https://nomadswipe.com/go/app/copy/itinerary-to-map?to=/itinerary-to-map.html#text="));
-  assert.equal(link.qrUrl, link.url.replace("/go/app/copy/", "/go/app/qr/")); // phone opens are counted apart
+  assert.ok(link.url.startsWith("https://nomadswipe.com/go/app/copy/itinerary-to-map?to=/itinerary-to-map.html?utm_source=share_sheet#text="));
+  // phone opens are counted apart; only the shared link is tagged, the QR stays short
+  assert.equal(link.qrUrl, link.url.replace("/go/app/copy/", "/go/app/qr/").replace("?utm_source=share_sheet", ""));
   const hash = openedHash(new URL(link.url), null);
   assert.equal(hashParam(hash, "text"), "Torre de Belém\nFish & Chips #1 + Co\nTwo Lines");
   assert.equal(hashParam(hash, "city"), "São Paulo");
@@ -89,4 +90,79 @@ test("send-map link round-trips names and city through hashParam, and drops the 
   const long = mapLink(Array.from({ length: 40 }, (_, i) => i + "x".repeat(114)));
   assert.ok(long.n < 40 && hashParam(openedHash(new URL(long.url), null), "text").length <= 4000);
   assert.equal(hashParam(openedHash(new URL(long.url), null), "text").split("\n").length, long.n);
+});
+
+// The whole page script on a fake DOM: a list arrives in the hash, gets placed, then #send-copy is clicked.
+async function sendPage({ text, city, ua = "Mozilla/5.0 (Linux; Android 14) Mobile", share, clipboard, deck = [] }) {
+  const fs = require("fs"), path = require("path"), vm = require("vm");
+  const els = {}, events = [], out = { events, els, shared: [], copied: [] };
+  let init;
+  const el = () => { const e = { style: {}, value: "", children: [], appendChild(c) { e.firstChild = e.firstChild || c; } }; return e; };
+  const layer = { addTo: () => layer, clearLayers() {}, bindPopup: () => layer, getBounds: () => ({ pad() {} }) };
+  const map = { setView: () => map, invalidateSize() {}, fitBounds() {} };
+  const navigator = { userAgent: ua, maxTouchPoints: 0 };
+  if (share) navigator.share = (data) => { out.shared.push(data); return share(); };
+  if (clipboard) navigator.clipboard = { writeText: (t) => { out.copied.push(t); return clipboard(); } };
+  const ctx = { navigator, URLSearchParams, AbortSignal, setTimeout: (f) => setTimeout(f, 0), prompt() {}, sessionStorage: { getItem: () => null },
+    gtag: (...a) => events.push(a),
+    location: { hash: "#" + new URLSearchParams(city ? { text, city } : { text }) },
+    document: { addEventListener: (n, f) => { if (n === "DOMContentLoaded") init = f; }, createElement: el, getElementById: (id) => (els[id] = els[id] || el()) },
+    fetch: async (u) => ({ ok: true, status: 200, json: async () => String(u).startsWith("/data/") ? { places: deck, as_of: "2026-12-14" }
+      : { features: [{ geometry: { coordinates: [-9.1, 38.7] }, properties: { name: "Spot" } }] } }),
+    L: { map: () => map, tileLayer: () => layer, layerGroup: () => layer, featureGroup: () => layer, marker: () => layer } };
+  ctx.window = ctx;
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../static/itinerary-map.js"), "utf8"), ctx);
+  out.settle = () => new Promise((r) => setTimeout(r, 100));
+  init(); await out.settle();
+  assert.equal(els["send-map"].hidden, false, els.status.textContent);
+  out.tap = async () => { els["send-copy"].onclick(); await out.settle(); };
+  return out;
+}
+const tapped = (method) => ["event", "share_tap", { page_type: "map", method, transport_type: "beacon" }];
+const ok = () => Promise.resolve(), no = () => Promise.reject(new Error("AbortError"));
+const plain = (x) => JSON.parse(JSON.stringify(x)); // objects from the vm have their own prototypes
+
+test("share sheet says how many places and which town, and no place name leaves the hash", async () => {
+  const p = await sendPage({ text: "Zzyzx Tower\nQuokka Garden", city: "Lisbon", share: ok });
+  assert.equal(p.events.length, 0); // nothing before the tap
+  await p.tap();
+  assert.equal(p.shared[0].text, "2 places in Lisbon on one map");
+  const url = new URL(p.shared[0].url);
+  assert.equal(url.searchParams.get("to"), "/itinerary-to-map.html?utm_source=share_sheet");
+  assert.match(url.hash, /Zzyzx/);
+  for (const seen of [url.origin + url.pathname + url.search, p.shared[0].text, JSON.stringify(p.events)]) assert.doesNotMatch(seen, /zzyzx|quokka/i);
+  assert.doesNotMatch(JSON.stringify(p.events), /lisbon/i);
+  assert.deepEqual(plain(p.events), [tapped("native")]);
+});
+
+test("one place is singular; a town comes from the deck only when most placed stops are in that one city", async () => {
+  const deck = [{ n: "Quokka Garden", k: "Porto" }, { n: "Zzyzx Tower", k: "Lisbon" }];
+  const said = async (text) => { const p = await sendPage({ text, deck, share: ok }); await p.tap(); return p.shared[0].text; };
+  assert.equal(await said("Somewhere Else"), "1 place on one map");
+  assert.equal(await said("Quokka Garden"), "1 place in Porto on one map");
+  assert.equal(await said("Quokka Garden\nSomewhere Else"), "2 places on one map");
+  assert.equal(await said("Quokka Garden\nZzyzx Tower"), "2 places on one map");
+});
+
+test("share_tap on copy, and only after the share or copy went through", async () => {
+  const desk = "Mozilla/5.0 (Windows NT 10.0)", text = "Zzyzx Tower";
+  const copied = await sendPage({ text, ua: desk, clipboard: ok });
+  await copied.tap();
+  assert.match(copied.copied[0], /utm_source=share_sheet#text=/);
+  assert.deepEqual(plain(copied.events), [tapped("copy")]);
+  for (const failing of [{ ua: desk, clipboard: no }, { ua: desk }, { share: no }]) {
+    const p = await sendPage({ text, ...failing });
+    await p.tap();
+    assert.equal(p.events.length, 0, JSON.stringify(failing));
+  }
+});
+
+test("/go sends the shared link to the tagged page and still counts it as copy or qr", async () => {
+  const path = require("path"), { pathToFileURL } = require("url");
+  const { default: go } = await import(pathToFileURL(path.join(__dirname, "../netlify/edge-functions/go.js")).href);
+  const { mapLink } = require("../static/itinerary-map.js"), link = mapLink(["Zzyzx Tower"], "Lisbon");
+  for (const [url, to] of [[link.url, "/itinerary-to-map.html?utm_source=share_sheet"], [link.qrUrl, "/itinerary-to-map.html"]]) {
+    const res = await go(new Request(url.split("#")[0]), {});
+    assert.equal(res.headers.get("location"), to);
+  }
 });

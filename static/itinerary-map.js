@@ -253,13 +253,14 @@
 
   // The link that opens this same list on another device (#send-map). URLSearchParams matches hashParam.
   // Both links pass /go so phone opens are counted (qr / copy). The list stays in the hash: it never reaches a server, and the 302 keeps it.
+  // The shared link is tagged inside ?to= (go.js redirects to that value and drops the rest of the query); the QR stays short.
   var SITE = "https://nomadswipe.com/go/app/", TO = "/itinerary-to-map?to=/itinerary-to-map.html#", TEXT_MAX = 4000, QR_MAX = 1200; // above this a phone camera struggles with the QR
   function mapLink(names, city) {
     var list = names.map(function (n) { return String(n || "").replace(/\s+/g, " ").trim(); }).filter(Boolean).slice(0, MAX_LINES);
     while (list.join("\n").length > TEXT_MAX) list.pop(); // the opening page reads no more than this
     var q = { text: list.join("\n") };
     if (city) q.city = city;
-    var hash = String(new URLSearchParams(q)), url = SITE + "copy" + TO + hash, qrUrl = SITE + "qr" + TO + hash;
+    var hash = String(new URLSearchParams(q)), url = SITE + "copy" + TO.replace("#", "?utm_source=share_sheet#") + hash, qrUrl = SITE + "qr" + TO + hash;
     return { url: url, qrUrl: qrUrl, qr: qrUrl.length <= QR_MAX, n: list.length };
   }
 
@@ -367,8 +368,8 @@
     map.invalidateSize();
   }
 
-  // The link lives only in the QR pixels and the clipboard: names never reach the address bar or an event.
-  function sendMap(city) {
+  // The link lives only in the QR pixels, the clipboard and the share sheet: names never reach the address bar or an event.
+  function sendMap(city, town) {
     var box = $("send-map");
     if (!box) return;
     box.hidden = !found.length;
@@ -386,12 +387,15 @@
     var said = (phone ? "The link opens the same places." : qrBox.firstChild ? "Scan with your phone's camera, or copy the link." : "Copy the link and send it to your phone.")
       + (link.n < found.length ? " The link holds the first " + link.n + " places." : "");
     note.textContent = said;
+    var what = link.n + (link.n === 1 ? " place" : " places") + (town ? " in " + town : "") + " on one map";
+    // share_tap as in share.js, only once the share or copy went through; gtag is consent.js's (the embed has none).
+    var sent = function (method) { if (window.gtag) window.gtag("event", "share_tap", { page_type: "map", method: method, transport_type: "beacon" }); };
     btn.textContent = share ? "Share link" : "Copy link";
     btn.onclick = function () {
-      if (share) return void navigator.share({ url: link.url }).catch(function () {});
+      if (share) return void navigator.share({ text: what, url: link.url }).then(function () { sent("native"); }, function () {});
       var manual = function () { window.prompt("Copy this link", link.url); };
       if (!navigator.clipboard) return manual();
-      navigator.clipboard.writeText(link.url).then(function () { note.textContent = "Link copied. " + said; }, manual);
+      navigator.clipboard.writeText(link.url).then(function () { note.textContent = "Link copied. " + said; sent("copy"); }, manual);
     };
   }
 
@@ -449,7 +453,9 @@
       deckCards(hits, lines.length);
       draw();
       // Only the city these lookups used, so the other device asks the same questions. Stops with their own coordinates get no link: it carries names only.
-      if (!lines.some(function (l) { return preset[l]; })) sendMap(city);
+      // The share text's town: the link's, else the one deck city that most placed stops are in.
+      var in1 = deckSummary(hits), town = city || (in1.length === 1 && in1[0].n * 2 > found.length ? in1[0].city : "");
+      if (!lines.some(function (l) { return preset[l]; })) sendMap(city, town);
     } catch (e) {
       status.textContent = e.message || "Lookup failed. Check your connection and try again.";
     }
