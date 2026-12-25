@@ -2510,15 +2510,15 @@ Transparencia: NomadSwipe (Android y iPhone) es nuestra app.
 
 Ver también: [Semana Santa 2027: fechas y feriados](https://nomadswipe.com/es/semana-santa-2027.html) · [Travel currency converter (English)](https://nomadswipe.com/currency.html) · [Calculadora Schengen 90/180 días](https://nomadswipe.com/es/calculadora-schengen.html) · [Descargar NomadSwipe](https://nomadswipe.com/es/get.html) · [Página principal de NomadSwipe](https://nomadswipe.com/)
 
-## Travel Currency Converter: Live ECB Rates and a Daily Budget | NomadSwipe
+## Travel Currency Converter: Daily Rates and a Trip Budget | NomadSwipe
 
 URL: https://nomadswipe.com/currency.html
 
-### Travel Currency Converter: Live ECB Rates and a Daily Budget
+### Travel Currency Converter: Daily Rates and a Trip Budget
 
-Updated 8 December 2026. Rates are the European Central Bank reference rates, refreshed once a working day.
+Updated 8 December 2026. Rates come from ExchangeRate-API and are refreshed once a day.
 
-Pick the city you are travelling to and this converter sets its currency for you. Enter an amount, see it in the local money at today's European Central Bank rate, and add your trip length to see what that budget gives you per day on the ground.
+Pick the city you are travelling to and this converter sets its currency for you. Enter an amount, see it in the local money at the day's market rate, and add your trip length to see what that budget gives you per day on the ground.
 
 [Get the NomadSwipe app for iPhone or Android](https://nomadswipe.com/go/app/inline/currency)
 
@@ -2540,11 +2540,11 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 #### Where the rates come from
 
-The rates are the euro reference rates the European Central Bank publishes each working day at about 16:00 Central European Time, served by the free Frankfurter API. Conversions between two non-euro currencies go through the euro. On weekends and holidays the last working day's rate applies, and the date of the rate is shown with every result.
+The rates are market rates, without a margin, that [ExchangeRate-API](https://www.exchangerate-api.com) publishes once a day. Conversions between two currencies other than the US dollar go through the dollar. The date of the rate is shown with every result.
 
 These are mid-market rates. A bank, card or exchange desk adds its own margin, often 1 to 3 percent for cards and more at airport kiosks, so plan with a little slack. The rates are fetched by your browser and kept for a day; nothing you type is sent anywhere.
 
-Currencies the bank does not publish, such as the Vietnamese dong, Colombian peso or Argentine peso, are not in the list. For those, check your bank's app before you go.
+The Argentine peso is converted at the official rate only. Other rates used in Argentina can differ a lot from it, so check before you change money there.
 
 Know your budget, then plan what to see. NomadSwipe is a trip planner for Android and iPhone. You swipe through real places in a city, save the ones you like, and see your whole trip on one map.
 

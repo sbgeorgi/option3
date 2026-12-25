@@ -33,7 +33,7 @@ test("every country gateway and layover and currency city is a slug the app know
   const lay = Object.keys(JSON.parse(fs.readFileSync(path.join(root, "data", "layover.json"), "utf8")).cities);
   const places = JSON.parse(fs.readFileSync(path.join(root, "static", "ns", "home", "places.json"), "utf8")).map((p) => p.city);
   const fx = [...fs.readFileSync(path.join(root, "currency.js"), "utf8").matchAll(/\['([^']+)', '[A-Z]{3}'\]/g)].map((m) => m[1]);
-  assert.ok(gateway.length > 30 && fx.length === 20);
+  assert.ok(gateway.length > 30 && fx.length === 27);
   for (const c of [...gateway, ...lay, ...places, ...fx]) assert.ok(D.slug(c), c);
 });
 

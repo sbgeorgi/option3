@@ -1,5 +1,5 @@
 // Convertidor de moneda (es-419): tasas de mercado de ExchangeRate-API (open access, base USD), guardadas un día en localStorage.
-// Usa otra fuente que /currency.js porque el BCE no publica COP, PEN, CLP ni ARS.
+// Misma fuente que /currency.js: el BCE no publica COP, PEN, CLP ni ARS.
 (function () {
   'use strict';
   var API = 'https://open.er-api.com/v6/latest/USD', KEY = 'ns-fx-usd', TTL = 864e5;

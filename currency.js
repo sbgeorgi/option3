@@ -1,17 +1,19 @@
-// Travel currency converter: ECB reference rates via the Frankfurter API, cached a day in localStorage. Runs in the browser only.
+// Travel currency converter: ExchangeRate-API market rates (open access, base USD), cached a day in localStorage. Runs in the browser only.
+// The open access terms require the "Rates By Exchange Rate API" link wherever rates are shown.
 (function () {
   'use strict';
-  var API = 'https://api.frankfurter.dev/v1/latest?base=EUR', KEY = 'ns-fx-eur', TTL = 864e5;
-  // Popular NomadSwipe travel cities whose currency the ECB publishes (VND, COP, ARS, GEL are not published).
+  var API = 'https://open.er-api.com/v6/latest/USD', KEY = 'ns-fx-usd-en', TTL = 864e5;
+  // Popular NomadSwipe travel cities.
   var CITIES = [['Lisbon', 'EUR'], ['Barcelona', 'EUR'], ['Paris', 'EUR'], ['Rome', 'EUR'], ['Berlin', 'EUR'], ['London', 'GBP'],
     ['Prague', 'CZK'], ['Budapest', 'HUF'], ['Kraków', 'PLN'], ['Istanbul', 'TRY'], ['Bangkok', 'THB'], ['Chiang Mai', 'THB'],
     ['Bali', 'IDR'], ['Kuala Lumpur', 'MYR'], ['Singapore', 'SGD'], ['Tokyo', 'JPY'], ['Seoul', 'KRW'], ['Mexico City', 'MXN'],
-    ['Rio de Janeiro', 'BRL'], ['Cape Town', 'ZAR']];
+    ['Rio de Janeiro', 'BRL'], ['Cape Town', 'ZAR'],
+    ['Buenos Aires', 'ARS'], ['Bogotá', 'COP'], ['Medellín', 'COP'], ['Cartagena', 'COP'], ['Hanoi', 'VND'], ['Ho Chi Minh City', 'VND'], ['Tbilisi', 'GEL']];
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  // Pure conversion via EUR, also used by the self-check: rates are units per 1 EUR.
+  // Pure conversion via USD, also used by the self-check: rates are units per 1 USD.
   function conv(amt, from, to, rates) {
-    var r = Object.assign({ EUR: 1 }, rates);
+    var r = Object.assign({ USD: 1 }, rates);
     if (!(from in r) || !(to in r)) return null;
     return amt / r[from] * r[to];
   }
@@ -26,7 +28,7 @@
   CITIES.forEach(function (c) { citySel.add(new Option(c[0] + ' (' + c[1] + ')', c[0])); });
 
   function fill(rates) {
-    var cur = Object.keys(Object.assign({ EUR: 1 }, rates)).sort();
+    var cur = Object.keys(Object.assign({ USD: 1 }, rates)).sort();
     [fromSel, toSel].forEach(function (s) { s.innerHTML = ''; cur.forEach(function (c) { s.add(new Option(c, c)); }); });
     var q = new URLSearchParams(location.search), city = CITIES.filter(function (c) { return c[0] === q.get('c'); })[0];
     fromSel.value = cur.indexOf(q.get('f')) >= 0 ? q.get('f') : 'USD';
@@ -44,7 +46,7 @@
     if (window.NSResultQR) NSResultQR(v === null ? null : location.href);
     if (v === null) { out.innerHTML = '<p>That currency is not in today\'s rates.</p>'; return; }
     var html = '<p class="dc-big"><strong>' + esc(money(amt, from)) + ' = ' + esc(money(v, to)) + '</strong></p>';
-    html += '<p class="meta">1 ' + from + ' = ' + esc(conv(1, from, to, data.rates).toPrecision(5)) + ' ' + to + ' &middot; European Central Bank rate of ' + esc(data.date) + '. Cards and exchange desks add their own margin.</p>';
+    html += '<p class="meta">1 ' + from + ' = ' + esc(conv(1, from, to, data.rates).toPrecision(5)) + ' ' + to + ' &middot; rate of ' + esc(data.date) + (from === 'ARS' || to === 'ARS' ? ' (official peso rate only)' : '') + '. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>. Cards and exchange desks add their own margin.</p>';
     if (days >= 1 && amt > 0) {
       html += '<p>Your per-day budget' + (city ? ' in ' + esc(city) : '') + ': <strong>' + esc(money(v / days, to)) + '</strong> a day for ' + days + (days === 1 ? ' day' : ' days') + '.</p>';
     }
@@ -59,7 +61,8 @@
   try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   if (cached && cached.rates && Date.now() - cached.at < TTL) ready(cached);
   else fetch(API).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
-    var d = { rates: j.rates, date: j.date, at: Date.now() };
+    if (j.result !== 'success' || !j.rates) throw new Error('rates');
+    var d = { rates: j.rates, date: new Date(j.time_last_update_unix * 1000).toISOString().slice(0, 10), at: Date.now() };
     try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
     ready(d);
   }).catch(function () {
@@ -73,8 +76,8 @@
   amtIn.oninput = daysIn.oninput = run;
   form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
 
-  // Self-check (silent unless wrong): cross rate goes through EUR; EUR itself is 1; unknown currency is null.
-  console.assert(Math.abs(conv(100, 'USD', 'GBP', { USD: 2, GBP: 1 }) - 50) < 1e-9, 'fx cross');
-  console.assert(conv(10, 'EUR', 'EUR', {}) === 10, 'fx eur');
-  console.assert(conv(1, 'XXX', 'EUR', {}) === null, 'fx unknown');
+  // Self-check (silent unless wrong): cross rate goes through USD; USD itself is 1; unknown currency is null.
+  console.assert(Math.abs(conv(100, 'EUR', 'GBP', { EUR: 2, GBP: 1 }) - 50) < 1e-9, 'fx cross');
+  console.assert(conv(10, 'USD', 'USD', {}) === 10, 'fx usd');
+  console.assert(conv(1, 'XXX', 'USD', {}) === null, 'fx unknown');
 })();
