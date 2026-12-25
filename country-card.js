@@ -32,8 +32,11 @@
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", function () {
       var sel = document.getElementById("country"), card = document.getElementById("card"),
-        copy = document.getElementById("copy"), printBtn = document.getElementById("print"), status = document.getElementById("status");
+        copy = document.getElementById("copy"), printBtn = document.getElementById("print"), status = document.getElementById("status"),
+        share = document.getElementById("share");
       var data = null, current = null;
+
+      function link() { return "https://nomadswipe.com/country-card.html?c=" + sel.value; }
 
       function render() {
         current = toObject(data[sel.value]);
@@ -49,12 +52,14 @@
         h.textContent = current.name;
         card.replaceChildren(h, dl);
         status.textContent = "";
+        share.setAttribute("data-share-url", link());
+        share.setAttribute("data-share-line", "Plug types, voltage and emergency number for " + current.name);
         window.NSDest && NSDest.apply(GATEWAY[sel.value] || ""); // the app's decks are cities, so the country maps to its gateway city (nsdest)
       }
 
       function copyText() {
         var text = current.name + "\n" + lines(current).map(function (r) { return r[0] + ": " + r[1]; }).join("\n") +
-          "\nSource: nomadswipe.com/country-card.html";
+          "\nSource: " + link() + "&utm_source=share_sheet"; // counted as a shared-link arrival, like the Share button
         if (!navigator.clipboard) { status.textContent = "Copy is not supported here. Select the text instead."; return; }
         navigator.clipboard.writeText(text).then(
           function () { status.textContent = "Copied."; },
@@ -64,7 +69,7 @@
 
       copy.addEventListener("click", copyText);
       printBtn.addEventListener("click", function () { window.print(); });
-      sel.addEventListener("change", render);
+      sel.addEventListener("change", function () { history.replaceState(null, "", "?c=" + sel.value); render(); });
 
       fetch("/data/country-basics.json").then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
@@ -79,7 +84,8 @@
             o.textContent = x.name;
             sel.appendChild(o);
           });
-        sel.value = data.US ? "US" : sel.options[0].value;
+        var asked = new URLSearchParams(location.search).get("c"); // used only when it is a code in the list
+        sel.value = Object.prototype.hasOwnProperty.call(data, asked) ? asked : data.US ? "US" : sel.options[0].value;
         render();
       }).catch(function () {
         card.textContent = "The country list did not load. Reload the page to try again.";

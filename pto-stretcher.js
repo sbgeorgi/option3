@@ -113,9 +113,10 @@
     // `write` is set on user input only, so opening the page leaves the address alone.
     function address(q, write) { if (write) history.replaceState(null, "", q || location.pathname); }
     function actions(wins, q) {
-      out.insertAdjacentHTML("beforeend", '<p class="pk-act">' + (window.NSIcs ? '<button type="button" class="btn sec" id="pto-ics">Add to calendar</button> ' : "") +
-        '<button type="button" class="btn sec" id="pto-link">Copy link to this result</button></p>');
-      var url = location.origin + location.pathname + q, ics = document.getElementById("pto-ics");
+      var url = location.origin + location.pathname + q;
+      out.insertAdjacentHTML("beforeend", '<p class="pk-act"><button type="button" class="btn sec" id="share" data-page-type="tool" data-copied="Link copied" data-share-text="My 2027 leave plan" data-share-url="' + esc(url) + '"><span>Share this result</span></button> ' + (window.NSIcs ? '<button type="button" class="btn sec" id="pto-ics">Add to calendar</button> ' : "") +
+        '<button type="button" class="btn sec" id="pto-link">Copy link to this result</button><span id="share-status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></p>');
+      var ics = document.getElementById("pto-ics");
       var rows = out.querySelectorAll("ol.pto > li");
       if (window.NSIcs) wins.forEach(function (w, i) { // one per break, Android only
         var g = window.NSIcs.gcalButton("Add to Google Calendar", window.NSIcs.gcalUrl(title(w), ymd(w.start), ymd(dayAfter(w.end)),

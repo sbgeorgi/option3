@@ -77,7 +77,8 @@
   if (typeof document === "undefined") { module.exports = { sunTimes: sunTimes, rows: rows, CITIES: CITIES }; return; }
 
   var form = document.getElementById("dl-form"), sel = document.getElementById("dl-city"),
-    f = document.getElementById("dl-from"), t = document.getElementById("dl-to"), out = document.getElementById("result");
+    f = document.getElementById("dl-from"), t = document.getElementById("dl-to"), out = document.getElementById("result"),
+    share = document.getElementById("share"), shareRow = document.getElementById("share-row");
   CITIES.forEach(function (c) { var o = document.createElement("option"); o.value = c[0]; o.textContent = c[1]; sel.appendChild(o); });
   var q = new URLSearchParams(location.search), today = new Date(), start = parse(q.get("from")) || new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
   sel.value = q.get("city") && CITIES.some(function (c) { return c[0] === q.get("city"); }) ? q.get("city") : "lisbon";
@@ -89,7 +90,13 @@
     link();
     var r = rows(sel.value, parse(f.value), parse(t.value));
     out.innerHTML = r ? render(r) : "<p>Pick a city and an end date on or after the start date.</p>";
-    if (push && r) history.replaceState(null, "", "?city=" + sel.value + "&from=" + f.value + "&to=" + t.value);
+    var q = "?city=" + sel.value + "&from=" + f.value + "&to=" + t.value;
+    if (push && r) history.replaceState(null, "", q);
+    shareRow.hidden = !r;
+    if (r) {
+      share.setAttribute("data-share-url", location.origin + location.pathname + q); // the default dates are not in the address
+      share.setAttribute("data-share-line", "Daylight hours in " + r.c[1]);
+    }
   }
   sel.addEventListener("change", function () { chose = true; link(); });
   form.addEventListener("submit", function (e) { e.preventDefault(); chose = true; run(true); });

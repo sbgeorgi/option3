@@ -95,7 +95,7 @@
 <main id="main" class="wrap">
   <div class="ns-mast"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">NomadSwipe</a> &rsaquo; Country card</nav>
   <h1>Country card: plugs, voltage and emergency numbers</h1></div>
-  <p class="meta">Pick a country. Runs in your browser. Your choice is not sent to any server.</p>
+  <p class="meta">Pick a country. Runs in your browser. The country you pick is kept in the page address, so a shared link opens the same card.</p>
   <p class="lead">One card per country: plug types, voltage and frequency, the emergency number, the driving side and the currency. Copy it as text or print it before you go.</p>
 <!-- ns-cta:start -->
 <p class="meta"><a href="/go/app/inline/country-card" rel="nofollow">Get the NomadSwipe app for iPhone or Android</a></p>
@@ -107,7 +107,7 @@
     <p><label>Country <select id="country"></select></label></p>
     <div id="card" aria-live="polite"></div>
     <p class="ns-printurl">nomadswipe.com/country-card.html</p>
-    <p><button type="button" class="btn sec" id="copy">Copy as text</button> <button type="button" class="btn sec" id="print">Print</button></p>
+    <p><button type="button" class="btn sec" id="copy">Copy as text</button> <button type="button" class="btn sec" id="print">Print</button> <button type="button" class="btn sec" id="share" data-page-type="tool" data-copied="Link copied" data-share-text="Country card: plugs, voltage and emergency number"><span>Share this result</span></button><span id="share-status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></p>
     <p id="status" class="meta" role="status"></p>
   </section>
 <!-- ns-cta:start -->
@@ -164,6 +164,7 @@
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
 </div></footer>
 <script src="/static/ns/dest.js" defer></script>
+<script src="/static/share.js" defer></script>
 <script src="country-card.js" defer></script>
 
 <!-- ns-cta:start -->

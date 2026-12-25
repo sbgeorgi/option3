@@ -90,6 +90,7 @@
       <button type="submit" class="btn sec">Show daylight</button>
     </form>
     <div id="result" aria-live="polite"></div>
+    <p id="share-row" hidden><button type="button" class="btn sec" id="share" data-page-type="tool" data-copied="Link copied" data-share-text="Daylight hours for my trip"><span>Share this result</span></button><span id="share-status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></p>
     <p class="meta" style="overflow-wrap:anywhere">Link straight to a result: <a href="daylight.html?city=porto&amp;from=2027-04-01&amp;to=2027-04-07">daylight.html?city=porto&amp;from=2027-04-01&amp;to=2027-04-07</a> &middot; city: a city from the list above, in lower case with hyphens (new-york-city); from and to: dates as year-month-day, up to 31 days shown.</p>
   </section>
 <!-- ns-cta:start -->
@@ -137,6 +138,7 @@
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
 </div></footer>
 <script src="/static/ns/dest.js" defer></script>
+<script src="/static/share.js" defer></script>
 <script src="daylight.js" defer></script>
 
 <!-- ns-cta:start -->
