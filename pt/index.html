@@ -338,7 +338,7 @@ body.has-pins .ghost,body.sample .ghost{opacity:0}
   .pl{gap:12px;justify-content:flex-start}
   .qr{padding:0;background:none}
   .qrbox{width:clamp(60px,calc(8.4*var(--vh)),104px)}
-  @media (max-height:899px){.qr .ns-hf{display:none!important}}@media (max-height:767px){.shell:not(.side) .cf{display:none}}@media (max-height:799px){.shell:not(.side) .action{flex-wrap:nowrap}.shell:not(.side) .pl{flex:none}.shell:not(.side) .qr{flex:1 1 0;min-width:0}.shell:not(.side) .qrbox{flex:none}.intro .cf{margin:.25rem 0 0}} /* short laptops: the send-link form and a QR row of its own pushed the card off the screen; the QR sits beside the badges, the email link stays */
+  @media (max-height:899px){.qr .ns-hf{display:none!important}}@media (max-height:767px){.shell:not(.side) .cf{display:none}}@media (max-height:799px){.shell:not(.side) .action{flex-wrap:nowrap}.shell:not(.side) .pl{flex:none}.shell:not(.side) .qr{flex:1 1 0;min-width:0;container:qr/inline-size}@container qr (max-width:179px){.qr>div+div{display:none}}.shell:not(.side) .qrbox{flex:none}.intro .cf{margin:.25rem 0 0}} /* short laptops: the send-link form and a QR row of its own pushed the card off the screen; the QR sits beside the badges, the email link stays */
   /* card under the text, 800px+ tall: the QR leaves the install row for the free space under the map row, beside the card, big enough to scan from across a desk; shorter screens keep it in the install row (at 1280x760 the stacked places push it onto the footer) */
   @media (min-height:800px){
   .shell:not(.side) .action{display:contents}
