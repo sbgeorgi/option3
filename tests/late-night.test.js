@@ -27,7 +27,7 @@ test("table is ranked by share, descending", () => {
   assert.deepEqual(s, [...s].sort((a, b) => b - a));
 });
 
-test("page is wired into /data/, sitemap and redirects", { skip: "page held until 2027-01-06" }, () => {
+test("page is wired into /data/, sitemap and redirects", () => {
   assert.match(read("data/index.html"), /href="\/data\/late-night\.html"/);
   assert.match(read("sitemap.xml"), /<loc>https:\/\/nomadswipe\.com\/data\/late-night\.html<\/loc>/);
   assert.match(read("_redirects"), /^\/data\/late-night\s+\/data\/late-night\.html\s+301!$/m);

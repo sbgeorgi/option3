@@ -7,7 +7,7 @@ const { build } = require("../tools/build-for-buyers.js");
 const rd = (f) => fs.readFileSync(__dirname + "/../" + f, "utf8");
 
 for (const b of buyers) {
-  test(b.slug + ": page and script match the generator, link is counted with the buyer src", { skip: ["for-guides", "for-colivings"].includes(b.slug) && "page held until 2027-01-09" }, () => {
+  test(b.slug + ": page and script match the generator, link is counted with the buyer src", () => {
     const [h, j] = build(b, rd("for-travel-agents.html"), rd("for-travel-agents.js"));
     assert.equal(rd(b.slug + ".html"), h);
     assert.equal(rd(b.slug + ".js"), j);
