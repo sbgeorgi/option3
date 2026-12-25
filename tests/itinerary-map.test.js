@@ -93,7 +93,7 @@ test("send-map link round-trips names and city through hashParam, and drops the 
 });
 
 // The whole page script on a fake DOM: a list arrives in the hash, gets placed, then #send-copy is clicked.
-async function sendPage({ text, city, ua = "Mozilla/5.0 (Linux; Android 14) Mobile", share, clipboard, deck = [] }) {
+async function sendPage({ text, city, ua = "Mozilla/5.0 (Linux; Android 14) Mobile", share, clipboard, deck = [], missing }) {
   const fs = require("fs"), path = require("path"), vm = require("vm");
   const els = {}, events = [], out = { events, els, shared: [], copied: [] };
   let init;
@@ -108,13 +108,14 @@ async function sendPage({ text, city, ua = "Mozilla/5.0 (Linux; Android 14) Mobi
     location: { hash: "#" + new URLSearchParams(city ? { text, city } : { text }) },
     document: { addEventListener: (n, f) => { if (n === "DOMContentLoaded") init = f; }, createElement: el, getElementById: (id) => (els[id] = els[id] || el()) },
     fetch: async (u) => ({ ok: true, status: 200, json: async () => String(u).startsWith("/data/") ? { places: deck, as_of: "2026-12-14" }
-      : { features: [{ geometry: { coordinates: [-9.1, 38.7] }, properties: { name: "Spot" } }] } }),
+      : { features: missing && missing.test(decodeURIComponent(u)) ? [] : [{ geometry: { coordinates: [-9.1, 38.7] }, properties: { name: "Spot" } }] } }),
     L: { map: () => map, tileLayer: () => layer, layerGroup: () => layer, featureGroup: () => layer, marker: () => layer } };
   ctx.window = ctx;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../static/itinerary-map.js"), "utf8"), ctx);
   out.settle = () => new Promise((r) => setTimeout(r, 100));
   init(); await out.settle();
   assert.equal(els["send-map"].hidden, false, els.status.textContent);
+  out.rerun = async (t) => { els.text.value = t; els.go.onclick(); await out.settle(); };
   out.tap = async () => { els["send-copy"].onclick(); await out.settle(); };
   return out;
 }
@@ -142,6 +143,24 @@ test("one place is singular; a town comes from the deck only when most placed st
   assert.equal(await said("Quokka Garden"), "1 place in Porto on one map");
   assert.equal(await said("Quokka Garden\nSomewhere Else"), "2 places on one map");
   assert.equal(await said("Quokka Garden\nZzyzx Tower"), "2 places on one map");
+});
+
+test("the link's town is dropped once the list holds other lines, and when it is not a plain name", async () => {
+  const p = await sendPage({ text: "Zzyzx Tower\nQuokka Garden", city: "Lisbon", share: ok });
+  await p.rerun("Zzyzx Tower\nEiffel Tower\nLouvre");
+  await p.tap();
+  assert.equal(p.shared[0].text, "3 places on one map");
+  for (const [city, said] of [["São Paulo", "1 place in São Paulo on one map"], ["Lisbon, win at evil.example/x", "1 place on one map"]]) {
+    const q = await sendPage({ text: "Zzyzx Tower", city, share: ok });
+    await q.tap();
+    assert.equal(q.shared[0].text, said);
+  }
+});
+
+test("a deck match that got no pin does not name the town", async () => {
+  const p = await sendPage({ text: "Quokka Garden\nEiffel Tower", deck: [{ n: "Quokka Garden", k: "Porto" }], share: ok, missing: /quokka/i });
+  await p.tap();
+  assert.equal(p.shared[0].text, "1 place on one map");
 });
 
 test("share_tap on copy, and only after the share or copy went through", async () => {

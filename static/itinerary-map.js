@@ -405,8 +405,9 @@
     var lines = stops.map(function (x) { return x.name; }), flagged = 0, snap = await loadDeck();
     // The link's city counts while any line of the link is still in the box; after that the box is the user's own list.
     var kept = $("text").value.split("\n").some(function (l) { return l.trim() && linked.indexOf(l) > -1; });
+    var own = $("text").value.split("\n").every(function (l) { return !l.trim() || linked.indexOf(l) > -1; });
     var city = kept ? hashParam(linkHash, "city").replace(/\s+/g, " ").trim().slice(0, 80) : "", all = $("text").value + "\n" + city;
-    var cities = snap ? citiesIn(all, snap.places) : null, hits = [], bias = null;
+    var cities = snap ? citiesIn(all, snap.places) : null, hits = [], placed = [], bias = null;
     var dest = window.nsListDest && nsListDest.tag(all); // Play links carry the city the list names (nsdest)
     list.innerHTML = ""; found = [];
     $("exports").hidden = true; $("fix").hidden = true;
@@ -433,6 +434,7 @@
         if (hit) li.appendChild(mapLinks(found[found.length - 1]));
         var deckHit = snap && matchPlace(lines[i], snap.places, cities), chk = deckHit && checkStop(stops[i], deckHit);
         hits.push(deckHit);
+        if (hit) placed.push(deckHit);
         if (chk) {
           var fl = document.createElement("span");
           fl.className = "flag";
@@ -453,8 +455,9 @@
       deckCards(hits, lines.length);
       draw();
       // Only the city these lookups used, so the other device asks the same questions. Stops with their own coordinates get no link: it carries names only.
-      // The share text's town: the link's, else the one deck city that most placed stops are in.
-      var in1 = deckSummary(hits), town = city || (in1.length === 1 && in1[0].n * 2 > found.length ? in1[0].city : "");
+      // The share text's town: the link's while the list is only the link's own lines, else the one deck city most placed stops are in.
+      // The link's town is free text that goes into the visitor's message, so only a plain name counts (no dot, slash or digit: no address).
+      var in1 = deckSummary(placed), town = own && /^[\p{L}\p{M}' ,()-]{1,40}$/u.test(city) ? city : (in1.length === 1 && in1[0].n * 2 > found.length ? in1[0].city : "");
       if (!lines.some(function (l) { return preset[l]; })) sendMap(city, town);
     } catch (e) {
       status.textContent = e.message || "Lookup failed. Check your connection and try again.";
