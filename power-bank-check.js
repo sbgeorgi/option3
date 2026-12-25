@@ -40,7 +40,8 @@
         msg: MSG,
         errs: {},
         empty: "Enter a Wh rating, or mAh and volts, to check it.",
-        fmt: function (n) { return n; }
+        fmt: function (n) { return n; },
+        next: 'Packing next? <a href="/packing-list.html">Make the list for your city</a>.'
       }, window.POWERBANK_I18N || {});
       var wh = document.getElementById("wh"), mah = document.getElementById("mah"), volt = document.getElementById("volt"), out = document.getElementById("result");
 
@@ -55,7 +56,7 @@
           var r = verdict(w);
           shareLine("Power bank " + T.fmt(Math.round(w * 100) / 100) + " Wh: " + (T.labels[r.tier] || r.label));
           out.innerHTML = '<p class="verdict' + (r.tier === "ok" ? " ok" : r.tier === "no" ? " err" : "") + '"><strong>' + (T.labels[r.tier] || r.label) + '</strong></p>' +
-            "<p>" + T.fmt(Math.round(w * 100) / 100) + " Wh. " + T.msg[r.tier] + "</p>";
+            "<p>" + T.fmt(Math.round(w * 100) / 100) + " Wh. " + T.msg[r.tier] + "</p><p>" + T.next + "</p>";
           if (window.NSResultQR) NSResultQR(window.FormURL ? FormURL.url({ wh: wh, mah: mah, volt: volt }) : location.href);
         } catch (e) {
           out.innerHTML = "";
