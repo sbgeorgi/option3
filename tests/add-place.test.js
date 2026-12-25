@@ -70,7 +70,7 @@ test('no place: no copy button, and the QR stays the /get one', () => {
 for (const page of ['for-cafes.html', 'for-coworking.html', 'for-hostels.html', 'for-tourism-offices.html', 'es/add-place.html', 'pt/add-place.html']) {
   test(page + ': the request form takes optional hours and a photo with permission', () => {
     const src = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
-    const [form] = src.match(/<form[^>]*name="add-place"[\s\S]*?<\/form>/);
+    const [form] = src.match(/<form[^>]*name="add-place-photo"[\s\S]*?<\/form>/);
     assert.match(form, /^<form[^>]*enctype="multipart\/form-data"/);
     const field = (n) => (form.match(new RegExp('<input[^>]*name="' + n + '"[^>]*>')) || [''])[0];
     assert.match(field('hours'), /maxlength="160"/);
@@ -94,3 +94,19 @@ for (const page of ['for-cafes.html', 'for-coworking.html', 'for-hostels.html', 
     }
   });
 }
+// Netlify records only the fields in the one definition it keeps per form name, so same name must mean same fields.
+test('every form with the same request name has the same fields', () => {
+  const root = path.join(__dirname, '..'), seen = {};
+  for (const dir of ['', 'es', 'pt', 'alternatives']) {
+    for (const f of fs.readdirSync(path.join(root, dir)).filter(f => f.endsWith('.html'))) {
+      const src = fs.readFileSync(path.join(root, dir, f), 'utf8');
+      for (const [form, name] of src.matchAll(/<form[^>]*\sname="(add-place[^"]*)"[\s\S]*?<\/form>/g)) {
+        assert.ok(form.includes('name="form-name" value="' + name + '"'), f);
+        const fields = [...new Set([...form.matchAll(/<(?:input|select|textarea)[^>]*\sname="([^"]+)"/g)].map(m => m[1]))].sort().join(' ');
+        (seen[name] ||= {})[fields] ||= dir + '/' + f;
+      }
+    }
+  }
+  assert.deepEqual(Object.keys(seen).sort(), ['add-place', 'add-place-photo']);
+  for (const name in seen) assert.equal(Object.keys(seen[name]).length, 1, name + ': ' + JSON.stringify(seen[name]));
+});

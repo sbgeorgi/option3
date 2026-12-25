@@ -35,7 +35,7 @@ for (const [page, form] of [
 ]) {
   test(page + ": links the request form on " + form, () => {
     assert.ok(rd(page).includes('href="/' + form + '#request"'));
-    assert.match(rd(form), /<h2 id="request">[\s\S]{0,400}<form[^>]*name="add-place"/);
+    assert.match(rd(form), /<h2 id="request">[\s\S]{0,400}<form[^>]*name="add-place-photo"/);
   });
 }
 

@@ -138,6 +138,8 @@ exports.handler = async (event) => {
   const ok = { statusCode: 200, body: "" };
   try {
     const p = JSON.parse(event.body || "{}").payload || {};
+    // Netlify keeps one field list per form name; the forms with a photo field have their own name and are the same request.
+    if (p.form_name === "add-place-photo") p.form_name = "add-place";
     const d = p.data || {};
     if (str(d["bot-field"])) return ok;
     if (SAVED_FORMS.includes(p.form_name)) await save(p.form_name, d);

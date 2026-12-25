@@ -259,3 +259,13 @@ test("an uploaded photo goes into message only as an https URL, and only with th
   assert.equal(long.message.length, 2000);
   assert.ok(long.message.endsWith(url));
 });
+
+test("the photo form is saved and answered as add-place", async () => {
+  const photo = { photo: "https://files.example.org/a.jpg", photo_ok: "yes", locale: "" };
+  const [a, b] = [await run(ev("add-place", { ...VENUE, ...photo })), await run(ev("add-place-photo", { ...VENUE, ...photo }))];
+  assert.equal(b.saves.length, 1);
+  assert.equal(b.saves[0].body.p_form_name, "add-place");
+  assert.deepEqual(b.saves[0].body, a.saves[0].body);
+  assert.equal(b.calls.length, 1);
+  assert.deepEqual(b.calls[0].body, a.calls[0].body);
+});
