@@ -243,7 +243,6 @@ Get the app on Google Play: https://play.google.com/store/apps/details?id=com.gc
 - [Calculadora de IOF para viagem (pt-BR)](https://nomadswipe.com/pt/calculadora-iof-viagem.html): IOF de 3,5% sobre cartão de crédito ou débito, saque, cartão pré-pago e dinheiro em espécie no exterior, com o inciso do art. 15-B do Decreto 6.306/2007, lido em 15 dez 2026.
 - [Validade do passaporte: regra dos 6 meses e do Schengen (pt-BR)](https://nomadswipe.com/pt/validade-do-passaporte.html): confere se a validade do passaporte atende às regras comuns para as datas da viagem: válido na chegada, 3 meses depois da saída no Schengen ou 6 meses depois da chegada. Ferramenta de planejamento, não aconselhamento jurídico.
 - [Puentes y fines de semana largos 2027: México, Colombia, Chile, Perú y Argentina (es-419)](https://nomadswipe.com/es/data/puentes-2027.html): feriados nacionales de 2027 de lunes a viernes, con el día a pedir en los puentes (CC BY 4.0, fuente Nager.Date)
-- [Tripstone, Mappr, Atlist and Stippl Tested: Free, Map, Export (Dec 2026)](https://nomadswipe.com/alternatives/tripstone-mappr-atlist-stippl-tested.html): Four trip-planning sites AI answers cite, opened signed out on 14 Dec 2026: price, map, export and store listing, plus Travel Swipe.
 
 ## City place lists
 - [Rome](https://nomadswipe.com/cities/rome.md): 106 places in the deck, top 10 as Markdown
