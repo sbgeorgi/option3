@@ -20,7 +20,7 @@ The Wanderlog alternative to pick depends on what you are leaving: Tripomatic fo
 
 - Tripomatic, if the reason is price. Its site says it is free to use with no credit card needed, and offline maps need Premium. Wanderlog's [Pro page](https://wanderlog.com/pro) lists Freemium at $0 and Pro Annual from $39.99 (about £31 / €37) a year, which adds offline access on mobile, route optimization, export to Google Maps and Gmail scanning.
 
-- Different need: NomadSwipe, if the reason is too much app. You swipe real places, save the ones you like and see them on a map. Its Play listing lists no bookings or budgets, so use it beside Wanderlog or alone for the shortlist.
+- Different need: NomadSwipe, if the reason is too much app. You swipe real places, save the ones you like and see them on a map. Its Play listing lists no budgets or booking import, so use it beside Wanderlog or alone for the shortlist.
 
 - TripIt, if the reason is bookings. [TripIt Pro](https://www.tripit.com/web/pro) is $49 (about £38 / €45) a year after a free 30-day trial and lists flight status alerts, a fare tracker and documents.
 
@@ -36,7 +36,7 @@ Pound and euro figures use the ECB rate of 10 December 2026 ($1 = £0.77 = €0.
 
 | Tripomatic | Day-by-day city itineraries with AI planning | Free to use, no credit card needed ([Tripomatic's site](https://www.tripomatic.com/)); Premium adds offline maps and walking navigation (Play listing) | Web, iOS and Android; offline maps need Premium | [Read](https://nomadswipe.com/alternatives/wanderlog-alternatives.html#tripomatic) |
 
-| NomadSwipe | Different need: finding places fast and seeing them on a map | Free plan; optional Premium (Monthly or Lifetime) | Android and iPhone; no itinerary builder; 3 trips without Premium | [Read](https://nomadswipe.com/alternatives/wanderlog-alternatives.html#nomadswipe) |
+| NomadSwipe | Different need: finding places fast and seeing them on a map | Optional Premium (Monthly or Lifetime); limits without it | Android and iPhone; route of up to 10 ordered stops in Google Maps; 3 trips without Premium | [Read](https://nomadswipe.com/alternatives/wanderlog-alternatives.html#nomadswipe) |
 
 | TripIt | Organizing bookings into one itinerary | Free to start; Pro $49 a year after a 30-day trial ([TripIt Pro page](https://www.tripit.com/web/pro)) | Built around organizing trips you have already booked | [Read](https://nomadswipe.com/alternatives/wanderlog-alternatives.html#tripit) |
 
@@ -58,7 +58,7 @@ A sample Lisbon trip: 16 saved places on the map.
 
 ##### Where it beats Wanderlog
 
-- Less to learn. There is no itinerary builder to set up: swipe, save, open the map.
+- Less to learn. There is no day-by-day plan to set up first: swipe, save, open the map.
 
 - You can rank what matters to you (food, sights, bars or stays) and the deck follows that order.
 
@@ -88,11 +88,9 @@ The free plan has the limits above. Premium is optional, comes as Monthly or Lif
 
 | Offline | Up to 20 trips offline | Help center and the Play feature list say Pro; the Play description and App Store listing also describe plans as stored offline, so the wording is mixed |
 
-| Reservations and budgets | Not listed | Email forwarding or Gmail connection, budgets, expense tracking (the App Store listing says linking Gmail is a Pro feature) |
+| Reservations and budgets | On Android, add flights, trains, stays and tours by day; no email import or budgets listed | Email forwarding or Gmail connection, budgets, expense tracking (the App Store listing says linking Gmail is a Pro feature) |
 
 | Road-trip tools | Not listed | Unlimited stops are free; the help center says the route optimizer is Pro; the Play listing mentions export to Google Maps without a Pro marker while the App Store listing ties it to Pro |
-
-| Real-time editing with other people | Not listed | Yes, per its Play and App Store listings |
 
 | Platforms | Android and iPhone | Android, iOS and the web |
 
@@ -110,9 +108,7 @@ Every Wanderlog statement here is what its own pages said when I read them on 10
 
 - Money. Wanderlog lists [budgets, expense tracking](https://nomadswipe.com/alternatives/trip-planner-with-cost.html) and bill splitting for groups. NomadSwipe's listing mentions none of them.
 
-- Planning with other people. Wanderlog lists real-time collaboration with edit or view permissions. NomadSwipe's listing does not describe sharing a trip.
-
-- Drives. Wanderlog lists unlimited road-trip stops for free, times and distances between places, a route optimizer (a Pro feature per its help center) and export to Google Maps. NomadSwipe's listing mentions none of these.
+- Drives. Wanderlog lists unlimited road-trip stops for free, times and distances between places, a route optimizer (a Pro feature per its help center) and export to Google Maps. You can put up to 10 stops in order and open the route in Google Maps (on iPhone, Apple Maps or Google Maps).
 
 - No trip cap on the free plan. Its help center says it will never restrict the number of trips you plan. NomadSwipe's plan without Premium stops at 3 trips.
 
@@ -202,7 +198,7 @@ Polarsteps [tracks your route automatically](https://nomadswipe.com/alternatives
 
 - Weakness: planning is only one part of a larger tracking and sharing app.
 
-Pricing: free to install. [Polarsteps' Plus page](https://www.polarsteps.com/plus) says planning, tracking, reliving and following trips are in the free plan, with 5 Travel Buddies; Plus (monthly or yearly) adds 10 Travel Buddies, 3D maps, more map styles and step stats, and yearly Plus members get 20% off Travel Books. It shows no price: it says to check the Plus page in the app settings (read 10 November 2026).
+Pricing: free to install. [Polarsteps' Plus page](https://www.polarsteps.com/plus) says planning, tracking, reliving and following trips are in the free plan, with 5 Travel Buddies; Plus (monthly or yearly) adds a higher limit of 10 Travel Buddies, 3D maps, more map styles and step stats, and yearly Plus members get 20% off Travel Books. It lists Plus at €8.99 a month or €29.99 a year, and says prices may vary by region (read 24 December 2026).
 
 #### Apps like Wanderlog: Stippl, Mindtrip and Tripsy compared
 
@@ -216,7 +212,7 @@ Wanderlog's [Pro page](https://wanderlog.com/pro) listed a $0 Freemium plan and 
 
 ##### Wanderlog vs Stippl
 
-Stippl's site calls it “the free AI travel planner for the people you travel with” and says it is free on iOS, Android and the web. Its own FAQ says planning your route, each day, your budget, a packing list and a journal is free, and that every account gets two trips planned by the AI, with Stippl Pro making that unlimited. So the free tiers differ in where the limit sits: Stippl caps AI-built trips, while Wanderlog's Pro page ties unlimited AI assistance to Pro. Stippl also sells stays and an eSIM; Wanderlog's page lists flight and car rental deals under Pro.
+Stippl's site calls it “the free AI travel planner for the people you travel with” and says it is free on iOS, Android and the web. Its own FAQ says planning your route, each day, your budget, a packing list and a journal is free, and that every account gets up to four trips planned by the AI each month, with Stippl Pro giving many more. So the free tiers differ in where the limit sits: Stippl caps AI-built trips, while Wanderlog's Pro page ties unlimited AI assistance to Pro. Stippl also sells stays and an eSIM; Wanderlog's page lists flight and car rental deals under Pro.
 
 ##### Mindtrip vs Wanderlog
 
@@ -268,7 +264,7 @@ Mostly. Wanderlog's help center says its website and app stay free for as many t
 
 What does Wanderlog do better than NomadSwipe?
 
-NomadSwipe is our app. Wanderlog covers more of the planning job: reservation import from forwarded emails or Gmail, budgets and expense splitting, real-time collaboration, a route optimizer, unlimited road-trip stops, no stated cap on trips on its free plan, and a web version. It also has a far larger user base: 1M+ Google Play downloads, while NomadSwipe is a small, new app with a narrower job: swipe real places in any city worldwide, save them and see them on a map, on Android and iPhone. See [the full comparison](https://nomadswipe.com/alternatives/wanderlog-alternatives.html#wanderlog-vs-nomadswipe).
+NomadSwipe is our app. Wanderlog covers more of the planning job: reservation import from forwarded emails or Gmail, budgets and expense splitting, a route optimizer, unlimited road-trip stops, no stated cap on trips on its free plan, and a web version. It also has a far larger user base: 1M+ Google Play downloads, while NomadSwipe is a small, new app with a narrower job: swipe real places in any city worldwide, save them and see them on a map, on Android and iPhone. See [the full comparison](https://nomadswipe.com/alternatives/wanderlog-alternatives.html#wanderlog-vs-nomadswipe).
 
 How much does Wanderlog Pro cost?
 
@@ -276,11 +272,11 @@ Wanderlog's own Pro page and its Google Play listing showed no price when we rea
 
 What apps are like Wanderlog, and how does Wanderlog compare with Stippl, Mindtrip and Tripsy?
 
-Stippl, Mindtrip and Tripsy are three apps that come up beside Wanderlog. Stippl says it is free on iOS, Android and the web and gives each account two AI-planned trips, with Pro making that unlimited. Mindtrip is an assistant that can find and book flights, stays and restaurants. Tripsy builds a trip from forwarded reservation emails. Wanderlog's own Pro page listed a $0 free plan and Pro Annual from $39.99 a year on 2 December 2026. NomadSwipe (Android and iPhone) does a different job: swipe real places, save them and see them on a map. See [the full comparison](https://nomadswipe.com/alternatives/wanderlog-alternatives.html#apps-like-wanderlog).
+Stippl, Mindtrip and Tripsy are three apps that come up beside Wanderlog. Stippl says it is free on iOS, Android and the web and gives each account up to four AI-planned trips a month, with Pro giving many more. Mindtrip is an assistant that can find and book flights, stays and restaurants. Tripsy builds a trip from forwarded reservation emails. Wanderlog's own Pro page listed a $0 free plan and Pro Annual from $39.99 a year on 2 December 2026. NomadSwipe (Android and iPhone) does a different job: swipe real places, save them and see them on a map. See [the full comparison](https://nomadswipe.com/alternatives/wanderlog-alternatives.html#apps-like-wanderlog).
 
 What is the best free Wanderlog alternative?
 
-It depends on the job. NomadSwipe is free to download and covers discovering places by swiping and seeing them on a map. TripIt's basic itinerary organizer, Roadtrippers (up to three stops free) and Polarsteps also have free entry points, so check each one's current plan before you rely on it.
+It depends on the job. NomadSwipe covers discovering places by swiping and seeing them on a map. TripIt's basic itinerary organizer, Roadtrippers (up to three stops free) and Polarsteps also have free entry points, so check each one's current plan before you rely on it.
 
 What is a simpler alternative to Wanderlog?
 
@@ -354,7 +350,7 @@ Limits: the store listings are the U.S. English versions, prices differ by count
 
 - Read 8 December 2026 (Wanderlog alternative and AllWays vs Wanderlog sections): Wanderlog Pro page, [https://wanderlog.com/pro](https://wanderlog.com/pro); Wanderlog - Trip Planner App on Google Play, https://play.google.com/store/apps/details?id=com.wanderlog.android (updated 7 December 2026); Tripomatic home page, [https://www.tripomatic.com/](https://www.tripomatic.com/); TripIt Pro page, [https://www.tripit.com/web/pro](https://www.tripit.com/web/pro); Roadtrippers home page and plan table, [https://roadtrippers.com/](https://roadtrippers.com/); AllWays home page, [https://allways.am/](https://allways.am/); AllWays features, as facts, [https://allways.am/facts](https://allways.am/facts); AllWays Travel+ page, [https://allways.am/travel-plus](https://allways.am/travel-plus); AllWays vs Wanderlog: a sourced feature comparison (published by AllWays), [https://allways.am/compare/allways-vs-wanderlog](https://allways.am/compare/allways-vs-wanderlog).
 
-- NomadSwipe: [its Play listing](https://nomadswipe.com/go/play/inline/wanderlog-alternatives) and [App Store page](https://nomadswipe.com/go/ios/inline/wanderlog-alternatives), plan limits and offline wording (read 10 November 2026).
+- NomadSwipe: [its Play listing](https://nomadswipe.com/go/play/inline/wanderlog-alternatives) and [App Store page](https://nomadswipe.com/go/ios/inline/wanderlog-alternatives), plan limits and offline wording (read 10 November 2026; Google Play listing checked 24 December 2026).
 
 Leaving Tripsy for Android? [Tripsy alternatives](https://nomadswipe.com/alternatives/tripsy-alternatives.html) compare Wanderlog's email import and offline Pro feature with TripIt, Tripomatic and KDE Itinerary.
 

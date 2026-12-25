@@ -58,7 +58,7 @@ If the part of Tripadvisor you use is browsing things to do, [this comparison of
 
 ##### Best for: an itinerary and a map in one view
 
-Wanderlog's homepage headline is "One app for all your travel planning needs", and it says it puts your itinerary and your map in one view, so you stop switching between apps and tabs. It also says over 1 million people have tried it. That is the closest match to Tripadvisor's Trips and saves, with the map at the center instead of the reviews. Its pages list no price, so check its current plans. Our own pages cover it in [Wanderlog alternatives](https://nomadswipe.com/alternatives/wanderlog-alternatives.html) and [how to use Wanderlog](https://nomadswipe.com/alternatives/how-to-use-wanderlog.html).
+Wanderlog's homepage headline is "One app for all your travel planning needs", and it says it puts your itinerary and your map in one view, so you stop switching between apps and tabs. It also says over 1 million people have tried it. That is the closest match to Tripadvisor's Trips and saves, with the map at the center instead of the reviews. Its pages list no price, so check its current plans. Our own pages cover it in [Wanderlog alternatives](https://nomadswipe.com/alternatives/wanderlog-alternatives.html) and [how to use Wanderlog](https://nomadswipe.com/alternatives/how-to-use-wanderlog.html). If saving is the part of Tripadvisor you use most, an [app to keep track of places you want to visit](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html) may be enough.
 
 #### TripIt
 

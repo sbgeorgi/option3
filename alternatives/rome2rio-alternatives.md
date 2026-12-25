@@ -182,7 +182,7 @@ On 11 November 2026 I read Rome2Rio's home page (through a page-summary tool, be
 
 - Google Maps: Play listing (updated 10 November 2026)
 
-- NomadSwipe: [its Play listing](https://nomadswipe.com/go/play/inline/rome2rio-alternatives) and [App Store page](https://nomadswipe.com/go/ios/inline/rome2rio-alternatives), plan limits and offline wording (read 11 November 2026).
+- NomadSwipe: [its Play listing](https://nomadswipe.com/go/play/inline/rome2rio-alternatives) and [App Store page](https://nomadswipe.com/go/ios/inline/rome2rio-alternatives), plan limits and offline wording (read 11 November 2026; Google Play listing read 24 December 2026).
 
 See also: [Travel apps for Spain, Renfe trains included](https://nomadswipe.com/alternatives/best-travel-app-for-spain.html) · Map trip planner with multiple stops · [Swipe to save places in a city](https://nomadswipe.com/alternatives/swipe-travel-apps.html) · How to use Citymapper · [Google Maps list limits](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html) · [Apps like Omio](https://nomadswipe.com/alternatives/omio-alternatives.html) · [Apps like Skyscanner](https://nomadswipe.com/alternatives/skyscanner-alternatives.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/)
 

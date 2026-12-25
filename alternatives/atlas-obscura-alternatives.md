@@ -80,7 +80,7 @@ The [Geocaching homepage](https://www.geocaching.com/) calls it "the world's lar
 
 ##### Google Maps lists: the zero-setup way to keep a pile of places
 
-Google's [help page](https://support.google.com/maps/answer/7280933) says "In Google Maps, you can create a list of places, like your favorite places or places you want to visit." Its sharing options are Private ("Only you can find your lists") or Shared ("Anyone with your link can find your lists"). A separate Google page says "[Saved Lists are limited to 3,000 entries](https://support.google.com/maps/answer/3184808)"; more on that limit is in [this comparison](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html). Google Maps does not carry Atlas Obscura's stories, so you paste in places you found elsewhere.
+Google's [help page](https://support.google.com/maps/answer/7280933) says "In Google Maps, you can create a list of places, like your favorite places or places you want to visit." Its sharing options are Private ("Only you can find your lists") or Shared ("Anyone with your link can find your lists"). A separate Google page says "[Saved Lists are limited to 3,000 entries](https://support.google.com/maps/answer/3184808)"; more on that limit is in [this comparison](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html). Google Maps does not carry Atlas Obscura's stories, so you paste in places you found elsewhere. To compare other options, see which [app to save places you want to visit](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html) fits the way you keep lists.
 
 - Strength: already on your phone, and a shared list is one link.
 

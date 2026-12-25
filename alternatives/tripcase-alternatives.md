@@ -126,7 +126,7 @@ The Stippl listing opens with "the free AI travel planner and trip organizer" an
 
 ##### Tripsy: written for ex-TripCase users, native apps on Apple only
 
-Tripsy's [home page](https://tripsy.app/) positions the app as a modern alternative to TripCase and TripIt, for iPhone, iPad, Mac and Apple Watch. Its [Android page](https://tripsy.app/android) says there is no native Android app yet and offers a browser view at my.tripsy.app plus a waitlist. The [pricing page](https://tripsy.app/pro) showed an Individual tab with Pro yearly at $19 (listed at $39) and lifetime at $149 (listed at $199), and its home page carried a Black Friday banner. Its Free and Pro columns are drawn as a checklist, so see [Tripsy alternatives](https://nomadswipe.com/alternatives/tripsy-alternatives.html) for what each plan includes.
+Tripsy's [home page](https://tripsy.app/) positions the app as a modern alternative to TripCase and TripIt, for iPhone, iPad, Mac and Apple Watch. Its [Android page](https://tripsy.app/android) says there is no native Android app yet and offers a browser view at my.tripsy.app plus a waitlist. The [pricing page](https://tripsy.app/pro) showed an Individual tab with Pro yearly at $39 and lifetime at $199 when checked on 24 December 2026. Its Free and Pro columns are drawn as a checklist, so see [Tripsy alternatives](https://nomadswipe.com/alternatives/tripsy-alternatives.html) for what each plan includes.
 
 #### Which TripCase alternative for what
 
@@ -194,7 +194,7 @@ Choose the places first. NomadSwipe is on Google Play for Android and on the App
 
 #### Method, sample and limits
 
-On 13 November 2026 I read the TripIt pages for former TripCase users and for pricing, the Google Play listings of TripIt, Wanderlog and Stippl as raw HTML with curl, the KAYAK Trips page, four Tripsy pages (home, Android, pricing and TripCase import), the AlternativeTo entry for TripCase, and two forum threads. Sabre's own TripCase notice is not readable (its page rendered a 404 and the archive copy was blocked), so shutdown dates rest on TripIt's page, an AlternativeTo quote and a user's forum post, and the date the website closed is left out. Prices differ by country and change; Tripsy's showed a sale. NomadSwipe facts come from its Google Play listing.
+On 13 November 2026 I read the TripIt pages for former TripCase users and for pricing, the Google Play listings of TripIt, Wanderlog and Stippl as raw HTML with curl, the KAYAK Trips page, four Tripsy pages (home, Android, pricing and TripCase import), the AlternativeTo entry for TripCase, and two forum threads. Sabre's own TripCase notice is not readable (its page rendered a 404 and the archive copy was blocked), so shutdown dates rest on TripIt's page, an AlternativeTo quote and a user's forum post, and the date the website closed is left out. Prices differ by country and change; Tripsy's showed a sale. NomadSwipe facts come from its Google Play listing, read 24 December 2026.
 
 ##### Sources
 

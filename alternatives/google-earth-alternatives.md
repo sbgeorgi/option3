@@ -64,7 +64,7 @@ A place card with Skip and Save.
 
 ##### Google Maps
 
-Google Maps' help page on layers (https://support.google.com/maps/answer/3092439) lists a Satellite layer of aerial pictures and a Terrain layer for the landscape, with separate instructions for a computer, an Android phone or tablet, and an iPhone or iPad. It is the quickest swap if what you want from Earth is a satellite view of an address. Its About page (https://www.google.com/maps/about/) adds Lists, where you organise go-to locations with emojis and notes. The layers page does not describe a flyable 3D globe.
+Google Maps' help page on layers (https://support.google.com/maps/answer/3092439) lists a Satellite layer of aerial pictures and a Terrain layer for the landscape, with separate instructions for a computer, an Android phone or tablet, and an iPhone or iPad. It is the quickest swap if what you want from Earth is a satellite view of an address. Its About page (https://www.google.com/maps/about/) adds Lists, where you organise go-to locations with emojis and notes. If those lists are what you are after, compare each [app for saving places you want to visit](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html) before you pick one. The layers page does not describe a flyable 3D globe.
 
 ##### NASA Worldview
 

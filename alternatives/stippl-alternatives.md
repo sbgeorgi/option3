@@ -124,7 +124,7 @@ Up to 20 saved trips are available offline after you open them online. Offline c
 
 How much does NomadSwipe Premium cost?
 
-Premium (Monthly or Lifetime) is bought in the app, and the price is shown in Google Play before you pay. This article does not list NomadSwipe prices.
+Premium (Monthly or Lifetime) is bought in the app, and the price is shown in Google Play or the App Store before you pay. This article does not list NomadSwipe prices.
 
 Want to shortlist real places in a city? Swipe through them on Android and iPhone.
 

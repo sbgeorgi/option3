@@ -86,7 +86,7 @@ Free to download. Premium is optional, comes as Monthly or Lifetime, and removes
 
 | Offline | Up to 20 trips offline | Itinerary available offline |
 
-| Platforms | Android | iOS (including Apple Watch), Android and the website, per tripit.com |
+| Platforms | Android (Google Play) and iPhone (App Store) | iOS (including Apple Watch), Android and the website, per tripit.com |
 
 | Migration | No import; re-save places by swiping | Not applicable |
 

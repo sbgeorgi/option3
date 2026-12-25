@@ -102,7 +102,7 @@ The [GPSmyCity homepage](https://www.gpsmycity.com/) describes "GPS-powered self
 
 ##### Google Maps lists: the zero-setup notebook
 
-Google's [help page](https://support.google.com/maps/answer/7280933) says "you can create a list of places, like your favorite places or places you want to visit", private or shared by link. Another Google page says "[Saved Lists are limited to 3,000 entries](https://support.google.com/maps/answer/3184808)". More in [Google Maps lists compared](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html).
+Google's [help page](https://support.google.com/maps/answer/7280933) says "you can create a list of places, like your favorite places or places you want to visit", private or shared by link. Another Google page says "[Saved Lists are limited to 3,000 entries](https://support.google.com/maps/answer/3184808)". More in [Google Maps lists compared](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html). If you are choosing an [app to save places you want to visit](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html), that page also covers ticking off the ones you have seen.
 
 - Fits: collecting every place a book recommends, in an app already on your phone.
 

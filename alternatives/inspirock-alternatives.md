@@ -108,7 +108,7 @@ This is the order I would work through it, based only on the pages above.
 
 - Check the store price on the day, because three of the four Play listings show in-app purchases and Layla charges for booked travel, and test with one real trip before you rely on it.
 
-For wider lists, see [trip planner apps compared](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html), [Google Trips alternatives](https://nomadswipe.com/alternatives/google-trips-alternatives.html) and planning a trip on a map.
+For wider lists, see [trip planner apps compared](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html), [Google Trips alternatives](https://nomadswipe.com/alternatives/google-trips-alternatives.html) and [planning a trip on a map](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html).
 
 #### The short version
 

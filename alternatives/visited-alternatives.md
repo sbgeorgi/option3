@@ -34,7 +34,7 @@ The Google Play listing is titled "Visited: Travel Map with Lists", shows "Conta
 
 NomadSwipe (Android and iPhone) is our app. It is not a country tracker. There is no been-to map, no country or city counter, no stats and no lists to tick off, and it does not log your route. It is a place-discovery and trip-building app, not a review site or a booking platform.
 
-What it does: pick a city and it deals real restaurants, sights, bars and stays one card at a time. Swipe right or tap Save to keep one, swipe left or tap Skip to pass. Cards show the category, the rating, how far away the place is and, where hours are known, whether it is open. Saved places are pinned on a trip map, with a list view sorted by rating, distance or A to Z, and a custom pin for anything the cards miss, such as your hotel. The listing's sample trip is a long weekend in New York with 16 places, all picked by swiping. Visited has shared maps and friend comparison; the NomadSwipe listing describes neither, so I make no claim about them.
+What it does: pick a city and it deals real restaurants, sights, bars and stays one card at a time. Swipe right or tap Save to keep one, swipe left or tap Skip to pass. Cards show the category, the rating, how far away the place is and, where hours are known, whether it is open. Saved places are pinned on a trip map, with a list view sorted by rating, distance or A to Z, and a custom pin for anything the cards miss, such as your hotel. The listing's sample trip is a long weekend in New York with 16 places, all picked by swiping. Visited has shared maps and friend comparison; I do not compare NomadSwipe on either.
 
 The honest split: Visited, Pin Traveler, been or Countries Been keep the record of where you have been. NomadSwipe is for the next city on that map. They do not talk to each other, and I make no claim that a list moves from one to the other. For a wider comparison of trackers, see [apps to track places you have visited](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html). It is on Android and iPhone. Related reading: [swipe travel apps compared](https://nomadswipe.com/alternatives/swipe-travel-apps.html), [saving places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html) and keeping a travel bucket list of real places.
 
@@ -162,7 +162,7 @@ No. NomadSwipe (Android and iPhone) is our app. It has no been-to map, no countr
 
 Does NomadSwipe have shared maps or friend comparison like Visited?
 
-Its Google Play listing describes neither, so I make no claim about them. NomadSwipe (Android and iPhone) is our app, and what the listing describes is swiping real places, saving them to a shortlist per trip and seeing every pick on a travel map.
+I do not compare NomadSwipe on either. NomadSwipe (Android and iPhone) is our app, and what the listing describes is swiping real places, saving them to a shortlist per trip and seeing every pick on a travel map.
 
 Is NomadSwipe on iPhone?
 

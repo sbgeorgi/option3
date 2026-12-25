@@ -126,7 +126,7 @@ Both describe themselves as privacy-first, ad-free [offline map apps](https://no
 
 Is NomadSwipe an alternative to Maps.ME?
 
-No, not for maps. NomadSwipe is our app, and it does not download map regions or navigate itself; its route builder hands directions to Google Maps. It is an app on Android and iPhone for choosing real places in a city by swiping, saving them and seeing them on a map, so it sits before an offline map in a trip.
+No, not for maps. NomadSwipe is our app, and it does not download map regions or navigate itself; its route builder hands directions to Google Maps (on iPhone, Apple Maps or Google Maps). It is an app on Android and iPhone for choosing real places in a city by swiping, saving them and seeing them on a map, so it sits before an offline map in a trip.
 
 Does NomadSwipe work offline?
 

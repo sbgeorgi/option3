@@ -36,7 +36,7 @@ So stay with My Maps if you are at a computer and want to draw every pin and rou
 
 | [NomadSwipe](https://nomadswipe.com/alternatives/google-my-maps-alternatives.html#nomadswipe) | Finding real places in a city by swiping | Saved places on a trip map, plus a list | Android and iPhone | Does not import a map and does not schedule days for you |
 
-| [Wanderlog](https://nomadswipe.com/alternatives/google-my-maps-alternatives.html#wanderlog) | An itinerary and a map in one view | Map view, route optimization, collaboration "in real time" | App and website | Pricing page returned a 404, so its price is not confirmed here |
+| [Wanderlog](https://nomadswipe.com/alternatives/google-my-maps-alternatives.html#wanderlog) | An itinerary and a map in one view | Map view, route optimization, collaboration "in real time" | App and website | Free; Pro from $39.99 a year (Pro page, read 23 December 2026) |
 
 | [Mapstr](https://nomadswipe.com/alternatives/google-my-maps-alternatives.html#mapstr) | Saving addresses from many sources on one map | Imports from Google Maps and Foursquare; collaborative map; tags and comments | App and web version | Homepage is in French; it holds addresses you already found |
 
@@ -128,11 +128,11 @@ Here is my own arithmetic from Google's numbers, not a Google statement: with a 
 
 Best for: an itinerary and a map in one view.
 
-The [Wanderlog homepage](https://wanderlog.com/) says "Your itinerary and your map in one view". Its feature list includes a map view, route optimization ("auto-arrange the best route"), offline access (it says you can download your trip plan and use it without an internet connection; [which trip planner offers offline maps](https://nomadswipe.com/alternatives/offline-trip-planner-android.html) compares this across apps), an AI assistant, budgeting, packing checklists and collaboration with friends in real time. It also lists automatic Gmail scanning for reservations. [Wanderlog's pricing page](https://nomadswipe.com/alternatives/is-wanderlog-worth-it.html) returned a 404 when read, so the plan contents are not listed here. For more, see [Wanderlog alternatives](https://nomadswipe.com/alternatives/wanderlog-alternatives.html) or [how to use Wanderlog](https://nomadswipe.com/alternatives/how-to-use-wanderlog.html). Or compare [sites like Wanderlog](https://nomadswipe.com/alternatives/websites-like-wanderlog.html).
+The [Wanderlog homepage](https://wanderlog.com/) says "Your itinerary and your map in one view". Its feature list includes a map view, route optimization ("auto-arrange the best route"), offline access (it says you can download your trip plan and use it without an internet connection; [which trip planner offers offline maps](https://nomadswipe.com/alternatives/offline-trip-planner-android.html) compares this across apps), an AI assistant, budgeting, packing checklists and collaboration with friends in real time. It also lists automatic Gmail scanning for reservations. [Wanderlog Pro](https://nomadswipe.com/alternatives/is-wanderlog-worth-it.html) starts at $39.99 a year on its [Pro page](https://wanderlog.com/pro), read 23 December 2026. For more, see [Wanderlog alternatives](https://nomadswipe.com/alternatives/wanderlog-alternatives.html) or [how to use Wanderlog](https://nomadswipe.com/alternatives/how-to-use-wanderlog.html). Or compare [sites like Wanderlog](https://nomadswipe.com/alternatives/websites-like-wanderlog.html).
 
 - Strength: it gives you the day structure and the map My Maps leaves to you.
 
-- Limit: more to set up than a map, and the pages read do not say what its paid plan adds.
+- Limit: more to set up than a map, and offline access, route optimization, Gmail scanning and export to Google Maps need the paid Pro plan.
 
 #### Mapstr
 
@@ -148,7 +148,7 @@ The [Mapstr homepage](https://mapstr.com/) was in French when I read it. It says
 
 Best for: an itinerary an AI drafts and you then edit.
 
-The [Stippl homepage](https://stippl.io/) describes route planning that maps every stop and calculates distances and travel times, a day-by-day plan with times, places and notes in one timeline, and an AI that turns a single prompt into a full itinerary. It also lists a [budget tracker with cost splitting](https://nomadswipe.com/alternatives/travelspend-alternatives.html), a packing list and hotel search, and says you can plan with friends and take it all offline. See [Stippl alternatives](https://nomadswipe.com/alternatives/stippl-alternatives.html) for more. To judge the paid plan, see [is Stippl worth it, Pro plan verdict](https://nomadswipe.com/alternatives/is-stippl-worth-it.html).
+The [Stippl homepage](https://stippl.io/) describes route planning that maps every stop and calculates distances and travel times, a day-by-day plan with times, places and notes in one timeline, and an AI that turns a single prompt into a full itinerary. It also lists a [budget tracker with cost splitting](https://nomadswipe.com/alternatives/travelspend-alternatives.html), a packing list and hotel search, and says you can plan with friends and view what you have planned offline, though changes need a connection. See [Stippl alternatives](https://nomadswipe.com/alternatives/stippl-alternatives.html) for more. To judge the paid plan, see [is Stippl worth it, Pro plan verdict](https://nomadswipe.com/alternatives/is-stippl-worth-it.html).
 
 - Strength: the most complete planner here if you want the plan drafted for you.
 
@@ -188,7 +188,7 @@ The [Roadtrippers homepage](https://www.roadtrippers.com/) describes Autopilot, 
 
 - You are driving and want stops along the way: Roadtrippers.
 
-For a wider list, see [trip planner apps for Android](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html), the steps to plan a trip on a map, and [alternatives to Google Maps lists](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html), which covers the saved lists inside Google Maps instead of My Maps. For My Maps with no signal, see [does Google My Maps work offline](https://nomadswipe.com/alternatives/does-google-my-maps-work-offline.html).
+For a wider list, see [trip planner apps for Android](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html), the steps to plan a trip on a map, and [alternatives to Google Maps lists](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html), which covers the saved lists inside Google Maps instead of My Maps. For My Maps with no signal, see [does Google My Maps work offline](https://nomadswipe.com/alternatives/does-google-my-maps-work-offline.html). To switch to a downloaded map app instead, see our guide to [Pocket Earth alternatives](https://nomadswipe.com/alternatives/pocket-earth-alternatives.html), which covers Organic Maps and OsmAnd.
 
 #### Bottom line
 
