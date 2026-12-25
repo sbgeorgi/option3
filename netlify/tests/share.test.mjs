@@ -97,11 +97,11 @@ const rig = (at = "id") => {
     querySelector: (s) => ((s === "[data-no-result]" && out.msg) || (s === ".err" && out.err) ? {} : null) };
   finished({
     document: { getElementById: (id) => (at === "id" && id === "result" ? result : null), querySelector: (s) => (at === "data" && s === "[data-result]" ? result : null), addEventListener: (t, f) => { on[t] = f; } },
-    MutationObserver: class { constructor(f) { changed = () => { if (!stopped) f(); }; } observe() {} disconnect() { stopped = true; } },
+    MutationObserver: class { constructor(f) { changed = (records) => { if (!stopped) f(records); }; } observe() {} disconnect() { stopped = true; } },
     gtag: (...a) => events.push(a),
   });
   const fire = (type, target, more) => { on[type]?.({ type, target, ...more }); changed(); };
-  return { events, out, inside, el, fire, changed: () => changed() };
+  return { events, out, inside, el, fire, changed: (records) => changed(records) };
 };
 const counted = [["event", "tool_result", { page_type: "tool", transport_type: "beacon" }]];
 
@@ -135,6 +135,19 @@ test("tool_result: clicks on the consent box and the share button are not use", 
   r.fire("click", r.el("button", "#share"));
   r.fire("click", r.el("button", "[data-share]"));
   assert.equal(r.events.length, 0);
+});
+test("tool_result: focusing a field before a late default render is not use", () => {
+  const r = rig();
+  r.fire("click", r.el("input")); r.fire("click", r.el("select")); r.changed();
+  assert.equal(r.events.length, 0);
+});
+test("tool_result: 'Link copied' on a button in the output is not an answer", () => {
+  const r = rig(), button = r.el("button"), label = { parentNode: button };
+  r.out.msg = true; r.fire("change", r.el("input")); r.out.msg = false; // edited, not submitted
+  r.changed([{ target: button }, { target: label }]);
+  assert.equal(r.events.length, 0);
+  r.changed([{ target: label }, { target: r.el() }]);
+  assert.deepEqual(r.events, counted);
 });
 test("tool_result watches [data-result] where a page has no #result", () => {
   const r = rig("data");
