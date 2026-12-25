@@ -69,9 +69,9 @@
 // "How is my link doing?" (B14a92b): the 28 day opens of one pasted link, from ns_slug_taps. One number, nothing else.
 (function () {
   "use strict";
-  // Only the last part of a /go/app/<kind>/ link is sent; anything else is refused.
+  // Only the last part of a /go/app/<kind>/ or /go/play/<kind>/ link is sent; anything else is refused.
   function linkSlug(s) {
-    var m = /\/go\/app\/(?:host|guide|coliving|agent)\/([a-z0-9-]{1,80})(?![a-z0-9-])/.exec(String(s || "").trim().toLowerCase());
+    var m = /\/go\/(?:app|play)\/(?:host|guide|coliving|agent|venue)\/([a-z0-9-]{1,80})(?![a-z0-9-])/.exec(String(s || "").trim().toLowerCase());
     return m ? m[1] : "";
   }
   if (typeof module !== "undefined") { module.exports.linkSlug = linkSlug; return; }
@@ -81,7 +81,7 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var slug = linkSlug(document.getElementById("tc-link").value);
-    if (!slug) { out.textContent = "Paste the whole link. It has /go/app/ in it."; return; }
+    if (!slug) { out.textContent = "Paste the whole link. It has /go/app/ or /go/play/ in it."; return; }
     out.textContent = "Looking it up.";
     return fetch("https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/ns_slug_taps", { method: "POST",
       headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ p_slug: slug }) })

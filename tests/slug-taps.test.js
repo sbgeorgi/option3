@@ -19,7 +19,8 @@ test("only the slug of a card link is used", () => {
   assert.equal(linkSlug(hostLink("Lisbon", "Casa Azul")), "lisbon-casa-azul");
   assert.equal(linkSlug("  nomadswipe.com/go/app/coliving/porto "), "porto");
   assert.equal(linkSlug(require("../for-travel-agents.js").agentLink("Lisbon", "Smith")), "lisbon-smith");
-  for (const s of ["", "lisbon", "https://nomadswipe.com/for-hosts.html", "/go/app/share/x", "/go/app/host/" + "a".repeat(81), "/go/app/host/'--"])
+  assert.equal(linkSlug("https://nomadswipe.com/go/play/venue/blue-cat-porto"), "blue-cat-porto");
+  for (const s of ["", "lisbon", "https://nomadswipe.com/for-hosts.html", "/go/app/share/x", "/go/play/get/x", "/go/app/host/" + "a".repeat(81), "/go/app/host/'--"])
     assert.equal(linkSlug(s), "", s);
 });
 
