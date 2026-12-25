@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
-const { share, shareUrl } = createRequire(import.meta.url)("../../static/share.js");
+const { share, shareUrl, finished } = createRequire(import.meta.url)("../../static/share.js");
 
 const mkBtn = () => { const span = { textContent: "Share this trip" }; return { span, getAttribute: (k) => ({ "data-share-text": "A trip", "data-copied": "Link copied" })[k] || null, querySelector: () => span }; };
 const live = { textContent: "" };
@@ -86,4 +86,28 @@ for (const [html, js] of [["jet-lag.html", "jet-lag.js"], ["day-count.html", "da
   assert.ok(h.indexOf('src="/static/share.js"') > 0 && h.indexOf('src="/static/share.js"') < h.indexOf(js.split("/").pop() + '"'));
   assert.match(c, /data-share data-page-type="tool"/);
   assert.doesNotMatch(c, /navigator\.share/);
+});
+
+test("tool_result fires once, only for a real result after the visitor used the tool", () => {
+  const on = {}, events = [], state = { text: "Default", err: false };
+  let changed, stopped = 0;
+  const inside = {}, field = {}, button = { closest: () => ({}) }, plain = { closest: () => null };
+  const result = { get textContent() { return state.text; }, querySelector: () => (state.err ? {} : null), contains: (t) => t === inside };
+  const env = {
+    document: { getElementById: (id) => (id === "result" ? result : null), addEventListener: (t, f) => { on[t] = f; } },
+    MutationObserver: class { constructor(f) { changed = () => { if (!stopped) f(); }; } observe() {} disconnect() { stopped++; } },
+    gtag: (...a) => events.push(a),
+  };
+  finished(env);
+  changed(); // default render
+  on.click({ type: "click", target: inside }); changed(); // Copy inside the result
+  on.click({ type: "click", target: plain }); changed(); // a tap on the page
+  on.input({ type: "input", target: field, isTrusted: false }); changed(); // set by a script
+  assert.equal(events.length, 0);
+  on.click({ type: "click", target: button });
+  state.err = true; changed();
+  state.err = false; state.text = " "; changed();
+  assert.equal(events.length, 0);
+  state.text = "12 days left"; changed(); changed();
+  assert.deepEqual(events, [["event", "tool_result", { page_type: "tool", transport_type: "beacon" }]]);
 });

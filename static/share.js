@@ -26,6 +26,22 @@
     p.textContent = SHARED[(doc.documentElement.lang || "en").slice(0, 2)] || SHARED.en;
     result.parentNode.insertBefore(p, result);
   }
+  // tool_result, once per page: #result changed to a non-error result after the visitor used the tool (never the default render).
+  function finished(env) {
+    var doc = env.document, result = doc.getElementById("result"), used = false;
+    if (!result || !env.MutationObserver) return;
+    function use(e) {
+      if (e.isTrusted === false || result.contains(e.target)) return; // a Copy or Share button inside the result is not a new answer
+      if (e.type !== "click" || (e.target.closest && e.target.closest("button, input, select, [role=button]"))) used = true;
+    }
+    ["input", "change", "submit", "click"].forEach(function (t) { doc.addEventListener(t, use, true); });
+    var seen = new env.MutationObserver(function () {
+      if (!used || !result.textContent.trim() || result.querySelector(".err")) return;
+      seen.disconnect();
+      if (typeof env.gtag === "function") try { env.gtag("event", "tool_result", { page_type: "tool", transport_type: "beacon" }); } catch (e) {}
+    });
+    seen.observe(result, { childList: true, subtree: true, characterData: true });
+  }
   function share(env, btn) {
     // data-share-url: the result's link where the tool keeps it out of the address bar (day-count).
     var url = shareUrl(btn.getAttribute("data-share-url") || env.location.href), nav = env.navigator, own = btn.nsText; // nsText: a whole plain-text list built by the page, its link included
@@ -47,11 +63,12 @@
   }
   if (root.document) {
     greet(root);
+    finished(root);
     // Delegated: some tools render their share button with the result.
     root.document.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("#share, [data-share]");
       if (b) share(root, b);
     });
   }
-  if (typeof module !== "undefined") module.exports = { share: share, shareUrl: shareUrl, greet: greet };
+  if (typeof module !== "undefined") module.exports = { share: share, shareUrl: shareUrl, greet: greet, finished: finished };
 })(typeof window !== "undefined" ? window : {});
