@@ -23,6 +23,16 @@ const DATES = /^\d{4}-\d{2}-\d{2}(?:\.\.\d{4}-\d{2}-\d{2})?$/;
 // instead of the Play app; an intent:// link hands off to Play, and Chrome falls back to the https link (Be843d8).
 const IN_APP = /; wv\)|FBAN|FBAV|Instagram|GSA\/|Line\//;
 const INTENT = (https) => `intent://details?${https.split("?")[1]}#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(https)};end`;
+// A calendar or feed link opens the installed app (Bbd8b97, the t/index.html pattern). The fallback is this same link marked nsweb=1,
+// which answers the plain Play 302: with a direct Play fallback the tap dead-ends when the app is missing. Chrome only: other
+// browsers and WebViews add their own token or "Version/" and keep the plain 302.
+const CHROME = /Android.*Chrome\/[\d.]+( Mobile)?( Safari\/[\d.]+)?$/;
+const appIntent = (ua) => CHROME.test(ua) && !/Version\/|SamsungBrowser/.test(ua) && !IN_APP.test(ua) && isHuman(ua);
+const OPEN = (url) => {
+  const web = new URL(url);
+  web.searchParams.set("nsweb", "1");
+  return `intent://home#Intent;scheme=nomadswipe;package=com.gchertkov.SwipeNomad;S.browser_fallback_url=${encodeURIComponent(web.href)};end`;
+};
 const APPSTORE = "https://apps.apple.com/app/id6825559595";
 // App Store Connect campaign token (ct, <=40 chars) = placement-slug. No provider token (pt) exists in the repo or notes yet: add &pt= here when the owner supplies it.
 // Approved App Store custom product pages by placement (ids: nomadswipe-growth/tools/asc_cpp.py list): Venue guests, Nomad communities.
@@ -67,8 +77,11 @@ const url = new URL(request.url), d = url.searchParams.get("d") || "", dest = DE
     const user = h.get("sec-fetch-user") === "?1" || (webkit && !h.has("sec-fetch-user") && h.get("sec-fetch-dest") === "document");
     const real = request.method === "GET" && user && h.get("sec-fetch-mode") === "navigate"
       && !prefetched(h) && isHuman(ua) && !optedOut(h);
-    if (ok && what && real) job = later(context, count(slug, what, device(ua)));
+    const opens = ok && (place === "ics" || place === "feed") && appIntent(ua);
+    const fellBack = opens && url.searchParams.get("nsweb") === "1";  // the tap was counted on the first request
+    if (ok && what && real && !fellBack) job = later(context, count(slug, what, device(ua)));
     if (loc.startsWith("https://play.google.com/") && device(ua) === "android" && IN_APP.test(ua)) loc = INTENT(loc);
+    if (opens && !fellBack && loc.startsWith("https://play.google.com/")) loc = OPEN(url);
   } catch {}
   try { if (job) await job; } catch {}
   return new Response(null, { status: 302, headers: { Location: loc, "Cache-Control": "no-store" } });
