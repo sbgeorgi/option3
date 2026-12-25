@@ -77,12 +77,13 @@ test("deck summary counts matches per city, most first, and drops misses", () =>
 test("send-map link round-trips names and city through hashParam, and drops the QR over the cap", () => {
   const { mapLink, hashParam, openedHash } = require("../static/itinerary-map.js");
   const link = mapLink(["Torre de Belém", "Fish & Chips #1 + Co", "Two\nLines", ""], "São Paulo");
-  assert.ok(link.url.startsWith("https://nomadswipe.com/itinerary-to-map.html#text="));
+  assert.ok(link.url.startsWith("https://nomadswipe.com/go/app/copy/itinerary-to-map?to=/itinerary-to-map.html#text="));
+  assert.equal(link.qrUrl, link.url.replace("/go/app/copy/", "/go/app/qr/")); // phone opens are counted apart
   const hash = openedHash(new URL(link.url), null);
   assert.equal(hashParam(hash, "text"), "Torre de Belém\nFish & Chips #1 + Co\nTwo Lines");
   assert.equal(hashParam(hash, "city"), "São Paulo");
   assert.ok(!mapLink(["a"], "").url.includes("city="));
-  const base = mapLink(["a"]).url.length - 1;
+  const base = mapLink(["a"]).qrUrl.length - 1;
   assert.equal(mapLink(["a".repeat(1200 - base)]).qr, true);
   assert.equal(mapLink(["a".repeat(1201 - base)]).qr, false);
   const long = mapLink(Array.from({ length: 40 }, (_, i) => i + "x".repeat(114)));

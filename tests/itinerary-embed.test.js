@@ -4,8 +4,12 @@ const r = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 const e = r("embed/itinerary-to-map.html"), full = r("itinerary-to-map.html");
 assert(/<script src="\/static\/itinerary-map\.js"/.test(e), "embed loads the converter script");
 assert(/<script src="\/static\/list-dest\.js" defer><\/script>\n<script src="\/static\/itinerary-map\.js"/.test(e), "embed tags its app links with the list's city");
-for (const id of ["text", "go", "status", "map", "results", "deck-cards", "fix", "exports", "kml", "csv", "start-day"])
+for (const id of ["text", "go", "status", "map", "results", "deck-cards", "fix", "exports", "kml", "csv", "start-day", "send-map", "send-note", "send-qr", "send-copy"])
   assert(e.includes('id="' + id + '"') && full.includes('id="' + id + '"'), "same DOM id as the full page: " + id);
+// B0d9338: the framed tool has the same QR / copy-link block, and the QR generator it needs
+assert(e.includes('<script src="/static/vendor/qrcode-generator-2.0.4.js" defer></script>') && e.includes("#send-qr img{"), "embed loads and sizes the QR");
+// the QR keeps its own pixel size (4 px per module): squeezed to 280 px, long lists stopped decoding
+for (const h of [e, full]) assert(h.includes("#send-qr img{display:block;max-width:100%;height:auto"), "QR shown at its natural size");
 assert(/noindex/.test(e) && e.includes('rel="canonical" href="https://nomadswipe.com/itinerary-to-map.html"'));
 assert(e.includes('<base target="_top">'), "links leave the frame");
 assert(!/documentElement\.scrollHeight/.test(e), "height from body, not scrollHeight (scrollHeight >= frame height grows the frame forever)");
@@ -19,6 +23,7 @@ for (const [p, preset] of Object.entries(pages)) {
   // conversion_fix.py (pre-push gate) keeps the early ask directly after the lead; the frame follows it, before the first h2
   assert(lead > 0 && at > lead && at < h.indexOf("<h2", lead), p + ": frame sits between the lead and the first h2");
   assert(h.includes('href="/itinerary-to-map.html"'), p + " keeps the full-page link");
+  assert(h.includes("Math.min(e.data.nsEmbedH,6000)"), p + ": the frame grows past a long list, so the send-to-phone block is not behind an inner scroll");
   assert(new RegExp("preset: *\\b" + preset).test(e) || e.includes(preset + ":"), "preset " + preset + " defined");
 }
 // B4f87d6: the TripIt frame takes the .ics file; the picker stays hidden for every other preset

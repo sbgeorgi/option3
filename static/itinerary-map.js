@@ -251,14 +251,15 @@
   }
 
   // The link that opens this same list on another device (#send-map). URLSearchParams matches hashParam.
-  var SITE = "https://nomadswipe.com/itinerary-to-map.html", TEXT_MAX = 4000, QR_MAX = 1200; // above this a phone camera struggles with the QR
+  // Both links pass /go so phone opens are counted (qr / copy). The list stays in the hash: it never reaches a server, and the 302 keeps it.
+  var SITE = "https://nomadswipe.com/go/app/", TO = "/itinerary-to-map?to=/itinerary-to-map.html#", TEXT_MAX = 4000, QR_MAX = 1200; // above this a phone camera struggles with the QR
   function mapLink(names, city) {
     var list = names.map(function (n) { return String(n || "").replace(/\s+/g, " ").trim(); }).filter(Boolean).slice(0, MAX_LINES);
     while (list.join("\n").length > TEXT_MAX) list.pop(); // the opening page reads no more than this
     var q = { text: list.join("\n") };
     if (city) q.city = city;
-    var url = SITE + "#" + new URLSearchParams(q);
-    return { url: url, qr: url.length <= QR_MAX, n: list.length };
+    var hash = String(new URLSearchParams(q)), url = SITE + "copy" + TO + hash, qrUrl = SITE + "qr" + TO + hash;
+    return { url: url, qrUrl: qrUrl, qr: qrUrl.length <= QR_MAX, n: list.length };
   }
 
   var api = { mapLink: mapLink, parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, hashParam: hashParam, openedHash: openedHash, queriesIn: queriesIn, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
@@ -365,7 +366,7 @@
     map.invalidateSize();
   }
 
-  // The link lives only in the QR pixels and the clipboard: names never reach the address bar or an event. The embed has no block.
+  // The link lives only in the QR pixels and the clipboard: names never reach the address bar or an event.
   function sendMap(city) {
     var box = $("send-map");
     if (!box) return;
@@ -377,7 +378,7 @@
     qrBox.textContent = "";
     if (!phone && link.qr && typeof qrcode !== "undefined") {
       var qr = qrcode(0, "L"), img = document.createElement("img");
-      qr.addData(link.url); qr.make();
+      qr.addData(link.qrUrl); qr.make();
       img.src = qr.createDataURL(4, 16); img.alt = "QR code that opens this map on your phone";
       qrBox.appendChild(img);
     }
