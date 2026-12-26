@@ -67,7 +67,7 @@
   <label for="list_office">Your office's name</label><input id="list_office" name="place_name" type="text" maxlength="120" required>
   <label for="list_city">City</label><input id="list_city" name="city" type="text" maxlength="80" required>
   <label for="list_email">Email (optional, so we can say which places are live)</label><input id="list_email" name="email" type="email">
-  <label for="list_places">Places, one per line</label><textarea id="list_places" name="message" rows="8" required oninput="this.setCustomValidity(this.value.length>1800?'This list is too long for one form. Send up to 1,800 characters, then the rest as a second list.':'')"></textarea>
+  <label for="list_places">Places, one per line</label><textarea id="list_places" name="message" rows="8" required oninput="this.setCustomValidity(this.value.replace(/\n/g,' | ').length>1900?'This list is too long for one form. Send the first half now, then the rest as a second list.':'')"></textarea>
   <button type="submit">Send list</button>
 </form>
   <h3 id="one-place">Send one place, with its hours and a photo</h3>

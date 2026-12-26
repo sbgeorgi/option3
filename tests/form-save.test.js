@@ -47,6 +47,9 @@ test("a tourism office's list is saved as one request, places kept apart [Baf5f9
   assert.equal(calls[0].p_form_name, "add-place");
   const d = calls[0].p_data;
   assert.deepEqual([d.place_name, d.city, d.venue_type, d.message], ["Visit Porto", "Porto", "place-list", "Livraria Lello | https://maps.app/x | Bolhão"]);
+  // 1,800 typed characters can pass 2,000 once joined: say so, never save half a list
+  const long = await post("/thanks-add-place.html", { "form-name": "add-place-list", place_name: "Visit Porto", city: "Porto", venue_type: "place-list", message: Array(130).fill("Cafe de Porto").join("\r\n") }, { urlencoded: true });
+  assert.deepEqual([long.calls.length, long.to], [0, "/thanks-add-place.html#not-saved"]);
   const html = fs.readFileSync(path.join(root, "for-tourism-offices.html"), "utf8");
   const [form] = html.match(/<form[^>]*name="add-place-list"[\s\S]*?<\/form>/);
   for (const n of ["form-name", "venue_type", "bot-field", "place_name", "city", "email", "message"]) assert.ok(form.includes('name="' + n + '"'), n);
