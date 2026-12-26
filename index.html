@@ -277,6 +277,14 @@ html[data-state] .e,html[data-state] #globe{animation:none}
 .card.end a,.card.end svg{display:block;flex:none;width:min(188px,62cqw);height:auto}
 .card.end svg{width:min(140px,50cqw)}
 .card.end img{display:block;width:100%;height:auto}
+.card.end.has-keep{gap:10px}
+.card.end.has-keep>svg{display:none} /* no room; the same QR code stands beside the card */
+.card.end .keep{width:100%}
+.card.end .keep p{font:400 13px/1.35 var(--sans)}
+.card.end .keep .names{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.card.end .keep p+p{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+.card.end .keep span{flex-basis:100%;font-weight:600}
+.card.end .keep a{display:inline-flex;align-items:center;width:auto;min-height:36px;padding:0 11px;border:1px solid currentColor;border-radius:999px;color:inherit;font-weight:600;text-decoration:none}
 .rb:disabled{opacity:.35;cursor:default}
 .card{--star:#B19166} /* app brass #9A7139 lifted 25% toward canvas #F5F3EF, for the dark scrim */
 .cat{position:absolute;left:4.6cqw;top:4.6cqw;max-width:calc(100% - 9.2cqw - 54px);display:flex;align-items:center;gap:7px;min-height:30px;padding:0 12px 0 10px;border-radius:999px;background:rgba(24,20,16,.64);border:1px solid rgba(154,113,57,.7);color:#fff;font:700 clamp(10.5px,3.7cqw,12.5px)/1 var(--sans);text-transform:uppercase;letter-spacing:.07em}
@@ -724,7 +732,23 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     }
     return el;
   }
+  var own = []; // what the visitor saved, without the autoplay saves
+  function keepList(el) { // Bd04151: the saves on the end card and the full list, with map links, to the visitor's phone; same text as static/ns/cta-demo.js. The site stores and sends nothing.
+    if (!own.length) return;
+    var body = "My saved places:" + own.map(function (p) { return "\n\n" + p.title + ", " + p.city + "\nhttps://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.title + " " + p.city); }).join("") + "\n\nNomadSwipe: https://nomadswipe.com/go/app/keep/home";
+    var box = document.createElement("div"), names = document.createElement("p"), row = document.createElement("p"); box.className = "keep"; names.className = "names";
+    names.textContent = own.map(function (p) { return p.title; }).join(", ");
+    row.appendChild(document.createElement("span")).textContent = "Send to my phone";
+    [["WhatsApp", "https://wa.me/?text=" + encodeURIComponent(body), "keep-whatsapp"], ["Email", "mailto:?subject=My%20saved%20places&body=" + encodeURIComponent(body), "keep-email"]].forEach(function (l) {
+      var a = document.createElement("a"); a.textContent = l[0]; a.href = l[1]; a.target = "_blank"; a.rel = "noopener";
+      a.addEventListener("click", function () { try { gtag("event", "handoff_click", { transport_type: "beacon", page_slug: "home", method: l[2] }); } catch (e) {} });
+      row.appendChild(a);
+    });
+    box.appendChild(names); box.appendChild(row);
+    el.querySelector("p").textContent = own.length === 1 ? "You saved 1 place" : "You saved " + own.length + " places"; el.querySelector("p").after(box); el.classList.add("has-keep");
+  }
   function onEnd(el) {
+    keepList(el);
     var had = document.activeElement === $("save") || document.activeElement === $("skip");
     $("save").disabled = $("skip").disabled = true;
     if (had) (el.querySelector("a") || $("stack")).focus({ preventScroll: true });
@@ -957,6 +981,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
   function toast() { var t = $("toast"); t.classList.remove("on"); void t.offsetWidth; t.classList.add("on"); }
   async function onSave(p, el, rect) {
     el.style.visibility = "hidden";
+    if (!$("stack").dataset.auto && own.indexOf(p) < 0) own.push(p);
     if (!$("stack").dataset.auto) g.detail(); // the visitor's own save, not autoplay
     closeMini(); g.autoRotate(0); await g.ready;
     if (tripKey !== "mine") await selectTrip("mine", { instant: true });
