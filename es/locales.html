@@ -73,9 +73,9 @@ Solo desliza los sitios y guarda los que te gusten.</pre><button type="button" d
 <script>(function(){
 var BASE="https://nomadswipe.com/get?s=venue-es",I=document.querySelectorAll("input"),N=I[0],C=I[1],D={n:"nuestro local",c:"la ciudad"};
 function slug(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)}
-function fill(){var c=C.value.trim(),sl=slug(c),link=sl?"https://nomadswipe.com"+NSDest.href("/go/app/venue/"+sl,c):BASE;
+function fill(){var c=C.value.trim(),sl=slug(c),link=sl?"https://nomadswipe.com"+(window.NSDest?NSDest.href("/go/app/venue/"+sl,c):"/go/app/venue/"+sl):BASE;
 var q=new URLSearchParams({city:c,name:N.value.trim(),lang:"es"});document.getElementById("card").href="/for-hosts.html?"+q;
-document.querySelectorAll("pre[data-t]").forEach(function(p){p.textContent=p.getAttribute("data-t").replace(/\{name\}/g,N.value.trim()||D.n).replace(/\{city\}/g,c||D.c).replace(/\{link\}/g,link)})}
+document.querySelectorAll("pre[data-t]").forEach(function(p){p.textContent=p.getAttribute("data-t").replace(/\{name\}/g,function(){return N.value.trim()||D.n}).replace(/\{city\}/g,function(){return c||D.c}).replace(/\{link\}/g,link)})}
 [N,C].forEach(function(e){e.addEventListener("input",fill)});fill();
 document.querySelectorAll("button[data-copy]").forEach(function(b){var l=b.textContent;b.addEventListener("click",function(){var t=b.previousElementSibling.textContent;
 (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copiado";setTimeout(function(){b.textContent=l},1500)},function(){var r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r)})})});

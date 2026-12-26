@@ -16,8 +16,8 @@
   <h1>Obrigado, pedido recebido</h1>
   <p id="no-photo" class="ns-note">Não conseguimos guardar a foto. Se quiser que ela apareça no cartão, envie por e-mail para <a href="mailto:support@nomadswipe.com">support@nomadswipe.com</a>.</p>
   <p>Vamos avaliar seu lugar para o guia do NomadSwipe. Se você deixou um e-mail, podemos responder por lá.</p>
-  <p><a id="ns-card" href="/for-hosts.html">Imprima seu cartão agora</a><br>Um cartão A5 grátis para seus hóspedes, com um código QR. A página para criá-lo está em inglês.</p>
-  <script>try{var v=JSON.parse(sessionStorage.getItem("ns-venue"));if(v)document.getElementById("ns-card").href="/for-hosts.html?"+new URLSearchParams({city:v.city||"",name:v.name||""})}catch(e){}</script>
+  <p><a id="ns-card" href="/for-hosts.html?lang=pt">Imprima seu cartão agora</a><br>Um cartão A5 grátis para seus hóspedes, com um código QR. A página para criá-lo está em inglês.</p>
+  <script>try{var v=JSON.parse(sessionStorage.getItem("ns-venue"));if(v)document.getElementById("ns-card").href="/for-hosts.html?"+new URLSearchParams({city:v.city||"",name:v.name||"",lang:"pt"})}catch(e){}</script>
   <p><a href="/go/play/inline/thanks-add-place" rel="nofollow">Baixar o NomadSwipe no Google Play</a></p>
   <p><a href="/pt/">Início do NomadSwipe</a></p>
 </body>

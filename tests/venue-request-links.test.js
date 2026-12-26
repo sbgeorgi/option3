@@ -50,13 +50,14 @@ for (const [page, lang] of [["pt/estabelecimentos.html", "pt"], ["es/locales.htm
   test(page + ": a typed city gives a link that opens it, and the guest card in this language", () => {
     const html = rd(page), script = html.match(/<script>(\(function[\s\S]*?)<\/script>/)[1];
     assert.ok(html.indexOf("/static/ns/dest.js") < html.indexOf(script));
-    const run = (name, city) => {
-      const inputs = [name, city].map((value) => ({ value, addEventListener() {} })), pre = { getAttribute: () => "{link}" }, card = {};
-      new Function("document", "NSDest", script)({ querySelectorAll: (q) => (q === "input" ? inputs : q.startsWith("pre") ? [pre] : []), getElementById: () => card }, require("../static/ns/dest.js"));
+    const run = (name, city, NSDest = require("../static/ns/dest.js")) => {
+      const inputs = [name, city].map((value) => ({ value, addEventListener() {} })), pre = { getAttribute: () => "{name}{link}" }, card = {};
+      new Function("document", "window", "NSDest", script)({ querySelectorAll: (q) => (q === "input" ? inputs : q.startsWith("pre") ? [pre] : []), getElementById: () => card }, { NSDest }, NSDest);
       return { link: pre.textContent, q: Object.fromEntries(new URLSearchParams(card.href.split("?")[1])) };
     };
-    assert.deepEqual(run(" Casa & Sol ", "Lisboa"), { link: "https://nomadswipe.com/go/app/venue/lisboa?d=lisbon", q: { city: "Lisboa", name: "Casa & Sol", lang } });
-    assert.equal(run("", "Paraty").link, "https://nomadswipe.com/go/app/venue/paraty");
-    assert.equal(run("", "").link, "https://nomadswipe.com/get?s=venue-" + lang);
+    assert.deepEqual(run(" Casa & Sol ", "Lisboa"), { link: "Casa & Solhttps://nomadswipe.com/go/app/venue/lisboa?d=lisbon", q: { city: "Lisboa", name: "Casa & Sol", lang } });
+    assert.equal(run("A$&B", "Paraty").link, "A$&Bhttps://nomadswipe.com/go/app/venue/paraty"); // "$&" stays as typed
+    assert.equal(run("A", "Lisboa", null).link, "Ahttps://nomadswipe.com/go/app/venue/lisboa"); // dest.js did not load
+    assert.equal(run("A", "").link, "Ahttps://nomadswipe.com/get?s=venue-" + lang);
   });
 }

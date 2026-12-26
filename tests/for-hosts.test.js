@@ -35,7 +35,7 @@ test("the card link opens its city after install and keeps the counted slug", as
 });
 
 test("a typed city gets the app's own spelling, or no city at all", () => {
-  assert.ok(hostLink("New York", "").endsWith("/new-york?d=new-york-city") && hostLink("Lisboa", "").endsWith("/lisboa?d=lisbon"));
+  assert.ok(hostLink("New York", "").endsWith("/new-york?d=new-york-city") && hostLink("Lisboa", "").endsWith("/lisboa?d=lisbon") && hostLink("Nova York", "").endsWith("?d=new-york-city") && hostLink("Madri", "").endsWith("?d=madrid"));
   assert.ok(hostLink("Valencia", "").endsWith("/valencia")); // the app's first Valencia is in Venezuela
   const { cityLink, agentLink } = require("../for-travel-agents.js");
   assert.equal(cityLink("Valencia", ""), agentLink("Valencia", ""));

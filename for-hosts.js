@@ -88,7 +88,7 @@
     var q = fromQuery(location.search, Object.keys(cities));
     if (q.name) $("hc-name").value = q.name;
     if (q.lang) { $("hc-lang").value = q.lang; langPicked = true; } // the pt and es venue pages ask for their own language (B2a69c7)
-    if (q.other) { sel.value = ""; sel.dispatchEvent(new Event("change")); $("hc-other-city").value = q.other; }
+    if (q.other) { sel.selectedIndex = sel.options.length - 1; sel.dispatchEvent(new Event("change")); $("hc-other-city").value = q.other; }
     if (!q.city) return;
     sel.value = q.city; sel.dispatchEvent(new Event("change"));
     $("hc-go").click(); $("hc-out").scrollIntoView();

@@ -11,7 +11,8 @@
     "tbilisi delhi marrakesh ho-chi-minh-city medellin sao-paulo los-angeles cancun cartagena cusco santiago florianopolis").split(" "); // not miami or valencia: the app has no Miami, and its first Valencia is Venezuela's
   // site names (deck photos, jet lag, Spanish converter) -> the app's city names
   var ALIAS = { "new-york": "new-york-city", "nueva-york": "new-york-city", marrakech: "marrakesh", "bali-denpasar": "bali", "ciudad-de-mexico": "mexico-city",
-    "santiago-de-chile": "santiago", lisboa: "lisbon", roma: "rome", londres: "london", tokio: "tokyo" };
+    "santiago-de-chile": "santiago", lisboa: "lisbon", roma: "rome", londres: "london", tokio: "tokyo",
+    "nova-york": "new-york-city", "nova-iorque": "new-york-city", "cidade-do-mexico": "mexico-city", madri: "madrid", berlim: "berlin", atenas: "athens", praga: "prague", toquio: "tokyo", istambul: "istanbul", estambul: "istanbul" };
 
   function slug(name) {
     var s = String(name || "").normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
