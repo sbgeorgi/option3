@@ -11,7 +11,7 @@ from pathlib import Path
 
 YEAR = 2027
 ALL = COUNTRIES = [("PT", "Portugal"), ("ES", "Spain"), ("GR", "Greece"), ("AR", "Argentina"), ("MX", "Mexico"),
-             ("AT", "Austria"), ("BE", "Belgium"), ("TH", "Thailand"), ("US", "United States"), ("GB", "United Kingdom"),
+             ("AT", "Austria"), ("BE", "Belgium"), ("TH", "Thailand"), ("US", "United States"), ("GB", "United Kingdom (England and Wales)"),
              ("BR", "Brazil"), ("CO", "Colombia"), ("CL", "Chile"), ("PE", "Peru")]
 API = "https://date.nager.at/api/v3/PublicHolidays/%d/%s"
 DATA = Path(__file__).resolve().parent
@@ -35,8 +35,27 @@ def fetch(code):
             time.sleep(1.5 * (attempt + 1))
 
 
+def public_days(code, holidays):
+    """The days workers get by law, nationwide. For the UK: England and Wales (gov.uk/bank-holidays), as only 5 days are shared by all four nations.
+
+    Nager also marks bank-only days as global: Belgium's Good Friday and the day after Ascension, Mexico's Maundy Thursday and Good Friday.
+    """
+    out = []
+    for h in holidays:
+        types = h.get("types") or []
+        if not (h["global"] is True or (code == "GB" and "GB-ENG" in (h.get("counties") or []))):
+            continue
+        # Columbus Day is typed Bank, but it is a US federal holiday (5 U.S.C. 6103)
+        if "Public" not in types and "Optional" not in types and not (code == "US" and h["name"] == "Columbus Day"):
+            continue
+        if code == "MX" and h["date"] == f"{YEAR}-04-30":  # Nager moves 1 May to Friday; article 74 of the labour law does not
+            h = dict(h, date=f"{YEAR}-05-01")
+        out.append(h)
+    return out
+
+
 def rows_for(code, name, holidays):
-    nat = [h for h in holidays if h["global"] is True]  # nationwide only
+    nat = public_days(code, holidays)
     byday = {}
     for h in nat:
         d = date.fromisoformat(h["date"])
@@ -95,7 +114,7 @@ def build_section(results, retrieved):
         rows, nat, total = results[code]
         long_n = sum(1 for r in rows if not r["pto"])
         glance.append(f'<li><a href="#{code.lower()}">{name}</a>: {long_n} long weekend{"" if long_n == 1 else "s"} and '
-                      f'{len(rows) - long_n} bridge day{"" if len(rows) - long_n == 1 else "s"} ({nat} nationwide holidays)</li>')
+                      f'{len(rows) - long_n} bridge day{"" if len(rows) - long_n == 1 else "s"} ({nat} public holidays)</li>')
         parts.append(f'<h2 id="{code.lower()}">{name} ({code}) long weekends 2027</h2>\n' + table_html(rows))
     n = sum(len(v[0]) for v in results.values())
     return n, "\n".join([
@@ -164,11 +183,21 @@ def place_asides(html, asides, old):
 
 
 def names_list():
-    n = [{"United States": "the US", "United Kingdom": "the UK"}.get(x, x) for _, x in COUNTRIES]
+    n = [{"United States": "the US", "United Kingdom (England and Wales)": "the UK (England and Wales)"}.get(x, x) for _, x in COUNTRIES]
     return ", ".join(n[:-1]) + " and " + n[-1]
 
 
-SPRING_BLOCK = '<!-- spring:start -->\n<h2 id="spring-2027">Spring 2027: leave days needed</h2>\n<p>Dated 2026-12-14. Western Easter Sunday is 28 Mar 2027 (Orthodox Easter, used for Greece, is 2 May). We counted the fewest leave days that join the Good Friday, Easter Monday, Ascension and 1 May holidays in the tables above to the weekends around them, for a break of at least 9 days in a row between 20 Mar and 9 May. Ranked by leave days, fewest first:</p>\n<ol>\n<li><strong>3 leave days, 9 days off:</strong> Mexico, Sat 20 to Sun 28 Mar (take Mon 22 to Wed 24 Mar, then Maundy Thursday and Good Friday); Belgium, Sat 1 to Sun 9 May (take Mon 3 to Wed 5 May, then Ascension Day and the day after).</li>\n<li><strong>4 leave days, 10 days off:</strong> Greece, Sat 24 Apr to Mon 3 May (take Mon 26 to Thu 29 Apr, then Orthodox Good Friday and Easter Monday).</li>\n<li><strong>4 leave days, 9 days off:</strong> Portugal, Spain, Argentina and the United Kingdom, Sat 20 to Sun 28 Mar (take Mon 22 to Thu 25 Mar, then Good Friday); Austria, Sat 27 Mar to Sun 4 Apr (Easter Monday, then take Tue 30 Mar to Fri 2 Apr).</li>\n</ol>\n<p>The United States has no Easter or May holiday in the tables, so the same 9 days need 5 leave days (Mon 22 to Fri 26 Mar). Method: weekends plus the listed holidays count as days off, and the leave days are the weekdays left inside the block. Wednesday holidays are not in the tables, so a country with one (for example Argentina on Wed 24 Mar) may need fewer.</p>\n<!-- spring:end -->'
+SPRING_BLOCK = """<!-- spring:start -->
+<h2 id="spring-2027">Spring 2027: leave days needed</h2>
+<p>Dated 2026-12-26. Western Easter Sunday is 28 Mar 2027 (Orthodox Easter, used for Greece, is 2 May). We counted the fewest leave days that give a break of at least 9 days in a row between 20 Mar and 9 May, using weekends and the public holidays of each country. Ranked by leave days, fewest first:</p>
+<ol>
+<li><strong>2 leave days, 9 days off:</strong> Colombia, Sat 20 to Sun 28 Mar (Saint Joseph's Day is Mon 22 Mar; take Tue 23 and Wed 24 Mar, then Maundy Thursday and Good Friday).</li>
+<li><strong>3 leave days, 9 days off:</strong> Peru, Sat 20 to Sun 28 Mar (take Mon 22 to Wed 24 Mar, then Maundy Thursday and Good Friday); Argentina, the same dates (take Mon 22, Tue 23 and Thu 25 Mar; Wed 24 Mar and Good Friday are holidays).</li>
+<li><strong>4 leave days, 10 days off:</strong> England and Wales, Sat 20 to Mon 29 Mar (take Mon 22 to Thu 25 Mar, then Good Friday and Easter Monday); Greece, Sat 24 Apr to Mon 3 May (take Mon 26 to Thu 29 Apr, then Orthodox Good Friday and Easter Monday).</li>
+<li><strong>4 leave days, 9 days off:</strong> Portugal, Spain, Brazil and Chile, Sat 20 to Sun 28 Mar (take Mon 22 to Thu 25 Mar, then Good Friday); Austria and Belgium, Sat 27 Mar to Sun 4 Apr (Easter Monday, then take Tue 30 Mar to Fri 2 Apr).</li>
+</ol>
+<p>Mexico and the United States have no weekday public holiday between 20 Mar and 9 May, so the same 9 days need 5 leave days. In Mexico many banks and employers close on Maundy Thursday and Good Friday, but the labour law does not list them; if yours does, it is 3. Method: weekends plus public holidays count as days off, and the leave days are the weekdays left inside the block. Wednesday holidays count here but are not in the tables.</p>
+<!-- spring:end -->"""
 
 
 def page(section, skin, cta_style, today, n, ncountries):
@@ -236,19 +265,20 @@ def page(section, skin, cta_style, today, n, ncountries):
 <main id="main" class="wrap">
   <div class="ns-mast"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">NomadSwipe</a> &rsaquo; <a href="/data/">Data</a> &rsaquo; Long weekends 2027</nav>
   <h1>Long Weekends and Bridge Days 2027: {k} Countries</h1></div>
-  <p>Every nationwide public holiday in 2027 that falls on a Monday, Tuesday, Thursday or Friday, for {names_list()}. A Monday or Friday holiday gives a 3-day weekend with no leave. A Tuesday or Thursday holiday gives a 4-day weekend if you take the one day in between (the PTO day). Download the tables as <a href="/data/long-weekends-2027.csv">CSV</a> or add them to your calendar as <a href="/data/long-weekends-2027.ics">ICS</a>.</p>
+  <p>Every nationwide public holiday in 2027 (for the UK, every bank holiday in England and Wales) that falls on a Monday, Tuesday, Thursday or Friday, for {names_list()}. A Monday or Friday holiday gives a 3-day weekend with no leave. A Tuesday or Thursday holiday gives a 4-day weekend if you take the one day in between (the PTO day). Download the tables as <a href="/data/long-weekends-2027.csv">CSV</a> or add them to your calendar as <a href="/data/long-weekends-2027.ics">ICS</a>.</p>
   <p>In Spanish: <a href="/es/semana-santa-2027.html" hreflang="es-419" lang="es">Semana Santa 2027: fechas y feriados</a> (Holy Week dates).</p>
 <!-- lw:section:start -->
 {section}
 <!-- lw:section:end -->
 {SPRING_BLOCK}
   <h2>Method and source</h2>
-  <p>Source: <a href="https://date.nager.at/">Nager.Date</a> public holiday API, <code>https://date.nager.at/api/v3/PublicHolidays/{YEAR}/XX</code>, retrieved {today}. We keep only nationwide holidays (<code>global = true</code>), so holidays that apply to some regions, states or counties only are left out. Holidays on a Wednesday, Saturday or Sunday are not listed. The time-off window counts adjoining weekends and other nationwide holidays, and uses {YEAR} holidays only, so a window at either end of the year may run longer than shown. Dates are as the API lists them: a country that moves a holiday to another day (for example a substitute Monday) may differ, so check your employer's calendar before you book. Employers' own extra days are not counted.{missing_note}</p>
+  <p>Source: <a href="https://date.nager.at/">Nager.Date</a> public holiday API, <code>https://date.nager.at/api/v3/PublicHolidays/{YEAR}/XX</code>, retrieved {today}. We keep nationwide public holidays, so days that apply to some regions, states or counties only are left out. The UK rows are the bank holidays of England and Wales, checked against <a href="https://www.gov.uk/bank-holidays">gov.uk</a>; Scotland and Northern Ireland differ. Days on which only banks close are left out (Good Friday and the day after Ascension in Belgium, Maundy Thursday and Good Friday in Mexico). Mexico's 1 May stays on its Saturday, because the labour law does not move it. Holidays on a Wednesday, Saturday or Sunday are not listed. The time-off window counts adjoining weekends and other nationwide holidays, and uses {YEAR} holidays only, so a window at either end of the year may run longer than shown. Dates are as the API lists them: a country that moves a holiday to another day (for example a substitute Monday) may differ, so check your employer's calendar before you book. Employers' own extra days are not counted.{missing_note}</p>
   <h2>Licence and reuse</h2>
   <p>Cite as: Chertkov, G. (2026). NomadSwipe long weekends and bridge days 2027. Zenodo. <a href="https://doi.org/10.5281/zenodo.25218224">https://doi.org/10.5281/zenodo.25218224</a>. License CC-BY-4.0.</p>
   <p>Free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: credit "NomadSwipe" with a link to this page. Underlying holiday data: Nager.Date. Datasets on one page: <a href="/data/">NomadSwipe data</a>.</p>
   <h2>Corrections</h2>
   <p>Spotted a wrong date? Email <a href="mailto:support@nomadswipe.com?subject=Long%20weekends%202027">support@nomadswipe.com</a> with the official source. We fix confirmed errors and update the date at the top of the page. Last built {today}.</p>
+  <p>26 December 2026: added New Year's Day, Easter Monday and the summer bank holiday for England and Wales; removed bank-only days in Belgium and Mexico, and a Friday 30 April in Mexico that is not a holiday. Files downloaded before that date hold the old rows.</p>
 </main>
 
 <!-- ns-cta:start -->

@@ -70,38 +70,10 @@ CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mexico-city-2027-03-25-4@nomadswipe.com
+UID:mexico-city-2027-05-01-4@nomadswipe.com
 DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20270325
-DTEND;VALUE=DATE:20270326
-SUMMARY:Mexico City: Maundy Thursday
-DESCRIPTION:National public holiday in Mexico: banks\, offices and many sho
- ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
- )\, national holidays\, read 14 December 2026. Plan Mexico City by swiping
-  real places: https://nomadswipe.com/go/app/ics/mexico-city?d=mexico-city
-URL:https://nomadswipe.com/go/app/ics/mexico-city?d=mexico-city
-CATEGORIES:Public holiday
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:mexico-city-2027-03-26-5@nomadswipe.com
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20270326
-DTEND;VALUE=DATE:20270327
-SUMMARY:Mexico City: Good Friday
-DESCRIPTION:National public holiday in Mexico: banks\, offices and many sho
- ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
- )\, national holidays\, read 14 December 2026. Plan Mexico City by swiping
-  real places: https://nomadswipe.com/go/app/ics/mexico-city?d=mexico-city
-URL:https://nomadswipe.com/go/app/ics/mexico-city?d=mexico-city
-CATEGORIES:Public holiday
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:mexico-city-2027-04-30-6@nomadswipe.com
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20270430
-DTEND;VALUE=DATE:20270501
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
 SUMMARY:Mexico City: Labour Day
 DESCRIPTION:National public holiday in Mexico: banks\, offices and many sho
  ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
@@ -112,7 +84,7 @@ CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mexico-city-2027-09-16-7@nomadswipe.com
+UID:mexico-city-2027-09-16-5@nomadswipe.com
 DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20270916
 DTEND;VALUE=DATE:20270917
@@ -126,7 +98,7 @@ CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mexico-city-2027-11-15-8@nomadswipe.com
+UID:mexico-city-2027-11-15-6@nomadswipe.com
 DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20271115
 DTEND;VALUE=DATE:20271116
@@ -140,7 +112,7 @@ CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mexico-city-2027-12-25-9@nomadswipe.com
+UID:mexico-city-2027-12-25-7@nomadswipe.com
 DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271226

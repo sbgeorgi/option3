@@ -10350,7 +10350,9 @@ URL: https://nomadswipe.com/data/long-weekends-2027.html
 
 ### Long Weekends and Bridge Days 2027: 13 Countries
 
-Every nationwide public holiday in 2027 that falls on a Monday, Tuesday, Thursday or Friday, for Portugal, Spain, Greece, Argentina, Mexico, Austria, Belgium, the US, the UK, Brazil, Colombia, Chile and Peru. A Monday or Friday holiday gives a 3-day weekend with no leave. A Tuesday or Thursday holiday gives a 4-day weekend if you take the one day in between (the PTO day). Download the tables as [CSV](https://nomadswipe.com/data/long-weekends-2027.csv) or add them to your calendar as [ICS](https://nomadswipe.com/data/long-weekends-2027.ics).
+Every nationwide public holiday in 2027 (for the UK, every bank holiday in England and Wales) that falls on a Monday, Tuesday, Thursday or Friday, for Portugal, Spain, Greece, Argentina, Mexico, Austria, Belgium, the US, the UK (England and Wales), Brazil, Colombia, Chile and Peru. A Monday or Friday holiday gives a 3-day weekend with no leave. A Tuesday or Thursday holiday gives a 4-day weekend if you take the one day in between (the PTO day). Download the tables as [CSV](https://nomadswipe.com/data/long-weekends-2027.csv) or add them to your calendar as [ICS](https://nomadswipe.com/data/long-weekends-2027.ics).
+
+In Spanish: [Semana Santa 2027: fechas y feriados](https://nomadswipe.com/es/semana-santa-2027.html) (Holy Week dates).
 
 Aquarium
 
@@ -10362,41 +10364,35 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Flong-weekends-2027)
 
-Know how many leave days you have? The [PTO stretcher](https://nomadswipe.com/pto-stretcher.html) finds the 2027 breaks that turn them into the most days off, for nine of these countries.
-
-In Spanish: [Semana Santa 2027: fechas y feriados](https://nomadswipe.com/es/semana-santa-2027.html) (Holy Week dates).
-
-Dated 2026-12-15. 113 long weekends and bridge days across 13 countries.
+Dated 2026-12-26. 111 long weekends and bridge days across 13 countries.
 
 #### At a glance
 
-- [Portugal](https://nomadswipe.com/data/long-weekends-2027.html#pt): 3 long weekends and 4 bridge days (14 nationwide holidays)
+- [Portugal](https://nomadswipe.com/data/long-weekends-2027.html#pt): 3 long weekends and 4 bridge days (14 public holidays)
 
-- [Spain](https://nomadswipe.com/data/long-weekends-2027.html#es): 4 long weekends and 1 bridge day (10 nationwide holidays)
+- [Spain](https://nomadswipe.com/data/long-weekends-2027.html#es): 4 long weekends and 1 bridge day (10 public holidays)
 
-- [Greece](https://nomadswipe.com/data/long-weekends-2027.html#gr): 5 long weekends and 2 bridge days (15 nationwide holidays)
+- [Greece](https://nomadswipe.com/data/long-weekends-2027.html#gr): 5 long weekends and 2 bridge days (15 public holidays)
 
-- [Argentina](https://nomadswipe.com/data/long-weekends-2027.html#ar): 9 long weekends and 1 bridge day (16 nationwide holidays)
+- [Argentina](https://nomadswipe.com/data/long-weekends-2027.html#ar): 9 long weekends and 1 bridge day (16 public holidays)
 
-- [Mexico](https://nomadswipe.com/data/long-weekends-2027.html#mx): 7 long weekends and 1 bridge day (9 nationwide holidays)
+- [Mexico](https://nomadswipe.com/data/long-weekends-2027.html#mx): 4 long weekends and 1 bridge day (7 public holidays)
 
-- [Austria](https://nomadswipe.com/data/long-weekends-2027.html#at): 4 long weekends and 3 bridge days (15 nationwide holidays)
+- [Austria](https://nomadswipe.com/data/long-weekends-2027.html#at): 4 long weekends and 3 bridge days (15 public holidays)
 
-- [Belgium](https://nomadswipe.com/data/long-weekends-2027.html#be): 7 long weekends and 1 bridge day (14 nationwide holidays)
+- [Belgium](https://nomadswipe.com/data/long-weekends-2027.html#be): 4 long weekends and 2 bridge days (11 public holidays)
 
-- [United States](https://nomadswipe.com/data/long-weekends-2027.html#us): 9 long weekends and 2 bridge days (11 nationwide holidays)
+- [United States](https://nomadswipe.com/data/long-weekends-2027.html#us): 9 long weekends and 2 bridge days (11 public holidays)
 
-- [United Kingdom](https://nomadswipe.com/data/long-weekends-2027.html#gb): 5 long weekends and 0 bridge days (5 nationwide holidays)
+- [United Kingdom (England and Wales)](https://nomadswipe.com/data/long-weekends-2027.html#gb): 8 long weekends and 0 bridge days (8 public holidays)
 
-- [Brazil](https://nomadswipe.com/data/long-weekends-2027.html#br): 5 long weekends and 4 bridge days (14 nationwide holidays)
+- [Brazil](https://nomadswipe.com/data/long-weekends-2027.html#br): 5 long weekends and 4 bridge days (14 public holidays)
 
-- [Colombia](https://nomadswipe.com/data/long-weekends-2027.html#co): 14 long weekends and 1 bridge day (19 nationwide holidays)
+- [Colombia](https://nomadswipe.com/data/long-weekends-2027.html#co): 14 long weekends and 1 bridge day (19 public holidays)
 
-- [Chile](https://nomadswipe.com/data/long-weekends-2027.html#cl): 9 long weekends and 0 bridge days (17 nationwide holidays)
+- [Chile](https://nomadswipe.com/data/long-weekends-2027.html#cl): 9 long weekends and 0 bridge days (17 public holidays)
 
-- [Peru](https://nomadswipe.com/data/long-weekends-2027.html#pe): 9 long weekends and 3 bridge days (17 nationwide holidays)
-
-Charts, CC BY 4.0, source [DOI 10.5281/zenodo.25218224](https://doi.org/10.5281/zenodo.25218224): [Embed this chart: 2027 PTO ranking, days off per leave day](https://datawrapper.dwcdn.net/HdopC/1/) · [Embed this chart: long weekends and bridge days by country](https://datawrapper.dwcdn.net/jziHW/1/)
+- [Peru](https://nomadswipe.com/data/long-weekends-2027.html#pe): 9 long weekends and 3 bridge days (17 public holidays)
 
 #### Portugal (PT) long weekends 2027
 
@@ -10428,7 +10424,15 @@ Tue 12 OctNational Day of Spain (Fiesta Nacional de España)Bridge day (1 PTO da
 
 Mon 1 NovAll Saints Day (Día de todos los Santos)Long weekend (no PTO)30Sat 30 Oct to Mon 1 Nov
 
-Mon 6 DecConstitution Day
+Mon 6 DecConstitution Day (Día de la Constitución)Long weekend (no PTO)30Sat 4 Dec to Mon 6 Dec
+
+#### Greece (GR) long weekends 2027
+
+DateHolidayTypeDays offPTOTime off
+
+Fri 1 JanNew Year's Day (Πρωτοχρονιά)Long weekend (no PTO)30Fri 1 Jan to Sun 3 Jan
+
+Mon 15 MarClean
 
 ## Why People Quit Trip Apps: 260 Coded App Reviews (2026 Study)
 
@@ -12260,7 +12264,7 @@ Each line gives its date, the page it comes from and, where that page has one, i
 
 - Updated 13 December 2026, 25 sourced travel planning figures, each linked to its publisher ([travel planning statistics 2026](https://nomadswipe.com/data/travel-planning-statistics.html)). Cite as: NomadSwipe (2026). Travel planning statistics 2026: 25 sourced figures. https://nomadswipe.com/data/travel-planning-statistics.html. CC BY 4.0. Em portugues (Brasil): [Estatisticas de viagem 2026](https://nomadswipe.com/pt/data/travel-planning-statistics.html).
 
-- Dated 15 December 2026, 113 long weekends and bridge days in 2027 across 13 countries ([long weekends 2027](https://nomadswipe.com/data/long-weekends-2027.html), with CSV and calendar downloads). Cite as: Chertkov, G. (2026). NomadSwipe long weekends and bridge days 2027. Zenodo. [https://doi.org/10.5281/zenodo.25218224](https://doi.org/10.5281/zenodo.25218224). CC-BY-4.0.
+- Dated 26 December 2026, 111 long weekends and bridge days in 2027 across 13 countries ([long weekends 2027](https://nomadswipe.com/data/long-weekends-2027.html), with CSV and calendar downloads). Cite as: Chertkov, G. (2026). NomadSwipe long weekends and bridge days 2027. Zenodo. [https://doi.org/10.5281/zenodo.25218224](https://doi.org/10.5281/zenodo.25218224). CC-BY-4.0.
 
 - As of 10 December 2026, bugs and lag are the most-cited reason people quit a trip app: 28% of 60 low-star Google Play reviews of six rival planners ([travel planning statistics 2026](https://nomadswipe.com/data/travel-planning-statistics.html), same cite line as above; method in [why people quit trip apps](https://nomadswipe.com/research/why-people-quit-trip-apps.html)).
 
@@ -12342,7 +12346,7 @@ Cada linha traz a data, a página de origem e, quando a página tem, a linha de 
 
 - Atualizado em 10 de dezembro de 2026, 25 estatísticas de planejamento de viagens com fonte, cada uma com link para o publicador ([Estatísticas de viagem 2026](https://nomadswipe.com/pt/data/travel-planning-statistics.html)). Citar como: NomadSwipe (2026). Travel planning statistics 2026: 25 sourced figures. https://nomadswipe.com/data/travel-planning-statistics.html. CC BY 4.0.
 
-- Em 15 de dezembro de 2026, 113 feriados prolongados e dias de ponte em 2027 em 13 países ([long weekends 2027](https://nomadswipe.com/data/long-weekends-2027.html), em inglês, com downloads em CSV e calendário). Citar como: Chertkov, G. (2026). NomadSwipe long weekends and bridge days 2027. Zenodo. [https://doi.org/10.5281/zenodo.25218224](https://doi.org/10.5281/zenodo.25218224). CC-BY-4.0.
+- Em 26 de dezembro de 2026, 111 feriados prolongados e dias de ponte em 2027 em 13 países ([long weekends 2027](https://nomadswipe.com/data/long-weekends-2027.html), em inglês, com downloads em CSV e calendário). Citar como: Chertkov, G. (2026). NomadSwipe long weekends and bridge days 2027. Zenodo. [https://doi.org/10.5281/zenodo.25218224](https://doi.org/10.5281/zenodo.25218224). CC-BY-4.0.
 
 - Em 10 de dezembro de 2026, bugs e travamentos são o motivo mais citado para abandonar um app de viagem: 28% de 60 avaliações de poucas estrelas no Google Play de seis planejadores concorrentes ([Estatísticas de viagem 2026](https://nomadswipe.com/pt/data/travel-planning-statistics.html), mesma linha de citação acima; método em [why people quit trip apps](https://nomadswipe.com/research/why-people-quit-trip-apps.html), em inglês).
 
@@ -12926,7 +12930,7 @@ Todo feriado nacional de 2027 que cai de segunda a sexta no Brasil. Feriado na s
 
 Carnaval não é feriado nacional: é ponto facultativo, e a folga em 8 e 9 de fevereiro depende do empregador ou do órgão público. As linhas de Carnaval contam esses dias como folga; confira o seu caso. Detalhes em [Carnaval 2027](https://nomadswipe.com/pt/carnaval-2027.html).
 
-Atualizado em 2026-12-15. 9 feriados prolongados e emendas em 1 país.
+Atualizado em 2026-12-26. 9 feriados prolongados e emendas em 1 país.
 
 #### Resumo
 
@@ -12956,7 +12960,7 @@ seg 15 novProclamação da RepúblicaFeriado prolongado (sem tirar folga)30sáb 
 
 #### Método e fonte
 
-Fonte: API de feriados [Nager.Date](https://date.nager.at/), consultada em 2026-12-15. Entram só os feriados nacionais; feriados de estados ou municípios ficam de fora. Feriados em quarta, sábado ou domingo não aparecem. O período conta os fins de semana e outros feriados nacionais ao lado, e usa só feriados de 2027, então uma janela no início ou no fim do ano pode ser maior do que a mostrada. As datas seguem a API; confira com o decreto oficial antes de comprar passagem.
+Fonte: API de feriados [Nager.Date](https://date.nager.at/), consultada em 2026-12-26. Entram só os feriados nacionais; feriados de estados ou municípios ficam de fora. Feriados em quarta, sábado ou domingo não aparecem. O período conta os fins de semana e outros feriados nacionais ao lado, e usa só feriados de 2027, então uma janela no início ou no fim do ano pode ser maior do que a mostrada. As datas seguem a API; confira com o decreto oficial antes de comprar passagem.
 
 #### Licença e reuso
 
@@ -12976,11 +12980,11 @@ URL: https://nomadswipe.com/es/data/puentes-2027.html
 
 Todos los feriados nacionales de 2027 que caen de lunes a viernes en México, Colombia, Chile, Perú y Argentina. Un feriado en lunes o viernes da un fin de semana de 3 días sin pedir permiso. Un feriado en martes o jueves da 4 días seguidos si pides el día del medio (el puente). Descarga las tablas en [CSV](https://nomadswipe.com/data/long-weekends-2027.csv) o agrégalas a tu calendario en [ICS](https://nomadswipe.com/data/long-weekends-2027.ics) (los dos archivos están en inglés e incluyen todos los países).
 
-Actualizado el 2026-12-15. 54 fines de semana largos y puentes en 5 países.
+Actualizado el 2026-12-26. 51 fines de semana largos y puentes en 5 países.
 
 #### Resumen
 
-- [México](https://nomadswipe.com/es/data/puentes-2027.html#mx): 7 fines de semana largos y 1 puente
+- [México](https://nomadswipe.com/es/data/puentes-2027.html#mx): 4 fines de semana largos y 1 puente
 
 - [Colombia](https://nomadswipe.com/es/data/puentes-2027.html#co): 14 fines de semana largos y 1 puente
 
@@ -12999,12 +13003,6 @@ vie 1 eneAño NuevoFin de semana largo (sin pedir día)30vie 1 ene al dom 3 ene
 lun 1 febDía de la ConstituciónFin de semana largo (sin pedir día)30sáb 30 ene al lun 1 feb
 
 lun 15 marNatalicio de Benito JuárezFin de semana largo (sin pedir día)30sáb 13 mar al lun 15 mar
-
-jue 25 marJueves Santo ([Semana Santa 2027](https://nomadswipe.com/es/semana-santa-2027.html))Fin de semana largo (sin pedir día)40jue 25 mar al dom 28 mar
-
-vie 26 marViernes Santo ([Semana Santa 2027](https://nomadswipe.com/es/semana-santa-2027.html))Fin de semana largo (sin pedir día)40jue 25 mar al dom 28 mar
-
-vie 30 abrDía del TrabajoFin de semana largo (sin pedir día)30vie 30 abr al dom 2 may
 
 jue 16 sepDía de la IndependenciaPuente (1 día a pedir)41jue 16 sep al dom 19 sep (pide vie 17 sep)
 
@@ -13046,7 +13044,13 @@ lun 15 novIndependencia de CartagenaFin de semana largo (sin pedir día)30sáb 1
 
 #### Chile (CL) 2027
 
-FechaFeriadoTipoDías seguidosDías a
+FechaFeriadoTipoDías seguidosDías a pedirPeriodo
+
+vie 1 eneAño NuevoFin de semana largo (sin pedir día)30vie 1 ene al dom 3 ene
+
+vie 26 marViernes Santo ([Semana Santa 2027](https://nomadswipe.com/es/semana-santa-2027.html))Fin de semana largo (sin pedir día)30vie 26 mar al dom 28 mar
+
+vie 21 mayDía de las Glorias NavalesFin de semana largo (sin pedir día)30vie 21 may al dom 23 may
 
 ## How NomadSwipe checks prices and facts in its guides
 

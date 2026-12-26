@@ -31,9 +31,6 @@ AR,Argentina,2027-10-11,Monday,Day of Respect for Cultural Diversity,Día del Re
 MX,Mexico,2027-01-01,Friday,New Year's Day,Año Nuevo,Long weekend (no PTO),3,0,2027-01-01,2027-01-03
 MX,Mexico,2027-02-01,Monday,Constitution Day,Día de la Constitución,Long weekend (no PTO),3,0,2027-01-30,2027-02-01
 MX,Mexico,2027-03-15,Monday,Benito Juárez's birthday,Natalicio de Benito Juárez,Long weekend (no PTO),3,0,2027-03-13,2027-03-15
-MX,Mexico,2027-03-25,Thursday,Maundy Thursday,Jueves Santo,Long weekend (no PTO),4,0,2027-03-25,2027-03-28
-MX,Mexico,2027-03-26,Friday,Good Friday,Viernes Santo,Long weekend (no PTO),4,0,2027-03-25,2027-03-28
-MX,Mexico,2027-04-30,Friday,Labour Day,Día del Trabajo,Long weekend (no PTO),3,0,2027-04-30,2027-05-02
 MX,Mexico,2027-09-16,Thursday,Independence Day,Día de la Independencia,Bridge day (1 PTO day),4,1,2027-09-16,2027-09-19
 MX,Mexico,2027-11-15,Monday,Revolution Day,Día de la Revolución,Long weekend (no PTO),3,0,2027-11-13,2027-11-15
 AT,Austria,2027-01-01,Friday,New Year's Day,Neujahr,Long weekend (no PTO),3,0,2027-01-01,2027-01-03
@@ -44,10 +41,8 @@ AT,Austria,2027-05-27,Thursday,Corpus Christi,Fronleichnam,Bridge day (1 PTO day
 AT,Austria,2027-10-26,Tuesday,National Holiday,Nationalfeiertag,Bridge day (1 PTO day),4,1,2027-10-23,2027-10-26
 AT,Austria,2027-11-01,Monday,All Saints' Day,Allerheiligen,Long weekend (no PTO),3,0,2027-10-30,2027-11-01
 BE,Belgium,2027-01-01,Friday,New Year's Day,Nieuwjaar,Long weekend (no PTO),3,0,2027-01-01,2027-01-03
-BE,Belgium,2027-03-26,Friday,Good Friday,Goede Vrijdag,Long weekend (no PTO),4,0,2027-03-26,2027-03-29
-BE,Belgium,2027-03-29,Monday,Easter Monday,Paasmaandag,Long weekend (no PTO),4,0,2027-03-26,2027-03-29
-BE,Belgium,2027-05-06,Thursday,Ascension Day,Onze Lieve Heer hemel,Long weekend (no PTO),4,0,2027-05-06,2027-05-09
-BE,Belgium,2027-05-07,Friday,Day after Ascension Day,Day after Ascension Day,Long weekend (no PTO),4,0,2027-05-06,2027-05-09
+BE,Belgium,2027-03-29,Monday,Easter Monday,Paasmaandag,Long weekend (no PTO),3,0,2027-03-27,2027-03-29
+BE,Belgium,2027-05-06,Thursday,Ascension Day,Onze Lieve Heer hemel,Bridge day (1 PTO day),4,1,2027-05-06,2027-05-09
 BE,Belgium,2027-05-17,Monday,Whit Monday,Pinkstermaandag,Long weekend (no PTO),3,0,2027-05-15,2027-05-17
 BE,Belgium,2027-11-01,Monday,All Saints' Day,Allerheiligen,Long weekend (no PTO),3,0,2027-10-30,2027-11-01
 BE,Belgium,2027-11-11,Thursday,Armistice Day,Wapenstilstand,Bridge day (1 PTO day),4,1,2027-11-11,2027-11-14
@@ -62,11 +57,14 @@ US,United States,2027-10-11,Monday,Columbus Day,Columbus Day,Long weekend (no PT
 US,United States,2027-11-11,Thursday,Veterans Day,Veterans Day,Bridge day (1 PTO day),4,1,2027-11-11,2027-11-14
 US,United States,2027-11-25,Thursday,Thanksgiving Day,Thanksgiving Day,Bridge day (1 PTO day),4,1,2027-11-25,2027-11-28
 US,United States,2027-12-24,Friday,Christmas Day,Christmas Day,Long weekend (no PTO),3,0,2027-12-24,2027-12-26
-GB,United Kingdom,2027-03-26,Friday,Good Friday,Good Friday,Long weekend (no PTO),3,0,2027-03-26,2027-03-28
-GB,United Kingdom,2027-05-03,Monday,Early May Bank Holiday,Early May Bank Holiday,Long weekend (no PTO),3,0,2027-05-01,2027-05-03
-GB,United Kingdom,2027-05-31,Monday,Spring Bank Holiday,Spring Bank Holiday,Long weekend (no PTO),3,0,2027-05-29,2027-05-31
-GB,United Kingdom,2027-12-27,Monday,Christmas Day,Christmas Day,Long weekend (no PTO),4,0,2027-12-25,2027-12-28
-GB,United Kingdom,2027-12-28,Tuesday,St. Stephen's Day,Boxing Day,Long weekend (no PTO),4,0,2027-12-25,2027-12-28
+GB,United Kingdom (England and Wales),2027-01-01,Friday,New Year's Day,New Year's Day,Long weekend (no PTO),3,0,2027-01-01,2027-01-03
+GB,United Kingdom (England and Wales),2027-03-26,Friday,Good Friday,Good Friday,Long weekend (no PTO),4,0,2027-03-26,2027-03-29
+GB,United Kingdom (England and Wales),2027-03-29,Monday,Easter Monday,Easter Monday,Long weekend (no PTO),4,0,2027-03-26,2027-03-29
+GB,United Kingdom (England and Wales),2027-05-03,Monday,Early May Bank Holiday,Early May Bank Holiday,Long weekend (no PTO),3,0,2027-05-01,2027-05-03
+GB,United Kingdom (England and Wales),2027-05-31,Monday,Spring Bank Holiday,Spring Bank Holiday,Long weekend (no PTO),3,0,2027-05-29,2027-05-31
+GB,United Kingdom (England and Wales),2027-08-30,Monday,Summer Bank Holiday,Summer Bank Holiday,Long weekend (no PTO),3,0,2027-08-28,2027-08-30
+GB,United Kingdom (England and Wales),2027-12-27,Monday,Christmas Day,Christmas Day,Long weekend (no PTO),4,0,2027-12-25,2027-12-28
+GB,United Kingdom (England and Wales),2027-12-28,Tuesday,St. Stephen's Day,Boxing Day,Long weekend (no PTO),4,0,2027-12-25,2027-12-28
 BR,Brazil,2027-01-01,Friday,New Year's Day,Confraternização Universal,Long weekend (no PTO),3,0,2027-01-01,2027-01-03
 BR,Brazil,2027-02-08,Monday,Carnival (optional day off),Carnaval (ponto facultativo),Long weekend (no PTO),4,0,2027-02-06,2027-02-09
 BR,Brazil,2027-02-09,Tuesday,Carnival (optional day off),Carnaval (ponto facultativo),Long weekend (no PTO),4,0,2027-02-06,2027-02-09

@@ -2,7 +2,8 @@
 Run `python tools/city-ics.py` from the repo root to (re)write the files, `python tools/city-ics.py --check` for the self-check.
 Holiday rows: Nager.Date national (global) holidays read 2026-12-14, the same source as the bundled long-weekend table in the app (Be6a41c);
 Thailand from OfficeHolidays "National Holiday" rows (Nager.Date has no Thailand data). Friday-closed counts: /alternatives/open-on-christmas-and-new-years-day.html (Bad037c, 9 Dec 2026).
-shortcut: the table is pasted in, not fetched; refresh it by hand each December (the dates are 2027 only), and regional holidays are left out."""
+shortcut: the table is pasted in, not fetched; refresh it by hand each December (the dates are 2027 only), and regional holidays are left out.
+Mexico corrected 2026-12-26: Maundy Thursday and Good Friday close banks only, and Labour Day stays on 1 May (B5dd623)."""
 import os, sys
 from datetime import date, timedelta
 
@@ -16,7 +17,7 @@ HOL = {
   "GR": ["2026-12-25 Christmas Day", "2027-01-01 New Year's Day", "2027-01-06 Epiphany", "2027-03-15 Clean Monday", "2027-03-25 Annunciation", "2027-03-25 Independence Day", "2027-04-30 Good Friday", "2027-05-01 Labour Day", "2027-05-02 Easter Sunday", "2027-05-03 Easter Monday", "2027-06-20 Pentecost", "2027-06-21 Whit Monday", "2027-08-15 Assumption Day", "2027-10-28 Ochi Day", "2027-12-25 Christmas Day", "2027-12-26 St. Stephen's Day"],
   "US": ["2026-12-25 Christmas Day", "2027-01-01 New Year's Day", "2027-01-18 Martin Luther King, Jr. Day", "2027-02-15 Presidents Day", "2027-05-31 Memorial Day", "2027-06-18 Juneteenth National Independence Day", "2027-07-05 Independence Day", "2027-09-06 Labour Day", "2027-10-11 Columbus Day", "2027-11-11 Veterans Day", "2027-11-25 Thanksgiving Day", "2027-12-24 Christmas Day"],
   "AR": ["2026-12-25 Christmas Day", "2027-01-01 New Year's Day", "2027-02-08 Carnival", "2027-02-09 Carnival", "2027-03-24 Day of Remembrance for Truth and Justice", "2027-03-26 Good Friday", "2027-04-02 Day of the Veterans and Fallen of the Malvinas War", "2027-05-01 Labour Day", "2027-05-25 May Revolution", "2027-06-20 General Manuel Belgrano Memorial Day", "2027-06-21 Anniversary of the Passing of General Martín Miguel de Güemes", "2027-07-09 Independence Day", "2027-08-16 General José de San Martín Memorial Day", "2027-10-11 Day of Respect for Cultural Diversity", "2027-11-20 National Sovereignty Day", "2027-12-08 Immaculate Conception Day", "2027-12-25 Christmas Day"],
-  "MX": ["2026-12-25 Christmas Day", "2027-01-01 New Year's Day", "2027-02-01 Constitution Day", "2027-03-15 Benito Juárez's birthday", "2027-03-25 Maundy Thursday", "2027-03-26 Good Friday", "2027-04-30 Labour Day", "2027-09-16 Independence Day", "2027-11-15 Revolution Day", "2027-12-25 Christmas Day"],
+  "MX": ["2026-12-25 Christmas Day", "2027-01-01 New Year's Day", "2027-02-01 Constitution Day", "2027-03-15 Benito Juárez's birthday", "2027-05-01 Labour Day", "2027-09-16 Independence Day", "2027-11-15 Revolution Day", "2027-12-25 Christmas Day"],
   "ES": ["2026-12-25 Christmas Day", "2027-01-01 New Year's Day", "2027-01-06 Epiphany", "2027-03-26 Good Friday", "2027-05-01 Labour Day", "2027-08-15 Assumption", "2027-10-12 National Day of Spain", "2027-11-01 All Saints Day", "2027-12-06 Constitution Day", "2027-12-08 Immaculate Conception", "2027-12-25 Christmas Day"],
   # no 2026-12-25 row: not a Thai public holiday (Bad037c)
   "TH": ["2027-01-01 New Year's Day", "2027-02-21 Makha Bucha", "2027-02-22 Makha Bucha (in lieu)", "2027-04-06 Chakri Day", "2027-04-13 Songkran", "2027-04-14 Songkran", "2027-04-15 Songkran", "2027-05-01 Labour Day", "2027-05-03 Labour Day (in lieu)", "2027-05-04 Coronation Day", "2027-05-20 Visakha Bucha Day", "2027-06-03 H.M. Queen's Birthday", "2027-07-19 Asahna Bucha Day", "2027-07-28 H.M. King's Birthday", "2027-08-12 H.M. Queen Mother's Birthday", "2027-10-13 The Passing of King Bhumibol", "2027-10-25 Chulalongkorn Day", "2027-12-06 King Bhumibol's Birthday", "2027-12-10 Constitution Day", "2027-12-31 New Year's Eve"],
@@ -85,7 +86,7 @@ def check(root="."):
         assert all(len(x.encode("utf-8")) <= 75 for x in lines), f"{slug}: line over 75 octets"
         unfolded = t.replace("\r\n ", "").split("\r\n")
         ev = [i for i, x in enumerate(unfolded) if x == "BEGIN:VEVENT"]
-        assert len(ev) == len(HOL[cc]) == unfolded.count("END:VEVENT") and len(ev) >= 10, slug
+        assert len(ev) == len(HOL[cc]) == unfolded.count("END:VEVENT") and len(ev) >= 8, slug
         uids = [x for x in unfolded if x.startswith("UID:")]
         assert len(set(uids)) == len(uids) == len(ev), f"{slug}: UIDs unique"
         assert unfolded.count(f"DTSTAMP:{STAMP}") == len(ev)
