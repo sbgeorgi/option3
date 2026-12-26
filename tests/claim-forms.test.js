@@ -33,3 +33,22 @@ test("the app's invite link opens the claim form in each language, before the /g
     assert.match(read(dir + "add-place.html"), /<(?:h2|details) id="claim">/);
   }
 });
+
+// B2a5444: a place picked on find-us-here arrives in the claim form as text, cut to the field's own limit, never over typed text.
+test('add-place.html: ?place= and ?city= fill the claim form', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'add-place.html'), 'utf8');
+  const script = [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('claim_place_name'));
+  const run = (search, typed = '') => {
+    const f = {};
+    for (const id of ['claim_place_name', 'claim_city']) {
+      const tag = src.match(new RegExp('<input id="' + id + '"[^>]*>'))[0];
+      f[id] = { value: typed, maxLength: Number(tag.match(/maxlength="(\d+)"/)[1]) };
+    }
+    require('vm').runInNewContext(script, { URLSearchParams, location: { search }, document: { getElementById: id => f[id] } });
+    return [f.claim_place_name.value, f.claim_city.value];
+  };
+  assert.deepEqual(run('?place=Caf%C3%A9+%3Cb%3E&city=Lisbon'), ['Café <b>', 'Lisbon']);
+  assert.equal(run('?place=' + 'a'.repeat(500))[0].length, 120);
+  assert.deepEqual(run('?place=X&city=Y', 'typed'), ['typed', 'typed']);
+  assert.deepEqual(run(''), ['', '']);
+});

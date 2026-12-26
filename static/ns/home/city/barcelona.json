@@ -1,0 +1,104 @@
+[
+ {
+  "slug": "barcelona-sagrada-familia",
+  "title": "Sagrada Família",
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Church",
+  "lat": 41.40369,
+  "lon": 2.17433,
+  "photo600": "city/barcelona/sagrada-familia-600.webp",
+  "credit": {
+   "title": "Fachada de la Sagrada Familia - 2026 - a",
+   "creator": "ProtoplasmaKid",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg"
+  }
+ },
+ {
+  "slug": "barcelona-park-guell",
+  "title": "Park Güell",
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Park",
+  "lat": 41.41361,
+  "lon": 2.15278,
+  "photo600": "city/barcelona/park-guell-600.webp",
+  "credit": {
+   "title": "Parc guell - panoramio",
+   "creator": "essetefano",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Parc_guell_-_panoramio.jpg"
+  }
+ },
+ {
+  "slug": "barcelona-casa-batllo",
+  "title": "Casa Batlló",
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Landmark",
+  "lat": 41.39158,
+  "lon": 2.16492,
+  "photo600": "city/barcelona/casa-batllo-600.webp",
+  "credit": {
+   "title": "Casa Batllo Overview Barcelona Spain cut",
+   "creator": "ChristianSchd",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Casa_Batllo_Overview_Barcelona_Spain_cut.jpg"
+  }
+ },
+ {
+  "slug": "barcelona-casa-mila",
+  "title": "Casa Milà",
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Landmark",
+  "lat": 41.39528,
+  "lon": 2.16167,
+  "photo600": "city/barcelona/casa-mila-600.webp",
+  "credit": {
+   "title": "Casa Milà, general view",
+   "creator": "Thomas Ledl",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Casa_Mil%C3%A0,_general_view.jpg"
+  }
+ },
+ {
+  "slug": "barcelona-barcelona-cathedral",
+  "title": "Barcelona Cathedral",
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Cathedral",
+  "lat": 41.38389,
+  "lon": 2.17639,
+  "photo600": "city/barcelona/barcelona-cathedral-600.webp",
+  "credit": {
+   "title": "Barcelona Cathedral Saint Eulalia",
+   "creator": "Fernando",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Barcelona_Cathedral_Saint_Eulalia.jpg"
+  }
+ },
+ {
+  "slug": "barcelona-la-boqueria",
+  "title": "La Boqueria",
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Market",
+  "lat": 41.38194,
+  "lon": 2.17194,
+  "photo600": "city/barcelona/la-boqueria-600.webp",
+  "credit": {
+   "title": "Barcelona - Mercat de Sant Josep (la Boqueria) - Entrance",
+   "creator": "Didier Descouens",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Mercat_de_Sant_Josep_(la_Boqueria)_-_Entrance.jpg"
+  }
+ }
+]

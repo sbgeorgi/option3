@@ -1,0 +1,141 @@
+[
+ {
+  "slug": "porto-luis-i-bridge",
+  "title": "Luís I Bridge",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Bridge",
+  "lat": 41.13986,
+  "lon": -8.60934,
+  "photo600": "city/porto/luis-i-bridge-600.webp",
+  "credit": {
+   "title": "Puente Don Luis I, Oporto, Portugal, 2012-05-09, DD 02",
+   "creator": "Diego Delso",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Puente_Don_Luis_I,_Oporto,_Portugal,_2012-05-09,_DD_02.JPG"
+  }
+ },
+ {
+  "slug": "porto-clerigos-tower",
+  "title": "Clérigos Tower",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Tower",
+  "lat": 41.14567,
+  "lon": -8.61458,
+  "photo600": "city/porto/clerigos-tower-600.webp",
+  "credit": {
+   "title": "Vitoria-Igreja e Torre dos Clérigos (1) (cropped)",
+   "creator": "António Amen",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Vitoria-Igreja_e_Torre_dos_Cl%C3%A9rigos_(1)_(cropped).jpg"
+  }
+ },
+ {
+  "slug": "porto-sao-bento-station",
+  "title": "São Bento Station",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Landmark",
+  "lat": 41.14556,
+  "lon": -8.61033,
+  "photo600": "city/porto/sao-bento-station-600.webp",
+  "credit": {
+   "title": "Exterior of São Bento train station 01",
+   "creator": "Kent Wang",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Exterior_of_S%C3%A3o_Bento_train_station_01.jpg"
+  }
+ },
+ {
+  "slug": "porto-palacio-da-bolsa",
+  "title": "Palácio da Bolsa",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Palace",
+  "lat": 41.14137,
+  "lon": -8.61543,
+  "photo600": "city/porto/palacio-da-bolsa-600.webp",
+  "credit": {
+   "title": "Exterior of Palácio da Bolsa no Porto 22",
+   "creator": "Kent Wang",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Pal%C3%A1cio_da_Bolsa_no_Porto_22.jpg"
+  }
+ },
+ {
+  "slug": "porto-casa-da-musica",
+  "title": "Casa da Música",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Concert hall",
+  "lat": 41.15861,
+  "lon": -8.63083,
+  "photo600": "city/porto/casa-da-musica-600.webp",
+  "credit": {
+   "title": "General views of Casa da Música 66",
+   "creator": "Kent Wang",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:General_views_of_Casa_da_M%C3%BAsica_66.jpg"
+  }
+ },
+ {
+  "slug": "porto-serralves",
+  "title": "Serralves",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Museum",
+  "lat": 41.1585,
+  "lon": -8.6577,
+  "photo600": "city/porto/serralves-600.webp",
+  "credit": {
+   "title": "Octagonal fountain in Serralves 99",
+   "creator": "Kent Wang",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Octagonal_fountain_in_Serralves_99.jpg"
+  }
+ },
+ {
+  "slug": "porto-porto-cathedral",
+  "title": "Porto Cathedral",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Cathedral",
+  "lat": 41.1428,
+  "lon": -8.6113,
+  "photo600": "city/porto/porto-cathedral-600.webp",
+  "credit": {
+   "title": "Catedral de Oporto, Portugal, 2012-05-09, DD 13",
+   "creator": "Diego Delso",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Catedral_de_Oporto,_Portugal,_2012-05-09,_DD_13.JPG"
+  }
+ },
+ {
+  "slug": "livraria-lello",
+  "title": "Livraria Lello",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Bookstore",
+  "rating": 3.8,
+  "lat": 41.1468,
+  "lon": -8.6149,
+  "photo1200": "photos/livraria-lello-1200.webp",
+  "photo600": "photos/livraria-lello-600.webp",
+  "tone": "#8f4f21",
+  "credit": {
+   "title": "Central staircase of the Lello Bookstore - Apr 2011",
+   "creator": "Ken & Nyetta",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Central_staircase_of_the_Lello_Bookstore_-_Apr_2011.jpg"
+  }
+ }
+]

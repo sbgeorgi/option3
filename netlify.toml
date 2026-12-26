@@ -115,6 +115,11 @@
     Cache-Control = "public, max-age=2592000"
 
 [[headers]]
+  for = "/static/ns/home/city/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
   for = "/static/ns/home/photos/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"

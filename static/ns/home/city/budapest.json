@@ -1,0 +1,121 @@
+[
+ {
+  "slug": "budapest-hungarian-parliament",
+  "title": "Hungarian Parliament",
+  "city": "Budapest",
+  "country": "Hungary",
+  "category": "Landmark",
+  "lat": 47.50694,
+  "lon": 19.04556,
+  "photo600": "city/budapest/hungarian-parliament-600.webp",
+  "credit": {
+   "title": "Hungarian Parliament Building from across the Danube, 2025-01-11",
+   "creator": "Kilyann Le Hen",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_from_across_the_Danube,_2025-01-11.jpg"
+  }
+ },
+ {
+  "slug": "budapest-fisherman-s-bastion",
+  "title": "Fisherman's Bastion",
+  "city": "Budapest",
+  "country": "Hungary",
+  "category": "Viewpoint",
+  "lat": 47.5027,
+  "lon": 19.0344,
+  "photo600": "city/budapest/fisherman-s-bastion-600.webp",
+  "credit": {
+   "title": "Halászbástya 2017",
+   "creator": "Brian Adamson",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hal%C3%A1szb%C3%A1stya_2017.jpg"
+  }
+ },
+ {
+  "slug": "budapest-szechenyi-thermal-bath",
+  "title": "Széchenyi Thermal Bath",
+  "city": "Budapest",
+  "country": "Hungary",
+  "category": "Thermal bath",
+  "lat": 47.51861,
+  "lon": 19.08194,
+  "photo600": "city/budapest/szechenyi-thermal-bath-600.webp",
+  "credit": {
+   "title": "Budapest Széchenyi Baths R02",
+   "creator": "Marc Ryckaert ( MJJR )",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Budapest_Sz%C3%A9chenyi_Baths_R02.jpg"
+  }
+ },
+ {
+  "slug": "budapest-szechenyi-chain-bridge",
+  "title": "Széchenyi Chain Bridge",
+  "city": "Budapest",
+  "country": "Hungary",
+  "category": "Bridge",
+  "lat": 47.49889,
+  "lon": 19.04361,
+  "photo600": "city/budapest/szechenyi-chain-bridge-600.webp",
+  "credit": {
+   "title": "Széchenyi Chain Bridge in Budapest at night",
+   "creator": "Wilfredo Rodríguez (Wilfredor)",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg"
+  }
+ },
+ {
+  "slug": "budapest-matthias-church",
+  "title": "Matthias Church",
+  "city": "Budapest",
+  "country": "Hungary",
+  "category": "Church",
+  "lat": 47.50194,
+  "lon": 19.03417,
+  "photo600": "city/budapest/matthias-church-600.webp",
+  "credit": {
+   "title": "MatyasTemplomFotoThalerTamas20162",
+   "creator": "Thaler Tamas",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:MatyasTemplomFotoThalerTamas20162.JPG"
+  }
+ },
+ {
+  "slug": "budapest-st-stephen-s-basilica",
+  "title": "St. Stephen's Basilica",
+  "city": "Budapest",
+  "country": "Hungary",
+  "category": "Church",
+  "lat": 47.50083,
+  "lon": 19.05389,
+  "photo600": "city/budapest/st-stephen-s-basilica-600.webp",
+  "credit": {
+   "title": "Budapest Szent Istvan Bazilika R01",
+   "creator": "Marc Ryckaert ( MJJR )",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Budapest_Szent_Istvan_Bazilika_R01.jpg"
+  }
+ },
+ {
+  "slug": "budapest-great-market-hall",
+  "title": "Great Market Hall",
+  "city": "Budapest",
+  "country": "Hungary",
+  "category": "Market",
+  "lat": 47.48667,
+  "lon": 19.05889,
+  "photo600": "city/budapest/great-market-hall-600.webp",
+  "credit": {
+   "title": "VasarcsarnokFotoThalerTamas",
+   "creator": "Thaler Tamas",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:VasarcsarnokFotoThalerTamas.JPG"
+  }
+ }
+]

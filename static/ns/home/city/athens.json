@@ -1,0 +1,141 @@
+[
+ {
+  "slug": "athens-parthenon",
+  "title": "Parthenon",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "Landmark",
+  "lat": 37.9715,
+  "lon": 23.7266,
+  "photo600": "city/athens/parthenon-600.webp",
+  "credit": {
+   "title": "The Parthenon in Athens",
+   "creator": "Steve Swayne",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg"
+  }
+ },
+ {
+  "slug": "athens-temple-of-hephaestus",
+  "title": "Temple of Hephaestus",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "Landmark",
+  "lat": 37.97556,
+  "lon": 23.72139,
+  "photo600": "city/athens/temple-of-hephaestus-600.webp",
+  "credit": {
+   "title": "Temple of Hephaestus viewed from the Stoa of Attalos in Athens, Greece",
+   "creator": "Julian Lupyan",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Temple_of_Hephaestus_viewed_from_the_Stoa_of_Attalos_in_Athens,_Greece.jpg"
+  }
+ },
+ {
+  "slug": "athens-odeon-of-herodes-atticus",
+  "title": "Odeon of Herodes Atticus",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "Theatre",
+  "lat": 37.97076,
+  "lon": 23.72444,
+  "photo600": "city/athens/odeon-of-herodes-atticus-600.webp",
+  "credit": {
+   "title": "Odeon of Herodes Atticus (34580450331)",
+   "creator": "Robert Anders from Hamburg, Germany",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Odeon_of_Herodes_Atticus_(34580450331).jpg"
+  }
+ },
+ {
+  "slug": "athens-panathenaic-stadium",
+  "title": "Panathenaic Stadium",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "Landmark",
+  "lat": 37.96833,
+  "lon": 23.74111,
+  "photo600": "city/athens/panathenaic-stadium-600.webp",
+  "credit": {
+   "title": "Panathenaic Stadium - panoramio (1)",
+   "creator": "Mister No",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Panathenaic_Stadium_-_panoramio_(1).jpg"
+  }
+ },
+ {
+  "slug": "athens-mount-lycabettus",
+  "title": "Mount Lycabettus",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "Viewpoint",
+  "lat": 37.97778,
+  "lon": 23.74167,
+  "photo600": "city/athens/mount-lycabettus-600.webp",
+  "credit": {
+   "title": "Λυκαβηττός - Mount Lycabettus",
+   "creator": "Apaleutos25",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%CE%9B%CF%85%CE%BA%CE%B1%CE%B2%CE%B7%CF%84%CF%84%CF%8C%CF%82_-_Mount_Lycabettus.jpg"
+  }
+ },
+ {
+  "slug": "athens-temple-of-olympian-zeus",
+  "title": "Temple of Olympian Zeus",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "Landmark",
+  "lat": 37.96937,
+  "lon": 23.73308,
+  "photo600": "city/athens/temple-of-olympian-zeus-600.webp",
+  "credit": {
+   "title": "L'Olympieion (Athènes) (30776483926)",
+   "creator": "Jean-Pierre Dalbéra from Paris, France",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:L%27Olympieion_(Ath%C3%A8nes)_(30776483926).jpg"
+  }
+ },
+ {
+  "slug": "athens-national-archaeological-museum",
+  "title": "National Archaeological Museum",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "Museum",
+  "lat": 37.98917,
+  "lon": 23.73222,
+  "photo600": "city/athens/national-archaeological-museum-600.webp",
+  "credit": {
+   "title": "Archäologisches Nationalmuseum Athen",
+   "creator": "Thomas Wolf , www.foto-tw.de",
+   "licence": "CC BY-SA 3.0 de",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Arch%C3%A4ologisches_Nationalmuseum_Athen.jpg"
+  }
+ },
+ {
+  "slug": "acropolis-museum",
+  "title": "Acropolis Museum",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "History museum",
+  "rating": 4.7,
+  "lat": 37.9684,
+  "lon": 23.7285,
+  "photo1200": "photos/acropolis-museum-1200.webp",
+  "photo600": "photos/acropolis-museum-600.webp",
+  "tone": "#71a1d4",
+  "credit": {
+   "title": "Acropolis Museum in Athens with Acropolis View",
+   "creator": "Pinterpandai.com",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Acropolis_Museum_in_Athens_with_Acropolis_View.jpg"
+  }
+ }
+]

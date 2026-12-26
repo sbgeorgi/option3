@@ -1,0 +1,104 @@
+[
+ {
+  "slug": "rome-colosseum",
+  "title": "Colosseum",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Landmark",
+  "lat": 41.8903,
+  "lon": 12.4922,
+  "photo600": "city/rome/colosseum-600.webp",
+  "credit": {
+   "title": "Colosseo 2020",
+   "creator": "FeaturedPics",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg"
+  }
+ },
+ {
+  "slug": "rome-pantheon",
+  "title": "Pantheon",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Landmark",
+  "lat": 41.8986,
+  "lon": 12.4768,
+  "photo600": "city/rome/pantheon-600.webp",
+  "credit": {
+   "title": "Pantheon (Rome) - Right side and front",
+   "creator": "NikonZ7II",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg"
+  }
+ },
+ {
+  "slug": "rome-trevi-fountain",
+  "title": "Trevi Fountain",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Fountain",
+  "lat": 41.90083,
+  "lon": 12.48306,
+  "photo600": "city/rome/trevi-fountain-600.webp",
+  "credit": {
+   "title": "Trevi Fountain - Roma cropped",
+   "creator": "NikonZ7II",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Trevi_Fountain_-_Roma_cropped.jpg"
+  }
+ },
+ {
+  "slug": "rome-castel-sant-angelo",
+  "title": "Castel Sant'Angelo",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Castle",
+  "lat": 41.9031,
+  "lon": 12.4663,
+  "photo600": "city/rome/castel-sant-angelo-600.webp",
+  "credit": {
+   "title": "Roma - Castel Sant'Angelo - 202209222015",
+   "creator": "RIphoto",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Roma_-_Castel_Sant%27Angelo_-_202209222015.jpg"
+  }
+ },
+ {
+  "slug": "rome-piazza-navona",
+  "title": "Piazza Navona",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Square",
+  "lat": 41.899,
+  "lon": 12.4731,
+  "photo600": "city/rome/piazza-navona-600.webp",
+  "credit": {
+   "title": "Piazza Navona (Rome) at night",
+   "creator": "NikonZ7II",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Piazza_Navona_(Rome)_at_night.jpg"
+  }
+ },
+ {
+  "slug": "rome-roman-forum",
+  "title": "Roman Forum",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Landmark",
+  "lat": 41.8922,
+  "lon": 12.4852,
+  "photo600": "city/rome/roman-forum-600.webp",
+  "credit": {
+   "title": "Foro Romano Musei Capitolini Roma",
+   "creator": "Wolfgang Moroder",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg"
+  }
+ }
+]

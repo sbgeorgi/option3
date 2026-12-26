@@ -95,6 +95,7 @@
     card.append(el("p", "fu-kicker", "Find us here"), el("h2", "", place.name), el("p", "fu-city", place.city),
       el("p", "fu-brand", "Find us on NomadSwipe"), box,
       el("p", "fu-scan", "Scan with your phone. Free app for Android and iPhone."), el("p", "fu-url", link.replace("https://", "")));
+    $("fu-claim").href = "/add-place.html?" + new URLSearchParams({ place: place.name, city: place.city }) + "#claim";
     say(place.name + " is in the " + place.city + " deck. Your card is below.");
     $("fu-out").hidden = false;
   }

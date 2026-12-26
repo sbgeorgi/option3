@@ -1,0 +1,104 @@
+[
+ {
+  "slug": "mexico-city-palacio-de-bellas-artes",
+  "title": "Palacio de Bellas Artes",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "category": "Theatre",
+  "lat": 19.4353,
+  "lon": -99.1414,
+  "photo600": "city/mexico-city/palacio-de-bellas-artes-600.webp",
+  "credit": {
+   "title": "Bellas Artes 01",
+   "creator": "Xavier Quetzalcoatl Contreras Castillo",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Bellas_Artes_01.jpg"
+  }
+ },
+ {
+  "slug": "mexico-city-chapultepec-castle",
+  "title": "Chapultepec Castle",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "category": "Castle",
+  "lat": 19.42056,
+  "lon": -99.18167,
+  "photo600": "city/mexico-city/chapultepec-castle-600.webp",
+  "credit": {
+   "title": "Chapultepec Castle Mexico City",
+   "creator": "Sisgeo",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Chapultepec_Castle_Mexico_City.webp"
+  }
+ },
+ {
+  "slug": "mexico-city-museo-soumaya",
+  "title": "Museo Soumaya",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "category": "Museum",
+  "lat": 19.4407,
+  "lon": -99.2046,
+  "photo600": "city/mexico-city/museo-soumaya-600.webp",
+  "credit": {
+   "title": "Museo Soumaya, Ciudad de México, México, 2015-07-18, DD 12",
+   "creator": "Diego Delso",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Museo_Soumaya,_Ciudad_de_M%C3%A9xico,_M%C3%A9xico,_2015-07-18,_DD_12.JPG"
+  }
+ },
+ {
+  "slug": "mexico-city-angel-of-independence",
+  "title": "Angel of Independence",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "category": "Landmark",
+  "lat": 19.427,
+  "lon": -99.16771,
+  "photo600": "city/mexico-city/angel-of-independence-600.webp",
+  "credit": {
+   "title": "Angel de la independencia170409",
+   "creator": "Carlos Valenzuela",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Angel_de_la_independencia170409.jpg"
+  }
+ },
+ {
+  "slug": "mexico-city-frida-kahlo-museum",
+  "title": "Frida Kahlo Museum",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "category": "Museum",
+  "lat": 19.35514,
+  "lon": -99.16253,
+  "photo600": "city/mexico-city/frida-kahlo-museum-600.webp",
+  "credit": {
+   "title": "Museo Frida Kahlo",
+   "creator": "Nachtwächter",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Museo_Frida_Kahlo.JPG"
+  }
+ },
+ {
+  "slug": "mexico-city-metropolitan-cathedral",
+  "title": "Metropolitan Cathedral",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "category": "Cathedral",
+  "lat": 19.43439,
+  "lon": -99.13308,
+  "photo600": "city/mexico-city/metropolitan-cathedral-600.webp",
+  "credit": {
+   "title": "Catedral y Sagrario Metropolitano 33",
+   "creator": "Ulisesmorales",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Catedral_y_Sagrario_Metropolitano_33.jpg"
+  }
+ }
+]

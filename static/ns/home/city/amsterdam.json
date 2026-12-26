@@ -1,0 +1,87 @@
+[
+ {
+  "slug": "amsterdam-rijksmuseum",
+  "title": "Rijksmuseum",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Museum",
+  "lat": 52.36,
+  "lon": 4.8853,
+  "photo600": "city/amsterdam/rijksmuseum-600.webp",
+  "credit": {
+   "title": "South facade of the Rijksmuseum Amsterdam (DSCF0528)",
+   "creator": "Trougnouf (Benoit Brummer)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:South_facade_of_the_Rijksmuseum_Amsterdam_(DSCF0528).jpg"
+  }
+ },
+ {
+  "slug": "amsterdam-magere-brug",
+  "title": "Magere Brug",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Bridge",
+  "lat": 52.36361,
+  "lon": 4.9025,
+  "photo600": "city/amsterdam/magere-brug-600.webp",
+  "credit": {
+   "title": "Amsterdam Magere Brug 3",
+   "creator": "Zairon",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Amsterdam_Magere_Brug_3.jpg"
+  }
+ },
+ {
+  "slug": "amsterdam-nemo-science-museum",
+  "title": "NEMO Science Museum",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Museum",
+  "lat": 52.37408,
+  "lon": 4.91235,
+  "photo600": "city/amsterdam/nemo-science-museum-600.webp",
+  "credit": {
+   "title": "Armsterdam - panoramio",
+   "creator": "pj soans",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Armsterdam_-_panoramio.jpg"
+  }
+ },
+ {
+  "slug": "amsterdam-westerkerk",
+  "title": "Westerkerk",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Church",
+  "lat": 52.37444,
+  "lon": 4.88361,
+  "photo600": "city/amsterdam/westerkerk-600.webp",
+  "credit": {
+   "title": "Amsterdam (NL), Westerkerk -- 2015 -- 7186",
+   "creator": "Dietmar Rabich",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Amsterdam_(NL),_Westerkerk_--_2015_--_7186.jpg"
+  }
+ },
+ {
+  "slug": "amsterdam-vondelpark",
+  "title": "Vondelpark",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Park",
+  "lat": 52.358,
+  "lon": 4.868,
+  "photo600": "city/amsterdam/vondelpark-600.webp",
+  "credit": {
+   "title": "Amsterdam, Vondelpark, at the pond-2",
+   "creator": "Dguendel",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Amsterdam,_Vondelpark,_at_the_pond-2.jpg"
+  }
+ }
+]

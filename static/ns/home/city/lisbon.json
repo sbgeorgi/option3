@@ -1,0 +1,107 @@
+[
+ {
+  "slug": "lisbon-belem-tower",
+  "title": "Belém Tower",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Tower",
+  "lat": 38.69167,
+  "lon": -9.21611,
+  "photo600": "city/lisbon/belem-tower-600.webp",
+  "credit": {
+   "title": "Torre Belém April 2009-4a",
+   "creator": "Alvesgaspar",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Torre_Bel%C3%A9m_April_2009-4a.jpg"
+  }
+ },
+ {
+  "slug": "lisbon-jeronimos-monastery",
+  "title": "Jerónimos Monastery",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Monastery",
+  "lat": 38.69778,
+  "lon": -9.20611,
+  "photo600": "city/lisbon/jeronimos-monastery-600.webp",
+  "credit": {
+   "title": "1502 legte König Manuel I. den Grundstein für das Hieronymus Kloster in Lissabon. 06",
+   "creator": "Holger Uwe Schmitt",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:1502_legte_K%C3%B6nig_Manuel_I._den_Grundstein_f%C3%BCr_das_Hieronymus_Kloster_in_Lissabon._06.jpg"
+  }
+ },
+ {
+  "slug": "lisbon-santa-justa-lift",
+  "title": "Santa Justa Lift",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Landmark",
+  "lat": 38.71222,
+  "lon": -9.13944,
+  "photo600": "city/lisbon/santa-justa-lift-600.webp",
+  "credit": {
+   "title": "Elevador de Santa Justa from Rua de Santa Justa",
+   "creator": "Dicklyon",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Elevador_de_Santa_Justa_from_Rua_de_Santa_Justa.jpg"
+  }
+ },
+ {
+  "slug": "lisbon-carmo-convent",
+  "title": "Carmo Convent",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Monastery",
+  "lat": 38.71222,
+  "lon": -9.14,
+  "photo600": "city/lisbon/carmo-convent-600.webp",
+  "credit": {
+   "title": "Nave of Igreja do Convento do Carmo (Lisbon) 81",
+   "creator": "Kent Wang",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Nave_of_Igreja_do_Convento_do_Carmo_(Lisbon)_81.jpg"
+  }
+ },
+ {
+  "slug": "lisbon-national-tile-museum",
+  "title": "National Tile Museum",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Museum",
+  "lat": 38.72444,
+  "lon": -9.11389,
+  "photo600": "city/lisbon/national-tile-museum-600.webp",
+  "credit": {
+   "title": "Convento da Madre de Deus - Lisboa - Portugal (46913633574)",
+   "creator": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Convento_da_Madre_de_Deus_-_Lisboa_-_Portugal_(46913633574).jpg"
+  }
+ },
+ {
+  "slug": "oceanario",
+  "title": "Oceanário de Lisboa",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Aquarium",
+  "rating": 4.5,
+  "lat": 38.7635,
+  "lon": -9.0937,
+  "photo1200": "photos/oceanario-1200.webp",
+  "photo600": "photos/oceanario-600.webp",
+  "tone": "#276797",
+  "credit": {
+   "title": "Lisbon Oceanarium (39808601264)",
+   "creator": "Enrico Strocchi from Forlì, Italy",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Lisbon_Oceanarium_(39808601264).jpg"
+  }
+ }
+]

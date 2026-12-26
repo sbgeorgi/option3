@@ -57,6 +57,8 @@ test("a listed place gets a card", async () => {
   assert.equal(el("fu-out").hidden, false);
   const text = el("fu-card").textContentAll;
   for (const s of ["Pastéis de Belém", "Lisbon", "Find us on NomadSwipe", "/go/app/venue/pasteis-de-belem-lisbon?d=lisbon"]) assert.ok(text.includes(s), s);
+  const claim = new URL(el("fu-claim").href, "https://nomadswipe.com");
+  assert.deepEqual([claim.pathname, claim.hash, claim.searchParams.get("place"), claim.searchParams.get("city")], ["/add-place.html", "#claim", "Pastéis de Belém", "Lisbon"]);
 });
 
 test("a place that is not found gets the request forms, no card and no claim that it is listed", async () => {
