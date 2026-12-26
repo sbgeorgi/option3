@@ -50,7 +50,8 @@
   if (android && /Mobile/.test(ua) && !TR["Open NomadSwipe"] && !de.classList.contains("ns-played")) [].forEach.call(q('header.top a.get[href^="/go/app/"]'), function (a) { a.textContent = "Get it on Google Play"; });
   // iPhone hand-off: the App Store passes nothing, so the tap itself copies the city for the app's first-open paste button (user gesture, no IP/UA matching).
   // shortcut: the city is data-city on this script tag or "<city>-N-day-itinerary" in the slug; other pages copy nothing. Upgrade by adding data-city when more page types name a city.
-  function cityToken() { var c = (sc && sc.getAttribute("data-city")) || ((/^([a-z0-9]+(?:-[a-z0-9]+)*?)-\d+-days?-itinerary$/.exec(slug) || [])[1]); return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c || "") ? "nomadswipe:city=" + c : ""; }
+  var APP_CITY = { nyc: "new-york-city", bali: "denpasar", "las-vegas": "", valencia: "" }; // same list and reason as netlify/edge-functions/go.js; the test compares them
+  function cityToken() { var c = (sc && sc.getAttribute("data-city")) || ((/^([a-z0-9]+(?:-[a-z0-9]+)*?)-\d+-days?-itinerary$/.exec(slug) || [])[1]); if (Object.prototype.hasOwnProperty.call(APP_CITY, c)) c = APP_CITY[c]; return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c || "") ? "nomadswipe:city=" + c : ""; }
   function copyCity() { var t = cityToken(); if (t && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(function () {}); }
   window.NS.cityToken = cityToken;
   d.addEventListener("click", function (e) {
