@@ -134,7 +134,7 @@ test("the guest message carries the card's exact link; a refused clipboard shows
   const link = hostLink("Lisboa", "Casa & Azul #1"), sent = new URL(els["hc-wa"].href);
   assert.equal(sent.origin + sent.pathname, "https://wa.me/");
   assert.equal(sent.searchParams.get("text"), els["hc-msg"].value);
-  assert.ok(els["hc-msg"].value.startsWith("Casa & Azul #1 te da la bienvenida. Desliza") && els["hc-msg"].value.endsWith("\n" + link + "\nEn iPhone: toca “Elegir una ciudad en su lugar” (o “Nuevo viaje” si permitiste la ubicación) y elige Lisboa."));
+  assert.ok(els["hc-msg"].value.startsWith("Casa & Azul #1 te da la bienvenida. Desliza") && els["hc-msg"].value.endsWith("\n" + link + "\nEn iPhone: toca “Elegir una ciudad” y elige Lisboa. ¿Ya hay un viaje abierto? Toca su nombre arriba y luego “Nuevo viaje” dos veces."));
   assert.equal(els["hc-link"].textContent, link);
   assert.equal(els["hc-msg"].hidden, true);
   els["hc-copy"].on.click();
@@ -144,7 +144,7 @@ test("the guest message carries the card's exact link; a refused clipboard shows
 
 test("guidebook text: an optional tip in the card's language, counted apart from the QR card", () => {
   const { guidebookText, cardText } = require("../for-hosts.js");
-  for (const [lang, tip, ios] of [["en", "Optional tip: swipe", /^On iPhone: .*“Pick a city instead”.*“Start new trip”.* then Lisbon\.$/], ["es", "Un consejo opcional: desliza", /^En iPhone: .* elige Lisboa\.$/], ["pt", "Uma dica opcional: deslize", /^No iPhone: .* escolha Lisboa\.$/]]) {
+  for (const [lang, tip, ios] of [["en", "Optional tip: swipe", /^On iPhone: tap “Pick a city”, then Lisbon\. .*“New trip”, then “Start new trip”\.$/], ["es", "Un consejo opcional: desliza", /^En iPhone: .* elige Lisboa\. /], ["pt", "Uma dica opcional: deslize", /^No iPhone: .* escolha Lisboa\. /]]) {
     const s = guidebookText(cardText(lang, "Lisbon", "Casa Azul", "x"), hostLink("Lisbon", "Casa Azul"));
     assert.ok(s.startsWith(tip), s);
     const lines = s.split("\n");

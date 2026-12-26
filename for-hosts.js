@@ -22,15 +22,15 @@
     en: { lang: "en", hi: "Welcome", hiAt: "Welcome to {n}", title: "12 places to try in {c}", tips: "My own favourites: ______________________________",
       lead: "Swipe real places in {c}, keep the ones you like and see them on one map.", scan: "Scan to swipe the {c} deck",
       free: "Free in the NomadSwipe app, on Android and iPhone", alt: "QR code that opens {u}",
-      ios: "On iPhone: tap “Pick a city instead” (or “Start new trip” if you allowed location), then {c}." },
+      ios: "On iPhone: tap “Pick a city”, then {c}. Already in a trip? Tap its name at the top, “New trip”, then “Start new trip”." },
     es: { lang: "es", hi: "Te damos la bienvenida", hiAt: "{n} te da la bienvenida", title: "12 lugares para probar en {c}", tips: "Mis favoritos: ______________________________",
       lead: "Desliza lugares reales de {c}, guarda los que te gusten y míralos en un mapa.", scan: "Escanea y desliza los lugares de {c}",
       free: "Gratis en la app NomadSwipe, para Android y iPhone", alt: "Código QR que abre {u}",
-      ios: "En iPhone: toca “Elegir una ciudad en su lugar” (o “Nuevo viaje” si permitiste la ubicación) y elige {c}." },
+      ios: "En iPhone: toca “Elegir una ciudad” y elige {c}. ¿Ya hay un viaje abierto? Toca su nombre arriba y luego “Nuevo viaje” dos veces." },
     pt: { lang: "pt-BR", hi: "Boas-vindas", hiAt: "{n} te dá as boas-vindas", title: "12 lugares para conhecer em {c}", tips: "Meus favoritos: ______________________________",
       lead: "Deslize por lugares reais em {c}, guarde os que gostar e veja todos num mapa.", scan: "Escaneie e deslize pelos lugares de {c}",
       free: "Grátis no app NomadSwipe, para Android e iPhone", alt: "Código QR que abre {u}",
-      ios: "No iPhone: toque em “Escolher uma cidade” (ou “Começar nova viagem” se você permitiu a localização) e escolha {c}." }
+      ios: "No iPhone: toque em “Escolher uma cidade” e escolha {c}. Já há uma viagem aberta? Toque no nome dela no topo, em “Nova viagem” e em “Começar nova viagem”." }
   };
   // Cities of the list whose name differs on a Spanish or Portuguese card: [es, pt].
   var NAMES = { "Mexico City": ["Ciudad de México", "Cidade do México"], "New York City": ["Nueva York", "Nova York"], London: ["Londres", "Londres"],
