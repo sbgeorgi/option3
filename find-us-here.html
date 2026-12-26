@@ -53,35 +53,35 @@
 </style>
 </head>
 <body class="ns-g3">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/">NomadSwipe</a>
 </div></header>
 <main id="main" class="wrap">
-  <div class="ns-mast"><h1>Is your place on NomadSwipe?</h1></div>
-  <p class="lead">For cafes, hostels and sights. Look your place up in the city deck, then print a small "Find us here" card with a QR code for your counter. Free, no sign-up.</p>
+  <div class="ns-mast"><h1 data-t="h1">Is your place on NomadSwipe?</h1></div>
+  <p class="lead" data-t="lead">For cafes, hostels and sights. Look your place up in the city deck, then print a small "Find us here" card with a QR code for your counter. Free, no sign-up.</p>
   <section class="tool" aria-labelledby="tool-h">
-    <h2 id="tool-h">Find your place</h2>
+    <h2 id="tool-h" data-t="h2">Find your place</h2>
     <form id="fu-form">
       <div class="pk-row">
-        <label>City <input type="text" id="fu-city" maxlength="60" autocomplete="address-level2" required></label>
-        <label>Your place's name <input type="text" id="fu-name" maxlength="80" autocomplete="organization" required></label>
+        <label><span data-t="city">City</span> <input type="text" id="fu-city" maxlength="60" autocomplete="address-level2" required></label>
+        <label><span data-t="name">Your place's name</span> <input type="text" id="fu-name" maxlength="80" autocomplete="organization" required></label>
       </div>
-      <p><button type="submit" class="btn sec" id="fu-go" disabled>Look it up</button></p>
-      <p class="fu-note">Your search sends the city and the name to our database to look in the deck.</p>
+      <p><button type="submit" class="btn sec" id="fu-go" data-t="go" disabled>Look it up</button></p>
+      <p class="fu-note" data-t="note">Your search sends the city and the name to our database to look in the deck.</p>
     </form>
     <noscript><p>This search needs JavaScript.</p></noscript>
     <p id="fu-status" role="status"></p>
     <div id="fu-choices"></div>
     <ul id="fu-miss" hidden>
-      <li><a href="/for-hostels.html">I run a hostel</a></li>
-      <li><a href="/for-cafes.html">I run a cafe</a></li>
-      <li><a href="/add-place.html">Add another kind of place</a></li>
+      <li data-en><a href="/for-hostels.html">I run a hostel</a></li>
+      <li data-en><a href="/for-cafes.html">I run a cafe</a></li>
+      <li><a id="fu-add" data-t="add" href="/add-place.html">Add another kind of place</a></li>
     </ul>
     <div id="fu-out" hidden>
       <div id="fu-card" class="fu-card" aria-label="Your counter card"></div>
-      <p><button type="button" class="btn sec" id="fu-print">Print the card</button> <span class="fu-note">In the print dialog choose paper size A6, with margins off.</span></p>
-      <p><a id="fu-claim" href="/add-place.html#claim">Wrong or missing detail? Claim or correct this place</a> &middot; <a href="/for-hosts.html">Print a free guest card</a></p>
+      <p><button type="button" class="btn sec" id="fu-print" data-t="print">Print the card</button> <span class="fu-note" data-t="paper">In the print dialog choose paper size A6, with margins off.</span></p>
+      <p><a id="fu-claim" data-t="claim" href="/add-place.html#claim">Wrong or missing detail? Claim or correct this place</a> &middot; <a id="fu-guest" data-t="guest" href="/for-hosts.html">Print a free guest card</a></p>
     </div>
   </section>
 </main>

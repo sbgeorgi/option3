@@ -83,40 +83,79 @@
   var $ = function (id) { return document.getElementById(id); };
   var latest = 0; // an answer to an older search is dropped
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  // ?lang=pt or es: pt/estabelecimentos.html and es/locales.html link here. English is the text in the page and the second argument of t().
+  var T = {
+    pt: {
+      title: "Encontre-nos aqui: cartão com QR code para o balcão | NomadSwipe", skip: "Pular para o conteúdo", h1: "Seu lugar está no NomadSwipe?",
+      lead: "Para cafés, hostels e atrações. Procure seu lugar nos cartões da cidade e imprima um cartão pequeno “Encontre-nos aqui” com QR code para o balcão. Grátis, sem cadastro.",
+      h2: "Encontre seu lugar", city: "Cidade", name: "Nome do seu lugar", go: "Procurar",
+      note: "A busca envia a cidade e o nome ao nosso banco de dados para procurar nos cartões.", add: "Enviar meu lugar", print: "Imprimir o cartão",
+      paper: "Na janela de impressão, escolha papel A6 e desligue as margens.", claim: "Algo errado ou faltando? Reivindique ou corrija este lugar", guest: "Imprima um cartão grátis para hóspedes",
+      card: "Seu cartão para o balcão", qr: "QR code que abre {0}", kicker: "Encontre-nos aqui", brand: "Estamos no NomadSwipe", scan: "Aponte a câmera do celular. App grátis para Android e iPhone.",
+      found: "{0} está nos cartões de {1}. Seu cartão está abaixo.", miss: "Não encontramos “{0}” em {1}. Confira como escreveu ou envie o lugar pelo formulário.",
+      pick: "Algum destes é o seu lugar? Escolha para fazer o cartão.", none: "Nenhum destes é o meu", empty: "Digite a cidade e o nome do seu lugar.",
+      looking: "Procurando nos cartões de {0}.", error: "A busca não carregou. Tente de novo daqui a pouco."
+    },
+    es: {
+      title: "Encuéntranos aquí: tarjeta con código QR para el mostrador | NomadSwipe", skip: "Saltar al contenido", h1: "¿Tu local está en NomadSwipe?",
+      lead: "Para cafés, hostales y lugares de interés. Busca tu local en las tarjetas de la ciudad e imprime una tarjeta pequeña “Encuéntranos aquí” con código QR para el mostrador. Gratis, sin registro.",
+      h2: "Encuentra tu local", city: "Ciudad", name: "Nombre de tu local", go: "Buscar",
+      note: "La búsqueda envía la ciudad y el nombre a nuestra base de datos para buscar en las tarjetas.", add: "Enviar mi local", print: "Imprimir la tarjeta",
+      paper: "En la ventana de impresión, elige papel A6 y quita los márgenes.", claim: "¿Algún dato falta o está mal? Reclama o corrige este lugar", guest: "Imprime una tarjeta gratis para huéspedes",
+      card: "Tu tarjeta para el mostrador", qr: "Código QR que abre {0}", kicker: "Encuéntranos aquí", brand: "Estamos en NomadSwipe", scan: "Escanéalo con el teléfono. App gratis para Android y iPhone.",
+      found: "{0} está en las tarjetas de {1}. Tu tarjeta está abajo.", miss: "No encontramos “{0}” en {1}. Revisa cómo lo escribiste o envía el local con el formulario.",
+      pick: "¿Alguno de estos es tu local? Elígelo para hacer la tarjeta.", none: "Ninguno es el mío", empty: "Escribe la ciudad y el nombre de tu local.",
+      looking: "Buscando en las tarjetas de {0}.", error: "La búsqueda no cargó. Inténtalo de nuevo en un momento."
+    }
+  };
+  var q = new URLSearchParams(location.search), lang = /^(pt|es)$/.test(q.get("lang")) ? q.get("lang") : "", said = T[lang] || {};
+  var addPlace = (lang && "/" + lang) + "/add-place.html";
+  function t(key, english) { var a = arguments; return (said[key] || english).replace(/\{(\d)\}/g, function (m, i) { return a[+i + 2]; }); }
+  if (lang) {
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "es";
+    document.title = said.title;
+    document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = said[e.dataset.t]; });
+    document.querySelectorAll("[data-en]").forEach(function (e) { e.hidden = true; }); // English-only forms
+    $("fu-add").href = addPlace;
+    $("fu-guest").href = "/for-hosts.html?lang=" + lang;
+    $("fu-card").setAttribute("aria-label", said.card);
+  }
+  ["city", "name"].forEach(function (k) { if (q.get(k)) $("fu-" + k).value = q.get(k).slice(0, $("fu-" + k).maxLength); }); // typed on the venue page already
   function say(text) { $("fu-status").textContent = text; }
 
   function showCard(place) {
     var link = venueLink(place.name, place.city), card = $("fu-card");
+    var typed = $("fu-city").value.trim(), city = lang && dest && /^\p{Lu}/u.test(typed) && dest.slug(typed) && dest.slug(typed) === dest.slug(place.city) ? typed : place.city; // the deck names cities in English: print Lisboa, not Lisbon
     var qr = qrcode(0, "M"), box = el("div", "fu-qr");
     qr.addData(link); qr.make();
-    box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 16, alt: "QR code that opens " + link });
+    box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 16, alt: t("qr", "QR code that opens {0}", link) });
     card.replaceChildren();
     card.className = place.name.length > 34 ? "fu-card fu-long" : "fu-card";
-    card.append(el("p", "fu-kicker", "Find us here"), el("h2", "", place.name), el("p", "fu-city", place.city),
-      el("p", "fu-brand", "Find us on NomadSwipe"), box,
-      el("p", "fu-scan", "Scan with your phone. Free app for Android and iPhone."), el("p", "fu-url", link.replace("https://", "")));
-    $("fu-claim").href = "/add-place.html?" + new URLSearchParams({ place: place.name, city: place.city }) + "#claim";
-    say(place.name + " is in the " + place.city + " deck. Your card is below.");
+    card.append(el("p", "fu-kicker", t("kicker", "Find us here")), el("h2", "", place.name), el("p", "fu-city", city),
+      el("p", "fu-brand", t("brand", "Find us on NomadSwipe")), box,
+      el("p", "fu-scan", t("scan", "Scan with your phone. Free app for Android and iPhone.")), el("p", "fu-url", link.replace("https://", "")));
+    $("fu-claim").href = addPlace + "?" + new URLSearchParams({ place: place.name, city: place.city }) + "#claim";
+    say(t("found", "{0} is in the {1} deck. Your card is below.", place.name, city));
     $("fu-out").hidden = false;
   }
 
   function notFound(city, name) {
     $("fu-choices").replaceChildren();
-    say("We could not find “" + name + "” in " + city + ". Check the spelling, or send us the place with one of these forms.");
+    say(t("miss", "We could not find “{0}” in {1}. Check the spelling, or send us the place with one of these forms.", name, city));
     $("fu-miss").hidden = false;
   }
 
   function choose(city, name, places) {
-    say("Is one of these your place? Pick it to make your card.");
+    say(t("pick", "Is one of these your place? Pick it to make your card."));
     var buttons = places.map(function (p) {
       var b = el("button", "btn sec", p.name + " (" + p.city + ")");
       b.type = "button";
       b.addEventListener("click", function () { $("fu-choices").replaceChildren(); $("fu-miss").hidden = true; showCard(p); $("fu-print").focus(); }); // the pressed button is gone
       return b;
     });
-    var none = el("button", "btn sec", "None of these is mine");
+    var none = el("button", "btn sec", t("none", "None of these is mine"));
     none.type = "button";
-    none.addEventListener("click", function () { notFound(city, name); document.querySelector("#fu-miss a").focus(); });
+    none.addEventListener("click", function () { notFound(city, name); document.querySelector("#fu-miss li:not([hidden]) a").focus(); });
     buttons.forEach(function (b) { $("fu-choices").appendChild(b); });
     $("fu-choices").appendChild(none);
   }
@@ -125,14 +164,14 @@
     e.preventDefault();
     var city = $("fu-city").value.trim(), name = $("fu-name").value.trim(), mine = ++latest;
     $("fu-out").hidden = true; $("fu-miss").hidden = true; $("fu-choices").replaceChildren();
-    if (fold(city).length < 2 || fold(name).length < 2) return say("Type your city and your place's name.");
-    say("Looking in the " + city + " deck.");
+    if (fold(city).length < 2 || fold(name).length < 2) return say(t("empty", "Type your city and your place's name."));
+    say(t("looking", "Looking in the {0} deck.", city));
     return find(ask, city, name).then(function (found) {
       if (mine !== latest) return;
       if (found.sure) return showCard(found.list[0]);
       if (found.list.length) return choose(city, name, found.list);
       notFound(city, name);
-    }).catch(function () { if (mine === latest) say("The search did not load. Try again in a moment."); });
+    }).catch(function () { if (mine === latest) say(t("error", "The search did not load. Try again in a moment.")); });
   });
   $("fu-print").addEventListener("click", function () { window.print(); });
   $("fu-go").disabled = false;

@@ -38,8 +38,9 @@ test("the card's QR is the counted venue link", () => {
   assert.equal(venueLink("A$B", "Nowhereville"), "https://nomadswipe.com/go/app/venue/a-b-nowhereville");
 });
 
-async function page(rows, name) {
+async function page(rows, name, lang) {
   const t = dom({
+    url: "https://nomadswipe.com/find-us-here.html" + (lang ? "?lang=" + lang : ""),
     files: ["static/ns/dest.js", "find-us-here.js"],
     globals: {
       qrcode: () => ({ addData() {}, make() {}, createSvgTag: () => "<svg></svg>" }),
@@ -49,8 +50,30 @@ async function page(rows, name) {
   });
   t.el("fu-form").fire("submit");
   for (let i = 0; i < 4; i++) await t.settle();
-  return t.el;
+  return Object.assign(t.el, { t });
 }
+
+test("lang=pt and lang=es: every text of the page, the card and the messages is translated, and the links go to that language", async () => {
+  const html = read("find-us-here.html"), js = read("find-us-here.js");
+  const inPage = [...html.matchAll(/data-t="(\w+)"/g)].map((m) => m[1]), inCode = [...js.matchAll(/\bt\("(\w+)"/g)].map((m) => m[1]);
+  assert.ok(inPage.length === 13 && inCode.length === 11);
+  const dict = eval("(" + js.match(/var T = (\{[\s\S]*?\n  \});/)[1] + ")");
+  for (const lang of ["pt", "es"]) {
+    assert.deepEqual([...inPage, ...inCode, "title", "card"].filter((k) => !dict[lang][k]), [], lang);
+    assert.deepEqual(Object.keys(dict[lang]).filter((k) => ![...inPage, ...inCode, "title", "card"].includes(k)), [], lang + " unused");
+    const el = await page(deck, "pasteis de belem", lang);
+    assert.ok(el("fu-card").textContentAll.includes(dict[lang].brand));
+    assert.equal(el("fu-status").textContent, dict[lang].found.replace("{0}", "Pastéis de Belém").replace("{1}", "Lisbon"));
+    assert.match(el("fu-claim").href, new RegExp(`^/${lang}/add-place\\.html\\?place=.+#claim$`));
+    assert.equal(el("fu-guest").href, "/for-hosts.html?lang=" + lang);
+    assert.ok(read(lang === "pt" ? "pt/estabelecimentos.html" : "es/locales.html").includes(`href="/find-us-here.html?lang=${lang}"`));
+    const none = await page(deck, "Zzyzx Hostel", lang);
+    assert.equal(none("fu-add").href, `/${lang}/add-place.html`);
+  }
+  const local = (await page(deck, "pasteis de belem", "pt&city=Lisboa"))("fu-card").textContentAll;
+  assert.ok(local.includes("Lisboa") && local.includes("?d=lisbon"), "the card names the city in the language of the page");
+  assert.match((await page(deck, "pasteis de belem", "constructor"))("fu-status").textContent, /is in the Lisbon deck/);
+});
 
 test("a listed place gets a card", async () => {
   const el = await page(deck, "pasteis de belem");

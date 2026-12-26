@@ -42,6 +42,7 @@ function dom({ url = "https://nomadswipe.com/tool.html", files, globals = {}, fo
   const loc = new URL(url);
   const history = { replaceState(_, __, to) { loc.href = new URL(to, loc.href).href; } };
   const document = {
+    documentElement: {},
     getElementById: el, createElement: node, createTextNode: (t) => Object.assign(node("#text"), { textContent: t }),
     querySelectorAll: (s) => found[s] || (/\/go\//.test(s) ? links() : []), querySelector: () => null,
     addEventListener(e, f) { if (e === "DOMContentLoaded") loaded.push(f); },
