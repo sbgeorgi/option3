@@ -15,7 +15,10 @@ for (const f of ["pt/add-place.html", "es/add-place.html"]) {
       assert.ok(other.has(name), name + " is missing");
       if (/type="checkbox"/.test(tag)) assert.equal(other.get(name).match(/value="([^"]*)"/)[1], tag.match(/value="([^"]*)"/)[1], name);
       assert.equal(/\brequired\b/.test(other.get(name)), /\brequired\b/.test(tag), name + " required");
+      if (/type="hidden"/.test(tag) && name !== "locale") assert.equal(other.get(name).match(/value="([^"]*)"/)[1], tag.match(/value="([^"]*)"/)[1], name);
     }
+    const options = p => [...claim(p).matchAll(/<option value="([^"]*)"/g)].map(m => m[1]);
+    assert.deepEqual(options(f), options("for-cafes.html"));
   });
 }
 
