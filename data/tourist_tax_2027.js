@@ -38,7 +38,7 @@ const rows = Object.keys(CITIES).map((k) => {
 const table = `  <div class="tablewrap"><table>
     <thead><tr><th scope="col">City</th>${STAYS.map((s) => `<th scope="col">${s[0]}</th>`).join("")}<th scope="col">What changes</th><th scope="col">Official source</th></tr></thead>
     <tbody>
-${rows.map((r) => `      <tr><th scope="row">${r.name}</th>${r.costs.map((v) => `<td>${v === null ? "not published" : eur(v, r.cur).replace(" ", "&nbsp;")}</td>`).join("")}<td>${r.note}</td><td>${r.links.map((l, i) => `<a href="${l[0].replace(/&/g, "&amp;")}" rel="noopener">${i ? "Rates from 1 April 2027" : "Official page"}</a> <span>read ${l[1]}</span>`).join("<br>")}</td></tr>`).join("\n")}
+${rows.map((r) => `      <tr><th scope="row">${r.name}</th>${r.costs.map((v) => `<td>${v === null ? "not published" : eur(v, r.cur).replace(" ", "&nbsp;")}</td>`).join("")}<td>${r.note}</td><td>${r.links.map((l, i) => `<a href="${l[0].replace(/&/g, "&amp;")}" rel="noopener">${i ? "Rates from 1 April 2027" : "Official page"}</a> <span style="white-space:nowrap">read ${l[1]}</span>`).join("<br>")}</td></tr>`).join("\n")}
     </tbody>
   </table></div>`;
 const q = (s) => (/[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
