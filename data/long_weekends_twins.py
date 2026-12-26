@@ -19,12 +19,12 @@ EN_LINK = '<a href="/data/long-weekends-2027.html" hreflang="en" lang="en">Long 
 
 LANG = {
     "pt": dict(
-        out="pt/data/feriados-prolongados-2027.html", html="pt-BR", hl="pt_BR", slug="feriados-2027", and_="e", to="a",
+        home="/pt/", out="pt/data/feriados-prolongados-2027.html", html="pt-BR", hl="pt_BR", slug="feriados-2027", and_="e", to="a",
         codes=["BR"], names={"BR": "Brasil"},
         wd="seg ter qua qui sex sáb dom".split(), mon="jan fev mar abr mai jun jul ago set out nov dez".split(),
         title="Feriados prolongados e emendas 2027 no Brasil",
         h1="Feriados prolongados e emendas em 2027: Brasil", crumb="Feriados prolongados 2027",
-        desc="Feriados nacionais de 2027 de segunda a sexta no Brasil, com o dia de folga a tirar nas emendas. Carnaval aparece como ponto facultativo, não como feriado. CSV e ICS gratuitos, CC BY 4.0.",
+        desc="Feriados nacionais de 2027 de segunda a sexta no Brasil, com o dia de folga a tirar nas emendas. Carnaval e Corpus Christi aparecem como ponto facultativo, não como feriado. CSV e ICS gratuitos, CC BY 4.0.",
         skip="Ir para o conteúdo", trail="Trilha de navegação", guides="Guias", app="Baixar o app", cookies="Cookies",
         support="Suporte", support_url="/pt/suporte.html", privacy="Privacidade", terms="Termos",
         twin=f"Versão em inglês, com 13 países: {EN_LINK}.",
@@ -32,7 +32,7 @@ LANG = {
                f"Feriado na terça ou na quinta dá 4 dias seguidos se você tirar o dia do meio (a emenda). Baixe a tabela em {CSV_ICS[0]} "
                f"ou adicione ao calendário em {CSV_ICS[1]} (os dois arquivos estão em inglês e trazem todos os países)."),
         carn=('Carnaval não é feriado nacional: é ponto facultativo, e a folga em 8 e 9 de fevereiro depende do empregador ou do órgão público. '
-              'As linhas de Carnaval contam esses dias como folga; confira o seu caso. Detalhes em <a href="/pt/carnaval-2027.html">Carnaval 2027</a>.'),
+              'Corpus Christi (27 de maio) também é ponto facultativo e só é feriado onde a lei do estado ou do município manda. As linhas de Carnaval e Corpus Christi contam esses dias como folga; confira o seu caso. Detalhes em <a href="/pt/carnaval-2027.html">Carnaval 2027</a>.'),
         th=["Data", "Feriado", "Tipo", "Dias seguidos", "Folga a tirar", "Período"],
         t_long="Feriado prolongado (sem tirar folga)", t_bridge="Emenda (1 dia de folga)", t_opt="Ponto facultativo",
         take="tire", glance="Resumo", nlong=("feriado prolongado", "feriados prolongados"), nbr=("emenda", "emendas"),
@@ -47,7 +47,7 @@ LANG = {
         corr_p='Viu uma data errada? Escreva para <a href="mailto:support@nomadswipe.com?subject=Feriados%20prolongados%202027">support@nomadswipe.com</a> com a fonte oficial. Corrigimos os erros confirmados.',
         cta='Planeje as emendas no mapa: <a href="{play}" rel="nofollow">Baixar o NomadSwipe</a>.'),
     "es": dict(
-        out="es/data/puentes-2027.html", html="es-419", hl="es_419", slug="puentes-2027", and_="y", to="al",
+        home="/", out="es/data/puentes-2027.html", html="es-419", hl="es_419", slug="puentes-2027", and_="y", to="al",
         codes=["MX", "CO", "CL", "PE", "AR"], names={"MX": "México", "CO": "Colombia", "CL": "Chile", "PE": "Perú", "AR": "Argentina"},
         wd="lun mar mié jue vie sáb dom".split(), mon="ene feb mar abr may jun jul ago sep oct nov dic".split(),
         title="Puentes 2027: México, Colombia, Chile, Perú y Argentina",
@@ -67,9 +67,9 @@ LANG = {
         method="Método y fuente",
         method_p=('Fuente: API de feriados <a href="https://date.nager.at/">Nager.Date</a>, consultada el {today}. Solo entran los feriados nacionales; los feriados de algunas regiones o estados quedan fuera. '
                   'Los feriados en miércoles, sábado o domingo no aparecen. El periodo cuenta los fines de semana y otros feriados nacionales contiguos, y usa solo feriados de 2027, así que una ventana a inicios o fines de año puede ser más larga que la mostrada. '
-                  'Las fechas siguen la API; algunos países mueven feriados al lunes por ley, así que confirma con la fuente oficial antes de comprar pasajes.'),
+                  'Las fechas siguen la API; algunos países mueven feriados al lunes por ley, así que confirma con la fuente oficial antes de comprar pasajes. En México, el Jueves y el Viernes Santo no están en la tabla porque la ley no los marca como descanso obligatorio, y el Día del Trabajo queda en sábado 1 de mayo.'),
         lic="Licencia y reuso",
-        lic_p='Uso libre bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: cita "NomadSwipe" con un enlace a esta página. Datos de feriados: Nager.Date.',
+        lic_p='Uso libre bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: cita "NomadSwipe" con un enlace a esta página. Datos de feriados: Nager.Date.</p>\n  <p>Para saber qué días pedir y sumar más días libres en España, México o Argentina: <a href="/pto-stretcher.html" lang="en">PTO stretcher</a> (en inglés).',
         corr="Correcciones",
         corr_p='¿Viste una fecha equivocada? Escribe a <a href="mailto:support@nomadswipe.com?subject=Puentes%202027">support@nomadswipe.com</a> con la fuente oficial. Corregimos los errores confirmados.',
         cta='Planea tus puentes en el mapa: <a href="{play}" rel="nofollow">Descarga NomadSwipe</a>.'),
@@ -118,7 +118,7 @@ def build(key, rows_all, today, skin):
          "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": lw.URL + ".csv"},
                           {"@type": "DataDownload", "encodingFormat": "text/calendar", "contentUrl": lw.URL + ".ics"}]},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "NomadSwipe", "item": "https://nomadswipe.com/"},
+            {"@type": "ListItem", "position": 1, "name": "NomadSwipe", "item": "https://nomadswipe.com" + L["home"]},
             {"@type": "ListItem", "position": 2, "name": L["crumb"], "item": url}]}]}
     play = play_url(L)
     # every twin lists every twin (pt-BR, es-419): hreflang must be reciprocal
@@ -156,12 +156,12 @@ def build(key, rows_all, today, skin):
 <body class="ns-g6">
 <a class="skip" href="#main">{L['skip']}</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/">NomadSwipe</a>
+  <a class="brand" href="{L['home']}">NomadSwipe</a>
   <a class="all" href="/alternatives/">{L['guides']}</a>
   <a class="get" href="{play_url(L, 'top')}" rel="nofollow">{L['app']}</a>
 </div></header>
 <main id="main" class="wrap">
-  <div class="ns-mast"><nav class="crumbs" aria-label="{L['trail']}"><a href="/">NomadSwipe</a> &rsaquo; {L['crumb']}</nav>
+  <div class="ns-mast"><nav class="crumbs" aria-label="{L['trail']}"><a href="{L['home']}">NomadSwipe</a> &rsaquo; {L['crumb']}</nav>
   <h1>{L['h1']}</h1></div>
   <p>{L['intro']}</p>{carn}
   <p>{L['dated'].format(today=today, n=n, k=len(L['codes']))}</p>
@@ -180,7 +180,7 @@ def build(key, rows_all, today, skin):
 </main>
 
 <footer><div class="wrap">
-  <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">{L['guides']}</a> <a href="{L['support_url']}">{L['support']}</a> <a href="/privacypolicy.html">{L['privacy']}</a> <a href="/terms.html">{L['terms']}</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">{L['cookies']}</a></p>
+  <p class="ns-foot"><a href="{L['home']}">NomadSwipe</a> <a href="/alternatives/">{L['guides']}</a> <a href="{L['support_url']}">{L['support']}</a> <a href="/privacypolicy.html">{L['privacy']}</a> <a href="/terms.html">{L['terms']}</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">{L['cookies']}</a></p>
 </div></footer>
 
 <script defer src="/static/ns/cta.js" data-slug="{L['out'].split('/')[0]}-{L['slug']}"></script>

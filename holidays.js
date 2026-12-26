@@ -30,10 +30,18 @@
       return m;
     }, function () { return {}; });
   }
+  // Nager moves Mexico's 1 May to Friday when it is a Saturday (the law does not) and calls Brazil's Corpus Christi a public holiday.
+  function corrected(cc, list) {
+    return list.map(function (h) {
+      if (cc === 'MX' && /-04-30$/.test(h.date) && h.name === 'Labour Day') return Object.assign({}, h, { date: h.date.slice(0, 4) + '-05-01' });
+      if (cc === 'BR' && h.name === 'Corpus Christi') return Object.assign({}, h, { types: ['Optional'] });
+      return h;
+    });
+  }
   function holidays(cc, year, f, store) {
     return extras(f, store).then(function (m) {
       var c = m[cc];
-      if (!c || skip[cc]) return getJSON('PublicHolidays/' + year + '/' + cc, 'ns-hol-' + cc + '-' + year, f, store);
+      if (!c || skip[cc]) return getJSON('PublicHolidays/' + year + '/' + cc, 'ns-hol-' + cc + '-' + year, f, store).then(function (d) { return corrected(cc, d); });
       return c.holidays.filter(function (h) { return h.date.slice(0, 4) === String(year); }).map(function (h) {
         return { date: h.date, localName: h.localName, name: h.name, countryCode: cc, global: true, types: ['Public'], tentative: h.tentative };
       });

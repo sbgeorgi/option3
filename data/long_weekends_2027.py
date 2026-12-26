@@ -50,6 +50,8 @@ def public_days(code, holidays):
             continue
         if code == "MX" and h["date"] == f"{YEAR}-04-30":  # Nager moves 1 May to Friday; article 74 of the labour law does not
             h = dict(h, date=f"{YEAR}-05-01")
+        if code == "BR" and h["name"] == "Corpus Christi":  # like Carnival, ponto facultativo: a holiday only where a state or city makes it one
+            h = dict(h, types=["Optional"])
         out.append(h)
     return out
 
@@ -266,6 +268,7 @@ def page(section, skin, cta_style, today, n, ncountries):
   <div class="ns-mast"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">NomadSwipe</a> &rsaquo; <a href="/data/">Data</a> &rsaquo; Long weekends 2027</nav>
   <h1>Long Weekends and Bridge Days 2027: {k} Countries</h1></div>
   <p>Every nationwide public holiday in 2027 (for the UK, every bank holiday in England and Wales) that falls on a Monday, Tuesday, Thursday or Friday, for {names_list()}. A Monday or Friday holiday gives a 3-day weekend with no leave. A Tuesday or Thursday holiday gives a 4-day weekend if you take the one day in between (the PTO day). Download the tables as <a href="/data/long-weekends-2027.csv">CSV</a> or add them to your calendar as <a href="/data/long-weekends-2027.ics">ICS</a>.</p>
+  <p>Know how many leave days you have? The <a href="/pto-stretcher.html">PTO stretcher</a> finds the 2027 breaks that turn them into the most days off, for nine of these countries.</p>
   <p>In Spanish: <a href="/es/semana-santa-2027.html" hreflang="es-419" lang="es">Semana Santa 2027: fechas y feriados</a> (Holy Week dates).</p>
 <!-- lw:section:start -->
 {section}

@@ -10352,6 +10352,8 @@ URL: https://nomadswipe.com/data/long-weekends-2027.html
 
 Every nationwide public holiday in 2027 (for the UK, every bank holiday in England and Wales) that falls on a Monday, Tuesday, Thursday or Friday, for Portugal, Spain, Greece, Argentina, Mexico, Austria, Belgium, the US, the UK (England and Wales), Brazil, Colombia, Chile and Peru. A Monday or Friday holiday gives a 3-day weekend with no leave. A Tuesday or Thursday holiday gives a 4-day weekend if you take the one day in between (the PTO day). Download the tables as [CSV](https://nomadswipe.com/data/long-weekends-2027.csv) or add them to your calendar as [ICS](https://nomadswipe.com/data/long-weekends-2027.ics).
 
+Know how many leave days you have? The [PTO stretcher](https://nomadswipe.com/pto-stretcher.html) finds the 2027 breaks that turn them into the most days off, for nine of these countries.
+
 In Spanish: [Semana Santa 2027: fechas y feriados](https://nomadswipe.com/es/semana-santa-2027.html) (Holy Week dates).
 
 Aquarium
@@ -10425,14 +10427,6 @@ Tue 12 OctNational Day of Spain (Fiesta Nacional de España)Bridge day (1 PTO da
 Mon 1 NovAll Saints Day (Día de todos los Santos)Long weekend (no PTO)30Sat 30 Oct to Mon 1 Nov
 
 Mon 6 DecConstitution Day (Día de la Constitución)Long weekend (no PTO)30Sat 4 Dec to Mon 6 Dec
-
-#### Greece (GR) long weekends 2027
-
-DateHolidayTypeDays offPTOTime off
-
-Fri 1 JanNew Year's Day (Πρωτοχρονιά)Long weekend (no PTO)30Fri 1 Jan to Sun 3 Jan
-
-Mon 15 MarClean
 
 ## Why People Quit Trip Apps: 260 Coded App Reviews (2026 Study)
 
@@ -12928,7 +12922,7 @@ URL: https://nomadswipe.com/pt/data/feriados-prolongados-2027.html
 
 Todo feriado nacional de 2027 que cai de segunda a sexta no Brasil. Feriado na segunda ou na sexta dá um fim de semana de 3 dias sem usar folga. Feriado na terça ou na quinta dá 4 dias seguidos se você tirar o dia do meio (a emenda). Baixe a tabela em [CSV](https://nomadswipe.com/data/long-weekends-2027.csv) ou adicione ao calendário em [ICS](https://nomadswipe.com/data/long-weekends-2027.ics) (os dois arquivos estão em inglês e trazem todos os países).
 
-Carnaval não é feriado nacional: é ponto facultativo, e a folga em 8 e 9 de fevereiro depende do empregador ou do órgão público. As linhas de Carnaval contam esses dias como folga; confira o seu caso. Detalhes em [Carnaval 2027](https://nomadswipe.com/pt/carnaval-2027.html).
+Carnaval não é feriado nacional: é ponto facultativo, e a folga em 8 e 9 de fevereiro depende do empregador ou do órgão público. Corpus Christi (27 de maio) também é ponto facultativo e só é feriado onde a lei do estado ou do município manda. As linhas de Carnaval e Corpus Christi contam esses dias como folga; confira o seu caso. Detalhes em [Carnaval 2027](https://nomadswipe.com/pt/carnaval-2027.html).
 
 Atualizado em 2026-12-26. 9 feriados prolongados e emendas em 1 país.
 
@@ -12948,7 +12942,7 @@ ter 9 fevCarnaval (ponto facultativo)Ponto facultativo40sáb 6 fev a ter 9 fev
 
 sex 26 marSexta-feira SantaFeriado prolongado (sem tirar folga)30sex 26 mar a dom 28 mar
 
-qui 27 maiCorpus ChristiEmenda (1 dia de folga)41qui 27 mai a dom 30 mai (tire sex 28 mai)
+qui 27 maiCorpus Christi (ponto facultativo)Ponto facultativo41qui 27 mai a dom 30 mai (tire sex 28 mai)
 
 ter 7 setDia da IndependênciaEmenda (1 dia de folga)41sáb 4 set a ter 7 set (tire seg 6 set)
 

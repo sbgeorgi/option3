@@ -25,3 +25,19 @@ test("the United Kingdom rows are the England and Wales bank holidays", () => {
   assert.deepEqual(csv.GB, ENGLAND_WALES);
   assert.deepEqual(planner("GB"), ENGLAND_WALES);
 });
+
+test("the trip tool corrects the same two Nager rows", async () => {
+  const { inTrip } = require("../holidays.js");
+  const row = (date, name) => ({ date, name, localName: name, global: true, types: ["Public"] });
+  const nager = { MX: [row("2027-04-30", "Labour Day")], BR: [row("2027-05-27", "Corpus Christi")] };
+  const f = (u) => Promise.resolve({ ok: true, json: () => Promise.resolve(nager[u.slice(-2)] || []) });
+  const store = { getItem: () => null, setItem: () => {} };
+  assert.deepEqual((await inTrip("MX", "2027-04-29", "2027-05-03", f, store)).map((h) => h.date), ["2027-05-01"]);
+  assert.deepEqual((await inTrip("BR", "2027-05-20", "2027-05-30", f, store))[0].types, ["Optional"]);
+});
+
+test("a rebuild keeps the links added to these pages by hand", () => {
+  for (const p of ["data/long-weekends-2027.html", "es/data/puentes-2027.html"]) assert.ok(read(p).includes('href="/pto-stretcher.html"'), p);
+  const pt = read("pt/data/feriados-prolongados-2027.html");
+  assert.ok(pt.includes('<a class="brand" href="/pt/">') && !pt.includes('href="/">NomadSwipe'));
+});

@@ -639,8 +639,8 @@ UID:BR-2027-05-27@long-weekends-2027.nomadswipe.com
 DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270527
 DTEND;VALUE=DATE:20270531
-SUMMARY:BR: 4 days off\, Corpus Christi
-DESCRIPTION:Brazil bridge day\, 1 PTO day around Corpus Christi on 2027-05-27.
+SUMMARY:BR: 4 days off\, Corpus Christi (optional day off)
+DESCRIPTION:Brazil bridge day\, 1 PTO day around Corpus Christi (optional day off) on 2027-05-27.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
