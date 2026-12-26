@@ -98,4 +98,9 @@ test("2027 table and CSV match the calculator, and only the three cities in the 
   assert.deepEqual(csv.Barcelona, ["50.40", "50.40", ""]);
   assert.deepEqual(csv.Rome, ["45.00", "45.00", "45.00"]);
   assert.deepEqual(Object.keys(csv).filter((c) => +csv[c][2] > +csv[c][0]).sort(), ["Amsterdam", "Venice", "Vienna"]);
+  for (const f of ["tourist-tax.html", "press.html"]) {
+    const text = fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+    for (const c of ["Amsterdam", "Venice", "Vienna"]) assert.match(text, new RegExp(`${c}[^.]*?from ${csv[c][0]} to ${csv[c][2]} EUR`), `${f}: ${c}`);
+    assert.match(text, /Barcelona&#39;s city surcharge also rises, to 6\.00 EUR/);
+  }
 });

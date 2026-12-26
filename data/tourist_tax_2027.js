@@ -13,7 +13,7 @@ const LATER = {
 };
 const NOTE = {
   amsterdam: "12.5% becomes 16% on 1 January 2027",
-  barcelona: "Official rates run to 31 March 2027; the rate after that is not published in full",
+  barcelona: "The city surcharge rises to 6.00 on 1 April 2027; the full rate from then is not published",
   brussels: "Charged per room, not per person; no 2027 change stated on the official page",
   lisbon: "Same for every type of lodging; the city notice states no 2027 change",
   paris: "The city says the 2027 rates equal 2026, subject to later legislation",
