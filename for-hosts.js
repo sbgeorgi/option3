@@ -97,9 +97,10 @@
     return box;
   }
   function fillCard(card, t, name, link, places, wifi) {
-    card.textContent = ""; card.lang = t.lang; card.classList.toggle("hc-wifi", !!wifi.ssid.trim());
+    card.textContent = ""; card.lang = t.lang; card.classList.toggle("hc-wifi", !!wifi.ssid);
+    card.classList.toggle("hc-long", (wifi.ssid + wifi.pass).length > 32);
     card.appendChild(el("p", "hc-kicker", name ? t.hiAt : t.hi));
-    card.appendChild(el("h3", "", places.length ? t.title.replace("12", places.length) : t.title));
+    card.appendChild(el("h3", "", places.length ? t.title.replace("12", places.length) : t.title.charAt(3).toUpperCase() + t.title.slice(4))); // no list: "Places to try in", no number
     if (places.length) {
       var ol = el("ol", "hc-list"); places.forEach(function (p) { ol.appendChild(el("li", "", p)); }); card.appendChild(ol);
       card.appendChild(el("p", "hc-tips", t.tips));
@@ -109,12 +110,12 @@
     scan.appendChild(el("strong", "", t.scan));
     scan.appendChild(el("span", "", t.free)); scan.appendChild(el("span", "hc-url", link.replace("https://", "")));
     foot.appendChild(scan);
-    if (wifi.ssid.trim()) {
+    if (wifi.ssid) {
       var w = WIFI[t.lang], net = el("div", "hc-scan"); foot.className = "hc-foot hc-two";
       foot.appendChild(qrBox(wifiCode(wifi.ssid, wifi.pass), w[0]));
-      net.appendChild(el("strong", "", w[0])); net.appendChild(el("span", "hc-net", w[1] + wifi.ssid));
-      if (wifi.pass) net.appendChild(el("span", "hc-net", w[2] + wifi.pass));
-      foot.appendChild(net);
+      net.appendChild(el("strong", "", w[0])); foot.appendChild(net);
+      foot.appendChild(el("span", "hc-net", w[1] + wifi.ssid)); // full card width: a 63-character password must not push the card onto page 2
+      if (wifi.pass) foot.appendChild(el("span", "hc-net", w[2] + wifi.pass));
     }
     card.appendChild(foot);
   }
@@ -133,7 +134,7 @@
     var places = data[city] || [];
     var link = hostLink(city, name);
     var t = cardText($("hc-lang").value, city, name, link);
-    var wifi = { ssid: $("hc-ssid").value, pass: $("hc-pass").value }; // stays in this page: never in the link, the messages or a request
+    var wifi = { ssid: $("hc-ssid").value.trim(), pass: $("hc-pass").value }; // stays in this page: never in the link, the messages or a request
     fillCard($("hc-card"), t, name, link, places, wifi);
     var slips = $("hc-slips"); slips.textContent = "";
     for (var i = 0; i < 4; i++) { var slip = el("div", "hc-card"); fillCard(slip, t, name, link, places.slice(0, 6), wifi); slips.appendChild(slip); }

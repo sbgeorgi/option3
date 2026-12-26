@@ -115,8 +115,8 @@ test("no city card names a known chain (B521494)", () => {
 test("the guest message carries the card's exact link; a refused clipboard shows it for copying (B1895e2)", async () => {
   const els = {}, mk = () => ({ value: "", textContent: "", hidden: true, on: {}, classList: { toggle() {} }, addEventListener(k, f) { this.on[k] = f; },
     appendChild() {}, dispatchEvent() {}, focus() {}, select() { this.selected = true; } });
-  const document = { getElementById: (id) => els[id] || (els[id] = mk()), createElement: mk };
-  const navigator = { clipboard: { writeText: () => Promise.reject(new Error("denied")) } };
+  const document = { getElementById: (id) => els[id] || (els[id] = mk()), createElement: (tag) => { const e = mk(); if (tag === "h3") titles.push(e); return e; } };
+  const titles = [], navigator = { clipboard: { writeText: () => Promise.reject(new Error("denied")) } };
   const window = { NSDest: { slug: destSlug } };
   const codes = [], qrcode = Object.assign(() => ({ addData(x) { codes.push(x); }, make() {}, createSvgTag: () => "" }), { stringToBytesFuncs: {} });
   new Function("document", "window", "navigator", "fetch", "location", "qrcode", fs.readFileSync(__dirname + "/../for-hosts.js", "utf8"))(
@@ -125,11 +125,12 @@ test("the guest message carries the card's exact link; a refused clipboard shows
   Object.assign(document.getElementById("hc-other-city"), { value: "Lisboa" });
   Object.assign(document.getElementById("hc-name"), { value: "Casa & Azul #1" });
   document.getElementById("hc-lang").value = "es";
-  Object.assign(document.getElementById("hc-ssid"), { value: "Casa" });
+  Object.assign(document.getElementById("hc-ssid"), { value: " Casa " });
   Object.assign(document.getElementById("hc-pass"), { value: "s3cret-pass" });
   els["hc-form"].on.submit({ preventDefault() {} });
   assert.equal(codes.length, 10); // the card and four slips, an app code and a Wi-Fi code on each
-  assert.ok(codes[1].includes("P:s3cret-pass;") && !JSON.stringify([els["hc-msg"].value, els["hc-guide"].value, els["hc-wa"].href, els["hc-link"].textContent, codes[0]]).includes("s3cret"));
+  assert.equal(titles[0].textContent, "Lugares para probar en Lisboa"); // no list for this town, so no number
+  assert.ok(codes[1].includes(";S:Casa;P:s3cret-pass;") && !JSON.stringify([els["hc-msg"].value, els["hc-guide"].value, els["hc-wa"].href, els["hc-link"].textContent, codes[0]]).includes("s3cret"));
   const link = hostLink("Lisboa", "Casa & Azul #1"), sent = new URL(els["hc-wa"].href);
   assert.equal(sent.origin + sent.pathname, "https://wa.me/");
   assert.equal(sent.searchParams.get("text"), els["hc-msg"].value);
