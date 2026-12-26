@@ -69,7 +69,7 @@ export default async (request, context) => {
     if (str(d["bot-field"])) return page(); // a bot: look like success, save nothing
     const name = str(d["form-name"]);
     if (!Object.hasOwn(FORMS, name)) return page("#not-saved");
-    if (name === "add-place-list") d.message = String(d.message || "").trim().replace(/\s*[\r\n]+\s*/g, " | "); // str() would run the lines together
+    if (name === "add-place-list") d.message = String(d.message || "").trim().replace(/\|/g, "/").replace(/\s*[\r\n]+\s*/g, " | "); // str() would run the lines together
     if (name === "add-place-list" && (!d.message || d.message.length > 2000)) return page("#not-saved"); // empty, or the end would be cut without a word
     if (!(await save(FORMS[name], d, fromPage(request, str(d.src, 41))))) return page("#not-new");
     return page(d.photo?.size > 0 ? "#no-photo" : "");

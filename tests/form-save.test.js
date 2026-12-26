@@ -42,11 +42,11 @@ test("a 7 MB photo: the fields on both sides of it are saved and the page says t
 });
 
 test("a tourism office's list is saved as one request, places kept apart [Baf5f90]", async () => {
-  const { calls, to } = await post("/thanks-add-place.html", { "form-name": "add-place-list", place_name: "Visit Porto", city: "Porto", venue_type: "place-list", message: " Livraria Lello\r\n\r\nhttps://maps.app/x \r\nBolhão\r\n" }, { urlencoded: true });
+  const { calls, to } = await post("/thanks-add-place.html", { "form-name": "add-place-list", place_name: "Visit Porto", city: "Porto", venue_type: "place-list", message: " Livraria Lello\r\n\r\nhttps://maps.app/x \r\nBolhão | Porto\r\n" }, { urlencoded: true });
   assert.equal(to, "/thanks-add-place.html");
   assert.equal(calls[0].p_form_name, "add-place");
   const d = calls[0].p_data;
-  assert.deepEqual([d.place_name, d.city, d.venue_type, d.message], ["Visit Porto", "Porto", "place-list", "Livraria Lello | https://maps.app/x | Bolhão"]);
+  assert.deepEqual([d.place_name, d.city, d.venue_type, d.message], ["Visit Porto", "Porto", "place-list", "Livraria Lello | https://maps.app/x | Bolhão / Porto"]);
   // 1,800 typed characters can pass 2,000 once joined: say so, never save half a list
   const long = await post("/thanks-add-place.html", { "form-name": "add-place-list", place_name: "Visit Porto", city: "Porto", venue_type: "place-list", message: Array(130).fill("Cafe de Porto").join("\r\n") }, { urlencoded: true });
   assert.deepEqual([long.calls.length, long.to], [0, "/thanks-add-place.html#not-saved"]);
