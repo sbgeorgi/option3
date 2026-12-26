@@ -30,7 +30,7 @@
   <p class="lead">A NomadSwipe city deck is a stack of real places in one city that travelers swipe through, save and turn into a trip plan, in the NomadSwipe app for Android and iPhone. Asking for a local place to be listed is free: no fee, no contract.</p>
   <p><a class="btn" href="/go/app/inline/for-tourism-offices" rel="nofollow">Get NomadSwipe for Android or iPhone</a></p>
 <h2>How guests use a city deck</h2>
-  <p>A traveler picks a city, swipes through cards of sights, cafes and restaurants, saves the ones they like, and the app lays the saved places out as a trip they can plan and follow on a map. A tourism office can send in the places it wants visitors to find, one request per place.</p>
+  <p>A traveler picks a city, swipes through cards of sights, cafes and restaurants, saves the ones they like, and the app lays the saved places out as a trip they can plan and follow on a map. A tourism office can send in the places it wants visitors to find, one at a time or as a list.</p>
   <p>NomadSwipe runs on Android and iPhone.</p>
 <h2>What tourism offices get</h2>
   <ul>
@@ -59,7 +59,19 @@
   </ol>
 <h2>Request a listing</h2>
   <p>Want something for the visitor-centre counter? <a href="for-hosts.html">Print a free guest card</a> with your city, your office's name and a QR code that opens the app, in English, Spanish or Portuguese.</p>
-  <p>Send one request per place. It works for a sight, museum, market, tour or local business you want visitors to find; pick the closest type if yours is different.</p>
+  <h3 id="place-list">Send a whole list at once</h3>
+  <p>Up to 40 places in one form: one name or Google Maps link per line. We check each place, and not every place is added.</p>
+  <form class="ns-req" name="add-place-list" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks-add-place.html">
+  <input type="hidden" name="form-name" value="add-place-list"><input type="hidden" name="venue_type" value="place-list">
+  <p class="ns-hp"><label>Do not fill this in: <input name="bot-field"></label></p>
+  <label for="list_office">Your office's name</label><input id="list_office" name="place_name" type="text" maxlength="120" required>
+  <label for="list_city">City</label><input id="list_city" name="city" type="text" maxlength="80" required>
+  <label for="list_email">Email (optional, so we can say which places are live)</label><input id="list_email" name="email" type="email">
+  <label for="list_places">Places, one per line</label><textarea id="list_places" name="message" rows="8" required oninput="this.setCustomValidity(this.value.length>1800?'This list is too long for one form. Send up to 1,800 characters, then the rest as a second list.':'')"></textarea>
+  <button type="submit">Send list</button>
+</form>
+  <h3 id="one-place">Send one place, with its hours and a photo</h3>
+  <p>One request per place. It works for a sight, museum, market, tour or local business you want visitors to find; pick the closest type if yours is different.</p>
   <form class="ns-req" name="add-place-photo" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/thanks-add-place.html">
   <input type="hidden" name="form-name" value="add-place-photo"><input type="hidden" name="locale" value="">
   <p class="ns-hp"><label>Do not fill this in: <input name="bot-field"></label></p>

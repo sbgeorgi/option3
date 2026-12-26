@@ -107,6 +107,6 @@ test('every form with the same request name has the same fields', () => {
       }
     }
   }
-  assert.deepEqual(Object.keys(seen).sort(), ['add-place', 'add-place-photo']);
+  assert.deepEqual(Object.keys(seen).sort(), ['add-place', 'add-place-list', 'add-place-photo']);
   for (const name in seen) assert.equal(Object.keys(seen[name]).length, 1, name + ': ' + JSON.stringify(seen[name]));
 });

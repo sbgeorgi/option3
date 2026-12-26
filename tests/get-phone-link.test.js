@@ -35,7 +35,7 @@ function run(file, search, ua) {
   return { mails, imgs, went };
 }
 
-for (const file of ['es/get.html', 'pt/get.html', 'de/get.html', 'fr/get.html', 'it/get.html']) {
+for (const file of ['es/get.html', 'pt/get.html', 'de/get.html', 'fr/get.html', 'it/get.html', 'id/get.html']) {
   test(file + ' keeps page and city', () => {
     const link = 'https://nomadswipe.com/go/app/qr/blog?d=lisbon';
     const pc = run(file, '?s=blog&d=lisbon', PC);
@@ -58,7 +58,7 @@ test('every /get links the install-from-this-computer line, and the demo block s
     const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
     const desk = html.slice(html.indexOf('id="computer"'), html.indexOf('</section>', html.indexOf('id="computer"')));
     assert.equal(desk.split('<a href="/go/play/pc/get"').length, 2, file);
-    if (file !== 'id/get.html') assert.ok(html.includes('"/go/play/pc/")'), file + ' drops city and source'); // id has no nsPhoneLink yet
+    assert.ok(html.includes('"/go/play/pc/")'), file + ' drops city and source');
     const demo = desk.indexOf('ns-ask');
     assert.ok(demo < 0 || demo > desk.indexOf('class="act"'), file);
   }

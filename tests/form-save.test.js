@@ -41,6 +41,17 @@ test("a 7 MB photo: the fields on both sides of it are saved and the page says t
   assert.equal(none.to, "/thanks-add-place.html");
 });
 
+test("a tourism office's list is saved as one request, places kept apart [Baf5f90]", async () => {
+  const { calls, to } = await post("/thanks-add-place.html", { "form-name": "add-place-list", place_name: "Visit Porto", city: "Porto", venue_type: "place-list", message: " Livraria Lello\r\n\r\nhttps://maps.app/x \r\nBolhão\r\n" }, { urlencoded: true });
+  assert.equal(to, "/thanks-add-place.html");
+  assert.equal(calls[0].p_form_name, "add-place");
+  const d = calls[0].p_data;
+  assert.deepEqual([d.place_name, d.city, d.venue_type, d.message], ["Visit Porto", "Porto", "place-list", "Livraria Lello | https://maps.app/x | Bolhão"]);
+  const html = fs.readFileSync(path.join(root, "for-tourism-offices.html"), "utf8");
+  const [form] = html.match(/<form[^>]*name="add-place-list"[\s\S]*?<\/form>/);
+  for (const n of ["form-name", "venue_type", "bot-field", "place_name", "city", "email", "message"]) assert.ok(form.includes('name="' + n + '"'), n);
+});
+
 test("plain forms work too, and the source stays with the request", async () => {
   const { calls, to } = await post("/thanks-venue-codes.html?lang=pt", { "form-name": "venue-codes", src: "pt-venue", venue_name: "Bar & Co", city: "Rio", email: "a@b.co" }, { urlencoded: true });
   assert.equal(calls[0].p_data.place_name, "Bar & Co");

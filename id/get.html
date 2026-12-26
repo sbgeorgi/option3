@@ -93,12 +93,12 @@ footer a:focus-visible{outline-color:var(--paper)}
       </div>
     </div>
 <!-- ns-cta:start -->
-<aside class="ns-ask" data-ask="early" aria-label="Experimente o NomadSwipe">
+<aside class="ns-ask" data-ask="early" aria-label="Coba NomadSwipe">
     <div class="ns-demo" data-ns-demo>
       <div class="ns-demo__stage">
         <figure class="ns-demo__card"><img src="/static/ns/photos/oceanario-420.webp" srcset="/static/ns/photos/oceanario-420.webp 420w, /static/ns/photos/oceanario-600.webp 600w" sizes="(min-width:700px) 224px, 139px" width="420" height="525" loading="lazy" decoding="async" alt="Oceanário de Lisboa, akuarium di Lisboa"><span class="ns-demo__cat">Akuarium</span><figcaption><b>Oceanário de Lisboa</b><span class="ns-demo__row"><em>4.5</em><i>Lisboa</i></span></figcaption></figure>
       </div>
-      <div class="ns-demo__ctl" hidden><button type="button" data-dir="skip">Pular</button><button type="button" data-dir="keep">Salvar</button></div>
+      <div class="ns-demo__ctl" hidden><button type="button" data-dir="skip">Lewati</button><button type="button" data-dir="keep">Simpan</button></div>
       <p class="ns-demo__msg" aria-live="polite"></p>
     </div>
     <div class="ns-ask__body">
@@ -149,11 +149,36 @@ footer a:focus-visible{outline-color:var(--paper)}
     a.href=g.play;
     a.addEventListener("click",function(){t("play_click",{placement:"get",campaign:g.s,page_slug:"get",transport_type:"beacon"})});
   });
+  // A link that carried a source or city keeps it in the QR, email and WhatsApp that go to the phone (B2902da).
+  /* nsPhone:start */
+  function nsPhoneLink(search){
+    var s=(search.match(/[?&]s=([^&#]*)/)||[])[1]||"",d=(search.match(/[?&]d=([^&#]*)/)||[])[1]||"";
+    s=/^[a-z0-9-]{1,80}$/.test(s)?s:"";
+    d=d.length<=64&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d)?d:"";
+    var q=(search.match(/[?&]utm_(?:source|medium|campaign|content)=[A-Za-z0-9_.-]{1,64}(?=&|$)/g)||[]).map(function(x){return x.slice(1)});
+    if(d)q.unshift("d="+d);
+    return s||q.length?"https://nomadswipe.com/go/app/qr/"+(s||"get")+(q.length?"?"+q.join("&"):""):"";
+  }
+  /* nsPhone:end */
+  document.addEventListener("DOMContentLoaded",function(){
+    var link=nsPhoneLink(location.search);
+    if(!link)return;
+    var pc=document.querySelector('#computer a[href="/go/play/pc/get"]');
+    if(pc)pc.href=link.replace("https://nomadswipe.com/go/app/qr/","/go/play/pc/");
+    document.querySelectorAll("a[data-handoff]").forEach(function(a){
+      a.href=a.getAttribute("href").replace("https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fget",encodeURIComponent(link));
+    });
+    if(!window.qrcode)return; // keeps the static QR
+    var qr=qrcode(0,"M");qr.addData(link);qr.make();
+    var src=qr.createDataURL(4,16);
+    document.querySelectorAll("#computer .tile img, .ns-desk img").forEach(function(i){i.src=src});
+  });
   var h=document.querySelector("[data-handoff]");
   h.addEventListener("click",function(){t("handoff_click",{method:"email",page_slug:"get"})});
   t("get_open",{s:g.s,device:g.d});
 })();
 </script>
+<script src="/static/vendor/qrcode-generator-2.0.4.js" defer></script>
 
 <!-- ns-cta:start -->
 <script defer src="/static/ns/cta.js" data-slug="get"></script>
