@@ -113,19 +113,23 @@ test("no city card names a known chain (B521494)", () => {
 });
 
 test("the guest message carries the card's exact link; a refused clipboard shows it for copying (B1895e2)", async () => {
-  const els = {}, mk = () => ({ value: "", textContent: "", hidden: true, on: {}, addEventListener(k, f) { this.on[k] = f; },
+  const els = {}, mk = () => ({ value: "", textContent: "", hidden: true, on: {}, classList: { toggle() {} }, addEventListener(k, f) { this.on[k] = f; },
     appendChild() {}, dispatchEvent() {}, focus() {}, select() { this.selected = true; } });
   const document = { getElementById: (id) => els[id] || (els[id] = mk()), createElement: mk };
   const navigator = { clipboard: { writeText: () => Promise.reject(new Error("denied")) } };
   const window = { NSDest: { slug: destSlug } };
-  const qrcode = () => ({ addData() {}, make() {}, createSvgTag: () => "" });
+  const codes = [], qrcode = Object.assign(() => ({ addData(x) { codes.push(x); }, make() {}, createSvgTag: () => "" }), { stringToBytesFuncs: {} });
   new Function("document", "window", "navigator", "fetch", "location", "qrcode", fs.readFileSync(__dirname + "/../for-hosts.js", "utf8"))(
     document, window, navigator, () => Promise.resolve({ ok: true, json: () => ({ cities: {} }) }), { search: "" }, qrcode);
   await new Promise(setImmediate);
   Object.assign(document.getElementById("hc-other-city"), { value: "Lisboa" });
   Object.assign(document.getElementById("hc-name"), { value: "Casa & Azul #1" });
   document.getElementById("hc-lang").value = "es";
+  Object.assign(document.getElementById("hc-ssid"), { value: "Casa" });
+  Object.assign(document.getElementById("hc-pass"), { value: "s3cret-pass" });
   els["hc-form"].on.submit({ preventDefault() {} });
+  assert.equal(codes.length, 10); // the card and four slips, an app code and a Wi-Fi code on each
+  assert.ok(codes[1].includes("P:s3cret-pass;") && !JSON.stringify([els["hc-msg"].value, els["hc-guide"].value, els["hc-wa"].href, els["hc-link"].textContent, codes[0]]).includes("s3cret"));
   const link = hostLink("Lisboa", "Casa & Azul #1"), sent = new URL(els["hc-wa"].href);
   assert.equal(sent.origin + sent.pathname, "https://wa.me/");
   assert.equal(sent.searchParams.get("text"), els["hc-msg"].value);
@@ -144,5 +148,20 @@ test("guidebook text: an optional tip in the card's language, counted apart from
     assert.ok(s.startsWith(tip), s);
     assert.ok(s.endsWith("https://nomadswipe.com/go/app/guidebook/lisbon-casa-azul?d=lisbon"), s);
     assert.doesNotMatch(s, /undefined|\{|check.?in/i);
+  }
+});
+
+test("Wi-Fi code: special characters are escaped, no password means an open network (B0f4be6)", () => {
+  const { wifiCode } = require("../for-hosts.js");
+  assert.equal(wifiCode("Casa Azul", "abc12345"), "WIFI:T:WPA;S:Casa Azul;P:abc12345;;");
+  assert.equal(wifiCode('a;b,c:d"e\\f', "p;w"), 'WIFI:T:WPA;S:a\\;b\\,c\\:d\\"e\\\\f;P:p\\;w;;');
+  assert.equal(wifiCode("Café", ""), "WIFI:T:nopass;S:Café;;");
+});
+
+test("the web app pages show a first screen beside #root, with a counted store link (B17a81c)", () => {
+  for (const slug of ["travel-diary", "discover"]) {
+    const page = fs.readFileSync(__dirname + "/../" + slug + ".html", "utf8"), root = page.indexOf('id="root"'), shell = page.indexOf('<main id="ns-shell">');
+    assert.ok(root > 0 && shell > root && page.slice(root, shell).split("<div").length + 1 === page.slice(root, shell).split("</div>").length, slug + ": outside #root");
+    assert.ok(page.includes('href="/go/app/shell/' + slug + '"') && page.includes("s.remove()"), slug);
   }
 });

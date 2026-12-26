@@ -53,6 +53,12 @@
   // The same card in a digital guidebook (Airbnb, Touch Stay): an optional tip, never a condition of the stay. Counted apart from the QR card.
   var TIP = { en: "Optional tip: ", es: "Un consejo opcional: ", "pt-BR": "Uma dica opcional: " };
   function guidebookText(t, link) { return TIP[t.lang] + t.lead.charAt(0).toLowerCase() + t.lead.slice(1) + " " + t.free + ".\n" + link.replace(BASE, BASE.replace("/host/", "/guidebook/")); }
+  // Scan-to-join Wi-Fi code (B0f4be6): \ ; , : and " are escaped; no password means an open network.
+  var WIFI = { en: ["Scan to join the Wi-Fi", "Network: ", "Password: "], es: ["Escanea para conectarte al Wi-Fi", "Red: ", "Contraseña: "], "pt-BR": ["Escaneie para entrar no Wi-Fi", "Rede: ", "Senha: "] };
+  function wifiCode(ssid, pass) {
+    function esc(s) { return s.replace(/([\\;,:"])/g, "\\$1"); }
+    return "WIFI:T:" + (pass ? "WPA" : "nopass") + ";S:" + esc(ssid) + ";" + (pass ? "P:" + esc(pass) + ";" : "") + ";";
+  }
   // ?city=&name= opens a finished card. Both only ever reach the page as text; a city outside the list fills the "not listed" field.
   function fromQuery(search, cities) {
     var q = new URLSearchParams(search);
@@ -61,7 +67,7 @@
     var city = (s && cities.filter(function (c) { return slugify(c) === s || (d && deck(c) === d); })[0]) || "";
     return { city: city, other: city ? "" : typed, name: cut("name", 40) };
   }
-  if (typeof module !== "undefined") { module.exports = { fromQuery: fromQuery, slugify: slugify, hostSlug: hostSlug, hostLink: hostLink, cardText: cardText, langFor: langFor, guestMessage: guestMessage, guidebookText: guidebookText, BASE: BASE }; return; }
+  if (typeof module !== "undefined") { module.exports = { fromQuery: fromQuery, slugify: slugify, hostSlug: hostSlug, hostLink: hostLink, cardText: cardText, langFor: langFor, guestMessage: guestMessage, guidebookText: guidebookText, wifiCode: wifiCode, BASE: BASE }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var data = null;
@@ -84,6 +90,34 @@
   }, function () { $("hc-err").textContent = "The city list did not load. Reload the page to try again."; });
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function qrBox(text, alt) {
+    qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"]; // a Wi-Fi name may hold accents
+    var qr = qrcode(0, "M"), box = el("div", "hc-qr"); qr.addData(text); qr.make();
+    box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 16, alt: alt });
+    return box;
+  }
+  function fillCard(card, t, name, link, places, wifi) {
+    card.textContent = ""; card.lang = t.lang; card.classList.toggle("hc-wifi", !!wifi.ssid.trim());
+    card.appendChild(el("p", "hc-kicker", name ? t.hiAt : t.hi));
+    card.appendChild(el("h3", "", places.length ? t.title.replace("12", places.length) : t.title));
+    if (places.length) {
+      var ol = el("ol", "hc-list"); places.forEach(function (p) { ol.appendChild(el("li", "", p)); }); card.appendChild(ol);
+      card.appendChild(el("p", "hc-tips", t.tips));
+    } else card.appendChild(el("p", "hc-lead", t.lead));
+    var foot = el("div", "hc-foot"), scan = el("div", "hc-scan");
+    foot.appendChild(qrBox(link, t.alt));
+    scan.appendChild(el("strong", "", t.scan));
+    scan.appendChild(el("span", "", t.free)); scan.appendChild(el("span", "hc-url", link.replace("https://", "")));
+    foot.appendChild(scan);
+    if (wifi.ssid.trim()) {
+      var w = WIFI[t.lang], net = el("div", "hc-scan"); foot.className = "hc-foot hc-two";
+      foot.appendChild(qrBox(wifiCode(wifi.ssid, wifi.pass), w[0]));
+      net.appendChild(el("strong", "", w[0])); net.appendChild(el("span", "hc-net", w[1] + wifi.ssid));
+      if (wifi.pass) net.appendChild(el("span", "hc-net", w[2] + wifi.pass));
+      foot.appendChild(net);
+    }
+    card.appendChild(foot);
+  }
   var langPicked = false; // a language the host chose is never overridden by the city
   $("hc-lang").addEventListener("change", function () { langPicked = true; });
   $("hc-city").addEventListener("change", function () {
@@ -99,19 +133,10 @@
     var places = data[city] || [];
     var link = hostLink(city, name);
     var t = cardText($("hc-lang").value, city, name, link);
-    var card = $("hc-card"); card.textContent = ""; card.lang = t.lang;
-    card.appendChild(el("p", "hc-kicker", name ? t.hiAt : t.hi));
-    card.appendChild(el("h3", "", t.title));
-    if (places.length) {
-      var ol = el("ol", "hc-list"); places.forEach(function (p) { ol.appendChild(el("li", "", p)); }); card.appendChild(ol);
-      card.appendChild(el("p", "hc-tips", t.tips));
-    } else card.appendChild(el("p", "hc-lead", t.lead));
-    var qr = qrcode(0, "M"); qr.addData(link); qr.make();
-    var foot = el("div", "hc-foot"), box = el("div", "hc-qr"); box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 16, alt: t.alt });
-    foot.appendChild(box);
-    var scan = el("div", "hc-scan"); scan.appendChild(el("strong", "", t.scan));
-    scan.appendChild(el("span", "", t.free)); scan.appendChild(el("span", "hc-url", link.replace("https://", "")));
-    foot.appendChild(scan); card.appendChild(foot);
+    var wifi = { ssid: $("hc-ssid").value, pass: $("hc-pass").value }; // stays in this page: never in the link, the messages or a request
+    fillCard($("hc-card"), t, name, link, places, wifi);
+    var slips = $("hc-slips"); slips.textContent = "";
+    for (var i = 0; i < 4; i++) { var slip = el("div", "hc-card"); fillCard(slip, t, name, link, places.slice(0, 6), wifi); slips.appendChild(slip); }
     var msg = guestMessage(t, name, link), box2 = $("hc-msg");
     box2.value = msg; box2.lang = t.lang; box2.hidden = true; $("hc-copied").textContent = "";
     $("hc-guide").value = guidebookText(t, link); $("hc-guide").lang = t.lang; $("hc-guide").hidden = true;
@@ -119,7 +144,16 @@
     $("hc-link").textContent = link;
     $("hc-out").hidden = false;
   });
-  $("hc-print").addEventListener("click", function () { window.print(); });
+  // One A5 card, or four slips on A4 (Bacd9b9). The page size is set per button: @page has no per-element form in every browser.
+  function printer(button, four) {
+    $(button).addEventListener("click", function () {
+      document.body.classList.toggle("hc-4", four);
+      $("hc-page").textContent = four ? "@page{size:A4;margin:0}" : "";
+      window.print();
+    });
+  }
+  printer("hc-print", false);
+  printer("hc-print4", true);
   function copier(button, box) {
     $(button).addEventListener("click", function () {
       var m = $(box), said = $("hc-copied");
