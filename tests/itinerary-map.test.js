@@ -140,8 +140,10 @@ test("one place is singular; a town comes from the deck only when most placed st
   const deck = [{ n: "Quokka Garden", k: "Porto" }, { n: "Zzyzx Tower", k: "Lisbon" }];
   const said = async (text) => { const p = await sendPage({ text, deck, share: ok }); await p.tap(); return p.shared[0].text; };
   assert.equal(await said("Somewhere Else"), "1 place on one map");
-  assert.equal(await said("Quokka Garden"), "1 place in Porto on one map");
-  assert.equal(await said("Quokka Garden\nSomewhere Else"), "2 places on one map");
+  assert.equal(await said("Quokka Garden, Porto"), "1 place in Porto on one map");
+  assert.equal(await said("Quokka Garden"), "1 place on one map"); // the text names no city: a common name can match any deck city
+  assert.equal(await said("Quokka Garden, Berlin"), "1 place on one map");
+  assert.equal(await said("Quokka Garden, Porto\nSomewhere Else"), "2 places on one map");
   assert.equal(await said("Quokka Garden\nZzyzx Tower"), "2 places on one map");
 });
 
@@ -150,7 +152,7 @@ test("the link's town is dropped once the list holds other lines, and when it is
   await p.rerun("Zzyzx Tower\nEiffel Tower\nLouvre");
   await p.tap();
   assert.equal(p.shared[0].text, "3 places on one map");
-  for (const [city, said] of [["São Paulo", "1 place in São Paulo on one map"], ["Lisbon, win at evil.example/x", "1 place on one map"]]) {
+  for (const [city, said] of [["São Paulo", "1 place in São Paulo on one map"], ["Lisbon, win at evil.example/x", "1 place on one map"], ["Lisbon, call me now", "1 place on one map"]]) {
     const q = await sendPage({ text: "Zzyzx Tower", city, share: ok });
     await q.tap();
     assert.equal(q.shared[0].text, said);
@@ -158,7 +160,7 @@ test("the link's town is dropped once the list holds other lines, and when it is
 });
 
 test("a deck match that got no pin does not name the town", async () => {
-  const p = await sendPage({ text: "Quokka Garden\nEiffel Tower", deck: [{ n: "Quokka Garden", k: "Porto" }], share: ok, missing: /quokka/i });
+  const p = await sendPage({ text: "Quokka Garden, Porto\nEiffel Tower", deck: [{ n: "Quokka Garden", k: "Porto" }], share: ok, missing: /quokka|porto/i });
   await p.tap();
   assert.equal(p.shared[0].text, "1 place on one map");
 });

@@ -455,9 +455,9 @@
       deckCards(hits, lines.length);
       draw();
       // Only the city these lookups used, so the other device asks the same questions. Stops with their own coordinates get no link: it carries names only.
-      // The share text's town: the link's while the list is only the link's own lines, else the one deck city most placed stops are in.
-      // The link's town is free text that goes into the visitor's message, so only a plain name counts (no dot, slash or digit: no address).
-      var in1 = deckSummary(placed), town = own && /^[\p{L}\p{M}' ,()-]{1,40}$/u.test(city) ? city : (in1.length === 1 && in1[0].n * 2 > found.length ? in1[0].city : "");
+      // The share text's town: the link's while the list is only the link's own lines, else the one deck city that the text names and most placed stops are in.
+      // The link's town is free text that goes into the visitor's message, so only a short plain name counts (no comma, dot, slash or digit).
+      var in1 = deckSummary(placed), town = own && /^[\p{L}\p{M}'’ ()-]{1,30}$/u.test(city) ? city : (cities && in1.length === 1 && cities.indexOf(in1[0].city) > -1 && in1[0].n * 2 > found.length ? in1[0].city : "");
       if (!lines.some(function (l) { return preset[l]; })) sendMap(city, town);
     } catch (e) {
       status.textContent = e.message || "Lookup failed. Check your connection and try again.";
