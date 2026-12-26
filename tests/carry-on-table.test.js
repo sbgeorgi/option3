@@ -21,7 +21,7 @@ test("the limits table on the page matches the data file", () => {
 
 test("the CSV holds the same limits, and the counts in the text follow it", () => {
   const { csv, holdsEuItem } = require("../data/carry_on_csv.js");
-  assert.equal(fs.readFileSync(path.join(__dirname, "..", "data", "carry-on-limits.csv"), "utf8"), csv(data)); // node data/carry_on_csv.js
+  assert.equal(fs.readFileSync(path.join(__dirname, "..", "data", "carry-on-limits.csv"), "utf8").replace(/\r?\n/g, "\r\n"), csv(data)); // node data/carry_on_csv.js
   const got = data.airlines.map((a) => holdsEuItem(a.personal)), yes = got.filter((x) => x === "yes").length, sized = got.filter(Boolean).length;
   for (const f of ["carry-on-size.html", "press/ideas.html"]) {
     const text = fs.readFileSync(path.join(__dirname, "..", f), "utf8");
