@@ -158,13 +158,13 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 #### How it works
 
-- Fill in the four fields below.
+- Fill in the five fields below.
 
 - We read each request by hand and reply to the email you give. The code is not instant.
 
-- You redeem the code in Google Play on an Android phone. It covers one month of Premium.
+- On an Android phone you redeem the code in Google Play. On an iPhone we send an App Store offer code, which you redeem in the App Store. Either one covers one month of Premium. Google Play renews the subscription at the normal price after that month unless you cancel it there first. The iPhone month ends by itself; the App Store code is for people without a running Premium subscription.
 
-There is no payment and no obligation to post anything. If you do write or post about NomadSwipe, tell your audience you got a free month.
+The month is free and there is no obligation to post anything. If you do write or post about NomadSwipe, tell your audience you got a free month.
 
 #### Request a code
 
