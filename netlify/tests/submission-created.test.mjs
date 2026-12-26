@@ -1,8 +1,8 @@
-// node --test netlify/functions/submission-created.test.mjs
+// node --test netlify/tests/submission-created.test.mjs (not in netlify/functions: Netlify deploys every file there as a function)
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-const { handler } = createRequire(import.meta.url)("./submission-created.js");
+const { handler } = createRequire(import.meta.url)("../functions/submission-created.js");
 
 const ev = (form_name, data) => ({ body: JSON.stringify({ payload: { form_name, data } }) });
 const VENUE = { place_name: "Cafe <Sol>", city: "Lisbon", email: "owner@example.com", referrer: "https://nomadswipe.com/alternatives/lisbon-2-day-itinerary.html" };
