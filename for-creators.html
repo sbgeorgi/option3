@@ -125,6 +125,15 @@
       <h3>Button for your blog</h3>
       <textarea id="ck-html" rows="4" readonly aria-label="HTML button snippet"></textarea> <button type="button" class="btn sec" id="ck-copy-html">Copy</button>
     </div>
+    <form id="tc-form">
+      <h3>How is my link doing?</h3>
+      <div class="pk-row">
+        <label>Your link <input type="text" id="tc-link" maxlength="300" autocomplete="off" placeholder="nomadswipe.com/go/app/creator/lisbon-my-channel"></label>
+        <button type="submit" class="btn sec">Show opens</button>
+      </div>
+      <p id="tc-out" aria-live="polite"></p>
+      <p class="meta">This counts how often the link was opened, not installs. Visitors whose browser asks not to be tracked are left out. A link with no name or tag is shared by everyone who made one for that city.</p>
+    </form>
   </section>
 <!-- ns-cta:start -->
 <aside class="ns-ask" data-ask="early" aria-label="Try NomadSwipe">

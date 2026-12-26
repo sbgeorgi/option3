@@ -71,7 +71,7 @@
   "use strict";
   // Only the last part of a /go/app/<kind>/ or /go/play/<kind>/ link is sent; anything else is refused.
   function linkSlug(s) {
-    var m = /\/go\/(?:app|play)\/(?:host|guide|coliving|agent|venue)\/([a-z0-9-]{1,80})(?![a-z0-9-])/.exec(String(s || "").trim().toLowerCase());
+    var m = /\/go\/(?:app|play)\/(?:host|guide|coliving|agent|venue|creator)\/([a-z0-9-]{1,80})(?![a-z0-9-])/.exec(String(s || "").trim().toLowerCase());
     return m ? m[1] : "";
   }
   if (typeof module !== "undefined") { module.exports.linkSlug = linkSlug; return; }

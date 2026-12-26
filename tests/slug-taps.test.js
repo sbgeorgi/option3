@@ -1,13 +1,13 @@
 // Run: node --test tests/slug-taps.test.js
-// "How is my card doing?" (B14a92b): the box on the four generator pages.
+// "How is my card doing?" (B14a92b): the box on the five generator pages.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const rd = (f) => fs.readFileSync(__dirname + "/../" + f, "utf8").replace(/\r\n/g, "\n");
-const PAGES = ["for-hosts", "for-travel-agents", "for-guides", "for-colivings"];
+const PAGES = ["for-hosts", "for-travel-agents", "for-guides", "for-colivings", "for-creators"];
 const block = (page) => rd(page + ".js").slice(rd(page + ".js").indexOf('// "How is my link doing?"'));
 
-test("all four pages carry the box and the same script", () => {
+test("all five pages carry the box and the same script", () => {
   for (const p of PAGES) {
     for (const id of ["tc-form", "tc-link", "tc-out"]) assert.ok(rd(p + ".html").includes('id="' + id + '"'), p + " " + id);
     assert.equal(block(p), block("for-hosts"), p);
@@ -20,6 +20,8 @@ test("only the slug of a card link is used", () => {
   assert.equal(linkSlug("  nomadswipe.com/go/app/coliving/porto "), "porto");
   assert.equal(linkSlug(require("../for-travel-agents.js").agentLink("Lisbon", "Smith")), "lisbon-smith");
   assert.equal(linkSlug("https://nomadswipe.com/go/play/venue/blue-cat-porto"), "blue-cat-porto");
+  const { BASE, kitSlug } = require("../for-creators.js");
+  assert.equal(linkSlug(BASE + kitSlug("Lisbon", "My Channel")), "lisbon-my-channel");
   for (const s of ["", "lisbon", "https://nomadswipe.com/for-hosts.html", "/go/app/share/x", "/go/play/get/x", "/go/app/host/" + "a".repeat(81), "/go/app/host/'--"])
     assert.equal(linkSlug(s), "", s);
 });
