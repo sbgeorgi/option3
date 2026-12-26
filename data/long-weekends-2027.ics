@@ -3,14 +3,20 @@ VERSION:2.0
 PRODID:-//NomadSwipe//Long weekends 2027//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:Long weekends and bridge days 2027
-X-WR-CALDESC:Nationwide public holidays on Mon/Tue/Thu/Fri. CC BY 4.0 NomadSwipe. Source: Nager.Date.
+X-WR-CALDESC:Nationwide public holidays on Mon/Tue/Thu/Fri. CC BY 4.0 Nomad
+ Swipe. Source: Nager.Date.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
 BEGIN:VEVENT
 UID:PT-2027-01-01@long-weekends-2027.nomadswipe.com
 DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270104
 SUMMARY:PT: 3 days off\, New Year's Day
-DESCRIPTION:Portugal long weekend around New Year's Day on 2027-01-01.
+DESCRIPTION:Portugal long weekend around New Year's Day on 2027-01-01. All 
+ dates: https://nomadswipe.com/data/long-weekends-2027.html#pt Plan the tri
+ p: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pt
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -19,7 +25,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270210
 SUMMARY:PT: 4 days off\, Carnival (optional day off)
-DESCRIPTION:Portugal bridge day\, 1 PTO day around Carnival (optional day off) on 2027-02-09.
+DESCRIPTION:Portugal bridge day\, 1 PTO day around Carnival (optional day o
+ ff) on 2027-02-09. All dates: https://nomadswipe.com/data/long-weekends-20
+ 27.html#pt Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pt
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -28,7 +37,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270329
 SUMMARY:PT: 3 days off\, Good Friday
-DESCRIPTION:Portugal long weekend around Good Friday on 2027-03-26.
+DESCRIPTION:Portugal long weekend around Good Friday on 2027-03-26. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#pt Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pt
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -37,7 +49,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270527
 DTEND;VALUE=DATE:20270531
 SUMMARY:PT: 4 days off\, Corpus Christi
-DESCRIPTION:Portugal bridge day\, 1 PTO day around Corpus Christi on 2027-05-27.
+DESCRIPTION:Portugal bridge day\, 1 PTO day around Corpus Christi on 2027-0
+ 5-27. All dates: https://nomadswipe.com/data/long-weekends-2027.html#pt Pl
+ an the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pt
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -46,7 +61,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270610
 DTEND;VALUE=DATE:20270614
 SUMMARY:PT: 4 days off\, National Day
-DESCRIPTION:Portugal bridge day\, 1 PTO day around National Day on 2027-06-10.
+DESCRIPTION:Portugal bridge day\, 1 PTO day around National Day on 2027-06-
+ 10. All dates: https://nomadswipe.com/data/long-weekends-2027.html#pt Plan
+  the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pt
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -55,7 +73,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271002
 DTEND;VALUE=DATE:20271006
 SUMMARY:PT: 4 days off\, Republic Day
-DESCRIPTION:Portugal bridge day\, 1 PTO day around Republic Day on 2027-10-05.
+DESCRIPTION:Portugal bridge day\, 1 PTO day around Republic Day on 2027-10-
+ 05. All dates: https://nomadswipe.com/data/long-weekends-2027.html#pt Plan
+  the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pt
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -64,7 +85,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271030
 DTEND;VALUE=DATE:20271102
 SUMMARY:PT: 3 days off\, All Saints Day
-DESCRIPTION:Portugal long weekend around All Saints Day on 2027-11-01.
+DESCRIPTION:Portugal long weekend around All Saints Day on 2027-11-01. All 
+ dates: https://nomadswipe.com/data/long-weekends-2027.html#pt Plan the tri
+ p: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pt
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -73,7 +97,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270104
 SUMMARY:ES: 3 days off\, New Year's Day
-DESCRIPTION:Spain long weekend around New Year's Day on 2027-01-01.
+DESCRIPTION:Spain long weekend around New Year's Day on 2027-01-01. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#es Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#es
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -82,7 +109,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270329
 SUMMARY:ES: 3 days off\, Good Friday
-DESCRIPTION:Spain long weekend around Good Friday on 2027-03-26.
+DESCRIPTION:Spain long weekend around Good Friday on 2027-03-26. All dates:
+  https://nomadswipe.com/data/long-weekends-2027.html#es Plan the trip: htt
+ ps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#es
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -91,7 +121,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271009
 DTEND;VALUE=DATE:20271013
 SUMMARY:ES: 4 days off\, National Day of Spain
-DESCRIPTION:Spain bridge day\, 1 PTO day around National Day of Spain on 2027-10-12.
+DESCRIPTION:Spain bridge day\, 1 PTO day around National Day of Spain on 20
+ 27-10-12. All dates: https://nomadswipe.com/data/long-weekends-2027.html#e
+ s Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#es
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -100,7 +133,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271030
 DTEND;VALUE=DATE:20271102
 SUMMARY:ES: 3 days off\, All Saints Day
-DESCRIPTION:Spain long weekend around All Saints Day on 2027-11-01.
+DESCRIPTION:Spain long weekend around All Saints Day on 2027-11-01. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#es Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#es
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -109,7 +145,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271204
 DTEND;VALUE=DATE:20271207
 SUMMARY:ES: 3 days off\, Constitution Day
-DESCRIPTION:Spain long weekend around Constitution Day on 2027-12-06.
+DESCRIPTION:Spain long weekend around Constitution Day on 2027-12-06. All d
+ ates: https://nomadswipe.com/data/long-weekends-2027.html#es Plan the trip
+ : https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#es
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -118,7 +157,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270104
 SUMMARY:GR: 3 days off\, New Year's Day
-DESCRIPTION:Greece long weekend around New Year's Day on 2027-01-01.
+DESCRIPTION:Greece long weekend around New Year's Day on 2027-01-01. All da
+ tes: https://nomadswipe.com/data/long-weekends-2027.html#gr Plan the trip:
+  https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -127,7 +169,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270316
 SUMMARY:GR: 3 days off\, Clean Monday
-DESCRIPTION:Greece long weekend around Clean Monday on 2027-03-15.
+DESCRIPTION:Greece long weekend around Clean Monday on 2027-03-15. All date
+ s: https://nomadswipe.com/data/long-weekends-2027.html#gr Plan the trip: h
+ ttps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -136,7 +181,11 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270329
 SUMMARY:GR: 4 days off\, Annunciation / Independence Day
-DESCRIPTION:Greece bridge day\, 1 PTO day around Annunciation / Independence Day on 2027-03-25.
+DESCRIPTION:Greece bridge day\, 1 PTO day around Annunciation / Independenc
+ e Day on 2027-03-25. All dates: https://nomadswipe.com/data/long-weekends-
+ 2027.html#gr Plan the trip: https://nomadswipe.com/go/app/ics/long-weekend
+ s
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -145,7 +194,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270504
 SUMMARY:GR: 4 days off\, Good Friday
-DESCRIPTION:Greece long weekend around Good Friday on 2027-04-30.
+DESCRIPTION:Greece long weekend around Good Friday on 2027-04-30. All dates
+ : https://nomadswipe.com/data/long-weekends-2027.html#gr Plan the trip: ht
+ tps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -154,7 +206,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270504
 SUMMARY:GR: 4 days off\, Easter Monday
-DESCRIPTION:Greece long weekend around Easter Monday on 2027-05-03.
+DESCRIPTION:Greece long weekend around Easter Monday on 2027-05-03. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#gr Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -163,7 +218,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270619
 DTEND;VALUE=DATE:20270622
 SUMMARY:GR: 3 days off\, Whit Monday
-DESCRIPTION:Greece long weekend around Whit Monday on 2027-06-21.
+DESCRIPTION:Greece long weekend around Whit Monday on 2027-06-21. All dates
+ : https://nomadswipe.com/data/long-weekends-2027.html#gr Plan the trip: ht
+ tps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -172,7 +230,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271028
 DTEND;VALUE=DATE:20271101
 SUMMARY:GR: 4 days off\, Ochi Day
-DESCRIPTION:Greece bridge day\, 1 PTO day around Ochi Day on 2027-10-28.
+DESCRIPTION:Greece bridge day\, 1 PTO day around Ochi Day on 2027-10-28. Al
+ l dates: https://nomadswipe.com/data/long-weekends-2027.html#gr Plan the t
+ rip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -181,7 +242,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270104
 SUMMARY:AR: 3 days off\, New Year's Day
-DESCRIPTION:Argentina long weekend around New Year's Day on 2027-01-01.
+DESCRIPTION:Argentina long weekend around New Year's Day on 2027-01-01. All
+  dates: https://nomadswipe.com/data/long-weekends-2027.html#ar Plan the tr
+ ip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -190,7 +254,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270210
 SUMMARY:AR: 4 days off\, Carnival
-DESCRIPTION:Argentina long weekend around Carnival on 2027-02-08.
+DESCRIPTION:Argentina long weekend around Carnival on 2027-02-08. All dates
+ : https://nomadswipe.com/data/long-weekends-2027.html#ar Plan the trip: ht
+ tps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -199,7 +266,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270210
 SUMMARY:AR: 4 days off\, Carnival
-DESCRIPTION:Argentina long weekend around Carnival on 2027-02-09.
+DESCRIPTION:Argentina long weekend around Carnival on 2027-02-09. All dates
+ : https://nomadswipe.com/data/long-weekends-2027.html#ar Plan the trip: ht
+ tps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -208,7 +278,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270329
 SUMMARY:AR: 3 days off\, Good Friday
-DESCRIPTION:Argentina long weekend around Good Friday on 2027-03-26.
+DESCRIPTION:Argentina long weekend around Good Friday on 2027-03-26. All da
+ tes: https://nomadswipe.com/data/long-weekends-2027.html#ar Plan the trip:
+  https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -217,7 +290,11 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270405
 SUMMARY:AR: 3 days off\, Day of the Veterans and Fallen of the Malvinas War
-DESCRIPTION:Argentina long weekend around Day of the Veterans and Fallen of the Malvinas War on 2027-04-02.
+DESCRIPTION:Argentina long weekend around Day of the Veterans and Fallen of
+  the Malvinas War on 2027-04-02. All dates: https://nomadswipe.com/data/lo
+ ng-weekends-2027.html#ar Plan the trip: https://nomadswipe.com/go/app/ics/
+ long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -226,7 +303,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270522
 DTEND;VALUE=DATE:20270526
 SUMMARY:AR: 4 days off\, May Revolution
-DESCRIPTION:Argentina bridge day\, 1 PTO day around May Revolution on 2027-05-25.
+DESCRIPTION:Argentina bridge day\, 1 PTO day around May Revolution on 2027-
+ 05-25. All dates: https://nomadswipe.com/data/long-weekends-2027.html#ar P
+ lan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -234,8 +314,13 @@ UID:AR-2027-06-21@long-weekends-2027.nomadswipe.com
 DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270619
 DTEND;VALUE=DATE:20270622
-SUMMARY:AR: 3 days off\, Anniversary of the Passing of General Martín Miguel de Güemes
-DESCRIPTION:Argentina long weekend around Anniversary of the Passing of General Martín Miguel de Güemes on 2027-06-21.
+SUMMARY:AR: 3 days off\, Anniversary of the Passing of General Martín Migu
+ el de Güemes
+DESCRIPTION:Argentina long weekend around Anniversary of the Passing of Gen
+ eral Martín Miguel de Güemes on 2027-06-21. All dates: https://nomadswip
+ e.com/data/long-weekends-2027.html#ar Plan the trip: https://nomadswipe.co
+ m/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -244,7 +329,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270709
 DTEND;VALUE=DATE:20270712
 SUMMARY:AR: 3 days off\, Independence Day
-DESCRIPTION:Argentina long weekend around Independence Day on 2027-07-09.
+DESCRIPTION:Argentina long weekend around Independence Day on 2027-07-09. A
+ ll dates: https://nomadswipe.com/data/long-weekends-2027.html#ar Plan the 
+ trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -253,7 +341,11 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270814
 DTEND;VALUE=DATE:20270817
 SUMMARY:AR: 3 days off\, General José de San Martín Memorial Day
-DESCRIPTION:Argentina long weekend around General José de San Martín Memorial Day on 2027-08-16.
+DESCRIPTION:Argentina long weekend around General José de San Martín Memo
+ rial Day on 2027-08-16. All dates: https://nomadswipe.com/data/long-weeken
+ ds-2027.html#ar Plan the trip: https://nomadswipe.com/go/app/ics/long-week
+ ends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -262,7 +354,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271009
 DTEND;VALUE=DATE:20271012
 SUMMARY:AR: 3 days off\, Day of Respect for Cultural Diversity
-DESCRIPTION:Argentina long weekend around Day of Respect for Cultural Diversity on 2027-10-11.
+DESCRIPTION:Argentina long weekend around Day of Respect for Cultural Diver
+ sity on 2027-10-11. All dates: https://nomadswipe.com/data/long-weekends-2
+ 027.html#ar Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -271,7 +366,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270104
 SUMMARY:MX: 3 days off\, New Year's Day
-DESCRIPTION:Mexico long weekend around New Year's Day on 2027-01-01.
+DESCRIPTION:Mexico long weekend around New Year's Day on 2027-01-01. All da
+ tes: https://nomadswipe.com/data/long-weekends-2027.html#mx Plan the trip:
+  https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#mx
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -280,7 +378,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270202
 SUMMARY:MX: 3 days off\, Constitution Day
-DESCRIPTION:Mexico long weekend around Constitution Day on 2027-02-01.
+DESCRIPTION:Mexico long weekend around Constitution Day on 2027-02-01. All 
+ dates: https://nomadswipe.com/data/long-weekends-2027.html#mx Plan the tri
+ p: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#mx
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -289,7 +390,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270316
 SUMMARY:MX: 3 days off\, Benito Juárez's birthday
-DESCRIPTION:Mexico long weekend around Benito Juárez's birthday on 2027-03-15.
+DESCRIPTION:Mexico long weekend around Benito Juárez's birthday on 2027-03
+ -15. All dates: https://nomadswipe.com/data/long-weekends-2027.html#mx Pla
+ n the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#mx
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -298,7 +402,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270916
 DTEND;VALUE=DATE:20270920
 SUMMARY:MX: 4 days off\, Independence Day
-DESCRIPTION:Mexico bridge day\, 1 PTO day around Independence Day on 2027-09-16.
+DESCRIPTION:Mexico bridge day\, 1 PTO day around Independence Day on 2027-0
+ 9-16. All dates: https://nomadswipe.com/data/long-weekends-2027.html#mx Pl
+ an the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#mx
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -307,7 +414,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271113
 DTEND;VALUE=DATE:20271116
 SUMMARY:MX: 3 days off\, Revolution Day
-DESCRIPTION:Mexico long weekend around Revolution Day on 2027-11-15.
+DESCRIPTION:Mexico long weekend around Revolution Day on 2027-11-15. All da
+ tes: https://nomadswipe.com/data/long-weekends-2027.html#mx Plan the trip:
+  https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#mx
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -316,7 +426,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270104
 SUMMARY:AT: 3 days off\, New Year's Day
-DESCRIPTION:Austria long weekend around New Year's Day on 2027-01-01.
+DESCRIPTION:Austria long weekend around New Year's Day on 2027-01-01. All d
+ ates: https://nomadswipe.com/data/long-weekends-2027.html#at Plan the trip
+ : https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#at
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -325,7 +438,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270330
 SUMMARY:AT: 3 days off\, Easter Monday
-DESCRIPTION:Austria long weekend around Easter Monday on 2027-03-29.
+DESCRIPTION:Austria long weekend around Easter Monday on 2027-03-29. All da
+ tes: https://nomadswipe.com/data/long-weekends-2027.html#at Plan the trip:
+  https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#at
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -334,7 +450,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270506
 DTEND;VALUE=DATE:20270510
 SUMMARY:AT: 4 days off\, Ascension Day
-DESCRIPTION:Austria bridge day\, 1 PTO day around Ascension Day on 2027-05-06.
+DESCRIPTION:Austria bridge day\, 1 PTO day around Ascension Day on 2027-05-
+ 06. All dates: https://nomadswipe.com/data/long-weekends-2027.html#at Plan
+  the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#at
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -343,7 +462,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270518
 SUMMARY:AT: 3 days off\, Whit Monday
-DESCRIPTION:Austria long weekend around Whit Monday on 2027-05-17.
+DESCRIPTION:Austria long weekend around Whit Monday on 2027-05-17. All date
+ s: https://nomadswipe.com/data/long-weekends-2027.html#at Plan the trip: h
+ ttps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#at
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -352,7 +474,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270527
 DTEND;VALUE=DATE:20270531
 SUMMARY:AT: 4 days off\, Corpus Christi
-DESCRIPTION:Austria bridge day\, 1 PTO day around Corpus Christi on 2027-05-27.
+DESCRIPTION:Austria bridge day\, 1 PTO day around Corpus Christi on 2027-05
+ -27. All dates: https://nomadswipe.com/data/long-weekends-2027.html#at Pla
+ n the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#at
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -361,7 +486,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271027
 SUMMARY:AT: 4 days off\, National Holiday
-DESCRIPTION:Austria bridge day\, 1 PTO day around National Holiday on 2027-10-26.
+DESCRIPTION:Austria bridge day\, 1 PTO day around National Holiday on 2027-
+ 10-26. All dates: https://nomadswipe.com/data/long-weekends-2027.html#at P
+ lan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#at
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -370,7 +498,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271030
 DTEND;VALUE=DATE:20271102
 SUMMARY:AT: 3 days off\, All Saints' Day
-DESCRIPTION:Austria long weekend around All Saints' Day on 2027-11-01.
+DESCRIPTION:Austria long weekend around All Saints' Day on 2027-11-01. All 
+ dates: https://nomadswipe.com/data/long-weekends-2027.html#at Plan the tri
+ p: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#at
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -379,7 +510,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270104
 SUMMARY:BE: 3 days off\, New Year's Day
-DESCRIPTION:Belgium long weekend around New Year's Day on 2027-01-01.
+DESCRIPTION:Belgium long weekend around New Year's Day on 2027-01-01. All d
+ ates: https://nomadswipe.com/data/long-weekends-2027.html#be Plan the trip
+ : https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#be
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -388,7 +522,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270330
 SUMMARY:BE: 3 days off\, Easter Monday
-DESCRIPTION:Belgium long weekend around Easter Monday on 2027-03-29.
+DESCRIPTION:Belgium long weekend around Easter Monday on 2027-03-29. All da
+ tes: https://nomadswipe.com/data/long-weekends-2027.html#be Plan the trip:
+  https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#be
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -397,7 +534,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270506
 DTEND;VALUE=DATE:20270510
 SUMMARY:BE: 4 days off\, Ascension Day
-DESCRIPTION:Belgium bridge day\, 1 PTO day around Ascension Day on 2027-05-06.
+DESCRIPTION:Belgium bridge day\, 1 PTO day around Ascension Day on 2027-05-
+ 06. All dates: https://nomadswipe.com/data/long-weekends-2027.html#be Plan
+  the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#be
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -406,7 +546,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270518
 SUMMARY:BE: 3 days off\, Whit Monday
-DESCRIPTION:Belgium long weekend around Whit Monday on 2027-05-17.
+DESCRIPTION:Belgium long weekend around Whit Monday on 2027-05-17. All date
+ s: https://nomadswipe.com/data/long-weekends-2027.html#be Plan the trip: h
+ ttps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#be
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -415,7 +558,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271030
 DTEND;VALUE=DATE:20271102
 SUMMARY:BE: 3 days off\, All Saints' Day
-DESCRIPTION:Belgium long weekend around All Saints' Day on 2027-11-01.
+DESCRIPTION:Belgium long weekend around All Saints' Day on 2027-11-01. All 
+ dates: https://nomadswipe.com/data/long-weekends-2027.html#be Plan the tri
+ p: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#be
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -424,7 +570,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271111
 DTEND;VALUE=DATE:20271115
 SUMMARY:BE: 4 days off\, Armistice Day
-DESCRIPTION:Belgium bridge day\, 1 PTO day around Armistice Day on 2027-11-11.
+DESCRIPTION:Belgium bridge day\, 1 PTO day around Armistice Day on 2027-11-
+ 11. All dates: https://nomadswipe.com/data/long-weekends-2027.html#be Plan
+  the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#be
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -434,6 +583,9 @@ DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270104
 SUMMARY:US: 3 days off\, New Year's Day
 DESCRIPTION:United States long weekend around New Year's Day on 2027-01-01.
+  All dates: https://nomadswipe.com/data/long-weekends-2027.html#us Plan th
+ e trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -442,7 +594,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270119
 SUMMARY:US: 3 days off\, Martin Luther King\, Jr. Day
-DESCRIPTION:United States long weekend around Martin Luther King\, Jr. Day on 2027-01-18.
+DESCRIPTION:United States long weekend around Martin Luther King\, Jr. Day 
+ on 2027-01-18. All dates: https://nomadswipe.com/data/long-weekends-2027.h
+ tml#us Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -452,6 +607,9 @@ DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270216
 SUMMARY:US: 3 days off\, Presidents Day
 DESCRIPTION:United States long weekend around Presidents Day on 2027-02-15.
+  All dates: https://nomadswipe.com/data/long-weekends-2027.html#us Plan th
+ e trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -460,7 +618,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270601
 SUMMARY:US: 3 days off\, Memorial Day
-DESCRIPTION:United States long weekend around Memorial Day on 2027-05-31.
+DESCRIPTION:United States long weekend around Memorial Day on 2027-05-31. A
+ ll dates: https://nomadswipe.com/data/long-weekends-2027.html#us Plan the 
+ trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -469,7 +630,11 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270618
 DTEND;VALUE=DATE:20270621
 SUMMARY:US: 3 days off\, Juneteenth National Independence Day
-DESCRIPTION:United States long weekend around Juneteenth National Independence Day on 2027-06-18.
+DESCRIPTION:United States long weekend around Juneteenth National Independe
+ nce Day on 2027-06-18. All dates: https://nomadswipe.com/data/long-weekend
+ s-2027.html#us Plan the trip: https://nomadswipe.com/go/app/ics/long-weeke
+ nds
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -478,7 +643,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270703
 DTEND;VALUE=DATE:20270706
 SUMMARY:US: 3 days off\, Independence Day
-DESCRIPTION:United States long weekend around Independence Day on 2027-07-05.
+DESCRIPTION:United States long weekend around Independence Day on 2027-07-0
+ 5. All dates: https://nomadswipe.com/data/long-weekends-2027.html#us Plan 
+ the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -487,7 +655,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270904
 DTEND;VALUE=DATE:20270907
 SUMMARY:US: 3 days off\, Labour Day
-DESCRIPTION:United States long weekend around Labour Day on 2027-09-06.
+DESCRIPTION:United States long weekend around Labour Day on 2027-09-06. All
+  dates: https://nomadswipe.com/data/long-weekends-2027.html#us Plan the tr
+ ip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -496,7 +667,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271009
 DTEND;VALUE=DATE:20271012
 SUMMARY:US: 3 days off\, Columbus Day
-DESCRIPTION:United States long weekend around Columbus Day on 2027-10-11.
+DESCRIPTION:United States long weekend around Columbus Day on 2027-10-11. A
+ ll dates: https://nomadswipe.com/data/long-weekends-2027.html#us Plan the 
+ trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -505,7 +679,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271111
 DTEND;VALUE=DATE:20271115
 SUMMARY:US: 4 days off\, Veterans Day
-DESCRIPTION:United States bridge day\, 1 PTO day around Veterans Day on 2027-11-11.
+DESCRIPTION:United States bridge day\, 1 PTO day around Veterans Day on 202
+ 7-11-11. All dates: https://nomadswipe.com/data/long-weekends-2027.html#us
+  Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -514,7 +691,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271125
 DTEND;VALUE=DATE:20271129
 SUMMARY:US: 4 days off\, Thanksgiving Day
-DESCRIPTION:United States bridge day\, 1 PTO day around Thanksgiving Day on 2027-11-25.
+DESCRIPTION:United States bridge day\, 1 PTO day around Thanksgiving Day on
+  2027-11-25. All dates: https://nomadswipe.com/data/long-weekends-2027.htm
+ l#us Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -523,7 +703,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271224
 DTEND;VALUE=DATE:20271227
 SUMMARY:US: 3 days off\, Christmas Day
-DESCRIPTION:United States long weekend around Christmas Day on 2027-12-24.
+DESCRIPTION:United States long weekend around Christmas Day on 2027-12-24. 
+ All dates: https://nomadswipe.com/data/long-weekends-2027.html#us Plan the
+  trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -532,7 +715,11 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270104
 SUMMARY:GB: 3 days off\, New Year's Day
-DESCRIPTION:United Kingdom (England and Wales) long weekend around New Year's Day on 2027-01-01.
+DESCRIPTION:United Kingdom (England and Wales) long weekend around New Year
+ 's Day on 2027-01-01. All dates: https://nomadswipe.com/data/long-weekends
+ -2027.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/long-weeken
+ ds
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -541,7 +728,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270330
 SUMMARY:GB: 4 days off\, Good Friday
-DESCRIPTION:United Kingdom (England and Wales) long weekend around Good Friday on 2027-03-26.
+DESCRIPTION:United Kingdom (England and Wales) long weekend around Good Fri
+ day on 2027-03-26. All dates: https://nomadswipe.com/data/long-weekends-20
+ 27.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -550,7 +740,11 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270330
 SUMMARY:GB: 4 days off\, Easter Monday
-DESCRIPTION:United Kingdom (England and Wales) long weekend around Easter Monday on 2027-03-29.
+DESCRIPTION:United Kingdom (England and Wales) long weekend around Easter M
+ onday on 2027-03-29. All dates: https://nomadswipe.com/data/long-weekends-
+ 2027.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/long-weekend
+ s
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -559,7 +753,11 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270504
 SUMMARY:GB: 3 days off\, Early May Bank Holiday
-DESCRIPTION:United Kingdom (England and Wales) long weekend around Early May Bank Holiday on 2027-05-03.
+DESCRIPTION:United Kingdom (England and Wales) long weekend around Early Ma
+ y Bank Holiday on 2027-05-03. All dates: https://nomadswipe.com/data/long-
+ weekends-2027.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/lon
+ g-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -568,7 +766,11 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270601
 SUMMARY:GB: 3 days off\, Spring Bank Holiday
-DESCRIPTION:United Kingdom (England and Wales) long weekend around Spring Bank Holiday on 2027-05-31.
+DESCRIPTION:United Kingdom (England and Wales) long weekend around Spring B
+ ank Holiday on 2027-05-31. All dates: https://nomadswipe.com/data/long-wee
+ kends-2027.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/long-w
+ eekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -577,7 +779,11 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270828
 DTEND;VALUE=DATE:20270831
 SUMMARY:GB: 3 days off\, Summer Bank Holiday
-DESCRIPTION:United Kingdom (England and Wales) long weekend around Summer Bank Holiday on 2027-08-30.
+DESCRIPTION:United Kingdom (England and Wales) long weekend around Summer B
+ ank Holiday on 2027-08-30. All dates: https://nomadswipe.com/data/long-wee
+ kends-2027.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/long-w
+ eekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -586,7 +792,11 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271229
 SUMMARY:GB: 4 days off\, Christmas Day
-DESCRIPTION:United Kingdom (England and Wales) long weekend around Christmas Day on 2027-12-27.
+DESCRIPTION:United Kingdom (England and Wales) long weekend around Christma
+ s Day on 2027-12-27. All dates: https://nomadswipe.com/data/long-weekends-
+ 2027.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/long-weekend
+ s
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -595,7 +805,11 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271229
 SUMMARY:GB: 4 days off\, St. Stephen's Day
-DESCRIPTION:United Kingdom (England and Wales) long weekend around St. Stephen's Day on 2027-12-28.
+DESCRIPTION:United Kingdom (England and Wales) long weekend around St. Step
+ hen's Day on 2027-12-28. All dates: https://nomadswipe.com/data/long-weeke
+ nds-2027.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/long-wee
+ kends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -604,7 +818,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270104
 SUMMARY:BR: 3 days off\, New Year's Day
-DESCRIPTION:Brazil long weekend around New Year's Day on 2027-01-01.
+DESCRIPTION:Brazil long weekend around New Year's Day on 2027-01-01. All da
+ tes: https://nomadswipe.com/data/long-weekends-2027.html#br Plan the trip:
+  https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -613,7 +830,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270210
 SUMMARY:BR: 4 days off\, Carnival (optional day off)
-DESCRIPTION:Brazil long weekend around Carnival (optional day off) on 2027-02-08.
+DESCRIPTION:Brazil long weekend around Carnival (optional day off) on 2027-
+ 02-08. All dates: https://nomadswipe.com/data/long-weekends-2027.html#br P
+ lan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -622,7 +842,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270210
 SUMMARY:BR: 4 days off\, Carnival (optional day off)
-DESCRIPTION:Brazil long weekend around Carnival (optional day off) on 2027-02-09.
+DESCRIPTION:Brazil long weekend around Carnival (optional day off) on 2027-
+ 02-09. All dates: https://nomadswipe.com/data/long-weekends-2027.html#br P
+ lan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -631,7 +854,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270329
 SUMMARY:BR: 3 days off\, Good Friday
-DESCRIPTION:Brazil long weekend around Good Friday on 2027-03-26.
+DESCRIPTION:Brazil long weekend around Good Friday on 2027-03-26. All dates
+ : https://nomadswipe.com/data/long-weekends-2027.html#br Plan the trip: ht
+ tps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -640,7 +866,11 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270527
 DTEND;VALUE=DATE:20270531
 SUMMARY:BR: 4 days off\, Corpus Christi (optional day off)
-DESCRIPTION:Brazil bridge day\, 1 PTO day around Corpus Christi (optional day off) on 2027-05-27.
+DESCRIPTION:Brazil bridge day\, 1 PTO day around Corpus Christi (optional d
+ ay off) on 2027-05-27. All dates: https://nomadswipe.com/data/long-weekend
+ s-2027.html#br Plan the trip: https://nomadswipe.com/go/app/ics/long-weeke
+ nds
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -649,7 +879,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270904
 DTEND;VALUE=DATE:20270908
 SUMMARY:BR: 4 days off\, Independence Day
-DESCRIPTION:Brazil bridge day\, 1 PTO day around Independence Day on 2027-09-07.
+DESCRIPTION:Brazil bridge day\, 1 PTO day around Independence Day on 2027-0
+ 9-07. All dates: https://nomadswipe.com/data/long-weekends-2027.html#br Pl
+ an the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -658,7 +891,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271009
 DTEND;VALUE=DATE:20271013
 SUMMARY:BR: 4 days off\, Our Lady of Aparecida
-DESCRIPTION:Brazil bridge day\, 1 PTO day around Our Lady of Aparecida on 2027-10-12.
+DESCRIPTION:Brazil bridge day\, 1 PTO day around Our Lady of Aparecida on 2
+ 027-10-12. All dates: https://nomadswipe.com/data/long-weekends-2027.html#
+ br Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -667,7 +903,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271030
 DTEND;VALUE=DATE:20271103
 SUMMARY:BR: 4 days off\, All Souls' Day
-DESCRIPTION:Brazil bridge day\, 1 PTO day around All Souls' Day on 2027-11-02.
+DESCRIPTION:Brazil bridge day\, 1 PTO day around All Souls' Day on 2027-11-
+ 02. All dates: https://nomadswipe.com/data/long-weekends-2027.html#br Plan
+  the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -676,7 +915,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271113
 DTEND;VALUE=DATE:20271116
 SUMMARY:BR: 3 days off\, Republic Proclamation Day
-DESCRIPTION:Brazil long weekend around Republic Proclamation Day on 2027-11-15.
+DESCRIPTION:Brazil long weekend around Republic Proclamation Day on 2027-11
+ -15. All dates: https://nomadswipe.com/data/long-weekends-2027.html#br Pla
+ n the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -685,7 +927,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270104
 SUMMARY:CO: 3 days off\, New Year's Day
-DESCRIPTION:Colombia long weekend around New Year's Day on 2027-01-01.
+DESCRIPTION:Colombia long weekend around New Year's Day on 2027-01-01. All 
+ dates: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the tri
+ p: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -694,7 +939,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270112
 SUMMARY:CO: 3 days off\, Epiphany
-DESCRIPTION:Colombia long weekend around Epiphany on 2027-01-11.
+DESCRIPTION:Colombia long weekend around Epiphany on 2027-01-11. All dates:
+  https://nomadswipe.com/data/long-weekends-2027.html#co Plan the trip: htt
+ ps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -703,7 +951,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270323
 SUMMARY:CO: 3 days off\, Saint Joseph's Day
-DESCRIPTION:Colombia long weekend around Saint Joseph's Day on 2027-03-22.
+DESCRIPTION:Colombia long weekend around Saint Joseph's Day on 2027-03-22. 
+ All dates: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the
+  trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -712,7 +963,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270329
 SUMMARY:CO: 4 days off\, Maundy Thursday
-DESCRIPTION:Colombia long weekend around Maundy Thursday on 2027-03-25.
+DESCRIPTION:Colombia long weekend around Maundy Thursday on 2027-03-25. All
+  dates: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the tr
+ ip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -721,7 +975,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270329
 SUMMARY:CO: 4 days off\, Good Friday
-DESCRIPTION:Colombia long weekend around Good Friday on 2027-03-26.
+DESCRIPTION:Colombia long weekend around Good Friday on 2027-03-26. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -730,7 +987,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270508
 DTEND;VALUE=DATE:20270511
 SUMMARY:CO: 3 days off\, Ascension Day
-DESCRIPTION:Colombia long weekend around Ascension Day on 2027-05-10.
+DESCRIPTION:Colombia long weekend around Ascension Day on 2027-05-10. All d
+ ates: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the trip
+ : https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -739,7 +999,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270601
 SUMMARY:CO: 3 days off\, Corpus Christi
-DESCRIPTION:Colombia long weekend around Corpus Christi on 2027-05-31.
+DESCRIPTION:Colombia long weekend around Corpus Christi on 2027-05-31. All 
+ dates: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the tri
+ p: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -748,7 +1011,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270608
 SUMMARY:CO: 3 days off\, Sacred Heart
-DESCRIPTION:Colombia long weekend around Sacred Heart on 2027-06-07.
+DESCRIPTION:Colombia long weekend around Sacred Heart on 2027-06-07. All da
+ tes: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the trip:
+  https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -757,7 +1023,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270703
 DTEND;VALUE=DATE:20270706
 SUMMARY:CO: 3 days off\, Saint Peter and Saint Paul
-DESCRIPTION:Colombia long weekend around Saint Peter and Saint Paul on 2027-07-05.
+DESCRIPTION:Colombia long weekend around Saint Peter and Saint Paul on 2027
+ -07-05. All dates: https://nomadswipe.com/data/long-weekends-2027.html#co 
+ Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -766,7 +1035,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270710
 DTEND;VALUE=DATE:20270713
 SUMMARY:CO: 3 days off\, Our Lady of Chiquinquirá Day
-DESCRIPTION:Colombia long weekend around Our Lady of Chiquinquirá Day on 2027-07-12.
+DESCRIPTION:Colombia long weekend around Our Lady of Chiquinquirá Day on 2
+ 027-07-12. All dates: https://nomadswipe.com/data/long-weekends-2027.html#
+ co Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -775,7 +1047,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270721
 SUMMARY:CO: 4 days off\, Declaration of Independence
-DESCRIPTION:Colombia bridge day\, 1 PTO day around Declaration of Independence on 2027-07-20.
+DESCRIPTION:Colombia bridge day\, 1 PTO day around Declaration of Independe
+ nce on 2027-07-20. All dates: https://nomadswipe.com/data/long-weekends-20
+ 27.html#co Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -784,7 +1059,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270814
 DTEND;VALUE=DATE:20270817
 SUMMARY:CO: 3 days off\, Assumption of Mary
-DESCRIPTION:Colombia long weekend around Assumption of Mary on 2027-08-16.
+DESCRIPTION:Colombia long weekend around Assumption of Mary on 2027-08-16. 
+ All dates: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the
+  trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -793,7 +1071,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271016
 DTEND;VALUE=DATE:20271019
 SUMMARY:CO: 3 days off\, Columbus Day
-DESCRIPTION:Colombia long weekend around Columbus Day on 2027-10-18.
+DESCRIPTION:Colombia long weekend around Columbus Day on 2027-10-18. All da
+ tes: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the trip:
+  https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -802,7 +1083,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271030
 DTEND;VALUE=DATE:20271102
 SUMMARY:CO: 3 days off\, All Saints’ Day
-DESCRIPTION:Colombia long weekend around All Saints’ Day on 2027-11-01.
+DESCRIPTION:Colombia long weekend around All Saints’ Day on 2027-11-01. A
+ ll dates: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the 
+ trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -811,7 +1095,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271113
 DTEND;VALUE=DATE:20271116
 SUMMARY:CO: 3 days off\, Independence of Cartagena
-DESCRIPTION:Colombia long weekend around Independence of Cartagena on 2027-11-15.
+DESCRIPTION:Colombia long weekend around Independence of Cartagena on 2027-
+ 11-15. All dates: https://nomadswipe.com/data/long-weekends-2027.html#co P
+ lan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -820,7 +1107,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270104
 SUMMARY:CL: 3 days off\, New Year's Day
-DESCRIPTION:Chile long weekend around New Year's Day on 2027-01-01.
+DESCRIPTION:Chile long weekend around New Year's Day on 2027-01-01. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#cl Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -829,7 +1119,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270329
 SUMMARY:CL: 3 days off\, Good Friday
-DESCRIPTION:Chile long weekend around Good Friday on 2027-03-26.
+DESCRIPTION:Chile long weekend around Good Friday on 2027-03-26. All dates:
+  https://nomadswipe.com/data/long-weekends-2027.html#cl Plan the trip: htt
+ ps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -838,7 +1131,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270521
 DTEND;VALUE=DATE:20270524
 SUMMARY:CL: 3 days off\, Navy Day
-DESCRIPTION:Chile long weekend around Navy Day on 2027-05-21.
+DESCRIPTION:Chile long weekend around Navy Day on 2027-05-21. All dates: ht
+ tps://nomadswipe.com/data/long-weekends-2027.html#cl Plan the trip: https:
+ //nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -847,7 +1143,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270619
 DTEND;VALUE=DATE:20270622
 SUMMARY:CL: 3 days off\, National Day of Indigenous Peoples
-DESCRIPTION:Chile long weekend around National Day of Indigenous Peoples on 2027-06-21.
+DESCRIPTION:Chile long weekend around National Day of Indigenous Peoples on
+  2027-06-21. All dates: https://nomadswipe.com/data/long-weekends-2027.htm
+ l#cl Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -856,7 +1155,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270626
 DTEND;VALUE=DATE:20270629
 SUMMARY:CL: 3 days off\, Saint Peter and Saint Paul
-DESCRIPTION:Chile long weekend around Saint Peter and Saint Paul on 2027-06-28.
+DESCRIPTION:Chile long weekend around Saint Peter and Saint Paul on 2027-06
+ -28. All dates: https://nomadswipe.com/data/long-weekends-2027.html#cl Pla
+ n the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -865,7 +1167,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270716
 DTEND;VALUE=DATE:20270719
 SUMMARY:CL: 3 days off\, Our Lady of Mount Carmel
-DESCRIPTION:Chile long weekend around Our Lady of Mount Carmel on 2027-07-16.
+DESCRIPTION:Chile long weekend around Our Lady of Mount Carmel on 2027-07-1
+ 6. All dates: https://nomadswipe.com/data/long-weekends-2027.html#cl Plan 
+ the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -874,7 +1179,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270917
 DTEND;VALUE=DATE:20270920
 SUMMARY:CL: 3 days off\, Additional National Holiday
-DESCRIPTION:Chile long weekend around Additional National Holiday on 2027-09-17.
+DESCRIPTION:Chile long weekend around Additional National Holiday on 2027-0
+ 9-17. All dates: https://nomadswipe.com/data/long-weekends-2027.html#cl Pl
+ an the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -883,7 +1191,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271009
 DTEND;VALUE=DATE:20271012
 SUMMARY:CL: 3 days off\, Columbus Day
-DESCRIPTION:Chile long weekend around Columbus Day on 2027-10-11.
+DESCRIPTION:Chile long weekend around Columbus Day on 2027-10-11. All dates
+ : https://nomadswipe.com/data/long-weekends-2027.html#cl Plan the trip: ht
+ tps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -892,7 +1203,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271030
 DTEND;VALUE=DATE:20271102
 SUMMARY:CL: 3 days off\, All Saints Day
-DESCRIPTION:Chile long weekend around All Saints Day on 2027-11-01.
+DESCRIPTION:Chile long weekend around All Saints Day on 2027-11-01. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#cl Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -901,7 +1215,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270104
 SUMMARY:PE: 3 days off\, New Year's Day
-DESCRIPTION:Peru long weekend around New Year's Day on 2027-01-01.
+DESCRIPTION:Peru long weekend around New Year's Day on 2027-01-01. All date
+ s: https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the trip: h
+ ttps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -910,7 +1227,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270329
 SUMMARY:PE: 4 days off\, Maundy Thursday
-DESCRIPTION:Peru long weekend around Maundy Thursday on 2027-03-25.
+DESCRIPTION:Peru long weekend around Maundy Thursday on 2027-03-25. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -919,7 +1239,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270329
 SUMMARY:PE: 4 days off\, Good Friday
-DESCRIPTION:Peru long weekend around Good Friday on 2027-03-26.
+DESCRIPTION:Peru long weekend around Good Friday on 2027-03-26. All dates: 
+ https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the trip: http
+ s://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -928,7 +1251,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270608
 SUMMARY:PE: 3 days off\, Battle of Arica and Flag Day
-DESCRIPTION:Peru long weekend around Battle of Arica and Flag Day on 2027-06-07.
+DESCRIPTION:Peru long weekend around Battle of Arica and Flag Day on 2027-0
+ 6-07. All dates: https://nomadswipe.com/data/long-weekends-2027.html#pe Pl
+ an the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -937,7 +1263,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270626
 DTEND;VALUE=DATE:20270630
 SUMMARY:PE: 4 days off\, Saint Peter and Saint Paul
-DESCRIPTION:Peru bridge day\, 1 PTO day around Saint Peter and Saint Paul on 2027-06-29.
+DESCRIPTION:Peru bridge day\, 1 PTO day around Saint Peter and Saint Paul o
+ n 2027-06-29. All dates: https://nomadswipe.com/data/long-weekends-2027.ht
+ ml#pe Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -946,7 +1275,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270723
 DTEND;VALUE=DATE:20270726
 SUMMARY:PE: 3 days off\, Air Force Day
-DESCRIPTION:Peru long weekend around Air Force Day on 2027-07-23.
+DESCRIPTION:Peru long weekend around Air Force Day on 2027-07-23. All dates
+ : https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the trip: ht
+ tps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -955,7 +1287,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270728
 DTEND;VALUE=DATE:20270802
 SUMMARY:PE: 5 days off\, Independence Day
-DESCRIPTION:Peru bridge day\, 1 PTO day around Independence Day on 2027-07-29.
+DESCRIPTION:Peru bridge day\, 1 PTO day around Independence Day on 2027-07-
+ 29. All dates: https://nomadswipe.com/data/long-weekends-2027.html#pe Plan
+  the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -964,7 +1299,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270806
 DTEND;VALUE=DATE:20270809
 SUMMARY:PE: 3 days off\, Battle of Junin
-DESCRIPTION:Peru long weekend around Battle of Junin on 2027-08-06.
+DESCRIPTION:Peru long weekend around Battle of Junin on 2027-08-06. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -973,7 +1311,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270828
 DTEND;VALUE=DATE:20270831
 SUMMARY:PE: 3 days off\, Santa Rosa de Lima
-DESCRIPTION:Peru long weekend around Santa Rosa de Lima on 2027-08-30.
+DESCRIPTION:Peru long weekend around Santa Rosa de Lima on 2027-08-30. All 
+ dates: https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the tri
+ p: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -982,7 +1323,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271008
 DTEND;VALUE=DATE:20271011
 SUMMARY:PE: 3 days off\, Battle of Angamos
-DESCRIPTION:Peru long weekend around Battle of Angamos on 2027-10-08.
+DESCRIPTION:Peru long weekend around Battle of Angamos on 2027-10-08. All d
+ ates: https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the trip
+ : https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -991,7 +1335,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271030
 DTEND;VALUE=DATE:20271102
 SUMMARY:PE: 3 days off\, All Saints Day
-DESCRIPTION:Peru long weekend around All Saints Day on 2027-11-01.
+DESCRIPTION:Peru long weekend around All Saints Day on 2027-11-01. All date
+ s: https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the trip: h
+ ttps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1000,7 +1347,10 @@ DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20271208
 DTEND;VALUE=DATE:20271213
 SUMMARY:PE: 5 days off\, Battle of Ayacucho
-DESCRIPTION:Peru bridge day\, 1 PTO day around Battle of Ayacucho on 2027-12-09.
+DESCRIPTION:Peru bridge day\, 1 PTO day around Battle of Ayacucho on 2027-1
+ 2-09. All dates: https://nomadswipe.com/data/long-weekends-2027.html#pe Pl
+ an the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

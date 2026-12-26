@@ -1,0 +1,119 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//Long weekends 2027//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Long weekends and bridge days 2027\, Brazil
+X-WR-CALDESC:Nationwide public holidays on Mon/Tue/Thu/Fri. CC BY 4.0 Nomad
+ Swipe. Source: Nager.Date.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:BR-2027-01-01@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270104
+SUMMARY:BR: 3 days off\, New Year's Day
+DESCRIPTION:Brazil long weekend around New Year's Day on 2027-01-01. All da
+ tes: https://nomadswipe.com/data/long-weekends-2027.html#br Plan the trip:
+  https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:BR-2027-02-08@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270210
+SUMMARY:BR: 4 days off\, Carnival (optional day off)
+DESCRIPTION:Brazil long weekend around Carnival (optional day off) on 2027-
+ 02-08. All dates: https://nomadswipe.com/data/long-weekends-2027.html#br P
+ lan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:BR-2027-02-09@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270210
+SUMMARY:BR: 4 days off\, Carnival (optional day off)
+DESCRIPTION:Brazil long weekend around Carnival (optional day off) on 2027-
+ 02-09. All dates: https://nomadswipe.com/data/long-weekends-2027.html#br P
+ lan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:BR-2027-03-26@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270329
+SUMMARY:BR: 3 days off\, Good Friday
+DESCRIPTION:Brazil long weekend around Good Friday on 2027-03-26. All dates
+ : https://nomadswipe.com/data/long-weekends-2027.html#br Plan the trip: ht
+ tps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:BR-2027-05-27@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270531
+SUMMARY:BR: 4 days off\, Corpus Christi (optional day off)
+DESCRIPTION:Brazil bridge day\, 1 PTO day around Corpus Christi (optional d
+ ay off) on 2027-05-27. All dates: https://nomadswipe.com/data/long-weekend
+ s-2027.html#br Plan the trip: https://nomadswipe.com/go/app/ics/long-weeke
+ nds
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:BR-2027-09-07@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270908
+SUMMARY:BR: 4 days off\, Independence Day
+DESCRIPTION:Brazil bridge day\, 1 PTO day around Independence Day on 2027-0
+ 9-07. All dates: https://nomadswipe.com/data/long-weekends-2027.html#br Pl
+ an the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:BR-2027-10-12@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271013
+SUMMARY:BR: 4 days off\, Our Lady of Aparecida
+DESCRIPTION:Brazil bridge day\, 1 PTO day around Our Lady of Aparecida on 2
+ 027-10-12. All dates: https://nomadswipe.com/data/long-weekends-2027.html#
+ br Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:BR-2027-11-02@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271103
+SUMMARY:BR: 4 days off\, All Souls' Day
+DESCRIPTION:Brazil bridge day\, 1 PTO day around All Souls' Day on 2027-11-
+ 02. All dates: https://nomadswipe.com/data/long-weekends-2027.html#br Plan
+  the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:BR-2027-11-15@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271116
+SUMMARY:BR: 3 days off\, Republic Proclamation Day
+DESCRIPTION:Brazil long weekend around Republic Proclamation Day on 2027-11
+ -15. All dates: https://nomadswipe.com/data/long-weekends-2027.html#br Pla
+ n the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#br
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

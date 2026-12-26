@@ -1,0 +1,95 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//Long weekends 2027//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Long weekends and bridge days 2027\, Greece
+X-WR-CALDESC:Nationwide public holidays on Mon/Tue/Thu/Fri. CC BY 4.0 Nomad
+ Swipe. Source: Nager.Date.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:GR-2027-01-01@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270104
+SUMMARY:GR: 3 days off\, New Year's Day
+DESCRIPTION:Greece long weekend around New Year's Day on 2027-01-01. All da
+ tes: https://nomadswipe.com/data/long-weekends-2027.html#gr Plan the trip:
+  https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gr
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:GR-2027-03-15@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270316
+SUMMARY:GR: 3 days off\, Clean Monday
+DESCRIPTION:Greece long weekend around Clean Monday on 2027-03-15. All date
+ s: https://nomadswipe.com/data/long-weekends-2027.html#gr Plan the trip: h
+ ttps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gr
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:GR-2027-03-25@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270329
+SUMMARY:GR: 4 days off\, Annunciation / Independence Day
+DESCRIPTION:Greece bridge day\, 1 PTO day around Annunciation / Independenc
+ e Day on 2027-03-25. All dates: https://nomadswipe.com/data/long-weekends-
+ 2027.html#gr Plan the trip: https://nomadswipe.com/go/app/ics/long-weekend
+ s
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gr
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:GR-2027-04-30@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270504
+SUMMARY:GR: 4 days off\, Good Friday
+DESCRIPTION:Greece long weekend around Good Friday on 2027-04-30. All dates
+ : https://nomadswipe.com/data/long-weekends-2027.html#gr Plan the trip: ht
+ tps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gr
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:GR-2027-05-03@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270504
+SUMMARY:GR: 4 days off\, Easter Monday
+DESCRIPTION:Greece long weekend around Easter Monday on 2027-05-03. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#gr Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gr
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:GR-2027-06-21@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270622
+SUMMARY:GR: 3 days off\, Whit Monday
+DESCRIPTION:Greece long weekend around Whit Monday on 2027-06-21. All dates
+ : https://nomadswipe.com/data/long-weekends-2027.html#gr Plan the trip: ht
+ tps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gr
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:GR-2027-10-28@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271101
+SUMMARY:GR: 4 days off\, Ochi Day
+DESCRIPTION:Greece bridge day\, 1 PTO day around Ochi Day on 2027-10-28. Al
+ l dates: https://nomadswipe.com/data/long-weekends-2027.html#gr Plan the t
+ rip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gr
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

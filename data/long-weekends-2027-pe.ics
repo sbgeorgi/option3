@@ -1,0 +1,154 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//Long weekends 2027//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Long weekends and bridge days 2027\, Peru
+X-WR-CALDESC:Nationwide public holidays on Mon/Tue/Thu/Fri. CC BY 4.0 Nomad
+ Swipe. Source: Nager.Date.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:PE-2027-01-01@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270104
+SUMMARY:PE: 3 days off\, New Year's Day
+DESCRIPTION:Peru long weekend around New Year's Day on 2027-01-01. All date
+ s: https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the trip: h
+ ttps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:PE-2027-03-25@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270329
+SUMMARY:PE: 4 days off\, Maundy Thursday
+DESCRIPTION:Peru long weekend around Maundy Thursday on 2027-03-25. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:PE-2027-03-26@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270329
+SUMMARY:PE: 4 days off\, Good Friday
+DESCRIPTION:Peru long weekend around Good Friday on 2027-03-26. All dates: 
+ https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the trip: http
+ s://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:PE-2027-06-07@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270608
+SUMMARY:PE: 3 days off\, Battle of Arica and Flag Day
+DESCRIPTION:Peru long weekend around Battle of Arica and Flag Day on 2027-0
+ 6-07. All dates: https://nomadswipe.com/data/long-weekends-2027.html#pe Pl
+ an the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:PE-2027-06-29@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270626
+DTEND;VALUE=DATE:20270630
+SUMMARY:PE: 4 days off\, Saint Peter and Saint Paul
+DESCRIPTION:Peru bridge day\, 1 PTO day around Saint Peter and Saint Paul o
+ n 2027-06-29. All dates: https://nomadswipe.com/data/long-weekends-2027.ht
+ ml#pe Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:PE-2027-07-23@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270726
+SUMMARY:PE: 3 days off\, Air Force Day
+DESCRIPTION:Peru long weekend around Air Force Day on 2027-07-23. All dates
+ : https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the trip: ht
+ tps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:PE-2027-07-29@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270802
+SUMMARY:PE: 5 days off\, Independence Day
+DESCRIPTION:Peru bridge day\, 1 PTO day around Independence Day on 2027-07-
+ 29. All dates: https://nomadswipe.com/data/long-weekends-2027.html#pe Plan
+  the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:PE-2027-08-06@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270809
+SUMMARY:PE: 3 days off\, Battle of Junin
+DESCRIPTION:Peru long weekend around Battle of Junin on 2027-08-06. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:PE-2027-08-30@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270831
+SUMMARY:PE: 3 days off\, Santa Rosa de Lima
+DESCRIPTION:Peru long weekend around Santa Rosa de Lima on 2027-08-30. All 
+ dates: https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the tri
+ p: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:PE-2027-10-08@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271011
+SUMMARY:PE: 3 days off\, Battle of Angamos
+DESCRIPTION:Peru long weekend around Battle of Angamos on 2027-10-08. All d
+ ates: https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the trip
+ : https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:PE-2027-11-01@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271102
+SUMMARY:PE: 3 days off\, All Saints Day
+DESCRIPTION:Peru long weekend around All Saints Day on 2027-11-01. All date
+ s: https://nomadswipe.com/data/long-weekends-2027.html#pe Plan the trip: h
+ ttps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:PE-2027-12-09@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271208
+DTEND;VALUE=DATE:20271213
+SUMMARY:PE: 5 days off\, Battle of Ayacucho
+DESCRIPTION:Peru bridge day\, 1 PTO day around Battle of Ayacucho on 2027-1
+ 2-09. All dates: https://nomadswipe.com/data/long-weekends-2027.html#pe Pl
+ an the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#pe
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

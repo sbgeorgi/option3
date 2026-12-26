@@ -1,0 +1,70 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//Long weekends 2027//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Long weekends and bridge days 2027\, Spain
+X-WR-CALDESC:Nationwide public holidays on Mon/Tue/Thu/Fri. CC BY 4.0 Nomad
+ Swipe. Source: Nager.Date.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:ES-2027-01-01@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270104
+SUMMARY:ES: 3 days off\, New Year's Day
+DESCRIPTION:Spain long weekend around New Year's Day on 2027-01-01. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#es Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#es
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ES-2027-03-26@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270329
+SUMMARY:ES: 3 days off\, Good Friday
+DESCRIPTION:Spain long weekend around Good Friday on 2027-03-26. All dates:
+  https://nomadswipe.com/data/long-weekends-2027.html#es Plan the trip: htt
+ ps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#es
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ES-2027-10-12@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271013
+SUMMARY:ES: 4 days off\, National Day of Spain
+DESCRIPTION:Spain bridge day\, 1 PTO day around National Day of Spain on 20
+ 27-10-12. All dates: https://nomadswipe.com/data/long-weekends-2027.html#e
+ s Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#es
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ES-2027-11-01@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271102
+SUMMARY:ES: 3 days off\, All Saints Day
+DESCRIPTION:Spain long weekend around All Saints Day on 2027-11-01. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#es Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#es
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ES-2027-12-06@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271204
+DTEND;VALUE=DATE:20271207
+SUMMARY:ES: 3 days off\, Constitution Day
+DESCRIPTION:Spain long weekend around Constitution Day on 2027-12-06. All d
+ ates: https://nomadswipe.com/data/long-weekends-2027.html#es Plan the trip
+ : https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#es
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

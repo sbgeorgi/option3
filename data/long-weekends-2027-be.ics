@@ -1,0 +1,82 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//Long weekends 2027//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Long weekends and bridge days 2027\, Belgium
+X-WR-CALDESC:Nationwide public holidays on Mon/Tue/Thu/Fri. CC BY 4.0 Nomad
+ Swipe. Source: Nager.Date.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:BE-2027-01-01@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270104
+SUMMARY:BE: 3 days off\, New Year's Day
+DESCRIPTION:Belgium long weekend around New Year's Day on 2027-01-01. All d
+ ates: https://nomadswipe.com/data/long-weekends-2027.html#be Plan the trip
+ : https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#be
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:BE-2027-03-29@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270330
+SUMMARY:BE: 3 days off\, Easter Monday
+DESCRIPTION:Belgium long weekend around Easter Monday on 2027-03-29. All da
+ tes: https://nomadswipe.com/data/long-weekends-2027.html#be Plan the trip:
+  https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#be
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:BE-2027-05-06@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270510
+SUMMARY:BE: 4 days off\, Ascension Day
+DESCRIPTION:Belgium bridge day\, 1 PTO day around Ascension Day on 2027-05-
+ 06. All dates: https://nomadswipe.com/data/long-weekends-2027.html#be Plan
+  the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#be
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:BE-2027-05-17@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270518
+SUMMARY:BE: 3 days off\, Whit Monday
+DESCRIPTION:Belgium long weekend around Whit Monday on 2027-05-17. All date
+ s: https://nomadswipe.com/data/long-weekends-2027.html#be Plan the trip: h
+ ttps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#be
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:BE-2027-11-01@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271102
+SUMMARY:BE: 3 days off\, All Saints' Day
+DESCRIPTION:Belgium long weekend around All Saints' Day on 2027-11-01. All 
+ dates: https://nomadswipe.com/data/long-weekends-2027.html#be Plan the tri
+ p: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#be
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:BE-2027-11-11@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271115
+SUMMARY:BE: 4 days off\, Armistice Day
+DESCRIPTION:Belgium bridge day\, 1 PTO day around Armistice Day on 2027-11-
+ 11. All dates: https://nomadswipe.com/data/long-weekends-2027.html#be Plan
+  the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#be
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

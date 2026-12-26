@@ -1,0 +1,114 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//Long weekends 2027//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Long weekends and bridge days 2027\, United Kingdom (England a
+ nd Wales)
+X-WR-CALDESC:Nationwide public holidays on Mon/Tue/Thu/Fri. CC BY 4.0 Nomad
+ Swipe. Source: Nager.Date.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:GB-2027-01-01@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270104
+SUMMARY:GB: 3 days off\, New Year's Day
+DESCRIPTION:United Kingdom (England and Wales) long weekend around New Year
+ 's Day on 2027-01-01. All dates: https://nomadswipe.com/data/long-weekends
+ -2027.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/long-weeken
+ ds
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:GB-2027-03-26@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270330
+SUMMARY:GB: 4 days off\, Good Friday
+DESCRIPTION:United Kingdom (England and Wales) long weekend around Good Fri
+ day on 2027-03-26. All dates: https://nomadswipe.com/data/long-weekends-20
+ 27.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:GB-2027-03-29@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270330
+SUMMARY:GB: 4 days off\, Easter Monday
+DESCRIPTION:United Kingdom (England and Wales) long weekend around Easter M
+ onday on 2027-03-29. All dates: https://nomadswipe.com/data/long-weekends-
+ 2027.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/long-weekend
+ s
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:GB-2027-05-03@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270504
+SUMMARY:GB: 3 days off\, Early May Bank Holiday
+DESCRIPTION:United Kingdom (England and Wales) long weekend around Early Ma
+ y Bank Holiday on 2027-05-03. All dates: https://nomadswipe.com/data/long-
+ weekends-2027.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/lon
+ g-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:GB-2027-05-31@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270601
+SUMMARY:GB: 3 days off\, Spring Bank Holiday
+DESCRIPTION:United Kingdom (England and Wales) long weekend around Spring B
+ ank Holiday on 2027-05-31. All dates: https://nomadswipe.com/data/long-wee
+ kends-2027.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/long-w
+ eekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:GB-2027-08-30@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270831
+SUMMARY:GB: 3 days off\, Summer Bank Holiday
+DESCRIPTION:United Kingdom (England and Wales) long weekend around Summer B
+ ank Holiday on 2027-08-30. All dates: https://nomadswipe.com/data/long-wee
+ kends-2027.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/long-w
+ eekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:GB-2027-12-27@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271229
+SUMMARY:GB: 4 days off\, Christmas Day
+DESCRIPTION:United Kingdom (England and Wales) long weekend around Christma
+ s Day on 2027-12-27. All dates: https://nomadswipe.com/data/long-weekends-
+ 2027.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/long-weekend
+ s
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:GB-2027-12-28@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271229
+SUMMARY:GB: 4 days off\, St. Stephen's Day
+DESCRIPTION:United Kingdom (England and Wales) long weekend around St. Step
+ hen's Day on 2027-12-28. All dates: https://nomadswipe.com/data/long-weeke
+ nds-2027.html#gb Plan the trip: https://nomadswipe.com/go/app/ics/long-wee
+ kends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#gb
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,190 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//Long weekends 2027//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Long weekends and bridge days 2027\, Colombia
+X-WR-CALDESC:Nationwide public holidays on Mon/Tue/Thu/Fri. CC BY 4.0 Nomad
+ Swipe. Source: Nager.Date.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:CO-2027-01-01@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270104
+SUMMARY:CO: 3 days off\, New Year's Day
+DESCRIPTION:Colombia long weekend around New Year's Day on 2027-01-01. All 
+ dates: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the tri
+ p: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CO-2027-01-11@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270112
+SUMMARY:CO: 3 days off\, Epiphany
+DESCRIPTION:Colombia long weekend around Epiphany on 2027-01-11. All dates:
+  https://nomadswipe.com/data/long-weekends-2027.html#co Plan the trip: htt
+ ps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CO-2027-03-22@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270323
+SUMMARY:CO: 3 days off\, Saint Joseph's Day
+DESCRIPTION:Colombia long weekend around Saint Joseph's Day on 2027-03-22. 
+ All dates: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the
+  trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CO-2027-03-25@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270329
+SUMMARY:CO: 4 days off\, Maundy Thursday
+DESCRIPTION:Colombia long weekend around Maundy Thursday on 2027-03-25. All
+  dates: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the tr
+ ip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CO-2027-03-26@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270329
+SUMMARY:CO: 4 days off\, Good Friday
+DESCRIPTION:Colombia long weekend around Good Friday on 2027-03-26. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CO-2027-05-10@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270511
+SUMMARY:CO: 3 days off\, Ascension Day
+DESCRIPTION:Colombia long weekend around Ascension Day on 2027-05-10. All d
+ ates: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the trip
+ : https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CO-2027-05-31@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270601
+SUMMARY:CO: 3 days off\, Corpus Christi
+DESCRIPTION:Colombia long weekend around Corpus Christi on 2027-05-31. All 
+ dates: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the tri
+ p: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CO-2027-06-07@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270608
+SUMMARY:CO: 3 days off\, Sacred Heart
+DESCRIPTION:Colombia long weekend around Sacred Heart on 2027-06-07. All da
+ tes: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the trip:
+  https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CO-2027-07-05@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270706
+SUMMARY:CO: 3 days off\, Saint Peter and Saint Paul
+DESCRIPTION:Colombia long weekend around Saint Peter and Saint Paul on 2027
+ -07-05. All dates: https://nomadswipe.com/data/long-weekends-2027.html#co 
+ Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CO-2027-07-12@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270713
+SUMMARY:CO: 3 days off\, Our Lady of Chiquinquirá Day
+DESCRIPTION:Colombia long weekend around Our Lady of Chiquinquirá Day on 2
+ 027-07-12. All dates: https://nomadswipe.com/data/long-weekends-2027.html#
+ co Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CO-2027-07-20@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270721
+SUMMARY:CO: 4 days off\, Declaration of Independence
+DESCRIPTION:Colombia bridge day\, 1 PTO day around Declaration of Independe
+ nce on 2027-07-20. All dates: https://nomadswipe.com/data/long-weekends-20
+ 27.html#co Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CO-2027-08-16@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270817
+SUMMARY:CO: 3 days off\, Assumption of Mary
+DESCRIPTION:Colombia long weekend around Assumption of Mary on 2027-08-16. 
+ All dates: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the
+  trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CO-2027-10-18@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271016
+DTEND;VALUE=DATE:20271019
+SUMMARY:CO: 3 days off\, Columbus Day
+DESCRIPTION:Colombia long weekend around Columbus Day on 2027-10-18. All da
+ tes: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the trip:
+  https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CO-2027-11-01@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271102
+SUMMARY:CO: 3 days off\, All Saints’ Day
+DESCRIPTION:Colombia long weekend around All Saints’ Day on 2027-11-01. A
+ ll dates: https://nomadswipe.com/data/long-weekends-2027.html#co Plan the 
+ trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CO-2027-11-15@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271116
+SUMMARY:CO: 3 days off\, Independence of Cartagena
+DESCRIPTION:Colombia long weekend around Independence of Cartagena on 2027-
+ 11-15. All dates: https://nomadswipe.com/data/long-weekends-2027.html#co P
+ lan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#co
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

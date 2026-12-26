@@ -1,0 +1,118 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//Long weekends 2027//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Long weekends and bridge days 2027\, Chile
+X-WR-CALDESC:Nationwide public holidays on Mon/Tue/Thu/Fri. CC BY 4.0 Nomad
+ Swipe. Source: Nager.Date.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:CL-2027-01-01@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270104
+SUMMARY:CL: 3 days off\, New Year's Day
+DESCRIPTION:Chile long weekend around New Year's Day on 2027-01-01. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#cl Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CL-2027-03-26@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270329
+SUMMARY:CL: 3 days off\, Good Friday
+DESCRIPTION:Chile long weekend around Good Friday on 2027-03-26. All dates:
+  https://nomadswipe.com/data/long-weekends-2027.html#cl Plan the trip: htt
+ ps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CL-2027-05-21@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270524
+SUMMARY:CL: 3 days off\, Navy Day
+DESCRIPTION:Chile long weekend around Navy Day on 2027-05-21. All dates: ht
+ tps://nomadswipe.com/data/long-weekends-2027.html#cl Plan the trip: https:
+ //nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CL-2027-06-21@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270622
+SUMMARY:CL: 3 days off\, National Day of Indigenous Peoples
+DESCRIPTION:Chile long weekend around National Day of Indigenous Peoples on
+  2027-06-21. All dates: https://nomadswipe.com/data/long-weekends-2027.htm
+ l#cl Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CL-2027-06-28@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270626
+DTEND;VALUE=DATE:20270629
+SUMMARY:CL: 3 days off\, Saint Peter and Saint Paul
+DESCRIPTION:Chile long weekend around Saint Peter and Saint Paul on 2027-06
+ -28. All dates: https://nomadswipe.com/data/long-weekends-2027.html#cl Pla
+ n the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CL-2027-07-16@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270719
+SUMMARY:CL: 3 days off\, Our Lady of Mount Carmel
+DESCRIPTION:Chile long weekend around Our Lady of Mount Carmel on 2027-07-1
+ 6. All dates: https://nomadswipe.com/data/long-weekends-2027.html#cl Plan 
+ the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CL-2027-09-17@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270920
+SUMMARY:CL: 3 days off\, Additional National Holiday
+DESCRIPTION:Chile long weekend around Additional National Holiday on 2027-0
+ 9-17. All dates: https://nomadswipe.com/data/long-weekends-2027.html#cl Pl
+ an the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CL-2027-10-11@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271012
+SUMMARY:CL: 3 days off\, Columbus Day
+DESCRIPTION:Chile long weekend around Columbus Day on 2027-10-11. All dates
+ : https://nomadswipe.com/data/long-weekends-2027.html#cl Plan the trip: ht
+ tps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:CL-2027-11-01@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271102
+SUMMARY:CL: 3 days off\, All Saints Day
+DESCRIPTION:Chile long weekend around All Saints Day on 2027-11-01. All dat
+ es: https://nomadswipe.com/data/long-weekends-2027.html#cl Plan the trip: 
+ https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#cl
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

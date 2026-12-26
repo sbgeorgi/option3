@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild data/long-weekends-2027.{html,csv,ics} from the free Nager.Date API (nationwide holidays only).
+"""Rebuild data/long-weekends-2027.{html,csv,ics} and one long-weekends-2027-<cc>.ics per country from the free Nager.Date API (nationwide holidays only).
 
 Run from anywhere: python data/long_weekends_2027.py   (stdlib only; 10 countries fetched in parallel)
 Self-check at the end asserts HTML rows == CSV rows == ICS VEVENTs and that the JSON-LD parses.
@@ -116,6 +116,12 @@ CHARTS = ('<p class="chart-embeds">Two charts from this data, eight and nine cou
           ' · <a href="https://datawrapper.dwcdn.net/jziHW/3/" rel="noopener">Embed this chart: long weekends and bridge days by country</a></p>')
 
 
+def subscribe_html(code, name):
+    file = f"nomadswipe.com/data/long-weekends-2027-{code.lower()}.ics"
+    return (f'<p>Subscribe to {name} only: <a href="webcal://{file}" rel="nofollow">calendar app</a> / '
+            f'<a href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2F{file.replace("/", "%2F")}" target="_blank" rel="noopener nofollow">Google Calendar</a></p>\n')
+
+
 def build_section(results, retrieved):
     parts, glance = [], []
     for code, name in COUNTRIES:
@@ -123,7 +129,7 @@ def build_section(results, retrieved):
         long_n = sum(1 for r in rows if not r["pto"])
         glance.append(f'<li><a href="#{code.lower()}">{name}</a>: {long_n} long weekend{"" if long_n == 1 else "s"} and '
                       f'{len(rows) - long_n} bridge day{"" if len(rows) - long_n == 1 else "s"} ({nat} public holidays)</li>')
-        parts.append(f'<h2 id="{code.lower()}">{name} ({code}) long weekends 2027</h2>\n' + table_html(rows))
+        parts.append(f'<h2 id="{code.lower()}">{name} ({code}) long weekends 2027</h2>\n' + subscribe_html(code, name) + table_html(rows))
     n = sum(len(v[0]) for v in results.values())
     return n, "\n".join([
         f'<p>Dated {retrieved}. {n} long weekends and bridge days across {len(COUNTRIES)} countries.</p>',
@@ -146,20 +152,35 @@ def esc_ics(s):
     return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,")
 
 
-def ics_text(results, stamp):
+def fold(line):  # as in tools/city-ics.py: at most 75 octets a line, continuation lines start with one space
+    out, cur, size = [], "", 0
+    for ch in line:
+        w = len(ch.encode("utf-8"))
+        if size + w > 75:
+            out.append(cur)
+            cur, size = " ", 1
+        cur += ch
+        size += w
+    return "\r\n".join(out + [cur])
+
+
+def ics_text(results, stamp, only=None):
+    """All countries, or the one country code in `only`: a subscriber to one gets later date corrections too."""
     L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NomadSwipe//Long weekends 2027//EN", "CALSCALE:GREGORIAN",
-         "X-WR-CALNAME:Long weekends and bridge days 2027",
-         "X-WR-CALDESC:Nationwide public holidays on Mon/Tue/Thu/Fri. CC BY 4.0 NomadSwipe. Source: Nager.Date."]
-    for code, _ in COUNTRIES:
+         "X-WR-CALNAME:Long weekends and bridge days 2027" + (esc_ics(", " + dict(COUNTRIES)[only]) if only else ""),
+         "X-WR-CALDESC:Nationwide public holidays on Mon/Tue/Thu/Fri. CC BY 4.0 NomadSwipe. Source: Nager.Date.",
+         "REFRESH-INTERVAL;VALUE=DURATION:P7D", "X-PUBLISHED-TTL:P7D"]
+    for code in [only] if only else [c for c, _ in COUNTRIES]:
+        link = f"{URL}.html#{code.lower()}"
         for r in results[code][0]:
             kind = "bridge day, 1 PTO day" if r["pto"] else "long weekend"
             L += ["BEGIN:VEVENT", f"UID:{code}-{r['date']}@long-weekends-2027.nomadswipe.com", f"DTSTAMP:{stamp}",
                   f"DTSTART;VALUE=DATE:{r['start']:%Y%m%d}", f"DTEND;VALUE=DATE:{r['end'] + timedelta(days=1):%Y%m%d}",
                   f"SUMMARY:{esc_ics(code + ': ' + str(r['days_off']) + ' days off, ' + r['name'])}",
-                  f"DESCRIPTION:{esc_ics(r['country'] + ' ' + kind + ' around ' + r['name'] + ' on ' + r['date'].isoformat() + '.')}",
-                  "TRANSP:TRANSPARENT", "END:VEVENT"]
+                  f"DESCRIPTION:{esc_ics(r['country'] + ' ' + kind + ' around ' + r['name'] + ' on ' + r['date'].isoformat() + '. All dates: ' + link + ' Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends')}",
+                  f"URL:{link}", "TRANSP:TRANSPARENT", "END:VEVENT"]
     L.append("END:VCALENDAR")
-    return "\r\n".join(L) + "\r\n"  # RFC 5545 needs CRLF; .gitattributes marks *.ics -text
+    return "\r\n".join(map(fold, L)) + "\r\n"  # RFC 5545 needs CRLF; .gitattributes marks *.ics -text
 
 
 def blocks_from_existing():
@@ -346,6 +367,9 @@ def selfcheck():
     csv_rows = len(list(csv.DictReader(io.StringIO(CSV.read_text(encoding="utf-8-sig")))))
     vevents = ICS.read_bytes().count(b"BEGIN:VEVENT")
     assert p.rows == csv_rows == vevents > 0, (p.rows, csv_rows, vevents)
+    parts = [(DATA / f"long-weekends-2027-{c.lower()}.ics").read_bytes() for c, _ in COUNTRIES]
+    assert sum(t.count(b"BEGIN:VEVENT") for t in parts) == vevents, "country files and the full file differ"
+    assert all(len(line) <= 75 for t in parts + [ICS.read_bytes()] for line in t.split(b"\r\n"))
     assert p.ld and p.ld["@graph"][0]["@type"] == "Dataset"
     print(f"selfcheck ok: html rows={p.rows} csv rows={csv_rows} ics VEVENT={vevents} json-ld parsed")
 
@@ -365,7 +389,10 @@ def main():
     asides, old = asides_from_existing(), PAGE.read_text(encoding="utf-8") if PAGE.exists() else ""
     PAGE.write_text(place_asides(page(section, skin, cta_style, today, n, len(COUNTRIES)), asides, old), encoding="utf-8", newline="\n")
     CSV.write_text(csv_text(results), encoding="utf-8-sig", newline="")  # Excel needs the BOM
-    ICS.write_bytes(ics_text(results, today.replace("-", "") + "T000000Z").encode("utf-8"))
+    stamp = today.replace("-", "") + "T000000Z"
+    ICS.write_bytes(ics_text(results, stamp).encode("utf-8"))
+    for c, _ in COUNTRIES:
+        (DATA / f"long-weekends-2027-{c.lower()}.ics").write_bytes(ics_text(results, stamp, c).encode("utf-8"))
     for c, nme in COUNTRIES:
         r, nat, tot = results[c]
         print(f"{c}: {tot} listed, {nat} nationwide, {len(r)} rows")

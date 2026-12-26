@@ -1,0 +1,143 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//Long weekends 2027//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Long weekends and bridge days 2027\, United States
+X-WR-CALDESC:Nationwide public holidays on Mon/Tue/Thu/Fri. CC BY 4.0 Nomad
+ Swipe. Source: Nager.Date.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:US-2027-01-01@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270104
+SUMMARY:US: 3 days off\, New Year's Day
+DESCRIPTION:United States long weekend around New Year's Day on 2027-01-01.
+  All dates: https://nomadswipe.com/data/long-weekends-2027.html#us Plan th
+ e trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:US-2027-01-18@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270119
+SUMMARY:US: 3 days off\, Martin Luther King\, Jr. Day
+DESCRIPTION:United States long weekend around Martin Luther King\, Jr. Day 
+ on 2027-01-18. All dates: https://nomadswipe.com/data/long-weekends-2027.h
+ tml#us Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:US-2027-02-15@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270216
+SUMMARY:US: 3 days off\, Presidents Day
+DESCRIPTION:United States long weekend around Presidents Day on 2027-02-15.
+  All dates: https://nomadswipe.com/data/long-weekends-2027.html#us Plan th
+ e trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:US-2027-05-31@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270601
+SUMMARY:US: 3 days off\, Memorial Day
+DESCRIPTION:United States long weekend around Memorial Day on 2027-05-31. A
+ ll dates: https://nomadswipe.com/data/long-weekends-2027.html#us Plan the 
+ trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:US-2027-06-18@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270621
+SUMMARY:US: 3 days off\, Juneteenth National Independence Day
+DESCRIPTION:United States long weekend around Juneteenth National Independe
+ nce Day on 2027-06-18. All dates: https://nomadswipe.com/data/long-weekend
+ s-2027.html#us Plan the trip: https://nomadswipe.com/go/app/ics/long-weeke
+ nds
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:US-2027-07-05@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270706
+SUMMARY:US: 3 days off\, Independence Day
+DESCRIPTION:United States long weekend around Independence Day on 2027-07-0
+ 5. All dates: https://nomadswipe.com/data/long-weekends-2027.html#us Plan 
+ the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:US-2027-09-06@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270907
+SUMMARY:US: 3 days off\, Labour Day
+DESCRIPTION:United States long weekend around Labour Day on 2027-09-06. All
+  dates: https://nomadswipe.com/data/long-weekends-2027.html#us Plan the tr
+ ip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:US-2027-10-11@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271012
+SUMMARY:US: 3 days off\, Columbus Day
+DESCRIPTION:United States long weekend around Columbus Day on 2027-10-11. A
+ ll dates: https://nomadswipe.com/data/long-weekends-2027.html#us Plan the 
+ trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:US-2027-11-11@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271115
+SUMMARY:US: 4 days off\, Veterans Day
+DESCRIPTION:United States bridge day\, 1 PTO day around Veterans Day on 202
+ 7-11-11. All dates: https://nomadswipe.com/data/long-weekends-2027.html#us
+  Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:US-2027-11-25@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271125
+DTEND;VALUE=DATE:20271129
+SUMMARY:US: 4 days off\, Thanksgiving Day
+DESCRIPTION:United States bridge day\, 1 PTO day around Thanksgiving Day on
+  2027-11-25. All dates: https://nomadswipe.com/data/long-weekends-2027.htm
+ l#us Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:US-2027-12-24@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271224
+DTEND;VALUE=DATE:20271227
+SUMMARY:US: 3 days off\, Christmas Day
+DESCRIPTION:United States long weekend around Christmas Day on 2027-12-24. 
+ All dates: https://nomadswipe.com/data/long-weekends-2027.html#us Plan the
+  trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#us
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

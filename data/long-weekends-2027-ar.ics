@@ -1,0 +1,134 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//Long weekends 2027//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Long weekends and bridge days 2027\, Argentina
+X-WR-CALDESC:Nationwide public holidays on Mon/Tue/Thu/Fri. CC BY 4.0 Nomad
+ Swipe. Source: Nager.Date.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:AR-2027-01-01@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270104
+SUMMARY:AR: 3 days off\, New Year's Day
+DESCRIPTION:Argentina long weekend around New Year's Day on 2027-01-01. All
+  dates: https://nomadswipe.com/data/long-weekends-2027.html#ar Plan the tr
+ ip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:AR-2027-02-08@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270210
+SUMMARY:AR: 4 days off\, Carnival
+DESCRIPTION:Argentina long weekend around Carnival on 2027-02-08. All dates
+ : https://nomadswipe.com/data/long-weekends-2027.html#ar Plan the trip: ht
+ tps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:AR-2027-02-09@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270210
+SUMMARY:AR: 4 days off\, Carnival
+DESCRIPTION:Argentina long weekend around Carnival on 2027-02-09. All dates
+ : https://nomadswipe.com/data/long-weekends-2027.html#ar Plan the trip: ht
+ tps://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:AR-2027-03-26@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270329
+SUMMARY:AR: 3 days off\, Good Friday
+DESCRIPTION:Argentina long weekend around Good Friday on 2027-03-26. All da
+ tes: https://nomadswipe.com/data/long-weekends-2027.html#ar Plan the trip:
+  https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:AR-2027-04-02@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270405
+SUMMARY:AR: 3 days off\, Day of the Veterans and Fallen of the Malvinas War
+DESCRIPTION:Argentina long weekend around Day of the Veterans and Fallen of
+  the Malvinas War on 2027-04-02. All dates: https://nomadswipe.com/data/lo
+ ng-weekends-2027.html#ar Plan the trip: https://nomadswipe.com/go/app/ics/
+ long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:AR-2027-05-25@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270526
+SUMMARY:AR: 4 days off\, May Revolution
+DESCRIPTION:Argentina bridge day\, 1 PTO day around May Revolution on 2027-
+ 05-25. All dates: https://nomadswipe.com/data/long-weekends-2027.html#ar P
+ lan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:AR-2027-06-21@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270622
+SUMMARY:AR: 3 days off\, Anniversary of the Passing of General Martín Migu
+ el de Güemes
+DESCRIPTION:Argentina long weekend around Anniversary of the Passing of Gen
+ eral Martín Miguel de Güemes on 2027-06-21. All dates: https://nomadswip
+ e.com/data/long-weekends-2027.html#ar Plan the trip: https://nomadswipe.co
+ m/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:AR-2027-07-09@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270712
+SUMMARY:AR: 3 days off\, Independence Day
+DESCRIPTION:Argentina long weekend around Independence Day on 2027-07-09. A
+ ll dates: https://nomadswipe.com/data/long-weekends-2027.html#ar Plan the 
+ trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:AR-2027-08-16@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270817
+SUMMARY:AR: 3 days off\, General José de San Martín Memorial Day
+DESCRIPTION:Argentina long weekend around General José de San Martín Memo
+ rial Day on 2027-08-16. All dates: https://nomadswipe.com/data/long-weeken
+ ds-2027.html#ar Plan the trip: https://nomadswipe.com/go/app/ics/long-week
+ ends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:AR-2027-10-11@long-weekends-2027.nomadswipe.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271012
+SUMMARY:AR: 3 days off\, Day of Respect for Cultural Diversity
+DESCRIPTION:Argentina long weekend around Day of Respect for Cultural Diver
+ sity on 2027-10-11. All dates: https://nomadswipe.com/data/long-weekends-2
+ 027.html#ar Plan the trip: https://nomadswipe.com/go/app/ics/long-weekends
+URL:https://nomadswipe.com/data/long-weekends-2027.html#ar
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
