@@ -4182,7 +4182,7 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fgoogle-maps-offline-trip-planner)
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google Maps come from Google's public Maps Help pages, listed under Sources. Updated 25 December 2026: the offline maps, create-a-list and Save favorite places pages were read again on 9 November 2026 and the statements below still held.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google Maps come from Google's public Maps Help pages, listed under Sources. Updated 25 December 2026: the offline maps, create-a-list and Save favorite places pages, read again on 9 November 2026, still held.
 
 The map itself is a separate question. Downloaded maps expire, and Google Maps tries to refresh one that has 15 days or less left when your phone is on Wi-Fi, per the offline maps page.
 
@@ -4208,7 +4208,7 @@ If you save places in NomadSwipe (Android and iPhone) instead, the listing says 
 
 I split Google's statements into things the pages say work, things they say do not, and things they do not mention. The third group is the one that surprises people on the day.
 
-Google Maps offline, as stated on Google Maps
+Google Maps offline, as stated on Google Maps Help (read 7 November 2026)
 
 ## Which Day Are Museums Closed? Monday, Across 17 Cities
 
