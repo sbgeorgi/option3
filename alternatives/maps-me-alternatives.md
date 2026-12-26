@@ -16,7 +16,7 @@ Apps like Maps.ME are Organic Maps, CoMaps, OsmAnd, HERE WeGo and Mapy.com, whic
 
 | [NomadSwipe](https://nomadswipe.com/alternatives/maps-me-alternatives.html#nomadswipe)
 
-| Different need: picking what to see once you are there. Ours (Android and iPhone); not an offline map app | Solo developer | Offline maps: No, not its job. Up to 20 saved trips offline after opening them online | Optional Premium; limits on the plan without payment | Too few ratings to quote |
+| Different need: picking what to see once you are there. Ours (Android and iPhone); not an offline map app | Solo developer | Offline maps: No, not its job. Up to 20 saved trips offline for up to 30 days after opening them online | Optional Premium; limits on the plan without payment | Too few ratings to quote |
 
 | [Organic Maps](https://nomadswipe.com/alternatives/maps-me-alternatives.html#organic) | Volunteer-made; same people as MapsWithMe, says its site | Works 100% offline, including search and navigation | Listing says 100% free, no ads | 5M+, 4.0 from 24.3K reviews |
 
@@ -36,7 +36,7 @@ Star ratings are the figures Google Play showed on 11 November 2026 for the U.S.
 
 NomadSwipe is our app. It is an app on Android and iPhone: pick a city and it deals real places one card at a time, swipe right or tap Save to keep one, and your saved places are pinned on a trip map. It does not download map regions, and its route builder hands directions to Google Maps and it does not navigate itself, so it is not a Maps.ME alternative for getting around with no signal.
 
-Its offline support is narrow: the Play listing says up to 20 saved trips are available offline after you open them online, and the copies expire until you open the trip online again. The plan without payment has 3 trips, 2 destination searches and 2 custom pins a month, plus a daily limit on saves. Premium is optional, and Google Play shows the price before you pay.
+Its offline support is narrow: the Play listing says up to 20 saved trips are available offline for up to 30 days after you open them online, and the copies expire until you open the trip online again. The plan without payment has 3 trips, 2 destination searches and 2 custom pins a month, plus a daily limit on saves. Premium is optional, and Google Play shows the price before you pay.
 
 A workable split: decide what to see in NomadSwipe, then download the city in Organic Maps or CoMaps before you fly. The offline tools in detail are in [offline trip planners for Android](https://nomadswipe.com/alternatives/offline-trip-planner-android.html) and [Google Maps as an offline trip planner](https://nomadswipe.com/alternatives/google-maps-offline-trip-planner.html). For road trips with stops, see [Roadtrippers alternatives](https://nomadswipe.com/alternatives/roadtrippers-alternatives.html). For the routing side, see [Organic Maps alternative routes](https://nomadswipe.com/alternatives/organic-maps-alternatives.html). For one more offline navigation app, see [Sygic or Google Maps](https://nomadswipe.com/alternatives/is-sygic-better-than-google-maps.html).
 
@@ -92,6 +92,12 @@ An outdoor route planner for hiking and biking with GPS navigation, offline maps
 
 - Hiking and biking trails: Mapy.com or OsmAnd.
 
+#### Moving to another app? Take your places as a file
+
+Paste place names from your notes or itinerary, one per line: the tool reads text, not a Maps.ME bookmark file. It gives you a KML download, a format [Organic Maps](https://organicmaps.app/faq/bookmarks/how-to-import/) and [OsmAnd](https://osmand.net/docs/user/personal/import-export) both list for import.
+
+[Open the map tool full page](https://nomadswipe.com/itinerary-to-map.html).
+
 #### Summary: what to remember
 
 - Maps.ME is free to download but sells subscriptions and ad removal; the U.S. App Store showed ten in-app purchases on 11 November 2026, with PRO yearly at $39.99 to $54.99.
@@ -100,7 +106,7 @@ An outdoor route planner for hiking and biking with GPS navigation, offline maps
 
 - Organic Maps and CoMaps are forks in the same line and list offline search and navigation with no ads.
 
-- NomadSwipe is not an offline map app. It is for choosing places, and only up to 20 saved trips are available offline.
+- NomadSwipe is not an offline map app. It is for choosing places, and only up to 20 saved trips are available offline, for up to 30 days after you open them online.
 
 Related comparisons: [Apps like Wikiloc compared](https://nomadswipe.com/alternatives/wikiloc-alternatives.html), [Apps like Komoot compared](https://nomadswipe.com/alternatives/komoot-alternatives.html), [is Wikiloc app free](https://nomadswipe.com/alternatives/is-wikiloc-free.html), Apps like AllTrails compared, is AllTrails good for hiking.
 
@@ -130,7 +136,7 @@ No, not for maps. NomadSwipe is our app, and it does not download map regions or
 
 Does NomadSwipe work offline?
 
-Partly. Its Play listing says up to 20 saved trips are available offline after you open them online, and the copies expire. That is a saved trip, not an offline map: download the city in an offline map app as well.
+Partly. Its Play listing says up to 20 saved trips are available offline for up to 30 days after you open them online. That is a saved trip, not an offline map: download the city in an offline map app as well.
 
 Is NomadSwipe on iPhone?
 

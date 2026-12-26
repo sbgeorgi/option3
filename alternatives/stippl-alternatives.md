@@ -4,9 +4,9 @@ Source: https://nomadswipe.com/alternatives/stippl-alternatives.html
 
 ### 4 Stippl Alternatives Compared in 2026
 
-Updated 28 October 2026. Disclosure: NomadSwipe (Android and iPhone) is our app and one of the options compared here.
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app and one of the options compared here.
 
-Stippl turns a prompt into a day-by-day itinerary with budgets, journals and packing lists; its Pro plan starts at 4.99 euros a month. NomadSwipe does a smaller job on Android and iPhone: swipe through real places in one city and save the ones you like onto a map. See [is Stippl worth it](https://nomadswipe.com/alternatives/is-stippl-worth-it.html) for a verdict on the paid plan.
+Stippl turns a prompt into a day-by-day itinerary with budgets, journals and packing lists; its Pro price depends on your country and where you subscribe. NomadSwipe does a smaller job on Android and iPhone: swipe through real places in one city and save the ones you like onto a map. See [is Stippl worth it](https://nomadswipe.com/alternatives/is-stippl-worth-it.html) for a verdict on the paid plan.
 
 People look past Stippl for three reasons: they want a simpler way to choose places before planning anything, they want a different price model, or they hit the bugs and usability complaints that show up in its App Store reviews. This page covers four alternatives whose public pages we read on this date, and says where Stippl or another app is the better pick. If you are coming from Travefy instead, see Travefy alternatives free.
 
@@ -16,7 +16,7 @@ People look past Stippl for three reasons: they want a simpler way to choose pla
 
 | [NomadSwipe](https://nomadswipe.com/alternatives/stippl-alternatives.html#nomadswipe) | Shortlisting real places in one city by swiping | Download on Google Play; optional Premium (Monthly or Lifetime), price shown in Google Play | Swipe-based discovery; Android and iPhone |
 
-| [Stippl](https://nomadswipe.com/alternatives/stippl-alternatives.html#stippl) | AI-built itineraries with budgets, journals and packing lists | Free plan; Pro from 4.99 euros a month | iPhone, Android and web; more features, more to learn |
+| [Stippl](https://nomadswipe.com/alternatives/stippl-alternatives.html#stippl) | AI-built itineraries with budgets, journals and packing lists | Free plan; Pro price depends on country | iPhone, Android and web; more features, more to learn |
 
 | [Wanderlog](https://nomadswipe.com/alternatives/stippl-alternatives.html#wanderlog) | An itinerary with a map in one view | Not confirmed this run; see its site | Itinerary, map and bookings in one app |
 
@@ -40,7 +40,7 @@ The list view, sorted by rating, distance or A to Z.
 
 - Limit: it does not build a day-by-day itinerary or generate one with AI. You plan each day yourself around the map.
 
-The base plan includes 3 trips, plus 2 destination searches and 2 custom pins a month, with a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline after you open them online; offline copies expire.
+The base plan includes 3 trips, plus 2 destination searches and 2 custom pins a month, with a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline for up to 30 days after you open them online.
 
 #### Stippl
 
@@ -48,7 +48,7 @@ The base plan includes 3 trips, plus 2 destination searches and 2 custom pins a 
 
 Stippl's homepage describes a day-by-day plan with times, places and notes in one timeline, route planning that calculates distances and travel times, and an AI that turns a single prompt into a full itinerary. It also lists expense splitting with your travel crew, hotel search, documents, a journal and a packing list. It runs on iPhone, iPad, Android and the web, published by Stippl B.V.
 
-On price, Stippl's pricing text says the free plan includes unlimited trips, budgets, journals, packing lists and travel tracking. A single paid plan, Stippl Pro, starts from 4.99 euros a month and adds unlimited AI trip and day-plan generation, expense export with custom categories, and reusable packing checklists. Its pricing text lists no annual price. For the same question across nine apps, see [free itinerary planner apps](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html).
+On price, Stippl's pricing text says the free plan includes unlimited trips, budgets, journals, packing lists and travel tracking. A single paid plan, Stippl Pro, has a price that depends on your country and where you subscribe, and adds more AI trip plans (60 a month against 4 free), AI day plans, expense export with custom categories, and reusable packing checklists. Its pricing text lists no annual price. For the same question across nine apps, see [free itinerary planner apps](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html).
 
 Store ratings differ by platform. The App Store listing shows 4.58 from 486 ratings and the Google Play listing shows 3.7 with more than 100,000 downloads. Some recent App Store reviews report problems: one 2026 review describes double-booked expenses, freezing and trouble changing dates, and others call it hard to use or say it lags. Another review from 2026 calls it well worth the money. Reviews are individual experiences, so test the app on your own trip before paying.
 
@@ -104,7 +104,7 @@ Related comparisons: [Stippl vs TripIt compared](https://nomadswipe.com/alternat
 
 Is Stippl free?
 
-Stippl's own pricing text says its free plan includes unlimited trips, budgets, journals, packing lists and travel tracking. Its Pro plan is described as starting from 4.99 euros a month and adds unlimited AI trip and day-plan generation, expense export and more.
+Stippl's own pricing text says its free plan includes unlimited trips, budgets, journals, packing lists and travel tracking. Its Pro page shows no price (it depends on your country and where you subscribe), and Pro adds more AI trip plans (60 a month against 4 free), AI day plans, expense export and more.
 
 Is Stippl on Android and iPhone?
 
@@ -116,11 +116,11 @@ No. NomadSwipe gives you a shortlist of real places and a map for each trip, and
 
 Does Stippl have an annual price?
 
-Its pricing text lists no annual price. Stippl's pricing text lists Pro as starting from 4.99 euros a month, so check its pricing page for current options.
+Its pricing text lists no annual price. Its Pro page says the price depends on your country and where you subscribe, so check there for current options.
 
 Does NomadSwipe work offline?
 
-Up to 20 saved trips are available offline after you open them online. Offline copies expire, according to the Google Play listing.
+Up to 20 saved trips are available offline for up to 30 days after you open them online. Offline copies expire, according to the Google Play listing.
 
 How much does NomadSwipe Premium cost?
 

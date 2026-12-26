@@ -32,7 +32,7 @@ The listing's ratings block, lower on the same page, showed 639K reviews rather 
 
 Pick a city and NomadSwipe deals real restaurants, sights, bars and stays one card at a time. Swipe right or tap Save to keep a place, swipe left or tap Skip to pass. Each card shows the category, the rating, how far away the place is and, where hours are known, whether it is open. Open a trip and every saved place is pinned on a travel map; the list sorts by rating, distance or A to Z. The Play listing's sample is a long weekend in New York with 16 places, all picked by swiping. Related reading: [swipe travel apps compared](https://nomadswipe.com/alternatives/swipe-travel-apps.html) and how to plan a trip on a map.
 
-What it is not: it is not a review site, and its listing describes no way to write or read reviews inside the app. It does not say where its ratings come from, so I make no claim about that. It is not a booking platform or a delivery app. It is on Android and iPhone. And it is a small, new app, so it has far less history than the other four. Up to 20 saved trips are available offline after you open them online, and the copies expire.
+What it is not: it is not a review site, and its listing describes no way to write or read reviews inside the app. It does not say where its ratings come from, so I make no claim about that. It is not a booking platform or a delivery app. It is on Android and iPhone. And it is a small, new app, so it has far less history than the other four. Up to 20 saved trips are available offline for up to 30 days after you open them online.
 
 #### Why people look for something else
 

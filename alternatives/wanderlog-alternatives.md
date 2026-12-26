@@ -62,7 +62,7 @@ A sample Lisbon trip: 16 saved places on the map.
 
 - You can rank what matters to you (food, sights, bars or stays) and the deck follows that order.
 
-- Offline: up to 20 saved trips are available offline, according to the Play listing.
+- Offline: up to 20 saved trips are available offline for up to 30 days after you open them online, according to the Play listing.
 
 - Sort the saved list by rating, distance or A to Z, and add custom pins such as your hotel.
 
@@ -70,7 +70,7 @@ A sample Lisbon trip: 16 saved places on the map.
 
 - Its listing does not mention reservation import from email, budgets or expense tracking, route optimisation or a road-trip mode. Wanderlog's listing covers all of these.
 
-- Its Google Play listing is for Android, and it lists no trip import from other apps.
+- It is an Android and iPhone app, and its Google Play listing shows no trip import from other apps.
 
 - The free plan is limited: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves.
 
@@ -86,7 +86,7 @@ The free plan has the limits above. Premium is optional, comes as Monthly or Lif
 
 | Price | Free plan; Premium Monthly or Lifetime | Free; Pro is paid. [wanderlog.com/pro](https://wanderlog.com/pro) showed Pro Annual from $39.99 a year on 20 November 2026 (it showed no price on 10 November). The U.S. [App Store listing](https://apps.apple.com/app/id1476732439) showed annual Pro entries from $31.99 (about £25 / €29) to $59.99 and monthly entries at $5.99 (about £4.60 / €5.52) and $16.99 (about £13 / €16) on 10 November ([details](https://nomadswipe.com/alternatives/wanderlog-alternatives.html#findings)) |
 
-| Offline | Up to 20 trips offline | Help center and the Play feature list say Pro; the Play description and App Store listing also describe plans as stored offline, so the wording is mixed |
+| Offline | Up to 20 saved trips offline for up to 30 days after you open them online | Help center and the Play feature list say Pro; the Play description and App Store listing also describe plans as stored offline, so the wording is mixed |
 
 | Reservations and budgets | On Android, add flights, trains, stays and tours by day; no email import or budgets listed | Email forwarding or Gmail connection, budgets, expense tracking (the App Store listing says linking Gmail is a Pro feature) |
 
@@ -128,7 +128,7 @@ Every Wanderlog statement here is what its own pages said when I read them on 10
 
 ##### Where NomadSwipe is narrower than it may sound
 
-- Its offline feature is up to 20 saved trips, available after you open them online, and the copies expire until you open the trip online again.
+- Its offline feature is up to 20 saved trips, available for up to 30 days after you open them online, and the copies expire until you open the trip online again.
 
 - Its free plan limits are tighter than Wanderlog's: see the table below.
 
@@ -292,7 +292,7 @@ NomadSwipe does not list a trip import feature, so plan to re-save the places yo
 
 Does Wanderlog work offline?
 
-Wanderlog's sources disagree. Its help center says storing your trip plan and documents offline is a Pro feature, and its Google Play feature list marks offline access as Pro, but the same listing also says plans are stored offline automatically and its App Store listing carries no Pro marker. Test it on the free plan before you rely on it. NomadSwipe's Play listing says up to 20 saved trips are available offline.
+Wanderlog's sources disagree. Its help center says storing your trip plan and documents offline is a Pro feature, and its Google Play feature list marks offline access as Pro, but the same listing also says plans are stored offline automatically and its App Store listing carries no Pro marker. Test it on the free plan before you rely on it. NomadSwipe's Play listing says up to 20 saved trips are available offline for up to 30 days after you open them online.
 
 Is NomadSwipe available on Android?
 

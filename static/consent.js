@@ -159,6 +159,7 @@
   function langBar() {
     var lang = (navigator.language || '').toLowerCase(), c = null;
     for (var i = 0; i < LANGS.length; i++) if (lang.indexOf(LANGS[i].code) === 0) c = LANGS[i];
+    if (/[?&]embed=1(&|$)/.test(location.search || '')) return; // framed on another site: the link's page refuses to open in a frame
     if (location.pathname.indexOf('/travel-diary') === 0) return; // the diary is the app and picks its own language
     if (!c || location.pathname.indexOf('/' + c.code + '/') === 0) return;
     if ((document.documentElement && document.documentElement.lang || '').toLowerCase().indexOf(c.code) === 0) return; // the page is already in this language (confirmed.html translates itself)

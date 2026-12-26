@@ -20,10 +20,10 @@ function el(tag) {
   };
 }
 
-function run(lang, pathname, store, alternates = [], pageLang = "en") {
+function run(lang, pathname, store, alternates = [], pageLang = "en", search = "") {
   const body = el("body");
   const sandbox = {
-    navigator: { language: lang }, location: { pathname, hostname: "nomadswipe.com" },
+    navigator: { language: lang }, location: { pathname, search, hostname: "nomadswipe.com" },
     localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } },
     document: {
       readyState: "complete", body, head: el("head"), documentElement: Object.assign(el("html"), { lang: pageLang }), cookie: "",
@@ -49,6 +49,11 @@ test("pt-BR visitor on an English page gets the bar with the /pt/ link", () => {
   assert.equal(a.textContent, "Ver em português - baixar o app");
   assert.equal(x.tagName, "button");
   assert.equal(x.attributes["aria-label"], "Dismiss");
+});
+
+test("an embedded trip map gets no bar: its link would not open inside the frame", () => {
+  assert.equal(findBar(run("pt-BR", "/t/abc", {}, [], "en", "?embed=1")), undefined);
+  assert.ok(findBar(run("pt-BR", "/t/abc", {}, [], "en", "?utm_source=x")));
 });
 
 test("non-Portuguese visitor gets no bar", () => {

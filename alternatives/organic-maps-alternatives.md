@@ -12,7 +12,7 @@ Organic Maps alternative routes exist: since its June 2026 update the app shows 
 
 - The [Organic Maps news page](https://organicmaps.app/news/) dates the feature: a 15 June 2026 beta, then the 29 June update (the shortest route "in addition to the fastest"), a 23 July recap (alternate routes for driving, hiking and cycling) and a 29 September update (improved alternative routes and arrival times).
 
-- Different need, not a routing rival: NomadSwipe (Android and iPhone) is for picking what to see once you are there. It is not a navigation app, and its Google Play listing describes no downloadable maps. It says up to 20 saved trips are available offline after you open them online.
+- Different need, not a routing rival: NomadSwipe (Android and iPhone) is for picking what to see once you are there. It is not a navigation app, and its Google Play listing describes no downloadable maps. It says up to 20 saved trips are available offline for up to 30 days after you open them online.
 
 - Avoid options (tolls, unpaved roads, motorways, ferries) are a settings toggle, and the route how-to says they apply to car routes. A route takes up to 100 intermediate points, and navigation only starts from your current location.
 
@@ -28,7 +28,7 @@ Organic Maps alternative routes exist: since its June 2026 update the app shows 
 
 | [NomadSwipe](https://nomadswipe.com/alternatives/organic-maps-alternatives.html#nomadswipe)
 
-| Different need: picking what to see once you are there | No: not a navigation app | Not its job | Not its job | Not its job | No downloadable maps described; up to 20 saved trips offline after opening them online (Play) |
+| Different need: picking what to see once you are there | No: not a navigation app | Not its job | Not its job | Not its job | No downloadable maps described; up to 20 saved trips offline for up to 30 days after opening them online (Play) |
 
 | [CoMaps](https://nomadswipe.com/alternatives/organic-maps-alternatives.html#comaps) | Walking, cycling, driving with voice; subway directions (Play) | Not stated on the pages read | Not stated on the pages read | Not stated on the pages read | Play: all app functions designed to work offline |
 
@@ -108,7 +108,7 @@ This is the option most people already have. The [help page](https://support.goo
 
 NomadSwipe is our app. It is an app on Android and iPhone, not a navigation app, and its listing describes no route options, so it gives you nothing for the alternative-routes question. The listing does say you can open a place and start directions. What it does: pick a city and it deals real places one card at a time, swipe right or tap Save to keep one, and your saved places are pinned on a trip map where you build a trip. Cards show category, rating, distance and opening status, and the list sorts by rating, distance or A to Z. The listing's sample trip is a long weekend in New York with 16 places, all picked by swiping.
 
-Offline support, per the listing, is narrow: up to 20 saved trips are available offline after you open them online, and the offline copies expire. The listing does not describe downloadable maps. A workable split is to choose the places in NomadSwipe, then add them as stops in an offline map app: Organic Maps takes up to 100 intermediate points by search, bookmark or tap, according to its how-to. I make no claim that a list moves between the two automatically. Related reading: [swipe travel apps](https://nomadswipe.com/alternatives/swipe-travel-apps.html), [saving places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html) and planning a trip on a map.
+Offline support, per the listing, is narrow: up to 20 saved trips are available offline for up to 30 days after you open them online. The listing does not describe downloadable maps. A workable split is to choose the places in NomadSwipe, then add them as stops in an offline map app: Organic Maps takes up to 100 intermediate points by search, bookmark or tap, according to its how-to. I make no claim that a list moves between the two automatically. Related reading: [swipe travel apps](https://nomadswipe.com/alternatives/swipe-travel-apps.html), [saving places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html) and planning a trip on a map.
 
 For wider lists, see [trip planner apps compared](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html) and [apps like Citymapper](https://nomadswipe.com/alternatives/citymapper-alternatives.html).
 
@@ -170,7 +170,7 @@ No. NomadSwipe is an app on Android and iPhone where you swipe real places in a 
 
 Does NomadSwipe work offline?
 
-Partly. Its Google Play listing says up to 20 saved trips are available offline after you open them online, and the copies expire. The listing does not describe downloadable maps.
+Partly. Its Google Play listing says up to 20 saved trips are available offline for up to 30 days after you open them online. The listing does not describe downloadable maps.
 
 Is NomadSwipe on iPhone?
 

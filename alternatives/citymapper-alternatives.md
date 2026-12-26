@@ -14,7 +14,7 @@ Apps like Citymapper are Transit, Moovit and Google Maps for getting around a ci
 
 | [Citymapper](https://nomadswipe.com/alternatives/citymapper-alternatives.html#citymapper) | One city, with bike, scooter and ride options | 400+ major cities (homepage) | Official subway and bus maps for some cities | Contains ads and in-app purchases; ad-free CLUB was priced at £1.49 a month | 10M+, 4.8 from 392K reviews |
 
-| [NomadSwipe](https://nomadswipe.com/alternatives/citymapper-alternatives.html#nomadswipe) | Different need: picking what to see once you are there (ours, Android and iPhone) | No transit routes or live departures (not its job); place search by destination | No offline maps; up to 20 saved trips offline after you open them online | Optional Premium; limits on the plan without payment | Small, new app |
+| [NomadSwipe](https://nomadswipe.com/alternatives/citymapper-alternatives.html#nomadswipe) | Different need: picking what to see once you are there (ours, Android and iPhone) | No transit routes or live departures (not its job); place search by destination | No offline maps; up to 20 saved trips offline for up to 30 days after you open them online | Optional Premium; limits on the plan without payment | Small, new app |
 
 | [Transit](https://nomadswipe.com/alternatives/citymapper-alternatives.html#transit) | Live departures and crowdsourced rider data | 1,000+ cities (Play), 1500+ (site) | Bus schedules, stop locations, subway maps, trip planner | Free to use, some features paid through Royale | 10M+, 4.6 from 410K reviews |
 
@@ -46,7 +46,7 @@ A NomadSwipe place card, with Skip and Save.
 
 A saved trip on the map (the Lisbon sample trip from the store listing).
 
-A workable split: choose places in NomadSwipe, then open Citymapper, Transit or Google Maps for the route between them (this [route planner with public transport](https://nomadswipe.com/alternatives/which-trip-planner-with-public-transport.html) table compares six such apps). Its Play listing says up to 20 saved trips are available offline after you open them online, and the copies expire. The steps are in [saving places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html) and planning a trip on a map.
+A workable split: choose places in NomadSwipe, then open Citymapper, Transit or Google Maps for the route between them (this [route planner with public transport](https://nomadswipe.com/alternatives/which-trip-planner-with-public-transport.html) table compares six such apps). Its Play listing says up to 20 saved trips are available offline for up to 30 days after you open them online. The steps are in [saving places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html) and planning a trip on a map.
 
 If you are arriving somewhere new, finding things to do in a new city and planning a weekend city break cover the choosing step, [swipe travel apps](https://nomadswipe.com/alternatives/swipe-travel-apps.html) compares apps that work like NomadSwipe, and [trip planner apps compared](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html) covers the planning side.
 
@@ -108,7 +108,7 @@ The [homepage](https://www.rome2rio.com) shows multi-modal routes by plane, trai
 
 - Coverage numbers disagree even within one app (Citymapper 400+ versus 450+, Transit 1,000+ versus 1500+), so check your own city.
 
-- NomadSwipe is not a transit app. It is for choosing places, and only up to 20 saved trips are available offline.
+- NomadSwipe is not a transit app. It is for choosing places, and only up to 20 saved trips are available offline, for up to 30 days after you open them online.
 
 Related comparisons: [Yestrip vs TripIt for real-time navigation during travel](https://nomadswipe.com/alternatives/tripit-alternatives.html), Best travel app for Barcelona, [Best travel app for Amsterdam](https://nomadswipe.com/alternatives/best-travel-app-for-amsterdam.html), Best travel app for Germany.
 

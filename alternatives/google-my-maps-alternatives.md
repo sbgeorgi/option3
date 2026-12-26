@@ -4,9 +4,9 @@ Source: https://nomadswipe.com/alternatives/google-my-maps-alternatives.html
 
 ### Google My Maps Alternatives: 6 Options for Planning a Trip
 
-Updated 9 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google My Maps and the other apps come from their public pages, listed under Sources, and were read on 10 November 2026.
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google My Maps and the other apps come from their public pages, listed under Sources, and were read on 10 November 2026.
 
-Apps like Google My Maps for planning a trip include Wanderlog, Mapstr, Stippl, Polarsteps and Roadtrippers. My Maps itself holds up to 10,000 places and 10 layers per map, according to Google. NomadSwipe adds swiping to the same idea. If you would rather start from a spreadsheet, see how to use Travel Mapper.
+Good Google My Maps alternatives for trips are Wanderlog or Stippl for day-by-day plans, Mapstr for saved addresses, Polarsteps for trip tracking and Roadtrippers for road trips. My Maps itself holds up to 10,000 places and 10 layers per map, according to Google. NomadSwipe adds swiping to the same idea. If you would rather start from a spreadsheet, see how to use Travel Mapper.
 
 Tired of dropping pins by hand? [Swipe real places in NomadSwipe on Google Play](https://nomadswipe.com/go/play/early/google-my-maps-alternatives) and see the ones you keep on one map.
 
@@ -40,7 +40,7 @@ So stay with My Maps if you are at a computer and want to draw every pin and rou
 
 | [Mapstr](https://nomadswipe.com/alternatives/google-my-maps-alternatives.html#mapstr) | Saving addresses from many sources on one map | Imports from Google Maps and Foursquare; collaborative map; tags and comments | App and web version | Homepage is in French; it holds addresses you already found |
 
-| [Stippl](https://nomadswipe.com/alternatives/google-my-maps-alternatives.html#stippl) | An AI-built day-by-day itinerary | Map every stop with distances and travel times; collaboration listed | App and website | More features to learn; price not checked this run |
+| [Stippl](https://nomadswipe.com/alternatives/google-my-maps-alternatives.html#stippl) | An AI-built day-by-day itinerary | Map every stop with distances and travel times; collaboration listed | App and website | More features to learn; core planner free, Pro price depends on your country |
 
 | [Polarsteps](https://nomadswipe.com/alternatives/google-my-maps-alternatives.html#polarsteps) | Tracking and sharing a trip as you travel | Trip plotted on a map; you decide who sees it | App | A travel log first, a planner second |
 

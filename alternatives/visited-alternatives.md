@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/visited-alternatives.html
 
 ### Visited Alternatives: 4 Travel Trackers Compared, and Where NomadSwipe Fits
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Visited and the other apps come from their public pages, listed under Sources, and were checked on 15 November 2026. Updated 15 November 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Visited and the other apps come from their public pages, listed under Sources, and were checked on 15 November 2026. Updated 25 December 2026.
 
 Apps like Visited are other travel trackers where you mark the countries, states and cities you have been to: Pin Traveler, been and Countries Been do that, and Polarsteps tracks your route instead. NomadSwipe (Android and iPhone) does something else: it helps you pick places to go next.
 
@@ -48,7 +48,7 @@ Where Visited's own pages leave a gap is usually why someone opens a comparison 
 
 - Everything is typed in. The FAQ states there is no GPS tracking and no reading of photo metadata, and gives privacy as the reason. If you would rather your phone logged the trip, that is a different app.
 
-- No custom lists. The FAQ says custom travel lists are not available and are planned for the future, so you tick off Visited's lists, not your own.
+- Custom lists work differently. The FAQ says custom travel lists are not available and are planned for the future, but the same page says you can create your own custom lists with Travel Experiences, and check off countries where you want to have those experiences.
 
 - Planning is coarse. The FAQ describes itineraries built from hotels, places, experiences, cities and dates, and says the feature is premium and works at the country level. It does not describe planning the days inside one city.
 

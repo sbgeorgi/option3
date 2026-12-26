@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/tripadvisor-alternatives.html
 
 ### Tripadvisor Alternatives: Review Sites People Use Instead, and 6 Trip Planners
 
-Updated 11 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app and one of the options compared here.
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app and one of the options compared here.
 
 For Tripadvisor-style reviews, people use Google Maps reviews, Yelp, Foursquare, Booking.com or Expedia guest reviews, and Trustpilot for businesses. Planning a trip instead? The [table below](https://nomadswipe.com/alternatives/tripadvisor-alternatives.html#at-a-glance) compares six trip-planning apps: Wanderlog, TripIt, Polarsteps, Stippl, Mindtrip and NomadSwipe, an Android and iPhone app for picking places by swiping.
 
@@ -58,7 +58,7 @@ If the part of Tripadvisor you use is browsing things to do, [this comparison of
 
 ##### Best for: an itinerary and a map in one view
 
-Wanderlog's homepage headline is "One app for all your travel planning needs", and it says it puts your itinerary and your map in one view, so you stop switching between apps and tabs. It also says over 1 million people have tried it. That is the closest match to Tripadvisor's Trips and saves, with the map at the center instead of the reviews. Its pages list no price, so check its current plans. Our own pages cover it in [Wanderlog alternatives](https://nomadswipe.com/alternatives/wanderlog-alternatives.html) and [how to use Wanderlog](https://nomadswipe.com/alternatives/how-to-use-wanderlog.html). If saving is the part of Tripadvisor you use most, an [app to keep track of places you want to visit](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html) may be enough.
+Wanderlog's homepage headline is "One app for all your travel planning needs", and it says it puts your itinerary and your map in one view, so you stop switching between apps and tabs. It also says over 1 million people have tried it. That is the closest match to Tripadvisor's Trips and saves, with the map at the center instead of the reviews. Its Pro page lists a free version and Pro Annual from $39.99 a year. Our own pages cover it in [Wanderlog alternatives](https://nomadswipe.com/alternatives/wanderlog-alternatives.html) and [how to use Wanderlog](https://nomadswipe.com/alternatives/how-to-use-wanderlog.html). If saving is the part of Tripadvisor you use most, an [app to keep track of places you want to visit](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html) may be enough.
 
 #### TripIt
 
@@ -90,7 +90,7 @@ Tripadvisor's competitors split by job, not by brand: no single app on this page
 
 #### What does an app like Tripadvisor cost?
 
-Most apps here have a free tier and charge only for extras. Sources read on 10 December 2026: TripIt Pro is $49 per year (its Pro page also offers a 30-day trial); Polarsteps says planning and tracking stay free, and Polarsteps Plus is 8.99 euros a month or 29.99 euros a year, with no free trial; Mindtrip says it is completely free for consumers. Wanderlog's homepage reviews mention a free version and a paid Pro plan, but its pages list no price we could verify. For NomadSwipe, check the current price on its Google Play or App Store listing.
+Most apps here have a free tier and charge only for extras. Sources read on 10 December 2026: TripIt Pro is $49 per year (its Pro page also offers a 30-day trial); Polarsteps says planning and tracking stay free, and Polarsteps Plus is 8.99 euros a month or 29.99 euros a year, with no free trial; Mindtrip says it is completely free for consumers. Wanderlog has a free version, and its Pro page lists Pro Annual from $39.99 a year. For NomadSwipe, check the current price on its Google Play or App Store listing.
 
 #### Which to choose
 

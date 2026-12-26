@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/tripit-alternatives.html
 
 ### 6 Best Alternatives to TripIt in 2026
 
-NomadSwipe wrote this page and is one of the apps compared. Updated 10 November 2026.
+NomadSwipe wrote this page and is one of the apps compared. Updated 25 December 2026.
 
 People look for alternatives to TripIt when its one itinerary per trip, built from forwarded confirmation emails, is not enough: they want free instead of Pro at $49 a year, help deciding what to do on arrival, or a tool for one kind of trip. Six are compared below; [free planners](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html) lists free tiers. Lambus users can see Lambus app alternatives.
 
@@ -58,13 +58,13 @@ A sample Lisbon trip: 16 saved places on the map.
 
 - Sort your saved list by rating, distance or A to Z, and add custom pins such as your hotel.
 
-- Up to 20 saved trips are available offline, according to the Play listing.
+- Up to 20 trips you have already opened can be viewed without a connection for up to 30 days, according to the Play listing.
 
 ##### Where it does not
 
 - It does not read confirmation emails or build an itinerary from your bookings, and it sends no flight alerts.
 
-- Its Google Play listing is for Android, and it lists no trip import from other apps.
+- It is an Android and iPhone app, and its Google Play listing shows no trip import from other apps.
 
 - The free plan is limited: 3 trips, 2 destination searches and 2 custom pins a month, and a daily limit on saves.
 
@@ -84,7 +84,7 @@ Free to download. Premium is optional, comes as Monthly or Lifetime, and removes
 
 | Bookings and flight alerts | Not listed | Email import; Pro adds flight alerts, Seat Tracker and Fare Tracker |
 
-| Offline | Up to 20 trips offline | Itinerary available offline |
+| Offline | Up to 20 already opened trips, for up to 30 days | Itinerary available offline |
 
 | Platforms | Android (Google Play) and iPhone (App Store) | iOS (including Apple Watch), Android and the website, per tripit.com |
 
@@ -116,7 +116,7 @@ Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about TripIt come 
 
 - Your employer uses SAP Concur and you may already get Pro free.
 
-- You are on an iPhone or an Apple Watch.
+- You want it on an Apple Watch.
 
 - You need the itinerary synced to a calendar or shared with family or colleagues.
 
@@ -264,7 +264,7 @@ Yes. NomadSwipe is free to download on Google Play for Android phones and on the
 
 #### Sources
 
-Read on 10 November 2026: [TripIt Pro](https://www.tripit.com/web/pro), [TripIt pricing](https://www.tripit.com/web/pro/pricing), TripIt on Google Play, [KAYAK Trips](https://www.kayak.com/trips), [Wanderlog](https://wanderlog.com/), Tripomatic on Google Play, [Polarsteps Plus](https://www.polarsteps.com/plus), [Roadtrippers Plus](https://roadtrippers.com/plus) and [Sabre's TripCase page](https://www.sabre.com/tripcase-sunset/). Prices are the ones shown on those pages that day and change often.
+Read on 10 November 2026: [TripIt Pro](https://www.tripit.com/web/pro), [TripIt pricing](https://www.tripit.com/web/pro/pricing), TripIt on Google Play, [KAYAK Trips](https://www.kayak.com/trips), [Wanderlog](https://wanderlog.com/), Tripomatic on Google Play, [Polarsteps Plus](https://www.polarsteps.com/plus) and [Roadtrippers Plus](https://roadtrippers.com/plus). Prices are the ones shown on those pages that day and change often.
 
 Read on 8 December 2026: [TripIt Pro](https://www.tripit.com/web/pro), [TripIt](https://www.tripit.com/web), TripIt: Travel Planner on Google Play, [Tineo](https://tineo.ai/), [Tineo Pricing](https://tineo.ai/pricing/), [Wanderlog](https://wanderlog.com/), Wanderlog on Google Play, [KAYAK Trips](https://www.kayak.com/trips) and [Triips](https://triips.com/). Tineo's prices are its own, dated October 2026 on its pages.
 

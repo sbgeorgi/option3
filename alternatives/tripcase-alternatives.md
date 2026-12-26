@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/tripcase-alternatives.html
 
 ### TripCase Alternative Free: 5 Apps Compared After the Shutdown
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about TripIt and the other apps come from their public pages, listed under Sources, and were checked on 13 November 2026. Updated 13 November 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about TripIt and the other apps come from their public pages, listed under Sources, and were checked on 13 November 2026. Updated 25 December 2026.
 
 A free TripCase alternative exists: TripIt's free tier turns forwarded confirmation emails into one itinerary, and KAYAK Trips says it is free. TripCase's app was set to sunset on 1 April 2025, and tripcase.com now redirects to a Sabre page showing a 404.
 
@@ -36,7 +36,7 @@ The first row is TripCase, the baseline. NomadSwipe sits second because it does 
 
 | [Wanderlog](https://nomadswipe.com/alternatives/tripcase-alternatives.html#wanderlog) | Listing calls it completely free; in-app purchases $1.99 to $79.99 per item | Forward emails or connect Gmail; add places from guides | 4.7 from 37,944 ratings, 1M+ downloads | Offline access is marked Pro |
 
-| [Stippl](https://nomadswipe.com/alternatives/tripcase-alternatives.html#stippl) | Listing says "free AI travel planner" | Add confirmations to the app; AI-built plans (PRO) | 3.7 from 2,200 ratings, 100K+ downloads | AI trip planner is marked PRO |
+| [Stippl](https://nomadswipe.com/alternatives/tripcase-alternatives.html#stippl) | Listing says "free AI travel planner" | Add confirmations to the app; AI-built plans (up to 4 a month free, more on Pro) | 3.7 from 2,200 ratings, 100K+ downloads | AI trip planner is marked PRO |
 
 | [Tripsy](https://nomadswipe.com/alternatives/tripcase-alternatives.html#tripsy) | Free plan and paid Pro, per its pricing page | Forward reservations; import a TripCase JSON file | No native Android app; browser view and a waitlist | Its pricing page splits features between Free and Pro; the page text does not show which tier each row sits in |
 
@@ -48,7 +48,7 @@ Ratings and download bands are the figures Google Play showed for the U.S. Engli
 
 NomadSwipe is our app. It is not a TripCase replacement. It does not read confirmation emails, hold tickets or send flight alerts. It is an Android and iPhone app for the part TripCase never did: pick a city and it deals real places one card at a time, swipe right or tap Save to keep one, and your saved places are pinned on a trip map where you can plan each day around nearby places. Cards show category, the place's rating, distance and, where hours are known, opening status. In the Play listing screenshots, a long weekend in New York has 16 places, all picked by swiping.
 
-Offline support is narrow: up to 20 saved trips are available offline after you open them online, and the copies expire. The plan without payment has 3 trips, 2 destination searches and 2 custom pins a month, plus a daily limit on saves. Premium is optional. NomadSwipe is also on the App Store for iPhone.
+Offline support is narrow: up to 20 saved trips are available offline for up to 30 days after you open them online. The plan without payment has 3 trips, 2 destination searches and 2 custom pins a month, plus a daily limit on saves. Premium is optional. NomadSwipe is also on the App Store for iPhone.
 
 A workable split for a TripCase refugee: keep bookings and alerts in TripIt or KAYAK Trips, and use NomadSwipe to decide what to do once you land. Related reading: [swipe travel apps](https://nomadswipe.com/alternatives/swipe-travel-apps.html), [saving places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html) and [what each free itinerary planner includes](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html). Another planner people look to replace is Inspirock: [Inspirock trip planner alternative](https://nomadswipe.com/alternatives/inspirock-alternatives.html).
 
@@ -120,9 +120,9 @@ The [KAYAK Trips page](https://www.kayak.com/trips) says "Trips is free" and wor
 
 The [Wanderlog](https://nomadswipe.com/alternatives/what-is-wanderlog.html) listing calls the app "completely free", lists in-app purchases from $1.99 to $79.99 per item, marks offline access as Pro, and, in a line comparing itself with other apps, says it handles flights, hotels and attractions "like TripIt and Tripcase". It shows 4.7 from 37,944 ratings and 1M+ downloads, updated 2 November 2026. It covers maps, drag-and-drop ordering and group editing more than flight alerts, which the listing does not mention. See [Wanderlog alternatives](https://nomadswipe.com/alternatives/wanderlog-alternatives.html).
 
-##### Stippl: free to start, with a PRO planner
+##### Stippl: free to start, with more AI plans on Pro
 
-The Stippl listing opens with "the free AI travel planner and trip organizer" and describes a route planner, a day-by-day builder, a budget tracker, a booking organizer that works offline, and an eSIM store. It also marks the AI trip planner as PRO, so "free" covers the rest. The listing shows 3.7 from 2,200 ratings and 100K+ downloads, updated 7 November 2026. It does not mention flight alerts. See [Stippl alternatives](https://nomadswipe.com/alternatives/stippl-alternatives.html).
+The Stippl listing opens with "the free AI travel planner and trip organizer" and describes a route planner, a day-by-day builder, a budget tracker, a booking organizer that works offline, and an eSIM store. It also marks the AI trip planner as PRO, though Stippl's own site says free accounts get up to 4 AI itineraries a month. The listing shows 3.7 from 2,200 ratings and 100K+ downloads, updated 7 November 2026. It does not mention flight alerts. See [Stippl alternatives](https://nomadswipe.com/alternatives/stippl-alternatives.html).
 
 ##### Tripsy: written for ex-TripCase users, native apps on Apple only
 
@@ -146,11 +146,11 @@ Tripsy's [home page](https://tripsy.app/) positions the app as a modern alternat
 
 - TripCase's app was set to sunset on 1 April 2025, and tripcase.com now ends on a Sabre page that displays a 404.
 
-- The free TripCase alternatives are free to start: TripIt (3 documents a trip), Wanderlog (offline is Pro), Stippl (AI planner is PRO) and KAYAK Trips (limits not stated). Tripsy has no Android app.
+- The free TripCase alternatives are free to start: TripIt (3 documents a trip), Wanderlog (offline is Pro), Stippl (up to 4 AI itineraries a month free, more on Pro) and KAYAK Trips (limits not stated). Tripsy has no Android app.
 
 - Real-time flight alerts are the feature most likely to sit behind a paywall: [TripIt marks them Pro at $49 a year](https://www.tripit.com/web/pro/pricing).
 
-- NomadSwipe is on Android and iPhone, does not store bookings or send alerts, and only up to 20 saved trips are available offline.
+- NomadSwipe is on Android and iPhone, does not store bookings or send alerts, and only up to 20 saved trips are available offline, for up to 30 days after you open them online.
 
 Related comparisons: Travefy vs Travel Joy for travel advisors, [TripCase vs TripIt compared](https://nomadswipe.com/alternatives/tripcase-vs-tripit.html).
 

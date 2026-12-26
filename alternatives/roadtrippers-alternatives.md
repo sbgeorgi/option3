@@ -60,7 +60,7 @@ A sample Lisbon trip: 16 saved places on the map.
 
 - Each place shows its photos, directions, website and phone number, and you can sort saved places by rating, distance or A to Z.
 
-- The free plan covers 3 trips, and up to 20 saved trips are available offline after you open them online.
+- The free plan covers 3 trips, and up to 20 saved trips are available offline for up to 30 days after you open them online.
 
 ##### Where it does not
 
@@ -88,7 +88,7 @@ For a worked example of the swipe method, see the [Lisbon in 2 days plan built f
 
 | Offline | Up to 20 saved trips | Offline maps on Premium only |
 
-| Platforms | Android, on Google Play | Web planner plus Apple and Google Play apps; plans sync between them |
+| Platforms | Android (Google Play) and iPhone (App Store) | Web planner plus Apple and Google Play apps; plans sync between them |
 
 The two apps solve different problems. Roadtrippers is built to route a trip with stops along the way. NomadSwipe gives you a shortlist of places you chose yourself, on Android and iPhone, with no route planning. If your trip is a route, choose Roadtrippers or Furkot below.
 
@@ -322,6 +322,6 @@ See also: [Trip planner app for New Zealand](https://nomadswipe.com/alternatives
 
 - Roadtrippers membership, Furkot, Wanderlog and Google Maps offline help pages, re-read 14 December 2026 for the short answer section.
 
-- NomadSwipe: its Google Play listing (Android; up to 20 saved trips available offline after you open them online).
+- NomadSwipe: its Google Play listing (Android; up to 20 saved trips available offline for up to 30 days after you open them online).
 
 Get NomadSwipe on Google Play: https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=utm_source%3Dmd%26utm_medium%3Dgeo%26utm_campaign%3Dmd-twin

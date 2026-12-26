@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/klook-alternatives.html
 
 ### App Similar to Klook: 7 Booking Apps and a Planner
 
-Updated 25 November 2026 (facts checked on 2026-11-25). Disclosure: NomadSwipe (Android and iPhone) is our app and one of the options compared here.
+Updated 25 December 2026 (facts checked on 2026-11-25). Disclosure: NomadSwipe (Android and iPhone) is our app and one of the options compared here.
 
 An app similar to Klook is any app that books tours, tickets and things to do abroad: GetYourGuide, Viator, Tiqets, KKday, Trip.com, Tripadvisor and Airbnb Experiences all do. NomadSwipe (Android and iPhone) does a different job: it helps you choose and map places, and it sells no tickets.
 
@@ -18,7 +18,7 @@ Klook's Google Play listing describes an app for finding and booking hotels, loc
 
 | [GetYourGuide](https://nomadswipe.com/alternatives/klook-alternatives.html#getyourguide) | Tours, day trips and landmark tickets | Reserve now, pay later is listed; instant confirmation; tickets offline | Over 100,000 experiences; examples are Colosseum, Eiffel Tower, Sagrada Familia |
 
-| [Viator](https://nomadswipe.com/alternatives/klook-alternatives.html#viator) | The widest catalogue of tours and activities | Card, PayPal or Apple Pay; Klarna installments; reserve now, pay later | More than 300,000 experiences; reviews from Tripadvisor and Viator travellers |
+| [Viator](https://nomadswipe.com/alternatives/klook-alternatives.html#viator) | The widest catalogue of tours and activities | Reserve now, pay later | Over 400,000 experiences; reviews from Tripadvisor and Viator travellers |
 
 | [Tiqets](https://nomadswipe.com/alternatives/klook-alternatives.html#tiqets) | Museum and attraction tickets | Tickets stored offline on the phone; payment methods not listed | Over 500 destinations; audio guides sold alongside tickets |
 
@@ -48,7 +48,7 @@ A place card with Skip and Save.
 
 - Limit: it does not sell tickets, tours, hotels or transport. Pair it with a booking app for anything that needs a voucher.
 
-The plan without Premium is limited: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium comes as a Monthly or Lifetime plan and is optional. Up to 20 saved trips are available offline after you open them online. For a wider list of swipe-style apps see [swipe travel apps compared](https://nomadswipe.com/alternatives/swipe-travel-apps.html).
+The plan without Premium is limited: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium comes as a Monthly or Lifetime plan and is optional. Up to 20 saved trips are available offline for up to 30 days after you open them online. For a wider list of swipe-style apps see [swipe travel apps compared](https://nomadswipe.com/alternatives/swipe-travel-apps.html).
 
 #### GetYourGuide
 
@@ -64,9 +64,9 @@ GetYourGuide's Google Play listing (https://play.google.com/store/apps/details?i
 
 ##### Best for: the biggest catalogue of tours and activities
 
-Viator's Google Play listing (https://play.google.com/store/apps/details?id=com.viator.mobile.android) says one app holds more than 300,000 travel experiences, tours and tickets. It shows 5M+ downloads and an update on 19 November 2026. It lists free cancellation up to 24 hours in advance, reserve now and pay later, installments with Klarna, payment by credit card, PayPal or Apple Pay, wishlists, tickets offline, and reviews from Tripadvisor and Viator travellers. Reliability questions are covered in [is Viator reliable](https://nomadswipe.com/alternatives/is-viator-reliable.html), and the two big marketplaces are set against each other in [Viator or GetYourGuide](https://nomadswipe.com/alternatives/which-is-better-viator-or-get-your-guide.html).
+Viator's Google Play listing (https://play.google.com/store/apps/details?id=com.viator.mobile.android) says you can discover over 400,000 tours, tickets and activities. It shows 5M+ downloads and an update on 15 December 2026. It lists free cancellation up to 24 hours before on most experiences, reserve now and pay later, tickets offline, and traveller reviews. Reliability questions are covered in [is Viator reliable](https://nomadswipe.com/alternatives/is-viator-reliable.html), and the two big marketplaces are set against each other in [Viator or GetYourGuide](https://nomadswipe.com/alternatives/which-is-better-viator-or-get-your-guide.html).
 
-- Strength: installments with Klarna and pay-later are both in the listing.
+- Strength: pay-later is in the listing.
 
 - Limit: tours and tickets only; no hotels or transport in its listing.
 
@@ -144,11 +144,11 @@ No. NomadSwipe is an app on Android and iPhone for choosing real places in a cit
 
 Do apps like Klook offer free cancellation?
 
-It depends on the app and the activity. Klook's help article describes free, conditional and no-cancellation activities. GetYourGuide's listing says free cancellation up to 24 hours before for most bookings, Viator's says up to 24 hours in advance, and Tripadvisor's says free cancellation on most experiences. Check the activity page before paying.
+It depends on the app and the activity. Klook's help article describes free, conditional and no-cancellation activities. GetYourGuide's listing says free cancellation up to 24 hours before for most bookings, Viator's says up to 24 hours before on most experiences, and Tripadvisor's says free cancellation on most experiences. Check the activity page before paying.
 
 Which app similar to Klook lets me pay in installments?
 
-Viator's Google Play listing lists paying in installments with Klarna and reserve now, pay later. GetYourGuide's listing also lists reserve now, pay later. The other listings show no installments.
+Viator's and GetYourGuide's Google Play listings list reserve now, pay later. Neither listing mentions installments as of 25 December 2026.
 
 Want to choose places in a city by swiping? Try NomadSwipe on Android and iPhone.
 

@@ -20,7 +20,7 @@ Once you have a list of places, see how to turn saved places into a day-by-day i
 
 | [NomadSwipe](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html#nomadswipe)
 
-| Different need: choosing places, not keeping a list | Free plan: 3 trips, 2 destination searches a month, 2 custom pins a month, a daily limit on saves; Premium removes the limits | Not a feature I describe here | Not a feature I describe here | Up to 20 saved trips are available offline after you open them online; offline copies expire | Trip map plus a list that sorts by rating, distance or A to Z | Android and iPhone |
+| Different need: choosing places, not keeping a list | Free plan: 3 trips, 2 destination searches a month, 2 custom pins a month, a daily limit on saves; Premium removes the limits | Not a feature I describe here | Not a feature I describe here | Up to 20 saved trips are available offline for up to 30 days after you open them online | Trip map plus a list that sorts by rating, distance or A to Z | Android and iPhone |
 
 | [Mapstr](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html#mapstr) | None stated on its homepage | Private or public map; shared editing; follow other users' maps | Comments and custom tags | Not mentioned on its homepage | Interactive map with proximity alerts | iPhone, Android and web |
 
@@ -40,7 +40,7 @@ Different need: NomadSwipe does not replace a Google Maps list. Best for: starti
 
 NomadSwipe is an app for Android and iPhone. You pick a city and it shows real places one card at a time. Each card shows the category, rating, distance and whether the place is open. The places you keep are pinned on a map for that trip, and the list view sorts by rating, distance or A to Z. The sample trip in the store screenshots is a long weekend in New York with 16 places, all picked by swiping. You can also add custom pins and search for a destination.
 
-The free plan covers 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium, Monthly or Lifetime, removes those limits. Separately, up to 20 saved trips are available offline after you open them online, and offline copies expire, so open a trip online again to refresh it.
+The free plan covers 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium, Monthly or Lifetime, removes those limits. Separately, up to 20 saved trips are available offline for up to 30 days after you open them online, and offline copies expire, so open a trip online again to refresh it.
 
 The trip map of the Lisbon sample trip, 16 places, from the app.
 
@@ -122,7 +122,7 @@ The [Mapstr homepage](https://www.mapstr.com/) is in French on the version I rea
 
 Best for: turning a set of places into a day-by-day timeline with a map and shared budgets.
 
-The [Stippl homepage](https://stippl.io/) lists apps on the App Store and Google Play and a web app with no install. It describes a timeline of times, places and notes, route planning that maps every stop with distances and travel times, planning a trip with friends, and a budget tracker that splits costs. Read on 2 December 2026, its FAQ says planning your route, budget, packing list and journal is free, that browsing community trips is "always free to browse", that every account gets two AI-planned trips and that Stippl Pro makes that unlimited; the page shows no Pro price. Asked whether it works offline, it answers "Partly. What you have planned stays on your phone without a connection; making changes needs you back online." It does not mention importing Google Maps lists. More in the [Stippl alternatives](https://nomadswipe.com/alternatives/stippl-alternatives.html) comparison.
+The [Stippl homepage](https://stippl.io/) lists apps on the App Store and Google Play and a web app with no install. It describes a timeline of times, places and notes, route planning that maps every stop with distances and travel times, planning a trip with friends, and a budget tracker that splits costs. Read on 24 December 2026, its FAQ says planning your route, budget, packing list and journal is free, that browsing community trips is "always free to browse", that every account gets up to four AI-planned trips a month and that Stippl Pro gives many more; the page shows no Pro price. Asked whether it works offline, it answers "Partly. What you have planned stays on your phone without a connection; making changes needs you back online." It does not mention importing Google Maps lists. More in the [Stippl alternatives](https://nomadswipe.com/alternatives/stippl-alternatives.html) comparison.
 
 - Strength: the most trip-shaped of the five, with days, times and notes.
 

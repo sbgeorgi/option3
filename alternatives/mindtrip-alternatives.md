@@ -226,7 +226,7 @@ The Google Play listing does not describe bookings. From a place's page you can 
 
 Does NomadSwipe work offline?
 
-Up to 20 saved trips are available offline, according to the Google Play listing.
+Up to 20 saved trips are available offline for up to 30 days after you open them online, according to the Google Play listing.
 
 Does Mindtrip work offline or export itineraries?
 
