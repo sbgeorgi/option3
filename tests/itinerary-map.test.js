@@ -112,7 +112,7 @@ async function sendPage({ text, city, ua = "Mozilla/5.0 (Linux; Android 14) Mobi
     L: { map: () => map, tileLayer: () => layer, layerGroup: () => layer, featureGroup: () => layer, marker: () => layer } };
   ctx.window = ctx;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../static/itinerary-map.js"), "utf8"), ctx);
-  out.settle = () => new Promise((r) => setTimeout(r, 100));
+  out.settle = async () => { for (let i = 0; i < 10; i++) await new Promise((r) => setTimeout(r, 1)); }; // turns, not 100 ms: a busy machine fits too few turns in a fixed wait
   init(); await out.settle();
   assert.equal(els["send-map"].hidden, false, els.status.textContent);
   out.rerun = async (t) => { els.text.value = t; els.go.onclick(); await out.settle(); };
