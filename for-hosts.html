@@ -125,10 +125,11 @@
       <div id="hc-card" aria-label="Your A5 guest card"></div>
       <p><button type="button" class="btn sec" id="hc-print">Print the card</button> <span class="meta">In the print dialog choose paper size A5, or A4 and "fit to page", with margins off.</span></p>
       <div class="hc-share">
-        <p><button type="button" class="btn sec" id="hc-copy">Copy guest message</button> <a class="btn sec" id="hc-wa" target="_blank" rel="noopener">Send on WhatsApp</a></p>
+        <p><button type="button" class="btn sec" id="hc-copy">Copy guest message</button> <button type="button" class="btn sec" id="hc-copy-guide">Copy guidebook text</button> <a class="btn sec" id="hc-wa" target="_blank" rel="noopener">Send on WhatsApp</a></p>
+        <p class="meta">Guidebook text: an optional tip to paste into your Airbnb or Touch Stay guidebook.</p>
         <p class="meta">Your card's link, for "How is my card doing?": <span id="hc-link"></span></p>
         <p id="hc-copied" aria-live="polite"></p>
-        <div class="ck-out"><textarea id="hc-msg" rows="5" readonly hidden aria-label="Guest message"></textarea></div>
+        <div class="ck-out"><textarea id="hc-msg" rows="5" readonly hidden aria-label="Guest message"></textarea><textarea id="hc-guide" rows="5" readonly hidden aria-label="Guidebook text"></textarea></div>
       </div>
     </div>
     <form id="tc-form">

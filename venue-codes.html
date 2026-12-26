@@ -29,9 +29,9 @@
   <a class="all" href="/alternatives/">All guides</a>
 </div></header>
 <main id="main" class="wrap">
-<div class="ns-mast"><p>Venues</p>
-  <h1>Venues: request a free Premium month for a guest</h1></div>
-  <p class="lead">If your cafe, hostel or coworking has the NomadSwipe card on a table, request one Google Play promo code a quarter. Give it to a guest, run it as a small prize, or keep it behind the counter for whoever asks about the card.</p>
+<div class="ns-mast"><p data-pt="Estabelecimentos" data-es="Locales">Venues</p>
+  <h1 data-pt="Estabelecimentos: peça um mês grátis do Premium para um cliente" data-es="Locales: pide un mes gratis de Premium para un cliente">Venues: request a free Premium month for a guest</h1></div>
+  <p class="lead" data-pt="Se o seu café, hostel ou coworking tem o cartão do NomadSwipe em uma mesa, peça um código promocional do Google Play por trimestre. Dê a um cliente, use como um pequeno prêmio ou guarde no balcão para quem perguntar sobre o cartão." data-es="Si tu café, hostel o coworking tiene la tarjeta de NomadSwipe en una mesa, pide un código promocional de Google Play por trimestre. Dáselo a un cliente, úsalo como un pequeño premio o guárdalo en el mostrador para quien pregunte por la tarjeta.">If your cafe, hostel or coworking has the NomadSwipe card on a table, request one Google Play promo code a quarter. Give it to a guest, run it as a small prize, or keep it behind the counter for whoever asks about the card.</p>
 <!-- ns-cta:start -->
 <aside class="ns-ask" data-ask="early" aria-label="Try NomadSwipe">
     <div class="ns-demo" data-ns-demo>
@@ -49,36 +49,38 @@
   </aside>
 <!-- ns-cta:end -->
 
-  <h2>How it works</h2>
+  <h2 data-pt="Como funciona" data-es="Cómo funciona">How it works</h2>
   <ol>
-    <li>Fill in the five fields below.</li>
-    <li>We read each request by hand and reply to the email you give. The code is not instant.</li>
-    <li>One code per venue per quarter. Your guest redeems it in Google Play on an Android phone; it covers one month of Premium.</li>
+    <li data-pt="Preencha os cinco campos abaixo." data-es="Completa los cinco campos de abajo.">Fill in the five fields below.</li>
+    <li data-pt="Lemos cada pedido e respondemos no e-mail que você informar. O código não é imediato." data-es="Leemos cada solicitud y respondemos al correo que nos des. El código no es inmediato.">We read each request by hand and reply to the email you give. The code is not instant.</li>
+    <li data-pt="Um código por estabelecimento por trimestre. Seu cliente resgata no Google Play em um celular Android; vale um mês de Premium." data-es="Un código por local por trimestre. Tu cliente lo canjea en Google Play en un teléfono Android; cubre un mes de Premium.">One code per venue per quarter. Your guest redeems it in Google Play on an Android phone; it covers one month of Premium.</li>
   </ol>
-  <p>There is no payment and nothing to sign. The card stays free either way.</p>
-  <p>No card on your table yet? <a href="for-hosts.html">Print a free guest card</a> with your city, your place's name and a QR code that opens the app.</p>
-  <h2>Request a code</h2>
+  <p data-pt="Sem pagamento e sem nada para assinar. O cartão continua grátis de qualquer forma." data-es="Sin pagos y sin nada que firmar. La tarjeta sigue siendo gratis en cualquier caso.">There is no payment and nothing to sign. The card stays free either way.</p>
+  <p><span data-pt="Ainda não tem o cartão na mesa?" data-es="¿Aún no tienes la tarjeta en la mesa?">No card on your table yet?</span> <a href="for-hosts.html" data-pt="Imprima um cartão grátis (página em inglês)" data-es="Imprime una tarjeta gratis (página en inglés)">Print a free guest card</a> <span data-pt="com sua cidade, o nome do seu lugar e um código QR que abre o app." data-es="con tu ciudad, el nombre de tu local y un código QR que abre la app.">with your city, your place's name and a QR code that opens the app.</span></p>
+  <h2 data-pt="Peça um código" data-es="Pide un código">Request a code</h2>
   <form class="cc-form" name="venue-codes" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks-venue-codes.html">
     <input type="hidden" name="form-name" value="venue-codes">
     <input type="hidden" name="src" value="venue-codes">
+    <input type="hidden" name="locale" value="">
     <p hidden><label>Do not fill this out <input name="bot-field"></label></p>
-    <label>Venue name<input name="venue_name" required autocomplete="organization"></label>
-    <label>City<input name="city" required autocomplete="address-level2"></label>
-    <label>Venue type<select name="venue_type" required>
-      <option value="" selected disabled>Choose one</option>
-      <option value="cafe">Cafe or restaurant</option>
-      <option value="hostel">Hostel or guesthouse</option>
-      <option value="coworking">Coworking or coliving</option>
-      <option value="other">Other</option>
+    <label><span data-pt="Nome do estabelecimento" data-es="Nombre del local">Venue name</span><input name="venue_name" required autocomplete="organization"></label>
+    <label><span data-pt="Cidade" data-es="Ciudad">City</span><input name="city" required autocomplete="address-level2"></label>
+    <label><span data-pt="Tipo de estabelecimento" data-es="Tipo de local">Venue type</span><select name="venue_type" required>
+      <option value="" selected disabled data-pt="Escolha uma opção" data-es="Elige una opción">Choose one</option>
+      <option value="cafe" data-pt="Café ou restaurante" data-es="Café o restaurante">Cafe or restaurant</option>
+      <option value="hostel" data-pt="Hostel ou pousada" data-es="Hostel o casa de huéspedes">Hostel or guesthouse</option>
+      <option value="coworking" data-pt="Coworking ou coliving" data-es="Coworking o coliving">Coworking or coliving</option>
+      <option value="other" data-pt="Outro" data-es="Otro">Other</option>
     </select></label>
-    <label>Is the NomadSwipe card on a table?<select name="card_on_table" required>
-      <option value="" selected disabled>Choose one</option>
-      <option value="yes">Yes</option>
-      <option value="not-yet">Not yet</option>
+    <label><span data-pt="O cartão do NomadSwipe está em uma mesa?" data-es="¿La tarjeta de NomadSwipe está en una mesa?">Is the NomadSwipe card on a table?</span><select name="card_on_table" required>
+      <option value="" selected disabled data-pt="Escolha uma opção" data-es="Elige una opción">Choose one</option>
+      <option value="yes" data-pt="Sim" data-es="Sí">Yes</option>
+      <option value="not-yet" data-pt="Ainda não" data-es="Todavía no">Not yet</option>
     </select></label>
-    <label>Email for the reply<input type="email" name="email" required autocomplete="email"></label>
-    <button type="submit">Send request</button>
+    <label><span data-pt="E-mail para a resposta" data-es="Correo para la respuesta">Email for the reply</span><input type="email" name="email" required autocomplete="email"></label>
+    <button type="submit" data-pt="Enviar pedido" data-es="Enviar solicitud">Send request</button>
   </form>
+<script>/* B37ac96: ?lang=pt|es shows this page in the venue's language, ?src= says which page sent it */(function(){var q=new URLSearchParams(location.search),l=q.get("lang"),s=q.get("src"),f=document.querySelector('form[name="venue-codes"]');if(/^[a-z0-9-]{1,40}$/.test(s||""))f.elements.src.value=s;if(l!=="pt"&&l!=="es")return;document.documentElement.lang=l==="pt"?"pt-BR":"es-419";document.querySelectorAll("[data-"+l+"]").forEach(function(e){e.textContent=e.getAttribute("data-"+l)});f.elements.locale.value=document.documentElement.lang;f.setAttribute("action","/thanks-venue-codes.html?lang="+l)})()</script>
   <p>We use your details only to answer this request. See the <a href="/privacypolicy.html">Privacy Policy</a>. Questions: <a href="mailto:support@nomadswipe.com">support@nomadswipe.com</a>.</p>
 </main>
 

@@ -15,8 +15,11 @@
 <!-- ns-cta:end -->
 </head>
 <body style="font-family:Inter,system-ui,sans-serif;max-width:560px;margin:48px auto;padding:0 16px">
-  <h1>Thanks, request received</h1>
-  <p>We read each request by hand and will reply to the email you gave. The promo code is not sent automatically.</p>
+<style>.ns-note{display:none}.ns-note:target{display:block}#not-saved:target~*{display:none}</style>
+  <p id="not-saved" class="ns-note"><strong><span data-pt="Não conseguimos salvar seu pedido. Volte e envie de novo, ou escreva para" data-es="No pudimos guardar tu solicitud. Vuelve atrás y envíala otra vez, o escribe a">We could not save your request. Please go back and send it again, or write to</span> <a href="mailto:support@nomadswipe.com">support@nomadswipe.com</a>.</strong></p>
+  <h1 data-pt="Obrigado, pedido recebido" data-es="Gracias, solicitud recibida">Thanks, request received</h1>
+  <p data-pt="Lemos cada pedido e vamos responder no e-mail que você informou. O código não é enviado automaticamente." data-es="Leemos cada solicitud y responderemos al correo que nos diste. El código no se envía automáticamente.">We read each request by hand and will reply to the email you gave. The promo code is not sent automatically.</p>
+  <script>(function(){var l=new URLSearchParams(location.search).get("lang");if(l!=="pt"&&l!=="es")return;document.documentElement.lang=l==="pt"?"pt-BR":"es-419";document.querySelectorAll("[data-"+l+"]").forEach(function(e){e.textContent=e.getAttribute("data-"+l)})})()</script>
 <!-- ns-cta:start -->
 <aside class="ns-ask" data-ask="early" aria-label="Try NomadSwipe">
     <div class="ns-demo" data-ns-demo>

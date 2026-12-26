@@ -30,6 +30,7 @@
   </form>
 <script>/* B04139e: a photo needs the permission tick; Netlify refuses a request over 8 MB */(function(f){var p=f.elements.photo,ok=f.elements.photo_ok;p.addEventListener("change",function(){ok.required=p.files.length>0;p.setCustomValidity(p.files[0]&&p.files[0].size>7340032?p.dataset.big:"")})})(document.querySelector('form[name="add-place-photo"]'))</script>
 <script>/* Bf635d3: the thank-you page links the finished guest card */document.querySelector('form[name="add-place-photo"]').addEventListener("submit",function(){try{sessionStorage.setItem("ns-venue",JSON.stringify({city:this.elements.city.value,name:this.elements.place_name.value}))}catch(e){}});</script>
+  <p>Já tem o cartão do NomadSwipe em uma mesa? <a href="/venue-codes.html?lang=pt&amp;src=pt-venue">Peça um mês grátis do Premium para dar a um cliente</a>.</p>
   <details>
     <summary><strong>Reivindicar este lugar</strong> &mdash; já está no NomadSwipe e é seu?</summary>
     <p>Grátis, sem cartão. Diga qual lugar é seu e para onde o cartão dele deve apontar. Vamos confirmar por e-mail antes de mudar qualquer coisa.</p>

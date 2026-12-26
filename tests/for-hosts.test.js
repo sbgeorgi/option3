@@ -136,3 +136,13 @@ test("the guest message carries the card's exact link; a refused clipboard shows
   await new Promise(setImmediate);
   assert.ok(!els["hc-msg"].hidden && els["hc-msg"].selected);
 });
+
+test("guidebook text: an optional tip in the card's language, counted apart from the QR card", () => {
+  const { guidebookText, cardText } = require("../for-hosts.js");
+  for (const [lang, tip] of [["en", "Optional tip: swipe"], ["es", "Un consejo opcional: desliza"], ["pt", "Uma dica opcional: deslize"]]) {
+    const s = guidebookText(cardText(lang, "Lisbon", "Casa Azul", "x"), hostLink("Lisbon", "Casa Azul"));
+    assert.ok(s.includes(tip), s);
+    assert.ok(s.endsWith("https://nomadswipe.com/go/app/guidebook/lisbon-casa-azul?d=lisbon"), s);
+    assert.doesNotMatch(s, /undefined|\{|check.?in/i);
+  }
+});
