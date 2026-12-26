@@ -285,6 +285,8 @@ html[data-state] .e,html[data-state] #globe{animation:none}
 .card.end .keep p+p{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
 .card.end .keep span{flex-basis:100%;font-weight:600}
 .card.end .keep a{display:inline-flex;align-items:center;width:auto;min-height:36px;padding:0 11px;border:1px solid currentColor;border-radius:999px;color:inherit;font-weight:600;text-decoration:none}
+.card.end{container-type:size}
+@container (max-height:225px){.card.end.has-keep>p{font-size:16px;white-space:nowrap}.card.end .keep{width:112%}.card.end .keep .names{-webkit-line-clamp:1}.card.end .keep p+p{gap:4px;margin-top:4px}.card.end .keep a{padding:0 8px;font-size:12px}.card.end.has-keep>a{width:104px}} /* small cards (phone sideways, tablets): one line of names, both buttons in one row */
 .rb:disabled{opacity:.35;cursor:default}
 .card{--star:#B19166} /* app brass #9A7139 lifted 25% toward canvas #F5F3EF, for the dark scrim */
 .cat{position:absolute;left:4.6cqw;top:4.6cqw;max-width:calc(100% - 9.2cqw - 54px);display:flex;align-items:center;gap:7px;min-height:30px;padding:0 12px 0 10px;border-radius:999px;background:rgba(24,20,16,.64);border:1px solid rgba(154,113,57,.7);color:#fff;font:700 clamp(10.5px,3.7cqw,12.5px)/1 var(--sans);text-transform:uppercase;letter-spacing:.07em}
@@ -740,7 +742,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     names.textContent = own.map(function (p) { return p.title; }).join(", ");
     row.appendChild(document.createElement("span")).textContent = "Send to my phone";
     [["WhatsApp", "https://wa.me/?text=" + encodeURIComponent(body), "keep-whatsapp"], ["Email", "mailto:?subject=My%20saved%20places&body=" + encodeURIComponent(body), "keep-email"]].forEach(function (l) {
-      var a = document.createElement("a"); a.textContent = l[0]; a.href = l[1]; a.target = "_blank"; a.rel = "noopener";
+      var a = document.createElement("a"); a.textContent = l[0]; a.href = l[1]; if (l[0] === "WhatsApp") { a.target = "_blank"; a.rel = "noopener"; }
       a.addEventListener("click", function () { try { gtag("event", "handoff_click", { transport_type: "beacon", page_slug: "home", method: l[2] }); } catch (e) {} });
       row.appendChild(a);
     });
