@@ -111,7 +111,7 @@ def table_html(rows):
 
 
 # Public Datawrapper charts drawn from this CSV: redraw and republish both when the rows change, then raise the version in the links.
-CHARTS = ('<p class="chart-embeds">Charts of nine of these countries, CC BY 4.0, source <a href="https://doi.org/10.5281/zenodo.25656811">DOI 10.5281/zenodo.25656811</a>: '
+CHARTS = ('<p class="chart-embeds">Two charts from this data, eight and nine countries, CC BY 4.0, source <a href="https://doi.org/10.5281/zenodo.25656811">DOI 10.5281/zenodo.25656811</a>: '
           '<a href="https://datawrapper.dwcdn.net/HdopC/3/" rel="noopener">Embed this chart: 2027 PTO ranking, days off per leave day</a>'
           ' · <a href="https://datawrapper.dwcdn.net/jziHW/3/" rel="noopener">Embed this chart: long weekends and bridge days by country</a></p>')
 
@@ -287,6 +287,7 @@ def page(section, skin, cta_style, today, n, ncountries):
   <p>Free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: credit "NomadSwipe" with a link to this page. Underlying holiday data: Nager.Date. Datasets on one page: <a href="/data/">NomadSwipe data</a>.</p>
   <h2>Corrections</h2>
   <p>Spotted a wrong date? Email <a href="mailto:support@nomadswipe.com?subject=Long%20weekends%202027">support@nomadswipe.com</a> with the official source. We fix confirmed errors and update the date at the top of the page. Last built {today}.</p>
+  <p>Writing about this? Images, figures and the press kit are on the <a href="/press.html">press page</a>.</p>
   <p>26 December 2026: added New Year's Day, Easter Monday and the summer bank holiday for England and Wales; removed bank-only days in Belgium and Mexico, and a Friday 30 April in Mexico that is not a holiday. Files downloaded before that date hold the old rows.</p>
 </main>
 

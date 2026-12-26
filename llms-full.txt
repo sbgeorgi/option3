@@ -12106,7 +12106,7 @@ Press
 
 ### Story ideas for 2027
 
-Nine dated 2027 hooks for travel and nomad reporters. Each has one figure, the primary page for the date and the NomadSwipe page or chart behind our number. City figures come from the published city places dataset (app data as of 7 December 2026, [places per city](https://nomadswipe.com/data/city-places.html)). Dates were read on the primary pages on 12 December 2026 (National Plan for Vacation Day: 22 December 2026; Amsterdam and Portugal: 26 December 2026). [Back to the press page](https://nomadswipe.com/press.html).
+Ten dated 2027 hooks for travel and nomad reporters. Each has one figure, the primary page for the date and the NomadSwipe page or chart behind our number. City figures come from the published city places dataset (app data as of 7 December 2026, [places per city](https://nomadswipe.com/data/city-places.html)). Dates were read on the primary pages on 12 December 2026 (National Plan for Vacation Day: 22 December 2026; Amsterdam, Portugal and the EU cabin bag rule: 26 December 2026). [Back to the press page](https://nomadswipe.com/press.html).
 
 - 1 January 2027: Spain's 2027 minimum wage takes effect. 1,286 euros a month. The nomad visa income floor is tied to the minimum wage, so it is expected to rise; no official figure for the new threshold was found. Primary source: [BOE, Real Decreto 1013/2026](https://www.boe.es/buscar/act.php?id=BOE-A-2026-24189). Our page: [places per city, including Barcelona (127 places)](https://nomadswipe.com/data/city-places.html).
 
@@ -12125,6 +12125,8 @@ Nine dated 2027 hooks for travel and nomad reporters. Each has one figure, the p
 - 12 and 13 June 2027: St Anthony's Night, Lisbon. Lisbon: 290 places, 71.4% with opening hours. Primary source: [Visit Lisboa](https://www.visitlisboa.com/en/events/st-anthonys-night-12-13th-june). Our page: [places per city](https://nomadswipe.com/data/city-places.html).
 
 - 10 October 2027: Chicago Marathon. Chicago: 313 places, 72.2% with opening hours. Primary source: [Chicago Marathon](https://www.chicagomarathon.com/). Our page: [opening-hours coverage chart (PNG)](https://nomadswipe.com/data/charts/opening-hours-coverage.png).
+
+- 23 October 2027: a small cabin bag becomes free on EU flights by law. Of the 21 airlines we track, 18 publish a personal item size, and for 16 of them it is already 40 x 30 x 15 cm or larger, the size in the law. Primary source: [Regulation (EU) 2026/2202, Article 11a](https://eur-lex.europa.eu/eli/reg/2026/2202/oj). Our page: [carry-on size limits for 21 airlines](https://nomadswipe.com/carry-on-size.html), with a [CSV](https://nomadswipe.com/data/carry-on-limits.csv).
 
 Want a city deck for one of these? Use the request form on the [press page](https://nomadswipe.com/press.html#deck).
 
