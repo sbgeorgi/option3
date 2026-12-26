@@ -110,6 +110,12 @@ def table_html(rows):
     return "\n".join(h)
 
 
+# Public Datawrapper charts drawn from this CSV: redraw and republish both when the rows change, then raise the version in the links.
+CHARTS = ('<p class="chart-embeds">Charts of nine of these countries, CC BY 4.0, source <a href="https://doi.org/10.5281/zenodo.25656811">DOI 10.5281/zenodo.25656811</a>: '
+          '<a href="https://datawrapper.dwcdn.net/HdopC/3/" rel="noopener">Embed this chart: 2027 PTO ranking, days off per leave day</a>'
+          ' · <a href="https://datawrapper.dwcdn.net/jziHW/3/" rel="noopener">Embed this chart: long weekends and bridge days by country</a></p>')
+
+
 def build_section(results, retrieved):
     parts, glance = [], []
     for code, name in COUNTRIES:
@@ -121,7 +127,7 @@ def build_section(results, retrieved):
     n = sum(len(v[0]) for v in results.values())
     return n, "\n".join([
         f'<p>Dated {retrieved}. {n} long weekends and bridge days across {len(COUNTRIES)} countries.</p>',
-        '<h2>At a glance</h2>', '<ul>', *glance, '</ul>', *parts])
+        '<h2>At a glance</h2>', '<ul>', *glance, '</ul>', CHARTS, *parts])
 
 
 def csv_text(results):

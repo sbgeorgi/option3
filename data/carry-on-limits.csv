@@ -1,0 +1,22 @@
+﻿airline,cabin_side_1,cabin_side_2,cabin_side_3,cabin_sum_of_sides,cabin_unit,cabin_weight,cabin_weight_unit,cabin_note,personal_side_1,personal_side_2,personal_side_3,personal_sum_of_sides,personal_unit,personal_weight,personal_weight_unit,personal_note,personal_at_least_40x30x15_cm,source_url,read_on
+Air Canada,55,40,23,,cm,,,No weight limit; you must lift it into the bin yourself,43,33,16,,cm,,,,yes,https://www.aircanada.com/ca/en/aco/home/plan/baggage/carry-on.html,2026-12-14
+Air New Zealand,55,40,23,,cm,7,kg,Economy; Premium Economy and Business may carry 2 bags,35,30,15,,cm,,,,no,https://www.airnewzealand.co.nz/carry-on-baggage,2026-12-14
+airBaltic,55,40,23,,cm,8,kg,8 kg is the total with the personal item (Economy Basic); extra weight is a paid upgrade,40,30,15,,cm,,,,yes,https://www.airbaltic.com/en/hand-baggage,2026-12-14
+American Airlines,22,14,9,,in,,,No weight limit stated,18,14,8,,in,,,,yes,https://www.aa.com/i18n/travel-info/baggage/carry-on-baggage.jsp,2026-12-14
+British Airways,56,45,25,,cm,,,No cabin weight limit stated; you must lift it into the bin unaided,40,30,15,,cm,,,Some fares list 45 x 36 x 20 cm,yes,https://www.britishairways.com/content/information/baggage-essentials,2026-12-14
+Delta Air Lines,22,14,9,,in,,,No weight limit stated; Delta Connection flights may allow a personal item only,,,,,,,,,,https://www.delta.com/us/en/baggage/carry-on-baggage,2026-12-14
+easyJet,56,45,25,,cm,15,kg,"Large cabin bag, paid add-on",45,36,20,,cm,15,kg,"Included, goes under the seat",yes,https://www.easyjet.com/en/help/baggage/cabin-bags,2026-12-14
+Emirates,55,38,22,,cm,7,kg,Economy; Premium Economy 10 kg,,,,,,,,,,https://www.emirates.com/english/before-you-fly/baggage/cabin-baggage-rules/,2026-12-14
+Eurowings,55,40,23,,cm,8,kg,"Large hand luggage, not in every fare",40,30,25,,cm,,,Small underseat bag,yes,https://www.eurowings.com/en/information/baggage/hand-baggage.html,2026-12-14
+Finnair,55,40,23,,cm,8,kg,8 kg is the total with the small bag (Economy); Superlight has a small bag only,40,30,15,,cm,,,,yes,https://www.finnair.com/us-en/baggage-on-finnair-flights/carry-on-baggage,2026-12-14
+Frontier Airlines,24,16,10,,in,35,lb,"Carry-on bag, paid",18,14,8,,in,35,lb,Included,yes,https://www.flyfrontier.com/travel/travel-info/bag-options/,2026-12-14
+JetBlue,22,14,9,,in,,,No weight limit stated,17,13,8,,in,,,,yes,https://www.jetblue.com/at-the-airport/baggage-information,2026-12-14
+Lufthansa,55,40,23,,cm,8,kg,Not included in Economy Basic on short and medium-haul,40,30,15,,cm,,,,yes,https://www.lufthansa.com/us/en/carry-on-baggage.html,2026-12-14
+Qatar Airways,50,37,25,,cm,7,kg,Economy,,,,,,,,,,https://www.qatarairways.com/en/baggage/allowance.html,2026-12-14
+Ryanair,55,40,20,,cm,10,kg,Paid: Priority & 2 Cabin Bags,40,30,20,,cm,,,"Included, goes under the seat",yes,https://help.ryanair.com/hc/en-us/articles/12888036565521-Ryanair-s-Bag-Policy,2026-12-14
+SAS,55,40,23,,cm,8,kg,Not included in Light fares within Europe,40,30,15,,cm,,,,yes,https://www.flysas.com/en/travel-info/baggage/carry-on,2026-12-14
+Singapore Airlines,,,,115,cm,7,kg,Economy; the three sides added together,40,30,10,,cm,,,"Handbag, laptop, camera or document bag",no,https://www.singaporeair.com/en_UK/us/travel-info/baggage/cabin-baggage/,2026-12-24
+SWISS,55,40,23,,cm,8,kg,Not included in Economy Basic on short and medium-haul,40,30,15,,cm,,,,yes,https://www.swiss.com/us/en/prepare/baggage/hand-baggage,2026-12-14
+TAP Air Portugal,55,40,25,,cm,10,kg,,40,30,15,,cm,2,kg,,yes,https://www.flytap.com/en-gb/baggage/hand-baggage,2026-12-14
+WestJet,56,36,23,,cm,,,No weight limit stated,41,33,15,,cm,,,,yes,https://www.westjet.com/en-ca/baggage/carry-on,2026-12-14
+Wizz Air,55,40,23,,cm,10,kg,"Trolley bag, only with WIZZ Priority",40,30,20,,cm,10,kg,"Included, goes under the seat",yes,https://www.wizzair.com/en-gb/help-centre/booking-information-and-services/baggage/baggage-allowance/cabin-baggage,2026-12-14
