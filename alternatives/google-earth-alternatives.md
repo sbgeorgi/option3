@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/google-earth-alternatives.html
 
 ### Google Earth Replacement: 7 Options Read on 6 December 2026
 
-Updated 6 December 2026 (facts checked on 2026-12-06). Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other products come from their own public pages and store listings, read that day and listed under Sources.
+Updated 26 December 2026 (facts checked on 2026-12-06). Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other products come from their own public pages and store listings, read that day and listed under Sources.
 
 Google Earth replacement: on 6 December 2026 the closest ready-made satellite view is Google Maps, NASA Worldview gives daily satellite imagery, and Cesium or Mapbox are for building your own 3D globe. Google Earth itself is still live; only the Pro desktop download ends on 25 June 2027. NomadSwipe, an Android and iPhone app, is a different need: swiping real places into a trip map.
 
@@ -18,7 +18,7 @@ Read on 6 December 2026 from each product's own pages. Access and limits change,
 
 | [Google Earth](https://nomadswipe.com/alternatives/google-earth-alternatives.html#google-earth) (the baseline) | Satellite imagery since 1984, photorealistic 3D in 2,500 cities and 49 countries, Street View | Web, mobile and Pro desktop | Pro desktop download ends 25 June 2027 |
 
-| [NomadSwipe](https://nomadswipe.com/alternatives/google-earth-alternatives.html#nomadswipe) (different need) | Nothing on the globe side: you swipe real places in a city, save them and see them on a map | Android and iPhone | No satellite imagery, no 3D globe |
+| [NomadSwipe](https://nomadswipe.com/alternatives/google-earth-alternatives.html#nomadswipe) (different need) | No Earth-style viewing: you swipe real places in a city, save them and see them on a map | Android and iPhone | No satellite imagery; its 3D globe only shows your trips |
 
 | [Google Maps](https://nomadswipe.com/alternatives/google-earth-alternatives.html#google-maps) | Satellite layer of aerial pictures, plus a Terrain layer | Computer, Android and iPhone or iPad | Layers on a map, not a separate globe app |
 
@@ -56,7 +56,7 @@ A place card with Skip and Save.
 
 - Strength: it turns a destination into a short list of real places on one map.
 
-- Limit: it has no satellite imagery, no 3D globe and no Street View, so it does not replace Google Earth for looking at the planet.
+- Limit: it has no satellite imagery and no Street View, and its 3D globe only shows your trips, so it does not replace Google Earth for looking at the planet.
 
 - Limit: Without Premium the plan holds 3 trips, with 2 destination searches a month and a daily limit on saves.
 
@@ -64,7 +64,7 @@ A place card with Skip and Save.
 
 ##### Google Maps
 
-Google Maps' help page on layers (https://support.google.com/maps/answer/3092439) lists a Satellite layer of aerial pictures and a Terrain layer for the landscape, with separate instructions for a computer, an Android phone or tablet, and an iPhone or iPad. It is the quickest swap if what you want from Earth is a satellite view of an address. Its About page (https://www.google.com/maps/about/) adds Lists, where you organise go-to locations with emojis and notes. If those lists are what you are after, compare each [app for saving places you want to visit](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html) before you pick one. The layers page does not describe a flyable 3D globe.
+Google Maps' help page on layers (https://support.google.com/maps/answer/3092439) lists a Satellite layer of aerial pictures and a Terrain layer for the landscape, with separate instructions for a computer, an Android phone or tablet, and an iPhone or iPad. It is the quickest swap if what you want from Earth is a satellite view of an address. Its About page (https://www.google.com/maps/about/) adds Lists, where you organise go-to locations with emojis and notes. If those lists are what you are after, compare each [app for saving places you want to visit](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html) before you pick one. For computers, the layers page also lists a Globe view that shows the world in 3D when you zoom out.
 
 ##### NASA Worldview
 
@@ -130,7 +130,7 @@ Google's page said on 6 December 2026 that Earth Pro will no longer be available
 
 What about a Google Maps or Google Trips replacement for planning a trip?
 
-NomadSwipe is the planning-side option here: swipe real places in a city, save them and see them on a map for the trip. It has no satellite or 3D view. Our [Google Trips](https://nomadswipe.com/alternatives/how-does-google-trips-work.html) and Google My Maps pages cover that need in more depth.
+NomadSwipe is the planning-side option here: swipe real places in a city, save them and see them on a map for the trip. It has no satellite imagery, and its 3D globe only shows your trips. Our [Google Trips](https://nomadswipe.com/alternatives/how-does-google-trips-work.html) and Google My Maps pages cover that need in more depth.
 
 #### The short answer, as of 6 December 2026
 

@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/tripit-alternatives.html
 
 ### 6 Best Alternatives to TripIt in 2026
 
-NomadSwipe wrote this page and is one of the apps compared. Updated 25 December 2026.
+NomadSwipe wrote this page and is one of the apps compared. Updated 26 December 2026.
 
 People look for alternatives to TripIt when its one itinerary per trip, built from forwarded confirmation emails, is not enough: they want free instead of Pro at $49 a year, help deciding what to do on arrival, or a tool for one kind of trip. Six are compared below; [free planners](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html) lists free tiers. Lambus users can see Lambus app alternatives.
 
@@ -14,7 +14,7 @@ Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other ap
 
 The closest TripIt alternatives also turn forwarded confirmation emails into an itinerary: Tineo and Wanderlog. For delay and gate-change updates at no charge, check KAYAK Trips. TripIt Pro, with real-time flight alerts, costs $49 a year after a 30-day trial. If privacy decides it, start with [what TripIt says about its security](https://nomadswipe.com/alternatives/is-tripit-secure.html).
 
-- Tineo: email import at a lower paid price: its pricing page lists import in the Free plan and Ultra at $4.99 a month or $39.99 a year, as of October 2026.
+- Tineo: email import at a lower paid price: its pricing page lists import in the Free plan and Ultra at $4.99 a month or $39.99 a year, as of November 2026.
 
 - NomadSwipe, Different need: deciding what to do, not tracking bookings. Android and iPhone app: swipe real places, save them, see them on a map, build a trip. It reads no email and sends no flight alerts, so use it next to TripIt.
 
@@ -62,7 +62,7 @@ A sample Lisbon trip: 16 saved places on the map.
 
 ##### Where it does not
 
-- It does not read confirmation emails or build an itinerary from your bookings, and it sends no flight alerts.
+- It does not read confirmation emails; on Android you add flights, trains, stays and tours yourself, and it sends no flight alerts.
 
 - It is an Android and iPhone app, and its Google Play listing shows no trip import from other apps.
 
@@ -82,7 +82,7 @@ Free to download. Premium is optional, comes as Monthly or Lifetime, and removes
 
 | Finding places to visit | The main feature | Not the focus; it offers help finding food near the airport or hotel |
 
-| Bookings and flight alerts | Not listed | Email import; Pro adds flight alerts, Seat Tracker and Fare Tracker |
+| Bookings and flight alerts | On Android, add flights, trains, stays and tours yourself; no flight alerts | Email import; Pro adds flight alerts, Seat Tracker and Fare Tracker |
 
 | Offline | Up to 20 already opened trips, for up to 30 days | Itinerary available offline |
 
@@ -102,7 +102,7 @@ Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about TripIt come 
 
 - Its free plan covers the basics. The pricing page lists a comprehensive itinerary, access across devices, syncing plans with your calendar, sharing plans with others and 3 documents per trip (Pro: 25). TripIt also says you can open your itinerary offline. If you later want trips out of TripIt, see [exporting your TripIt data](https://nomadswipe.com/alternatives/how-to-export-tripit-data.html).
 
-- Airport help. Pro lists searchable airport maps, directions to your connecting gate and security wait times. NomadSwipe is about the city you land in, not the airport.
+- Airport help. Pro lists searchable airport maps and directions to your connecting gate. NomadSwipe is about the city you land in, not the airport.
 
 - An employer perk. The Play listing says SAP Concur users may get [TripIt Pro](https://nomadswipe.com/alternatives/tripit-pro-pricing-2026.html) at no charge if they are eligible, so a work traveller may not pay the $49 at all.
 
@@ -210,7 +210,7 @@ Tineo and TripIt do the same core job: you forward booking confirmation emails a
 
 | | Tineo | NomadSwipe | TripIt |
 
-| Paid plan | Ultra: $4.99 a month or $39.99 a year (as of October 2026) | Premium is optional, Monthly or Lifetime | Pro: $49 a year after a 30-day trial ($48.99 on Google Play) |
+| Paid plan | Ultra: $4.99 a month or $39.99 a year (as of November 2026) | Premium is optional, Monthly or Lifetime | Pro: $49 a year after a 30-day trial ($48.99 on Google Play) |
 
 | Email import | In the Free plan, by forwarding or pasting emails | No | Forward emails to plans@tripit.com |
 
@@ -218,9 +218,9 @@ Tineo and TripIt do the same core job: you forward booking confirmation emails a
 
 | Airport maps | Interactive airport maps in Ultra | No; it maps the places you save | Interactive Maps in Pro |
 
-| Platforms | Web, iOS and Android, per Tineo | Android and iPhone | Android app on Google Play, updated 15 October 2026 |
+| Platforms | Web, iOS and Android, per Tineo | Android and iPhone | Android app on Google Play, updated 16 December 2026 (checked 26 December 2026) |
 
-Tineo's figures are the company's own and are dated October 2026 on its pages, so confirm the price at checkout. Neither source tells you how the two apps compare in use. NomadSwipe is in the middle column because it solves a different problem: it picks places and does not read email, so it sits next to either one rather than replacing it.
+Tineo's figures are the company's own and are dated November 2026 on its pricing page, so confirm the price at checkout. Neither source tells you how the two apps compare in use. NomadSwipe is in the middle column because it solves a different problem: it picks places and does not read email, so it sits next to either one rather than replacing it.
 
 #### Triips alternative
 
@@ -236,7 +236,7 @@ Signing up for TripIt is free. TripIt Pro is the paid tier: its official page of
 
 Is TripIt Pro worth $49 a year?
 
-It depends on how often you fly. Pro adds real-time flight alerts, Seat Tracker, Fare Tracker, check-in reminders and airport maps. If you rarely fly, the free plan or a free alternative may be enough.
+It depends on how often you fly. Pro adds real-time flight alerts, Seat Tracker, Fare Tracker, check-in reminders and interactive airport maps. If you rarely fly, the free plan or a free alternative may be enough.
 
 What are Triply and TripExpert?
 
@@ -266,7 +266,7 @@ Yes. NomadSwipe is free to download on Google Play for Android phones and on the
 
 Read on 10 November 2026: [TripIt Pro](https://www.tripit.com/web/pro), [TripIt pricing](https://www.tripit.com/web/pro/pricing), TripIt on Google Play, [KAYAK Trips](https://www.kayak.com/trips), [Wanderlog](https://wanderlog.com/), Tripomatic on Google Play, [Polarsteps Plus](https://www.polarsteps.com/plus) and [Roadtrippers Plus](https://roadtrippers.com/plus). Prices are the ones shown on those pages that day and change often.
 
-Read on 8 December 2026: [TripIt Pro](https://www.tripit.com/web/pro), [TripIt](https://www.tripit.com/web), TripIt: Travel Planner on Google Play, [Tineo](https://tineo.ai/), [Tineo Pricing](https://tineo.ai/pricing/), [Wanderlog](https://wanderlog.com/), Wanderlog on Google Play, [KAYAK Trips](https://www.kayak.com/trips) and [Triips](https://triips.com/). Tineo's prices are its own, dated October 2026 on its pages.
+Read on 8 December 2026: [TripIt Pro](https://www.tripit.com/web/pro), [TripIt](https://www.tripit.com/web), TripIt: Travel Planner on Google Play, [Tineo](https://tineo.ai/), [Tineo Pricing](https://tineo.ai/pricing/), [Wanderlog](https://wanderlog.com/), Wanderlog on Google Play, [KAYAK Trips](https://www.kayak.com/trips) and [Triips](https://triips.com/). Tineo's prices are its own, dated November 2026 on its pricing page.
 
 Booked the trip? Decide what to do next. Free to download on Android.
 

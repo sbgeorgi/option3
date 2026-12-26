@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/apps-like-foursquare.html
 
 ### Foursquare Alternatives: 7 Options for Finding and Keeping Places, and Where NomadSwipe Fits
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Foursquare, Swarm and the other apps come from their public pages, listed under Sources. Updated 20 November 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Foursquare, Swarm and the other apps come from their public pages, listed under Sources. Updated 26 December 2026.
 
 The best apps like Foursquare are Swarm for check-ins, and NomadSwipe, Yelp, Tripadvisor and Mapstr for finding and saving places, because City Guide closed on 15 December 2024. NomadSwipe (Android and iPhone) is our app: it swipes real places to save and has no check-ins.
 
@@ -100,7 +100,7 @@ Apple's iPhone User Guide has two relevant pages. [Organize places with custom g
 
 ##### Tripadvisor: reviews and booking, with saves
 
-The Play listing for "Tripadvisor: Plan & Book Trips" says you can save favorite experiences, hotels and restaurants, get an itinerary planner with an AI trip builder based on your saves, book places to stay, and read traveler reviews. It shows "Contains ads", 4.5 from 1.47M reviews and 100M+ downloads. Its saves help page returned an error, so how saving works is taken from the listing alone. It is the nearest thing here to City Guide's tips and reviews, with booking added. See [Tripadvisor alternatives](https://nomadswipe.com/alternatives/tripadvisor-alternatives.html).
+The Play listing for "Tripadvisor: Plan & Book Trips" says you can save favorite experiences, hotels and restaurants, create an itinerary with recommendations from other travelers, book places to stay, and read traveler reviews. It shows "Contains ads", 4.5 from 1.47M reviews and 100M+ downloads. Its saves help page returned an error, so how saving works is taken from the listing alone. It is the nearest thing here to City Guide's tips and reviews, with booking added. See [Tripadvisor alternatives](https://nomadswipe.com/alternatives/tripadvisor-alternatives.html).
 
 #### Taking your Foursquare and Swarm places with you
 
