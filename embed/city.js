@@ -17,7 +17,7 @@
   function cleanSrc(src) { return /^[a-z0-9-]{1,24}$/.test(src || "") ? src : "embed"; }
   function playUrl(slug, src) {
     var utm = "utm_source=" + cleanSrc(src) + "&utm_medium=referral&utm_content=embed-" + slug;
-    return PLAY + "&" + utm + "&referrer=" + encodeURIComponent(utm + "&nsdest=" + slug); // nsdest: the app opens this city after install
+    return PLAY + "&" + utm + "&referrer=" + encodeURIComponent(utm + "&nsdest=" + (slug === "bali" ? "denpasar" : slug)); // nsdest: the app opens this city after install; its only "Bali" is in Cameroon (go.js APP_CITY)
   }
   // Pure: card HTML for one city. Unknown city (name == null) gets a plain pointer to the site.
   function cardHtml(slug, name, places, src) {

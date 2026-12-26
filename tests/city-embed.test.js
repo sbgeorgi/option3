@@ -13,7 +13,7 @@ test("Get the app carries the card's city in the Play referrer and keeps the tag
       const href = cardHtml(slug, name, cities[name], src).match(/class="get" href="([^"]+)"/)[1].replace(/&amp;/g, "&");
       assert.equal(href, playUrl(slug, src));
       const ref = new URL(href).searchParams.get("referrer");
-      assert.equal(ref, "utm_source=" + (src || "embed") + "&utm_medium=referral&utm_content=embed-" + slug + "&nsdest=" + slug);
+      assert.equal(ref, "utm_source=" + (src || "embed") + "&utm_medium=referral&utm_content=embed-" + slug + "&nsdest=" + (slug === "bali" ? "denpasar" : slug));
     }
   }
 });
