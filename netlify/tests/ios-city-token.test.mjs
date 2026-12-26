@@ -34,5 +34,7 @@ test("names the app resolves to another country are renamed or left out, as in g
   assert.equal(load("bali-7-day-itinerary").win.NS.cityToken(), "nomadswipe:city=denpasar");
   assert.equal(load("x", "valencia").win.NS.cityToken(), "");
   const map = (t) => /APP_CITY = (\{[^}]*\})/.exec(t)[1];
-  assert.equal(map(src), map(readFileSync(new URL("../edge-functions/go.js", import.meta.url), "utf8")));
+  const go = map(readFileSync(new URL("../edge-functions/go.js", import.meta.url), "utf8"));
+  assert.equal(map(src), go);
+  assert.equal(map(readFileSync(new URL("../../embed/trip-card/index.html", import.meta.url), "utf8")), go); // the WordPress card
 });

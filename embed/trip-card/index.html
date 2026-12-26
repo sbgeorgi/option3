@@ -24,7 +24,8 @@ a.b{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:10px;ba
 <script>
 (function(){
 var q=new URLSearchParams(location.search),slug=(q.get("city")||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-var u="utm_source=wp-plugin&utm_medium=referral&utm_content=city-"+(slug||"none");
+var APP_CITY = { nyc: "new-york-city", bali: "denpasar", "las-vegas": "", valencia: "" }; // the app opens another country for these: same list as netlify/edge-functions/go.js
+var u="utm_source=wp-plugin&utm_medium=referral&utm_content=city-"+((Object.prototype.hasOwnProperty.call(APP_CITY,slug)?APP_CITY[slug]:slug)||"none");
 document.getElementById("g").href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&"+u+"&referrer="+encodeURIComponent(u);
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)){var g=document.getElementById("g");g.href="https://apps.apple.com/app/id6825559595";g.textContent="Get NomadSwipe on the App Store"}
 if(!slug)return;
