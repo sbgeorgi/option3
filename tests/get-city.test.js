@@ -59,5 +59,6 @@ test('the browser diary link carries a known city and keeps its utm tags (B2c11a
     return a.href;
   };
   assert.equal(diary('rio-de-janeiro'), before.replace('?', '?city=rio-de-janeiro&'));
+  assert.equal(diary('bali'), before.replace('?', '?city=denpasar&'));
   for (const c of ['', 'atlantis']) assert.equal(diary(c), before, c);
 });
