@@ -52,11 +52,15 @@
     "https://doi.org/10.5281/zenodo.25029334",
     "https://www.kaggle.com/datasets/georgichertkov/nomadswipe-city-places-dataset-december-2026"
    ],
-   "distribution": {
+   "distribution": [{
     "@type": "DataDownload",
     "encodingFormat": "application/json",
     "contentUrl": "https://nomadswipe.com/data/city-places-2026-12.json"
-   }
+   }, {
+    "@type": "DataDownload",
+    "encodingFormat": "text/csv",
+    "contentUrl": "https://nomadswipe.com/data/city-places-2026-12.csv"
+   }]
   },
   {
    "@type": "BreadcrumbList",
@@ -162,7 +166,7 @@
 </aside>
 <!-- ns-cta:end -->
 <h2>Method</h2>
-  <p>Places are distinct Google place IDs in the NomadSwipe place database within 10 km of each city centre, counting a place once even if several trips hold it. A place has a photo if it has at least one image, and has opening hours if a weekly schedule is stored. Only aggregate counts are published: no user data, and any count under 5 is omitted, which is why cities with fewer than 5 places do not appear. Download the raw numbers as <a href="/data/city-places-2026-12.json">JSON</a>.</p>
+  <p>Places are distinct Google place IDs in the NomadSwipe place database within 10 km of each city centre, counting a place once even if several trips hold it. A place has a photo if it has at least one image, and has opening hours if a weekly schedule is stored. Only aggregate counts are published: no user data, and any count under 5 is omitted, which is why cities with fewer than 5 places do not appear. Download the raw numbers as <a href="/data/city-places-2026-12.csv">CSV</a> or <a href="/data/city-places-2026-12.json">JSON</a>.</p>
   <h2>Cite this</h2>
   <p>NomadSwipe, "Places per City: Photo and Opening-Hours Coverage", data as of 2026-12-07. https://nomadswipe.com/data/city-places.html</p>
   <p>Cite as: Chertkov, G. (2026). NomadSwipe city places dataset (December 2026). Zenodo. <a href="https://doi.org/10.5281/zenodo.25029334">https://doi.org/10.5281/zenodo.25029334</a>. Also on <a href="https://www.kaggle.com/datasets/georgichertkov/nomadswipe-city-places-dataset-december-2026">Kaggle</a>. License CC-BY-4.0.</p>

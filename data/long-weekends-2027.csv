@@ -1,4 +1,4 @@
-country_code,country,holiday_date,weekday,holiday_name,local_name,type,days_off,pto_days,time_off_start,time_off_end
+﻿country_code,country,holiday_date,weekday,holiday_name,local_name,type,days_off,pto_days,time_off_start,time_off_end
 PT,Portugal,2027-01-01,Friday,New Year's Day,Ano Novo,Long weekend (no PTO),3,0,2027-01-01,2027-01-03
 PT,Portugal,2027-02-09,Tuesday,Carnival (optional day off),Carnaval (optional day off),Bridge day (1 PTO day),4,1,2027-02-06,2027-02-09
 PT,Portugal,2027-03-26,Friday,Good Friday,Sexta-feira Santa,Long weekend (no PTO),3,0,2027-03-26,2027-03-28

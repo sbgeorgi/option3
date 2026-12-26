@@ -1212,7 +1212,7 @@ URL: https://nomadswipe.com/alternatives/mapstr-alternatives.html
 
 ### 3 Mapstr Alternatives Compared in 2026
 
-Updated 4 November 2026 (facts checked on 2026-11-04). Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Mapstr, Wanderlog and Google Maps come from their public pages, cited in each section.
+Updated 25 December 2026 (facts checked on 2026-11-04). Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Mapstr, Wanderlog and Google Maps come from their public pages, cited in each section.
 
 Mapstr saves places you already know onto one map, on Android, iPhone and the web, with 500K+ Google Play downloads. The alternatives here are NomadSwipe, Wanderlog and Google Maps. NomadSwipe is on Android and iPhone and suits you if you would rather choose places by swiping than save them by hand. For navigation apps that save locations, see [best GPS app to save locations](https://nomadswipe.com/alternatives/best-gps-app-to-save-locations.html).
 
@@ -1326,7 +1326,7 @@ URL: https://nomadswipe.com/alternatives/wanderlog-alternatives.html
 
 ### 5 Best Wanderlog Alternatives in 2026
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog and the other apps come from their public pages, listed under Sources, and were re-read on 20 November 2026. Updated 2 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog and the other apps come from their public pages, listed under Sources, and were re-read on 20 November 2026. Updated 25 December 2026.
 
 Five Wanderlog alternatives, with facts read on 20 November 2026: Tripomatic for day-by-day city itineraries, NomadSwipe (Different need: finding and mapping places fast, not full itineraries), TripIt for bookings, Roadtrippers for road trips and Polarsteps for tracking a trip. Wanderlog still wins on planning depth.
 
@@ -1600,7 +1600,7 @@ URL: https://nomadswipe.com/alternatives/sygic-travel-alternatives.html
 
 ### Sygic Travel Alternative for Offline Use on Android
 
-Updated 10 November 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from their public pages, listed under Sources.
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from their public pages, listed under Sources.
 
 [Sygic](https://nomadswipe.com/alternatives/tutorial-sygic-gps-navigation.html) Travel is now called Tripomatic, an itinerary planner whose Google Play listing says you need Premium to use it offline. NomadSwipe is an app for Android and iPhone for another job: swiping through real places in one city and saving them to a map. Up to 20 saved trips are available offline for up to 30 days after you open them online.
 
@@ -1658,7 +1658,7 @@ URL: https://nomadswipe.com/alternatives/roadtrippers-alternatives.html
 
 Roadtrippers' Free plan allows 1 saved trip and 3 stops, and its Basic plan costs $35.99 a year. Furkot suits longer multi-stop routes, Google Maps suits quick drives, and a swipe-based app suits a shortlist of real places.
 
-Revised 11 December 2026 (first published 26 October). Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Roadtrippers and the other apps come from their public pages, listed under Sources.
+Revised 25 December 2026 (first published 26 October). Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Roadtrippers and the other apps come from their public pages, listed under Sources.
 
 The best Roadtrippers alternative depends on what you hit: Furkot for a longer multi-stop car route, Google Maps for quick drives, NomadSwipe (not a route planner) for a shortlist of real places in a city. Roadtrippers' free plan is 1 saved trip and 3 stops; Basic is $35.99 a year (pricing page, December 2026). Checked 11 December 2026.
 
@@ -1838,7 +1838,7 @@ URL: https://nomadswipe.com/alternatives/gpsmycity-alternatives.html
 
 GPSmyCity alternatives differ by the job. Pick one for narrated audio, one for day-by-day itineraries with reservations, or one for choosing your own places by swiping. This page compares five apps by the job each one fits best.
 
-Updated 14 November 2026. Disclosure: NomadSwipe (Android and iPhone) is our app and one of the options compared here.
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app and one of the options compared here.
 
 GPSmyCity is built around self-guided walking tours with offline maps, and its Google Play listing cites 1,800+ cities. If you want narrated audio, a day-by-day itinerary with reservations, or a way to choose places yourself by swiping, this page compares five options and says where each one fits. For ticketed tours and day trips instead, see apps like GetYourGuide, or the [GetYourGuide alternatives](https://nomadswipe.com/alternatives/apps-like-viator.html) that sell tours and tickets.
 
@@ -1936,7 +1936,7 @@ URL: https://nomadswipe.com/alternatives/swipe-travel-apps.html
 
 ### Swipe travel apps for finding places to visit in a city, compared
 
-Updated 9 November 2026. Disclosure: NomadSwipe (Android and iPhone) is our app.
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app.
 
 Swipe travel apps show places one card at a time so you can save the ones you like. NomadSwipe swipes real places in one city on Android and iPhone and saves them to a trip map. The four other apps below are all listed as iPhone only. If you use Lambus, see Lambus app alternative.
 
@@ -3898,7 +3898,7 @@ URL: https://nomadswipe.com/alternatives/google-maps-lists-alternative.html
 
 ### Google Maps List Limit and Lists Alternatives: 5 Apps Compared (2026)
 
-Updated 10 November 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google Maps and the other apps come from their public pages, linked in the text and listed under How I checked.
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google Maps and the other apps come from their public pages, linked in the text and listed under How I checked.
 
 Google Maps lists keep a city's saved places in the app you already use, shareable by link. Google's Save favorite places page says lists are limited to 3,000 entries; the 500 a 2024 article reports is on no Google page I read. Versus NomadSwipe, Mapstr, Wanderlog and Stippl. Transit: [apps like Citymapper](https://nomadswipe.com/alternatives/citymapper-alternatives.html), [is Citymapper worth it](https://nomadswipe.com/alternatives/is-citymapper-worth-it.html), [Citymapper after the Via deal](https://nomadswipe.com/alternatives/what-happened-to-citymapper.html).
 
@@ -3958,7 +3958,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 Using Google Maps? The best way to remember places you want to visit in a city is one you can open on arrival. Tap the place's name or address, Save, then a list, ideally one per trip; it sits under the You tab on Android and iPhone. See how to use Funliday, [best GPS app to save locations](https://nomadswipe.com/alternatives/best-gps-app-to-save-locations.html).
 
-Updated 9 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google Maps and the other apps come from their public pages, listed under Sources.
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google Maps and the other apps come from their public pages, listed under Sources.
 
 #### How to save places on Google Maps?
 
@@ -3986,7 +3986,7 @@ URL: https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html
 
 Most free itinerary planner apps stay free only until a limit. Roadtrippers allows 1 saved trip and 3 stops free, Furkot asks $14 for a one-year Pass, and Wanderlog puts offline access under Pro.
 
-Disclosure: NomadSwipe (Android and iPhone) is our app, and it is one of the nine tools here. Updated 15 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app, and it is one of the nine tools here. Updated 25 December 2026.
 
 Most free itinerary planner apps are free until a specific limit: [Roadtrippers](https://roadtrippers.com/) allows 1 saved trip and 3 stops on its Free plan, [Furkot](https://help.furkot.com/getting-started/furkot-pass.html) asks $14 for a one-year Pass to keep editing trips, and [Wanderlog](https://wanderlog.com/) lists offline access under Pro. This page sorts nine tools by where the limit is and whether they run online or as an app.
 
@@ -4042,7 +4042,7 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Foffline-trip-planner-android)
 
-Updated 9 November 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google Maps and the other apps come from their public pages, listed under Sources.
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google Maps and the other apps come from their public pages, listed under Sources.
 
 #### What works offline on Android, tool by tool
 
@@ -4182,7 +4182,7 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fgoogle-maps-offline-trip-planner)
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google Maps come from Google's public Maps Help pages, listed under Sources. Updated 9 November 2026: the offline maps, create-a-list and Save favorite places pages were read again that day and the statements below still held.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google Maps come from Google's public Maps Help pages, listed under Sources. Updated 25 December 2026: the offline maps, create-a-list and Save favorite places pages were read again that day and the statements below still held.
 
 The map itself is a separate question. Downloaded maps expire, and Google Maps tries to refresh one that has 15 days or less left when your phone is on Wi-Fi, per the offline maps page.
 
@@ -4888,7 +4888,7 @@ URL: https://nomadswipe.com/alternatives/rome2rio-alternatives.html
 
 ### Apps Similar to Rome2Rio: 5 Alternatives in 2026
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about [Rome2Rio](https://nomadswipe.com/alternatives/what-happened-to-rome2rio.html) and the other apps come from their public pages, listed under Sources. Last updated 11 November 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about [Rome2Rio](https://nomadswipe.com/alternatives/what-happened-to-rome2rio.html) and the other apps come from their public pages, listed under Sources. Last updated 25 December 2026.
 
 Apps similar to Rome2Rio are Omio for booking the ticket in the app, NomadSwipe (Android and iPhone) for a different need, what to do once you arrive, then Trainline for train and bus tickets, Citymapper for live transit inside one city and Google Maps for directions and saved places. Rome2Rio answers “how do I get from A to B”. See also how to plan a trip on a map.
 
@@ -4946,7 +4946,7 @@ URL: https://nomadswipe.com/alternatives/trip-com-alternatives.html
 
 ### Trip.com Alternatives: 4 Trip Planners to Use Instead or Alongside
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Trip.com and the other apps come from their public pages, listed under Sources, and were checked on 11 November 2026. Last updated 7 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Trip.com and the other apps come from their public pages, listed under Sources, and were checked on 11 November 2026. Last updated 25 December 2026.
 
 Apps like Trip.com depend on which half you mean. For booking flights, hotels and trains, this page does not compare other sellers (for tours, see [apps like Viator](https://nomadswipe.com/alternatives/apps-like-viator.html)). For planning, Wanderlog does the full itinerary job, NomadSwipe is a narrower second option, and TripIt, Tripomatic and Polarsteps cover the rest.
 
@@ -4994,7 +4994,7 @@ URL: https://nomadswipe.com/alternatives/maps-me-alternatives.html
 
 ### Apps Like Maps.ME: 5 Offline Map Alternatives in 2026
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Maps.ME and the other apps come from their public pages, listed under Sources, and were checked on 11 November 2026. Last updated 11 November 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Maps.ME and the other apps come from their public pages, listed under Sources, and were checked on 11 November 2026. Last updated 25 December 2026.
 
 Apps like Maps.ME are Organic Maps, CoMaps, OsmAnd, HERE WeGo and Mapy.com, which all download maps for use without a signal. Organic Maps and CoMaps are the closest, both forks of the same code line, and both list no ads. NomadSwipe does not replace any of them: it helps you choose places for a trip, not navigate to them.
 
@@ -5100,7 +5100,7 @@ URL: https://nomadswipe.com/alternatives/citymapper-alternatives.html
 
 ### Apps Like Citymapper: 4 Alternatives in 2026
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Citymapper and the other apps come from their public pages, listed under Sources, and were checked on 12 November 2026. Updated 13 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Citymapper and the other apps come from their public pages, listed under Sources, and were checked on 12 November 2026. Updated 25 December 2026.
 
 Apps like Citymapper are Transit, Moovit and Google Maps for getting around a city by public transport, and [Rome2Rio](https://nomadswipe.com/alternatives/what-happened-to-rome2rio.html) for routes between cities. Transit's Google Play listing names 1,000+ cities and Moovit's more than 3,400. NomadSwipe is not a transit app: it helps you choose what to see. Before you commit to the app itself, read [is Citymapper worth it](https://nomadswipe.com/alternatives/is-citymapper-worth-it.html).
 
@@ -5312,7 +5312,7 @@ URL: https://nomadswipe.com/alternatives/organic-maps-alternatives.html
 
 ### Organic Maps Alternative Routes: What It Shows, and 3 Other Apps
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Organic Maps and the other apps come from their public pages, listed under Sources, and were checked on 13 November 2026. Updated 13 November 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Organic Maps and the other apps come from their public pages, listed under Sources, and were checked on 13 November 2026. Updated 25 December 2026.
 
 Organic Maps alternative routes exist: since its June 2026 update the app shows the shortest route beside the fastest, and the September update improved them. If you want another app for routing, CoMaps, OsmAnd and Google Maps offline are the three compared here. NomadSwipe (Android and iPhone) is not a navigation app. For how Organic Maps came out of Maps.me, see [what happened to Maps.me](https://nomadswipe.com/alternatives/what-happened-to-maps-me.html).
 
@@ -5564,7 +5564,7 @@ A different job from Layla, with no chat: swipe real places in a city and see yo
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Flayla-ai-not-working)
 
-Updated 14 November 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Layla come from its public pages, listed under Sources; for prices and a wider comparison, see [Layla alternatives](https://nomadswipe.com/alternatives/layla-alternatives.html).
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Layla come from its public pages, listed under Sources; for prices and a wider comparison, see [Layla alternatives](https://nomadswipe.com/alternatives/layla-alternatives.html).
 
 #### Key facts
 
@@ -5760,7 +5760,7 @@ URL: https://nomadswipe.com/alternatives/wikiloc-alternatives.html
 
 ### Apps like Wikiloc: 4 trail apps compared, and where NomadSwipe fits
 
-Updated 13 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from their public pages, listed under Sources.
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from their public pages, listed under Sources.
 
 The best apps like Wikiloc are AllTrails, Komoot, Outdooractive and OsmAnd: all four list GPS route recording or following and offline maps in some form. NomadSwipe (Android and iPhone) is not one of them: it helps you pick places to visit, and it does not record or navigate trails.
 
@@ -5944,7 +5944,7 @@ URL: https://nomadswipe.com/alternatives/best-travel-app-for-amsterdam.html
 
 ### Best Travel App for Amsterdam: Which App for Which Job
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from their public pages, listed under Sources. Published 15 November 2026; Updated 15 November 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from their public pages, listed under Sources. Published 15 November 2026; Updated 25 December 2026.
 
 The best travel app for Amsterdam depends on the job. For trams, metro, buses and ferries, GVB's own travel app. For museum entry, the I amsterdam City Card app. For choosing what to see, a places app: NomadSwipe (Android and iPhone) works in any city worldwide and does only that.
 
@@ -10092,7 +10092,7 @@ Prefer picking places by swiping? Keep the ones you like and see them on one map
 
 #### Method
 
-Places are distinct Google place IDs in the NomadSwipe place database within 10 km of each city centre, counting a place once even if several trips hold it. A place has a photo if it has at least one image, and has opening hours if a weekly schedule is stored. Only aggregate counts are published: no user data, and any count under 5 is omitted, which is why cities with fewer than 5 places do not appear. Download the raw numbers as [JSON](https://nomadswipe.com/data/city-places-2026-12.json).
+Places are distinct Google place IDs in the NomadSwipe place database within 10 km of each city centre, counting a place once even if several trips hold it. A place has a photo if it has at least one image, and has opening hours if a weekly schedule is stored. Only aggregate counts are published: no user data, and any count under 5 is omitted, which is why cities with fewer than 5 places do not appear. Download the raw numbers as [CSV](https://nomadswipe.com/data/city-places-2026-12.csv) or [JSON](https://nomadswipe.com/data/city-places-2026-12.json).
 
 #### Cite this
 
@@ -10842,7 +10842,7 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fgaia-gps-alternatives)
 
-Updated 11 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps were read on that day from their own pages and store listings, listed under Sources.
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps were read on that day from their own pages and store listings, listed under Sources.
 
 Gaia GPS is an outdoor navigation app for hiking, backpacking, off-roading and skiing, now part of Outside, Inc. People who search for a Gaia GPS replacement usually want one of four things: a lower price, a simpler map for day hikes, an open-source or free app, or a tool for the trip around the hike rather than the trail itself. This page compares six options read on one day, labels which need each one meets, and puts NomadSwipe second only because it meets the last need, not the first three.
 
@@ -12176,7 +12176,7 @@ Want a city deck for one of these? Use the request form on the [press page](http
 
 Common questions are answered on the [press FAQ](https://nomadswipe.com/press/faq.html). Press questions: [support@nomadswipe.com](mailto:support@nomadswipe.com?subject=NomadSwipe%20Press).
 
-Media pack (B-roll MP4, GIFs and stat cards, CC BY 4.0): [press page](https://nomadswipe.com/press.html#media), files in [/press/media/](https://nomadswipe.com/press/media/nomadswipe-app-broll-25s-1080x1920.mp4).
+Media pack (stat cards under CC BY 4.0; B-roll MP4 and GIFs to illustrate coverage of NomadSwipe): [press page](https://nomadswipe.com/press.html#media), files in [/press/media/](https://nomadswipe.com/press/media/nomadswipe-app-broll-25s-1080x1920.mp4).
 
 ## NomadSwipe Press FAQ: 10 Answers for Reporters, Each Dated and Sourced
 
@@ -12266,7 +12266,7 @@ Each line gives its date, the page it comes from and, where that page has one, i
 
 #### Logo and screenshots
 
-Use the images below as they are. Right-click or long-press to save.
+Use the images below as they are, to illustrate coverage of NomadSwipe, with the credit “Image: NomadSwipe”. The place photos and map imagery in the screenshots stay with their owners. Right-click or long-press to save.
 
 Logo, 512 x 512 px
 
@@ -12298,17 +12298,7 @@ Or write to support@nomadswipe.com with your publication and the city.
 
 #### Media pack
 
-Free to use with credit to NomadSwipe, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The footage is silent and comes from the NomadSwipe app.
-
-- [App B-roll, 25 seconds](https://nomadswipe.com/press/media/nomadswipe-app-broll-25s-1080x1920.mp4) (MP4, 1080x1920, no audio)
-
-- [Swiping through places](https://nomadswipe.com/press/media/nomadswipe-discover-swipe-5s.gif) (GIF, 5 seconds)
-
-- [Trip on the map](https://nomadswipe.com/press/media/nomadswipe-trip-map-5s.gif) (GIF, 5 seconds)
-
-- [Places per city: 3,578](https://nomadswipe.com/press/media/nomadswipe-stat-places-per-city-1200x675.png) (PNG, 1200x675, with date and source line)
-
-- [Travel planning statistics: 25 figures](https://nomadswipe.com/press/media/nomadswipe-stat-travel-planning-statistics-1200x675.png) (PNG, 1200x675, with date and
+The stat pictures (PNG) are our own charts: free to use with credit to NomadSwipe, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The B-roll and GIFs are silent and come from the NomadSwipe app. They are not under CC BY: use them to illustrate coverage of NomadSwipe, with
 
 ## Kit de imprensa do NomadSwipe: descrição, dados e capturas de tela
 

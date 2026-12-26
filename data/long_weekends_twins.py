@@ -191,7 +191,7 @@ def build(key, rows_all, today, skin):
 
 
 def main():
-    rows = list(csv.DictReader(lw.CSV.open(encoding="utf-8", newline="")))
+    rows = list(csv.DictReader(lw.CSV.open(encoding="utf-8-sig", newline="")))
     today = re.search(r"Dated (\d{4}-\d\d-\d\d)\.", lw.PAGE.read_text(encoding="utf-8")).group(1)
     skin, _ = lw.blocks_from_existing()
     for key, L in LANG.items():

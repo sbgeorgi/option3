@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, PngImagePlugin
 
 ROOT = Path(__file__).resolve().parent.parent
-rows = lambda name: list(csv.DictReader((ROOT / "data" / name).open(encoding="utf-8")))
+rows = lambda name: list(csv.DictReader((ROOT / "data" / name).open(encoding="utf-8-sig")))
 page = lambda name: (ROOT / name).read_text(encoding="utf-8")
 long_date = lambda iso: f"{date.fromisoformat(iso):%d %B %Y}".lstrip("0")
 

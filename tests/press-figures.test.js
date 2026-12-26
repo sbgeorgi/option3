@@ -8,7 +8,7 @@ const path = require("node:path");
 
 const read = (p) => fs.readFileSync(path.join(__dirname, "..", p), "utf8");
 const csv = (p) => {
-  const [head, ...lines] = read(`data/${p}`).trim().split(/\r?\n/).map((l) => l.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map((c) => c.replace(/,$/, "")));
+  const [head, ...lines] = read(`data/${p}`).replace(/^\uFEFF/, "").trim().split(/\r?\n/).map((l) => l.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map((c) => c.replace(/,$/, "")));
   return lines.map((l) => Object.fromEntries(head.map((h, i) => [h, l[i]])));
 };
 const sum = (rows, k) => rows.reduce((a, r) => a + Number(r[k]), 0);

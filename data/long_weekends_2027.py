@@ -336,7 +336,7 @@ def selfcheck():
 
     p = P()
     p.feed(src)
-    csv_rows = len(list(csv.DictReader(io.StringIO(CSV.read_text(encoding="utf-8")))))
+    csv_rows = len(list(csv.DictReader(io.StringIO(CSV.read_text(encoding="utf-8-sig")))))
     vevents = ICS.read_bytes().count(b"BEGIN:VEVENT")
     assert p.rows == csv_rows == vevents > 0, (p.rows, csv_rows, vevents)
     assert p.ld and p.ld["@graph"][0]["@type"] == "Dataset"
@@ -357,7 +357,7 @@ def main():
     skin, cta_style = blocks_from_existing()
     asides, old = asides_from_existing(), PAGE.read_text(encoding="utf-8") if PAGE.exists() else ""
     PAGE.write_text(place_asides(page(section, skin, cta_style, today, n, len(COUNTRIES)), asides, old), encoding="utf-8", newline="\n")
-    CSV.write_text(csv_text(results), encoding="utf-8", newline="")
+    CSV.write_text(csv_text(results), encoding="utf-8-sig", newline="")  # Excel needs the BOM
     ICS.write_bytes(ics_text(results, today.replace("-", "") + "T000000Z").encode("utf-8"))
     for c, nme in COUNTRIES:
         r, nat, tot = results[c]
