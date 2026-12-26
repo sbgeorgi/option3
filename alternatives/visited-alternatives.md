@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/visited-alternatives.html
 
 ### Visited Alternatives: 4 Travel Trackers Compared, and Where NomadSwipe Fits
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Visited and the other apps come from their public pages, listed under Sources, and were checked on 15 November 2026. Updated 25 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Visited and the other apps come from their public pages, listed under Sources, and were checked on 15 November 2026. Updated 26 December 2026.
 
 Apps like Visited are other travel trackers where you mark the countries, states and cities you have been to: Pin Traveler, been and Countries Been do that, and Polarsteps tracks your route instead. NomadSwipe (Android and iPhone) does something else: it helps you pick places to go next.
 
@@ -32,7 +32,7 @@ The Google Play listing is titled "Visited: Travel Map with Lists", shows "Conta
 
 ##### For choosing where to go next, not for keeping score
 
-NomadSwipe (Android and iPhone) is our app. It is not a country tracker. There is no been-to map, no country or city counter, no stats and no lists to tick off, and it does not log your route. It is a place-discovery and trip-building app, not a review site or a booking platform.
+NomadSwipe (Android and iPhone) is our app. It is not a country tracker. There is no been-to map, no country or city counter, no stats and no themed travel lists to tick off, and it does not log your route. It is a place-discovery and trip-building app, not a review site or a booking platform.
 
 What it does: pick a city and it deals real restaurants, sights, bars and stays one card at a time. Swipe right or tap Save to keep one, swipe left or tap Skip to pass. Cards show the category, the rating, how far away the place is and, where hours are known, whether it is open. Saved places are pinned on a trip map, with a list view sorted by rating, distance or A to Z, and a custom pin for anything the cards miss, such as your hotel. The listing's sample trip is a long weekend in New York with 16 places, all picked by swiping. Visited has shared maps and friend comparison; I do not compare NomadSwipe on either.
 
@@ -84,11 +84,11 @@ The Play listing for "been: track visited countries" is the thinnest of the four
 
 ##### Countries Been: the most places to mark
 
-The Play listing describes a map of countries and cities you have visited, lived in and want to visit, bucket list progress, travel statistics and sharing. It says you can mark over 140,000 places, read Wikipedia, Wikivoyage and images for most places, and see monthly weather for more than 9,000 cities. It shows 4.8 from 25.7K reviews, 1M+ downloads, "Contains ads" and in-app purchases. Its Data safety section says it may share app activity and that data is not encrypted, as declared by the developer. If you want a lot of places to tick and some reading material per place, this is the one the pages support; there is no itinerary tool on the listing.
+The Play listing describes a map of countries and cities you have visited, lived in and want to visit, bucket list progress, travel statistics and sharing. It says you can mark over 140,000 places, read Wikipedia, Wikivoyage and images for most places, and see monthly weather for thousands of places. It shows 4.8 from 25.7K reviews, 1M+ downloads, "Contains ads" and in-app purchases. Its Data safety section says it may share app activity and that data is not encrypted, as declared by the developer. If you want a lot of places to tick and some reading material per place, this is the one the pages support; there is no itinerary tool on the listing.
 
 ##### Polarsteps: a trip log that tracks you
 
-This one answers a different problem. The Play listing splits the app into plan, track, share and relive: an AI itinerary planner, a transport planner, automatic route tracking on a world map, photos, videos and stories on each step, travel stats for countries and distance, Trip Reels and printed Travel Books. It shows 4.7 from 200K reviews, 10M+ downloads and an Editors' Choice badge. The [Polarsteps site](https://www.polarsteps.com/) says 23M+ travelers and 4.7 from 460K ratings. Its Data safety section lists location among the types it may collect, which follows from tracking a route. It is a travel journal first, not a country counter. More in [Polarsteps alternatives compared by need](https://nomadswipe.com/alternatives/polarsteps-alternatives.html).
+This one answers a different problem. The Play listing splits the app into plan, track, share and relive: an AI itinerary planner, a transport planner, automatic route tracking on a world map, photos, videos and stories on each step, travel stats for countries and distance, Trip Reels and printed Travel Books. It shows 4.7 from 200K reviews, 10M+ downloads and an Editors' Choice badge. The [Polarsteps site](https://www.polarsteps.com/) says 24M+ travelers and 4.7 from 460K ratings. Its Data safety section lists location among the types it may collect, which follows from tracking a route. It is a travel journal first, not a country counter. More in [Polarsteps alternatives compared by need](https://nomadswipe.com/alternatives/polarsteps-alternatives.html).
 
 Visited's FAQ also names Skratch, which is not described here.
 
@@ -104,7 +104,7 @@ Reading the pages side by side turned up five mismatches. None is a scandal, but
 
 - Pin Traveler's reach. Its site shows 2M+ downloads and 4.7. Google Play shows 100K+ downloads and 4.5. The site number is presumably all platforms; the page does not say.
 
-- Countries Been's coverage. One paragraph of its listing says states and provinces of over 30 countries can be explored, and the list below it says states, provinces or regions of over 25 countries can be downloaded.
+- Countries Been's coverage. Its listing on 15 November gave two figures for states and provinces, over 30 countries and over 25; on 26 December it says more than 25.
 
 #### Who should pick which
 
@@ -158,11 +158,11 @@ Polarsteps. Its Google Play listing lists automatic route tracking on a digital 
 
 Is NomadSwipe a travel tracker like Visited?
 
-No. NomadSwipe (Android and iPhone) is our app. It has no been-to map, no country counter, no stats and no lists to tick off. It is for deciding where to go next: pick a city, swipe real places, save the ones you like and see them pinned on a trip map.
+No. NomadSwipe (Android and iPhone) is our app. It has no been-to map, no country counter, no stats and no themed travel lists to tick off. It is for deciding where to go next: pick a city, swipe real places, save the ones you like and see them pinned on a trip map.
 
 Does NomadSwipe have shared maps or friend comparison like Visited?
 
-I do not compare NomadSwipe on either. NomadSwipe (Android and iPhone) is our app, and what the listing describes is swiping real places, saving them to a shortlist per trip and seeing every pick on a travel map.
+NomadSwipe (Android and iPhone) is our app. You can share a trip with a friend by a link or an @username, and editing the same trip together needs Premium. I do not compare that with Visited's shared maps or friend comparison.
 
 Is NomadSwipe on iPhone?
 
@@ -192,7 +192,7 @@ On 15 November 2026 I read the Visited site (home page and FAQ), its U.S. Englis
 
 - Countries Been on Google Play: https://play.google.com/store/apps/details?id=com.riliclabs.countriesbeen (features, 140,000 places, 30 versus 25 countries, Data safety)
 
-- Polarsteps on Google Play: https://play.google.com/store/apps/details?id=com.polarsteps and its site [https://www.polarsteps.com/](https://www.polarsteps.com/) (route tracking, planner, 23M+ travelers claim)
+- Polarsteps on Google Play: https://play.google.com/store/apps/details?id=com.polarsteps and its site [https://www.polarsteps.com/](https://www.polarsteps.com/) (route tracking, planner, 24M+ travelers claim)
 
 - The other Visited, on Google Play: https://play.google.com/store/apps/details?id=com.alphaandrianarivo.Visited (a different product, 10K+ downloads)
 

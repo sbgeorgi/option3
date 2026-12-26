@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/inspirock-alternatives.html
 
 ### Inspirock Trip Planner Alternative: 5 Apps Compared
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Inspirock and the other apps come from their public pages, listed under Sources. Updated 13 November 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Inspirock and the other apps come from their public pages, listed under Sources. Updated 26 December 2026.
 
 The right Inspirock trip planner alternative depends on whether you want an itinerary generated for you or a plan you build yourself. Layla generates one, NomadSwipe (Android and iPhone) is for choosing places by swiping, Stippl and Tripomatic generate one too, and Wanderlog helps you build one on a map.
 
@@ -12,7 +12,7 @@ The right Inspirock trip planner alternative depends on whether you want an itin
 
 ##### For choosing the places first
 
-NomadSwipe is an app for Android and iPhone: pick a city and it deals real places one card at a time, swipe right or tap Save to keep one, and your saved places are pinned on a trip map so you can see which ones sit near each other and plan each day yourself. Cards show category, rating, distance and opening status, and the list sorts by rating, distance or A to Z. The Play listing says its screenshots show a sample trip: a long weekend in New York with 16 places, all picked by swiping.
+NomadSwipe is an app for Android and iPhone: pick a city and it deals real places one card at a time, swipe right or tap Save to keep one, and your saved places are pinned on a trip map so you can see which ones sit near each other and plan each day yourself. Cards show category, rating, distance and opening status, and the list sorts by rating, distance or A to Z.
 
 It is the opposite of Inspirock's generated schedule: it does not write an itinerary from a form or an AI prompt, and it does not book anything. The plan without payment has limits, and Premium is optional.
 
@@ -40,7 +40,7 @@ A workable split: choose places in NomadSwipe, then lay them out by day, in a sp
 
 | Different need: places to choose, not a written plan | Not quoted: too few ratings to be a useful sample | Swipe real places in a city, one card at a time, and save them | None | Optional Premium; limits on the plan without payment |
 
-| [Stippl](https://nomadswipe.com/alternatives/inspirock-alternatives.html#stippl) | 3.7 from 2,200 ratings, 100K+, updated 7 Nov 2026 | You describe a trip and the AI builds a day-by-day itinerary; hour-by-hour editing | Site says to search and save hotels, Airbnbs and hostels | Calls itself free; Stippl Pro exists and the Play listing labels the AI trip planner Pro. Play: in-app purchases $4.49 to $34.99 per item |
+| [Stippl](https://nomadswipe.com/alternatives/inspirock-alternatives.html#stippl) | 3.7 from 2,200 ratings, 100K+, updated 7 Nov 2026 | You describe a trip and the AI builds a day-by-day itinerary; hour-by-hour editing | Site says to search and save hotels, Airbnbs and hostels | Calls itself free; Stippl Pro exists and the Play listing labels the AI trip planner Pro. Play: in-app purchases $4.49 to $44.99 per item |
 
 | [Tripomatic](https://nomadswipe.com/alternatives/inspirock-alternatives.html#tripomatic) | 4.2 from 18,419 ratings, 1M+, updated 5 Nov 2026 | AI trip planner, drag-and-drop days, travel times and walking distances | Site says the AI files booking documents into your trip; paying for bookings is not described | Site: free to use. Play: offline maps and AI travel planning are listed under Premium; in-app purchases $3.99 to $29.99 per item |
 

@@ -72,7 +72,7 @@ The Google Maps listing is the closest match to what most people use Yelp for. I
 
 ##### Tripadvisor: reviews built around a trip
 
-The Tripadvisor listing calls the app a way to plan and book trips. It says you can save experiences, hotels and restaurants, get an itinerary planner with an AI trip builder that bases recommendations on your saves, book stays, and browse reviews from travelers, with AI summaries of what they say. Tripadvisor's [about page](https://tripadvisor.mediaroom.com/us-about-us) says the group aims to be the world's most trusted source for travel and experiences. Like Yelp, it is review-led, but the listing contains no home services or auto repair, only travel categories. Updated 3 November 2026 on Play. Two of our own pages cover it in more depth: [apps like Tripadvisor](https://nomadswipe.com/alternatives/tripadvisor-alternatives.html) and [Tripadvisor against Google Maps](https://nomadswipe.com/alternatives/tripadvisor-vs-google-maps.html). For the itinerary side alone, see [itinerary planner apps compared](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html).
+The Tripadvisor listing calls the app a way to plan and book trips. It says you can save experiences, hotels and restaurants, create an itinerary with recommendations from other travelers, book stays, and browse reviews from travelers, with AI summaries of what they say. Tripadvisor's [about page](https://tripadvisor.mediaroom.com/us-about-us) says the group aims to be the world's most trusted source for travel and experiences. Like Yelp, it is review-led, but the listing contains no home services or auto repair, only travel categories. Updated 3 November 2026 on Play. Two of our own pages cover it in more depth: [apps like Tripadvisor](https://nomadswipe.com/alternatives/tripadvisor-alternatives.html) and [Tripadvisor against Google Maps](https://nomadswipe.com/alternatives/tripadvisor-vs-google-maps.html). For the itinerary side alone, see [itinerary planner apps compared](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html).
 
 ##### Swarm by Foursquare: check-ins and lists, no reviews described
 
@@ -158,7 +158,7 @@ For finding a place and reading reviews, its own Play listing says it covers ove
 
 Does Tripadvisor have reviews like Yelp?
 
-Yes. Its Play listing says you can browse reviews from travelers, save experiences, hotels and restaurants, and use an AI trip builder. It is aimed at trips, so it leaves out the home services, auto repair and salon listings that Yelp's listing leads with. For a closer comparison read [Tripadvisor against Google Maps](https://nomadswipe.com/alternatives/tripadvisor-vs-google-maps.html).
+Yes. Its Play listing says you can browse reviews from travelers, save experiences, hotels and restaurants, and create itineraries. It is aimed at trips, so it leaves out the home services, auto repair and salon listings that Yelp's listing leads with. For a closer comparison read [Tripadvisor against Google Maps](https://nomadswipe.com/alternatives/tripadvisor-vs-google-maps.html).
 
 Is Foursquare still an app like Yelp?
 
