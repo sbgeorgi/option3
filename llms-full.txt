@@ -1266,7 +1266,7 @@ URL: https://nomadswipe.com/alternatives/kde-itinerary-alternatives.html
 
 ### 3 KDE Itinerary Alternatives Compared in 2026
 
-Updated 29 October 2026. Disclosure: NomadSwipe (Android and iPhone) is our app.
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app.
 
 KDE Itinerary keeps your train, flight and hotel bookings in one timeline on your phone and processes them on the device. It does not suggest places to visit. NomadSwipe covers that other part on Android and iPhone: you swipe through real places in a city and see your saves on a map.
 
@@ -2756,6 +2756,8 @@ Guests always ask what to do nearby. Pick your city, add your place's name, and 
 
 Print the card In the print dialog choose paper size A5, or A4 and "fit to page", with margins off.
 
+Print 4 slips Four small copies on one A4 sheet, with 6 places each if your city is in the list. Cut along the lines and hand one to each arrival.
+
 Copy guest message Copy guidebook text Send on WhatsApp
 
 Guidebook text: an optional tip to paste into your Airbnb or Touch Stay guidebook.
@@ -3710,7 +3712,7 @@ URL: https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html
 
 ### Best Trip Planner Apps in 2026: 9 Compared
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from their public pages and store listings. Updated 20 November 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from their public pages and store listings. Updated 25 December 2026.
 
 Wanderlog is the best pick here for planning a whole trip in one app, with group editing and expense splitting. NomadSwipe (our app) is the pick for choosing real places in one city by swiping, but it does not build day plans; Mapstr and Google Maps keep plain saved lists, Stippl or Layla generate day plans, and TripIt keeps booking emails together.
 
@@ -3752,7 +3754,7 @@ AppPlatformsPrice modelSaving places
 
 [Tripsy](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html#tripsy)iPhone, iPad, Mac, Apple Watch and a web view; no native Android app yetFree tier; [Pro](https://tripsy.app/pro) $39 a year or $199 lifetimeTurning forwarded booking emails into a trip itinerary, with expenses
 
-This page compares nine trip planner apps, plus Google Maps as the free baseline for saved places. Updated 20 November 2026: I re-read the Wanderlog, Mapstr, Google Maps and TripIt pages that day, and the other apps were read on 2 November 2026. For scale, [Wanderlog says over 1 million people have tried it](https://wanderlog.com/); NomadSwipe is a much smaller app. For booking tours rather than planning, see [apps like Viator](https://nomadswipe.com/alternatives/apps-like-viator.html) or [which is better, Viator or GetYourGuide](https://nomadswipe.com/alternatives/which-is-better-viator-or-get-your-guide.html). If time zones
+This page compares nine trip planner apps, plus Google Maps as the free baseline for saved places. On 20 November 2026 I re-read the Wanderlog, Mapstr, Google Maps and TripIt pages, and the other apps were read on 2 November 2026. For scale, [Wanderlog says over 1 million people have tried it](https://wanderlog.com/); NomadSwipe is a much smaller app. For booking tours rather than planning, see [apps like Viator](https://nomadswipe.com/alternatives/apps-like-viator.html) or [which is better, Viator or GetYourGuide](https://nomadswipe.com/alternatives/which-is-better-viator-or-get-your-guide.html). If time zones matter on
 
 ## Las Vegas (Nevada) 2-Day Itinerary: 17 Stops by Opening Days
 
@@ -4944,7 +4946,7 @@ URL: https://nomadswipe.com/alternatives/trip-com-alternatives.html
 
 ### Trip.com Alternatives: 4 Trip Planners to Use Instead or Alongside
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Trip.com and the other apps come from their public pages, listed under Sources, and were checked on 11 November 2026. Last updated 11 November 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Trip.com and the other apps come from their public pages, listed under Sources, and were checked on 11 November 2026. Last updated 7 December 2026.
 
 Apps like Trip.com depend on which half you mean. For booking flights, hotels and trains, this page does not compare other sellers (for tours, see [apps like Viator](https://nomadswipe.com/alternatives/apps-like-viator.html)). For planning, Wanderlog does the full itinerary job, NomadSwipe is a narrower second option, and TripIt, Tripomatic and Polarsteps cover the rest.
 
@@ -5848,7 +5850,7 @@ URL: https://nomadswipe.com/alternatives/yelp-alternatives.html
 
 ### Yelp Alternatives: Review Sites and Apps for Finding Places
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Yelp and the other apps come from their public pages, listed under Sources. Updated 15 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Yelp and the other apps come from their public pages, listed under Sources. Updated 26 December 2026.
 
 Instead of Yelp, people use Google Maps reviews, Tripadvisor, Foursquare, Nextdoor or Facebook recommendations. Visiting an unfamiliar city and would rather pick places than read reviews? The [table below](https://nomadswipe.com/alternatives/yelp-alternatives.html#compare) compares Google Maps, Tripadvisor, Swarm by Foursquare and NomadSwipe, which has no reviews.
 
@@ -8416,7 +8418,7 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fwebsites-like-wanderlog)
 
-Updated 2 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from their own sites and Google Play listings, listed under Sources.
+Updated 24 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from their own sites and Google Play listings, listed under Sources.
 
 #### The short list
 
@@ -8722,7 +8724,7 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fwebsites-like-roadside-america)
 
-Updated 5 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other sites come from their own pages and Google Play listings, listed under Sources.
+Updated 21 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other sites come from their own pages and Google Play listings, listed under Sources.
 
 #### What Roadside America is, as read today
 
@@ -10178,7 +10180,7 @@ URL: https://nomadswipe.com/data/travel-planning-statistics.html
 
 ### Travel Planning Statistics 2026: 25 Sourced Figures
 
-Updated 10 December 2026. 25 figures on how people plan trips, where ideas come from, how travellers use AI and how much the world travels. Each one is printed on its publisher's own page, linked in its row.
+Updated 13 December 2026. 25 figures on how people plan trips, where ideas come from, how travellers use AI and how much the world travels. Each one is printed on its publisher's own page, linked in its row.
 
 Aquarium
 
@@ -12256,13 +12258,13 @@ Each line gives its date, the page it comes from and, where that page has one, i
 
 - As of 7 December 2026, NomadSwipe holds 3,578 places across 14 cities ([places per city](https://nomadswipe.com/data/city-places.html)). Cite as: Chertkov, G. (2026). NomadSwipe city places dataset (December 2026). Zenodo. [https://doi.org/10.5281/zenodo.25029334](https://doi.org/10.5281/zenodo.25029334). CC-BY-4.0.
 
-- Updated 10 December 2026, 25 sourced travel planning figures, each linked to its publisher ([travel planning statistics 2026](https://nomadswipe.com/data/travel-planning-statistics.html)). Cite as: NomadSwipe (2026). Travel planning statistics 2026: 25 sourced figures. https://nomadswipe.com/data/travel-planning-statistics.html. CC BY 4.0. Em portugues (Brasil): [Estatisticas de viagem 2026](https://nomadswipe.com/pt/data/travel-planning-statistics.html).
+- Updated 13 December 2026, 25 sourced travel planning figures, each linked to its publisher ([travel planning statistics 2026](https://nomadswipe.com/data/travel-planning-statistics.html)). Cite as: NomadSwipe (2026). Travel planning statistics 2026: 25 sourced figures. https://nomadswipe.com/data/travel-planning-statistics.html. CC BY 4.0. Em portugues (Brasil): [Estatisticas de viagem 2026](https://nomadswipe.com/pt/data/travel-planning-statistics.html).
 
 - Dated 15 December 2026, 113 long weekends and bridge days in 2027 across 13 countries ([long weekends 2027](https://nomadswipe.com/data/long-weekends-2027.html), with CSV and calendar downloads). Cite as: Chertkov, G. (2026). NomadSwipe long weekends and bridge days 2027. Zenodo. [https://doi.org/10.5281/zenodo.25218224](https://doi.org/10.5281/zenodo.25218224). CC-BY-4.0.
 
 - As of 10 December 2026, bugs and lag are the most-cited reason people quit a trip app: 28% of 60 low-star Google Play reviews of six rival planners ([travel planning statistics 2026](https://nomadswipe.com/data/travel-planning-statistics.html), same cite line as above; method in [why people quit trip apps](https://nomadswipe.com/research/why-people-quit-trip-apps.html)).
 
-- Data read 12 December 2026, 91 coworking spaces are mapped in OpenStreetMap across 10 nomad cities, with Porto highest at 13.2 per 100,000 residents ([coworking spaces by city](https://nomadswipe.com/data/coworking-spaces-by-city.html)). Cite as: NomadSwipe, "Coworking Spaces per 100,000 Residents in 10 Nomad Cities", data read 2026-12-12. https://nomadswipe.com/data/coworking-spaces-by-city.html. Data © OpenStreetMap contributors, ODbL.
+- Data read 22 December 2026, 281 coworking spaces are mapped in OpenStreetMap across 10 nomad cities, with Porto highest at 23.8 per 100,000 residents ([coworking spaces by city](https://nomadswipe.com/data/coworking-spaces-by-city.html)). Cite as: NomadSwipe, "Coworking Spaces per 100,000 Residents in 10 Nomad Cities", data read 2026-12-22. https://nomadswipe.com/data/coworking-spaces-by-city.html. Data © OpenStreetMap contributors, ODbL.
 
 #### Logo and screenshots
 
@@ -12344,7 +12346,7 @@ Cada linha traz a data, a página de origem e, quando a página tem, a linha de 
 
 - Em 10 de dezembro de 2026, bugs e travamentos são o motivo mais citado para abandonar um app de viagem: 28% de 60 avaliações de poucas estrelas no Google Play de seis planejadores concorrentes ([Estatísticas de viagem 2026](https://nomadswipe.com/pt/data/travel-planning-statistics.html), mesma linha de citação acima; método em [why people quit trip apps](https://nomadswipe.com/research/why-people-quit-trip-apps.html), em inglês).
 
-- Com dados lidos em 12 de dezembro de 2026, 91 espaços de coworking estão mapeados no OpenStreetMap em 10 cidades de nômades digitais, com o Porto no topo, com 13,2 por 100.000 habitantes ([coworking spaces by city](https://nomadswipe.com/data/coworking-spaces-by-city.html), em inglês). Citar como: NomadSwipe, "Coworking Spaces per 100,000 Residents in 10 Nomad Cities", data read 2026-12-12. https://nomadswipe.com/data/coworking-spaces-by-city.html. Data © OpenStreetMap contributors, ODbL.
+- Com dados lidos em 22 de dezembro de 2026, 281 espaços de coworking estão mapeados no OpenStreetMap em 10 cidades de nômades digitais, com o Porto no topo, com 23,8 por 100.000 habitantes ([coworking spaces by city](https://nomadswipe.com/data/coworking-spaces-by-city.html), em inglês). Citar como: NomadSwipe, "Coworking Spaces per 100,000 Residents in 10 Nomad Cities", data read 2026-12-22. https://nomadswipe.com/data/coworking-spaces-by-city.html. Data © OpenStreetMap contributors, ODbL.
 
 #### Kit de imprensa (PDF)
 
