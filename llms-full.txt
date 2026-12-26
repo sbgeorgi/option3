@@ -1994,7 +1994,7 @@ URL: https://nomadswipe.com/schengen-calculator.html
 
 ### Schengen 90/180-Day Calculator
 
-Updated 10 December 2026. Runs in your browser. Trip dates stay in it unless you tap the Google Calendar button, which gives Google your reminder and exit day.
+Updated 10 December 2026. Runs in your browser. Trip dates stay in it unless you share or send the result (the link holds them) or tap the Google Calendar button, which gives Google your reminder and exit day.
 
 Status as of 10 December 2026.
 
@@ -2070,7 +2070,7 @@ URL: https://nomadswipe.com/pt/calculadora-schengen.html
 
 ### Calculadora Schengen 90/180 dias
 
-Atualizado em 15 de dezembro de 2026. Roda no seu navegador. As datas das viagens ficam nele, a menos que você toque no botão do Google Agenda: ele passa ao Google o dia do aviso e o da saída.
+Atualizado em 15 de dezembro de 2026. Roda no seu navegador. As datas das viagens ficam nele, a menos que você compartilhe ou envie o resultado (o link leva as datas) ou toque no botão do Google Agenda: ele passa ao Google o dia do aviso e o da saída.
 
 Situação em 15 de dezembro de 2026.
 
@@ -2274,7 +2274,7 @@ URL: https://nomadswipe.com/pt/calculadora-iof-viagem.html
 
 ### Calculadora de IOF para viagem: cartão, dinheiro e pré-pago
 
-Alíquotas lidas em 15 de dezembro de 2026 no [Decreto 6.306/2007, art. 15-B (texto consolidado, Planalto)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306.htm). Roda no seu navegador. Os valores não são enviados a nenhum servidor.
+Alíquotas lidas em 15 de dezembro de 2026 no [Decreto 6.306/2007, art. 15-B (texto consolidado, Planalto)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306.htm). Roda no seu navegador. Os valores só saem dele se você compartilhar ou enviar o resultado ou abrir o QR code: o link leva o valor.
 
 Informe quanto você vai gastar no exterior, em reais, e escolha como vai pagar. A calculadora mostra o IOF e o total com imposto. Hoje a alíquota é de 3,5% para cartão de crédito, cartão de débito, saque, cartão pré-pago e dinheiro em espécie.
 
@@ -2332,9 +2332,7 @@ Pode, porque as alíquotas ficam em decreto. O texto consolidado do Decreto 6.30
 
 ##### Os valores que eu digito são enviados a algum servidor?
 
-Não. A calculadora roda no seu navegador e nenhum valor é enviado a servidor.
-
-Planejando para onde ir? O NomadSwipe é um app de planejamento de viagens para Android
+Não enquanto você calcula: a conta é feita no seu navegador. O valor só sai
 
 ## Estatísticas de viagem 2026: 25 dados com fonte | NomadSwipe
 
@@ -2420,7 +2418,7 @@ URL: https://nomadswipe.com/es/calculadora-schengen.html
 
 ### Calculadora Schengen 90/180 días
 
-Actualizado el 15 de diciembre de 2026. Corre en tu navegador. Las fechas de tus viajes se quedan en él, salvo que toques el botón de Google Calendar: ese le da a Google el día del aviso y el de salida.
+Actualizado el 15 de diciembre de 2026. Corre en tu navegador. Las fechas de tus viajes se quedan en él, salvo que compartas o envíes el resultado (el enlace las lleva) o toques el botón de Google Calendar: ese le da a Google el día del aviso y el de salida.
 
 Situación al 15 de diciembre de 2026.
 
@@ -2460,7 +2458,7 @@ Los pasaportes de México, Colombia, Perú y Argentina figuran en la lista de pa
 
 ¿Cómo se cuenta la regla de 90 días en 180?
 
-Para revisar un día, cuenta 180 días hacia atrás desde él. Los días de estadía dentro de esa ventana no pueden pasar de 90. Los días de entrada y de salida cuentan como días de
+Para revisar un día, cuenta 180 días hacia atrás desde él. Los días de estadía dentro de esa ventana no pueden pasar de 90. Los
 
 ## Convertidor de moneda para viajar: MXN, COP, PEN, CLP y ARS | NomadSwipe
 
@@ -8906,7 +8904,7 @@ URL: https://nomadswipe.com/alternatives/how-to-use-moovit-offline.html
 
 ### How to use Moovit offline: what works without data
 
-How to use Moovit offline: its Google Play and App Store listings offer transit maps you can open offline or underground, saved as PDFs, and that is the only offline feature they describe. Checked again on 26 December 2026: the US Google Play listing now says “Explore transit maps offline or underground” and no longer says PDF, while the British listing still does. The condition: on 3 December 2026 its help centre had no offline article, so trip planning and live arrivals are not described as working without data.
+How to use Moovit offline: its Google Play and App Store listings offer transit maps you can open offline or underground, and that is the only offline feature they describe. Checked again on 26 December 2026: the US Google Play listing now says “Explore transit maps offline or underground” and no longer says PDF, while the British listing still does. The condition: on 3 December 2026 its help centre had no offline article, so trip planning and live arrivals are not described as working without data.
 
 Aquarium
 
@@ -8946,7 +8944,7 @@ Steps 1 and 2 follow Moovit's listings and help pages. Steps 3 to 6 are precauti
 
 ##### 5. Test in Airplane Mode (our suggestion)
 
-- Turn on Airplane Mode and open the PDF. If it opens, it works for you. Then open Moovit's three tabs (Directions, Stops, Lines) and see what it shows. Moovit does not document that case, so what you
+- Turn on Airplane Mode and open the PDF. If it opens, it works for you. Then open Moovit's three tabs (Directions, Stops, Lines) and see what it shows. Moovit does not document that case, so what you see is the
 
 ## How to Use OsmAnd Offline Maps: Step-by-Step (2026)
 
