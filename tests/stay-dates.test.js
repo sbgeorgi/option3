@@ -119,4 +119,7 @@ test("analytics gets day-count's address without its query, whatever the address
   assert.equal(config(`${O}/layover.html?hours=9`), undefined);
   for (const page of ["holidays.html", "jet-lag.html", "daylight"]) // travel dates go, the campaign tags stay
     assert.equal(config(`${O}/${page}?country=PT&first=2027-03-20&from=2027-03-20&utm_source=x&last=2027-04-05`), `${O}/${page}?utm_source=x`);
+  // typed amounts
+  assert.equal(config(`${O}/pt/calculadora-iof-viagem.html?valor=1.234,00&metodo=cartao`), `${O}/pt/calculadora-iof-viagem.html`);
+  assert.equal(config(`${O}/es/presupuesto-viaje-dolar-tarjeta.html?usd=500&oficial=1000&utm_source=x`), `${O}/es/presupuesto-viaje-dolar-tarjeta.html?utm_source=x`);
 });

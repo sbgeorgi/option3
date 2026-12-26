@@ -69,3 +69,41 @@ test("held page: no alternate points at it, not in the sitemap", () => {
   assert.ok(!read("sitemap.xml").includes(`<loc>${URL}</loc>`));
   assert.match(read("es/presupuesto-viaje-dolar-tarjeta.html"), /<meta name="robots" content="noindex,follow"/);
 });
+
+// The page's own form, form-url.js and script on a stub DOM; returns the inputs and what Share would send.
+function open(search, typed = {}) {
+  const vm = require("node:vm"), html = read(PAGE), els = {};
+  const node = (id) => els[id] = { id, attrs: {}, on: {}, tagName: "INPUT", type: "", value: "", hidden: true, innerHTML: "",
+    setAttribute(n, v) { this.attrs[n] = v; }, addEventListener(t, f) { this.on[t] = f; } };
+  for (const m of html.matchAll(/<input type="number" id="(pv-\w+)"([^>]*)>/g)) {
+    const at = (n) => (m[2].match(new RegExp(`\\b${n}="([^"]*)"`)) || [])[1] || "";
+    Object.assign(node(m[1]), { type: "number", min: at("min"), max: at("max"), step: at("step"), value: at("value") });
+  }
+  Object.assign(node("pv-city"), { tagName: "SELECT", options: [], add(o) { this.options.push(o); } });
+  ["result", "share", "share-row", "pv-form"].forEach(node);
+  const location = new globalThis.URL(URL + search);
+  const ctx = vm.createContext({ document: { getElementById: (id) => els[id] }, location, URLSearchParams, Intl, console,
+    Option: function (text, value) { this.text = text; this.value = value; } });
+  ctx.window = ctx;
+  vm.runInContext(read("static/form-url.js"), ctx);
+  vm.runInContext(read("es/presupuesto-viaje-dolar-tarjeta.js"), ctx);
+  for (const id in typed) els[id].value = typed[id];
+  els["pv-form"].on.input();
+  return { v: (id) => els[id].value, result: els.result.innerHTML, hidden: els["share-row"].hidden, link: els.share.attrs["data-share-url"] };
+}
+const query = (link) => link.slice(link.indexOf("?"));
+
+test("share: the link opens with the same numbers, also with the days cleared or typed as .5 and 1e4", () => {
+  for (const typed of [{ "pv-city": "Lisboa", "pv-usd": "500", "pv-days": "5" }, { "pv-days": "" }, { "pv-usd": ".5", "pv-off": "1e4" }]) {
+    const sent = open("", typed), got = open(query(sent.link));
+    assert.equal(sent.hidden, false);
+    assert.equal(got.result, sent.result, JSON.stringify(typed));
+  }
+  assert.equal(open(query(open("", { "pv-days": "" }).link)).v("pv-days"), "");
+  assert.equal(open("").v("pv-days"), "14", "a plain visit keeps the example days");
+});
+
+test("share: hidden when the link could not carry a number", () => {
+  assert.equal(open("", { "pv-usd": "12345678901" }).hidden, true);
+  assert.equal(open("", { "pv-usd": "" }).hidden, true);
+});

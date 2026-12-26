@@ -33,8 +33,8 @@
     gtag('js', new Date());
     var cfg = { anonymize_ip: true };
     if (cleanUrl(location.href) !== location.href) cfg.page_location = cleanUrl(location.href);
-    // Travel dates: set whatever the address says now (campaign tags only), so neither a shared link nor a later replaceState puts them into page_location.
-    if (/^\/(day-count|holidays|jet-lag|daylight)(\.html)?\/?$/.test(location.pathname)) {
+    // Travel dates and typed amounts: set whatever the address says now (campaign tags only), so neither a shared link nor a later replaceState puts them into page_location.
+    if (/^\/(day-count|holidays|jet-lag|daylight|pt\/calculadora-iof-viagem|es\/presupuesto-viaje-dolar-tarjeta)(\.html)?\/?$/.test(location.pathname)) {
       var utm = new URLSearchParams(location.search);
       Array.from(utm.keys()).forEach(function (k) { if (!/^(utm_|gclid$)/.test(k)) utm.delete(k); });
       cfg.page_location = location.origin + location.pathname + (utm.toString() ? '?' + utm : '');

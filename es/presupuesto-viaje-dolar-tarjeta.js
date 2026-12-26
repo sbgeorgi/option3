@@ -1,5 +1,5 @@
 // Presupuesto de viaje en dólares para quien paga desde Argentina (es-AR): oficial, tarjeta (oficial + recargo) y MEP.
-// Todas las cotizaciones las escribe la persona: no hay descarga ni scraping, y nada sale del navegador.
+// Todas las cotizaciones las escribe la persona: no hay descarga ni scraping, y nada sale del navegador salvo el enlace que la persona comparte.
 (function () {
   'use strict';
   // Ciudades de los mazos de la app (data/city-places-2026-12.json) sin Buenos Aires, porque ahí se paga en pesos. [nombre, moneda local]
@@ -27,7 +27,21 @@
   CITIES.forEach(function (c) { citySel.add(new Option(c[0], c[0])); });
 
   var fields = { ciudad: citySel, usd: $('pv-usd'), dias: $('pv-days'), oficial: $('pv-off'), recargo: $('pv-pct'), mep: $('pv-mep') };
-  if (window.FormURL) FormURL.restore(fields); // un enlace compartido abre con sus números
+  if (window.FormURL) {
+    FormURL.restore(fields); // un enlace compartido abre con sus números
+    if (new URLSearchParams(location.search).get('dias') === '') fields.dias.value = ''; // compartido sin días
+  }
+
+  // Enlace con los números tal como se calcularon; null si alguno no entra en lo que FormURL acepta al abrir.
+  function link(days) {
+    var q = new URLSearchParams(), ok = true;
+    Object.keys(fields).forEach(function (k) {
+      var el = fields[k], v = k === 'ciudad' ? el.value : k === 'dias' ? (days >= 1 ? String(days) : '') : String(parseFloat(el.value));
+      q.set(k, v);
+      if (!(k === 'dias' && !v) && !FormURL.allowed(el, v)) ok = false;
+    });
+    return ok ? location.origin + location.pathname + '?' + q : null;
+  }
 
   function run() {
     $('share-row').hidden = true;
@@ -45,8 +59,9 @@
     h += '<p>Con estos números, pagar con tarjeta cuesta ' + esc(ars(Math.abs(d))) + (d > 0 ? ' más' : d < 0 ? ' menos' : ' lo mismo') + ' que comprar los dólares al MEP.</p>';
     if (city) h += '<p class="meta">En ' + esc(city[0]) + ' se paga en ' + esc(city[1]) + '. Si tu presupuesto está en otra moneda, pasalo a dólares antes con el <a href="/es/convertidor-de-moneda.html">convertidor de moneda</a>.</p>';
     out.innerHTML = h;
-    if (window.FormURL) { // los números van solo en el enlace compartido, nunca en la dirección de la página
-      $('share').setAttribute('data-share-url', FormURL.url(fields));
+    var url = window.FormURL && link(days);
+    if (url) { // los números van solo en el enlace compartido, nunca en la dirección de la página
+      $('share').setAttribute('data-share-url', url);
       $('share-row').hidden = false;
     }
   }

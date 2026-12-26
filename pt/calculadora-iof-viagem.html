@@ -125,7 +125,7 @@
           "name": "Os valores que eu digito são enviados a algum servidor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Não. A calculadora roda no seu navegador e nenhum valor é enviado a servidor."
+            "text": "Não enquanto você calcula: a conta é feita no seu navegador. O valor só sai dele se você compartilhar ou enviar o resultado ou abrir o QR code, porque o link leva o valor."
           }
         }
       ]
@@ -174,7 +174,7 @@
 <main id="main" class="wrap">
   <div class="ns-mast"><nav class="crumbs" aria-label="Trilha de navegação"><a href="/pt/">NomadSwipe</a> &rsaquo; Calculadora de IOF para viagem</nav>
   <h1>Calculadora de IOF para viagem: cartão, dinheiro e pré-pago</h1></div>
-  <p class="meta">Alíquotas lidas em 15 de dezembro de 2026 no <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306.htm" rel="noopener">Decreto 6.306/2007, art. 15-B (texto consolidado, Planalto)</a>. Roda no seu navegador. Os valores não são enviados a nenhum servidor.</p>
+  <p class="meta">Alíquotas lidas em 15 de dezembro de 2026 no <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306.htm" rel="noopener">Decreto 6.306/2007, art. 15-B (texto consolidado, Planalto)</a>. Roda no seu navegador. Os valores só saem dele se você compartilhar ou enviar o resultado ou abrir o QR code: o link leva o valor.</p>
   <p class="lead">Informe quanto você vai gastar no exterior, em reais, e escolha como vai pagar. A calculadora mostra o IOF e o total com imposto. Hoje a alíquota é de 3,5% para cartão de crédito, cartão de débito, saque, cartão pré-pago e dinheiro em espécie.</p>
 
   <section class="tool" aria-labelledby="tool-h">
@@ -228,7 +228,7 @@
   <h3>A alíquota do IOF pode mudar?</h3>
   <p>Pode, porque as alíquotas ficam em decreto. O texto consolidado do Decreto 6.306 traz remissões ao Decreto Legislativo 176/2025 e à ADC 96, então confira a alíquota vigente na página do Planalto linkada acima antes de viajar.</p>
   <h3>Os valores que eu digito são enviados a algum servidor?</h3>
-  <p>Não. A calculadora roda no seu navegador e nenhum valor é enviado a servidor.</p>
+  <p>Não enquanto você calcula: a conta é feita no seu navegador. O valor só sai dele se você compartilhar ou enviar o resultado ou abrir o QR code, porque o link leva o valor.</p>
 
   <div class="cta">
     <p><strong>Planejando para onde ir?</strong> O NomadSwipe é um app de planejamento de viagens para Android e iPhone. Você desliza por lugares reais de uma cidade, salva os que gosta e vê a viagem inteira em um só mapa.</p>
@@ -273,7 +273,7 @@ if (typeof module !== "undefined") module.exports = { parseBRL: parseBRL, iofCal
   var next = document.getElementById("iof-next"), share = document.getElementById("share");
   var out = document.getElementById("result"), fmt = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   function query() { return "?" + new URLSearchParams({ valor: form.valor.value.trim(), metodo: form.metodo.value }); }
-  function qr(url) { if (typeof window !== "undefined" && window.NSResultQR) window.NSResultQR(url); }
+  function qr(url) { if (typeof window !== "undefined" && window.NSResultQR) window.NSResultQR(url, true); } // true: the amount stays out of link addresses, which analytics reports
   function run() {
     var raw = form.valor.value.trim();
     next.hidden = true;

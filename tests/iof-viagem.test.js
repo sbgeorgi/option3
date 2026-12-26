@@ -64,7 +64,7 @@ test("store link and share appear with a result, the share text names value and 
   let qr;
   const made = { "iof-form": el({ valor: { value: "1.000,00" }, metodo: { value: "cartao" } }), result: el(), "iof-next": el({ hidden: true }), share: el() };
   require("node:vm").runInNewContext(/<script id="iof-calc">([\s\S]*?)<\/script>/.exec(html)[1], { document: { getElementById: (id) => made[id] }, Intl, URLSearchParams,
-    location: { origin: "https://nomadswipe.com", pathname: "/pt/calculadora-iof-viagem.html", search: "" }, window: { NSResultQR: (u) => { qr = u; } } });
+    location: { origin: "https://nomadswipe.com", pathname: "/pt/calculadora-iof-viagem.html", search: "" }, window: { NSResultQR: (u, d) => { qr = u; assert.equal(d, true, "the amount never goes into a link address"); } } });
   made["iof-form"].on.input();
   assert.equal(qr, "https://nomadswipe.com/pt/calculadora-iof-viagem.html?valor=1.000%2C00&metodo=cartao", "the desktop QR reopens this result");
   assert.equal(made["iof-next"].hidden, false);
