@@ -171,7 +171,7 @@
 }
 </script>
 <meta name="theme-color" content="#00456B">
-<link rel="preload" as="image" fetchpriority="high" imagesrcset="/static/ns/home/photos/oceanario-600.webp 600w, /static/ns/home/photos/oceanario-828.webp 828w, /static/ns/home/photos/oceanario-1200.webp 1200w" imagesizes="(max-width:599px) 88vw, (min-width:900px) 360px, 46vw">
+<link rel="preload" as="image" fetchpriority="high" imagesrcset="/static/ns/home/photos/oceanario-600.webp 600w, /static/ns/home/photos/oceanario-960.webp 960w, /static/ns/home/photos/oceanario-1200.webp 1200w" imagesizes="(max-width:599px) 88vw, (min-width:900px) 360px, 46vw">
 <link rel="preload" as="font" type="font/woff2" href="/static/ns/fonts/inter-latin-400-700.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/static/ns/fonts/newsreader-latin-500-600.woff2" crossorigin>
 <link rel="stylesheet" href="/static/ns/fonts/fonts.css">
@@ -733,7 +733,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     var el = document.createElement("article");
     el.className = "card";
     el.innerHTML =
-      '<img class="pic" src="' + p.photo600 + '" srcset="' + p.photo600 + ' 600w, ' + p.photo600.replace("-600.", "-828.") + ' 828w, ' + p.photo1200 + ' 1200w" sizes="(max-width:599px) 88vw, (min-width:900px) 360px, 46vw" alt="' + p.title + '" draggable="false">' +
+      '<img class="pic" src="' + p.photo600 + '" srcset="' + p.photo600 + ' 600w, ' + p.photo600.replace("-600.", "-960.") + ' 960w, ' + p.photo1200 + ' 1200w" sizes="(max-width:599px) 88vw, (min-width:900px) 360px, 46vw" alt="' + p.title + '" draggable="false">' +
       '<div class="scrim"></div><i class="wash"></i>' +
       '<span class="cat"><i style="background:' + (DEC[p.category] || BRASS) + '"></i><span class="ct">' + p.category + '</span></span>' +
       '<span class="pp">' + IMG + '<span>8<span class="dd"> \u00b7 ' + DIST[p.slug] + '</span></span></span>' +
