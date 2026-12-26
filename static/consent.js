@@ -15,10 +15,13 @@
 
   // GA must never see sign-in tokens or one-time codes (web diary redirects): B14c294.
   var SECRET = /^(access_token|refresh_token|provider_token|provider_refresh_token|id_token|token|token_hash|code|join)$/;
+  // Travel dates and typed amounts sit in these pages' addresses: only the campaign tags go to GA, as the address or as the next page's referrer.
+  var INPUTS = /^\/(day-count|holidays|jet-lag|daylight|pt\/calculadora-iof-viagem|es\/presupuesto-viaje-dolar-tarjeta)(\.html)?\/?$/;
   function cleanUrl(u) {
     try {
-      var x = new URL(u), dirty = false;
-      Array.from(x.searchParams.keys()).forEach(function (k) { if (SECRET.test(k)) { x.searchParams.delete(k); dirty = true; } });
+      var x = new URL(u), dirty = false, inputs = INPUTS.test(x.pathname);
+      if (inputs && x.hash) { x.hash = ''; dirty = true; }
+      Array.from(x.searchParams.keys()).forEach(function (k) { if (SECRET.test(k) || (inputs && !/^(utm_|gclid$)/.test(k))) { x.searchParams.delete(k); dirty = true; } });
       var path = x.pathname.replace(/^((?:\/(?:pt|es))?\/[tm]\/)[^\/]+\/?/, '$1'); // private trip token, match code
       if (path !== x.pathname) { x.pathname = path; dirty = true; }
       if (/(^#|&)(access_token|refresh_token|provider_token|id_token|code)=/.test(x.hash)) { x.hash = ''; dirty = true; }
@@ -32,13 +35,8 @@
     gtag('consent', 'update', { analytics_storage: 'granted' });
     gtag('js', new Date());
     var cfg = { anonymize_ip: true };
-    if (cleanUrl(location.href) !== location.href) cfg.page_location = cleanUrl(location.href);
-    // Travel dates and typed amounts: set whatever the address says now (campaign tags only), so neither a shared link nor a later replaceState puts them into page_location.
-    if (/^\/(day-count|holidays|jet-lag|daylight|pt\/calculadora-iof-viagem|es\/presupuesto-viaje-dolar-tarjeta)(\.html)?\/?$/.test(location.pathname)) {
-      var utm = new URLSearchParams(location.search);
-      Array.from(utm.keys()).forEach(function (k) { if (!/^(utm_|gclid$)/.test(k)) utm.delete(k); });
-      cfg.page_location = location.origin + location.pathname + (utm.toString() ? '?' + utm : '');
-    }
+    // INPUTS pages set it even when the address is clean now, so a later replaceState cannot put dates or amounts into page_location.
+    if (INPUTS.test(location.pathname) || cleanUrl(location.href) !== location.href) cfg.page_location = cleanUrl(location.href);
     if (cleanUrl(document.referrer) !== document.referrer) cfg.page_referrer = cleanUrl(document.referrer);
     gtag('config', ID, cfg);
     var s = document.createElement('script');

@@ -106,19 +106,24 @@ test("an address without its dates asks for them instead of counting the example
 });
 
 test("analytics gets day-count's address without its query, whatever the address says at load", () => {
-  const config = (href) => {
+  const config = (href, referrer = "", key = "page_location") => {
     const el = () => ({ style: { setProperty() {}, removeProperty() {} }, classList: { add() {}, remove() {} }, setAttribute() {}, appendChild() {} });
-    const document = { documentElement: el(), head: el(), body: el(), cookie: "", referrer: "", readyState: "complete", createElement: el, addEventListener() {},
+    const document = { documentElement: el(), head: el(), body: el(), cookie: "", referrer, readyState: "complete", createElement: el, addEventListener() {},
       querySelector: () => null, querySelectorAll: () => [], getElementById: () => null };
     const window = { addEventListener() {} }, u = new URL(href);
     vm.runInNewContext(read("static/consent.js"), { window, document, location: u, localStorage: { getItem: () => "granted", setItem() {} }, navigator: { language: "en", userAgent: "" }, URL, URLSearchParams });
-    return Array.from(window.dataLayer.find((a) => a[0] === "config")).pop().page_location;
+    return Array.from(window.dataLayer.find((a) => a[0] === "config")).pop()[key];
   };
   assert.equal(config(`${O}/day-count.html`), `${O}/day-count.html`);
   assert.equal(config(`${O}/day-count?s=${STAYS}`), `${O}/day-count`);
   assert.equal(config(`${O}/layover.html?hours=9`), undefined);
   for (const page of ["holidays.html", "jet-lag.html", "daylight"]) // travel dates go, the campaign tags stay
     assert.equal(config(`${O}/${page}?country=PT&first=2027-03-20&from=2027-03-20&utm_source=x&last=2027-04-05`), `${O}/${page}?utm_source=x`);
+  // the next page's referrer is cleaned the same way
+  const from = (r) => config(`${O}/layover.html`, r, "page_referrer");
+  assert.equal(from(`${O}/es/presupuesto-viaje-dolar-tarjeta.html?usd=500&oficial=1000&utm_source=x`), `${O}/es/presupuesto-viaje-dolar-tarjeta.html?utm_source=x`);
+  assert.equal(from(`${O}/holidays.html?first=2027-03-20#a`), `${O}/holidays.html`);
+  assert.equal(from("https://www.google.com/"), undefined);
   // typed amounts
   assert.equal(config(`${O}/pt/calculadora-iof-viagem.html?valor=1.234,00&metodo=cartao`), `${O}/pt/calculadora-iof-viagem.html`);
   assert.equal(config(`${O}/es/presupuesto-viaje-dolar-tarjeta.html?usd=500&oficial=1000&utm_source=x`), `${O}/es/presupuesto-viaje-dolar-tarjeta.html?utm_source=x`);
