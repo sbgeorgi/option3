@@ -80,8 +80,8 @@
     <label><span data-pt="E-mail para a resposta" data-es="Correo para la respuesta">Email for the reply</span><input type="email" name="email" required autocomplete="email"></label>
     <button type="submit" data-pt="Enviar pedido" data-es="Enviar solicitud">Send request</button>
   </form>
+  <p><span data-pt="Usamos seus dados só para responder a este pedido. Veja a" data-es="Usamos tus datos solo para responder a esta solicitud. Consulta la">We use your details only to answer this request. See the</span> <a href="/privacypolicy.html" data-pt="Política de Privacidade" data-es="Política de Privacidad">Privacy Policy</a>. <span data-pt="Dúvidas:" data-es="¿Preguntas?">Questions:</span> <a href="mailto:support@nomadswipe.com">support@nomadswipe.com</a>.</p>
 <script>/* B37ac96: ?lang=pt|es shows this page in the venue's language, ?src= says which page sent it */(function(){var q=new URLSearchParams(location.search),l=q.get("lang"),s=q.get("src"),f=document.querySelector('form[name="venue-codes"]');if(/^[a-z0-9-]{1,40}$/.test(s||""))f.elements.src.value=s;if(l!=="pt"&&l!=="es")return;document.documentElement.lang=l==="pt"?"pt-BR":"es-419";document.querySelectorAll("[data-"+l+"]").forEach(function(e){e.textContent=e.getAttribute("data-"+l)});f.elements.locale.value=document.documentElement.lang;f.setAttribute("action","/thanks-venue-codes.html?lang="+l)})()</script>
-  <p>We use your details only to answer this request. See the <a href="/privacypolicy.html">Privacy Policy</a>. Questions: <a href="mailto:support@nomadswipe.com">support@nomadswipe.com</a>.</p>
 </main>
 
 <!-- ns-cta:start -->
