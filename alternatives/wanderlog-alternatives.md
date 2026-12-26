@@ -54,7 +54,7 @@ One number: Polarsteps says [23M+ explorers](https://www.polarsteps.com/plus) us
 
 A place card with Skip and Save.
 
-A sample Lisbon trip: 16 saved places on the map.
+A sample Lisbon trip: saved places on the map.
 
 ##### Where it beats Wanderlog
 

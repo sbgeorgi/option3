@@ -42,7 +42,7 @@ NomadSwipe is an app for Android and iPhone. You pick a city and it shows real p
 
 The free plan covers 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium, Monthly or Lifetime, removes those limits. Separately, up to 20 saved trips are available offline for up to 30 days after you open them online, and offline copies expire, so open a trip online again to refresh it.
 
-The trip map of the Lisbon sample trip, 16 places, from the app.
+The trip map of a Lisbon sample trip, from the app.
 
 The same trip as a list, sorted by rating, with label, favorite and directions buttons on each card.
 

@@ -40,11 +40,11 @@ The listing says the app is free to download, shows In-app purchases, and says a
 
 ##### Best for: choosing real places in a city by swiping
 
-NomadSwipe is a trip planner for Android and iPhone. You pick a city and swipe through real places one card at a time: right to save, left to skip. Each card shows the category, rating, distance and opening status. Saved places are pinned on a map for that trip, and the list sorts by rating, distance or A to Z. The Lisbon sample trip below has 16 places, all picked by swiping.
+NomadSwipe is a trip planner for Android and iPhone. You pick a city and swipe through real places one card at a time: right to save, left to skip. Each card shows the category, rating, distance and opening status. Saved places are pinned on a map for that trip, and the list sorts by rating, distance or A to Z. A Lisbon sample trip is shown below.
 
 A place card with Skip and Save. Screenshot taken 26 Dec 2026.
 
-The sample Lisbon trip on the map: 16 places, all picked by swiping. Screenshot taken 26 Dec 2026.
+The sample Lisbon trip on the map. Screenshot taken 26 Dec 2026.
 
 - Strength: you do not have to find the places first. The deck suggests them, and you keep the ones you choose.
 

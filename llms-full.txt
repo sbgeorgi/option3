@@ -1250,7 +1250,7 @@ NomadSwipe is a trip planner for Android and iPhone for finding places. You pick
 
 A place card with Skip and Save.
 
-A sample Lisbon trip on the map: 16 places, all picked by swiping ([see it as a 2-day plan](https://nomadswipe.com/alternatives/lisbon-2-day-itinerary.html)).
+A sample Lisbon trip on the map ([see a 2-day Lisbon plan](https://nomadswipe.com/alternatives/lisbon-2-day-itinerary.html)).
 
 The list view, sorted by rating, distance or A to Z.
 
@@ -1300,7 +1300,7 @@ NomadSwipe is an Android and iPhone trip planner for finding places. You pick a 
 
 A place card with Skip and Save.
 
-A sample Lisbon trip on the map: 16 places, all picked by swiping.
+A sample Lisbon trip on the map.
 
 The list view, sorted by rating, distance or A to Z.
 
@@ -1424,7 +1424,7 @@ NomadSwipe is an Android and iPhone trip planner. You pick a city and it deals r
 
 A place card with Skip and Save.
 
-A sample Lisbon trip: 16 saved places on the map.
+A sample Lisbon trip: saved places on the map.
 
 ##### Where it beats TripIt
 
@@ -1576,7 +1576,7 @@ NomadSwipe is an Android and iPhone trip planner for finding places. You pick a 
 
 A place card with Skip and Save.
 
-A sample Lisbon trip on the map: 16 saved places.
+A sample Lisbon trip on the map.
 
 The list view, sorted by rating, distance or A to Z.
 
@@ -1714,7 +1714,7 @@ NomadSwipe is a trip planner for Android and iPhone. You pick a city and it deal
 
 A place card with Skip and Save.
 
-A sample Lisbon trip: 16 saved places on the map.
+A sample Lisbon trip: saved places on the map.
 
 ##### Where it beats Roadtrippers
 
@@ -1974,7 +1974,7 @@ NomadSwipe is a trip planner for finding places on Android and iPhone. You pick 
 
 A place card with Skip and Save.
 
-A sample Lisbon trip on the map: 16 places, all picked by swiping.
+A sample Lisbon trip on the map.
 
 - Strength: a shortlist of places you chose yourself, before you have a plan, saved to a map.
 
@@ -3504,7 +3504,7 @@ URL: https://nomadswipe.com/alternatives/lisbon-2-day-itinerary.html
 
 ### Lisbon itinerary for 2 to 4 days, planned from 29 real places
 
-A Lisbon itinerary for 2 to 4 days: 16 places from the NomadSwipe store-listing sample trip, picked by swiping and pinned on a map, plus 13 more stored places for days 3 and 4. The stops are grouped by area, so each day mostly stays on one side of the city.
+A Lisbon itinerary for 2 to 4 days: 16 places from a NomadSwipe sample trip, picked by swiping and pinned on a map, plus 13 more stored places for days 3 and 4. The stops are grouped by area, so each day mostly stays on one side of the city.
 
 Aquarium
 
@@ -4936,7 +4936,7 @@ NomadSwipe is our app. NomadSwipe is a trip planner for Android and iPhone. You 
 
 A place card with Skip and Save.
 
-A sample Lisbon trip: 16 saved places on the map.
+A sample Lisbon trip: saved places on the map.
 
 ##### Where
 

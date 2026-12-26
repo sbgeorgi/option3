@@ -42,7 +42,7 @@ NomadSwipe is our app. NomadSwipe is a trip planner for Android and iPhone. You 
 
 A place card with Skip and Save.
 
-A sample Lisbon trip: 16 saved places on the map.
+A sample Lisbon trip: saved places on the map.
 
 ##### Where it is not a Rome2Rio alternative
 

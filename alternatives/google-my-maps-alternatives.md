@@ -66,7 +66,7 @@ NomadSwipe is an Android and iPhone app. You pick a city and it shows real place
 
 A place card with Skip and Save.
 
-The sample Lisbon trip on the map: 16 places picked by swiping.
+The sample Lisbon trip on the map.
 
 - Strength: you do not need a list first; the app puts real places in front of you and the map fills as you save.
 

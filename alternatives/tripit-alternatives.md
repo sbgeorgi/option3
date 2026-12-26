@@ -48,7 +48,7 @@ NomadSwipe is an Android and iPhone trip planner. You pick a city and it deals r
 
 A place card with Skip and Save.
 
-A sample Lisbon trip: 16 saved places on the map.
+A sample Lisbon trip: saved places on the map.
 
 ##### Where it beats TripIt
 

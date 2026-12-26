@@ -44,7 +44,7 @@ NomadSwipe is an Android and iPhone trip planner for finding places. You pick a 
 
 A place card with Skip and Save.
 
-A sample Lisbon trip on the map: 16 saved places.
+A sample Lisbon trip on the map.
 
 The list view, sorted by rating, distance or A to Z.
 
