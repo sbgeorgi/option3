@@ -32,6 +32,10 @@ function build(b, html, js) {
   one(/  <p>See also: /, '  <p><strong>Have a website?</strong> <a href="/embed/?src=' + b.src + '">Add five places for your city</a>.</p>\n  <p>See also: ');
   html = html.replace(/for-travel-agents/g, b.slug).replace(/\/go\/app\/agent\//g, "/go/app/" + b.place + "/")
     .replace(/travel-agent/g, b.src).replace(/<a href="for-hosts.html">Guest card for rental hosts<\/a> &middot; /, '<a href="for-hosts.html">Guest card for rental hosts</a> &middot; <a href="for-travel-agents.html">Links for travel advisors</a> &middot; ');
+  // The three-step "trip link" section is written per page: an output keeps its own block, a page without one gets none.
+  const own = /  <!-- own-places:start -->[\s\S]*?<!-- own-places:end -->\r?\n/;
+  const mine = fs.existsSync(page) && fs.readFileSync(page, "utf8").match(own);
+  html = html.replace(own, () => (mine ? mine[0] : ""));
   const out = js.replace(/for-travel-agents/g, b.slug).replace(/Travel-advisor city links \(B5ff2ae\): city \+ optional client tag/, "Buyer city links (B1319cb, built by tools/build-for-buyers.js): city + optional tag").replace(/\/go\/app\/agent\//g, "/go/app/" + b.place + "/")
     .replace(/travel-agent/g, b.src).replace(/travel advisor/g, b.who.replace(/^an? /, ""));
   const nl = /\r\n/.test(html) ? "\r\n" : "\n"; // keep the checkout's line endings: always writing CRLF failed the test in an LF worktree
