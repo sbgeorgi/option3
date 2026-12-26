@@ -4182,7 +4182,7 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fgoogle-maps-offline-trip-planner)
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google Maps come from Google's public Maps Help pages, listed under Sources. Updated 25 December 2026: the offline maps, create-a-list and Save favorite places pages were read again that day and the statements below still held.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google Maps come from Google's public Maps Help pages, listed under Sources. Updated 25 December 2026: the offline maps, create-a-list and Save favorite places pages were read again on 9 November 2026 and the statements below still held.
 
 The map itself is a separate question. Downloaded maps expire, and Google Maps tries to refresh one that has 15 days or less left when your phone is on Wi-Fi, per the offline maps page.
 
@@ -4208,7 +4208,7 @@ If you save places in NomadSwipe (Android and iPhone) instead, the listing says 
 
 I split Google's statements into things the pages say work, things they say do not, and things they do not mention. The third group is the one that surprises people on the day.
 
-Google Maps offline, as stated on Google Maps Help (read
+Google Maps offline, as stated on Google Maps
 
 ## Which Day Are Museums Closed? Monday, Across 17 Cities
 
@@ -10842,7 +10842,7 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fgaia-gps-alternatives)
 
-Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps were read on that day from their own pages and store listings, listed under Sources.
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps were read on 11 December 2026 from their own pages and store listings, listed under Sources.
 
 Gaia GPS is an outdoor navigation app for hiking, backpacking, off-roading and skiing, now part of Outside, Inc. People who search for a Gaia GPS replacement usually want one of four things: a lower price, a simpler map for day hikes, an open-source or free app, or a tool for the trip around the hike rather than the trail itself. This page compares six options read on one day, labels which need each one meets, and puts NomadSwipe second only because it meets the last need, not the first three.
 
@@ -10874,7 +10874,7 @@ Swipe the table sideways to see every column.
 
 Read on 11 December 2026 from each company’s own pages and Google Play listings. Prices and download counts are each company’s own figures; a dash means the pages read did not say.
 
-OptionBuilt for, as statedPrice,
+OptionBuilt for, as
 
 ## Is Wikiloc app free? Free tier vs Premium, Dec 2026
 

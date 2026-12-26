@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/google-maps-lists-alternative.html
 
 ### Google Maps List Limit and Lists Alternatives: 5 Apps Compared (2026)
 
-Updated 10 November 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google Maps and the other apps come from their public pages, linked in the text and listed under How I checked.
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google Maps and the other apps come from their public pages, linked in the text and listed under How I checked.
 
 Google Maps lists keep a city's saved places in the app you already use, shareable by link. Google's Save favorite places page says lists are limited to 3,000 entries; the 500 a 2024 article reports is on no Google page I read. Versus NomadSwipe, Mapstr, Wanderlog and Stippl. Transit: [apps like Citymapper](https://nomadswipe.com/alternatives/citymapper-alternatives.html), [is Citymapper worth it](https://nomadswipe.com/alternatives/is-citymapper-worth-it.html), [Citymapper after the Via deal](https://nomadswipe.com/alternatives/what-happened-to-citymapper.html).
 

@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/rome2rio-alternatives.html
 
 ### Apps Similar to Rome2Rio: 5 Alternatives in 2026
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about [Rome2Rio](https://nomadswipe.com/alternatives/what-happened-to-rome2rio.html) and the other apps come from their public pages, listed under Sources. Last updated 11 November 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about [Rome2Rio](https://nomadswipe.com/alternatives/what-happened-to-rome2rio.html) and the other apps come from their public pages, listed under Sources. Last updated 25 December 2026.
 
 Apps similar to Rome2Rio are Omio for booking the ticket in the app, NomadSwipe (Android and iPhone) for a different need, what to do once you arrive, then Trainline for train and bus tickets, Citymapper for live transit inside one city and Google Maps for directions and saved places. Rome2Rio answers “how do I get from A to B”. See also how to plan a trip on a map.
 

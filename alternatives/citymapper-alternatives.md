@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/citymapper-alternatives.html
 
 ### Apps Like Citymapper: 4 Alternatives in 2026
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Citymapper and the other apps come from their public pages, listed under Sources, and were checked on 12 November 2026. Updated 13 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Citymapper and the other apps come from their public pages, listed under Sources, and were checked on 12 November 2026. Updated 25 December 2026.
 
 Apps like Citymapper are Transit, Moovit and Google Maps for getting around a city by public transport, and [Rome2Rio](https://nomadswipe.com/alternatives/what-happened-to-rome2rio.html) for routes between cities. Transit's Google Play listing names 1,000+ cities and Moovit's more than 3,400. NomadSwipe is not a transit app: it helps you choose what to see. Before you commit to the app itself, read [is Citymapper worth it](https://nomadswipe.com/alternatives/is-citymapper-worth-it.html).
 

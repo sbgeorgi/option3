@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/organic-maps-alternatives.html
 
 ### Organic Maps Alternative Routes: What It Shows, and 3 Other Apps
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Organic Maps and the other apps come from their public pages, listed under Sources, and were checked on 13 November 2026. Updated 13 November 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Organic Maps and the other apps come from their public pages, listed under Sources, and were checked on 13 November 2026. Updated 25 December 2026.
 
 Organic Maps alternative routes exist: since its June 2026 update the app shows the shortest route beside the fastest, and the September update improved them. If you want another app for routing, CoMaps, OsmAnd and Google Maps offline are the three compared here. NomadSwipe (Android and iPhone) is not a navigation app. For how Organic Maps came out of Maps.me, see [what happened to Maps.me](https://nomadswipe.com/alternatives/what-happened-to-maps-me.html).
 

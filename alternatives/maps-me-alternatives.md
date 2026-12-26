@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/maps-me-alternatives.html
 
 ### Apps Like Maps.ME: 5 Offline Map Alternatives in 2026
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Maps.ME and the other apps come from their public pages, listed under Sources, and were checked on 11 November 2026. Last updated 11 November 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Maps.ME and the other apps come from their public pages, listed under Sources, and were checked on 11 November 2026. Last updated 25 December 2026.
 
 Apps like Maps.ME are Organic Maps, CoMaps, OsmAnd, HERE WeGo and Mapy.com, which all download maps for use without a signal. Organic Maps and CoMaps are the closest, both forks of the same code line, and both list no ads. NomadSwipe does not replace any of them: it helps you choose places for a trip, not navigate to them.
 

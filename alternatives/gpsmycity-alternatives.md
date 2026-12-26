@@ -6,7 +6,7 @@ Source: https://nomadswipe.com/alternatives/gpsmycity-alternatives.html
 
 GPSmyCity alternatives differ by the job. Pick one for narrated audio, one for day-by-day itineraries with reservations, or one for choosing your own places by swiping. This page compares five apps by the job each one fits best.
 
-Updated 14 November 2026. Disclosure: NomadSwipe (Android and iPhone) is our app and one of the options compared here.
+Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app and one of the options compared here.
 
 GPSmyCity is built around self-guided walking tours with offline maps, and its Google Play listing cites 1,800+ cities. If you want narrated audio, a day-by-day itinerary with reservations, or a way to choose places yourself by swiping, this page compares five options and says where each one fits. For ticketed tours and day trips instead, see apps like GetYourGuide, or the [GetYourGuide alternatives](https://nomadswipe.com/alternatives/apps-like-viator.html) that sell tours and tickets.
 
