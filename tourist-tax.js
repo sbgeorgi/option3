@@ -123,7 +123,7 @@
         { id: "r3", label: "Tourist rental, A/4, A/5", cents: 300, halfCents: 150, lowCents: 210, lowHalfCents: 100 }
       ],
       rule: "Overnight tax per person per night, for up to 5 consecutive nights. Hotels in the historic centre, Giudecca and the main hotel islands, 1 February to 31 December: 1 star 1.00; 2 stars 2.00; 3 stars 3.50; 4 stars 4.50; 5 stars 5.00. Tourist rentals anywhere in the municipality: 5.00, 4.00 or 3.00 by cadastral category. January rates are lower. Children under 10 are exempt and those aged 10 to 16 pay a reduced rate. Rates for stays to 31 March 2027.",
-      notes: ["The city's day-visitor access fee is a different charge and is not calculated here.", "The city has published new rates from 1 April 2027; they are not used here.", "Other lodging types and the lower hotel rates for the Lido, the other lagoon islands and the mainland are not offered here. A stay that crosses 1 February or 31 December has nights in two seasons: work out each part on its own."],
+      notes: ["The city's day-visitor access fee is a different charge and is not calculated here.", "New rates apply from 1 April 2027 (4-star hotel in the historic centre: 8.00); the calculator does not use them yet.", "Other lodging types and the lower hotel rates for the Lido, the other lagoon islands and the mainland are not offered here. A stay that crosses 1 February or 31 December has nights in two seasons: work out each part on its own."],
       source: "https://www.comune.venezia.it/it/content/tariffe-ids-dal-19052020", sourceLabel: "Comune di Venezia: Tariffe IDS (in Italian)"
     },
     vienna: {

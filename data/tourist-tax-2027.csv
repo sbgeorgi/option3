@@ -1,0 +1,12 @@
+city,currency,stay_december_2026,stay_february_2027,stay_july_2027,note,source_url,read_date,source_url_2,read_date_2
+Amsterdam,EUR,75.00,96.00,96.00,12.5% becomes 16% on 1 January 2027,https://www.amsterdam.nl/en/municipal-taxes/tourist-tax/,2026-12-24,,
+Barcelona,EUR,50.40,50.40,,Official rates run to 31 March 2027; the rate after that is not published in full,https://atc.gencat.cat/web/.content/atc_tributs/ieet/documents/IEET-info-rates-en.pdf,2026-12-14,,
+Brussels,EUR,15.00,15.00,15.00,"Charged per room, not per person; no 2027 change stated on the official page",https://be.brussels/en/taxes-finances/taxes/taxes-businesses-and-professional-activities/regional-tax-tourist-accommodation-establishments,2026-12-14,,
+Florence,EUR,42.00,42.00,42.00,No 2027 change stated on the official page,https://www.comune.firenze.it/imposta-di-soggiorno-informati,2026-12-24,,
+Lisbon,EUR,24.00,24.00,24.00,Same for every type of lodging; the city notice states no 2027 change,https://www.lisboa.pt/en/cidade-informa/news/detail/tourist-tax-on-overnight-stays-rises-to-4-euros,2026-12-14,,
+Paris,EUR,50.70,50.70,50.70,"The city says the 2027 rates equal 2026, subject to later legislation",https://taxedesejour.paris.fr/includes/download/rv3R1V-Les-tarifs-en-vigueur-a-partir-du-1er-janvier-2026.pdf?lang=en,2026-12-14,,
+Porto,EUR,18.00,18.00,18.00,Same for every type of lodging; no 2027 change stated on the official page,https://atividadeseconomicas.cm-porto.pt/alojamento-local/taxa-municipal-turistica-do-porto,2026-12-14,,
+Prague,CZK,300.00,300.00,300.00,"Same for every type of lodging, in koruna; no 2027 change stated on the official page",https://www.praha7.cz/potrebuji-zaridit/mistni-poplatky/mistni-poplatek-z-pobytu/,2026-12-24,,
+Rome,EUR,45.00,45.00,45.00,No 2027 change stated on the official page,https://www.comune.roma.it/web-resources/cms/documents/Nuove_tariffe_contributo_di_soggiorno_dal_01.10.2023_logo.pdf,2026-12-14,,
+Venice,EUR,27.00,27.00,48.00,4-star hotel in the historic centre: 4.50 becomes 8.00 per person per night on 1 April 2027,https://www.comune.venezia.it/it/content/tariffe-ids-dal-19052020,2026-12-24,https://www.comune.venezia.it/sites/comune.venezia.it/files/documenti/Tributi/ids/TARIFFE%20IDS%20in%20vigore%20dal%2001.04.2027.pdf,2026-12-26
+Vienna,EUR,30.00,30.00,48.00,5% becomes 8% on 1 July 2027,https://www.wien.gv.at/amtswege/ortstaxe,2026-12-14,,

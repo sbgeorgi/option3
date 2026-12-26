@@ -87,3 +87,15 @@ test("the day is the visitor's own, also just after local midnight and late on N
   assert.equal(dayOf(new Date(2027, 0, 1, 0, 30)), "2027-01-01");
   assert.equal(dayOf(new Date(2026, 11, 31, 23, 30)), "2026-12-31");
 });
+
+test("2027 table and CSV match the calculator, and only the three cities in the text rise", () => {
+  require("node:child_process").execFileSync(process.execPath, [path.join(__dirname, "..", "data", "tourist_tax_2027.js"), "--check"]);
+  const lines = fs.readFileSync(path.join(__dirname, "..", "data", "tourist-tax-2027.csv"), "utf8").trim().split(/\r?\n/).slice(1);
+  const csv = Object.fromEntries(lines.map((l) => [l.split(",")[0], l.split(",").slice(2, 5)]));
+  assert.deepEqual(csv.Amsterdam, ["75.00", "96.00", "96.00"]);
+  assert.deepEqual(csv.Venice, ["27.00", "27.00", "48.00"]);
+  assert.deepEqual(csv.Vienna, ["30.00", "30.00", "48.00"]);
+  assert.deepEqual(csv.Barcelona, ["50.40", "50.40", ""]);
+  assert.deepEqual(csv.Rome, ["45.00", "45.00", "45.00"]);
+  assert.deepEqual(Object.keys(csv).filter((c) => +csv[c][2] > +csv[c][0]).sort(), ["Amsterdam", "Venice", "Vienna"]);
+});
