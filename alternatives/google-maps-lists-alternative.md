@@ -44,7 +44,7 @@ The free plan covers 3 trips, 2 destination searches a month, 2 custom pins a mo
 
 The trip map of the Lisbon sample trip, 16 places, from the app.
 
-The same trip as a list, sorted by rating, with Directions, Website and Call on each card.
+The same trip as a list, sorted by rating, with label, favorite and directions buttons on each card.
 
 - Strength: a shortlist of places you chose yourself, before you have a plan, already on a map.
 

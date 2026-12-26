@@ -4072,7 +4072,7 @@ URL: https://nomadswipe.com/alternatives/budapest-3-day-itinerary.html
 
 ### Budapest itinerary for 3 days, planned from 24 real places
 
-This Budapest itinerary for 3 days uses 24 places from the NomadSwipe app's Budapest deck: Castle Hill on day one, the Parliament and central Pest on day two, and Andrássy út with the museums and the zoo on day three. Ratings and review counts are left off, because the stored snapshot they came from can no longer be checked.
+This Budapest itinerary for 3 days uses 24 places from the NomadSwipe app's Budapest deck: Castle Hill on day one, the Parliament and central Pest on day two, and Andrássy út with the museums and the zoo on day three. Ratings and review counts are left off, because the app no longer uses the snapshot they came from.
 
 Aquarium
 
@@ -4084,7 +4084,7 @@ Get the Budapest deck on iPhone or Android: swipe real places for this trip and 
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fbudapest-3-day-itinerary)
 
-Updated 11 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Built from the app's Budapest place data as read on 4 and 8 November 2026; neither snapshot is in the app's live place table now, so the figures are not re-checked.
+Updated 11 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Built from the app's Budapest place data as read on 4 and 8 November 2026; neither snapshot is in the app's live place table now, so the figures date from those reads.
 
 #### Before you start
 
@@ -4136,7 +4136,7 @@ Get the Abu Dhabi deck on iPhone or Android: swipe real places for this trip and
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fabu-dhabi-2-day-itinerary)
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Built from the app's Abu Dhabi place data as read on 7 November 2026 (rows last updated on 8 and 9 May 2026). That snapshot is no longer in the app's live place table, so its figures are not re-checked, and ratings are not shown.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Built from the app's Abu Dhabi place data as read on 7 November 2026 (rows last updated on 8 and 9 May 2026). That snapshot is no longer in the app's live place table, so its figures date from that read, and ratings are not shown.
 
 #### The plan at a glance
 

@@ -44,7 +44,7 @@ NomadSwipe is our app. It is an Android and iPhone app: pick a city and it deals
 
 A NomadSwipe place card, with Skip and Save.
 
-A saved trip on the map (the Lisbon sample trip from the store listing).
+A saved trip on the map (a Lisbon sample trip).
 
 A workable split: choose places in NomadSwipe, then open Citymapper, Transit or Google Maps for the route between them (this [route planner with public transport](https://nomadswipe.com/alternatives/which-trip-planner-with-public-transport.html) table compares six such apps). Its Play listing says up to 20 saved trips are available offline for up to 30 days after you open them online. The steps are in [saving places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html) and planning a trip on a map.
 

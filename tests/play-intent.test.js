@@ -31,6 +31,12 @@ for (const file of ["index.html", "pt/index.html", "trip-card/index.html"]) {
   });
 }
 
+for (const file of ["index.html", "pt/index.html"]) test(file + ": Android readers do not see the App Store badge (Bcb9300)", () => {
+  const html = read(file);
+  assert.ok(html.includes("html.ns-android #ios{display:none}"));
+  assert.ok(html.includes('if (/Android|CrOS/.test(navigator.userAgent)) document.documentElement.classList.add("ns-android");'));
+});
+
 // The redirect sits in the head, before anything that fetches fonts (B7f180c).
 const headScripts = (html) => {
   const m = /<script>\s*(\(function\(\)\{\s*var q=[\s\S]*?)<\/script>\s*<script src="\/static\/consent\.js"><\/script>\s*<script>(if\(NSGet\.go\)[^<]*)<\/script>/.exec(html);
