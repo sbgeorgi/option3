@@ -134,7 +134,7 @@ test("the guest message carries the card's exact link; a refused clipboard shows
   const link = hostLink("Lisboa", "Casa & Azul #1"), sent = new URL(els["hc-wa"].href);
   assert.equal(sent.origin + sent.pathname, "https://wa.me/");
   assert.equal(sent.searchParams.get("text"), els["hc-msg"].value);
-  assert.ok(els["hc-msg"].value.startsWith("Casa & Azul #1 te da la bienvenida. Desliza") && els["hc-msg"].value.endsWith("\n" + link));
+  assert.ok(els["hc-msg"].value.startsWith("Casa & Azul #1 te da la bienvenida. Desliza") && els["hc-msg"].value.endsWith("\n" + link + "\nEn iPhone: toca “Elegir una ciudad en su lugar” (o “Nuevo viaje” si permitiste la ubicación) y elige Lisboa."));
   assert.equal(els["hc-link"].textContent, link);
   assert.equal(els["hc-msg"].hidden, true);
   els["hc-copy"].on.click();
@@ -144,10 +144,13 @@ test("the guest message carries the card's exact link; a refused clipboard shows
 
 test("guidebook text: an optional tip in the card's language, counted apart from the QR card", () => {
   const { guidebookText, cardText } = require("../for-hosts.js");
-  for (const [lang, tip] of [["en", "Optional tip: swipe"], ["es", "Un consejo opcional: desliza"], ["pt", "Uma dica opcional: deslize"]]) {
+  for (const [lang, tip, ios] of [["en", "Optional tip: swipe", /^On iPhone: .*“Pick a city instead”.*“Start new trip”.* then Lisbon\.$/], ["es", "Un consejo opcional: desliza", /^En iPhone: .* elige Lisboa\.$/], ["pt", "Uma dica opcional: deslize", /^No iPhone: .* escolha Lisboa\.$/]]) {
     const s = guidebookText(cardText(lang, "Lisbon", "Casa Azul", "x"), hostLink("Lisbon", "Casa Azul"));
     assert.ok(s.startsWith(tip), s);
-    assert.ok(s.endsWith("https://nomadswipe.com/go/app/guidebook/lisbon-casa-azul?d=lisbon"), s);
+    const lines = s.split("\n");
+    assert.equal(lines.length, 3);
+    assert.equal(lines[1], "https://nomadswipe.com/go/app/guidebook/lisbon-casa-azul?d=lisbon");
+    assert.match(lines[2], ios);
     assert.doesNotMatch(s, /undefined|\{|check.?in/i);
   }
 });

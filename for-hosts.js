@@ -21,13 +21,16 @@
   var TEXT = {
     en: { lang: "en", hi: "Welcome", hiAt: "Welcome to {n}", title: "12 places to try in {c}", tips: "My own favourites: ______________________________",
       lead: "Swipe real places in {c}, keep the ones you like and see them on one map.", scan: "Scan to swipe the {c} deck",
-      free: "Free in the NomadSwipe app, on Android and iPhone", alt: "QR code that opens {u}" },
+      free: "Free in the NomadSwipe app, on Android and iPhone", alt: "QR code that opens {u}",
+      ios: "On iPhone: tap “Pick a city instead” (or “Start new trip” if you allowed location), then {c}." },
     es: { lang: "es", hi: "Te damos la bienvenida", hiAt: "{n} te da la bienvenida", title: "12 lugares para probar en {c}", tips: "Mis favoritos: ______________________________",
       lead: "Desliza lugares reales de {c}, guarda los que te gusten y míralos en un mapa.", scan: "Escanea y desliza los lugares de {c}",
-      free: "Gratis en la app NomadSwipe, para Android y iPhone", alt: "Código QR que abre {u}" },
+      free: "Gratis en la app NomadSwipe, para Android y iPhone", alt: "Código QR que abre {u}",
+      ios: "En iPhone: toca “Elegir una ciudad en su lugar” (o “Nuevo viaje” si permitiste la ubicación) y elige {c}." },
     pt: { lang: "pt-BR", hi: "Boas-vindas", hiAt: "{n} te dá as boas-vindas", title: "12 lugares para conhecer em {c}", tips: "Meus favoritos: ______________________________",
       lead: "Deslize por lugares reais em {c}, guarde os que gostar e veja todos num mapa.", scan: "Escaneie e deslize pelos lugares de {c}",
-      free: "Grátis no app NomadSwipe, para Android e iPhone", alt: "Código QR que abre {u}" }
+      free: "Grátis no app NomadSwipe, para Android e iPhone", alt: "Código QR que abre {u}",
+      ios: "No iPhone: toque em “Escolher uma cidade” (ou “Começar nova viagem” se você permitiu a localização) e escolha {c}." }
   };
   // Cities of the list whose name differs on a Spanish or Portuguese card: [es, pt].
   var NAMES = { "Mexico City": ["Ciudad de México", "Cidade do México"], "New York City": ["Nueva York", "Nova York"], London: ["Londres", "Londres"],
@@ -42,17 +45,18 @@
     var t = TEXT[lang] || TEXT.en, i = ["es", "pt"].indexOf(t.lang.slice(0, 2)), out = { lang: t.lang };
     var vals = { n: name, c: i >= 0 && NAMES.hasOwnProperty(city) ? NAMES[city][i] : city, u: link };
     var art = out.lang === "pt-BR" && PT_ARTICLE.hasOwnProperty(city) && PT_ARTICLE[city];
-    ["hi", "hiAt", "title", "tips", "lead", "scan", "free", "alt"].forEach(function (k) {
+    ["hi", "hiAt", "title", "tips", "lead", "scan", "free", "alt", "ios"].forEach(function (k) {
       var line = art ? t[k].replace("em {c}", "n" + art + " {c}").replace("de {c}", "d" + art + " {c}") : t[k];
       out[k] = line.replace(/\{([ncu])\}/g, function (_, v) { return vals[v]; }); // a function, so "$&" in a name stays text
     });
     return out;
   }
   // What a host sends before the guest arrives: the card's own lines in its language, then the card's link.
-  function guestMessage(t, name, link) { return (name ? t.hiAt : t.hi) + ". " + t.lead + " " + t.free + ".\n" + link; }
+  // hc-ios: the App Store drops ?d=, so an iPhone guest picks the city by hand (labels of iOS 1.0.2). Remove once the iPhone app opens the card's city.
+  function guestMessage(t, name, link) { return (name ? t.hiAt : t.hi) + ". " + t.lead + " " + t.free + ".\n" + link + "\n" + t.ios; }
   // The same card in a digital guidebook (Airbnb, Touch Stay): an optional tip, never a condition of the stay. Counted apart from the QR card.
   var TIP = { en: "Optional tip: ", es: "Un consejo opcional: ", "pt-BR": "Uma dica opcional: " };
-  function guidebookText(t, link) { return TIP[t.lang] + t.lead.charAt(0).toLowerCase() + t.lead.slice(1) + " " + t.free + ".\n" + link.replace(BASE, BASE.replace("/host/", "/guidebook/")); }
+  function guidebookText(t, link) { return TIP[t.lang] + t.lead.charAt(0).toLowerCase() + t.lead.slice(1) + " " + t.free + ".\n" + link.replace(BASE, BASE.replace("/host/", "/guidebook/")) + "\n" + t.ios; }
   // Scan-to-join Wi-Fi code (B0f4be6): \ ; , : and " are escaped; no password means an open network.
   var WIFI = { en: ["Scan to join the Wi-Fi", "Network: ", "Password: "], es: ["Escanea para conectarte al Wi-Fi", "Red: ", "Contraseña: "], "pt-BR": ["Escaneie para entrar no Wi-Fi", "Rede: ", "Senha: "] };
   function wifiCode(ssid, pass) {
