@@ -26,7 +26,11 @@
   citySel.add(new Option('Otro destino', ''));
   CITIES.forEach(function (c) { citySel.add(new Option(c[0], c[0])); });
 
+  var fields = { ciudad: citySel, usd: $('pv-usd'), dias: $('pv-days'), oficial: $('pv-off'), recargo: $('pv-pct'), mep: $('pv-mep') };
+  if (window.FormURL) FormURL.restore(fields); // un enlace compartido abre con sus números
+
   function run() {
+    $('share-row').hidden = true;
     var usd = parseFloat($('pv-usd').value), days = parseInt($('pv-days').value, 10);
     var r = calc(usd, parseFloat($('pv-off').value), parseFloat($('pv-pct').value), parseFloat($('pv-mep').value), days);
     if (!r) { out.innerHTML = '<p data-no-result>Completá el presupuesto y las tres cotizaciones con números mayores a cero (el recargo puede ser 0).</p>'; return; }
@@ -41,6 +45,10 @@
     h += '<p>Con estos números, pagar con tarjeta cuesta ' + esc(ars(Math.abs(d))) + (d > 0 ? ' más' : d < 0 ? ' menos' : ' lo mismo') + ' que comprar los dólares al MEP.</p>';
     if (city) h += '<p class="meta">En ' + esc(city[0]) + ' se paga en ' + esc(city[1]) + '. Si tu presupuesto está en otra moneda, pasalo a dólares antes con el <a href="/es/convertidor-de-moneda.html">convertidor de moneda</a>.</p>';
     out.innerHTML = h;
+    if (window.FormURL) { // los números van solo en el enlace compartido, nunca en la dirección de la página
+      $('share').setAttribute('data-share-url', FormURL.url(fields));
+      $('share-row').hidden = false;
+    }
   }
 
   var form = $('pv-form');

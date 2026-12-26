@@ -1,5 +1,5 @@
 """Print cards (Bac8af0): one A6 page per deck city at /print/<city>.html, and a "Print this card" link in the footer of
-that city's itinerary page. The browser makes the PDF (@page size A6); the QR is an inline SVG made with segno.
+that city's itinerary page. Cities with a host guest card (data/host-card-places.json) also get a "Hosting guests?" link to it. The browser makes the PDF (@page size A6); the QR is an inline SVG made with segno.
 
 QR target: https://nomadswipe.com/go/app/print/<city>?d=<city>. /go/app/<placement>/<slug> is the site's counted,
 device-routed link (netlify/edge-functions/go.js); ?d= opens the app on that city, only for cities in static/ns/dest.js KNOWN. Deck cities and counts come from data/city-places-2026-12.json.
@@ -17,7 +17,9 @@ import unicodedata
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 DECK = os.path.join(ROOT, "data", "city-places-2026-12.json")
 ALIAS = {"new-york-city": ["5-days-in-nyc-itinerary"]}  # itinerary pages whose file name does not start with the city slug
+HOST_CITIES = os.path.join(ROOT, "data", "host-card-places.json")
 LINK = '<a href="/print/{slug}.html">Print this card</a> '
+HOST_LINK = '<a href="/for-hosts.html?city={slug}">Hosting guests?</a> '
 ANCHOR = '<a href="/support.html">Support</a>'  # the footer link the print link goes in front of
 
 
@@ -79,7 +81,7 @@ body{{margin:0;background:#F5F3EF;color:#20201E;font:16px/1.4 Inter,system-ui,-a
 </style>
 </head>
 <body>
-<div class="bar"><button type="button" onclick="window.print()">Print this card</button><a href="/">nomadswipe.com</a></div>
+<div class="bar"><button type="button" onclick="window.print()">Print this card</button>{host}<a href="/">nomadswipe.com</a></div>
 <main class="card" data-qr-url="{url}">
 <div class="brand">NomadSwipe</div>
 <h1>{city}</h1>
@@ -96,19 +98,21 @@ body{{margin:0;background:#F5F3EF;color:#20201E;font:16px/1.4 Inter,system-ui,-a
 def main():
     deck = json.load(open(DECK, encoding="utf-8"))
     os.makedirs(os.path.join(ROOT, "print"), exist_ok=True)
+    hosted = {slug_of(c) for c in json.load(open(HOST_CITIES, encoding="utf-8"))["cities"]}
     linked = []
     for c in deck["cities"]:
         slug = slug_of(c["city"])
         url = qr_url(slug)
-        page = PAGE.format(city=html.escape(c["city"]), places=f"{c['places']} " if c["places"] >= 50 else "", url=html.escape(url), svg=qr_svg(url))
+        host = HOST_LINK.format(slug=slug) if slug in hosted else ""
+        page = PAGE.format(host=host, city=html.escape(c["city"]), places=f"{c['places']} " if c["places"] >= 50 else "", url=html.escape(url), svg=qr_svg(url))
         with open(os.path.join(ROOT, "print", slug + ".html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(page)
         stems = [os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, "alternatives", f"{slug}-*itinerary.html"))] + ALIAS.get(slug, [])
         for stem in stems:
             path = os.path.join(ROOT, "alternatives", stem + ".html")
             s = open(path, encoding="utf-8", newline="").read()  # newline="": the pages are CRLF
-            link = LINK.format(slug=slug)
-            if link in s:
+            link = "".join(x for x in (LINK.format(slug=slug), host) if x not in s)
+            if not link:
                 continue
             assert s.count(ANCHOR) == 1, f"{path}: footer anchor found {s.count(ANCHOR)} times"
             open(path, "w", encoding="utf-8", newline="").write(s.replace(ANCHOR, link + ANCHOR))

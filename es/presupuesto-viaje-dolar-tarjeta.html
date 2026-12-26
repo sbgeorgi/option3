@@ -109,7 +109,7 @@
           "name": "¿Se envía a algún servidor lo que escribo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. No hay descarga de cotizaciones ni envío de datos: las cuentas se hacen en tu navegador con lo que escribís."
+            "text": "No. No hay descarga de cotizaciones ni envío de datos: las cuentas se hacen en tu navegador con lo que escribís. Solo si compartís el resultado, tus números van en el enlace."
           }
         }
       ]
@@ -177,6 +177,7 @@
       <p><button type="submit" class="btn sec">Calcular</button></p>
     </form>
     <div id="result" aria-live="polite"><p data-no-result>Calculando&hellip;</p></div>
+    <p id="share-row" hidden><button type="button" class="btn sec" id="share" data-page-type="tool" data-copied="Enlace copiado"><span>Compartir el resultado</span></button><span id="share-status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></p>
   </section>
 
   <h2>Cómo leer el resultado</h2>
@@ -189,7 +190,7 @@
   <details><summary>¿Qué es el dólar tarjeta?</summary><p>Es el valor en pesos que te termina cobrando la tarjeta por cada dólar que gastás afuera: la cotización oficial más los recargos que apliquen. Los recargos cambian con las normas y con tu situación, así que en esta página lo cargás vos como porcentaje. Para saber el tuyo, mirá el resumen de la tarjeta.</p></details>
   <details><summary>¿De dónde salen las cotizaciones de ejemplo?</summary><p>Son valores de ejemplo del 18 de diciembre de 2026 tomados de DolarApi.com: oficial 1.650, dólar bolsa (MEP) 1.661,30 y tarjeta 2.145 pesos por dólar (oficial más 30 %). Cambian todos los días: reemplazalos por los de hoy antes de decidir.</p></details>
   <details><summary>¿Cuál conviene, pagar con tarjeta o comprar dólares MEP?</summary><p>Depende de tus cotizaciones y de los recargos que te apliquen. La calculadora compara las tres con los números que cargues y te muestra la diferencia en pesos entre pagar con tarjeta y comprar al MEP. No tiene en cuenta comisiones del broker ni del banco: sumalas al recargo si querés incluirlas.</p></details>
-  <details><summary>¿Se envía a algún servidor lo que escribo?</summary><p>No. No hay descarga de cotizaciones ni envío de datos: las cuentas se hacen en tu navegador con lo que escribís.</p></details>
+  <details><summary>¿Se envía a algún servidor lo que escribo?</summary><p>No. No hay descarga de cotizaciones ni envío de datos: las cuentas se hacen en tu navegador con lo que escribís. Solo si compartís el resultado, tus números van en el enlace.</p></details>
 
   <div class="cta">
     <p><strong>Ya sabés cuánto vas a gastar: ahora planeá qué ver.</strong> NomadSwipe es una app de planeación de viajes para Android y iPhone. Deslizás por lugares reales de una ciudad, guardás los que te gustan y ves todo tu viaje en un solo mapa.</p>
@@ -203,6 +204,7 @@
   <p>Valores de ejemplo: <a href="https://dolarapi.com/v1/dolares" rel="nofollow">DolarApi.com</a>, 18 de diciembre de 2026. Herramienta de planificación: confirmá las cotizaciones con tu banco antes de pagar.</p>
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">Guías</a> <a href="/support.html">Soporte</a> <a href="/privacypolicy.html">Privacidad</a> <a href="/terms.html">Términos</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookies</a></p>
 </div></footer>
+<script src="/static/form-url.js" defer></script>
 <script src="/static/share.js" defer></script>
 <script src="/es/presupuesto-viaje-dolar-tarjeta.js" defer></script>
 <!-- ns-cta:start -->

@@ -249,6 +249,7 @@
   <p>Valores de planejamento: confira a alíquota vigente e o custo total com o seu banco antes de viajar.</p>
   <p class="ns-foot"><a href="/pt/">NomadSwipe</a> <a href="/alternatives/">Guias</a> <a href="/pt/suporte.html">Suporte</a> <a href="/privacypolicy.html">Privacidade</a> <a href="/terms.html">Termos</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookies</a></p>
 </div></footer>
+<script src="/static/ns/result-qr.js"></script>
 <script id="iof-calc">
 // Rates read 2026-12-15 from Decreto 6.306/2007 art. 15-B (inciso VII, IX, X, XX), in basis points.
 var IOF_BP = { cartao: 350, saque: 350, prepago: 350, especie: 350 };
@@ -271,20 +272,24 @@ if (typeof module !== "undefined") module.exports = { parseBRL: parseBRL, iofCal
   if (!form) return;
   var next = document.getElementById("iof-next"), share = document.getElementById("share");
   var out = document.getElementById("result"), fmt = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  function query() { return "?" + new URLSearchParams({ valor: form.valor.value.trim(), metodo: form.metodo.value }); }
+  function qr(url) { if (typeof window !== "undefined" && window.NSResultQR) window.NSResultQR(url); }
   function run() {
     var raw = form.valor.value.trim();
     next.hidden = true;
+    qr(null);
     if (!raw) { out.innerHTML = '<p class="hint" data-no-result>Informe o valor em reais.</p>'; return; }
     var v = parseBRL(raw), r = v && iofCalc(v, form.metodo.value);
     if (!r) { out.innerHTML = '<p class="err" data-no-result>Informe um valor em reais maior que zero, por exemplo 1.000,00.</p>'; return; }
     out.innerHTML = '<p class="ok">IOF: ' + fmt.format(r.iof) + "</p><p>Alíquota de " + String(r.rate).replace(".", ",") + "% sobre " + fmt.format(v) + ".</p><p>Total com IOF: " + fmt.format(r.total) + "</p>";
     share.setAttribute("data-share-line", "IOF de " + fmt.format(v) + ": " + fmt.format(r.iof));
     next.hidden = false;
+    qr(location.origin + location.pathname + query());
   }
   form.addEventListener("input", run);
   form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
   // The shared link carries the value: written on change (not per keystroke), read back on open.
-  form.addEventListener("change", function () { try { history.replaceState(null, "", "?" + new URLSearchParams({ valor: form.valor.value.trim(), metodo: form.metodo.value })); } catch (e) {} });
+  form.addEventListener("change", function () { try { history.replaceState(null, "", query()); } catch (e) {} });
   var q = typeof location !== "undefined" && new URLSearchParams(location.search);
   if (q && q.get("valor")) { form.valor.value = q.get("valor"); if (q.get("metodo")) form.metodo.value = q.get("metodo"); run(); }
 })();

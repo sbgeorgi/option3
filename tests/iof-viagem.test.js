@@ -61,13 +61,17 @@ test("Play CTA goes through /pt/get.html; sitemap and internal links list the pa
 
 test("store link and share appear with a result, the share text names value and IOF", () => {
   const el = (extra) => Object.assign({ on: {}, attrs: {}, addEventListener(e, f) { this.on[e] = f; }, setAttribute(k, v) { this.attrs[k] = v; } }, extra);
+  let qr;
   const made = { "iof-form": el({ valor: { value: "1.000,00" }, metodo: { value: "cartao" } }), result: el(), "iof-next": el({ hidden: true }), share: el() };
-  require("node:vm").runInNewContext(/<script id="iof-calc">([\s\S]*?)<\/script>/.exec(html)[1], { document: { getElementById: (id) => made[id] }, Intl });
+  require("node:vm").runInNewContext(/<script id="iof-calc">([\s\S]*?)<\/script>/.exec(html)[1], { document: { getElementById: (id) => made[id] }, Intl, URLSearchParams,
+    location: { origin: "https://nomadswipe.com", pathname: "/pt/calculadora-iof-viagem.html", search: "" }, window: { NSResultQR: (u) => { qr = u; } } });
   made["iof-form"].on.input();
+  assert.equal(qr, "https://nomadswipe.com/pt/calculadora-iof-viagem.html?valor=1.000%2C00&metodo=cartao", "the desktop QR reopens this result");
   assert.equal(made["iof-next"].hidden, false);
   assert.equal(made.share.attrs["data-share-line"].replace(/\s/g, " "), "IOF de R$ 1.000,00: R$ 35,00");
   made["iof-form"].valor.value = "x";
   made["iof-form"].on.input();
+  assert.equal(qr, null);
   assert.equal(made["iof-next"].hidden, true);
   assert.match(html, /id="iof-next" hidden>[\s\S]*id="share"[\s\S]*href="\/go\/app\/result\/pt-calculadora-iof-viagem"[^>]*>Salve os lugares da viagem no NomadSwipe</);
   assert.ok(html.indexOf("</main>") < html.indexOf('<section class="ns-close"'), "the closing block is full width, outside main");

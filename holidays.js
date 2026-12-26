@@ -64,7 +64,8 @@
   function $(id) { return document.getElementById(id); }
   var form = $('hl-form'), sel = $('hl-country'), out = $('result'), store = window.localStorage;
   var fields = { country: sel, first: $('hl-from'), last: $('hl-to') }, share = $('share'), shareRow = $('share-row');
-  function say(html) { shareRow.hidden = true; out.innerHTML = html; }
+  function qr(url) { if (window.NSResultQR) window.NSResultQR(url, true); } // url holds the trip dates
+  function say(html) { shareRow.hidden = true; out.innerHTML = html; qr(null); }
   function fetchJSON(u) { return fetch(u); }
 
   Promise.all([getJSON('AvailableCountries', 'ns-hol-countries', fetchJSON, store), extras(fetchJSON, store)]).then(function (r) {
@@ -109,6 +110,7 @@
         share.setAttribute('data-share-url', link);
         share.setAttribute('data-share-line', list.length + ' public holiday' + (list.length > 1 ? 's' : '') + ' in ' + name + ', ' + span);
         shareRow.hidden = false;
+        qr(link);
       }
     }).catch(function (e) {
       var known = /^(Pick|The last|Keep)/.test(e.message);

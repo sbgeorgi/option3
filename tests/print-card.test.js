@@ -33,3 +33,17 @@ test("every Print this card link points at an existing card", () => {
   }
   assert.ok(n >= 5, `only ${n} itinerary pages link a card`);
 });
+
+test("cards and city pages offer the guest card only where the city has one", () => {
+  const hosts = Object.keys(JSON.parse(read("data/host-card-places.json")).cities).map(slug);
+  let n = 0;
+  for (const c of cities) {
+    const s = slug(c), link = `<a href="/for-hosts.html?city=${s}">Hosting guests?</a>`, html = read(`print/${s}.html`);
+    assert.equal(html.includes(link), hosts.includes(s), s);
+    if (hosts.includes(s)) assert.ok(html.indexOf(link) < html.indexOf("<main"), "in the bar, which print hides");
+  }
+  for (const f of fs.readdirSync(path.join(root, "alternatives")).filter((x) => x.endsWith(".html"))) {
+    for (const m of read(`alternatives/${f}`).matchAll(/for-hosts\.html\?city=([a-z0-9-]+)"/g)) { assert.ok(hosts.includes(m[1]), f); n++; }
+  }
+  assert.ok(n >= 5, `only ${n} city pages link the guest card`);
+});

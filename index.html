@@ -343,7 +343,7 @@ html.ns-ios #ios{order:-1}
 html.ns-android #ios{display:none}
 .qr{display:none}
 footer{flex:none;height:var(--foot)}
-footer nav{height:100%;display:flex;justify-content:space-between;align-items:stretch}
+footer nav{height:100%;display:flex;justify-content:space-between;align-items:stretch}footer .fp{white-space:nowrap}@media (max-width:699px){footer .fp{display:none}} /* no room in one line: the More sheet has this link too */
 footer a,footer button{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font:500 14px/1 var(--sans);color:var(--paper);text-decoration:none;border-radius:8px}
 footer a:hover,footer button:hover{text-decoration:underline;text-underline-offset:4px}
 
@@ -680,7 +680,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
 
 <footer>
   <nav aria-label="Footer">
-    <a href="/alternatives/">Guides</a><a href="/support.html">Support</a><a href="/about.html">About</a><a href="/privacypolicy.html">Privacy</a><a href="/terms.html">Terms</a><button id="more-btn" type="button">More</button>
+    <a href="/alternatives/">Guides</a><a href="/support.html">Support</a><a class="fp" href="/support.html#partners">For venues and hosts</a><a href="/about.html">About</a><a href="/privacypolicy.html">Privacy</a><a href="/terms.html">Terms</a><button id="more-btn" type="button">More</button>
   </nav>
 </footer>
 </div>
@@ -1164,6 +1164,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     </ul>
     <h3>Help</h3>
     <p>Questions and feedback go to <a href="/support.html">Support</a>, or email <a href="mailto:privacy@nomadswipe.com">privacy@nomadswipe.com</a>.</p>
+    <p>Run a venue or host guests? See the <a href="/support.html#partners">pages for venues and hosts</a>.</p>
     <h3>Small print</h3>
     <ul>
       <li><a href="/privacypolicy.html">Privacy</a></li>
