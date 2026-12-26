@@ -24,6 +24,7 @@ function build(b, html, js) {
   one(/mark it as a travel advisor link/, "mark it as " + b.who + " link");
   one(/<strong>Planning trips for clients\?<\/strong>[^<]*/, "<strong>" + b.ctaStrong + "</strong> " + b.ctaP);
   one(/Updated 13 December 2026/, "Updated 19 December 2026");
+  one(/"dateModified": "2026-12-13"/, `"dateModified": "2026-12-19"`);
   // A page held out of search (HOLD commits set noindex on the output) keeps the robots line it has on disk, so the revert still releases it.
   const robots = /<meta name="robots" content="[^"]*">/, page = path.join(root, b.slug + ".html");
   const kept = fs.existsSync(page) && fs.readFileSync(page, "utf8").match(robots);
