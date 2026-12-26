@@ -33,7 +33,7 @@
   <p>¿Ya tienes la tarjeta de NomadSwipe en una mesa? <a href="/venue-codes.html?lang=es&amp;src=es-venue">Pide un mes gratis de Premium para un cliente</a>.</p>
   <details>
     <summary><strong>Reclamar este lugar</strong> &mdash; ¿ya está en NomadSwipe y es tuyo?</summary>
-    <p>Gratis, sin tarjeta. Dinos cuál lugar es tuyo y a dónde debe llevar su tarjeta. Lo confirmaremos por correo antes de cambiar nada.</p>
+    <p>Gratis, sin tarjeta. Dinos cuál lugar es tuyo para corregir su horario o el enlace de su tarjeta, avisar que cerró o pedir que lo quitemos. Lo confirmaremos por correo antes de cambiar nada.</p>
     <form name="claim-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/es/thanks-claim-place.html">
       <input type="hidden" name="form-name" value="claim-place">
       <input type="hidden" name="locale" value="es-419">
@@ -44,6 +44,10 @@
       <p><label>Correo del negocio<br><input type="email" name="business_email" required autocomplete="email"></label></p>
       <p><label>Tu cargo<br><select name="role"><option value="owner">Dueño</option><option value="manager">Encargado</option><option value="marketing">Marketing</option><option value="other">Otro</option></select></label></p>
       <p><label>Enlace para la tarjeta (opcional: tu sitio o un enlace de Descarga la app)<br><input type="url" name="card_link" placeholder="https://"></label></p>
+      <p><label>Horario, como debe aparecer (opcional)<br><input name="hours" maxlength="160" placeholder="Lun a vie 8:00-17:00"></label></p>
+      <p><label><input type="checkbox" name="permanently_closed" value="yes" style="width:auto"> Este lugar cerró definitivamente</label></p>
+      <p><label><input type="checkbox" name="message" value="Remove my place" style="width:auto"> Quitar mi lugar de NomadSwipe</label></p>
+      <p><label><input type="checkbox" name="owner_confirms" value="yes" style="width:auto" required> Hablo en nombre de este lugar y estos datos son correctos</label></p>
       <p><button type="submit">Enviar reclamo</button></p>
     </form>
   </details>
