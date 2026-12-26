@@ -35,6 +35,7 @@ function build(b, html, js) {
   // The three-step "trip link" section is written per page: an output keeps its own block, a page without one gets none.
   const own = /  <!-- own-places:start -->[\s\S]*?<!-- own-places:end -->\r?\n/;
   const mine = fs.existsSync(page) && fs.readFileSync(page, "utf8").match(own);
+  if (mine && !own.test(html)) throw new Error("for-travel-agents.html lost its own-places block; " + b.slug + " would lose its section");
   html = html.replace(own, () => (mine ? mine[0] : ""));
   const out = js.replace(/for-travel-agents/g, b.slug).replace(/Travel-advisor city links \(B5ff2ae\): city \+ optional client tag/, "Buyer city links (B1319cb, built by tools/build-for-buyers.js): city + optional tag").replace(/\/go\/app\/agent\//g, "/go/app/" + b.place + "/")
     .replace(/travel-agent/g, b.src).replace(/travel advisor/g, b.who.replace(/^an? /, ""));

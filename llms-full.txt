@@ -2822,9 +2822,9 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 #### Send clients your own picks as a trip link
 
-- Make a trip and save your places. In the NomadSwipe app (Android or iPhone, free account, 3 trips on the free plan), start a trip for your city and save the places you picked for this client from its cards. Only those go with the link; anything you type under “My places” stays private. Google Maps lists cannot be imported: [open yours in the browser](https://nomadswipe.com/import-google-maps-list.html) and use it as a checklist.
+- Make a trip and save your places. In the NomadSwipe app (Android or iPhone, free account, 3 trips on the free plan), start a trip for your city and save the places you picked for this client from its cards. Only those go with the link. Google Maps lists cannot be imported: [open yours in the browser](https://nomadswipe.com/import-google-maps-list.html) and use it as a checklist.
 
-- Share its trip link. Open the trip's menu in Trips, tap “Share trip”, then “Share a link”. You get a nomadswipe.com/t/ address to send with your itinerary. Leave “Let them edit” off: each client who adds the trip gets their own copy, and your later changes do not reach it.
+- Share its trip link. Open the trip's menu in Trips, tap “Share trip”, then “Share a link”. You get a nomadswipe.com/t/ address to send with your itinerary. Leave “Let them edit” off: each client who adds the trip gets their own copy. Places you save later are added when they open the link again; places you remove stay in their copy.
 
 - What a client without the app sees. The trip's name, your username and the saved places (up to 100) with Google Maps and Apple Maps links, then the app store buttons; a computer shows a QR code to scan. After installing and signing up, the trip is in their Trips. On iPhone they open the link again and tap “Open the trip”.
 
@@ -2936,7 +2936,7 @@ Prefer picking places by swiping? Keep the ones you like and see them on one map
 
 #### What your client sees
 
-On Android the link opens NomadSwipe on Google Play, on an iPhone the App Store, and on a computer a page with a QR code to scan with a phone. In the app your client swipes real places in the city, keeps the ones they like and sees their trip on one map. The 12 places listed above are the most-reviewed places in the NomadSwipe deck for each city, mixed across sights, parks, food and bars, with chains and hotels left out. They are a starting point, not your recommendation, so add your own picks to the
+On Android the link opens NomadSwipe on Google Play, on an iPhone the App Store, and on a computer a page with a QR code to scan with a phone. In the app your client swipes real places in the city, keeps the ones they like and sees their trip on one map. The 12 places listed above are the most-reviewed places in the NomadSwipe deck for each city, mixed across sights, parks, food and bars, with chains and hotels left out. They are a starting point, not your recommendation, so add your own
 
 ## Do Indian passport holders need a visa? 11 deck-city countries | NomadSwipe
 
