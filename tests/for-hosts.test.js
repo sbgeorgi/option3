@@ -28,7 +28,7 @@ test("the card link opens its city after install and keeps the counted slug", as
   for (const c of [...Object.keys(d.cities), "São Paulo"]) {
     const link = hostLink(c, "Casa Azul"), ref = await referrer(link);
     assert.equal(new URL(link).pathname, "/go/app/host/" + hostSlug(c, "Casa Azul"));
-    assert.equal(ref.get("nsdest"), destSlug(c) || null, c);
+    assert.equal(ref.get("nsdest"), c === "Bali" ? "denpasar" : destSlug(c) || null, c); // the app's only "Bali" is in Cameroon (go.js APP_CITY)
     assert.equal(ref.get("utm_campaign"), hostSlug(c, "Casa Azul"), c);
     assert.equal(ref.get("utm_medium"), "host", c);
   }

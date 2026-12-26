@@ -23,7 +23,7 @@
     var s = slug(name);
     if (!s) return url;
     if (url.indexOf("/go/") === 0) return url + (url.indexOf("?") < 0 ? "?" : "&") + "d=" + s;
-    return /[?&]referrer=[^&]*$/.test(url) ? url + "%26nsdest%3D" + s : url; // referrer is the last parameter on every site Play link
+    return /[?&]referrer=[^&]*$/.test(url) ? url + "%26nsdest%3D" + (s === "bali" ? "denpasar" : s) : url; // referrer is the last parameter on every site Play link; the app's only "Bali" is a town in Cameroon (go.js APP_CITY does the same for /go/ links)
   }
 
   function apply(name, sel) {

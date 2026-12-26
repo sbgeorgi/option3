@@ -34,7 +34,7 @@ test("the form link opens its city after install and keeps path and utm values",
   for (const c of [...Object.keys(d.cities), "São Paulo"]) {
     const link = cityLink(c, "Acme Travel"), ref = await referrer(link);
     assert.ok(link.startsWith(agentLink(c, "Acme Travel") + "&d="), c);
-    assert.equal(ref.get("nsdest"), slugify(c), c);
+    assert.equal(ref.get("nsdest"), c === "Bali" ? "denpasar" : slugify(c), c); // the app's only "Bali" is in Cameroon (go.js APP_CITY)
     assert.equal(ref.get("utm_source"), "travel-agent", c);
     assert.equal(ref.get("utm_medium"), "referral", c);
     assert.equal(ref.get("utm_campaign"), agentSlug(c, "Acme Travel"), c);

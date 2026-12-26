@@ -209,6 +209,15 @@ test("?d=<city slug> adds nsdest to the Play referrer; a bad slug is dropped", a
   for (const d of ["a%26b", "-x", "x--y", "a".repeat(65), ""]) assert.equal((await run("/go/play/inline/x-y?d=" + d)).res.headers.get("location"), (await run("/go/play/inline/x-y")).res.headers.get("location"));
 });
 
+test("a city whose name opens the wrong country in the app is renamed or left out (B217a04)", async () => {
+  const ref = async (p) => new URL((await run(p)).res.headers.get("location")).searchParams.get("referrer");
+  assert.match(await ref("/go/play/inline/x-y?d=bali"), /&nsdest=denpasar$/);
+  assert.doesNotMatch(await ref("/go/play/inline/x-y?d=las-vegas"), /nsdest/);
+  assert.doesNotMatch(await ref("/go/play/inline/las-vegas-2-day-itinerary"), /city-/);
+  assert.match(await ref("/go/play/inline/lisbon-2-day-itinerary"), /utm_content=city-lisbon/);
+  assert.match(await ref("/go/play/inline/5-days-in-nyc-itinerary"), /utm_content=city-new-york-city/);
+});
+
 test("a computer keeps s and d on the way to /get; a bad d is dropped (B2902da)", async () => {
   const loc = async (p) => (await run(p, { ua: MAC })).res.headers.get("location");
   assert.equal(await loc("/go/app/top/x-y?d=lisbon"), "/get?s=x-y&d=lisbon");

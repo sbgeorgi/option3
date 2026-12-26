@@ -4,13 +4,18 @@ import { device, isHuman, optedOut, prefetched, count, later } from "../lib/ns-c
 // City pages (<city>-2-day-itinerary, 5-days-in-<city>-itinerary, best-travel-app-for-, how-to-plan-a-trip-to-, best-time-, how-much-is-a-week-in-, what-is-closed-on-monday-in-<city>) add utm_content=city-<city>: the exact shape
 // the app's parseInstallDest reads (lib/tripShareLinks.ts) to open that city's deck on first launch. shortcut: slug patterns, not a page list; add a pattern per new city page family.
 const CITY = /^(?:([a-z0-9]+(?:-[a-z0-9]+)*)-(?:\d+|two|three)-day-itinerary|\d+-days-in-([a-z0-9-]+)-itinerary|(?:best-travel-app-for|how-to-plan-a-trip-to|best-time|how-much-is-a-week-in|what-is-closed-on-monday-in)-([a-z0-9-]+))$/;
-const cityOf = (slug) => { const m = CITY.exec(slug || ""); const c = m && (m[1] || m[2] || m[3]); return c === "nyc" ? "new-york-city" : c; };  // the app matches the city's full name
+// The app opens the first city with exactly this name, so these need another name, or none (its default deck beats a wrong country): Bali is
+// Cameroon's, Las Vegas Honduras's, Valencia Venezuela's. shortcut: hand list, checked 2026-12-26; drop las-vegas once most phones have the app fix (B217a04).
+const APP_CITY = { nyc: "new-york-city", bali: "denpasar", "las-vegas": "", valencia: "" };
+const appCity = (c) => (Object.hasOwn(APP_CITY, c) ? APP_CITY[c] : c);
+const cityOf = (slug) => { const m = CITY.exec(slug || ""); return m ? appCity(m[1] || m[2] || m[3]) : ""; };
 // extra rides only in the install referrer: the app reads nsdates there to date the first trip (lib/tripShareLinks.ts, B6ec232).
 // utm_* a share link arrived with (Bb23ac4) replace the defaults in the Play referrer; anything outside UTM_IN is dropped.
 const UTM_IN = /^[A-Za-z0-9_.-]{1,64}$/;
 const utmIn = (sp) => Object.fromEntries(["utm_source", "utm_medium", "utm_campaign", "utm_content"].filter((k) => UTM_IN.test(sp.get(k) || "")).map((k) => [k, sp.get(k)]));
 const PLAY = (medium, campaign, dest, extra = "", inc = {}) => {
   const city = cityOf(campaign);
+  dest = appCity(dest);
   const q = Object.entries({ utm_source: "nomadswipe.com", utm_medium: medium, utm_campaign: campaign, ...(city && { utm_content: `city-${city}` }), ...inc }).map((p) => p.join("=")).join("&");
   if (!dest && inc.utm_content) dest = city;  // the link's own utm_content replaced city-<slug>: keep the city in nsdest
   // nsdest=<city slug> in the referrer: the app opens its first deck on that city (lib/tripShareLinks.ts parseInstallDest)
