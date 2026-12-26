@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import handler from "../edge-functions/mcp.js";
+import goHandler from "../edge-functions/go.js";
+const GO = "https://nomadswipe.com/go/";
 
 const ROW = { id: "ChIJ1", name: "Time Out Market", city: "Lisbon", category: "food court", description: "Food hall" };
 globalThis.fetch = async () => ({ ok: true, json: async () => [ROW] });
@@ -16,12 +18,13 @@ test("every tool has a title and readOnlyHint (directory requirement)", async ()
   for (const t of j.result.tools) { assert.ok(t.title && t.annotations.title === t.title, t.name); assert.equal(t.annotations.readOnlyHint, true); } });
 test("search Lisbon", async () => { const j = await (await post(rpc("tools/call", { name: "search_city_places", arguments: { city: "Lisbon", limit: 5 } }))).json();
   const d = JSON.parse(j.result.content[0].text); assert.equal(d.places[0].city, "Lisbon"); assert.equal(d.note, undefined);
-  assert.match(d.places[0].play_link, /id=com\.gchertkov\.SwipeNomad&referrer=utm_source%3Dmcp%26utm_content%3Dmcp$/);
-  for (const l of [d.places[0].app_store_link, d.app_store_link]) assert.equal(l, "https://apps.apple.com/app/id6825559595?ct=mcp-mcp"); });
+  assert.equal(d.places[0].play_link, GO + "play/result/mcp?utm_source=mcp&d=lisbon");
+  for (const l of [d.places[0].app_store_link, d.app_store_link]) assert.equal(l, GO + "ios/result/mcp?utm_source=mcp&d=lisbon");
+  assert.equal(d.get_the_app, GO + "app/result/mcp?utm_source=mcp&d=lisbon"); });
 test("empty city names the app and both stores", async () => { const real = globalThis.fetch; globalThis.fetch = async () => ({ ok: true, json: async () => [] });
   const j = await (await post(rpc("tools/call", { name: "search_city_places", arguments: { city: "Zzyzx" } }))).json(); globalThis.fetch = real;
   const d = JSON.parse(j.result.content[0].text); assert.equal(d.note, "NomadSwipe works in any city: open the app and search Zzyzx");
-  assert.match(d.get_the_app, /play\.google\.com/); assert.match(d.app_store_link, /apps\.apple\.com/); });
+  assert.equal(d.get_the_app, GO + "app/result/mcp?utm_source=mcp"); assert.equal(d.app_store_link, GO + "ios/result/mcp?utm_source=mcp"); });
 test("get_place", async () => { const j = await (await post(rpc("tools/call", { name: "get_place", arguments: { id: "ChIJ1" } }))).json();
   assert.equal(JSON.parse(j.result.content[0].text).name, "Time Out Market"); });
 const call = async (args) => JSON.parse((await (await post(rpc("tools/call", { name: "map_places", arguments: args }))).json()).result.content[0].text);
@@ -72,7 +75,7 @@ test("skills/list, skills/get and resources/read agree; digest matches bytes", a
   const g = (await (await mpost("skills/get", { uri: l[0].uri })).json()).result.skill; assert.deepEqual(g, l[0]);
   const t = (await (await mpost("resources/read", { uri: l[0].uri })).json()).result.contents[0].text, b = Buffer.from(t);
   assert.equal(l[0].resources[0].size, b.length); assert.equal(l[0].resources[0].digest, "sha256:" + createHash("sha256").update(b).digest("hex"));
-  assert.match(t, new RegExp(`^---\nname: ${l[0].frontmatter.name}\n`)); assert.match(t, /search_city_places/); assert.match(t, /cities\/lisbon\.md/); assert.match(t, /id=com\.gchertkov\.SwipeNomad/); });
+  assert.match(t, new RegExp(`^---\nname: ${l[0].frontmatter.name}\n`)); assert.match(t, /search_city_places/); assert.match(t, /cities\/lisbon\.md/); assert.ok(t.includes(`Google Play ${GO}play/result/mcp?utm_source=mcp , App Store ${GO}ios/result/mcp?utm_source=mcp`)); });
 test("modern tools/call works; unknown skill and version errors", async () => {
   const j = await (await mpost("tools/call", { name: "get_place", arguments: { id: "ChIJ1" } })).json(); assert.equal(JSON.parse(j.result.content[0].text).name, "Time Out Market");
   assert.equal((await (await mpost("skills/get", { uri: "skill://nope/SKILL.md" })).json()).error.code, -32602);
@@ -80,3 +83,69 @@ test("modern tools/call works; unknown skill and version errors", async () => {
   assert.equal(r.status, 400); assert.equal((await r.json()).error.code, -32022); });
 test("legacy initialize does not advertise skills", async () => { const j = await (await post(rpc("initialize", { protocolVersion: "2025-06-18" }))).json();
   assert.deepEqual(j.result.capabilities, { tools: { listChanged: false } }); });
+
+// The app links, followed through go.js: where each device ends up, and that the tap is counted.
+const tool = async (name, args, rows = [ROW]) => { const real = globalThis.fetch; globalThis.fetch = async () => ({ ok: true, json: async () => rows });
+  const j = await (await post(rpc("tools/call", { name, arguments: args }))).json(); globalThis.fetch = real; return JSON.parse(j.result.content[0].text); };
+const UA = { android: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36",
+  iphone: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+  desktop: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36" };
+async function follow(link, dev) {
+  const real = globalThis.fetch, counted = [];
+  globalThis.fetch = async (u, o) => (counted.push(JSON.parse(o.body)), { ok: true });
+  const r = await goHandler(new Request(link, { headers: { "user-agent": UA[dev], "sec-fetch-user": "?1", "sec-fetch-mode": "navigate" } }), {});
+  globalThis.fetch = real;
+  assert.equal(r.status, 302);
+  return { to: r.headers.get("location"), counted };
+}
+const REF = "utm_source=mcp&utm_medium=result&utm_campaign=mcp";
+const PLAYURL = (nsdest) => `https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&${REF}&referrer=${encodeURIComponent(REF + (nsdest ? "&nsdest=" + nsdest : ""))}`;
+const APPLE = "https://apps.apple.com/app/id6825559595?ct=result-mcp";
+
+test("app links through go.js: store per device, city where it can travel, tap counted", async () => {
+  for (const [city, d] of [["Lisbon", "lisbon"], ["Zzyzx", ""]]) {
+    const a = await tool("search_city_places", { city }, []);
+    const c = (await tool("search_city_places", { city }, [{ ...ROW, city }])).places[0];
+    const q = d ? "d=" + d + "&" : "";
+    // [link, android, iphone, desktop, what counted per device]
+    for (const [link, ...want] of [
+      [a.get_the_app, PLAYURL(d), APPLE, `/get?s=mcp&${q}utm_source=mcp`, ["result", "as-result", "get-result"]],
+      [c.play_link, PLAYURL(d), APPLE, PLAYURL(d), ["result", "as-result", "result"]],
+      // go.js drops d= on /go/ios, and sends an Android or Windows reader elsewhere than the App Store
+      [c.app_store_link, PLAYURL(""), APPLE, "/get?s=mcp&utm_source=mcp", ["result", "as-result", "get-result"]],
+    ]) {
+      const whats = want.pop();
+      for (const [i, dev] of ["android", "iphone", "desktop"].entries()) {
+        const { to, counted } = await follow(link, dev);
+        assert.equal(to, want[i], `${city} ${dev} ${link}`);
+        assert.deepEqual(counted.map((x) => [x.p_slug, x.p_what]), [["mcp", whats[i]]], `${city} ${dev} ${link}`);
+      }
+    }
+  }
+});
+test("d= carries only a city the app opens, in the app's spelling", async () => {
+  const d = async (asked, city) => new URL((await tool("search_city_places", { city: asked }, [{ ...ROW, city }])).places[0].play_link).searchParams.get("d");
+  assert.equal(await d("nyc", "New York City"), "new-york-city");
+  assert.equal(await d("Rio", "Rio de Janeiro"), "rio-de-janeiro");
+  assert.equal(await d("Japan", "Tokyo"), "tokyo");
+  assert.equal(await d("Krakow", "Kraków"), "krakow");
+  assert.equal(await d("Valencia", "Valencia"), null);
+  assert.equal(await d("Paris, Texas", "Paris"), null);
+  for (const [asked, want] of [["New York", "new-york-city"], ["Rio", "rio-de-janeiro"], ['x"&d=rome&to=/a', null], ["constructor", null]]) {
+    const a = await tool("search_city_places", { city: asked }, []);
+    assert.equal(new URL(a.get_the_app).searchParams.get("d"), want, asked);
+    assert.deepEqual([...new URL(a.get_the_app).searchParams.keys()], want ? ["utm_source", "d"] : ["utm_source"], asked);
+  }
+});
+test("app city list matches static/ns/dest.js", async () => {
+  const { slug } = (await import("../../static/ns/dest.js")).default;
+  const { readFileSync } = await import("node:fs");
+  const read = (f) => readFileSync(new URL(f, import.meta.url), "utf8");
+  const list = (src, name) => [...src.match(new RegExp(name + String.raw` = \(([^)]*)\)`))[1].matchAll(/"([^"]*)"/g)].map((m) => m[1]).join("").trim().split(/\s+/);
+  const site = list(read("../../static/ns/dest.js"), "KNOWN");
+  assert.deepEqual(list(read("../edge-functions/mcp.js"), "APP_CITIES"), site);
+  for (const name of [...site, "Nueva York", "Marrakech", "Lisboa", "Roma", "Londres", "Tokio", "Ciudad de México", "Santiago de Chile", "Bali (Denpasar)", "Miami"]) {
+    const a = await tool("search_city_places", { city: name.replace(/-/g, " ") }, []);
+    assert.equal(new URL(a.get_the_app).searchParams.get("d") || "", slug(name.replace(/-/g, " ")), name);
+  }
+});
