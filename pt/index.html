@@ -639,7 +639,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     var el = document.createElement("article");
     el.className = "card";
     el.innerHTML =
-      '<img class="pic" src="' + p.photo600 + '" srcset="' + p.photo600 + ' 600w, ' + p.photo1200 + ' 1200w" sizes="(max-width:599px) 88vw, (min-width:900px) 360px, 46vw" alt="' + p.title + '" draggable="false">' +
+      '<img class="pic" src="' + p.photo600 + '" srcset="' + p.photo600 + ' 600w, ' + p.photo600.replace("-600.", "-828.") + ' 828w, ' + p.photo1200 + ' 1200w" sizes="(max-width:599px) 88vw, (min-width:900px) 360px, 46vw" alt="' + p.title + '" draggable="false">' +
       '<div class="scrim"></div><i class="wash"></i>' +
       '<span class="cat"><i style="background:' + (DEC[p.category] || BRASS) + '"></i><span class="ct">' + p.category + '</span></span>' +
       '<span class="pp">' + IMG + '<span>8<span class="dd"> \u00b7 ' + DIST[p.slug] + '</span></span></span>' +
