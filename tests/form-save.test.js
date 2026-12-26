@@ -52,6 +52,7 @@ test("a request that was not saved never looks like success", async () => {
   for (const answer of [() => new Response("no", { status: 500 }), () => { throw new TypeError("down"); }])
     assert.equal((await post("/thanks-add-place.html", ADD, { answer })).to, "/thanks-add-place.html#not-saved");
   assert.equal((await post("/thanks-add-place.html", { "form-name": "other" })).to, "/thanks-add-place.html#not-saved");
+  assert.equal((await post("/thanks-add-place.html", ADD, { answer: () => new Response("false") })).to, "/thanks-add-place.html#not-new");
 });
 
 test("bots and other sites save nothing", async () => {
@@ -97,6 +98,7 @@ test("every form that posts to a thank-you page is covered, and that page has it
   for (const p of config.path) {
     const page = fs.readFileSync(path.join(root, p), "utf8");
     assert.match(page, /<p id="not-saved" class="ns-note">/, p);
+    assert.match(page, /<p id="not-new" class="ns-note">/, p);
     if (p.includes("add-place")) assert.match(page, /<p id="no-photo" class="ns-note">/, p);
   }
 });

@@ -81,7 +81,7 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var slug = linkSlug(document.getElementById("tc-link").value);
-    if (!slug) { out.textContent = "Paste the whole link. It has /go/app/ or /go/play/ in it."; return; }
+    if (!slug) { out.textContent = "Paste the whole link from your card. It has /go/app/ or /go/play/ in it."; return; }
     out.textContent = "Looking it up.";
     return fetch("https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/ns_slug_taps", { method: "POST",
       headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ p_slug: slug }) })

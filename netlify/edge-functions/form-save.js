@@ -1,7 +1,7 @@
 // Partner forms (add a place, claim a place, venue codes, creator codes) post to their thank-you page. Netlify's form
 // detection is off, so such a POST answered 404 and the request was lost (Bb30670). This saves it with the same RPC and field
 // map as functions/submission-created.js (tests/form-save.test.js holds the two together), then shows the thank-you page.
-// The photo is not kept: #no-photo on the thank-you page says so. #not-saved says a request did not reach us.
+// The photo is not kept: #no-photo on the thank-you page says so. #not-saved says a request did not reach us, #not-new that it was a duplicate or over the limit.
 const RPC = "https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/submit_venue_request";
 const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0aHh1aW5uYnVkbGR3a2x4bHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNzEzMDIsImV4cCI6MjA0ODc0NzMwMn0.N0cETuqoMl0GGiEKdwpb-R2zXxU1wLE5BVoa0zocMuU"; // public by design, same key as mcp.js
 const FORMS = { "add-place": "add-place", "add-place-photo": "add-place", "claim-place": "claim-place", "venue-codes": "venue-codes", "creator-codes": "creator-codes" };
@@ -49,7 +49,7 @@ async function save(form, d, page) {
     body: JSON.stringify({ p_form_name: form, p_data: data }),
   });
   if (!r.ok) throw new Error("save answered " + r.status);
-  if ((await r.json()) !== true) console.log("form-save: not saved (duplicate or over limit)", form);
+  return (await r.json()) === true; // false: a duplicate, or over the hourly or daily limit
 }
 
 export default async (request, context) => {
@@ -69,7 +69,7 @@ export default async (request, context) => {
     if (str(d["bot-field"])) return page(); // a bot: look like success, save nothing
     const name = str(d["form-name"]);
     if (!Object.hasOwn(FORMS, name)) return page("#not-saved");
-    await save(FORMS[name], d, fromPage(request, str(d.src, 41)));
+    if (!(await save(FORMS[name], d, fromPage(request, str(d.src, 41))))) return page("#not-new");
     return page(d.photo?.size > 0 ? "#no-photo" : "");
   } catch (e) {
     console.log("form-save: failed", e && e.name); // never the fields

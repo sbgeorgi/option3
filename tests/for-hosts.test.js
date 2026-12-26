@@ -141,7 +141,7 @@ test("guidebook text: an optional tip in the card's language, counted apart from
   const { guidebookText, cardText } = require("../for-hosts.js");
   for (const [lang, tip] of [["en", "Optional tip: swipe"], ["es", "Un consejo opcional: desliza"], ["pt", "Uma dica opcional: deslize"]]) {
     const s = guidebookText(cardText(lang, "Lisbon", "Casa Azul", "x"), hostLink("Lisbon", "Casa Azul"));
-    assert.ok(s.includes(tip), s);
+    assert.ok(s.startsWith(tip), s);
     assert.ok(s.endsWith("https://nomadswipe.com/go/app/guidebook/lisbon-casa-azul?d=lisbon"), s);
     assert.doesNotMatch(s, /undefined|\{|check.?in/i);
   }

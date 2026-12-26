@@ -52,7 +52,7 @@
   function guestMessage(t, name, link) { return (name ? t.hiAt : t.hi) + ". " + t.lead + " " + t.free + ".\n" + link; }
   // The same card in a digital guidebook (Airbnb, Touch Stay): an optional tip, never a condition of the stay. Counted apart from the QR card.
   var TIP = { en: "Optional tip: ", es: "Un consejo opcional: ", "pt-BR": "Uma dica opcional: " };
-  function guidebookText(t, link) { return t.title + "\n" + TIP[t.lang] + t.lead.charAt(0).toLowerCase() + t.lead.slice(1) + " " + t.free + ".\n" + link.replace(BASE, BASE.replace("/host/", "/guidebook/")); }
+  function guidebookText(t, link) { return TIP[t.lang] + t.lead.charAt(0).toLowerCase() + t.lead.slice(1) + " " + t.free + ".\n" + link.replace(BASE, BASE.replace("/host/", "/guidebook/")); }
   // ?city=&name= opens a finished card. Both only ever reach the page as text; a city outside the list fills the "not listed" field.
   function fromQuery(search, cities) {
     var q = new URLSearchParams(search);
@@ -146,7 +146,7 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var slug = linkSlug(document.getElementById("tc-link").value);
-    if (!slug) { out.textContent = "Paste the whole link. It has /go/app/ or /go/play/ in it."; return; }
+    if (!slug) { out.textContent = "Paste the whole link from your card. It has /go/app/ or /go/play/ in it."; return; }
     out.textContent = "Looking it up.";
     return fetch("https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/ns_slug_taps", { method: "POST",
       headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ p_slug: slug }) })
