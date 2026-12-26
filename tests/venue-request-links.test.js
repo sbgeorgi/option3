@@ -44,3 +44,19 @@ test("every add-place form page offers the coliving type", () => {
     assert.match(rd(f), /name="venue_type"[^\n]*<option value="coliving">/, f);
   }
 });
+
+// The messages and the card link follow the two fields (B51b152, B2a69c7): runs each page's own script.
+for (const [page, lang] of [["pt/estabelecimentos.html", "pt"], ["es/locales.html", "es"]]) {
+  test(page + ": a typed city gives a link that opens it, and the guest card in this language", () => {
+    const html = rd(page), script = html.match(/<script>(\(function[\s\S]*?)<\/script>/)[1];
+    assert.ok(html.indexOf("/static/ns/dest.js") < html.indexOf(script));
+    const run = (name, city) => {
+      const inputs = [name, city].map((value) => ({ value, addEventListener() {} })), pre = { getAttribute: () => "{link}" }, card = {};
+      new Function("document", "NSDest", script)({ querySelectorAll: (q) => (q === "input" ? inputs : q.startsWith("pre") ? [pre] : []), getElementById: () => card }, require("../static/ns/dest.js"));
+      return { link: pre.textContent, q: Object.fromEntries(new URLSearchParams(card.href.split("?")[1])) };
+    };
+    assert.deepEqual(run(" Casa & Sol ", "Lisboa"), { link: "https://nomadswipe.com/go/app/venue/lisboa?d=lisbon", q: { city: "Lisboa", name: "Casa & Sol", lang } });
+    assert.equal(run("", "Paraty").link, "https://nomadswipe.com/go/app/venue/paraty");
+    assert.equal(run("", "").link, "https://nomadswipe.com/get?s=venue-" + lang);
+  });
+}

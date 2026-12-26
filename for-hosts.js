@@ -69,7 +69,7 @@
     function cut(k, n) { return Array.from((q.get(k) || "").replace(/\s+/g, " ").trim()).slice(0, n).join(""); }
     var typed = cut("city", 60), s = slugify(typed), d = deck(typed);
     var city = (s && cities.filter(function (c) { return slugify(c) === s || (d && deck(c) === d); })[0]) || "";
-    return { city: city, other: city ? "" : typed, name: cut("name", 40) };
+    return { city: city, other: city ? "" : typed, name: cut("name", 40), lang: TEXT.hasOwnProperty(q.get("lang")) ? q.get("lang") : "" };
   }
   if (typeof module !== "undefined") { module.exports = { fromQuery: fromQuery, slugify: slugify, hostSlug: hostSlug, hostLink: hostLink, cardText: cardText, langFor: langFor, guestMessage: guestMessage, guidebookText: guidebookText, wifiCode: wifiCode, BASE: BASE }; return; }
 
@@ -87,6 +87,7 @@
     sel.disabled = false; $("hc-go").disabled = false;
     var q = fromQuery(location.search, Object.keys(cities));
     if (q.name) $("hc-name").value = q.name;
+    if (q.lang) { $("hc-lang").value = q.lang; langPicked = true; } // the pt and es venue pages ask for their own language (B2a69c7)
     if (q.other) { sel.value = ""; sel.dispatchEvent(new Event("change")); $("hc-other-city").value = q.other; }
     if (!q.city) return;
     sel.value = q.city; sel.dispatchEvent(new Event("change"));

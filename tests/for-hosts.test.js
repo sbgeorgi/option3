@@ -61,8 +61,8 @@ test("the card speaks the guest's language: preset from the city, every string t
 
 test("a card link fills the form: known cities only, name capped, thank-you page keeps the pair (Bf635d3)", () => {
   const cities = Object.keys(JSON.parse(fs.readFileSync(__dirname + "/../data/host-card-places.json", "utf8")).cities);
-  assert.deepEqual(fromQuery("?city=sao+paulo&name=Casa%20Azul", cities), { city: "São Paulo", other: "", name: "Casa Azul" });
-  assert.deepEqual(fromQuery("?city=Malm%C3%B6&name=Casa", cities), { city: "", other: "Malmö", name: "Casa" });
+  assert.deepEqual(fromQuery("?city=sao+paulo&name=Casa%20Azul", cities), { city: "São Paulo", other: "", name: "Casa Azul", lang: "" });
+  assert.deepEqual(fromQuery("?city=Malm%C3%B6&name=Casa", cities), { city: "", other: "Malmö", name: "Casa", lang: "" });
   assert.equal(fromQuery("?city=Lisboa", cities).city, "Lisbon");
   for (const q of ["", "?city=Atlantis", "?city=%3Cimg%3E", "?city=__proto__", "?name=x"]) assert.equal(fromQuery(q, cities).city, "", q);
   assert.equal(fromQuery("?name=" + "a".repeat(200), cities).name.length, 40);
@@ -79,7 +79,7 @@ test("a card link fills the form: known cities only, name capped, thank-you page
   assert.equal(run(null), "/for-hosts.html");
   assert.equal(run("not json"), "/for-hosts.html");
   const href = run(JSON.stringify({ city: "São Paulo", name: 'A&B "x"' }));
-  assert.deepEqual(fromQuery(href.slice(href.indexOf("?")), cities), { city: "São Paulo", other: "", name: 'A&B "x"' });
+  assert.deepEqual(fromQuery(href.slice(href.indexOf("?")), cities), { city: "São Paulo", other: "", name: 'A&B "x"', lang: "" });
 });
 
 test("partner pages with a website offer the city card, and the snippet names the buyer type (Be832a4)", () => {
@@ -168,4 +168,8 @@ test("the web app pages show a first screen beside #root, with a counted store l
     assert.ok(root > 0 && shell > root && page.slice(root, shell).split("<div").length + 1 === page.slice(root, shell).split("</div>").length, slug + ": outside #root");
     assert.ok(page.includes('href="/go/app/shell/' + slug + '"') && page.includes("s.remove()"), slug);
   }
+});
+
+test("?lang= picks the card language, anything else is ignored (B2a69c7)", () => {
+  assert.deepEqual(["pt", "es", "de", "toString", ""].map((l) => fromQuery("?city=Lisboa&lang=" + l, ["Lisbon"]).lang), ["pt", "es", "", "", ""]);
 });

@@ -60,6 +60,8 @@ Solo desliza los sitios y guarda los que te gusten.</pre><button type="button" d
 <p class="sub">Imprímelo para el mostrador o la recepción, o adjunta la imagen a una respuesta rápida. Quien lo escanea llega a la página de descarga de NomadSwipe.</p>
 <img class="qr" src="/static/ns/qr-venue-es.png" width="200" height="200" alt="Código QR que abre nomadswipe.com/get">
 <p><a href="/static/ns/qr-venue-es.png" download>Descargar la imagen del QR</a></p>
+<p class="sub">¿Prefieres una tarjeta A5 para la habitación o el mostrador? Lleva el nombre de tu local, un QR para la app y, si quieres, el QR de tu Wi-Fi. En ciudades de nuestra lista, como Ciudad de México, Bogotá y Barcelona, trae también 12 lugares para probar. La tarjeta sale en español; el formulario está en inglés.</p>
+<p><a class="btn" id="card" href="/for-hosts.html?lang=es">Crear la tarjeta para imprimir</a></p>
 <h2>4. Tu local en NomadSwipe</h2>
 <p class="sub">¿Conoces tu barrio mejor que cualquier app? Envía tu local con el formulario y pide un código promocional para tus huéspedes.</p>
 <p class="row"><a class="btn" href="/es/add-place.html">Añadir mi local</a><a class="btn alt" href="mailto:support@nomadswipe.com?subject=C%C3%B3digo%20promocional%20para%20mi%20local&body=Nombre%20del%20local%3A%0ACiudad%3A%0ATipo%20%28hostal%2C%20hotel%2C%20caf%C3%A9%29%3A%0AWeb%20o%20Instagram%3A%0A">Pedir código promocional</a></p>
@@ -67,10 +69,12 @@ Solo desliza los sitios y guarda los que te gusten.</pre><button type="button" d
 <p><a href="/pt/estabelecimentos.html" hreflang="pt-BR" lang="es">Versão em português</a></p>
 </main>
 <footer><nav><a href="/">NomadSwipe</a><a href="/support.html">Soporte</a><a href="/privacypolicy.html">Privacidad</a><a href="/terms.html">Términos</a></nav></footer>
+<script src="/static/ns/dest.js"></script>
 <script>(function(){
 var BASE="https://nomadswipe.com/get?s=venue-es",I=document.querySelectorAll("input"),N=I[0],C=I[1],D={n:"nuestro local",c:"la ciudad"};
 function slug(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)}
-function fill(){var c=C.value.trim(),sl=slug(c),link=sl?"https://nomadswipe.com/get?s=venue-"+sl:BASE;
+function fill(){var c=C.value.trim(),sl=slug(c),link=sl?"https://nomadswipe.com"+NSDest.href("/go/app/venue/"+sl,c):BASE;
+var q=new URLSearchParams({city:c,name:N.value.trim(),lang:"es"});document.getElementById("card").href="/for-hosts.html?"+q;
 document.querySelectorAll("pre[data-t]").forEach(function(p){p.textContent=p.getAttribute("data-t").replace(/\{name\}/g,N.value.trim()||D.n).replace(/\{city\}/g,c||D.c).replace(/\{link\}/g,link)})}
 [N,C].forEach(function(e){e.addEventListener("input",fill)});fill();
 document.querySelectorAll("button[data-copy]").forEach(function(b){var l=b.textContent;b.addEventListener("click",function(){var t=b.previousElementSibling.textContent;
