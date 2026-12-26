@@ -56,6 +56,11 @@
   [headers.values]
     Content-Security-Policy = "frame-ancestors *"
     X-Robots-Tag = "noindex"
+# trip embed (/t/<token>?embed=1): framing allowed from any site (CSP frame-ancestors overrides X-Frame-Options above)
+[[headers]]
+  for = "/t/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors *"
 
 # open dataset: readable from any origin (no auth)
 [[headers]]

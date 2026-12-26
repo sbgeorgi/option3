@@ -26,6 +26,7 @@ h1{font:600 30px/1.15 var(--fd)}
 .dests span{border:1px solid rgba(241,243,240,.18);border-radius:999px;padding:4px 12px;font-size:14px}
 p.lead{font-size:17px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;font:700 16px var(--fb);text-decoration:none}
+.btn[hidden]{display:none}
 .btn-coral{background:var(--coral);color:var(--ink)}
 .btn-line{border:1px solid rgba(241,243,240,.3);color:var(--paper)}
 .share-btn{min-height:52px;min-width:44px;cursor:pointer;background:none;font:inherit}
@@ -53,6 +54,18 @@ html.ios #ios{order:-1}
 .stops li:has(img){position:relative;min-height:80px;padding-left:84px;align-content:flex-start}
 .stops img{position:absolute;left:0;top:8px;width:72px;height:72px;object-fit:cover;border-radius:10px;background:rgba(241,243,240,.08)}
 .skeleton{height:30px;border-radius:8px;background:rgba(241,243,240,.08)}
+.embedbox{display:none;flex-direction:column;gap:8px}
+.embedbox textarea{width:100%;font:13px/1.4 ui-monospace,monospace;background:var(--ink2);color:var(--paper);border:1px solid rgba(241,243,240,.18);border-radius:10px;padding:10px}
+.embedbox button{align-self:flex-start;cursor:pointer;background:none;font:700 15px var(--fb);padding:0 18px}
+#map{display:none;height:300px;border-radius:14px;overflow:hidden}
+/* embed mode (?embed=1): title, map and the Powered-by line only */
+.embed body{padding:0;display:block;min-height:0;background:var(--ink)}
+.embed main{max-width:none;gap:8px;padding:12px}
+.embed .brand,.embed .card .kicker,.embed .meta,.embed .dests,.embed #lead,.embed .pair,.embed #open,.embed .note,.embed #embedbtn,.embed .embedbox,.embed .stops,.embed #share{display:none!important}
+.embed .card{padding:12px 16px;border-radius:14px}.embed h1{font-size:20px}
+.embed #map{display:block;height:calc(100vh - 150px);min-height:200px}
+.pow{display:none;font-size:13px;color:var(--muted)}.pow a{color:var(--aqua)}
+.embed .pow{display:block}
 </style>
   <meta name="apple-itunes-app" content="app-id=6825559595">
   <script>(function(){var m=document.querySelector('meta[name=apple-itunes-app]');if(m)m.content+=', app-argument=https://nomadswipe.com'+location.pathname;})();</script>
@@ -77,6 +90,15 @@ html.ios #ios{order:-1}
   <a class="btn btn-line" id="open" href="nomadswipe://">Already have the app? Open the trip</a>
   <p class="note" id="note">On iPhone, come back to this page after installing and tap “Open the trip” so it lands in your Trips.</p>
   <button type="button" class="btn btn-line share-btn" id="share" data-copied="Link copied" data-share-text="Share this trip on NomadSwipe"><span>Share this trip</span></button><span class="sr-only" id="share-status" role="status" aria-live="polite"></span>
+  <div id="map" role="img" aria-label="Map of the trip destinations"></div>
+  <p class="pow"><a id="pow" href="/" target="_blank" rel="noopener">Powered by NomadSwipe</a></p>
+  <button type="button" class="btn btn-line" id="embedbtn" hidden aria-expanded="false" aria-controls="embedbox">Embed this trip</button>
+  <div class="embedbox" id="embedbox">
+    <p class="note">Put this trip on your blog or site. Copy the snippet into your page; no login needed.</p>
+    <textarea id="embedcode" rows="4" readonly aria-label="Embed code"></textarea>
+    <button type="button" class="btn btn-line" id="copyembed">Copy embed code</button>
+    <span class="note" id="copymsg" aria-live="polite"></span>
+  </div>
 </main>
 <script src="/static/consent.js"></script>
 <script defer src="/static/share.js"></script>
@@ -90,6 +112,11 @@ html.ios #ios{order:-1}
   var m = location.pathname.match(/^\/t\/([A-Za-z0-9_-]{8,32})\/?$/);
   var token = m && m[1];
   var $ = function (id) { return document.getElementById(id); };
+  var embed = /[?&]embed=1(&|$)/.test(location.search);
+  if (embed) {
+    document.documentElement.classList.add('embed');
+    $('pow').href = location.pathname + '?utm_source=embed_trip&utm_medium=embed';  // the full trip page: its store buttons carry the trip
+  }
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.documentElement.classList.add('ios');  // App Store badge first on iPhone
   // An iPhone in-app browser can swallow the App Store link (same test as get.html).
   $('inapp').hidden = !(/iPhone/.test(navigator.userAgent) && /FBAN|FBAV|Instagram/.test(navigator.userAgent));
@@ -134,6 +161,41 @@ html.ios #ios{order:-1}
     }
     ['play', 'ios'].forEach(function (id) { $(id).addEventListener('click', function () { try { localStorage.setItem('ns_store_tap', token); } catch (e) {} }); });
   } catch (e) {}  // storage blocked: the page stays as it was
+  function setupEmbed() {
+    var url = 'https://nomadswipe.com/t/' + token;
+    $('embedcode').value = '<iframe src="' + url + '?embed=1" width="100%" height="420" style="border:0;max-width:640px;border-radius:14px" title="Trip map on NomadSwipe" loading="lazy"></iframe>\n' +
+      '<noscript><a href="' + url + '">View this trip on NomadSwipe</a></noscript>';
+    $('embedbtn').hidden = false;
+    $('embedbtn').onclick = function () {
+      var box = $('embedbox'), open = box.style.display !== 'flex';
+      box.style.display = open ? 'flex' : 'none'; this.setAttribute('aria-expanded', open);
+    };
+    $('copyembed').onclick = function () {
+      var t = $('embedcode'); t.select();
+      (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(function () { document.execCommand('copy'); });
+      $('copymsg').textContent = 'Copied.';
+    };
+  }
+  // Map-only embed: geocode destination names (Open-Meteo, no key) and pin them on Leaflet, as /itinerary-to-map.html does.
+  function drawMap(names) {
+    if (!names.length) return;
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; css.crossOrigin = ''; document.head.appendChild(css);
+    var js = document.createElement('script'); js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; js.crossOrigin = '';
+    js.onload = function () {
+      var map = L.map('map', { scrollWheelZoom: false }).setView([20, 0], 2), pts = [];
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
+      names.slice(0, 20).forEach(function (n) {
+        fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=' + encodeURIComponent(n))
+          .then(function (r) { return r.json(); }).then(function (g) {
+            var r = g && g.results && g.results[0]; if (!r) return;
+            pts.push([r.latitude, r.longitude]);
+            L.marker([r.latitude, r.longitude]).addTo(map).bindPopup((function () { var d = document.createElement('div'); d.textContent = n; return d; })());
+            map.fitBounds(pts, { padding: [30, 30], maxZoom: 8 });
+          }).catch(function () {});
+      });
+    };
+    document.head.appendChild(js);
+  }
   fetch(SUPABASE_URL + '/rest/v1/rpc/get_trip_share_preview', {
     method: 'POST',
     headers: { apikey: ANON_KEY, Authorization: 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
@@ -159,6 +221,7 @@ html.ios #ios{order:-1}
     (p.destination_names || []).forEach(function (d) {
       var s = document.createElement('span'); s.textContent = d; $('dests').appendChild(s);
     });
+    if (embed) drawMap(p.destination_names || []); else if (!join) setupEmbed();  // a plan-together link lets people edit: never offer it for a public page
   }).catch(function () {
     $('title').textContent = 'A NomadSwipe trip';
   });

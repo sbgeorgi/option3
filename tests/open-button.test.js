@@ -118,7 +118,7 @@ test('iPhone in Facebook, Messenger or Instagram gets the Open in Safari note on
 });
 test('/m/* has the hl= and Language= rules of /t/*, plain rule last; pt and es pages build the same Play referrer', () => {
   const rules = fs.readFileSync(path.join(__dirname, '..', '_redirects'), 'utf8').split(/\r?\n/).filter(l => /^\/[tm]\/\*/.test(l)).map(l => l.split(/\s+/).join(' '));
-  const of = p => rules.filter(l => l.startsWith('/' + p + '/*') && !l.includes('join=')).map(l => l.replaceAll('/' + p + '/', '/x/'));
+  const of = p => rules.filter(l => l.startsWith('/' + p + '/*') && !l.includes('join=') && !l.includes('embed=')).map(l => l.replaceAll('/' + p + '/', '/x/'));
   assert.deepEqual(of('m'), of('t'));
   assert.equal(of('m').at(-1), '/x/* /x/index.html 200');
   const play = f => run(f, '/m/ABCDEF0123', UA.android).play.href;
