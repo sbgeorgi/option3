@@ -57,7 +57,8 @@ test('every /get links the install-from-this-computer line, and the demo block s
   for (const file of ['get.html', ...['de', 'es', 'fr', 'id', 'it', 'pt'].map(l => l + '/get.html')]) {
     const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
     const desk = html.slice(html.indexOf('id="computer"'), html.indexOf('</section>', html.indexOf('id="computer"')));
-    assert.equal(desk.split('href="/go/play/pc/get"').length, 2, file);
+    assert.equal(desk.split('<a href="/go/play/pc/get"').length, 2, file);
+    if (file !== 'id/get.html') assert.ok(html.includes('"/go/play/pc/")'), file + ' drops city and source'); // id has no nsPhoneLink yet
     const demo = desk.indexOf('ns-ask');
     assert.ok(demo < 0 || demo > desk.indexOf('class="act"'), file);
   }

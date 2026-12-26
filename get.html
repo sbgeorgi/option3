@@ -179,6 +179,8 @@ footer a:focus-visible{outline-color:var(--paper)}
     if(h)h.firstChild.data="Plan "+({"sao-paulo":"S\u00e3o Paulo",medellin:"Medell\u00edn",bogota:"Bogot\u00e1",cancun:"Canc\u00fan",florianopolis:"Florian\u00f3polis"}[city]||city.split("-").map(function(w){return w==="de"?w:w[0].toUpperCase()+w.slice(1)}).join(" "));
     var link=nsPhoneLink(location.search);
     if(!link)return;
+    var pc=document.querySelector('#computer a[href="/go/play/pc/get"]');
+    if(pc)pc.href=link.replace("https://nomadswipe.com/go/app/qr/","/go/play/pc/");
     document.querySelectorAll("#computer a[data-handoff]").forEach(function(a){
       a.href=a.getAttribute("href").replace("https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fget",encodeURIComponent(link));
     });
