@@ -222,8 +222,8 @@ test("claim-place asks to reply from the website domain and drops the add-a-plac
   const { text, html, reply_to } = (await run(ev("claim-place", claim))).calls[0].body;
   assert.equal(reply_to, "support@nomadswipe.com");
   assert.match(text, /We received your claim for Hostel <X> \(Amsterdam\)\./);
-  assert.match(text, /reply to this email from an address on your website's domain\. Nothing changes until then\./);
-  assert.ok(html.includes("Hostel &lt;X&gt;") && !html.includes("<X>") && html.includes("Nothing changes until then."));
+  assert.match(text, /reply to this email from an address on your website's domain\. .*your Instagram or Facebook page, reply and ask for a code .*Nothing changes until one of the two is done\./);
+  assert.ok(html.includes("Hostel &lt;X&gt;") && !html.includes("<X>") && html.includes("Nothing changes until one of the two is done."));
   assert.match(text, /for-hosts\.html\?city=Amsterdam&name=Hostel\+%3CX%3E/);
   assert.ok(!/Thanks for sending|Paste this|\/go\/play\/venue|deck: |for-hostels/.test(text + html), text);
   // closed or removal request: no guest card
