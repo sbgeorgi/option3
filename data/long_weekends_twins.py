@@ -53,6 +53,7 @@ LANG = {
         title="Puentes 2027: México, Colombia, Chile, Perú y Argentina",
         h1="Puentes y fines de semana largos 2027: 5 países de Latinoamérica", crumb="Puentes 2027",
         desc="Feriados nacionales de 2027 de lunes a viernes en México, Colombia, Chile, Perú y Argentina, con el día a pedir en los puentes. CSV e ICS gratis, CC BY 4.0.",
+        press=' <a href="/press.html#es">Prensa</a>',
         skip="Ir al contenido", trail="Ruta de navegación", guides="Guías", app="Descargar la app", cookies="Cookies",
         support="Soporte", support_url="/support.html", privacy="Privacidad", terms="Términos",
         twin=f"Versión en inglés, con 13 países: {EN_LINK}.",
@@ -180,7 +181,7 @@ def build(key, rows_all, today, skin):
 </main>
 
 <footer><div class="wrap">
-  <p class="ns-foot"><a href="{L['home']}">NomadSwipe</a> <a href="/alternatives/">{L['guides']}</a> <a href="{L['support_url']}">{L['support']}</a> <a href="/privacypolicy.html">{L['privacy']}</a> <a href="/terms.html">{L['terms']}</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">{L['cookies']}</a></p>
+  <p class="ns-foot"><a href="{L['home']}">NomadSwipe</a> <a href="/alternatives/">{L['guides']}</a> <a href="{L['support_url']}">{L['support']}</a> <a href="/privacypolicy.html">{L['privacy']}</a> <a href="/terms.html">{L['terms']}</a>{L.get('press', '')} <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">{L['cookies']}</a></p>
 </div></footer>
 
 <script defer src="/static/ns/cta.js" data-slug="{L['out'].split('/')[0]}-{L['slug']}"></script>
