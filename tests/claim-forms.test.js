@@ -8,7 +8,7 @@ const read = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 const claim = f => read(f).match(/<form\b[^>]*name="claim-place"[\s\S]*?<\/form>/)[0];
 const fields = f => new Map([...claim(f).matchAll(/<(?:input|select|textarea)\b[^>]*\bname="([^"]+)"[^>]*>/g)].map(m => [m[1], m[0]]));
 
-for (const f of ["pt/add-place.html", "es/add-place.html"]) {
+for (const f of ["add-place.html", "pt/add-place.html", "es/add-place.html"]) {
   test(`${f}: same claim fields, values and required ticks as for-cafes`, () => {
     const en = fields("for-cafes.html"), other = fields(f);
     for (const [name, tag] of en) {
@@ -23,3 +23,13 @@ for (const f of ["pt/add-place.html", "es/add-place.html"]) {
 }
 
 test("the Spanish get page links the Spanish venue page", () => assert.match(read("es/get.html"), /href="\/es\/locales\.html"/));
+
+test("the app's invite link opens the claim form in each language, before the /get rules (B583241)", () => {
+  const rules = read("_redirects").split(/\r?\n/);
+  const first = rules.findIndex(r => /^\/get\s+\//.test(r));
+  for (const dir of ["pt/", "es/", ""]) {
+    const i = rules.findIndex(r => /^\/get\s+s=user-invite\s/.test(r) && r.includes(` /${dir}add-place.html#claim `));
+    assert.ok(i >= 0 && i < first, dir || "en");
+    assert.match(read(dir + "add-place.html"), /<(?:h2|details) id="claim">/);
+  }
+});

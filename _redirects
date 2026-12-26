@@ -4,6 +4,10 @@
 # short links said or shown in videos (CHANGE-PLAN 2026-11-24); keep above the generated block
 /tt  /?utm_source=tiktok&utm_medium=social&utm_campaign=owner-bio  302
 /yt  /?utm_source=youtube&utm_medium=video&utm_campaign=channel  302
+# the app's "Invite this place" link says "Claim your place": it opens the claim form, not the store (B583241); keep above /get
+/get  s=user-invite  /pt/add-place.html#claim  302!  Language=pt
+/get  s=user-invite  /es/add-place.html#claim  302!  Language=es
+/get  s=user-invite  /add-place.html#claim  302!
 # QR and emailed links: /get is a rewrite (200) so /get?s=qr keeps its query
 /get  /pt/get.html  200!  Language=pt
 /get  /es/get.html  200!  Language=es
