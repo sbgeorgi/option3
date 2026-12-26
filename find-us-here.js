@@ -110,12 +110,12 @@
     var buttons = places.map(function (p) {
       var b = el("button", "btn sec", p.name + " (" + p.city + ")");
       b.type = "button";
-      b.addEventListener("click", function () { $("fu-choices").replaceChildren(); $("fu-miss").hidden = true; showCard(p); });
+      b.addEventListener("click", function () { $("fu-choices").replaceChildren(); $("fu-miss").hidden = true; showCard(p); $("fu-print").focus(); }); // the pressed button is gone
       return b;
     });
     var none = el("button", "btn sec", "None of these is mine");
     none.type = "button";
-    none.addEventListener("click", function () { notFound(city, name); });
+    none.addEventListener("click", function () { notFound(city, name); document.querySelector("#fu-miss a").focus(); });
     buttons.forEach(function (b) { $("fu-choices").appendChild(b); });
     $("fu-choices").appendChild(none);
   }
