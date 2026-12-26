@@ -26,6 +26,7 @@ test("empty city names the app and both stores", async () => { const real = glob
   const d = JSON.parse(j.result.content[0].text); assert.equal(d.note, "NomadSwipe works in any city: open the app and search Zzyzx");
   assert.equal(d.get_the_app, GO + "app/result/mcp?utm_source=mcp"); assert.equal(d.app_store_link, GO + "ios/result/mcp?utm_source=mcp"); });
 test("get_place", async () => { const j = await (await post(rpc("tools/call", { name: "get_place", arguments: { id: "ChIJ1" } }))).json();
+  assert.equal(JSON.parse(j.result.content[0].text).play_link, GO + "play/result/mcp?utm_source=mcp", "no d=: the label can name a neighbour city");
   assert.equal(JSON.parse(j.result.content[0].text).name, "Time Out Market"); });
 const call = async (args) => JSON.parse((await (await post(rpc("tools/call", { name: "map_places", arguments: args }))).json()).result.content[0].text);
 test("map_places returns map and city urls", async () => {
@@ -127,7 +128,10 @@ test("d= carries only a city the app opens, in the app's spelling", async () => 
   const d = async (asked, city) => new URL((await tool("search_city_places", { city: asked }, [{ ...ROW, city }])).places[0].play_link).searchParams.get("d");
   assert.equal(await d("nyc", "New York City"), "new-york-city");
   assert.equal(await d("Rio", "Rio de Janeiro"), "rio-de-janeiro");
-  assert.equal(await d("Japan", "Tokyo"), "tokyo");
+  assert.equal(await d("Japan", "Tokyo"), null);
+  assert.equal(await d("Versailles", "Paris"), null);
+  assert.equal(await d("London Canada", "Chicago"), null);
+  assert.equal(await d("Rio, Greece", "Rio"), null);
   assert.equal(await d("Krakow", "Kraków"), "krakow");
   assert.equal(await d("Valencia", "Valencia"), null);
   assert.equal(await d("Paris, Texas", "Paris"), null);

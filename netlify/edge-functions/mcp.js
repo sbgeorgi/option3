@@ -79,8 +79,8 @@ const APP_ALIAS = { ...ALIAS, "nueva-york": "new-york-city", marrakech: "marrake
 const fold = (c) => String(c || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const appCity = (c) => { const f = fold(c), s = Object.hasOwn(APP_ALIAS, f) ? APP_ALIAS[f] : f; return APP_CITIES.includes(s) ? s : ""; };
 const pageUrl = (c) => DECKS.includes(slug(c)) ? `https://nomadswipe.com/cities/${slug(c)}.md` : undefined; // undefined drops out of JSON
-// asked = the user's city text: "Paris, Texas" must not send its "Paris" cards to Paris, France.
-const card = (r, asked) => { const c = appCity(r.city), d = c && fold(asked).startsWith(c + "-") ? "" : c;
+// d= follows the user's city text, not the card's label: Versailles and Rio (Greece) cards can say Paris or Rio de Janeiro.
+const card = (r, asked) => { const d = appCity(asked);
   return { id: r.id, name: r.name, city: r.city, category: r.category, description: r.description, page_url: pageUrl(r.city), play_link: go("play", d), app_store_link: go("ios", d) }; };
 const rpc = async (fn, body) => {
   const r = await fetch(RPC + fn, { method: "POST", signal: AbortSignal.timeout(5000),
