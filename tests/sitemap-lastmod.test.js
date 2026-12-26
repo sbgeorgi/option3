@@ -80,5 +80,5 @@ test("tool pages have the header app link", () => {
 });
 
 test("hub listings leave out held pages", () => {
-  assert.doesNotMatch(read("alternatives/index.html"), /href="how-much-is-a-week-in-(athens|chicago|lisbon)\.html"/);
+  assert.doesNotMatch(read("alternatives/index.html"), /how-much-is-a-week-in-(athens|chicago|lisbon)\.html"/);
 });

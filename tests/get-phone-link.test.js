@@ -52,3 +52,13 @@ for (const file of ['es/get.html', 'pt/get.html', 'de/get.html', 'fr/get.html', 
     assert.deepEqual(run(file, '?d=a%26b', ANDROID).went, [`/go/play/get/${l}`]);
   });
 }
+
+test('every /get links the install-from-this-computer line, and the demo block stays out of the QR column [B9a94bb]', () => {
+  for (const file of ['get.html', ...['de', 'es', 'fr', 'id', 'it', 'pt'].map(l => l + '/get.html')]) {
+    const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    const desk = html.slice(html.indexOf('id="computer"'), html.indexOf('</section>', html.indexOf('id="computer"')));
+    assert.equal(desk.split('href="/go/play/pc/get"').length, 2, file);
+    const demo = desk.indexOf('ns-ask');
+    assert.ok(demo < 0 || demo > desk.indexOf('class="act"'), file);
+  }
+});
