@@ -26,7 +26,7 @@
         { id: "other", label: "Other campsite or establishment", cents: 700 }
       ],
       rule: "Per person per night (day or part of a day): the Catalan tax plus the Barcelona city surcharge, for up to 7 nights in a row in the same accommodation. Rates for stays from 1 April 2026 to 31 March 2027.",
-      notes: ["From 1 April 2027 the city surcharge rises (6.00 for 5-star hotels, 6.40 for 4-star, 6.00 for the other types listed here). The page does not give the 2027-28 general rate, so this calculator covers stays up to 31 March 2027.", "Exemptions are not covered here; check the Catalan Tax Agency."],
+      notes: ["From 1 April 2027 to 31 March 2028 the city surcharge is 6.00 for every type of accommodation (Barcelona ordinance 2.2). The Catalan Tax Agency page does not give the 2027-28 general rate, so this calculator covers stays up to 31 March 2027.", "Exemptions are not covered here; check the Catalan Tax Agency."],
       source: "https://atc.gencat.cat/web/.content/atc_tributs/ieet/documents/IEET-info-rates-en.pdf", sourceLabel: "Catalan Tax Agency: rates from 1 April 2026"
     },
     brussels: {

@@ -22,3 +22,13 @@ test("one ImageObject per chart SVG, with license, credit and license page", () 
   }
   assert.equal((html.match(/ImageObject/g) || []).length, 6);
 });
+
+test('every chart has a 1200 px PNG next to its SVG, linked for download (B63dd36)', () => {
+  for (const svg of fs.readdirSync(dir).filter((f) => f.endsWith('.svg'))) {
+    const png = svg.replace('.svg', '.png'), b = fs.readFileSync(path.join(dir, png));
+    const [, w, h] = fs.readFileSync(path.join(dir, svg), 'utf8').match(/width="(\d+)" height="(\d+)"/).map(Number);
+    assert.equal(b.readUInt32BE(16), 1200, png);
+    assert.ok(Math.abs(b.readUInt32BE(20) - (h * 1200) / w) <= 1, png);
+    assert.ok(html.includes(`href="/data/charts/${png}" download`), png);
+  }
+});

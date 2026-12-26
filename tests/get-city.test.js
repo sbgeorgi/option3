@@ -36,7 +36,7 @@ test('the computer heading names a known city only', () => {
   const heading = city => {
     let ready;
     const h1 = { firstChild: { data: 'Get NomadSwipe' } };
-    const document = { addEventListener: (n, f) => { ready = f; }, querySelector: q => (q === '#computer h1' ? h1 : {}), querySelectorAll: () => [], getElementById: () => ({ addEventListener() {} }) };
+    const document = { addEventListener: (n, f) => { ready = f; }, querySelector: q => (q === '#computer h1' ? h1 : null), querySelectorAll: () => [], getElementById: () => ({ addEventListener() {} }) };
     new Function('window', 'document', 'location', 'NSDest', foot)({ NSGet: { city, play: '' }, NSDest }, document, { search: '' }, NSDest);
     ready();
     return h1.firstChild.data;
@@ -45,4 +45,19 @@ test('the computer heading names a known city only', () => {
   assert.equal(heading('rio-de-janeiro'), 'Plan Rio de Janeiro');
   assert.equal(heading('sao-paulo'), 'Plan S\u00e3o Paulo');
   for (const c of ['', 'to-visit-lisbon', 'atlantis']) assert.equal(heading(c), 'Get NomadSwipe', c);
+});
+
+test('the browser diary link carries a known city and keeps its utm tags (B2c11a7)', () => {
+  const html = read('get.html'), foot = scripts(html).find(s => s.includes('nsPhoneLink'));
+  const before = html.match(/href="(\/travel-diary\?utm_[^"]+)"/)[1].replace(/&amp;/g, '&');
+  const diary = city => {
+    let ready;
+    const a = { href: before, getAttribute: () => before };
+    const document = { addEventListener: (n, f) => { ready = f; }, querySelector: q => (q === '#computer a[href^="/travel-diary?"]' ? a : q === '#computer h1' ? { firstChild: {} } : null), querySelectorAll: () => [], getElementById: () => ({ addEventListener() {} }) };
+    new Function('window', 'document', 'location', 'NSDest', foot)({ NSGet: { city, play: '' }, NSDest }, document, { search: '' }, NSDest);
+    ready();
+    return a.href;
+  };
+  assert.equal(diary('rio-de-janeiro'), before.replace('?', '?city=rio-de-janeiro&'));
+  for (const c of ['', 'atlantis']) assert.equal(diary(c), before, c);
 });
