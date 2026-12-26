@@ -97,7 +97,7 @@
     return box;
   }
   function fillCard(card, t, name, link, places, wifi) {
-    card.textContent = ""; card.lang = t.lang; card.classList.toggle("hc-wifi", !!wifi.ssid);
+    card.textContent = ""; card.lang = t.lang;
     card.classList.toggle("hc-long", (wifi.ssid + wifi.pass).length > 32);
     card.appendChild(el("p", "hc-kicker", name ? t.hiAt : t.hi));
     card.appendChild(el("h3", "", places.length ? t.title.replace("12", places.length) : t.title.charAt(3).toUpperCase() + t.title.slice(4))); // no list: "Places to try in", no number
