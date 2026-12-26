@@ -115,3 +115,16 @@ test("es visitor on an /es/ page gets no bar; en visitor gets neither", () => {
   assert.equal(findBar(body), undefined);
   assert.equal(findBar(body, "Spanish version"), undefined);
 });
+
+test("the consent strip speaks the page's language, English when it has no copy", () => {
+  const strip = (lang) => {
+    const box = run("en-US", "/x.html", {}, [], lang).children.find((c) => c.className === "ns-consent");
+    const [p, row] = box.children;
+    return [p.children[2].textContent, p.children[2].href, ...row.children.map((b) => b.textContent)];
+  };
+  assert.deepEqual(strip("en"), ["Learn more", "/privacypolicy.html#cookies", "Reject", "Accept"]);
+  assert.deepEqual(strip("pt-BR"), ["Saiba mais", "/pt/privacidade.html#cookies", "Rejeitar", "Aceitar"]);
+  assert.deepEqual(strip("es-419"), ["Más información", "/privacypolicy.html#cookies", "Rechazar", "Aceptar"]);
+  assert.deepEqual(strip("id"), ["Pelajari lebih lanjut", "/privacypolicy.html#cookies", "Tolak", "Terima"]);
+  assert.deepEqual(strip("de"), strip("en"));
+});

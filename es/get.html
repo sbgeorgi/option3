@@ -124,7 +124,8 @@ footer a:focus-visible{outline-color:var(--paper)}
     </div>
   </section>
   <section class="panel" id="iphone">
-    <h1>Descarga NomadSwipe<br>en tu iPhone.</h1>
+    <h1>Descarga NomadSwipe<br>en tu <span id="ns-device">iPhone</span>.</h1>
+    <script>/* iPad Safari sends a Mac user agent; touch points tell it apart */if(/iPad/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.getElementById("ns-device").textContent="iPad";</script>
     <p>NomadSwipe est&aacute; en la App Store para iPhone y en Google Play para Android.</p>
     <div class="act">
       <a class="pad as" href="/go/ios/get/es" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Descargar en la App Store"></a>

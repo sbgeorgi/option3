@@ -117,7 +117,8 @@ footer a:focus-visible{outline-color:var(--paper)}
     </div>
   </section>
   <section class="panel" id="iphone">
-    <h1>Unduh NomadSwipe<br>di iPhone Anda.</h1>
+    <h1>Unduh NomadSwipe<br>di <span id="ns-device">iPhone</span> Anda.</h1>
+    <script>/* iPad Safari sends a Mac user agent; touch points tell it apart */if(/iPad/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.getElementById("ns-device").textContent="iPad";</script>
     <p>NomadSwipe tersedia di App Store untuk iPhone dan di Google Play untuk Android.</p>
     <div class="act">
       <a class="pad as" href="/go/ios/get/id" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Unduh dari App Store"></a>

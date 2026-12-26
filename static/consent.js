@@ -104,32 +104,41 @@
     return b;
   }
 
+  // The strip speaks the page's language; a language that is not here reads English.
+  var COPY = {
+    en: { label: 'Cookie consent', long: 'Cookies for Google Analytics, only if you allow it. ', short: 'Google Analytics cookies?', more: 'Learn more', href: '/privacypolicy.html#cookies', no: 'Reject', yes: 'Accept' },
+    pt: { label: 'Consentimento de cookies', long: 'Cookies do Google Analytics, só se você permitir. ', short: 'Cookies do Google Analytics?', more: 'Saiba mais', href: '/pt/privacidade.html#cookies', no: 'Rejeitar', yes: 'Aceitar' },
+    es: { label: 'Consentimiento de cookies', long: 'Cookies de Google Analytics, solo si lo permites. ', short: '¿Cookies de Analytics?', more: 'Más información', href: '/privacypolicy.html#cookies', no: 'Rechazar', yes: 'Aceptar' },
+    id: { label: 'Persetujuan cookie', long: 'Cookie Google Analytics, hanya jika Anda mengizinkan. ', short: 'Cookie Google Analytics?', more: 'Pelajari lebih lanjut', href: '/privacypolicy.html#cookies', no: 'Tolak', yes: 'Terima' }
+  };
+
   function show() {
     if (box || !document.body) return;
+    var c = COPY[(root.lang || '').slice(0, 2).toLowerCase()] || COPY.en;
     if (!document.getElementById('ns-consent-style')) css();
     box = document.createElement('div');
     box.className = 'ns-consent';
     box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', 'Cookie consent');
+    box.setAttribute('aria-label', c.label);
     var p = document.createElement('p');
     var long = document.createElement('span');
     long.className = 'ns-consent-long';
-    long.textContent = 'Cookies for Google Analytics, only if you allow it. ';
+    long.textContent = c.long;
     var short = document.createElement('span');
     short.className = 'ns-consent-short';
     short.setAttribute('aria-hidden', 'true');
-    short.textContent = 'Google Analytics cookies?';
+    short.textContent = c.short;
     p.appendChild(long);
     p.appendChild(short);
     var a = document.createElement('a');
-    a.href = '/privacypolicy.html#cookies';
-    a.textContent = 'Learn more';
+    a.href = c.href;
+    a.textContent = c.more;
     p.appendChild(a);
     var row = document.createElement('div');
     row.className = 'ns-consent-row';
-    var reject = btn('Reject', 'denied');
+    var reject = btn(c.no, 'denied');
     row.appendChild(reject);
-    row.appendChild(btn('Accept', 'granted'));
+    row.appendChild(btn(c.yes, 'granted'));
     box.appendChild(p);
     box.appendChild(row);
     document.body.appendChild(box);

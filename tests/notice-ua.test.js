@@ -41,6 +41,8 @@ test("everyone else gets no iPhone notice", () => {
 
 test("macOS Safari alone gets the Add to Dock line", () => {
   assert.equal(nsNotice(MAC_SAFARI), "mac");
+  assert.equal(nsNotice(MAC_SAFARI, 0), "mac");
+  assert.equal(nsNotice(MAC_SAFARI, 5), "", "an iPad sends this user agent too");
   assert.equal(nsNotice(MAC_CHROME), "");
   assert.equal(nsNotice(MAC_EDGE), "");
   assert.equal(nsNotice(IOS_SAFARI), "");
