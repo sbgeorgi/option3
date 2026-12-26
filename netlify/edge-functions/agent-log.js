@@ -60,7 +60,9 @@ function viewOf(h, url, method) {
   const u = new URL(url), p = u.pathname, m = p.match(/^\/alternatives\/([a-z0-9-]{1,80})\.html$/);
   const slug = { "/": "home", "/get": "get", "/get.html": "get", "/iphone.html": "iphone", "/alternatives/": "alternatives-hub", "/alternatives/index.html": "alternatives-hub" }[p]
     || (m && m[1] !== "index" && SLUG.test(m[1]) ? m[1] : null)
-    || (/^\/t\/[^/]+$/.test(p) ? "share-trip" : page(p)); // the trip token itself is never counted
+    || (/^\/t\/[^/]+$/.test(p) ? "share-trip" : page(p)) // the trip token itself is never counted
+    // a city page's "Plan this city in your browser" link lands on the clean URL: count that arrival under travel-diary (B1987a7)
+    || (p === "/travel-diary" && u.searchParams.get("utm_campaign") === "city-diary" ? "travel-diary" : null);
   if (!slug) return null;
   let host = "";
   try { host = new URL(h.get("referer")).hostname.toLowerCase().replace(/^www\./, ""); } catch {}

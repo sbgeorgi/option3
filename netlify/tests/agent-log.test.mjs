@@ -102,6 +102,7 @@ test("tool pages, partner pages and shared trips count; a sent link counts as sh
   await one("/tourist-tax.html?utm_source=share_sheet", "https://l.instagram.com/", "view-share", "tourist-tax");
   await one("/pt/validade-do-passaporte.html", undefined, "view-direct", "pt-validade-do-passaporte");
   await one("/for-guides.html", "https://nomadswipe.com/support.html", "view-internal", "for-guides");
+  await one("/travel-diary?city=rome&utm_source=nomadswipe.com&utm_medium=city&utm_campaign=city-diary", "https://nomadswipe.com/alternatives/rome-2-day-itinerary.html", "view-internal", "travel-diary");
   await one("/t/BgM5U0GUM2PG?utm_source=share_sheet", undefined, "view-share", "share-trip");
   await one("/t/BgM5U0GUM2PG", undefined, "view-direct", "share-trip");
   for (const p of ["/t/", "/t/a/b", "/passport-validity", "/nope.html", "/pt/nope.html", "/constructor.html"]) assert.deepEqual(await views(p), [], p);
