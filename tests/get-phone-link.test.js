@@ -63,3 +63,15 @@ test('every /get links the install-from-this-computer line, and the demo block s
     assert.ok(demo < 0 || demo > desk.indexOf('class="act"'), file);
   }
 });
+
+// B9541e8: the install page itself carries no article ask blocks; it kept the store buttons three times.
+test('translated get pages: one pair of store buttons per panel, and the iPhone in-app browser line', () => {
+  for (const l of ['de', 'es', 'fr', 'id', 'it', 'pt']) {
+    const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', l, 'get.html'), 'utf8');
+    assert.doesNotMatch(html, /ns-cta:start|static\/ns\/cta\.js|class="ns-ask|class="ns-close/, l);
+    const pc = html.slice(html.indexOf('id="computer"'), html.indexOf('id="android"'));
+    assert.equal(pc.match(/href="\/go\/(?:play|ios)\//g).length, 3, l);
+    assert.match(html, /id="ns-inapp" hidden>[^<]+Safari\.<\/p>/, l);
+    assert.match(html, /FBAN\|FBAV\|Instagram/, l);
+  }
+});
