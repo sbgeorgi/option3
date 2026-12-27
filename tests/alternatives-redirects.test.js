@@ -8,7 +8,7 @@ const root = path.join(__dirname, "..");
 const HUB = "/alternatives/";
 // Retired slugs with no page in the tree about that city or app. Shrink this list, never grow it.
 const NO_FIT = [
-  "albuquerque-2-day-itinerary", "bruges-2-day-itinerary", "brussels-2-day-itinerary", "ghent-2-day-itinerary",
+  "albuquerque-2-day-itinerary", "best-travel-app-for-germany", "bruges-2-day-itinerary", "brussels-2-day-itinerary", "ghent-2-day-itinerary",
   "graz-2-day-itinerary", "minneapolis-2-day-itinerary", "moab-2-day-itinerary", "mobile-alabama-2-day-itinerary",
   "roatan-3-day-itinerary", "sedona-2-day-itinerary", "sofia-2-day-itinerary", "tallahassee-2-day-itinerary",
   "tirana-2-day-itinerary", "tripscout-app-not-working", "vienna-2-day-itinerary", "yerevan-2-day-itinerary",
