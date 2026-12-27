@@ -41,8 +41,8 @@
     var other = document.createElement("option"); other.value = ""; other.textContent = "My city is not listed"; sel.appendChild(other);
     sel.options[0].textContent = "Choose a city"; // B88bd5c: the hidden first option kept saying "Loading cities"
     sel.disabled = false; $("ta-go").disabled = false;
-    var last = recall();
-    if (!last.city) return;
+    var last = recall(), typed = $("ta-tag").value;
+    if (!last.city || (typed && typed !== last.tag)) return; // a tag typed while the list loaded wins
     if (cities[last.city]) sel.value = last.city; else { sel.selectedIndex = sel.options.length - 1; $("ta-other-city").value = last.city; }
     sel.dispatchEvent(new Event("change"));
     $("ta-tag").value = last.tag || "";
@@ -126,14 +126,14 @@
     e.preventDefault();
     var slug = linkSlug(document.getElementById("tc-link").value);
     if (!slug) { out.textContent = "Paste the whole link from your card. It has /go/app/ or /go/play/ in it."; return; }
-    out.textContent = "Looking it up.";
+    out.textContent = "Looking it up."; var note = out.firstChild; // a new card or lookup replaces this node, so a late reply never shows under another link
     return fetch("https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/ns_slug_taps", { method: "POST",
       headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ p_slug: slug }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (n) {
         if (typeof n !== "number") throw 0;
-        out.textContent = !n ? "Not opened yet in the last 28 days." : "Opened " + n + (n === 1 ? " time" : " times") + " in the last 28 days.";
+        note.data = !n ? "Not opened yet in the last 28 days." : "Opened " + n + (n === 1 ? " time" : " times") + " in the last 28 days.";
       })
-      .catch(function () { out.textContent = "The number did not load. Try again later."; });
+      .catch(function () { note.data = "The number did not load. Try again later."; });
   });
 })();
