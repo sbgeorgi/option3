@@ -228,9 +228,9 @@ test("the store QR stays until something is typed, and comes back after Clear", 
   isStore();
 });
 
-test("over 1200 characters of link there is no QR, only Copy link, and the link still restores", () => {
-  const a = typed(page(), { 7: "x".repeat(1200 - BASE.length - 7) });
-  assert.equal(a.link().length, 1200);
+test("over 900 characters of link there is no QR, only Copy link, and the link still restores", () => {
+  const a = typed(page(), { 7: "x".repeat(900 - BASE.length - 7) });
+  assert.equal(a.link().length, 900);
   assert.match(a.img.src, /^data:/);
   typed(a, { 7: a.fields[7].value + "x" });
   assert.deepEqual([a.img.hidden, a.made.copy.hidden, a.mail.hidden], [true, false, true]);

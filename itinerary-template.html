@@ -117,7 +117,7 @@
           "name": "Does the page collect my data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "What you type is kept only in this browser, so it is still there when you come back. It is not sent anywhere unless you press See these stops on a map, which sends the city and stop names to map search services. Press Clear to remove it, for example on a shared computer. Visit statistics load only if you accept them."
+            "text": "What you type is kept only in this browser, so it is still there when you come back. It is not sent anywhere unless you press See these stops on a map, which sends the city and stop names to map search services. The QR code and Copy link hold your whole sheet: anyone you give them to can read it. Press Clear to remove it, for example on a shared computer. Visit statistics load only if you accept them."
           }
         },
         {
@@ -256,7 +256,7 @@
   <p>Yes: the day sheet below is a table for each day, with the date and neighborhood at the top and one row per stop for time, place, notes or address and buffer after. Copy it as plain text, print it or save it as a PDF, or download the blank template as a Word or spreadsheet file.</p>
 
   <h2 id="sheet-title">Your day sheet</h2>
-  <p class="meta">Type into the fields. It stays in this browser until you press Clear, and is not sent anywhere unless you press See these stops on a map, which sends the city and stop names to map search services.</p>
+  <p class="meta">Type into the fields. It stays in this browser until you press Clear, and is not sent anywhere unless you press See these stops on a map, which sends the city and stop names to map search services. The QR code and Copy link hold your whole sheet: anyone you give them to can read it.</p>
   <div class="actions" id="shared-ask" role="alert" hidden>
     <p class="meta">This link carries a different sheet from the one saved in this browser.</p>
     <button type="button" class="btn btn-ghost" id="shared-keep">Keep mine</button>
@@ -374,7 +374,7 @@
   </ol>
   <h2>Questions</h2>
   <details><summary>Is this template free?</summary><p>Yes. The template, the Word, spreadsheet and Markdown downloads and the copy and print buttons are free to use, and you do not need an account.</p></details>
-  <details><summary>Does the page collect my data?</summary><p>What you type is kept only in this browser, so it is still there when you come back. It is not sent anywhere unless you press See these stops on a map, which sends the city and stop names to map search services. Press Clear to remove it, for example on a shared computer. Visit statistics load only if you accept them.</p></details>
+  <details><summary>Does the page collect my data?</summary><p>What you type is kept only in this browser, so it is still there when you come back. It is not sent anywhere unless you press See these stops on a map, which sends the city and stop names to map search services. The QR code and Copy link hold your whole sheet: anyone you give them to can read it. Press Clear to remove it, for example on a shared computer. Visit statistics load only if you accept them.</p></details>
   <details><summary>How do I save it as a PDF?</summary><p>Select Print or save as PDF, then choose Save as PDF as the destination in your browser's print dialog. The print layout shows only the day sheet.</p></details>
   <details><summary>How many days does the sheet hold?</summary><p>The sheet has three days with five stops each. For a longer trip, print a second sheet, or copy the text into a notes app and add days there.</p></details>
   <details><summary>Does NomadSwipe build the itinerary for me?</summary><p>No. It gives you a shortlist of real places and a map for each trip, and you plan each day yourself around that map.</p></details>
@@ -400,7 +400,7 @@
 </section>
 <!-- ns-cta:end -->
 <footer><div class="wrap">
-  <p>This template is free to use. Nothing you type on this page is sent anywhere unless you press See these stops on a map.</p>
+  <p>This template is free to use. Nothing you type on this page is sent anywhere unless you press See these stops on a map or share its QR code or link.</p>
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
 </div></footer>
 <script>
@@ -442,7 +442,7 @@
 
   // Take the sheet to a phone: the fields travel in this page's #s= hash, which browsers never send to a server.
   var LINK = 'https://nomadswipe.com/itinerary-template.html#s=', HASH_MAX = 20000;
-  var QR_MAX = 1200; // as on the map page: above this a phone camera struggles with the QR
+  var QR_MAX = 900; // drawn at 200 px: above this its squares fall under 2 px and a phone camera struggles
   function pack(v) {
     var p = v.map(function (s) { return encodeURIComponent(s).replace(/~/g, '%7E').replace(/%20/g, '+'); });
     while (p.length && !p[p.length - 1]) p.pop();
@@ -472,7 +472,8 @@
       if (!navigator.clipboard || !navigator.clipboard.writeText) return manual();
       navigator.clipboard.writeText(link).then(function () { say.textContent = 'Link copied. Open it on your phone.'; }, manual);
     });
-    show = function () {
+    // Phones hide this row: no QR library, no redraw while typing.
+    if (!window.matchMedia || matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches) show = function () {
       var v = values(), on = filled(v), hash = on ? pack(v) : '', link = LINK + hash, fits = on && link.length <= QR_MAX;
       if (fits && !window.qrcode && !lib) {
         lib = document.createElement('script');

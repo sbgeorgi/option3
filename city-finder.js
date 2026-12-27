@@ -28,7 +28,7 @@
     var cities = [].map.call(f.querySelectorAll("option"), function (o) { return { name: o.value, url: o.getAttribute("data-u") }; });
     function log(method, c) { try { root.gtag && root.gtag("event", "handoff_click", { method: method, page_slug: page, city: c, transport_type: "beacon" }); } catch (e) {} }
     function go(method) {
-      var r = find(q.value, cities);
+      var r = find(q.value.split(",")[0], cities);
       if (r.city) { log(method, r.city.name); root.location.href = r.city.url; return; }
       note.hidden = false;
       f.classList.add("cf-said"); // on a phone the line takes the place of "All guides": the first screen has no spare row
