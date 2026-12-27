@@ -1,4 +1,4 @@
--- Live since 2026-12-27 18:49 UTC (migration 20261227184938). Bac5382: accents are ignored on both sides. Newer than the same function in mcp-place-names.sql.
+-- Live since 2026-12-27 (migrations 20261227184938 and mcp_search_accent_fold_the). Bac5382: accents are ignored on both sides. Newer than the same function in mcp-place-names.sql.
 CREATE OR REPLACE FUNCTION nsgrowth.mcp_search_city_places(p_city text, p_query text DEFAULT NULL::text, p_limit integer DEFAULT 10)
  RETURNS TABLE(id text, name text, city text, category text, description text)
  LANGUAGE sql
@@ -94,6 +94,7 @@ AS $function$
         when w ~ '^(steak|steakhouse|parrilla|asado)$' then 'steak|steakhouse|parrilla|parrillada|asado'
         when w ~ '^(bbq|barbecue|barbeque)$' then 'bbq|barbecue|barbeque'
         when w ~ '^(gelato|gelateria)$' then 'gelato|gelateria|ice cream'
+        when w = 'tea' then 'tea|salon de the'
         when w = 'mall' then 'mall|shopping center|shopping centre'
         when w = 'biergarten' then 'biergarten|beer garden|beer hall|brewery'  -- not any garden
         when w ~ '^(museum|gallery|gallerie)$' then 'museum|gallery|galleries'
@@ -103,7 +104,7 @@ AS $function$
       -- a kind of place; every other word qualifies it
       w ~ '^(bar|drink|pub|cocktail|nightlife|nightclub|club|cafe|café|coffee|restaurant|market|garden|shop|food)$' kind
     from (select regexp_replace(regexp_replace(x, '(ch|sh|ss|x)es$', '\1'), '([^su])s$', '\1') w
-          from regexp_split_to_table(regexp_replace(regexp_replace(regexp_replace(unaccent(lower(coalesce(p_query, ''))), '\mbeer gardens?\M', 'biergarten', 'g'), '\mice[ -]?creams?\M', 'gelato', 'g'),
+          from regexp_split_to_table(regexp_replace(regexp_replace(regexp_replace(unaccent(regexp_replace(lower(coalesce(p_query, '')), '\mthés?\M', 'tea', 'g')), '\mbeer gardens?\M', 'biergarten', 'g'), '\mice[ -]?creams?\M', 'gelato', 'g'),
             '\mshopping (mall|center|centre)s?\M', 'mall', 'g'), '[^[:alnum:]]+') x) s
     where length(w) > 1 and w <> all (array['the','an','and','or','of','in','on','at','to','for','with','near','nearby','me','my','is','are','it','what','where',
       'which','some','any','best','good','great','top','nice','cool','popular','famous','cheap','thing','do','see','visit','eat','go','place','spot','around','city',

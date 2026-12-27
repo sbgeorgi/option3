@@ -1,3 +1,4 @@
+-- Restores the accent-sensitive search. find-us-here.js relies on accent folding since Bac5382: restore its retryQuery with it (git show f579e321:find-us-here.js).
 CREATE OR REPLACE FUNCTION nsgrowth.mcp_search_city_places(p_city text, p_query text DEFAULT NULL::text, p_limit integer DEFAULT 10)
  RETURNS TABLE(id text, name text, city text, category text, description text)
  LANGUAGE sql
