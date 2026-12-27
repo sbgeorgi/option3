@@ -49,6 +49,15 @@ test("an ended trip takes its packing list with it; a currency pick never replac
   assert.equal(T.read().city, "seoul");
 });
 
+test("a list for another month drops the old flight; the flight's month and the next keep it", () => {
+  const { tripPart } = require("../packing-list.js"), t = flight("new-york", "2027-12-30");
+  assert.deepEqual(tripPart(t, "new-york", "4"), { city: "new-york", name: "New York", month: "4", date: "", arrive: "" });
+  for (const m of ["12", "1"]) assert.ok(!("date" in tripPart(t, "new-york", m)), m);
+  assert.equal(tripPart(null, "bali", "4").name, "Bali");
+  const T = load(fake()); T.save(t); T.save(tripPart(T.read(), "new-york", "4"));
+  assert.equal(T.read().date, "");
+});
+
 test("blocked or damaged storage reads as no trip", () => {
   assert.equal(load(null).read(), null);
   assert.doesNotThrow(() => load(null).save({ city: "tokyo", name: "Tokyo" }));

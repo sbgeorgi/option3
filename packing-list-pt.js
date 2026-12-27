@@ -142,7 +142,10 @@
     p.innerHTML = 'Sua última lista fica só neste aparelho. <button type="button" class="btn sec">Apagar</button>';
     p.lastChild.onclick = function () {
       try { window.localStorage.removeItem('ns_pack_last_pt'); } catch (e) { /* no storage */ }
-      p.remove(); history.replaceState(null, '', location.pathname);
+      p.remove();
+      var sh = out.querySelector('[data-share]');
+      if (sh && !sh.getAttribute('data-share-url')) sh.setAttribute('data-share-url', location.href); // Share still sends the plan on screen
+      history.replaceState(null, '', location.pathname);
       out.tabIndex = -1; out.focus({ preventScroll: true });
     };
     out.after(p);

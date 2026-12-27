@@ -71,7 +71,14 @@
     return { city: l.city, month: trip.month || l.month, nights: l.nights }; // trip.month: from the last list or flight, whichever is newer
   }
 
-  if (typeof module !== 'undefined') { module.exports = { mergeTicks: mergeTicks, readTicks: readTicks, writeTicks: writeTicks, buildList: buildList, climateFor: climateFor, CITIES: CITIES }; return; }
+  // What a new list adds to the saved trip. A flight outside the list's month or the one before belongs to another trip: its dates go.
+  function tripPart(trip, city, month) {
+    var part = { city: city, name: CITIES[city][0].replace(/ \(.*/, ''), month: month };
+    if (trip && trip.date && (month - trip.date.slice(5, 7) + 12) % 12 > 1) part.date = part.arrive = '';
+    return part;
+  }
+
+  if (typeof module !== 'undefined') { module.exports = { tripPart: tripPart, mergeTicks: mergeTicks, readTicks: readTicks, writeTicks: writeTicks, buildList: buildList, climateFor: climateFor, CITIES: CITIES }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var form = $('pk-form'), out = $('result'), citySel = $('pk-city'), monthSel = $('pk-month'), nightsIn = $('pk-nights');
@@ -131,7 +138,7 @@
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault(); chose = true; run();
-    if (window.NSTrip) NSTrip.save({ city: citySel.value, name: CITIES[citySel.value][0].replace(/ \(.*/, ''), month: monthSel.value }); // first: it clears an ended trip and its list
+    if (window.NSTrip) NSTrip.save(tripPart(NSTrip.read(), citySel.value, monthSel.value)); // first: it clears an ended trip and its list
     try { window.localStorage.setItem('ns_pack_last', JSON.stringify({ city: citySel.value, month: monthSel.value, nights: nightsIn.value })); } catch (err) { /* no storage */ }
     if (window.NSTrip) NSTrip.row('pack', out);
   });

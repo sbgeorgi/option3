@@ -55,6 +55,8 @@
     b.setAttribute('aria-label', 'Clear the saved ' + t.name + ' trip');
     b.onclick = function () {
       clear(); p.remove();
+      var sh = el.querySelector('[data-share]');
+      if (sh && !sh.getAttribute('data-share-url')) sh.setAttribute('data-share-url', location.href); // Share still sends the plan on screen
       history.replaceState(null, '', location.pathname); // or a reload would bring the trip back from the address
       el.tabIndex = -1; el.focus({ preventScroll: true });
     };
