@@ -17,6 +17,23 @@
   }
  },
  {
+  "slug": "lisbon-time-out-market",
+  "title": "Time Out Market",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Market",
+  "lat": 38.70709,
+  "lon": -9.1459,
+  "photo600": "city/lisbon/time-out-market-600.webp",
+  "credit": {
+   "title": "At Lisbon 2025 164",
+   "creator": "Mike Peel (www.mikepeel.net)",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:At_Lisbon_2025_164.jpg"
+  }
+ },
+ {
   "slug": "lisbon-jeronimos-monastery",
   "title": "Jerónimos Monastery",
   "city": "Lisbon",
@@ -31,6 +48,23 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:1502_legte_K%C3%B6nig_Manuel_I._den_Grundstein_f%C3%BCr_das_Hieronymus_Kloster_in_Lissabon._06.jpg"
+  }
+ },
+ {
+  "slug": "lisbon-miradouro-de-santa-luzia",
+  "title": "Miradouro de Santa Luzia",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Viewpoint",
+  "lat": 38.71174,
+  "lon": -9.13013,
+  "photo600": "city/lisbon/miradouro-de-santa-luzia-600.webp",
+  "credit": {
+   "title": "MiradouroSantaLuzia",
+   "creator": "CorreiaPM",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:MiradouroSantaLuzia.JPG"
   }
  },
  {
@@ -51,6 +85,23 @@
   }
  },
  {
+  "slug": "lisbon-pasteis-de-belem",
+  "title": "Pastéis de Belém",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Bakery",
+  "lat": 38.69748,
+  "lon": -9.20332,
+  "photo600": "city/lisbon/pasteis-de-belem-600.webp",
+  "credit": {
+   "title": "Takeout • Original Pastéis de Belém (1837) (50660175068)",
+   "creator": "Sonse",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Takeout_%E2%80%A2_Original_Past%C3%A9is_de_Bel%C3%A9m_(1837)_(50660175068).jpg"
+  }
+ },
+ {
   "slug": "lisbon-carmo-convent",
   "title": "Carmo Convent",
   "city": "Lisbon",
@@ -65,6 +116,23 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Nave_of_Igreja_do_Convento_do_Carmo_(Lisbon)_81.jpg"
+  }
+ },
+ {
+  "slug": "lisbon-sao-jorge-castle",
+  "title": "São Jorge Castle",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Castle",
+  "lat": 38.71393,
+  "lon": -9.13348,
+  "photo600": "city/lisbon/sao-jorge-castle-600.webp",
+  "credit": {
+   "title": "View of Castelo de São Jorge from São Pedro de Alcântara, Lisbon, 20250604 1614 9358",
+   "creator": "Jakub Hałun",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:View_of_Castelo_de_S%C3%A3o_Jorge_from_S%C3%A3o_Pedro_de_Alc%C3%A2ntara,_Lisbon,_20250604_1614_9358.jpg"
   }
  },
  {
@@ -85,6 +153,23 @@
   }
  },
  {
+  "slug": "lisbon-lx-factory",
+  "title": "LX Factory",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Market",
+  "lat": 38.7026,
+  "lon": -9.17866,
+  "photo600": "city/lisbon/lx-factory-600.webp",
+  "credit": {
+   "title": "LX Factory (22379332901)",
+   "creator": "Bex Walton from London, England",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:LX_Factory_(22379332901).jpg"
+  }
+ },
+ {
   "slug": "oceanario",
   "title": "Oceanário de Lisboa",
   "city": "Lisbon",
@@ -102,6 +187,125 @@
    "licence": "CC BY-SA 2.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Lisbon_Oceanarium_(39808601264).jpg"
+  }
+ },
+ {
+  "slug": "lisbon-miradouro-da-graca",
+  "title": "Miradouro da Graça",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Viewpoint",
+  "lat": 38.71637,
+  "lon": -9.13157,
+  "photo600": "city/lisbon/miradouro-da-graca-600.webp",
+  "credit": {
+   "title": "Miradouro da Graça",
+   "creator": "Filipe Rocha",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Miradouro_da_Gra%C3%A7a.jpg"
+  }
+ },
+ {
+  "slug": "lisbon-praca-do-comercio",
+  "title": "Praça do Comércio",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Square",
+  "lat": 38.70772,
+  "lon": -9.13652,
+  "photo600": "city/lisbon/praca-do-comercio-600.webp",
+  "credit": {
+   "title": "Arco da Rua Augusta (Augusta Street Arch) (53757066503)",
+   "creator": "Elliott Bledsoe from Brisbane, Australia",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Arco_da_Rua_Augusta_(Augusta_Street_Arch)_(53757066503).jpg"
+  }
+ },
+ {
+  "slug": "lisbon-a-brasileira",
+  "title": "A Brasileira",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Cafe",
+  "lat": 38.71069,
+  "lon": -9.14205,
+  "photo600": "city/lisbon/a-brasileira-600.webp",
+  "credit": {
+   "title": "Cafe Brasileira in Lisbon",
+   "creator": "DIMSFIKAS",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Cafe_Brasileira_in_Lisbon.jpg"
+  }
+ },
+ {
+  "slug": "lisbon-maat",
+  "title": "MAAT",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Museum",
+  "lat": 38.69591,
+  "lon": -9.19464,
+  "photo600": "city/lisbon/maat-600.webp",
+  "credit": {
+   "title": "Exterior of Museu de Arte, Arquitetura e Tecnologia 67",
+   "creator": "Kent Wang",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Museu_de_Arte,_Arquitetura_e_Tecnologia_67.jpg"
+  }
+ },
+ {
+  "slug": "lisbon-jardim-da-estrela",
+  "title": "Jardim da Estrela",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Park",
+  "lat": 38.71469,
+  "lon": -9.15905,
+  "photo600": "city/lisbon/jardim-da-estrela-600.webp",
+  "credit": {
+   "title": "Lisbon, Jardim da Estrela, café",
+   "creator": "Dguendel",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Lisbon,_Jardim_da_Estrela,_caf%C3%A9.JPG"
+  }
+ },
+ {
+  "slug": "lisbon-feira-da-ladra",
+  "title": "Feira da Ladra",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Market",
+  "lat": 38.71539,
+  "lon": -9.12593,
+  "photo600": "city/lisbon/feira-da-ladra-600.webp",
+  "credit": {
+   "title": "Feira da ladra",
+   "creator": "Carlos Luis M C da Cruz",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Feira_da_ladra.jpg"
+  }
+ },
+ {
+  "slug": "lisbon-mercado-de-campo-de-ourique",
+  "title": "Mercado de Campo de Ourique",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Market",
+  "lat": 38.71621,
+  "lon": -9.16678,
+  "photo600": "city/lisbon/mercado-de-campo-de-ourique-600.webp",
+  "credit": {
+   "title": "Mercado de Campo de Ourique Fachada norte",
+   "creator": "GualdimG",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Mercado_de_Campo_de_Ourique_Fachada_norte.jpg"
   }
  }
 ]

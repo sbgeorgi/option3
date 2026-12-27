@@ -17,6 +17,23 @@
   }
  },
  {
+  "slug": "rome-campo-de-fiori",
+  "title": "Campo de' Fiori",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Market",
+  "lat": 41.8957,
+  "lon": 12.472,
+  "photo600": "city/rome/campo-de-fiori-600.webp",
+  "credit": {
+   "title": "Campo dei Fiori",
+   "creator": "Myrabella",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Campo_dei_Fiori.jpg"
+  }
+ },
+ {
   "slug": "rome-pantheon",
   "title": "Pantheon",
   "city": "Rome",
@@ -31,6 +48,23 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg"
+  }
+ },
+ {
+  "slug": "rome-orange-garden",
+  "title": "Orange Garden",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Viewpoint",
+  "lat": 41.8851,
+  "lon": 12.4804,
+  "photo600": "city/rome/orange-garden-600.webp",
+  "credit": {
+   "title": "Giardino degli Aranci",
+   "creator": "Lasagnolo9",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Giardino_degli_Aranci.JPG"
   }
  },
  {
@@ -51,6 +85,23 @@
   }
  },
  {
+  "slug": "rome-antico-caffe-greco",
+  "title": "Antico Caffè Greco",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Cafe",
+  "lat": 41.90556,
+  "lon": 12.48144,
+  "photo600": "city/rome/antico-caffe-greco-600.webp",
+  "credit": {
+   "title": "2006-12-17 12-22 Rom 616 Via Condotti Caffé Greco (2700196167)",
+   "creator": "Allie_Caulfield from Germany",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:2006-12-17_12-22_Rom_616_Via_Condotti_Caff%C3%A9_Greco_(2700196167).jpg"
+  }
+ },
+ {
   "slug": "rome-castel-sant-angelo",
   "title": "Castel Sant'Angelo",
   "city": "Rome",
@@ -65,6 +116,23 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Roma_-_Castel_Sant%27Angelo_-_202209222015.jpg"
+  }
+ },
+ {
+  "slug": "rome-spanish-steps",
+  "title": "Spanish Steps",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Landmark",
+  "lat": 41.9061,
+  "lon": 12.4828,
+  "photo600": "city/rome/spanish-steps-600.webp",
+  "credit": {
+   "title": "Piazza di Spagna (Rome) 0004",
+   "creator": "Arnaud 25",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Piazza_di_Spagna_(Rome)_0004.jpg"
   }
  },
  {
@@ -85,6 +153,23 @@
   }
  },
  {
+  "slug": "rome-villa-borghese",
+  "title": "Villa Borghese",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Park",
+  "lat": 41.91417,
+  "lon": 12.49222,
+  "photo600": "city/rome/villa-borghese-600.webp",
+  "credit": {
+   "title": "Ingresso monumentale di Villa Borghese a Roma su piazzale Flaminio 2018-02",
+   "creator": "Oursana",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Ingresso_monumentale_di_Villa_Borghese_a_Roma_su_piazzale_Flaminio_2018-02.jpg"
+  }
+ },
+ {
   "slug": "rome-roman-forum",
   "title": "Roman Forum",
   "city": "Rome",
@@ -99,6 +184,91 @@
    "licence": "CC BY-SA 3.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg"
+  }
+ },
+ {
+  "slug": "rome-santa-maria-in-trastevere",
+  "title": "Santa Maria in Trastevere",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Church",
+  "lat": 41.88944,
+  "lon": 12.46972,
+  "photo600": "city/rome/santa-maria-in-trastevere-600.webp",
+  "credit": {
+   "title": "01 Santa Maria in Trastevere Facade",
+   "creator": "NateBergin",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:01_Santa_Maria_in_Trastevere_Facade.jpg"
+  }
+ },
+ {
+  "slug": "rome-pincian-hill",
+  "title": "Pincian Hill",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Viewpoint",
+  "lat": 41.91167,
+  "lon": 12.47972,
+  "photo600": "city/rome/pincian-hill-600.webp",
+  "credit": {
+   "title": "Terrazza del Pincio (46397854832)",
+   "creator": "Sonse",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Terrazza_del_Pincio_(46397854832).jpg"
+  }
+ },
+ {
+  "slug": "rome-capitoline-museums",
+  "title": "Capitoline Museums",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Museum",
+  "lat": 41.8931,
+  "lon": 12.4828,
+  "photo600": "city/rome/capitoline-museums-600.webp",
+  "credit": {
+   "title": "0 Cordonata - Dioscuri - Palazzo Senatorio",
+   "creator": "Jean-Pol GRANDMONT",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:0_Cordonata_-_Dioscuri_-_Palazzo_Senatorio.JPG"
+  }
+ },
+ {
+  "slug": "rome-baths-of-caracalla",
+  "title": "Baths of Caracalla",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Landmark",
+  "lat": 41.87944,
+  "lon": 12.49306,
+  "photo600": "city/rome/baths-of-caracalla-600.webp",
+  "credit": {
+   "title": "Baths of Caracalla, facing Caldarium",
+   "creator": "Ethan Doyle White",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Baths_of_Caracalla,_facing_Caldarium.jpg"
+  }
+ },
+ {
+  "slug": "rome-piazza-del-popolo",
+  "title": "Piazza del Popolo",
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Square",
+  "lat": 41.9107,
+  "lon": 12.4763,
+  "photo600": "city/rome/piazza-del-popolo-600.webp",
+  "credit": {
+   "title": "Piazza del Popolo, Roma (Rome)",
+   "creator": "Apaleutos25",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Piazza_del_Popolo,_Roma_(Rome).jpg"
   }
  }
 ]

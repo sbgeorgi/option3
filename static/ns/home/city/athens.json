@@ -17,6 +17,23 @@
   }
  },
  {
+  "slug": "athens-monastiraki",
+  "title": "Monastiraki",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "Square",
+  "lat": 37.97639,
+  "lon": 23.72361,
+  "photo600": "city/athens/monastiraki-600.webp",
+  "credit": {
+   "title": "Monastiraki Square on June 6, 2020",
+   "creator": "George E. Koronaios",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Monastiraki_Square_on_June_6,_2020.jpg"
+  }
+ },
+ {
   "slug": "athens-temple-of-hephaestus",
   "title": "Temple of Hephaestus",
   "city": "Athens",
@@ -31,6 +48,23 @@
    "licence": "CC0",
    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "source_url": "https://commons.wikimedia.org/wiki/File:Temple_of_Hephaestus_viewed_from_the_Stoa_of_Attalos_in_Athens,_Greece.jpg"
+  }
+ },
+ {
+  "slug": "athens-areopagus",
+  "title": "Areopagus",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "Viewpoint",
+  "lat": 37.97222,
+  "lon": 23.72361,
+  "photo600": "city/athens/areopagus-600.webp",
+  "credit": {
+   "title": "Areopagus hill",
+   "creator": "O.Mustafin",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Areopagus_hill.jpg"
   }
  },
  {
@@ -51,6 +85,23 @@
   }
  },
  {
+  "slug": "athens-national-garden",
+  "title": "National Garden",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "Park",
+  "lat": 37.97417,
+  "lon": 23.73833,
+  "photo600": "city/athens/national-garden-600.webp",
+  "credit": {
+   "title": "Εθνικός Κήπος",
+   "creator": "Apaleutos25",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%CE%95%CE%B8%CE%BD%CE%B9%CE%BA%CF%8C%CF%82_%CE%9A%CE%AE%CF%80%CE%BF%CF%82.jpg"
+  }
+ },
+ {
   "slug": "athens-panathenaic-stadium",
   "title": "Panathenaic Stadium",
   "city": "Athens",
@@ -65,6 +116,23 @@
    "licence": "CC BY 3.0",
    "licence_url": "https://creativecommons.org/licenses/by/3.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Panathenaic_Stadium_-_panoramio_(1).jpg"
+  }
+ },
+ {
+  "slug": "athens-hadrians-library",
+  "title": "Hadrian's Library",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "Landmark",
+  "lat": 37.97556,
+  "lon": 23.72611,
+  "photo600": "city/athens/hadrians-library-600.webp",
+  "credit": {
+   "title": "The west facade in Pentelic marble with columns of Karystos marble of the Library of Hadrian, Athens (14023204344)",
+   "creator": "Carole Raddato from FRANKFURT, Germany",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:The_west_facade_in_Pentelic_marble_with_columns_of_Karystos_marble_of_the_Library_of_Hadrian,_Athens_(14023204344).jpg"
   }
  },
  {
@@ -85,6 +153,23 @@
   }
  },
  {
+  "slug": "athens-ancient-agora-of-athens",
+  "title": "Ancient Agora of Athens",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "Landmark",
+  "lat": 37.975,
+  "lon": 23.7225,
+  "photo600": "city/athens/ancient-agora-of-athens-600.webp",
+  "credit": {
+   "title": "Agora - Athènes (GRA1) - 2022-03-26 - 97",
+   "creator": "Chabe01",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Agora_-_Ath%C3%A8nes_(GRA1)_-_2022-03-26_-_97.jpg"
+  }
+ },
+ {
   "slug": "athens-temple-of-olympian-zeus",
   "title": "Temple of Olympian Zeus",
   "city": "Athens",
@@ -99,6 +184,23 @@
    "licence": "CC BY 2.0",
    "licence_url": "https://creativecommons.org/licenses/by/2.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:L%27Olympieion_(Ath%C3%A8nes)_(30776483926).jpg"
+  }
+ },
+ {
+  "slug": "athens-tower-of-the-winds",
+  "title": "Tower of the Winds",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "Landmark",
+  "lat": 37.97426,
+  "lon": 23.72707,
+  "photo600": "city/athens/tower-of-the-winds-600.webp",
+  "credit": {
+   "title": "The Clocktower of Andronicus Cyrrhestes in Athens on May 6, 2021",
+   "creator": "George E. Koronaios",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:The_Clocktower_of_Andronicus_Cyrrhestes_in_Athens_on_May_6,_2021.jpg"
   }
  },
  {
@@ -119,6 +221,23 @@
   }
  },
  {
+  "slug": "athens-benaki-museum",
+  "title": "Benaki Museum",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "Museum",
+  "lat": 37.97593,
+  "lon": 23.74049,
+  "photo600": "city/athens/benaki-museum-600.webp",
+  "credit": {
+   "title": "Benaki Museum Athens",
+   "creator": "Dimboukas",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Benaki_Museum_Athens.JPG"
+  }
+ },
+ {
   "slug": "acropolis-museum",
   "title": "Acropolis Museum",
   "city": "Athens",
@@ -136,6 +255,23 @@
    "licence": "CC BY-SA 3.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Acropolis_Museum_in_Athens_with_Acropolis_View.jpg"
+  }
+ },
+ {
+  "slug": "athens-philopappos-monument",
+  "title": "Philopappos Monument",
+  "city": "Athens",
+  "country": "Greece",
+  "category": "Viewpoint",
+  "lat": 37.96743,
+  "lon": 23.72118,
+  "photo600": "city/athens/philopappos-monument-600.webp",
+  "credit": {
+   "title": "Philopappos monument",
+   "creator": "Calidius",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Philopappos_monument.jpg"
   }
  }
 ]
