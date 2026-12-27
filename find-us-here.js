@@ -87,7 +87,7 @@
   var T = {
     pt: {
       title: "Encontre-nos aqui: cartão com QR code para o balcão | NomadSwipe", skip: "Pular para o conteúdo", h1: "Seu lugar está no NomadSwipe?",
-      lead: "Para cafés, hostels e atrações. Procure seu lugar nos cartões da cidade e imprima um cartão pequeno “Encontre-nos aqui” com QR code para o balcão. Grátis, sem cadastro.",
+      lead: "Para cafés, hostels e atrações. Procure seu lugar nos cartões da cidade e imprima um cartão pequeno “Encontre-nos aqui” com QR code para o balcão. O cartão é grátis; o app pede uma conta grátis.",
       h2: "Encontre seu lugar", city: "Cidade", name: "Nome do seu lugar", go: "Procurar",
       note: "A busca envia a cidade e o nome ao nosso banco de dados para procurar nos cartões.", add: "Enviar meu lugar", print: "Imprimir o cartão",
       paper: "Na janela de impressão, escolha papel A6 e desligue as margens.", claim: "Algo errado ou faltando? Reivindique ou corrija este lugar", guest: "Imprima um cartão grátis para hóspedes",
@@ -98,7 +98,7 @@
     },
     es: {
       title: "Encuéntranos aquí: tarjeta con código QR para el mostrador | NomadSwipe", skip: "Saltar al contenido", h1: "¿Tu local está en NomadSwipe?",
-      lead: "Para cafés, hostales y lugares de interés. Busca tu local en las tarjetas de la ciudad e imprime una tarjeta pequeña “Encuéntranos aquí” con código QR para el mostrador. Gratis, sin registro.",
+      lead: "Para cafés, hostales y lugares de interés. Busca tu local en las tarjetas de la ciudad e imprime una tarjeta pequeña “Encuéntranos aquí” con código QR para el mostrador. La tarjeta es gratis; la app pide una cuenta gratuita.",
       h2: "Encuentra tu local", city: "Ciudad", name: "Nombre de tu local", go: "Buscar",
       note: "La búsqueda envía la ciudad y el nombre a nuestra base de datos para buscar en las tarjetas.", add: "Enviar mi local", print: "Imprimir la tarjeta",
       paper: "En la ventana de impresión, elige papel A6 y quita los márgenes.", claim: "¿Algún dato falta o está mal? Reclama o corrige este lugar", guest: "Imprime una tarjeta gratis para huéspedes",

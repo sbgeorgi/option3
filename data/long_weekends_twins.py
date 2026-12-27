@@ -60,7 +60,7 @@ LANG = {
         intro=("Todos los feriados nacionales de 2027 que caen de lunes a viernes en México, Colombia, Chile, Perú y Argentina. Un feriado en lunes o viernes da un fin de semana de 3 días sin pedir permiso. "
                f"Un feriado en martes o jueves da 4 días seguidos si pides el día del medio (el puente). Descarga las tablas en {CSV_ICS[0]} "
                f"o agrégalas a tu calendario en {CSV_ICS[1]} (los dos archivos están en inglés e incluyen todos los países)."),
-        carn=('En Argentina el número puede cambiar: al 23 de diciembre de 2026 no se habían publicado los días no laborables con fines turísticos de 2027 (hasta tres), y el feriado del sábado 20 de noviembre todavía puede trasladarse '
+        carn=('En Argentina el número de fines de semana largos puede cambiar: al 23 de diciembre de 2026 no se habían publicado los días no laborables con fines turísticos de 2027 (hasta tres), y el feriado del sábado 20 de noviembre todavía puede trasladarse '
               '(<a href="https://www.ambito.com/informacion-general/feriados-2027-argentina-calendario-completo-traslados-y-fines-semana-largos-n6358724" rel="noopener">Ámbito</a>). El Jueves Santo (25 de marzo) es allí día no laborable, no feriado, y no está en la tabla.'),
         th=["Fecha", "Feriado", "Tipo", "Días seguidos", "Días a pedir", "Periodo"],
         t_long="Fin de semana largo (sin pedir día)", t_bridge="Puente (1 día a pedir)", t_opt="",
