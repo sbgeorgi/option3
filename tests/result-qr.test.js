@@ -90,7 +90,8 @@ test("each calculator page loads the helper before its script and the script cal
     ["layover.html", "layover.js"], ["tourist-tax.html", "tourist-tax.js"], ["how-many-days.html", "how-many-days.js"],
     ["distance-between-cities.html", "distance-between-cities.js"], ["esim-data-calculator.html", "esim-data-calculator.js"],
     ["pt/calculadora-esim.html", "esim-data-calculator.js"], ["power-bank-check.html", "power-bank-check.js"],
-    ["pt/power-bank-aviao.html", "power-bank-check.js"], ["currency.html", "currency.js"]]) {
+    ["pt/power-bank-aviao.html", "power-bank-check.js"], ["currency.html", "currency.js"], ["country-card.html", "country-card.js"], ["daylight.html", "daylight.js"],
+    ["pto-stretcher.html", "pto-stretcher.js"]]) {
     const h = read(html);
     assert.ok(h.indexOf("static/ns/result-qr.js") > 0 && h.indexOf("static/ns/result-qr.js") < h.indexOf(js + '"'), html);
     assert.match(read(js), /NSResultQR\(/, js);
@@ -263,3 +264,43 @@ test("go.js ?to= opens only this site's pages, for copy and qr links", async () 
   for (const bad of ["%2F%2Fevil.com%2Fa.html", "https%3A%2F%2Fevil.com", "%2F%5Cevil.com"]) assert.equal(await at("/go/app/copy/day-count?to=" + bad), "/get?s=day-count");
 });
 
+test("country card: the asked or picked country, not the first in the list", async () => {
+  const j = JSON.parse(read("data/country-basics.json"));
+  for (const [search, want] of [["?c=DZ", "https://nomadswipe.com/country-card.html?c=DZ"], ["", null], ["?c=XX", null]]) {
+    const urls = [];
+    const p = dom({
+      url: "https://nomadswipe.com/country-card.html" + search, files: ["country-card.js"],
+      globals: { NSResultQR: (u) => urls.push(u), fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve(j) }) },
+      setup: (el) => { el("country").appendChild = (o) => el("country").add(o); },
+    });
+    await p.settle();
+    assert.equal(urls.length, 1, search);
+    assert.equal(urls[0], want, search);
+  }
+});
+
+test("daylight: null until a city is picked, and its dates count as stay dates", () => {
+  for (const [search, want] of [["", null], ["?city=lisbon&from=2027-01-02&to=2027-01-05", "?city=lisbon&from=2027-01-02&to=2027-01-05"]]) {
+    const urls = [];
+    dom({
+      url: "https://nomadswipe.com/daylight.html" + search, files: ["daylight.js"], globals: { NSResultQR: (u, d) => urls.push([u, d]) },
+      setup: (el) => { el("dl-city").appendChild = (o) => el("dl-city").add(o); },
+    });
+    assert.deepEqual(urls, [[want && "https://nomadswipe.com/daylight.html" + want, true]], search);
+  }
+});
+
+test("PTO stretcher: the plan on screen, /get without one", async () => {
+  const j = JSON.parse(read("data/pto-stretcher-2027.json")), code = Object.keys(j.countries)[0];
+  const urls = [];
+  const p = dom({
+    url: "https://nomadswipe.com/pto-stretcher.html?c=" + code + "&days=10", files: ["pto-stretcher.js"],
+    globals: { NSResultQR: (u) => urls.push(u), fetch: () => Promise.resolve({ json: () => Promise.resolve(j) }) },
+    setup: (el) => { el("result").insertAdjacentHTML = () => {}; },
+  });
+  await p.settle();
+  assert.equal(urls[urls.length - 1], "https://nomadswipe.com/pto-stretcher.html?c=" + code + "&days=10");
+  p.el("pto-country").value = "";
+  p.el("pto-country").fire("input");
+  assert.equal(urls[urls.length - 1], null);
+});

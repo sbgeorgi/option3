@@ -38,7 +38,7 @@
   }
 
   function draw() {
-    var result = document.getElementById('result'), data = code(want);
+    var result = document.getElementById('result') || document.getElementById('card'), data = code(want);
     if (!result) return;
     [].forEach.call(document.querySelectorAll('.ns-desk'), function (p) {
       var img = p.querySelector('img'), span = p.querySelector('span');

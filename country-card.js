@@ -54,6 +54,8 @@
         status.textContent = "";
         share.setAttribute("data-share-url", link());
         share.setAttribute("data-share-line", "Plug types, voltage and emergency number for " + current.name);
+        // The first country in the list is not a pick: its QR stays on /get.
+        window.NSResultQR && NSResultQR(new URLSearchParams(location.search).get("c") === sel.value ? link() : null);
         window.NSDest && NSDest.apply(GATEWAY[sel.value] || ""); // the app's decks are cities, so the country maps to its gateway city (nsdest)
       }
 

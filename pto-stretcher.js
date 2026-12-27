@@ -135,6 +135,7 @@
     }
     function render(write) {
       address("", write);
+      window.NSResultQR && NSResultQR(null);
       if (!data || !sel.value) return say('<p class="meta" data-no-result>Pick a country and enter your leave days to see the best 2027 breaks.</p>');
       try {
         var c = data.countries[sel.value], wins = plan(c.holidays, +days.value), used = {};
@@ -148,6 +149,7 @@
         }).join("") + "</ol>");
         var q = "?c=" + sel.value + "&days=" + Math.floor(+days.value);
         address(q, write);
+        window.NSResultQR && NSResultQR(location.origin + location.pathname + q);
         actions(wins, q);
       } catch (e) { say('<p class="err" data-no-result>' + esc(e.message) + "</p>"); }
     }

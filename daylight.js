@@ -93,6 +93,7 @@
     var q = "?city=" + sel.value + "&from=" + f.value + "&to=" + t.value;
     if (push && r) history.replaceState(null, "", q);
     shareRow.hidden = !r;
+    window.NSResultQR && NSResultQR(r && chose ? location.origin + location.pathname + q : null, true);
     if (r) {
       share.setAttribute("data-share-url", location.origin + location.pathname + q); // the default dates are not in the address
       share.setAttribute("data-share-line", "Daylight hours in " + r.c[1]);
