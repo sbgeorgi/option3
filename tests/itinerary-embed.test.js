@@ -39,4 +39,6 @@ for (const p of ["how-to-use-osmand-offline-maps", "organic-maps-not-working", "
   assert(/src="\/embed\/itinerary-to-map\.html" title="[^"]+" loading="lazy"/.test(h), p + ": titled and lazy");
   assert(h.includes('href="/itinerary-to-map.html"') && h.includes("Math.min(e.data.nsEmbedH,6000)"), p + ": full-page link and auto height");
 }
+// the Sheets add-on frames it with ?noapp=1: Google allows no ads in add-ons
+assert(/has\("noapp"\)/.test(e) && /\.noapp #fix,\.noapp #deck-cards[^{]*\{display:none!important\}/.test(e), "no app ask in the add-on dialog");
 console.log("itinerary embed OK");
