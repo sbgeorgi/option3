@@ -17,4 +17,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/cape-town.md
 
 Swipe all 102 Cape Town places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=cape-town
 
-Follow new and closed places in Cape Town in any feed reader: https://nomadswipe.com/feeds/cape-town.xml
+Follow places added to the Cape Town deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/cape-town.xml

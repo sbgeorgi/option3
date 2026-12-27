@@ -17,4 +17,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/mexico-city.md
 
 Swipe all 137 Mexico City places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=mexico-city
 
-Follow new and closed places in Mexico City in any feed reader: https://nomadswipe.com/feeds/mexico-city.xml
+Follow places added to the Mexico City deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/mexico-city.xml

@@ -17,4 +17,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/osaka.md
 
 Swipe all 101 Osaka places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=osaka
 
-Follow new and closed places in Osaka in any feed reader: https://nomadswipe.com/feeds/osaka.xml
+Follow places added to the Osaka deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/osaka.xml

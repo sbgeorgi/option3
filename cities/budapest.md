@@ -18,4 +18,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/budapest.md
 
 Swipe all 35 Budapest places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=budapest
 
-Follow new and closed places in Budapest in any feed reader: https://nomadswipe.com/feeds/budapest.xml
+Follow places added to the Budapest deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/budapest.xml

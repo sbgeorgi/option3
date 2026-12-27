@@ -1,149 +1,149 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>New York City: new and closed places in the NomadSwipe deck</title>
+  <title>New York City: places added to the NomadSwipe deck and places marked closed</title>
   <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feeds/new-york-city.xml"/>
   <link rel="alternate" type="text/html" href="https://nomadswipe.com/cities/new-york-city.md"/>
   <id>https://nomadswipe.com/feeds/new-york-city.xml</id>
-  <updated>2026-12-24T00:33:49Z</updated>
+  <updated>2026-12-27T10:37:29Z</updated>
   <author><name>NomadSwipe</name></author>
   <entry>
-    <title>New in New York City: Winter Village at Bryant Park</title>
+    <title>Added to the New York City deck: The High Line</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-demo-high-line</id>
+    <updated>2026-12-27T10:37:29Z</updated>
+    <summary>Park. Park. Photo: Jakub Hałun, CC BY 4.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>Added to the New York City deck: Winter Village at Bryant Park</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:osm-way-22727025</id>
     <updated>2026-12-24T00:33:49Z</updated>
-    <summary>Tourist attraction. Outdoor ice rink with free admission; skate rental costs extra. Holiday shops until 3 January 2027, rink until 28 February 2027. The rink stays open to midnight until 3 January, but closes at 20:00 on 31 December. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Tourist attraction. Outdoor ice rink with free admission; skate rental costs extra. Holiday shops until 3 January 2027, rink until 28 February 2027. The rink stays open to midnight until 3 January, but closes at 20:00 on 31 December. Photo: ActivBowser9177, CC0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: African Burial Ground National Monument</title>
+    <title>Added to the New York City deck: African Burial Ground National Monument</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-07273af6-541f-5350-b4ef-94f12f344a12</id>
     <updated>2026-12-23T13:49:02Z</updated>
     <summary>Museum. Monument. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Bayard–Condict Building</title>
+    <title>Added to the New York City deck: Bayard–Condict Building</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-c0099169-cfdb-5c01-9f77-00953b8840f0</id>
     <updated>2026-12-23T13:49:02Z</updated>
-    <summary>Landmark. Historical landmark. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Landmark. The Bayard–Condict Building (formerly the Condict Building and Bayard Building) is a 12-story commercial structure at 65 Bleecker Street in the NoHo neighborhood of Manhattan, New York City, United States. Built between 1897 and 1899 in the Chicago School style, it was the onl… (Wikipedia, CC BY-SA). Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Bowling Green</title>
+    <title>Added to the New York City deck: Bowling Green</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-267bea8b-c22f-5781-a5f4-1357ff0cecaf</id>
     <updated>2026-12-23T13:49:02Z</updated>
-    <summary>Park. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Park. Bowling Green is a small historic public park in the Financial District of Lower Manhattan in New York City, at the southern end of Broadway. Built in the 18th century next to the site of the original Dutch fort of New Amsterdam, it served as a public gathering place and under… (Wikipedia, CC BY-SA). Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Brooklyn Bridge</title>
+    <title>Added to the New York City deck: Brooklyn Bridge</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-8fcbc882-8aba-558c-9db6-ee9ff39ee825</id>
     <updated>2026-12-23T13:49:02Z</updated>
-    <summary>Landmark. Bridge. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Landmark. The Brooklyn Bridge is a cable-stayed suspension bridge in New York City, spanning the East River between the boroughs of Manhattan and Brooklyn. Opened on May 24, 1883, the Brooklyn Bridge was the first fixed cross… (Wikipedia, CC BY-SA). Photo: Simone Roda from Italia, CC BY 2.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Brooklyn Bridge Park</title>
+    <title>Added to the New York City deck: Brooklyn Bridge Park</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-50658ed6-b980-5e11-9b12-b497da1b4334</id>
     <updated>2026-12-23T13:49:02Z</updated>
     <summary>Park. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Brooklyn Heights Historic District</title>
+    <title>Added to the New York City deck: Brooklyn Heights Historic District</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-6daa204c-9606-5187-a231-3da36af7f36b</id>
     <updated>2026-12-23T13:49:02Z</updated>
     <summary>Landmark. Historical landmark. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Brooklyn Heights Promenade</title>
+    <title>Added to the New York City deck: Brooklyn Heights Promenade</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-e5077b6b-7fd9-5e94-8c94-7b54c5fbcabe</id>
     <updated>2026-12-23T13:49:02Z</updated>
     <summary>Landmark. Park. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Brooklyn Museum</title>
+    <title>Added to the New York City deck: Brooklyn Museum</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-09554b87-8046-58ae-8e32-0492be671271</id>
     <updated>2026-12-23T13:49:02Z</updated>
-    <summary>Museum. Art museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Museum. The Brooklyn Museum is an art museum in the New York City borough of Brooklyn. At 560,000 square feet (52,000 m2), the museum is New York City's second largest and contains an art collection with around 500,000 objects. (Wikipedia, CC BY-SA). Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Circle Line Sightseeing Cruises - Downtown</title>
+    <title>Added to the New York City deck: Circle Line Sightseeing Cruises - Downtown</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-5ba24f3a-f4b1-59dc-911e-b9f1966cad6c</id>
     <updated>2026-12-23T13:49:02Z</updated>
     <summary>Landmark. Attractions &amp; activities. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: City Hall Park</title>
+    <title>Added to the New York City deck: City Hall Park</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-f3af8310-dfa7-56e1-976f-6e4d678590bc</id>
     <updated>2026-12-23T13:49:02Z</updated>
-    <summary>Park. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Park. City Hall Park is a public park surrounding New York City Hall in the Civic Center of Manhattan. It was the town commons of the nascent city of New York. (Wikipedia, CC BY-SA). Photo: Momos, CC BY-SA 3.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Columbus Park</title>
+    <title>Added to the New York City deck: Columbus Park</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-ad315ec5-5f00-55aa-9659-20a6fb588cdd</id>
     <updated>2026-12-23T13:49:02Z</updated>
-    <summary>Park. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Park. Columbus Park formerly known as Mulberry Bend Park, Five Points Park and Paradise Park, is a public park in Chinatown, Manhattan, in New York City that was built in 1897. (Wikipedia, CC BY-SA). Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Empire State Building</title>
+    <title>Added to the New York City deck: Empire State Building</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-f23ddec1-cb99-5d98-84e2-19dd33be36cd</id>
     <updated>2026-12-23T13:49:02Z</updated>
     <summary>Landmark. Lookout. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Empty Sky</title>
+    <title>Added to the New York City deck: Empty Sky</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-70223bbb-9edf-5866-96f0-c81110f292d0</id>
     <updated>2026-12-23T13:49:02Z</updated>
     <summary>Park. Monument. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Gantry Plaza State Park</title>
+    <title>Added to the New York City deck: Gantry Plaza State Park</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-d4b0fbea-36ec-53a9-91c5-0a8301492015</id>
     <updated>2026-12-23T13:49:02Z</updated>
-    <summary>Park. State park. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Park. Gantry Plaza State Park is a 12-acre (4.9 ha) state park on the East River in the Hunters Point section of Long Island City, in the New York City borough of Queens. The park is located in a former dockyard and manufacturing district, and includes remnants of facilities from th… (Wikipedia, CC BY-SA). Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Governors Island National Monument</title>
+    <title>Added to the New York City deck: Governors Island National Monument</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-c490f53a-58c9-5a58-86c2-e892fe71d47f</id>
     <updated>2026-12-23T13:49:02Z</updated>
     <summary>Landmark. Monument. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Greeley Square Park</title>
+    <title>Added to the New York City deck: Greeley Square Park</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-5045d2dd-7991-5825-8518-a3fae4ad40b4</id>
     <updated>2026-12-23T13:49:02Z</updated>
     <summary>Park. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Hudson River Park</title>
+    <title>Added to the New York City deck: Hudson River Park</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-eb0e1781-7b93-59c3-ba44-fa703f2fab9e</id>
     <updated>2026-12-23T13:49:02Z</updated>
     <summary>Park. State park. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in New York City: Intrepid Museum</title>
+    <title>Added to the New York City deck: Intrepid Museum</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-7b080018-4969-589a-acc9-a3d166ebacf5</id>
     <updated>2026-12-23T13:49:02Z</updated>
     <summary>Museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in New York City: Madison Square Park</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-c820ce83-ea93-5257-a7d6-cc2ae64b334d</id>
-    <updated>2026-12-23T13:49:02Z</updated>
-    <summary>Park. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
 </feed>

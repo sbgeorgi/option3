@@ -1,146 +1,146 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Chicago: new and closed places in the NomadSwipe deck</title>
+  <title>Chicago: places added to the NomadSwipe deck and places marked closed</title>
   <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feeds/chicago.xml"/>
   <link rel="alternate" type="text/html" href="https://nomadswipe.com/cities/chicago.md"/>
   <id>https://nomadswipe.com/feeds/chicago.xml</id>
   <updated>2026-11-18T06:40:53Z</updated>
   <author><name>NomadSwipe</name></author>
   <entry>
-    <title>New in Chicago: Bacchanalia Restaurant</title>
+    <title>Added to the Chicago deck: Bacchanalia Restaurant</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-5f8cd8c4</id>
     <updated>2026-11-18T06:40:53Z</updated>
     <summary>Italian. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Riu Rooftop Chicago</title>
+    <title>Added to the Chicago deck: Riu Rooftop Chicago</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-a77773d4</id>
     <updated>2026-11-18T06:40:53Z</updated>
     <summary>Rooftop bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Veggie House</title>
+    <title>Added to the Chicago deck: Veggie House</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-40d26250</id>
     <updated>2026-11-18T06:40:53Z</updated>
     <summary>Vegetarian. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: JPL Vacation Rentals</title>
+    <title>Added to the Chicago deck: JPL Vacation Rentals</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-50aeef60</id>
     <updated>2026-04-22T22:16:15Z</updated>
     <summary>Real estate agent. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Langley Rentals</title>
+    <title>Added to the Chicago deck: Langley Rentals</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-812d9460</id>
     <updated>2026-04-22T22:16:15Z</updated>
     <summary>Vacation rentals. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: LATAM Vacation Rentals</title>
+    <title>Added to the Chicago deck: LATAM Vacation Rentals</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-90f6f6c8</id>
     <updated>2026-04-22T22:16:15Z</updated>
     <summary>Vacation rentals. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Natasha The Campervan Rental</title>
+    <title>Added to the Chicago deck: Natasha The Campervan Rental</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-f6be0ffd</id>
     <updated>2026-04-22T22:16:15Z</updated>
     <summary>Carrental. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Paragon Car &amp; Van Rental</title>
+    <title>Added to the Chicago deck: Paragon Car &amp; Van Rental</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-d25b2630</id>
     <updated>2026-04-22T22:16:13Z</updated>
     <summary>Carrental. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Spacious Luxury Retreat 8 Bed Oasis with 6 Baths</title>
+    <title>Added to the Chicago deck: Spacious Luxury Retreat 8 Bed Oasis with 6 Baths</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-b959e4f8</id>
     <updated>2026-04-22T22:16:13Z</updated>
     <summary>Vacation rentals. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Turned - Vacation Rental Cleaning in Chicago</title>
+    <title>Added to the Chicago deck: Turned - Vacation Rental Cleaning in Chicago</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-5d8c6ca8</id>
     <updated>2026-04-22T22:16:13Z</updated>
     <summary>Home cleaning. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Vacation Rental Advisory &amp; Management</title>
+    <title>Added to the Chicago deck: Vacation Rental Advisory &amp; Management</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-db39ee0e</id>
     <updated>2026-04-22T22:16:13Z</updated>
     <summary>Property management. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Amazing 3 BR Short Term Rental Parking Yard</title>
+    <title>Added to the Chicago deck: Amazing 3 BR Short Term Rental Parking Yard</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-674a5a08</id>
     <updated>2026-04-22T22:16:12Z</updated>
     <summary>Vacation rentals. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Slumber Stay</title>
+    <title>Added to the Chicago deck: Slumber Stay</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-f5a86be0</id>
     <updated>2026-04-22T22:16:12Z</updated>
     <summary>Vacation rentals. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Vacation Lake Home near Lake Geneva</title>
+    <title>Added to the Chicago deck: Vacation Lake Home near Lake Geneva</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-01d79938</id>
     <updated>2026-04-22T22:16:12Z</updated>
     <summary>Vacation rentals. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Reside Chicago Vacation Rentals</title>
+    <title>Added to the Chicago deck: Reside Chicago Vacation Rentals</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-a6d04288</id>
     <updated>2026-04-22T22:16:10Z</updated>
     <summary>Hotel. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Short Term Rental - 2BR</title>
+    <title>Added to the Chicago deck: Short Term Rental - 2BR</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-00e0fe17</id>
     <updated>2026-04-22T22:16:10Z</updated>
     <summary>Vacation rentals. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Chicago Ave Collective: Luxury Vacation Rentals</title>
+    <title>Added to the Chicago deck: Chicago Ave Collective: Luxury Vacation Rentals</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-514d0edc</id>
     <updated>2026-04-22T22:16:09Z</updated>
     <summary>Vacation rentals. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Elks Lodge</title>
+    <title>Added to the Chicago deck: Elks Lodge</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-9644dcc8</id>
     <updated>2026-04-22T22:16:09Z</updated>
     <summary>Touristattraction. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Plainfield Moose Lodge #2491</title>
+    <title>Added to the Chicago deck: Plainfield Moose Lodge #2491</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-ab35ce41</id>
     <updated>2026-04-22T22:16:09Z</updated>
     <summary>Touristattraction. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Chicago: Batavia Moose Lodge</title>
+    <title>Added to the Chicago deck: Batavia Moose Lodge</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/chicago?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-chicago"/>
     <id>tag:nomadswipe.com,2026:new:poi-5414eac3</id>
     <updated>2026-04-22T22:16:07Z</updated>

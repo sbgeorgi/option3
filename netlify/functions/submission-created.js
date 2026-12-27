@@ -35,7 +35,7 @@ const COPY = {
     thanks: (p, c) => `Thanks for sending ${p} (${c}) to NomadSwipe.`, thanksNeutral: "Thanks for your request on NomadSwipe.",
     deck: (c) => `The ${c} deck: `,
     qr: "Your own install link, for a QR code on a table card or a menu: ",
-    qrNote: "The link opens NomadSwipe on Google Play.",
+    qrNote: "The link opens NomadSwipe in the guest's app store, on Android or iPhone.",
     card: "Print a free A5 guest card for your place, with a QR code: ",
     claimThanks: (p, c) => `We received your claim for ${p} (${c}).`, claimNeutral: "We received your claim on NomadSwipe.",
     confirm: "To confirm it, reply to this email from an address on your website's domain. Nothing changes until then.",
@@ -47,7 +47,7 @@ const COPY = {
     thanks: (p, c) => `Obrigado por enviar ${p} (${c}) ao NomadSwipe.`, thanksNeutral: "Obrigado pelo seu pedido no NomadSwipe.",
     deck: (c) => `O guia de ${c} no NomadSwipe: `,
     qr: "Seu link de instalação próprio, para um QR code em um cartão de mesa ou cardápio: ",
-    qrNote: "O link abre o NomadSwipe no Google Play.",
+    qrNote: "O link abre o NomadSwipe na loja de apps do cliente, no Android ou no iPhone.",
     card: "Imprima um cartão A5 grátis para os clientes do seu espaço, com QR code (página em inglês): ",
     claimThanks: (p, c) => `Recebemos sua solicitação sobre ${p} (${c}).`, claimNeutral: "Recebemos sua solicitação no NomadSwipe.",
     confirm: "Para confirmar, responda a este e-mail a partir de um endereço no domínio do seu site. Nada muda até lá.",
@@ -59,7 +59,7 @@ const COPY = {
     thanks: (p, c) => `Gracias por enviar ${p} (${c}) a NomadSwipe.`, thanksNeutral: "Gracias por tu solicitud en NomadSwipe.",
     deck: (c) => `La guía de ${c} en NomadSwipe: `,
     qr: "Tu propio enlace de instalación, para un código QR en una tarjeta de mesa o en el menú: ",
-    qrNote: "El enlace abre NomadSwipe en Google Play.",
+    qrNote: "El enlace abre NomadSwipe en la tienda de apps del cliente, en Android o iPhone.",
     card: "Imprime gratis una tarjeta A5 para los clientes de tu lugar, con código QR (página en inglés): ",
     claimThanks: (p, c) => `Recibimos tu solicitud sobre ${p} (${c}).`, claimNeutral: "Recibimos tu solicitud en NomadSwipe.",
     confirm: "Para confirmarla, responde a este correo desde una dirección en el dominio de tu sitio web. Nada cambia hasta entonces.",
@@ -165,8 +165,8 @@ exports.handler = async (event) => {
     const card = named && !gone ? `${SITE}/for-hosts.html?${new URLSearchParams({ city, name: place })}` : "";
     const thanks = claim ? (named ? t.claimThanks(place, city) : t.claimNeutral) : named ? t.thanks(place, city) : t.thanksNeutral;
     // Paste-ready text, only with a QR link: a 3-line guest welcome and a Google Business Profile post (<= 300 chars).
-    const welcome = qr ? [`Welcome to ${place}!`, `Planning what to do in ${city}? NomadSwipe helps you find places to go.`, `Install it on Google Play: ${qr} (venue code: ${id})`].join("\n") : "";
-    const gbpShort = `Plan your stay in ${city} with NomadSwipe on Google Play: ${qr}`, gbpCore = `${gbpShort} (code ${id})`;
+    const welcome = qr ? [`Welcome to ${place}!`, `Planning what to do in ${city}? NomadSwipe helps you find places to go.`, `Get it for Android or iPhone: ${qr} (venue code: ${id})`].join("\n") : "";
+    const gbpShort = `Plan your stay in ${city} with NomadSwipe, for Android and iPhone: ${qr}`, gbpCore = `${gbpShort} (code ${id})`;
     const gbp = qr ? [`${place}: ${gbpCore}`, gbpCore, gbpShort].find((s) => s.length <= 300) || "" : "";
     const wHead = "Paste this at your check-in desk or in your house manual:", gHead = "Paste this into a Google Business Profile post:";
     const extras = qr && !claim;

@@ -17,4 +17,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/florianopolis.md
 
 Swipe all 178 Florianópolis places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=florianopolis
 
-Follow new and closed places in Florianópolis in any feed reader: https://nomadswipe.com/feeds/florianopolis.xml
+Follow places added to the Florianópolis deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/florianopolis.xml

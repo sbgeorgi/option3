@@ -18,4 +18,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/chicago.md
 
 Swipe all 484 Chicago places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=chicago
 
-Follow new and closed places in Chicago in any feed reader: https://nomadswipe.com/feeds/chicago.xml
+Follow places added to the Chicago deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/chicago.xml

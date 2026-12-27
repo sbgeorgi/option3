@@ -18,6 +18,24 @@
   <p>Vamos avaliar seu lugar para o guia do NomadSwipe. Se você deixou um e-mail, podemos responder por lá.</p>
   <p><a id="ns-card" href="/for-hosts.html?lang=pt">Imprima seu cartão agora</a><br>Um cartão A5 grátis para seus hóspedes, com um código QR. A página para criá-lo está em inglês.</p>
   <script>try{var v=JSON.parse(sessionStorage.getItem("ns-venue"));if(v)document.getElementById("ns-card").href="/for-hosts.html?"+new URLSearchParams({city:v.city||"",name:v.name||"",lang:"pt"})}catch(e){}</script>
+  <div id="ns-paste" hidden>
+  <p><label for="ns-welcome">Cole este texto na recepção ou no manual da casa:</label><br><textarea id="ns-welcome" readonly rows="6" style="width:100%;box-sizing:border-box;font:inherit;padding:8px"></textarea></p>
+  <p><label for="ns-post">Cole este texto em uma postagem do Perfil da Empresa no Google:</label><br><textarea id="ns-post" readonly rows="5" style="width:100%;box-sizing:border-box;font:inherit;padding:8px"></textarea></p>
+  </div>
+  <script>
+    // Bf6f393: the texts of the reply email (netlify/functions/submission-created.js), with the same counted link; shown only when this tab sent a named place.
+    try {
+      var n = JSON.parse(sessionStorage.getItem("ns-venue")) || {}, p = (n.name || "").trim().slice(0, 120), c = (n.city || "").trim().slice(0, 60);
+      var slug = function (s) { return s.toLowerCase().normalize("NFKD").replace(/\p{M}+/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60); };
+      var id = slug(p + " " + c), d = slug(c), u = "https://nomadswipe.com/go/play/venue/" + id + (d ? "?d=" + d : "");
+      if (p && c && id.length >= 3) {
+        var post = "Planeje seu tempo em "+c+" com o NomadSwipe, para Android e iPhone: "+u;
+        document.getElementById("ns-welcome").value = "Boas-vindas a "+p+"!\nO que fazer em "+c+"? O NomadSwipe ajuda você a encontrar lugares para ir.\nBaixe para Android ou iPhone: "+u;
+        document.getElementById("ns-post").value = (p + ": " + post).length <= 300 ? p + ": " + post : post;
+        document.getElementById("ns-paste").hidden = false;
+      }
+    } catch (e) {}
+  </script>
   <p><a href="/go/app/inline/thanks-add-place" rel="nofollow">Baixar o NomadSwipe para Android ou iPhone</a></p>
   <p><a href="/pt/">Início do NomadSwipe</a></p>
 </body>

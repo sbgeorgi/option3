@@ -1,149 +1,149 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Tokyo: new and closed places in the NomadSwipe deck</title>
+  <title>Tokyo: places added to the NomadSwipe deck and places marked closed</title>
   <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feeds/tokyo.xml"/>
   <link rel="alternate" type="text/html" href="https://nomadswipe.com/cities/tokyo.md"/>
   <id>https://nomadswipe.com/feeds/tokyo.xml</id>
-  <updated>2026-12-24T16:28:23Z</updated>
+  <updated>2026-12-25T08:59:41Z</updated>
   <author><name>NomadSwipe</name></author>
   <entry>
-    <title>New in Tokyo: Toyosu market</title>
+    <title>Added to the Tokyo deck: Golden Gai</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-2ed29a5d-b97d-5027-8ccc-ed83963ca684</id>
+    <updated>2026-12-25T08:59:41Z</updated>
+    <summary>Tourist attraction. Block of narrow alleys lined with tiny bars in Shinjuku, Tokyo. Photo: Alexkom000, CC BY 4.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>Added to the Tokyo deck: Meiji Jingu</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-acb20908-7c79-5399-958c-b97511fccd5e</id>
+    <updated>2026-12-25T08:59:41Z</updated>
+    <summary>Place of worship. Shinto shrine to Emperor Meiji and Empress Shoken, set in a forest in Shibuya, Tokyo. Photo: Akonnchiroll, CC BY-SA 4.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>Added to the Tokyo deck: Senso-ji</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-fbab3e19-6be3-5c71-ad5f-61054ab2a05e</id>
+    <updated>2026-12-25T08:59:41Z</updated>
+    <summary>Place of worship. Buddhist temple in Asakusa, Tokyo's oldest. Photo: そらみみ, CC BY-SA 3.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>Added to the Tokyo deck: Shinjuku Gyoen</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-01f39e9f-abcc-5752-9a47-f61948ce070d</id>
+    <updated>2026-12-25T08:59:41Z</updated>
+    <summary>Park. Large national garden in Shinjuku with ponds, lawns and cherry trees. Photo: Basile Morin, CC BY-SA 4.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>Added to the Tokyo deck: Toyosu market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-f5d465bd-2611-517f-bc72-3867895c1c85</id>
     <updated>2026-12-24T16:28:23Z</updated>
-    <summary>Tourist attraction. Central wholesale market in Koto-ku, Tokyo, Japan. Photo: Arne Müseler, CC BY-SA 3.0 de, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Market. Central wholesale market in Koto-ku, Tokyo, Japan. Photo: Arne Müseler, CC BY-SA 3.0 de, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Tokyo: Tsukiji Uogashi</title>
+    <title>Added to the Tokyo deck: Tsukiji Uogashi</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-bd0f8e10-8432-5ac1-898d-11cbd1f63cc7</id>
     <updated>2026-12-24T16:28:23Z</updated>
     <summary>Tourist attraction. Tourist attraction. Photo: Syced, CC0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Tokyo: Akasaka Antique Market in Ark Hills</title>
+    <title>Added to the Tokyo deck: Akasaka Antique Market in Ark Hills</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-5a109791-a536-57c3-b8c7-79b9a7e7e85f</id>
     <updated>2026-12-24T15:39:09Z</updated>
     <summary>Market. Flea market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Tokyo: Aoyama Farmers Market</title>
+    <title>Added to the Tokyo deck: Aoyama Farmers Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-fc466672-7312-5d87-816a-32297747bba2</id>
     <updated>2026-12-24T15:39:09Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Tokyo: Fish Market Tsukiji Outer Market</title>
+    <title>Added to the Tokyo deck: Fish Market Tsukiji Outer Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-a09a8ee8-2add-548d-b973-43fd8a823548</id>
     <updated>2026-12-24T15:39:09Z</updated>
     <summary>Market. Wholesale store. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Tokyo: IKE·SUNPARK Farmers Market</title>
+    <title>Added to the Tokyo deck: IKE·SUNPARK Farmers Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-ea124028-d19e-5dcc-87a9-f6b7f7fa23f1</id>
     <updated>2026-12-24T15:39:09Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Tokyo: Oedo Antique Market</title>
+    <title>Added to the Tokyo deck: Oedo Antique Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-a11cc07a-73b9-5bdf-bb15-cabec1228c78</id>
     <updated>2026-12-24T15:39:09Z</updated>
     <summary>Market. Flea market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Tokyo: SANCHA HAVE A GOOOD MARKET!!!</title>
+    <title>Added to the Tokyo deck: SANCHA HAVE A GOOOD MARKET!!!</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-7b037ca2-e608-5e8b-9958-625e3ed02f31</id>
     <updated>2026-12-24T15:39:09Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Tokyo: Sugamo flea market</title>
+    <title>Added to the Tokyo deck: Sugamo flea market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-c174d1ad-4082-5d55-8c8a-c84b6f49ecc2</id>
     <updated>2026-12-24T15:39:09Z</updated>
     <summary>Market. Flea market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Tokyo: KOKO hotels premier Nihonbashi Hamacho</title>
+    <title>Added to the Tokyo deck: KOKO hotels premier Nihonbashi Hamacho</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-13e2d86d-f41a-5ee3-95be-02859f3c7bb7</id>
     <updated>2026-12-16T10:32:27Z</updated>
     <summary>Lodging. Hotel. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Tokyo: DOMO HOTEL</title>
+    <title>Added to the Tokyo deck: DOMO HOTEL</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-8cd063ba-e375-5a3d-a439-34e1b4961354</id>
     <updated>2026-12-16T10:32:26Z</updated>
     <summary>Lodging. Hotel. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Tokyo: SHINJUKU GLOBAL HOTEL</title>
+    <title>Added to the Tokyo deck: SHINJUKU GLOBAL HOTEL</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-f7bd0856-41a7-5689-bae4-9279204c9ba1</id>
     <updated>2026-12-16T10:32:26Z</updated>
     <summary>Lodging. Hotel. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Tokyo: Anime Holic</title>
+    <title>Added to the Tokyo deck: Anime Holic</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-da95d952-0848-55ae-bd0f-a440e77c5ed4</id>
     <updated>2026-12-16T10:32:25Z</updated>
     <summary>Bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Tokyo: Gallery IN Fields</title>
+    <title>Added to the Tokyo deck: Gallery IN Fields</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-cd2d562f-179b-5a13-b1b8-aa7e97379886</id>
     <updated>2026-12-16T10:32:25Z</updated>
     <summary>Art gallery. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Tokyo: Sector 7G</title>
+    <title>Added to the Tokyo deck: Sector 7G</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-1ed1964a-34b0-505c-b87a-ce25c0805248</id>
     <updated>2026-12-16T10:32:25Z</updated>
     <summary>Sports bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Tokyo: Paradise Lounge Shibuya</title>
+    <title>Added to the Tokyo deck: Paradise Lounge Shibuya</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-979c6589-4401-5dc2-8295-6695904fe0bb</id>
     <updated>2026-12-16T10:32:24Z</updated>
     <summary>Lounge. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Tokyo: Roppongi Jazz club t music &amp; bar since1986</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-6b199eb4-02c9-573b-a07f-3564cb761cfe</id>
-    <updated>2026-12-16T10:32:24Z</updated>
-    <summary>Jazz and blues. Jazz &amp; blues. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Tokyo: été</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-34746e22-e758-5b4b-b7ed-b6d8c2eae1a5</id>
-    <updated>2026-12-16T10:32:23Z</updated>
-    <summary>French. French restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Tokyo: Arise Tokyo Christ Church</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-bafb1694-b644-54a6-a4c4-505a4507713c</id>
-    <updated>2026-12-11T23:33:07Z</updated>
-    <summary>Church. Church/cathedral. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Tokyo: Azabu Catholic Church</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/tokyo?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-tokyo"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-86b07ef2-72ca-5e3d-a304-85ae7a8a2c6d</id>
-    <updated>2026-12-11T23:33:07Z</updated>
-    <summary>Church. Catholic church. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
 </feed>
