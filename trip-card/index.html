@@ -108,7 +108,7 @@ footer{font-size:.9rem;color:#46606f}
 // /trip-card/?city=<slug>: five top places for any city in /data/host-card-places.json; unknown or missing slug keeps the Abu Dhabi card above.
 (function(){var q=new URLSearchParams(location.search),slug=CityCard.slugify(q.get("city"));if(!slug)return;
 fetch("/data/host-card-places.json").then(function(r){return r.json()}).then(function(d){var n=CityCard.findCity(d.cities,slug);if(!n)return;
-var m=document.querySelector("main");m.className="wrap city";m.innerHTML=CityCard.cardHtml(slug,n,d.cities[n],q.get("src")||"trip-card");CityCard.forDevice(m);document.querySelector("footer p").textContent="Disclosure: NomadSwipe (iPhone and Android) is our app. The places come from its city data. Hours change, so check each place before you go."}).catch(function(){})})();
+var m=document.querySelector("main");m.className="wrap city";var src=q.get("src")||"trip-card";m.innerHTML=CityCard.cardHtml(slug,n,d.cities[n],src);CityCard.forDevice(m,slug,src);document.title="Top 5 places in "+n+" | NomadSwipe";document.querySelector("footer p").textContent="Disclosure: NomadSwipe (iPhone and Android) is our app. The places come from its city data. Hours change, so check each place before you go."}).catch(function(){})})();
 </script>
 </body>
 </html>
