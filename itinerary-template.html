@@ -157,6 +157,20 @@
   ]
 }
 </script>
+<script>
+// A shared sheet arrives as #s=. Take it off the address before consent.js can load analytics, so no page_location holds it.
+(function () {
+  function take() {
+    if (location.hash.indexOf('#s=') !== 0) return;
+    window.nsSheet = location.hash.slice(3);
+    history.replaceState(null, '', location.pathname + location.search);
+    if (window.nsSheetOpen) window.nsSheetOpen();
+  }
+  take();
+  window.addEventListener('popstate', take);
+  window.addEventListener('hashchange', take);
+})();
+</script>
 <script src="/static/consent.js"></script>
 <!-- ns-skin:start -->
 <link rel="preload" href="/static/ns/fonts/newsreader-latin-500-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -166,6 +180,14 @@
 <style>
 .btn-ghost{border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
 .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+#shared-ask[hidden],.ns-desk [hidden]{display:none}
+.ns-desk.ns-sheetqr{grid-template-columns:auto auto}
+.ns-desk.ns-sheetqr img{width:240px;height:240px;image-rendering:pixelated}
+.ns-desk.ns-sheetqr span{max-width:12em}
+.ns-desk.ns-sheetqr img[hidden]~*{align-self:center;margin:0}
+.ns-desk button{align-self:start;justify-self:start;min-height:44px;padding:0 20px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:600 15px/1 var(--cs);cursor:pointer}
+/* the end card places the store badges by the QR's height (144px for the 112px code) */
+@media (min-width:900px) and (hover:hover) and (pointer:fine){.ns-close:has(>.ns-sheetqr img:not([hidden]))>.ns-close__get{margin-top:272px}}
 #status{flex-basis:100%;min-height:1.4em}
 .sheet{margin-block:12px;padding:16px 18px;border-radius:2px;background:var(--tint)}
 .sheet label{display:block;font-size:16px;font-weight:600}
@@ -235,6 +257,11 @@
 
   <h2 id="sheet-title">Your day sheet</h2>
   <p class="meta">Type into the fields. It stays in this browser until you press Clear, and is not sent anywhere unless you press See these stops on a map, which sends the city and stop names to map search services.</p>
+  <div class="actions" id="shared-ask" role="alert" hidden>
+    <p class="meta">This link carries a different sheet from the one saved in this browser.</p>
+    <button type="button" class="btn btn-ghost" id="shared-keep">Keep mine</button>
+    <button type="button" class="btn btn-ghost" id="shared-open">Open the shared one</button>
+  </div>
   <div class="actions">
     <button type="button" class="btn" id="copy-btn">Copy as text</button>
     <button type="button" class="btn btn-ghost" id="map-btn">See these stops on a map</button>
@@ -385,19 +412,119 @@
 
   // The typed sheet stays on this device, so a reload or a store tap does not lose it. Storage can throw (private mode).
   var KEY = 'ns_itinerary', fields = [].slice.call(document.querySelectorAll('.sheet input'));
-  try {
-    var saved = JSON.parse(localStorage.getItem(KEY));
-    if (Array.isArray(saved)) fields.forEach(function (f, i) { if (typeof saved[i] === 'string') f.value = saved[i]; });
-  } catch (e) { /* no storage */ }
+  function values() { return fields.map(function (f) { return f.value; }); }
+  function fill(v) { fields.forEach(function (f, i) { f.value = v[i]; }); }
+  function filled(v) { return v.some(function (s) { return s.trim(); }); }
+  function stored() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY));
+      if (Array.isArray(s)) return fields.map(function (f, i) { return typeof s[i] === 'string' ? s[i] : ''; });
+    } catch (e) { /* no storage */ }
+    return null;
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(values())); } catch (e) { /* no storage */ }
+  }
+  var saved = stored(), timer;
+  if (saved) fill(saved);
   document.querySelector('.sheet').addEventListener('input', function () {
-    try { localStorage.setItem(KEY, JSON.stringify(fields.map(function (f) { return f.value; }))); } catch (e) { /* no storage */ }
+    save();
+    clearTimeout(timer);
+    timer = setTimeout(show, 500);
   });
   document.getElementById('clear-btn').addEventListener('click', function () {
     if (!window.confirm('Clear the whole sheet?')) return;
     fields.forEach(function (f) { f.value = ''; });
     try { localStorage.removeItem(KEY); } catch (e) { /* no storage */ }
     status.textContent = 'Sheet cleared.';
+    show();
   });
+
+  // Take the sheet to a phone: the fields travel in this page's #s= hash, which browsers never send to a server.
+  var LINK = 'https://nomadswipe.com/itinerary-template.html#s=', HASH_MAX = 20000;
+  var QR_MAX = 1200; // as on the map page: above this a phone camera struggles with the QR
+  function pack(v) {
+    var p = v.map(function (s) { return encodeURIComponent(s).replace(/~/g, '%7E').replace(/%20/g, '+'); });
+    while (p.length && !p[p.length - 1]) p.pop();
+    return p.join('~');
+  }
+  // Untrusted: the result only ever goes into input.value; oversized, undecodable or extra parts are dropped.
+  function unpack(raw) {
+    if (!raw || raw.length > HASH_MAX) return null;
+    var p = raw.split('&')[0].split('~');
+    var v = fields.map(function (f, i) {
+      try { return decodeURIComponent((p[i] || '').replace(/\+/g, ' ')); } catch (e) { return ''; }
+    });
+    return filled(v) ? v : null;
+  }
+
+  // The QR row under the sheet (computers only): the store code until something is typed, then this sheet's link.
+  var show = function () {};
+  var desk = document.querySelector('.ns-close .ns-desk');
+  if (desk) {
+    var img = desk.querySelector('img'), say = desk.querySelector('span'), mail = desk.querySelector('a'), lib;
+    var store = [img.src, img.alt, say.textContent];
+    var copy = desk.appendChild(document.createElement('button'));
+    copy.type = 'button';
+    copy.textContent = 'Copy link';
+    copy.addEventListener('click', function () {
+      var link = LINK + pack(values()), manual = function () { window.prompt('Copy this link', link); };
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return manual();
+      navigator.clipboard.writeText(link).then(function () { say.textContent = 'Link copied. Open it on your phone.'; }, manual);
+    });
+    show = function () {
+      var v = values(), on = filled(v), hash = on ? pack(v) : '', link = LINK + hash, fits = on && link.length <= QR_MAX;
+      if (fits && !window.qrcode && !lib) {
+        lib = document.createElement('script');
+        lib.src = '/static/vendor/qrcode-generator-2.0.4.js';
+        lib.onload = show;
+        document.head.appendChild(lib);
+      }
+      var qr = fits && window.qrcode ? window.qrcode(0, 'L') : null;
+      if (qr) { qr.addData(link); qr.make(); }
+      desk.className = on ? 'ns-desk ns-sheetqr' : 'ns-desk';
+      mail.hidden = on;
+      copy.hidden = !on || hash.length > HASH_MAX;
+      img.hidden = on && !qr;
+      img.src = qr ? qr.createDataURL(4, 16) : store[0];
+      img.alt = qr ? 'QR code that opens your filled sheet on your phone' : store[1];
+      say.textContent = !on ? store[2]
+        : qr ? 'Scan to open this sheet on your phone'
+        : hash.length > HASH_MAX ? 'Too long for a link. Use Print or Copy as text.'
+        : fits ? 'Copy the link to your phone'
+        : 'Too long for a QR code. Copy the link to your phone.';
+    };
+  }
+
+  var ask = document.getElementById('shared-ask'), shared;
+  function apply(v) {
+    fill(v);
+    save();
+    show();
+    status.textContent = 'Opened the sheet from your link.';
+  }
+  // A sheet saved here is never replaced without a choice.
+  function openShared() {
+    var v = unpack(window.nsSheet);
+    window.nsSheet = '';
+    if (!v) return;
+    shared = v;
+    var other = [stored(), values()].some(function (m) { return m && filled(m) && m.join('\n') !== v.join('\n'); });
+    ask.hidden = !other;
+    if (other) ask.scrollIntoView({ block: 'center' });
+    else { apply(v); document.getElementById('sheet-title').scrollIntoView(); }
+  }
+  document.getElementById('shared-keep').addEventListener('click', function () {
+    ask.hidden = true;
+    status.textContent = 'Kept the sheet saved in this browser.';
+  });
+  document.getElementById('shared-open').addEventListener('click', function () {
+    ask.hidden = true;
+    apply(shared);
+  });
+  window.nsSheetOpen = openShared;
+  show();
+  openShared();
 
   // Plain text of the sheet: header fields, then each day and its filled stops.
   function planText() {
