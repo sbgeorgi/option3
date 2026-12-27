@@ -943,8 +943,8 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
       var src = renderCard(flying), sr = $("stack").getBoundingClientRect();
       $("stack").appendChild(src); src.style.visibility = "hidden";
       var q = g.project(flying.lat, flying.lon), fl = makeFlier(flying, src, sr, { x: q.x, y: q.y }); fl.at(.42); src.remove(); body.classList.add("flying");
-    } else if (mine.length) { // back with saves: their map, no autoplay
-      await selectTrip("mine", { instant: true });
+    } else if (mine.length) { // back with saves: their map, no autoplay; a trip tapped before the globe was ready wins
+      if (!seq) await selectTrip("mine", { instant: true });
     } else {
       renderList(false);
       g.autoRotate(3.5);
