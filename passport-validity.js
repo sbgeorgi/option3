@@ -41,8 +41,8 @@
 
   // The last arrival date this passport still has 6 months on, by the same clamped month count as check().
   function lastSafe(expiry) {
-    var d = addMonths(expiry, -6), n = d;
-    while (addMonths(n, 6) <= expiry) { d = n; n = new Date(Date.parse(d) + 86400000).toISOString().slice(0, 10); }
+    var d = addMonths(expiry, -6), n = d, end = addMonths(n, 6);
+    while (valid(end) && end <= expiry) { d = n; n = new Date(Date.parse(d) + 86400000).toISOString().slice(0, 10); end = addMonths(n, 6); }
     return d;
   }
 
@@ -75,15 +75,17 @@
 
       function today() { var n = new Date(); return new Date(n - n.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
 
-      // Renew-by line, reminder button and the app link, under the rules.
-      function next() {
+      // Renew-by line, reminder button and the app link, under the rules. A passport issued too long ago gets no renew-by date: it already fails.
+      // No button on Android, which cannot import an .ics file; a Google Calendar link would send the date out.
+      function next(tooOld) {
+        var app = '<p><a class="btn" href="/go/app/result/' + (T.slug || "passport-validity") + '" rel="nofollow">' + (T.app || "Save places for this trip") + "</a></p>";
+        if (tooOld) return app;
         renew = renewal(expiry.value, today());
         var line = renew.late ? (T.late || function (d) { return "Renew before you travel: on any arrival after " + d + " this passport has less than 6 months left."; }) :
           (T.renew || function (d) { return "Renew by " + d + ": the last arrival date with 6 months still left on this passport."; });
         return "<p>" + line(fmt(renew.safe)) + "</p>" +
-          (renew.remind && window.NSIcs ? '<p><button type="button" class="btn sec" id="remind">' +
-            (T.remind || function (d) { return "Add a renewal reminder to my calendar (" + d + ")"; })(fmt(renew.remind)) + "</button></p>" : "") +
-          '<p><a class="btn" href="/go/app/result/' + (T.slug || "passport-validity") + '" rel="nofollow">' + (T.app || "Save places for this trip") + "</a></p>";
+          (renew.remind && window.NSIcs && !/Android/.test(navigator.userAgent) ? '<p><button type="button" class="btn sec" id="remind">' +
+            (T.remind || function (d) { return "Add a renewal reminder to my calendar (" + d + ")"; })(fmt(renew.remind)) + "</button></p>" : "") + app;
       }
 
       out.addEventListener("click", function (e) {
@@ -104,7 +106,7 @@
             if (r.ok === null) return '<p class="meta">' + (T.skip ? T.skip(r.label) : r.label + ": enter a departure date to check this rule.") + "</p>";
             return '<p class="' + (r.ok ? "ok" : "err") + '">' + (T.row ? T.row(r.label, r.ok, T.fmt ? T.fmt(r.need) : r.need) :
               r.label + ": " + (r.ok ? "passes" : "fails") + ". The passport must be valid until " + r.need + " or later.") + note + "</p>";
-          }).join("") + next();
+          }).join("") + next(rules[1].issueOk === false);
         } catch (e) {
           out.innerHTML = "";
           out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: e.message })).setAttribute("data-no-result", "");

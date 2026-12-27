@@ -54,6 +54,7 @@ test("renew-by date is the last arrival that still passes the 6-month rule, and 
     assert.equal(P.check(e, d)[2].ok, true, e);
     assert.equal(P.check(e, after)[2].ok, false, e);
   }
+  assert.equal(P.lastSafe("9999-12-31"), "9999-06-30"); // the end of the date range must not loop or throw
   assert.deepEqual(P.renewal("2031-07-19", "2026-12-27"), { safe: "2031-01-19", remind: "2030-10-19", late: false });
   assert.equal(P.renewal("2027-08-01", "2026-12-27").remind, null); // under 3 months ahead: no reminder for a day that has passed
   assert.equal(P.renewal("2027-03-01", "2026-12-27").late, true);
