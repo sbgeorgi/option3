@@ -39,6 +39,8 @@ for (const [d, back, cities, none] of [['', 'come back here', /picked cities but
     assert.equal(big.diary.hidden, true);
     assert.equal((await page(IPHONE, trip(0))).diary.hidden, true);
     assert.equal((await run(d + 't/index.html', '/t/abcdefgh12', IPHONE, trip(3), '?join=1')).diary.hidden, true);
+    assert.equal((await page(IPHONE + ' Instagram 300.0', trip(3))).diary.hidden, true); // sign-in cannot finish in an in-app browser
+    assert.match(fs.readFileSync(path.join(__dirname, '..', d + 't/index.html'), 'utf8'), /\.btn\[hidden\]\{display:none\}/); // .btn sets display, which beats the hidden attribute
     i.diary.onclick({});
     assert.equal(i.saved['nomadswipe.pendingTripShare.v1'], 'abcdefgh12'); // the key the web diary bundle reads
     assert.ok(fs.readdirSync(path.join(__dirname, '../_expo/static/js/web')).some(f => fs.readFileSync(path.join(__dirname, '..', 'travel-diary.html'), 'utf8').includes(f) && fs.readFileSync(path.join(__dirname, '../_expo/static/js/web', f), 'utf8').includes('nomadswipe.pendingTripShare.v1')));

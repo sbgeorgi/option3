@@ -27,6 +27,7 @@ h1{font:600 30px/1.15 var(--fd)}
 .dests span{border:1px solid rgba(241,243,240,.18);border-radius:999px;padding:4px 12px;font-size:14px}
 p.lead{font-size:17px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;font:700 16px var(--fb);text-decoration:none}
+.btn[hidden]{display:none}
 .btn-coral{background:var(--coral);color:var(--ink)}
 .btn-line{border:1px solid rgba(241,243,240,.3);color:var(--paper)}
 .share-btn{min-height:52px;min-width:44px;cursor:pointer;background:none;font:inherit}
@@ -153,7 +154,7 @@ html.ios #ios{order:-1}
       $('lead').setAttribute('data-empty-trip', '');
     }
     // iPhone and computers: the web diary claims the token from this key after sign-in, as the app does (see /t/index.html). Android keeps the app path.
-    else if (!join && !/Android/.test(navigator.userAgent)) $('diary').hidden = false;
+    else if (!join && $('inapp').hidden && !/Android/.test(navigator.userAgent)) $('diary').hidden = false;
     $('diary').onclick = function (e) {
       try { localStorage.setItem('nomadswipe.pendingTripShare.v1', token); }
       catch (err) { e.preventDefault(); this.textContent = 'Este navegador no permite guardar. Abre el enlace en otro navegador.'; }
