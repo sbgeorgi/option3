@@ -739,6 +739,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     return el;
   }
   var own = []; // what the visitor saved, without the autoplay saves
+  function savedHere() { try { var s = JSON.parse(localStorage.getItem("ns_home_saves")); return ORDER.filter(function (x) { return s.indexOf(x) >= 0; }).sort(function (a, b) { return s.indexOf(a) - s.indexOf(b); }).map(function (x) { return BY[x]; }); } catch (e) { return []; } } // the visitor's own saves from an earlier visit, on this device only
   function keepList(el) { // Bd04151: the saves on the end card and the full list, with map links, to the visitor's phone; same text as static/ns/cta-demo.js. Nothing is sent unless the visitor taps the phone button (static/ns/demo-trip.js).
     if (!own.length) return;
     var body = "My saved places:" + own.map(function (p) { return "\n\n" + p.title + ", " + p.city + "\nhttps://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.title + " " + p.city); }).join("") + "\n\nNomadSwipe: https://nomadswipe.com/go/app/keep/home";
@@ -988,7 +989,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
   function toast() { var t = $("toast"); t.classList.remove("on"); void t.offsetWidth; t.classList.add("on"); }
   async function onSave(p, el, rect) {
     el.style.visibility = "hidden";
-    if (!$("stack").dataset.auto && own.indexOf(p) < 0) own.push(p);
+    if (!$("stack").dataset.auto && own.indexOf(p) < 0) { own.push(p); try { localStorage.setItem("ns_home_saves", JSON.stringify(own.map(function (x) { return x.slug; }))); } catch (e) {} }
     if (!$("stack").dataset.auto) g.detail(); // the visitor's own save, not autoplay
     closeMini(); g.autoRotate(0); await g.ready;
     if (tripKey !== "mine") await selectTrip("mine", { instant: true });
@@ -1036,6 +1037,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     var deckPlaces = ORDER.map(function (s) { return BY[s]; });
     if (STATE === "trip" || STATE === "pin") deckPlaces = ORDER.slice(4).concat(ORDER.slice(0, 4)).map(function (s) { return BY[s]; });
     if (STATE === "flight") deckPlaces = ORDER.slice(1).concat(ORDER.slice(0, 1)).map(function (s) { return BY[s]; });
+    if (!STATE) { own = savedHere(); mine = own.slice(); deckPlaces = deckPlaces.filter(function (p) { return own.indexOf(p) < 0; }); } // a reload keeps the map and deals only the places not saved yet
     deck = NSDeck($("stack"), deckPlaces, {
       render: renderCard, renderEnd: renderEnd, onEnd: onEnd, onSave: onSave, onSkip: onSkip, app: ph, autoMs: 4300, autoPattern: "rrlr", destSel: "#play",
       onDrag: function (x) { root.style.setProperty("--drag", x.toFixed(3)); }
@@ -1070,6 +1072,8 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
       var src = renderCard(flying), sr = $("stack").getBoundingClientRect();
       $("stack").appendChild(src); src.style.visibility = "hidden";
       var q = g.project(flying.lat, flying.lon), fl = makeFlier(flying, src, sr, { x: q.x, y: q.y }); fl.at(.42); src.remove(); body.classList.add("flying");
+    } else if (mine.length) { // back with saves: their map, no autoplay
+      await selectTrip("mine", { instant: true });
     } else {
       renderList(false);
       if (!touched) g.autoRotate(3.5);

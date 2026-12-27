@@ -19,7 +19,7 @@
   window.NSDeck = function (stage, places, opts) {
     var o = Object.assign({ loop: true, visible: 3, autoMs: 2600, autoPattern: "rrlr" }, opts || {});
     var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var next = 0, cards = [], timer = 0, touched = false, paused = false, autoN = 0, busy = false, last = Infinity, ended = false;
+    var next = 0, cards = [], timer = 0, touched = false, paused = false, autoN = 0, busy = false, last = places.length ? Infinity : 0, ended = false;
 
     function app() { return !!(o.app && o.app.matches); }
     function deal() {
