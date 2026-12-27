@@ -14,10 +14,13 @@
     return hit.length === 1 ? { city: hit[0] } : hit.length ? { options: hit } : {};
   }
 
-  // The web diary takes a lower-case slug and starts a trip on that city; a name it cannot look up opens its empty start page.
-  function planUrl(city) { var s = norm(city).replace(/ /g, "-").slice(0, 64); return "/travel-diary" + (s ? "?city=" + s : ""); }
+  // The web diary starts a trip from a lower-case city slug. "Tokyo, Japan" counts as Tokyo; a name the slug would mangle (東京, Tromsø) gets none.
+  function citySlug(typed) {
+    var name = String(typed).split(",")[0].normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return /[^\x00-\x7f\u2018\u2019]/.test(name) ? "" : norm(name).replace(/ /g, "-").slice(0, 64);
+  }
 
-  if (typeof module !== "undefined" && module.exports) module.exports = { find: find, norm: norm, planUrl: planUrl };
+  if (typeof module !== "undefined" && module.exports) module.exports = { find: find, norm: norm, citySlug: citySlug };
   if (!root.document) return;
 
   function init(f) {
@@ -31,10 +34,10 @@
       f.classList.add("cf-said"); // on a phone the line takes the place of "All guides": the first screen has no spare row
       note.textContent = r.options ? "Did you mean " + r.options.slice(0, 4).map(function (o) { return o.name; }).join(", ") + "?" : "No guide for that yet. ";
       if (r.options) return;
-      var typed = q.value.trim().slice(0, 60), a = root.document.createElement("a");
-      a.href = planUrl(typed);
-      a.textContent = "Plan " + typed + " in your browser";
-      a.addEventListener("click", function () { log("city-finder-plan", typed); });
+      var slug = citySlug(q.value), a = root.document.createElement("a");
+      a.href = "/travel-diary" + (slug ? "?city=" + slug : "");
+      a.textContent = "Plan " + (slug ? q.value.split(",")[0].trim().slice(0, 40) : "a trip") + " in your browser";
+      a.addEventListener("click", function () { log("city-finder-plan", "other"); }); // typed text stays out of analytics
       note.appendChild(a);
     }
     f.addEventListener("submit", function (e) { e.preventDefault(); if (q.value.trim()) go("city-finder-submit"); });

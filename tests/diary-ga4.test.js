@@ -16,6 +16,9 @@ assert.strictEqual(clean(o + '/t/abcdefgh12?utm_source=x&join=s3cret'), o + '/t/
 assert.strictEqual(clean(o + '/pt/t/abcdefgh12/'), o + '/pt/t/');
 assert.strictEqual(clean(o + '/m/abcdef0123'), o + '/m/');
 assert.strictEqual(clean(o + '/trip-card/lisbon'), o + '/trip-card/lisbon');
+// A city link can hold what a visitor typed on the home page.
+assert.strictEqual(clean(o + '/travel-diary?city=someone&utm_source=x'), o + '/travel-diary?utm_source=x');
+assert.strictEqual(clean(o + '/discover?city=lisbon'), o + '/discover?city=lisbon');
 // Trip links load no GA at all, even for a visitor who accepted elsewhere: the Play link holds the trip token.
 const scripts = (pathname) => {
   const added = [], el = () => ({ style: { setProperty() {}, removeProperty() {} }, classList: { add() {}, remove() {} }, setAttribute() {}, appendChild() {} });

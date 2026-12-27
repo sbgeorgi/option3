@@ -21,7 +21,7 @@
     try {
       var x = new URL(u), dirty = false, inputs = INPUTS.test(x.pathname);
       if (inputs && x.hash) { x.hash = ''; dirty = true; }
-      Array.from(x.searchParams.keys()).forEach(function (k) { if (SECRET.test(k) || (inputs && !/^(utm_|gclid$)/.test(k))) { x.searchParams.delete(k); dirty = true; } });
+      Array.from(x.searchParams.keys()).forEach(function (k) { if (SECRET.test(k) || (k === 'city' && /^\/travel-diary(\.html)?\/?$/.test(x.pathname)) /* can be typed text */ || (inputs && !/^(utm_|gclid$)/.test(k))) { x.searchParams.delete(k); dirty = true; } });
       var path = x.pathname.replace(/^((?:\/(?:pt|es))?\/[tm]\/)[^\/]+\/?/, '$1'); // private trip token, match code
       if (path !== x.pathname) { x.pathname = path; dirty = true; }
       if (/(^#|&)(access_token|refresh_token|provider_token|id_token|code)=/.test(x.hash)) { x.hash = ''; dirty = true; }

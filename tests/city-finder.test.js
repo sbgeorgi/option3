@@ -2,7 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const { find, planUrl } = require("../city-finder.js");
+const { find, citySlug } = require("../city-finder.js");
 const { cities } = require("../data/city-guides.json");
 const root = __dirname + "/../";
 
@@ -29,7 +29,8 @@ test("every city url is a real guide page; pages carry the finder and the no-JS 
   }
 });
 test("a city with no guide links to the web diary by slug", () => {
-  assert.equal(planUrl("  Reykjavík "), "/travel-diary?city=reykjavik");
-  assert.equal(planUrl("Cape Town"), "/travel-diary?city=cape-town");
-  assert.equal(planUrl("東京"), "/travel-diary");
+  assert.equal(citySlug("  Reykjavík "), "reykjavik");
+  assert.equal(citySlug("Cape Town"), "cape-town");
+  assert.equal(citySlug("Tokyo, Japan"), "tokyo");
+  for (const lost of ["東京", "Tromsø", "  "]) assert.equal(citySlug(lost), "");
 });
