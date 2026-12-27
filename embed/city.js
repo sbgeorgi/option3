@@ -29,9 +29,11 @@
     return "<h1>Top 5 places in " + esc(name) + "</h1><ol>" + items + "</ol>" +
       '<a class="get" href="' + esc(playUrl(slug, src)) + '" target="_blank" rel="noopener nofollow">Get the app</a>' + credit;
   }
-  function forDevice(box) { // iPhone readers get the App Store
-    var get = box.querySelector(".get");
-    if (get && /iPhone|iPad|iPod/.test(root.navigator.userAgent)) get.href = "https://apps.apple.com/app/id6825559595";
+  function forDevice(box, slug, src) { // iPhone readers get the App Store, computers the QR page through the counted link (netlify/edge-functions/go.js); Android and Chromebooks keep the Play link
+    var get = box.querySelector(".get"), ua = root.navigator.userAgent;
+    if (!get) return;
+    if (/iPhone|iPad|iPod/.test(ua)) get.href = "https://apps.apple.com/app/id6825559595";
+    else if (!/Android|CrOS/i.test(ua)) get.href = "/go/app/embed/" + slug + "?d=" + slug + "&utm_source=" + cleanSrc(src) + "&utm_medium=referral&utm_content=embed-" + slug;
   }
   var api = { slugify: slugify, findCity: findCity, playUrl: playUrl, cardHtml: cardHtml, forDevice: forDevice };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
@@ -42,6 +44,6 @@
   root.fetch("/data/host-card-places.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     var name = findCity(d.cities, slug);
     box.innerHTML = cardHtml(slug, name, name ? d.cities[name] : [], query.get("src"));
-    forDevice(box);
+    forDevice(box, slug, query.get("src"));
   }, function () { box.textContent = "The card did not load. Reload to try again."; });
 })(typeof window !== "undefined" ? window : globalThis);

@@ -25,6 +25,11 @@
   if (typeof module !== "undefined") { module.exports = { slugify: slugify, agentSlug: agentSlug, agentLink: agentLink, cityLink: cityLink, BASE: BASE }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
+  // The last one made here comes back on the next visit (B212f85). With storage blocked or broken the form just starts empty.
+  var KEY = "ns_partner_for-colivings";
+  function recall() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function remember(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function showOpens() { $("tc-form").dispatchEvent(new Event("submit", { cancelable: true })); }
   var data = null;
   function load() {
     return fetch("/data/host-card-places.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
@@ -36,6 +41,12 @@
     var other = document.createElement("option"); other.value = ""; other.textContent = "My city is not listed"; sel.appendChild(other);
     sel.options[0].textContent = "Choose a city"; // B88bd5c: the hidden first option kept saying "Loading cities"
     sel.disabled = false; $("ta-go").disabled = false;
+    var last = recall(), typed = $("ta-tag").value;
+    if (!last.city || (typed && typed !== last.tag)) return; // a tag typed while the list loaded wins
+    if (cities[last.city]) sel.value = last.city; else { sel.selectedIndex = sel.options.length - 1; $("ta-other-city").value = last.city; }
+    sel.dispatchEvent(new Event("change"));
+    $("ta-tag").value = last.tag || "";
+    $("ta-go").click(); showOpens();
   }, function () { $("ta-city").options[0].textContent = "Cities did not load"; $("ta-err").textContent = "The city list did not load. Reload the page to try again."; });
 
   $("ta-city").addEventListener("change", function () { $("ta-other").hidden = this.value !== ""; });
@@ -45,7 +56,8 @@
     var link = cityLink(city, $("ta-tag").value);
     if (!slugify(city)) { $("ta-err").textContent = "Pick a city, or type it with at least one letter."; $("ta-out").hidden = true; return; }
     $("ta-err").textContent = "";
-    $("ta-link").value = link;
+    $("ta-link").value = $("tc-link").value = link; $("tc-out").textContent = "";
+    remember({ city: city, tag: $("ta-tag").value });
     // B8d54ea: no d= in the link, so the app does not open this city after install.
     $("ta-nocity").hidden = !!deck(city);
     $("ta-nocity").textContent = "This link opens the app's store page, not your city. If the app has " + city + ", tell them to pick it there.";
@@ -114,14 +126,14 @@
     e.preventDefault();
     var slug = linkSlug(document.getElementById("tc-link").value);
     if (!slug) { out.textContent = "Paste the whole link from your card. It has /go/app/ or /go/play/ in it."; return; }
-    out.textContent = "Looking it up.";
+    out.textContent = "Looking it up."; var note = out.firstChild; // a new card or lookup replaces this node, so a late reply never shows under another link
     return fetch("https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/ns_slug_taps", { method: "POST",
       headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ p_slug: slug }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (n) {
         if (typeof n !== "number") throw 0;
-        out.textContent = "Opened " + n + (n === 1 ? " time" : " times") + " in the last 28 days.";
+        note.data = !n ? "Not opened yet in the last 28 days." : "Opened " + n + (n === 1 ? " time" : " times") + " in the last 28 days.";
       })
-      .catch(function () { out.textContent = "The number did not load. Try again later."; });
+      .catch(function () { note.data = "The number did not load. Try again later."; });
   });
 })();

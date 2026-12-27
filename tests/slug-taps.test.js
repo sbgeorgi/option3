@@ -28,7 +28,7 @@ test("only the slug of a card link is used", () => {
 
 async function submit(value, reply) {
   let handler, sent = null;
-  const els = { "tc-form": { addEventListener: (_, f) => { handler = f; } }, "tc-out": {}, "tc-link": { value } };
+  const els = { "tc-form": { addEventListener: (_, f) => { handler = f; } }, "tc-out": { firstChild: null, get textContent() { return this.firstChild ? this.firstChild.data : ""; }, set textContent(v) { this.firstChild = { data: v }; } }, "tc-link": { value } };
   new Function("document", "fetch", block("for-hosts"))({ getElementById: (id) => els[id] },
     (url, o) => { sent = { url, body: JSON.parse(o.body) }; return reply(); });
   await handler({ preventDefault() {} });

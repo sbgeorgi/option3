@@ -88,6 +88,11 @@
   if (typeof module !== "undefined") { module.exports = { checkUrl: checkUrl, reminderIcs: reminderIcs, fromQuery: fromQuery, slugify: slugify, hostSlug: hostSlug, hostLink: hostLink, cardText: cardText, langFor: langFor, guestMessage: guestMessage, guidebookText: guidebookText, wifiCode: wifiCode, BASE: BASE }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
+  // The last one made here comes back on the next visit (B212f85). With storage blocked or broken the form just starts empty.
+  var KEY = "ns_partner_for-hosts";
+  function recall() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function remember(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function showOpens() { $("tc-form").dispatchEvent(new Event("submit", { cancelable: true })); }
   var data = null;
   function load() {
     if (data) return Promise.resolve(data);
@@ -106,11 +111,19 @@
     if (q.other) { sel.selectedIndex = sel.options.length - 1; sel.dispatchEvent(new Event("change")); $("hc-other-city").value = q.other; }
     var check = new URLSearchParams(location.search).get("check") === "1" && slugify(q.city || q.other);
     if (q.city) { sel.value = q.city; sel.dispatchEvent(new Event("change")); }
-    if (q.city || check) { $("hc-go").click(); $("hc-out").scrollIntoView(); }
+    var last = recall();
+    if (q.city || check) { $("hc-go").click(); remember(last); $("hc-out").scrollIntoView(); } // a card opened from a link never replaces the saved one
     if (check) { // from the calendar reminder: the card's opens, asked for once
-      $("tc-link").value = $("hc-link").textContent;
-      $("tc-form").dispatchEvent(new Event("submit", { cancelable: true })); $("tc-form").scrollIntoView();
+      showOpens(); $("tc-form").scrollIntoView();
     }
+    var typed = $("hc-name").value;
+    if (q.city || q.other || q.name || !last.city || (typed && typed !== last.name)) return; // a link that names a place, or a name typed while the list loaded, wins over the last visit
+    if (cities[last.city]) sel.value = last.city; else { sel.selectedIndex = sel.options.length - 1; $("hc-other-city").value = last.city; }
+    sel.dispatchEvent(new Event("change"));
+    $("hc-name").value = last.name || "";
+    if (!langPicked && TEXT.hasOwnProperty(last.lang)) { $("hc-lang").value = last.lang; langPicked = true; }
+    $("hc-go").click(); remember(last); showOpens(); // the click saved wifi: false
+    if (last.wifi) $("hc-err").textContent = "Your Wi-Fi is not saved. Type it again to put it on the card.";
   }, function () { $("hc-city").options[0].textContent = "Cities did not load"; $("hc-err").textContent = "The city list did not load. Reload the page to try again."; });
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -167,7 +180,8 @@
     box2.value = msg; box2.lang = t.lang; box2.hidden = true; $("hc-copied").textContent = "";
     $("hc-guide").value = guidebookText(t, link); $("hc-guide").lang = t.lang; $("hc-guide").hidden = true;
     $("hc-wa").href = "https://wa.me/?text=" + encodeURIComponent(msg);
-    $("hc-link").textContent = link;
+    $("hc-link").textContent = $("tc-link").value = link; $("tc-out").textContent = "";
+    remember({ city: city, name: name, lang: $("hc-lang").value, wifi: !!wifi.ssid }); // that there was a Wi-Fi, never its name or password
     $("hc-nocity").hidden = !!deck(city);
     remindUrl = checkUrl(city, name, $("hc-lang").value);
     $("hc-out").hidden = false;
@@ -215,14 +229,14 @@
     e.preventDefault();
     var slug = linkSlug(document.getElementById("tc-link").value);
     if (!slug) { out.textContent = "Paste the whole link from your card. It has /go/app/ or /go/play/ in it."; return; }
-    out.textContent = "Looking it up.";
+    out.textContent = "Looking it up."; var note = out.firstChild; // a new card or lookup replaces this node, so a late reply never shows under another link
     return fetch("https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/ns_slug_taps", { method: "POST",
       headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ p_slug: slug }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (n) {
         if (typeof n !== "number") throw 0;
-        out.textContent = "Opened " + n + (n === 1 ? " time" : " times") + " in the last 28 days.";
+        note.data = !n ? "Not opened yet in the last 28 days." : "Opened " + n + (n === 1 ? " time" : " times") + " in the last 28 days.";
       })
-      .catch(function () { out.textContent = "The number did not load. Try again later."; });
+      .catch(function () { note.data = "The number did not load. Try again later."; });
   });
 })();

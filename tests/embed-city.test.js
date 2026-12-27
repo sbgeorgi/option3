@@ -38,3 +38,18 @@ test("each place name links to Google Maps with name and city, URL-encoded", () 
   assert.ok(h.includes("query=A%26B%20%22C%22%20%231%2C%20S%C3%A3o%20Paulo\""));
   assert.ok(h.includes(">A&amp;B &quot;C&quot; #1</a></li>"));
 });
+
+test("Get the app: computers go to the counted QR link, iPhones to the App Store, Android keeps Play (Bb8fd99)", () => {
+  const vm = require("node:vm");
+  const run = (ua) => {
+    const get = { href: "play" }, root = { navigator: { userAgent: ua }, document: { getElementById: () => null } };
+    vm.runInNewContext(r("embed/city.js"), { window: root });
+    root.CityCard.forDevice({ querySelector: () => get }, "lisbon", "trip-card");
+    return get.href;
+  };
+  assert.equal(run("Mozilla/5.0 (Windows NT 10.0; Win64; x64)"), "/go/app/embed/lisbon?d=lisbon&utm_source=trip-card&utm_medium=referral&utm_content=embed-lisbon");
+  assert.equal(run("Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X)"), "https://apps.apple.com/app/id6825559595");
+  assert.equal(run("Mozilla/5.0 (Linux; Android 16; Pixel 9)"), "play");
+  assert.equal(run("Mozilla/5.0 (X11; CrOS x86_64 16000.0.0)"), "play");
+  assert.match(r("trip-card/index.html"), /document\.title="Top 5 places in "\+n/);
+});
