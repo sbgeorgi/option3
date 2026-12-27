@@ -172,11 +172,18 @@ window.PASSPORT_I18N = {
   labels: { arrival: "Válido na chegada", schengen: "Schengen: válido por 3 meses depois da saída", six: "Válido por 6 meses depois da chegada" },
   fmt: function (iso) { return iso.slice(8) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4); },
   skip: function (l) { return l + ": informe a data de saída para conferir esta regra."; },
-  row: function (l, ok, need) { return l + ": " + (ok ? "atende" : "não atende") + ". O passaporte precisa ser válido até " + need + " ou depois."; }
+  row: function (l, ok, need) { return l + ": " + (ok ? "atende" : "não atende") + ". O passaporte precisa ser válido até " + need + " ou depois."; },
+  slug: "pt-validade-do-passaporte", page: "pt/validade-do-passaporte.html",
+  renew: function (d) { return "Renove até " + d + ": última data de chegada com 6 meses de validade neste passaporte."; },
+  late: function (d) { return "Renove antes de viajar: em qualquer chegada depois de " + d + " este passaporte tem menos de 6 meses de validade."; },
+  remind: function (d) { return "Lembrete de renovação no calendário (" + d + ")"; },
+  icsTitle: "Renovar o passaporte", icsNote: "Confira uma viagem: ",
+  app: "Salve lugares para a viagem"
 };
 </script>
 <script src="/static/share.js" defer></script>
 <script src="/static/form-url.js" defer></script>
+<script src="/schengen-ics.js" defer></script>
 <script src="/passport-validity.js" defer></script>
 
 <!-- ns-cta:start -->

@@ -1,7 +1,8 @@
 // Run: node --test tests/passport-validity.test.js
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { valid, addMonths, check } = require("../passport-validity.js");
+const P = require("../passport-validity.js");
+const { valid, addMonths, check } = P;
 
 test("addMonths clamps to the last day of a shorter month", () => {
   assert.equal(addMonths("2026-08-31", 3), "2026-11-30");
@@ -45,4 +46,18 @@ test("Schengen needs an issue date less than 10 years before the day of entry", 
   assert.throws(() => schengen("2017-02-29"), /issue date/);
   assert.throws(() => schengen("2027-03-11"), /issue date must be before/); // after arrival
   assert.throws(() => check("2027-03-05", "2027-03-10", "", "2027-03-05"), /issue date must be before/); // on the expiry date
+});
+
+test("renew-by date is the last arrival that still passes the 6-month rule, and the reminder is 3 months earlier", () => {
+  for (const e of ["2031-07-19", "2031-08-31", "2031-02-28", "2028-02-29", "2031-05-30"]) {
+    const d = P.lastSafe(e), after = new Date(Date.parse(d) + 864e5).toISOString().slice(0, 10);
+    assert.equal(P.check(e, d)[2].ok, true, e);
+    assert.equal(P.check(e, after)[2].ok, false, e);
+  }
+  assert.deepEqual(P.renewal("2031-07-19", "2026-12-27"), { safe: "2031-01-19", remind: "2030-10-19", late: false });
+  assert.equal(P.renewal("2027-08-01", "2026-12-27").remind, null); // under 3 months ahead: no reminder for a day that has passed
+  assert.equal(P.renewal("2027-03-01", "2026-12-27").late, true);
+  const ics = P.reminder(P.renewal("2031-07-19", "2026-12-27"), "20261227T000000Z", require("../schengen-ics.js").fold);
+  assert.match(ics, /DTSTART;VALUE=DATE:20301019\r\nDTEND;VALUE=DATE:20301020\r\n/);
+  assert.ok(!/20310719|2031-07-19/.test(ics), "the expiry date is not in the file");
 });

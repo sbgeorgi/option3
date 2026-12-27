@@ -39,15 +39,61 @@
     return rules;
   }
 
-  var api = { valid: valid, addMonths: addMonths, check: check };
+  // The last arrival date this passport still has 6 months on, by the same clamped month count as check().
+  function lastSafe(expiry) {
+    var d = addMonths(expiry, -6), n = d;
+    while (addMonths(n, 6) <= expiry) { d = n; n = new Date(Date.parse(d) + 86400000).toISOString().slice(0, 10); }
+    return d;
+  }
+
+  // The renewal line under the result. `remind` is 3 months before the last safe date, null when that day is not ahead.
+  function renewal(expiry, today) {
+    var safe = lastSafe(expiry), remind = addMonths(safe, -3);
+    return { safe: safe, remind: remind > today ? remind : null, late: safe < today };
+  }
+
+  // One all-day event with a morning alarm. Built in the browser; the file is the only place the date goes.
+  function reminder(r, stamp, fold) {
+    var day = function (iso) { return iso.replace(/-/g, ""); }, esc = function (s) { return s.replace(/[\\;,]/g, "\\$&"); };
+    var title = T.icsTitle || "Renew your passport";
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NomadSwipe//Passport reminder//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
+      "UID:passport-" + day(r.remind) + "@nomadswipe.com", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + day(r.remind),
+      "DTEND;VALUE=DATE:" + day(new Date(Date.parse(r.remind) + 86400000).toISOString().slice(0, 10)), "SUMMARY:" + esc(title),
+      "DESCRIPTION:" + esc((T.icsNote || "Check a trip: ") + "https://nomadswipe.com/" + (T.page || "passport-validity.html")), "TRANSP:TRANSPARENT",
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc(title), "TRIGGER;RELATED=START:PT9H", "END:VALARM", "END:VEVENT", "END:VCALENDAR"]
+      .map(fold).join("\r\n") + "\r\n";
+  }
+
+  var api = { valid: valid, addMonths: addMonths, check: check, lastSafe: lastSafe, renewal: renewal, reminder: reminder };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", function () {
       var expiry = document.getElementById("expiry"), arrive = document.getElementById("arrive"),
         depart = document.getElementById("depart"), issue = document.getElementById("issued"), out = document.getElementById("result");
+      var renew = null, fmt = T.fmt || function (iso) { return iso; };
+
+      function today() { var n = new Date(); return new Date(n - n.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+
+      // Renew-by line, reminder button and the app link, under the rules.
+      function next() {
+        renew = renewal(expiry.value, today());
+        var line = renew.late ? (T.late || function (d) { return "Renew before you travel: on any arrival after " + d + " this passport has less than 6 months left."; }) :
+          (T.renew || function (d) { return "Renew by " + d + ": the last arrival date with 6 months still left on this passport."; });
+        return "<p>" + line(fmt(renew.safe)) + "</p>" +
+          (renew.remind && window.NSIcs ? '<p><button type="button" class="btn sec" id="remind">' +
+            (T.remind || function (d) { return "Add a renewal reminder to my calendar (" + d + ")"; })(fmt(renew.remind)) + "</button></p>" : "") +
+          '<p><a class="btn" href="/go/app/result/' + (T.slug || "passport-validity") + '" rel="nofollow">' + (T.app || "Save places for this trip") + "</a></p>";
+      }
+
+      out.addEventListener("click", function (e) {
+        if (!renew || !renew.remind || !e.target.closest("#remind")) return;
+        window.NSIcs.save(reminder(renew, new Date().toISOString().replace(/[-:]|\.\d+/g, ""), window.NSIcs.fold), "passport-reminder.ics");
+        if (window.gtag) window.gtag("event", "passport_reminder"); // no dates
+      });
 
       function update() {
+        renew = null;
         try {
           var rules = check(expiry.value, arrive.value, depart.value, issue.value);
           out.innerHTML = rules.map(function (r) {
@@ -58,7 +104,7 @@
             if (r.ok === null) return '<p class="meta">' + (T.skip ? T.skip(r.label) : r.label + ": enter a departure date to check this rule.") + "</p>";
             return '<p class="' + (r.ok ? "ok" : "err") + '">' + (T.row ? T.row(r.label, r.ok, T.fmt ? T.fmt(r.need) : r.need) :
               r.label + ": " + (r.ok ? "passes" : "fails") + ". The passport must be valid until " + r.need + " or later.") + note + "</p>";
-          }).join("");
+          }).join("") + next();
         } catch (e) {
           out.innerHTML = "";
           out.appendChild(Object.assign(document.createElement("p"), { className: "err", textContent: e.message })).setAttribute("data-no-result", "");
