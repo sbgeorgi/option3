@@ -17,6 +17,23 @@
   }
  },
  {
+  "slug": "porto-majestic-cafe",
+  "title": "Majestic Café",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Cafe",
+  "lat": 41.14724,
+  "lon": -8.60877,
+  "photo600": "city/porto/majestic-cafe-600.webp",
+  "credit": {
+   "title": "Majestic Cafe in Porto (54046874508)",
+   "creator": "Frank Kovalchek from USA",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Majestic_Cafe_in_Porto_(54046874508).jpg"
+  }
+ },
+ {
   "slug": "porto-clerigos-tower",
   "title": "Clérigos Tower",
   "city": "Porto",
@@ -31,6 +48,23 @@
    "licence": "CC BY-SA 3.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Vitoria-Igreja_e_Torre_dos_Cl%C3%A9rigos_(1)_(cropped).jpg"
+  }
+ },
+ {
+  "slug": "porto-ribeira",
+  "title": "Ribeira",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Square",
+  "lat": 41.1407,
+  "lon": -8.613,
+  "photo600": "city/porto/ribeira-600.webp",
+  "credit": {
+   "title": "Porto July 2014-34a",
+   "creator": "Alvesgaspar",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Porto_July_2014-34a.jpg"
   }
  },
  {
@@ -51,6 +85,23 @@
   }
  },
  {
+  "slug": "porto-chapel-of-souls",
+  "title": "Chapel of Souls",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Church",
+  "lat": 41.14983,
+  "lon": -8.60558,
+  "photo600": "city/porto/chapel-of-souls-600.webp",
+  "credit": {
+   "title": "Porto IMG 2264 (17032951156)",
+   "creator": "Mathieu Marquer from Paris, FRANCE",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Porto_IMG_2264_(17032951156).jpg"
+  }
+ },
+ {
   "slug": "porto-palacio-da-bolsa",
   "title": "Palácio da Bolsa",
   "city": "Porto",
@@ -65,6 +116,23 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Pal%C3%A1cio_da_Bolsa_no_Porto_22.jpg"
+  }
+ },
+ {
+  "slug": "porto-parque-da-cidade-do-porto",
+  "title": "Parque da Cidade do Porto",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Park",
+  "lat": 41.16936,
+  "lon": -8.67979,
+  "photo600": "city/porto/parque-da-cidade-do-porto-600.webp",
+  "credit": {
+   "title": "Parque da Cidade (sunset)",
+   "creator": "RuiMMSousa",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Parque_da_Cidade_(sunset).jpg"
   }
  },
  {
@@ -85,6 +153,23 @@
   }
  },
  {
+  "slug": "porto-mercado-ferreira-borges",
+  "title": "Mercado Ferreira Borges",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Market",
+  "lat": 41.14199,
+  "lon": -8.61487,
+  "photo600": "city/porto/mercado-ferreira-borges-600.webp",
+  "credit": {
+   "title": "São Nicolau-Mercado Ferreira Borges",
+   "creator": "António Amen",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Nicolau-Mercado_Ferreira_Borges.jpg"
+  }
+ },
+ {
   "slug": "porto-serralves",
   "title": "Serralves",
   "city": "Porto",
@@ -99,6 +184,23 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Octagonal_fountain_in_Serralves_99.jpg"
+  }
+ },
+ {
+  "slug": "porto-serra-do-pilar-monastery",
+  "title": "Serra do Pilar Monastery",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Monastery",
+  "lat": 41.13833,
+  "lon": -8.6075,
+  "photo600": "city/porto/serra-do-pilar-monastery-600.webp",
+  "credit": {
+   "title": "Monastery of Serra do Pilar 2026-12-13",
+   "creator": "Maciej Nux",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Monastery_of_Serra_do_Pilar_2026-12-13.jpg"
   }
  },
  {
@@ -119,6 +221,23 @@
   }
  },
  {
+  "slug": "porto-fonte-dos-leoes",
+  "title": "Fonte dos Leões",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Fountain",
+  "lat": 41.14714,
+  "lon": -8.61559,
+  "photo600": "city/porto/fonte-dos-leoes-600.webp",
+  "credit": {
+   "title": "Fonte dos Leões 374",
+   "creator": "Kent Wang",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Fonte_dos_Le%C3%B5es_374.jpg"
+  }
+ },
+ {
   "slug": "livraria-lello",
   "title": "Livraria Lello",
   "city": "Porto",
@@ -136,6 +255,23 @@
    "licence": "CC BY 2.0",
    "licence_url": "https://creativecommons.org/licenses/by/2.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Central_staircase_of_the_Lello_Bookstore_-_Apr_2011.jpg"
+  }
+ },
+ {
+  "slug": "porto-igreja-de-sao-francisco",
+  "title": "Igreja de São Francisco",
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Church",
+  "lat": 41.14102,
+  "lon": -8.61574,
+  "photo600": "city/porto/igreja-de-sao-francisco-600.webp",
+  "credit": {
+   "title": "West façade of Igreja de São Francisco (Porto) 11",
+   "creator": "Kent Wang",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:West_fa%C3%A7ade_of_Igreja_de_S%C3%A3o_Francisco_(Porto)_11.jpg"
   }
  }
 ]

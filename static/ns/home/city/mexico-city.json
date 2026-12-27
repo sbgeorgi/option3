@@ -17,6 +17,23 @@
   }
  },
  {
+  "slug": "mexico-city-mercado-de-coyoacan",
+  "title": "Mercado de Coyoacán",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "category": "Market",
+  "lat": 19.35279,
+  "lon": -99.1615,
+  "photo600": "city/mexico-city/mercado-de-coyoacan-600.webp",
+  "credit": {
+   "title": "Puestos de venta de plantas en el Mercado de Coyoacán",
+   "creator": "Nberbar",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Puestos_de_venta_de_plantas_en_el_Mercado_de_Coyoac%C3%A1n.jpg"
+  }
+ },
+ {
   "slug": "mexico-city-chapultepec-castle",
   "title": "Chapultepec Castle",
   "city": "Mexico City",
@@ -31,6 +48,23 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Chapultepec_Castle_Mexico_City.webp"
+  }
+ },
+ {
+  "slug": "mexico-city-cafe-de-tacuba",
+  "title": "Café de Tacuba",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "category": "Cafe",
+  "lat": 19.43572,
+  "lon": -99.13761,
+  "photo600": "city/mexico-city/cafe-de-tacuba-600.webp",
+  "credit": {
+   "title": "Cafe de Tacuba 02",
+   "creator": "Hmaglione10",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Cafe_de_Tacuba_02.jpg"
   }
  },
  {
@@ -51,6 +85,23 @@
   }
  },
  {
+  "slug": "mexico-city-museo-nacional-de-antropologia",
+  "title": "Museo Nacional de Antropología",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "category": "Museum",
+  "lat": 19.4261,
+  "lon": -99.1861,
+  "photo600": "city/mexico-city/museo-nacional-de-antropologia-600.webp",
+  "credit": {
+   "title": "Musee National Anthropologie-Entree",
+   "creator": "kornemuz",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Musee_National_Anthropologie-Entree.jpg"
+  }
+ },
+ {
   "slug": "mexico-city-angel-of-independence",
   "title": "Angel of Independence",
   "city": "Mexico City",
@@ -65,6 +116,23 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Angel_de_la_independencia170409.jpg"
+  }
+ },
+ {
+  "slug": "mexico-city-zocalo",
+  "title": "Zócalo",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "category": "Square",
+  "lat": 19.43278,
+  "lon": -99.13306,
+  "photo600": "city/mexico-city/zocalo-600.webp",
+  "credit": {
+   "title": "Zócalo, Ciudad de México (32846556446) (cropped)",
+   "creator": "Comisión Mexicana de Filmaciones from México D. F., México",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Z%C3%B3calo,_Ciudad_de_M%C3%A9xico_(32846556446)_(cropped).jpg"
   }
  },
  {
@@ -85,6 +153,23 @@
   }
  },
  {
+  "slug": "mexico-city-mercado-jamaica",
+  "title": "Mercado Jamaica",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "category": "Market",
+  "lat": 19.40809,
+  "lon": -99.12286,
+  "photo600": "city/mexico-city/mercado-jamaica-600.webp",
+  "credit": {
+   "title": "FlowerStallJamaicaMarketDF",
+   "creator": "Thelmadatter",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FlowerStallJamaicaMarketDF.JPG"
+  }
+ },
+ {
   "slug": "mexico-city-metropolitan-cathedral",
   "title": "Metropolitan Cathedral",
   "city": "Mexico City",
@@ -99,6 +184,74 @@
    "licence": "CC BY-SA 3.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Catedral_y_Sagrario_Metropolitano_33.jpg"
+  }
+ },
+ {
+  "slug": "mexico-city-casa-de-los-azulejos",
+  "title": "Casa de los Azulejos",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "category": "Landmark",
+  "lat": 19.43422,
+  "lon": -99.14021,
+  "photo600": "city/mexico-city/casa-de-los-azulejos-600.webp",
+  "credit": {
+   "title": "Casa de Azulejos 3",
+   "creator": "Thomas Ledl",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Casa_de_Azulejos_3.jpg"
+  }
+ },
+ {
+  "slug": "mexico-city-monumento-a-la-revolucion",
+  "title": "Monumento a la Revolución",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "category": "Landmark",
+  "lat": 19.4362,
+  "lon": -99.15464,
+  "photo600": "city/mexico-city/monumento-a-la-revolucion-600.webp",
+  "credit": {
+   "title": "Monumento a la Revolución Mexico",
+   "creator": "ismael villafranco",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Monumento_a_la_Revoluci%C3%B3n_Mexico.jpg"
+  }
+ },
+ {
+  "slug": "mexico-city-palacio-postal",
+  "title": "Palacio Postal",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "category": "Landmark",
+  "lat": 19.43569,
+  "lon": -99.1404,
+  "photo600": "city/mexico-city/palacio-postal-600.webp",
+  "credit": {
+   "title": "Vista aérea del Palacio Postal (cropped)",
+   "creator": "ProtoplasmaKid",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Palacio_Postal_(cropped).jpg"
+  }
+ },
+ {
+  "slug": "mexico-city-templo-mayor-museum",
+  "title": "Templo Mayor Museum",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "category": "Museum",
+  "lat": 19.4333,
+  "lon": -99.13278,
+  "photo600": "city/mexico-city/templo-mayor-museum-600.webp",
+  "credit": {
+   "title": "Model of Tenochtitlan Ceremonial Center Great Temple (9755406755)",
+   "creator": "Gary Todd from Xinzheng, China",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Model_of_Tenochtitlan_Ceremonial_Center_Great_Temple_(9755406755).jpg"
   }
  }
 ]

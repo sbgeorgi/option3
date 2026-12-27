@@ -17,6 +17,23 @@
   }
  },
  {
+  "slug": "budapest-szimpla-kert",
+  "title": "Szimpla Kert",
+  "city": "Budapest",
+  "country": "Hungary",
+  "category": "Bar",
+  "lat": 47.497,
+  "lon": 19.0634,
+  "photo600": "city/budapest/szimpla-kert-600.webp",
+  "credit": {
+   "title": "Szimpla Kert Trabant",
+   "creator": "JoshuaCrawford",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Szimpla_Kert_Trabant.jpg"
+  }
+ },
+ {
   "slug": "budapest-fisherman-s-bastion",
   "title": "Fisherman's Bastion",
   "city": "Budapest",
@@ -31,6 +48,23 @@
    "licence": "CC BY 2.0",
    "licence_url": "https://creativecommons.org/licenses/by/2.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Hal%C3%A1szb%C3%A1stya_2017.jpg"
+  }
+ },
+ {
+  "slug": "budapest-gellert-hill",
+  "title": "Gellért Hill",
+  "city": "Budapest",
+  "country": "Hungary",
+  "category": "Viewpoint",
+  "lat": 47.48639,
+  "lon": 19.04583,
+  "photo600": "city/budapest/gellert-hill-600.webp",
+  "credit": {
+   "title": "GellértHillSkyline",
+   "creator": "DigitalFuture123",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Gell%C3%A9rtHillSkyline.jpg"
   }
  },
  {
@@ -51,6 +85,23 @@
   }
  },
  {
+  "slug": "budapest-ruszwurm",
+  "title": "Ruszwurm",
+  "city": "Budapest",
+  "country": "Hungary",
+  "category": "Bakery",
+  "lat": 47.50131,
+  "lon": 19.03289,
+  "photo600": "city/budapest/ruszwurm-600.webp",
+  "credit": {
+   "title": "Ruszwurm Cukrászda, Budapest",
+   "creator": "dpotera",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Ruszwurm_Cukr%C3%A1szda,_Budapest.jpg"
+  }
+ },
+ {
   "slug": "budapest-szechenyi-chain-bridge",
   "title": "Széchenyi Chain Bridge",
   "city": "Budapest",
@@ -65,6 +116,23 @@
    "licence": "CC0",
    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "source_url": "https://commons.wikimedia.org/wiki/File:Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg"
+  }
+ },
+ {
+  "slug": "budapest-margaret-island",
+  "title": "Margaret Island",
+  "city": "Budapest",
+  "country": "Hungary",
+  "category": "Park",
+  "lat": 47.5275,
+  "lon": 19.0475,
+  "photo600": "city/budapest/margaret-island-600.webp",
+  "credit": {
+   "title": "19-10-03-Margarethenbrücke und Margaretheninsel-RalfR",
+   "creator": "Ralf Roletschek",
+   "licence": "CC BY-SA 1.0 fi",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/1.0/fi/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:19-10-03-Margarethenbr%C3%BCcke_und_Margaretheninsel-RalfR.jpg"
   }
  },
  {
@@ -85,6 +153,23 @@
   }
  },
  {
+  "slug": "budapest-vajdahunyad-castle",
+  "title": "Vajdahunyad Castle",
+  "city": "Budapest",
+  "country": "Hungary",
+  "category": "Castle",
+  "lat": 47.51528,
+  "lon": 19.08194,
+  "photo600": "city/budapest/vajdahunyad-castle-600.webp",
+  "credit": {
+   "title": "Vajdahunyad vára Budapest September 2013",
+   "creator": "Felix König",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Vajdahunyad_v%C3%A1ra_Budapest_September_2013.jpg"
+  }
+ },
+ {
   "slug": "budapest-st-stephen-s-basilica",
   "title": "St. Stephen's Basilica",
   "city": "Budapest",
@@ -102,6 +187,23 @@
   }
  },
  {
+  "slug": "budapest-buda-castle",
+  "title": "Buda Castle",
+  "city": "Budapest",
+  "country": "Hungary",
+  "category": "Palace",
+  "lat": 47.49611,
+  "lon": 19.03972,
+  "photo600": "city/budapest/buda-castle-600.webp",
+  "credit": {
+   "title": "Budavári Palota, ABCDEF épület",
+   "creator": "Varius",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Budav%C3%A1ri_Palota,_ABCDEF_%C3%A9p%C3%BClet.jpg"
+  }
+ },
+ {
   "slug": "budapest-great-market-hall",
   "title": "Great Market Hall",
   "city": "Budapest",
@@ -116,6 +218,40 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:VasarcsarnokFotoThalerTamas.JPG"
+  }
+ },
+ {
+  "slug": "budapest-dohany-street-synagogue",
+  "title": "Dohány Street Synagogue",
+  "city": "Budapest",
+  "country": "Hungary",
+  "category": "Landmark",
+  "lat": 47.49583,
+  "lon": 19.06083,
+  "photo600": "city/budapest/dohany-street-synagogue-600.webp",
+  "credit": {
+   "title": "Synagogue-Budapest",
+   "creator": "OsvátA",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Synagogue-Budapest.jpg"
+  }
+ },
+ {
+  "slug": "budapest-hungarian-state-opera",
+  "title": "Hungarian State Opera",
+  "city": "Budapest",
+  "country": "Hungary",
+  "category": "Theatre",
+  "lat": 47.50278,
+  "lon": 19.05806,
+  "photo600": "city/budapest/hungarian-state-opera-600.webp",
+  "credit": {
+   "title": "Opera blue",
+   "creator": "Snóbli Iván",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Opera_blue.jpg"
   }
  }
 ]

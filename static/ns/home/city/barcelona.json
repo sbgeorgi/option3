@@ -17,6 +17,23 @@
   }
  },
  {
+  "slug": "barcelona-mercat-de-santa-caterina",
+  "title": "Mercat de Santa Caterina",
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Market",
+  "lat": 41.38614,
+  "lon": 2.1785,
+  "photo600": "city/barcelona/mercat-de-santa-caterina-600.webp",
+  "credit": {
+   "title": "Façana Santa Caterina",
+   "creator": "Albert Prat",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ana_Santa_Caterina.jpg"
+  }
+ },
+ {
   "slug": "barcelona-park-guell",
   "title": "Park Güell",
   "city": "Barcelona",
@@ -31,6 +48,23 @@
    "licence": "CC BY 3.0",
    "licence_url": "https://creativecommons.org/licenses/by/3.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Parc_guell_-_panoramio.jpg"
+  }
+ },
+ {
+  "slug": "barcelona-turo-de-la-rovira",
+  "title": "Turó de la Rovira",
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Viewpoint",
+  "lat": 41.41926,
+  "lon": 2.16154,
+  "photo600": "city/barcelona/turo-de-la-rovira-600.webp",
+  "credit": {
+   "title": "Turó Rovira",
+   "creator": "Canaan",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Tur%C3%B3_Rovira.jpg"
   }
  },
  {
@@ -51,6 +85,23 @@
   }
  },
  {
+  "slug": "barcelona-parc-de-la-ciutadella",
+  "title": "Parc de la Ciutadella",
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Park",
+  "lat": 41.38806,
+  "lon": 2.1875,
+  "photo600": "city/barcelona/parc-de-la-ciutadella-600.webp",
+  "credit": {
+   "title": "Ciutadella Park fountain",
+   "creator": "Bernard Gagnon",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Ciutadella_Park_fountain.jpg"
+  }
+ },
+ {
   "slug": "barcelona-casa-mila",
   "title": "Casa Milà",
   "city": "Barcelona",
@@ -65,6 +116,23 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Casa_Mil%C3%A0,_general_view.jpg"
+  }
+ },
+ {
+  "slug": "barcelona-recinte-modernista-de-sant-pau",
+  "title": "Recinte Modernista de Sant Pau",
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Landmark",
+  "lat": 41.41278,
+  "lon": 2.17444,
+  "photo600": "city/barcelona/recinte-modernista-de-sant-pau-600.webp",
+  "credit": {
+   "title": "Hospital Sant Pau, main facade",
+   "creator": "Thomas Ledl",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hospital_Sant_Pau,_main_facade.jpg"
   }
  },
  {
@@ -85,6 +153,23 @@
   }
  },
  {
+  "slug": "barcelona-montjuic-castle",
+  "title": "Montjuïc Castle",
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Castle",
+  "lat": 41.36333,
+  "lon": 2.16611,
+  "photo600": "city/barcelona/montjuic-castle-600.webp",
+  "credit": {
+   "title": "Castell de Montjuic - Fossat entrada - Barcelona (Catalonia)",
+   "creator": "Puigalder",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Castell_de_Montjuic_-_Fossat_entrada_-_Barcelona_(Catalonia).jpg"
+  }
+ },
+ {
   "slug": "barcelona-la-boqueria",
   "title": "La Boqueria",
   "city": "Barcelona",
@@ -99,6 +184,74 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Mercat_de_Sant_Josep_(la_Boqueria)_-_Entrance.jpg"
+  }
+ },
+ {
+  "slug": "barcelona-santa-maria-del-mar",
+  "title": "Santa Maria del Mar",
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Church",
+  "lat": 41.38361,
+  "lon": 2.18194,
+  "photo600": "city/barcelona/santa-maria-del-mar-600.webp",
+  "credit": {
+   "title": "Santa Maria del Mar, Barcelona – Main façade (perspective corrected)",
+   "creator": "Urga, Hendrik Manuels Stoops Lugo",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Santa_Maria_del_Mar,_Barcelona_%E2%80%93_Main_fa%C3%A7ade_(perspective_corrected).png"
+  }
+ },
+ {
+  "slug": "barcelona-tibidabo",
+  "title": "Tibidabo",
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Viewpoint",
+  "lat": 41.4225,
+  "lon": 2.11861,
+  "photo600": "city/barcelona/tibidabo-600.webp",
+  "credit": {
+   "title": "Temple del Sagrat Cor vist des de la Talaia del Tibidabo",
+   "creator": "Jordiferrer",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Temple_del_Sagrat_Cor_vist_des_de_la_Talaia_del_Tibidabo.JPG"
+  }
+ },
+ {
+  "slug": "barcelona-museu-nacional-dart-de-catalunya",
+  "title": "Museu Nacional d'Art de Catalunya",
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Museum",
+  "lat": 41.36833,
+  "lon": 2.15331,
+  "photo600": "city/barcelona/museu-nacional-dart-de-catalunya-600.webp",
+  "credit": {
+   "title": "Museu nacional d'art de catalunya 2",
+   "creator": "Jvhertum",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Museu_nacional_d%27art_de_catalunya_2.jpg"
+  }
+ },
+ {
+  "slug": "barcelona-fundacio-joan-miro",
+  "title": "Fundació Joan Miró",
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Museum",
+  "lat": 41.36861,
+  "lon": 2.16,
+  "photo600": "city/barcelona/fundacio-joan-miro-600.webp",
+  "credit": {
+   "title": "Joan Miró i l'Objecte 2016",
+   "creator": "Kippelboy",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Joan_Mir%C3%B3_i_l%27Objecte_2016.jpg"
   }
  }
 ]

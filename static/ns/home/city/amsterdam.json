@@ -17,6 +17,23 @@
   }
  },
  {
+  "slug": "amsterdam-albert-cuyp-market",
+  "title": "Albert Cuyp Market",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Market",
+  "lat": 52.35597,
+  "lon": 4.89536,
+  "photo600": "city/amsterdam/albert-cuyp-market-600.webp",
+  "credit": {
+   "title": "Albert Cuypmarkt",
+   "creator": "Michiel1972 at Dutch Wikipedia",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Albert_Cuypmarkt.jpg"
+  }
+ },
+ {
   "slug": "amsterdam-magere-brug",
   "title": "Magere Brug",
   "city": "Amsterdam",
@@ -31,6 +48,23 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Amsterdam_Magere_Brug_3.jpg"
+  }
+ },
+ {
+  "slug": "amsterdam-brouwerij-t-ij",
+  "title": "Brouwerij 't IJ",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Brewery",
+  "lat": 52.36667,
+  "lon": 4.92639,
+  "photo600": "city/amsterdam/brouwerij-t-ij-600.webp",
+  "credit": {
+   "title": "Brouwerijhetij",
+   "creator": "SJSV",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Brouwerijhetij.jpg"
   }
  },
  {
@@ -51,6 +85,23 @@
   }
  },
  {
+  "slug": "amsterdam-begijnhof",
+  "title": "Begijnhof",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Landmark",
+  "lat": 52.3694,
+  "lon": 4.8901,
+  "photo600": "city/amsterdam/begijnhof-600.webp",
+  "credit": {
+   "title": "BegijnhofAmsterdamPanorama",
+   "creator": "Massimo Catarinella",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:BegijnhofAmsterdamPanorama.jpg"
+  }
+ },
+ {
   "slug": "amsterdam-westerkerk",
   "title": "Westerkerk",
   "city": "Amsterdam",
@@ -68,6 +119,23 @@
   }
  },
  {
+  "slug": "amsterdam-foodhallen",
+  "title": "Foodhallen",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Market",
+  "lat": 52.36717,
+  "lon": 4.86809,
+  "photo600": "city/amsterdam/foodhallen-600.webp",
+  "credit": {
+   "title": "De Hallen Amsterdam 2024 Entree Tollensstraat",
+   "creator": "SophieWikiAms",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:De_Hallen_Amsterdam_2024_Entree_Tollensstraat.jpg"
+  }
+ },
+ {
   "slug": "amsterdam-vondelpark",
   "title": "Vondelpark",
   "city": "Amsterdam",
@@ -82,6 +150,142 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
    "source_url": "https://commons.wikimedia.org/wiki/File:Amsterdam,_Vondelpark,_at_the_pond-2.jpg"
+  }
+ },
+ {
+  "slug": "amsterdam-anne-frank-house",
+  "title": "Anne Frank House",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Museum",
+  "lat": 52.37525,
+  "lon": 4.88432,
+  "photo600": "city/amsterdam/anne-frank-house-600.webp",
+  "credit": {
+   "title": "Amsterdam (NL), Anne-Frank-Huis -- 2015 -- 7185",
+   "creator": "Dietmar Rabich",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Amsterdam_(NL),_Anne-Frank-Huis_--_2015_--_7185.jpg"
+  }
+ },
+ {
+  "slug": "amsterdam-hortus-botanicus",
+  "title": "Hortus Botanicus",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Botanical garden",
+  "lat": 52.3668,
+  "lon": 4.9079,
+  "photo600": "city/amsterdam/hortus-botanicus-600.webp",
+  "credit": {
+   "title": "De Plantage (17)",
+   "creator": "Elekes Andor",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:De_Plantage_(17).jpg"
+  }
+ },
+ {
+  "slug": "amsterdam-eye-filmmuseum",
+  "title": "Eye Filmmuseum",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Museum",
+  "lat": 52.38441,
+  "lon": 4.90059,
+  "photo600": "city/amsterdam/eye-filmmuseum-600.webp",
+  "credit": {
+   "title": "EYE Filmmuseum",
+   "creator": "Jvhertum",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:EYE_Filmmuseum.jpg"
+  }
+ },
+ {
+  "slug": "amsterdam-noordermarkt",
+  "title": "Noordermarkt",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Market",
+  "lat": 52.37917,
+  "lon": 4.88611,
+  "photo600": "city/amsterdam/noordermarkt-600.webp",
+  "credit": {
+   "title": "Amsterdam ^dutchphotowalk - panoramio (5)",
+   "creator": "Arwin Meijer",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Amsterdam_%5Edutchphotowalk_-_panoramio_(5).jpg"
+  }
+ },
+ {
+  "slug": "amsterdam-oude-kerk",
+  "title": "Oude Kerk",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Church",
+  "lat": 52.3744,
+  "lon": 4.898,
+  "photo600": "city/amsterdam/oude-kerk-600.webp",
+  "credit": {
+   "title": "Amsterdam-508-Oude Kerk-2010-gje",
+   "creator": "Gerd Eichmann",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Amsterdam-508-Oude_Kerk-2010-gje.jpg"
+  }
+ },
+ {
+  "slug": "amsterdam-bloemenmarkt",
+  "title": "Bloemenmarkt",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Market",
+  "lat": 52.36667,
+  "lon": 4.89194,
+  "photo600": "city/amsterdam/bloemenmarkt-600.webp",
+  "credit": {
+   "title": "SingelBloemenmarkt",
+   "creator": "Massimo Catarinella",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:SingelBloemenmarkt.jpg"
+  }
+ },
+ {
+  "slug": "amsterdam-royal-palace-amsterdam",
+  "title": "Royal Palace Amsterdam",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Palace",
+  "lat": 52.37317,
+  "lon": 4.89136,
+  "photo600": "city/amsterdam/royal-palace-amsterdam-600.webp",
+  "credit": {
+   "title": "Paleis op de Dam 2026",
+   "creator": "Deerpeter – Stadsfotos.nl",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Paleis_op_de_Dam_2026.jpg"
+  }
+ },
+ {
+  "slug": "amsterdam-stedelijk-museum-amsterdam",
+  "title": "Stedelijk Museum Amsterdam",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Museum",
+  "lat": 52.35806,
+  "lon": 4.87972,
+  "photo600": "city/amsterdam/stedelijk-museum-amsterdam-600.webp",
+  "credit": {
+   "title": "De nieuwe vleugel van het Stedelijk Museum Amsterdam",
+   "creator": "John Lewis Marshall",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:De_nieuwe_vleugel_van_het_Stedelijk_Museum_Amsterdam.jpg"
   }
  }
 ]
