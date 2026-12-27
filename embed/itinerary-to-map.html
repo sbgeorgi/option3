@@ -44,6 +44,10 @@ body{margin:0;display:flow-root;font:16px/1.4 system-ui,-apple-system,Segoe UI,s
 .fix a+a img{margin-top:8px}
 .get-app{display:inline-block;margin-block:8px}
 .get-app img{display:block;height:56px;width:auto}
+/* ?noapp=1, the Sheets add-on's 600x500 dialog: Google allows no ads in add-ons, and the sheet is the input, so the map comes first */
+.noapp .tool{padding:4px 8px 8px}
+.noapp #t-h,.noapp .trip,.noapp label[for=text],.noapp .tool>.acts:not(#exports),.noapp #fix,.noapp #deck-cards,.noapp .pow{display:none!important}
+.noapp #map{height:300px;min-height:0;margin-block:6px}
 </style>
 </head>
 <body>
@@ -86,6 +90,8 @@ body{margin:0;display:flow-root;font:16px/1.4 system-ui,-apple-system,Segoe UI,s
     mymaps: "Barcelona\n- Sagrada Fam\u00edlia\n- Park G\u00fcell\n- Casa Batll\u00f3\n- Gothic Quarter"
   };
   var k = new URLSearchParams(location.search).get("preset"), t = document.getElementById("text");
+  // the add-on's sandbox blocks _top links
+  if (new URLSearchParams(location.search).has("noapp")) { document.documentElement.className = "noapp"; document.querySelector("base").target = "_blank"; }
   if (P[k] && t && !t.value) t.value = P[k];
   if (k === "tripit") document.getElementById("ics-row").hidden = false;
   if (/Android/i.test(navigator.userAgent)) document.querySelector('#fix a[href^="/go/ios/"]').hidden = true;
