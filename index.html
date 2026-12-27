@@ -657,12 +657,12 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
   </div>
 
   <section class="demo e" data-ui style="--i:4">
-    <div class="stack" id="stack" tabindex="0" role="group" aria-label="Places to keep" aria-describedby="how"></div>
+    <div class="stack" id="stack" tabindex="0" role="group" aria-label="Places to keep" aria-describedby="how-hint"></div>
     <div class="ctl">
       <button class="rb skip" id="skip" type="button" aria-label="Skip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Skip</span></button>
       <button class="rb save" id="save" type="button" aria-label="Save"><svg class="ps" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.2l2.1 4.5 4.9.6-3.6 3.4.9 4.9L8 12.2 3.7 14.6l.9-4.9L1 6.3l4.9-.6z"/></svg><span>Save</span></button>
     </div>
-    <p class="sr" id="how">Swipe or drag the card, or use the left and right arrow keys. Tap a pin on the globe to open it.</p>
+    <p class="sr" id="how-hint">Swipe or drag the card, or use the left and right arrow keys. Tap a pin on the globe to open it.</p>
   </section>
 
   <section class="action" id="action">
@@ -1079,7 +1079,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
 <dialog id="sheet" aria-labelledby="sheet-title">
   <div class="sh">
     <div class="sh-top"><h2 id="sheet-title">More</h2><button class="sh-x" id="sheet-close" type="button">Close</button></div>
-    <h3>How it works</h3>
+    <h3 id="how">How it works</h3>
     <p>Cards show the category, rating and whether a place is open. Search a destination or drop your own pins.</p>
     <h3 id="faq">Questions</h3>
     <div class="qa">
@@ -1238,6 +1238,8 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
   sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.close(); });
   $("#cookie-settings").addEventListener("click", function () { sheet.close(); window.nsConsent && nsConsent.open(); });
   // /#faq and /#how (the /pricing, /faq and /features redirects) point inside this closed sheet
+  // the hash goes when the sheet closes: answering the cookie strip reloads the page, which would open it again
+  sheet.addEventListener("close", function () { if (/^#(faq|how)$/.test(location.hash)) history.replaceState(history.state, "", location.pathname + location.search); });
   if (/^#(faq|how)$/.test(location.hash)) { sheet.showModal(); if (location.hash === "#faq") $("#faq").scrollIntoView(); }
 
   /* the demo: C keeps its deck private, so read the swipes off the cards (deck-core sets data-out) after the visitor's own first touch */
