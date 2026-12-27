@@ -64,7 +64,7 @@
     </form>
   </details>
 <script>/* B583241: #claim opens the folded form */if(location.hash==="#claim")document.getElementById("claim").open=true</script>
-<script>/* Bfb324b: find-us-here links here with the place already chosen */(function(f,q){[["place","place_name"],["city","city"]].forEach(function(p){var i=f.elements[p[1]],v=q.get(p[0]);if(v&&!i.value)i.value=v.slice(0,i.maxLength)})})(document.forms["claim-place"],new URLSearchParams(location.search))</script>
+<script>/* Bfb324b: find-us-here links here with the place already chosen */(function(q){["claim-place","add-place-photo"].forEach(function(n){[["place","place_name"],["city","city"]].forEach(function(p){var i=document.forms[n].elements[p[1]],v=q.get(p[0]);if(v&&!i.value)i.value=v.slice(0,i.maxLength>0?i.maxLength:120)})})})(new URLSearchParams(location.search))</script>
 <script defer src="/static/ns/url-fix.js"></script>
 </body>
 </html>
