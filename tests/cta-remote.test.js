@@ -12,7 +12,7 @@ const ANDROID = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KH
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
 
 // Runs the real cta.js on a page with one authored QR row (.ns-ask .ns-desk) and returns what it appended to the row.
-function run(ua, { lang = "en", slug = "barcelona-2-day-itinerary", mouse = true } = {}) {
+function run(ua, { lang = "en", slug = "barcelona-2-day-itinerary", mouse = true, rows = 1, deckLink = false } = {}) {
   const added = [], events = [], listeners = {};
   const row = { querySelector: () => null, querySelectorAll: () => [], appendChild: (x) => added.push(x) };
   const el = () => ({ style: {}, setAttribute() {}, appendChild() {}, addEventListener() {}, querySelector: () => ({ addEventListener() {} }) });
@@ -23,7 +23,8 @@ function run(ua, { lang = "en", slug = "barcelona-2-day-itinerary", mouse = true
     body: { appendChild() {}, insertBefore() {}, style: {} },
     referrer: "",
     querySelector: () => null,
-    querySelectorAll: (s) => (s.includes(".ns-ask .ns-desk") ? [row] : []),
+    querySelectorAll: (s) => (s.includes(".ns-ask .ns-desk") ? Array(rows).fill(row)
+      : s === 'a[href^="/discover"]' ? (deckLink ? [{}] : added.filter((a) => String(a.href).startsWith("/discover"))) : []),
     createElement: el,
     addEventListener: (type, fn) => { listeners[type] = fn; },
   };
@@ -40,7 +41,7 @@ function run(ua, { lang = "en", slug = "barcelona-2-day-itinerary", mouse = true
   vm.runInNewContext(SRC, sandbox);
   const link = added.find((a) => String(a.href).startsWith("/go/play/remote/"));
   const click = (a) => listeners.click({ target: { closest: (s) => (s.includes("play.google.com") ? { getAttribute: (k) => (k === "href" ? a.href : null) } : null) } });
-  return { link, click, events };
+  return { link, click, events, added };
 }
 
 test("computer: the QR row gets the remote-install link in the page language", () => {
@@ -73,4 +74,18 @@ test("go.js: a computer lands on the Play web listing and the tap is counted as 
     assert.match(res.headers.get("location"), /^https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.gchertkov\.SwipeNomad&utm_source=nomadswipe\.com&utm_medium=remote&utm_campaign=barcelona-2-day-itinerary&/);
     assert.deepEqual(sent, [{ p_slug: "barcelona-2-day-itinerary", p_what: "remote", p_device: "windows" }]);
   } finally { globalThis.fetch = real; }
+});
+
+// B1d04a5
+test("an article's first QR row gets one link to the deck in this browser, in the languages the deck speaks", () => {
+  const deck = (o) => run(WIN, o).added.filter((a) => String(a.href).startsWith("/discover"));
+  const [en, ...more] = deck({ rows: 2 });
+  assert.equal(more.length, 0);
+  assert.equal(en.href, "/discover?utm_source=nomadswipe.com&utm_medium=article&utm_campaign=barcelona-2-day-itinerary");
+  assert.equal(en.textContent, "Swipe a few places here, no sign-up");
+  assert.equal(deck({ lang: "pt-BR" })[0].textContent, "Deslize alguns lugares aqui, sem cadastro");
+  assert.equal(deck({ lang: "es" })[0].textContent, "Desliza unos lugares aquí, sin registrarte");
+  assert.equal(deck({ lang: "de" }).length, 0);
+  assert.equal(deck({ slug: "" }).length, 0);
+  assert.equal(deck({ deckLink: true }).length, 0);
 });
