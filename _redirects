@@ -63,6 +63,9 @@
 # web trips diary (Expo web export, app brain/diary-a2hs): rewrite keeps the URL so the router sees /travel-diary
 /travel-diary  /travel-diary.html  200
 /travel-diary/*  /travel-diary.html  200
+# the diary moves to these two paths when a trip is opened or started; without them a reload answers 404 (B5035f8)
+/cards  /travel-diary.html  200
+/home  /travel-diary.html  200
 # guest sample deck (Expo web export, app brain/web-deck-1219 d77532f4), noindex, not in the sitemap
 /discover  /discover.html  200
 /swiper  /swiper.html  200

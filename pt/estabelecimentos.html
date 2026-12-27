@@ -50,11 +50,11 @@ footer{background:var(--ground);padding:6px 20px}footer nav{display:flex;flex-wr
 Para aproveitar {city} sem perder tempo, use o NomadSwipe: você desliza os lugares, salva os que curtir e vê tudo no mapa, até sem internet.
 Nosso guia de {city}: {link}">Olá! Que bom ter você na nossa casa. 👋
 Para aproveitar a cidade sem perder tempo, use o NomadSwipe: você desliza os lugares, salva os que curtir e vê tudo no mapa, até sem internet.
-Nosso guia de a cidade: https://nomadswipe.com/get?s=venue-pt</pre><button type="button" data-copy>Copiar</button></div>
+Nosso guia da cidade: https://nomadswipe.com/get?s=venue-pt</pre><button type="button" data-copy>Copiar</button></div>
 <h2>2. Respostas rápidas</h2>
 <p class="sub">Ferramentas comerciais > Respostas rápidas > Nova. Digite o atalho e o texto; no chat, basta escrever / e o atalho.</p>
 <div class="box"><b>/roteiro</b><pre data-t="Para montar seu roteiro em {city}: {link}
-É só deslizar os lugares e salvar os que gostar.">Para montar seu roteiro em a cidade: https://nomadswipe.com/get?s=venue-pt
+É só deslizar os lugares e salvar os que gostar.">Para montar seu roteiro na cidade: https://nomadswipe.com/get?s=venue-pt
 É só deslizar os lugares e salvar os que gostar.</pre><button type="button" data-copy>Copiar</button></div><div class="box"><b>/mapa</b><pre data-t="Abra o NomadSwipe e veja o que fica perto de {name}: {link}">Abra o NomadSwipe e veja o que fica perto de nossa casa: https://nomadswipe.com/get?s=venue-pt</pre><button type="button" data-copy>Copiar</button></div><div class="box"><b>/amigos</b><pre data-t="Viaja com amigos? Cada um instala o app pelo mesmo link: {link}">Viaja com amigos? Cada um instala o app pelo mesmo link: https://nomadswipe.com/get?s=venue-pt</pre><button type="button" data-copy>Copiar</button></div>
 <form id="tc-form"><h3>Quantas vezes seu link foi aberto?</h3>
 <p class="sub">Conta as aberturas do link das mensagens acima nos últimos 28 dias, não as instalações. Quem pede para não ser rastreado fica de fora. Sem o nome do lugar, o link é o mesmo para todos da cidade. O botão envia só a última parte do link.</p>
@@ -86,7 +86,7 @@ try{var K=JSON.parse(localStorage.getItem("ns_venue"));if(K&&!N.value&&!C.value)
 function fill(){var c=C.value.trim(),sl=slug(c)&&slug(N.value+" "+c),link=sl?"https://nomadswipe.com"+(window.NSDest?NSDest.href("/go/app/venue/"+sl,c):"/go/app/venue/"+sl):BASE;
 var q=new URLSearchParams({city:c,name:N.value.trim(),lang:"pt"});document.getElementById("card").href="/for-hosts.html?"+q;document.getElementById("find").href="/find-us-here.html?"+q;
 document.getElementById("tc-link").value=sl?link:"";document.getElementById("tc-out").textContent="";
-document.querySelectorAll("pre[data-t]").forEach(function(p){p.textContent=p.getAttribute("data-t").replace(/\{name\}/g,function(){return N.value.trim()||D.n}).replace(/\{city\}/g,function(){return c||D.c}).replace(/\{link\}/g,link)})}
+document.querySelectorAll("pre[data-t]").forEach(function(p){p.textContent=p.getAttribute("data-t").replace(/\{name\}/g,function(){return N.value.trim()||D.n}).replace(/(de |em )?\{city\}/g,function(m,p){return c?(p||"")+c:p?(p=="de "?"da":"na")+" cidade":D.c}).replace(/\{link\}/g,link)})}
 [N,C].forEach(function(e){e.addEventListener("input",function(){fill();try{localStorage.setItem("ns_venue",JSON.stringify({n:N.value.trim(),c:C.value.trim()}))}catch(e){}})});fill();
 document.querySelectorAll("button[data-copy]").forEach(function(b){var l=b.textContent;b.addEventListener("click",function(){var t=b.previousElementSibling.textContent;
 (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copiado";setTimeout(function(){b.textContent=l},1500)},function(){var r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r)})})});

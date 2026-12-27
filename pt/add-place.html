@@ -23,8 +23,9 @@
   <style>body{background:#F4F2EE;color:#1c1b19;line-height:1.5}label{font-weight:600}input:not([type=checkbox]),select,textarea{width:100%;margin-top:4px;padding:10px;font:inherit;font-weight:400;background:#fff;border:1px solid #DDD7CC;border-radius:6px;box-sizing:border-box}button{padding:12px 22px;font:inherit;font-weight:600;color:#fff;background:#B5253F;border:0;border-radius:6px}</style>
 </head>
 <body style="font-family:Inter,system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 16px">
-  <h1>Tem um lugar no Rio de Janeiro ou em Florianópolis? Envie ao NomadSwipe, grátis</h1>
+  <h1>Tem um lugar para viajantes? Envie ao NomadSwipe, grátis</h1>
   <p>Você é dono ou gerente de um café, coworking, hostel, restaurante ou posto de turismo? Envie e vamos avaliar para incluir no guia da cidade. Sem pagamento e sem conta.</p>
+  <p>O NomadSwipe é um <a href="/go/app/inline/pt-add-place">app para planejar viagens</a>.</p>
   <form name="add-place-photo" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/pt/thanks-add-place.html">
     <input type="hidden" name="form-name" value="add-place-photo">
     <input type="hidden" name="locale" value="pt-BR">
@@ -65,6 +66,7 @@
   </details>
 <script>/* B583241: #claim opens the folded form */if(location.hash==="#claim")document.getElementById("claim").open=true</script>
 <script>/* Bfb324b: find-us-here links here with the place already chosen */(function(q){["claim-place","add-place-photo"].forEach(function(n){[["place","place_name"],["city","city"]].forEach(function(p){var i=document.forms[n].elements[p[1]],v=q.get(p[0]);if(v&&!i.value)i.value=v.slice(0,i.maxLength>0?i.maxLength:120)})})})(new URLSearchParams(location.search))</script>
+<footer style="margin-top:32px"><p><a href="/pt/">NomadSwipe</a> &middot; <a href="/pt/privacidade.html">Privacidade</a></p></footer>
 <script defer src="/static/ns/url-fix.js"></script>
 </body>
 </html>
