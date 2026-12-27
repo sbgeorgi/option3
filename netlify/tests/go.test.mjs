@@ -270,3 +270,14 @@ test("iPhone venue and coliving taps open their custom product pages; other plac
     for (const place of ["mid", "venues", "constructor"]) assert.equal(await to(`/go/${kind}/${place}/x`), `${APPSTORE}?ct=${place}-x`);
   }
 });
+
+test("a city feed link on a computer opens that city's web deck; phones and cities without a deck are unchanged (Bc821c4)", async () => {
+  const at = async (path, ua) => (await run(path, { ua })).res.headers.get("location");
+  assert.equal(await at("/go/app/feed/lisbon?utm_source=city-feed&utm_medium=atom&utm_content=city-lisbon", MAC), "/discover?city=lisbon&utm_source=city-feed&utm_medium=atom&utm_content=city-lisbon");
+  assert.equal(await at("/go/app/feed/lisbon", "Feedly/1.0"), "/discover?city=lisbon");
+  assert.equal(await at("/go/app/feed/tokyo", MAC), "/get?s=tokyo");
+  assert.equal(await at("/go/app/top/lisbon", MAC), "/get?s=lisbon");
+  assert.match(await at("/go/app/feed/lisbon", IPHONE), /^https:\/\/apps\.apple\.com\//);
+  const list = readFileSync(new URL("../../static/ns/dest.js", import.meta.url), "utf8").match(/var DECKS = ("[^"]+")/)[1];
+  assert.ok(readFileSync(new URL("../edge-functions/go.js", import.meta.url), "utf8").includes(`const DECKS = ${list}.split`));  // one list, two files
+});

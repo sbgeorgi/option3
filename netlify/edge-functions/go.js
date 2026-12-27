@@ -23,6 +23,8 @@ const PLAY = (medium, campaign, dest, extra = "", inc = {}) => {
 };
 // ?to= on a computer's "copy", "email" or "WhatsApp" link (result-qr.js): open that result on this site, counted like the store link. Own pages only.
 const TO = /^\/(?:(?:es|pt|id)\/)?[a-z0-9-]+\.html(\?[!-~]*)?$/;
+// Cities with a deck at /discover?city= (DECKS in static/ns/dest.js): a computer opens a city feed's link there (Bc821c4).
+const DECKS = "amsterdam athens barcelona budapest lisbon mexico-city porto rome".split(" ");
 const DATES = /^\d{4}-\d{2}-\d{2}(?:\.\.\d{4}-\d{2}-\d{2})?$/;
 // Android in-app browsers (WebView "; wv)", Facebook, Instagram, Google app) often open https Play links as a web page
 // instead of the Play app; an intent:// link hands off to Play, and Chrome falls back to the https link (Be843d8).
@@ -68,6 +70,7 @@ const url = new URL(request.url), d = url.searchParams.get("d") || "", dest = DE
       else if (!ok) loc = dev === "android" ? PLAY("go", "unknown", "", "", inc) : get(dest && "d=" + dest);  // Macintosh covers iPadOS Safari: /get checks maxTouchPoints and shows App Store, QR or Add to Dock
       else if (dev === "android") { loc = PLAY(place, slug, dest, ref, inc); what = place; }
       else if (/CrOS/.test(ua)) { loc = PLAY("chromeos", slug, "", ref, inc); what = place; }  // Chromebooks run Play apps (B68c345)
+      else if (place === "feed" && DECKS.includes(slug)) { loc = ["/discover?city=" + slug, ...Object.entries(inc).map((p) => p.join("="))].join("&"); what = "get-" + place; }
       else { loc = get("s=" + slug, dest && "d=" + dest); what = "get-" + place; }
     } else if (kind === "ios") {
       loc = AS(place, slug, inc); what = "as-" + place;
