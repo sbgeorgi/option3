@@ -113,7 +113,7 @@ test("no city card names a known chain (B521494)", () => {
 });
 
 test("the guest message carries the card's exact link; a refused clipboard shows it for copying (B1895e2)", async () => {
-  const els = {}, mk = () => ({ value: "", textContent: "", hidden: true, on: {}, classList: { toggle() {} }, addEventListener(k, f) { this.on[k] = f; },
+  const els = {}, mk = () => ({ options: [{}], value: "", textContent: "", hidden: true, on: {}, classList: { toggle() {} }, addEventListener(k, f) { this.on[k] = f; },
     appendChild() {}, dispatchEvent() {}, focus() {}, select() { this.selected = true; } });
   const document = { getElementById: (id) => els[id] || (els[id] = mk()), createElement: (tag) => { const e = mk(); if (tag === "h3") titles.push(e); return e; } };
   const titles = [], navigator = { clipboard: { writeText: () => Promise.reject(new Error("denied")) } };
@@ -172,4 +172,35 @@ test("the web app pages show a first screen beside #root, with a counted store l
 
 test("?lang= picks the card language, anything else is ignored (B2a69c7)", () => {
   assert.deepEqual(["pt", "es", "de", "toString", ""].map((l) => fromQuery("?city=Lisboa&lang=" + l, ["Lisbon"]).lang), ["pt", "es", "", "", ""]);
+});
+
+test("a city the link cannot open: card, message and guidebook text tell every phone to pick it (B8d54ea)", () => {
+  const { guestMessage, guidebookText } = require("../for-hosts.js");
+  for (const [lang, scan, app] of [["en", "then pick Canggu", "In the app: "], ["es", "elige Canggu", "En la app: "], ["pt", "escolha Canggu", "No app: "]]) {
+    const t = cardText(lang, "Canggu", "Casa Azul", "x"), link = hostLink("Canggu", "Casa Azul");
+    assert.ok(t.scan.endsWith(scan), t.scan);
+    for (const s of [guestMessage(t, "Casa Azul", link), guidebookText(t, link)]) assert.ok(s.includes("\n" + app) && !/iPhone: /.test(s), s);
+    assert.ok(/iPhone: /.test(cardText(lang, "Lisbon", "", "x").ios) && !cardText(lang, "Lisbon", "", "x").scan.endsWith("Lisbon in the app"));
+  }
+});
+
+test("the 2-week reminder is a valid calendar file whose link reopens the card (Ba4fdbf)", () => {
+  const { checkUrl, reminderIcs } = require("../for-hosts.js");
+  const url = checkUrl("São Paulo", "Casa; Azul, 2", "pt"), ics = reminderIcs(url, new Date(2026, 11, 27, 23, 30));
+  assert.ok(ics.startsWith("BEGIN:VCALENDAR\r\n") && ics.endsWith("END:VCALENDAR\r\n"));
+  for (const l of ics.split("\r\n")) assert.ok(Buffer.byteLength(l) <= 75, l);
+  assert.ok(ics.includes("DTSTART:20270110T100000")); // two weeks on, across the year end
+  const flat = ics.replace(/\r\n /g, "");
+  assert.ok(flat.includes("\r\nURL:" + url + "\r\n"));
+  const q = fromQuery(new URL(url).search, ["São Paulo", "Lisbon"]);
+  assert.deepEqual([q.city, q.name, q.lang, new URL(url).searchParams.get("check")], ["São Paulo", "Casa; Azul, 2", "pt", "1"]);
+  assert.ok(!/ssid|pass/i.test(url));
+});
+
+test("the four partner tools: the picker says so once the list is there, and a city with no deck link gets a note (B88bd5c, B8d54ea)", () => {
+  for (const [f, id] of [["for-hosts", "hc"], ["for-travel-agents", "ta"], ["for-guides", "ta"], ["for-colivings", "ta"]]) {
+    const js = fs.readFileSync(__dirname + "/../" + f + ".js", "utf8"), h = fs.readFileSync(__dirname + "/../" + f + ".html", "utf8");
+    assert.ok(js.includes('sel.options[0].textContent = "Choose a city"') && js.includes('$("' + id + '-city").options[0].textContent = "Cities did not load"'), f);
+    assert.ok(js.includes('$("' + id + '-nocity").hidden = !!deck(city)') && h.includes('id="' + id + '-nocity" hidden'), f);
+  }
 });

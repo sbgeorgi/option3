@@ -38,6 +38,9 @@ function build(b, html, js) {
   const mine = fs.existsSync(page) && fs.readFileSync(page, "utf8").match(own);
   if (mine && !own.test(html)) throw new Error("for-travel-agents.html lost its own-places block; " + b.slug + " would lose its section");
   html = html.replace(own, () => (mine ? mine[0] : ""));
+  // A script added to one output alone (for-guides.html: deck-links.js) stays on it.
+  const added = '<script src="/deck-links.js" defer></script>';
+  if (fs.existsSync(page) && fs.readFileSync(page, "utf8").includes(added)) one(new RegExp('<script src="' + b.slug + '\\.js" defer></script>'), '<script src="' + b.slug + '.js" defer></script>\n' + added);
   const out = js.replace(/for-travel-agents/g, b.slug).replace(/Travel-advisor city links \(B5ff2ae\): city \+ optional client tag/, "Buyer city links (B1319cb, built by tools/build-for-buyers.js): city + optional tag").replace(/\/go\/app\/agent\//g, "/go/app/" + b.place + "/")
     .replace(/travel-agent/g, b.src).replace(/travel advisor/g, b.who.replace(/^an? /, ""));
   const nl = /\r\n/.test(html) ? "\r\n" : "\n"; // keep the checkout's line endings: always writing CRLF failed the test in an LF worktree

@@ -34,8 +34,9 @@
     var sel = $("ta-city");
     Object.keys(cities).forEach(function (c) { var o = document.createElement("option"); o.value = o.textContent = c; sel.appendChild(o); });
     var other = document.createElement("option"); other.value = ""; other.textContent = "My city is not listed"; sel.appendChild(other);
+    sel.options[0].textContent = "Choose a city"; // B88bd5c: the hidden first option kept saying "Loading cities"
     sel.disabled = false; $("ta-go").disabled = false;
-  }, function () { $("ta-err").textContent = "The city list did not load. Reload the page to try again."; });
+  }, function () { $("ta-city").options[0].textContent = "Cities did not load"; $("ta-err").textContent = "The city list did not load. Reload the page to try again."; });
 
   $("ta-city").addEventListener("change", function () { $("ta-other").hidden = this.value !== ""; });
   $("ta-form").addEventListener("submit", function (e) {
@@ -45,6 +46,9 @@
     if (!slugify(city)) { $("ta-err").textContent = "Pick a city, or type it with at least one letter."; $("ta-out").hidden = true; return; }
     $("ta-err").textContent = "";
     $("ta-link").value = link;
+    // B8d54ea: no d= in the link, so the app does not open this city after install.
+    $("ta-nocity").hidden = !!deck(city);
+    $("ta-nocity").textContent = "This link opens the app's store page, not your city. Tell them to pick " + city + " in the app.";
     // Same drawing as for-creators.js: qrcode-generator draws a GIF, so redraw on a canvas and the download is a real PNG.
     var qr = qrcode(0, "M"); qr.addData(link); qr.make();
     var cell = 8, m = 4, n = qr.getModuleCount(), size = (n + 2 * m) * cell;

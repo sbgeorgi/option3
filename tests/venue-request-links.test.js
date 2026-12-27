@@ -61,3 +61,9 @@ for (const [page, lang] of [["pt/estabelecimentos.html", "pt"], ["es/locales.htm
     assert.equal(run("A", "").link, "Ahttps://nomadswipe.com/get?s=venue-" + lang);
   });
 }
+
+test("the pt and es venue pages ask for the Premium code with the form, in their language (B3dfacf)", () => {
+  for (const [page, lang] of [["pt/estabelecimentos.html", "pt"], ["es/locales.html", "es"]]) {
+    assert.ok(rd(page).includes('href="/venue-codes.html?lang=' + lang + "&amp;src=venue-" + lang + '"') && !rd(page).includes("mailto:support@nomadswipe.com?subject"), page);
+  }
+});

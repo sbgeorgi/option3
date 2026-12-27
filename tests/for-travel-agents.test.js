@@ -57,7 +57,7 @@ const qrcode = require("../static/vendor/qrcode-generator-2.0.4.js");
 for (const page of ["for-travel-agents", "for-guides", "for-colivings"]) {
   test(page + ": the QR under a made link encodes that link and downloads as PNG", async () => {
     const els = {}, dark = [];
-    const mk = () => ({ value: "", textContent: "", hidden: true, on: {}, addEventListener(k, f) { this.on[k] = f; }, appendChild() {} });
+    const mk = () => ({ options: [{}], value: "", textContent: "", hidden: true, on: {}, addEventListener(k, f) { this.on[k] = f; }, appendChild() {} });
     const canvas = { getContext: () => ({ fillRect(x, y) { if (this.fillStyle === "#000") dark.push(x + "," + y); } }), toDataURL: () => "data:image/png;base64,QR" };
     const document = { getElementById: (id) => els[id] || (els[id] = mk()), createElement: (t) => (t === "canvas" ? canvas : mk()) };
     new Function("document", "window", "navigator", "fetch", "qrcode", fs.readFileSync(__dirname + "/../" + page + ".js", "utf8"))(

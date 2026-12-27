@@ -131,10 +131,12 @@
       <div id="hc-slips"></div>
       <p><button type="button" class="btn sec" id="hc-print">Print the card</button> <span class="meta">In the print dialog choose paper size A5, or A4 and "fit to page", with margins off.</span></p>
       <p><button type="button" class="btn sec" id="hc-print4">Print 4 slips</button> <span class="meta">Four small copies on one A4 sheet, with 6 places each if your city is in the list. Cut along the lines and hand one to each arrival.</span></p>
+      <p class="meta" id="hc-nocity" hidden>The app cannot open your city by itself from this card. The card and both texts below ask guests to pick it in the app.</p>
       <div class="hc-share">
         <p><button type="button" class="btn sec" id="hc-copy">Copy guest message</button> <button type="button" class="btn sec" id="hc-copy-guide">Copy guidebook text</button> <a class="btn sec" id="hc-wa" target="_blank" rel="noopener">Send on WhatsApp</a></p>
         <p class="meta">Guidebook text: an optional tip to paste into your Airbnb or Touch Stay guidebook.</p>
         <p class="meta">Your card's link, for "How is my card doing?": <span id="hc-link"></span></p>
+        <p><button type="button" class="btn sec" id="hc-remind">Remind me in 2 weeks</button> <span class="meta">Saves a calendar file. Its link opens this card again and shows how often it was opened. Your Wi-Fi details are not in it.</span></p>
         <p id="hc-copied" aria-live="polite"></p>
         <div class="ck-out"><textarea id="hc-msg" rows="5" readonly hidden aria-label="Guest message"></textarea><textarea id="hc-guide" rows="5" readonly hidden aria-label="Guidebook text"></textarea></div>
       </div>
