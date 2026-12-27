@@ -595,7 +595,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
 #sheet .sh-top{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:22px 0 10px;background:var(--paper)}
 #sheet h2{font:500 26px/1.1 var(--serif);letter-spacing:-.2px}
 #sheet h4.q{margin:16px 0 3px;font:600 15px/1.35 var(--sans);color:var(--ink)}
-#sheet h3{margin:20px 0 6px;font:600 12px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--sub)}
+#sheet h3{scroll-margin-top:80px;margin:20px 0 6px;font:600 12px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--sub)}
 #sheet p{margin:0 0 4px}
 #sheet ul{list-style:none}
 #sheet li{padding:4px 0}
@@ -1081,7 +1081,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     <div class="sh-top"><h2 id="sheet-title">More</h2><button class="sh-x" id="sheet-close" type="button">Close</button></div>
     <h3>How it works</h3>
     <p>Cards show the category, rating and whether a place is open. Search a destination or drop your own pins.</p>
-    <h3>Questions</h3>
+    <h3 id="faq">Questions</h3>
     <div class="qa">
     <h4 class="q">What is a swipe travel app?</h4>
     <p>A swipe travel app shows places one card at a time: swipe right or tap Save to keep a place, swipe left or tap Skip to pass. NomadSwipe does this with real places in any city on iPhone and Android, and every place you save goes into a trip you can see on a map. See how the idea compares in <a href="/alternatives/swipe-travel-apps.html">swipe travel apps compared</a>.</p>
@@ -1237,6 +1237,8 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
   $("#sheet-close").addEventListener("click", function () { sheet.close(); });
   sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.close(); });
   $("#cookie-settings").addEventListener("click", function () { sheet.close(); window.nsConsent && nsConsent.open(); });
+  // /#faq and /#how (the /pricing, /faq and /features redirects) point inside this closed sheet
+  if (/^#(faq|how)$/.test(location.hash)) { sheet.showModal(); if (location.hash === "#faq") $("#faq").scrollIntoView(); }
 
   /* the demo: C keeps its deck private, so read the swipes off the cards (deck-core sets data-out) after the visitor's own first touch */
   var own = false, ownSwiped = false, ownKeeps = 0, tripSent = false;

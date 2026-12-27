@@ -8,6 +8,15 @@
 /get  s=user-invite  /pt/add-place.html#claim  302!  Language=pt
 /get  s=user-invite  /es/add-place.html#claim  302!  Language=es
 /get  s=user-invite  /add-place.html#claim  302!
+# guessable paths (B5e4d6b); exact paths only, Netlify matches the trailing slash too
+/pricing  /#faq  301
+/faq  /#faq  301
+/features  /#how  301
+/how-it-works  /#how  301
+/download  /get  301
+/app  /get  301
+/contact  /support.html  301
+/changelog  /support.html  301
 # QR and emailed links: /get is a rewrite (200) so /get?s=qr keeps its query
 /get  /pt/get.html  200!  Language=pt
 /get  /es/get.html  200!  Language=es
