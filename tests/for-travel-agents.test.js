@@ -60,7 +60,7 @@ for (const page of ["for-travel-agents", "for-guides", "for-colivings"]) {
     const mk = () => ({ options: [{}], value: "", textContent: "", hidden: true, on: {}, addEventListener(k, f) { this.on[k] = f; }, kids: [], appendChild(k) { this.kids.push(k); } });
     const canvas = { getContext: () => ({ fillRect(x, y) { if (this.fillStyle === "#000") dark.push(x + "," + y); } }), toDataURL: () => "data:image/png;base64,QR" };
     const document = { getElementById: (id) => els[id] || (els[id] = mk()), createElement: (t) => (t === "canvas" ? canvas : mk()) };
-    const cls = new Set(), win = { NSDest: { slug: require("../static/ns/dest.js").slug }, on: {}, printed: 0, addEventListener(k, f) { this.on[k] = f; }, print() { this.printed++; } };
+    const cls = new Set(), win = { NSDest: { slug: require("../static/ns/dest.js").slug }, on: {}, printed: 0, matchMedia: () => ({ matches: page === "for-guides" }), addEventListener(k, f) { this.on[k] = f; }, print() { this.printed++; } };
     document.body = { classList: { add: (...c) => c.forEach((x) => cls.add(x)), remove: (...c) => c.forEach((x) => cls.delete(x)), toggle: (c, on) => (on ? cls.add(c) : cls.delete(c)) } };
     new Function("document", "window", "navigator", "fetch", "qrcode", fs.readFileSync(__dirname + "/../" + page + ".js", "utf8"))(
       document, win, {}, () => Promise.resolve({ ok: true, json: () => ({ cities: {} }) }), qrcode);
@@ -84,7 +84,7 @@ for (const page of ["for-travel-agents", "for-guides", "for-colivings"]) {
     assert.ok(cards[0].kids.some((k) => /<svg/.test(k.innerHTML || "")));
     els["ta-print4"].on.click();
     assert.deepEqual([win.printed, [...cls], els["ta-page"].textContent], [1, ["ta-p", "ta-4"], "@page{size:A4;margin:0}"]);
-    win.on.afterprint(); // the next Ctrl+P prints the page again
+    win.on[page === "for-guides" ? "pointerdown" : "afterprint"](); // the next Ctrl+P prints the page again
     assert.deepEqual([[...cls], els["ta-page"].textContent], [[], ""]);
     const html = fs.readFileSync(__dirname + "/../" + page + ".html", "utf8");
     for (const id of ["ta-print", "ta-print4", "ta-sheet", "ta-page"]) assert.ok(html.includes('id="' + id + '"'), id);

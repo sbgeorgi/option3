@@ -85,8 +85,8 @@
       window.print();
     });
   }
-  // Without this, a later Ctrl+P would still print the cards instead of the page.
-  window.addEventListener("afterprint", function () {
+  // Without this, a later Ctrl+P would still print the cards. On touch screens at the next touch: a phone may send afterprint while its print sheet is still open.
+  window.addEventListener(window.matchMedia("(pointer:coarse)").matches ? "pointerdown" : "afterprint", function () {
     document.body.classList.remove("ta-p", "ta-4"); $("ta-page").textContent = "";
   });
   printer("ta-print", false);

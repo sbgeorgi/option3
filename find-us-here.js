@@ -127,8 +127,8 @@
 
   function showCard(place) {
     var card = $("fu-card");
-    var typed = $("fu-city").value.trim(), city = lang && dest && /^\p{Lu}/u.test(typed) && dest.slug(typed) && dest.slug(typed) === dest.slug(place.city) ? typed : place.city; // the deck names cities in English: print Lisboa, not Lisbon
-    var link = venueLink(place.name, city); // the same city words as the venue page it came from, so both count together
+    var typed = $("fu-city").value.trim(), own = lang && dest && dest.slug(typed) && dest.slug(typed) === dest.slug(place.city) ? typed : place.city, city = /^\p{Lu}/u.test(own) ? own : place.city; // the deck names cities in English: print Lisboa, not Lisbon
+    var link = venueLink(place.name, own); // the same city words as the venue page it came from, so both count together
     var qr = qrcode(0, "M"), box = el("div", "fu-qr");
     qr.addData(link); qr.make();
     box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 16, alt: t("qr", "QR code that opens {0}", link) });
@@ -138,7 +138,7 @@
       el("p", "fu-brand", t("brand", "Find us on NomadSwipe")), box,
       el("p", "fu-scan", t("scan", "Scan with your phone. Free app for Android and iPhone.")), el("p", "fu-url", link.replace("https://", "")));
     $("tc-link").value = link; $("tc-out").textContent = "";
-    $("fu-claim").href = addPlace + "?" + new URLSearchParams({ place: place.name, city: place.city }) + "#claim";
+    $("fu-claim").href = addPlace + "?" + new URLSearchParams({ place: place.name, city: own }) + "#claim";
     say(t("found", "{0} is in the {1} deck. Your card is below.", place.name, city));
     $("fu-out").hidden = false;
   }
