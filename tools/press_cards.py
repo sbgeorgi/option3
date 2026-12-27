@@ -27,7 +27,7 @@ def cards():
                             "Cite as: Chertkov, G. (2026). NomadSwipe city places dataset (December 2026). Zenodo. https://doi.org/10.5281/zenodo.25029334. CC-BY-4.0."),
         "travel-planning-statistics": (n, "sourced travel planning figures, each linked to its publisher",
                                        re.search(r"Updated \d+ \w+ \d{4}", stats)[0], "Cite as: " + stats_cite),
-        "long-weekends-2027": (str(len(weekends)), f"long weekends and bridge days in 2027 across {len({r['country'] for r in weekends})} countries",
+        "long-weekends-2027": (str(len({(r["country"], r["time_off_start"], r["time_off_end"]) for r in weekends})), f"long weekends and bridge days in 2027 across {len({r['country'] for r in weekends})} countries",
                                "Dated 26 December 2026", "Source: nomadswipe.com/data/long-weekends-2027"),
         "why-people-quit": (quit_[1], f"of {quit_[2]} low-star Google Play reviews of six rival planners name bugs and lag, the most-cited reason people quit a trip app",
                             "As of 10 December 2026", "Same cite line as the travel planning statistics 2026 page: " + stats_cite),

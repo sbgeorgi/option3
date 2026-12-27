@@ -60,7 +60,8 @@ LANG = {
         intro=("Todos los feriados nacionales de 2027 que caen de lunes a viernes en México, Colombia, Chile, Perú y Argentina. Un feriado en lunes o viernes da un fin de semana de 3 días sin pedir permiso. "
                f"Un feriado en martes o jueves da 4 días seguidos si pides el día del medio (el puente). Descarga las tablas en {CSV_ICS[0]} "
                f"o agrégalas a tu calendario en {CSV_ICS[1]} (los dos archivos están en inglés e incluyen todos los países)."),
-        carn="",
+        carn=('En Argentina el número puede cambiar: al 23 de diciembre de 2026 no se habían publicado los días no laborables con fines turísticos de 2027 (hasta tres), y el feriado del sábado 20 de noviembre todavía puede trasladarse '
+              '(<a href="https://www.ambito.com/informacion-general/feriados-2027-argentina-calendario-completo-traslados-y-fines-semana-largos-n6358724" rel="noopener">Ámbito</a>). El Jueves Santo (25 de marzo) es allí día no laborable, no feriado, y no está en la tabla.'),
         th=["Fecha", "Feriado", "Tipo", "Días seguidos", "Días a pedir", "Periodo"],
         t_long="Fin de semana largo (sin pedir día)", t_bridge="Puente (1 día a pedir)", t_opt="",
         take="pide", glance="Resumen", nlong=("fin de semana largo", "fines de semana largos"), nbr=("puente", "puentes"),
@@ -91,9 +92,8 @@ def build(key, rows_all, today, skin):
     for code in L["codes"]:
         rows = [r for r in rows_all if r["country_code"] == code]
         assert rows, code
-        n += len(rows)
-        nb = sum(int(r["pto_days"]) for r in rows)
-        nl = len(rows) - nb
+        nl, nb = (len({(r["time_off_start"], r["time_off_end"]) for r in rows if (r["pto_days"] != "0") == pto}) for pto in (False, True))  # breaks, not rows
+        n += nl + nb
         nm = L["names"][code]
         glance.append(f'<li><a href="#{code.lower()}">{nm}</a>: {nl} {L["nlong"][nl != 1]} {L["and_"]} {nb} {L["nbr"][nb != 1]}</li>')
         t = ['<div class="tablewrap"><table>', "<thead><tr>" + "".join(f'<th scope="col">{h}</th>' for h in L["th"]) + "</tr></thead>", "<tbody>"]
@@ -201,8 +201,8 @@ def main():
         out.parent.mkdir(exist_ok=True)
         out.write_text(page, encoding="utf-8", newline="\n")
         want = sum(1 for r in rows if r["country_code"] in L["codes"])
-        assert page.count("<time datetime=") == n == want, (key, n, want)
-        print(f"{L['out']}: {n} rows (CSV rows for its countries: {want})")
+        assert page.count("<time datetime=") == want, (key, want)
+        print(f"{L['out']}: {n} breaks in {want} rows")
 
 
 if __name__ == "__main__":

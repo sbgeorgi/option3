@@ -112,8 +112,8 @@ def table_html(rows):
 
 # Public Datawrapper charts drawn from this CSV: redraw and republish both when the rows change, then raise the version in the links.
 CHARTS = ('<p class="chart-embeds">Two charts from this data, eight and nine countries, CC BY 4.0, source <a href="https://doi.org/10.5281/zenodo.25656811">DOI 10.5281/zenodo.25656811</a>: '
-          '<a href="https://datawrapper.dwcdn.net/HdopC/3/" rel="noopener">Embed this chart: 2027 PTO ranking, days off per leave day</a>'
-          ' · <a href="https://datawrapper.dwcdn.net/jziHW/3/" rel="noopener">Embed this chart: long weekends and bridge days by country</a></p>')
+          '<a href="https://datawrapper.dwcdn.net/HdopC/4/" rel="noopener">Embed this chart: 2027 PTO ranking, days off per leave day</a>'
+          ' · <a href="https://datawrapper.dwcdn.net/jziHW/4/" rel="noopener">Embed this chart: long weekends and bridge days by country</a></p>')
 
 
 def subscribe_html(code, name):
@@ -122,15 +122,20 @@ def subscribe_html(code, name):
             f'<a href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2F{file.replace("/", "%2F")}" target="_blank" rel="noopener nofollow">Google Calendar</a></p>\n')
 
 
+def breaks(rows, pto):
+    """Separate breaks, not rows: two holidays inside one break (Carnaval, Christmas and Boxing Day) count once."""
+    return len({(r["start"], r["end"]) for r in rows if bool(r["pto"]) == pto})
+
+
 def build_section(results, retrieved):
-    parts, glance = [], []
+    parts, glance, n = [], [], 0
     for code, name in COUNTRIES:
         rows, nat, total = results[code]
-        long_n = sum(1 for r in rows if not r["pto"])
+        long_n, bridge_n = breaks(rows, False), breaks(rows, True)
+        n += long_n + bridge_n
         glance.append(f'<li><a href="#{code.lower()}">{name}</a>: {long_n} long weekend{"" if long_n == 1 else "s"} and '
-                      f'{len(rows) - long_n} bridge day{"" if len(rows) - long_n == 1 else "s"} ({nat} public holidays)</li>')
+                      f'{bridge_n} bridge day{"" if bridge_n == 1 else "s"} ({nat} public holidays)</li>')
         parts.append(f'<h2 id="{code.lower()}">{name} ({code}) long weekends 2027</h2>\n' + subscribe_html(code, name) + table_html(rows))
-    n = sum(len(v[0]) for v in results.values())
     return n, "\n".join([
         f'<p>Dated {retrieved}. {n} long weekends and bridge days across {len(COUNTRIES)} countries.</p>',
         '<h2>At a glance</h2>', '<ul>', *glance, '</ul>', CHARTS, *parts])
@@ -309,7 +314,7 @@ def page(section, skin, cta_style, today, n, ncountries):
   <h2>Corrections</h2>
   <p>Spotted a wrong date? Email <a href="mailto:support@nomadswipe.com?subject=Long%20weekends%202027">support@nomadswipe.com</a> with the official source. We fix confirmed errors and update the date at the top of the page. Last built {today}.</p>
   <p>Writing about this? Images, figures and the press kit are on the <a href="/press.html">press page</a>.</p>
-  <p>26 December 2026: added New Year's Day, Easter Monday and the summer bank holiday for England and Wales; removed bank-only days in Belgium and Mexico, and a Friday 30 April in Mexico that is not a holiday. Files downloaded before that date hold the old rows.</p>
+  <p>26 December 2026: added New Year's Day, Easter Monday and the summer bank holiday for England and Wales; removed bank-only days in Belgium and Mexico, and a Friday 30 April in Mexico that is not a holiday. Files downloaded before that date hold the old rows. The totals now count two holidays inside one break once: 104 breaks, not 111. The rows did not change.</p>
 </main>
 
 <!-- ns-cta:start -->

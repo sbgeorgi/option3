@@ -20,24 +20,25 @@ function figures() {
   const top = cowork.reduce((a, b) => (Number(b.per_100k) > Number(a.per_100k) ? b : a));
   const rate = Number(top.per_100k).toFixed(1), iso = cowork.map((r) => r.query_date).sort().pop();
   const [y, m, d] = iso.split("-").map(Number), places = sum(cities, "places").toLocaleString("en-US");
+  const breaks = new Set(weekends.map((r) => r.country + r.time_off_start + r.time_off_end)).size; // two holidays inside one break count once
   const countries = new Set(weekends.map((r) => r.country)).size, spaces = sum(cowork, "count");
   const stats = read("data/travel-planning-statistics.html");
   const n = stats.match(/<title>[^<]*?(\d+) Sourced Figures/)[1], updated = stats.match(/Updated \d+ \w+ \d{4}/)[0];
   const [, share, reviews] = stats.match(/(\d+%) of (\d+) low-star Google Play reviews/);
   return {
     en: [`${places} places across ${cities.length} cities`, `${updated}, ${n} sourced travel planning figures`,
-      `${weekends.length} long weekends and bridge days in 2027 across ${countries} countries`, `${share} of ${reviews} low-star Google Play reviews`,
+      `${breaks} long weekends and bridge days in 2027 across ${countries} countries`, `${share} of ${reviews} low-star Google Play reviews`,
       `Data read ${d} ${EN[m - 1]} ${y}, ${spaces} coworking spaces are mapped in OpenStreetMap across ${cowork.length} nomad cities, with ${top.city} highest at ${rate} per 100,000`,
       `data read ${iso}`],
-    links: [`Places per city: ${places}`, `Travel planning statistics: ${n} figures`, `Long weekends 2027: ${weekends.length}`,
+    links: [`Places per city: ${places}`, `Travel planning statistics: ${n} figures`, `Long weekends 2027: ${breaks}`,
       `Why people quit trip apps: ${share}`, `Coworking spaces: ${spaces}`],
     pt: [`${places.replace(",", ".")} lugares em ${cities.length} cidades`, `${n} estatísticas de planejamento`,
-      `${weekends.length} feriados prolongados e dias de ponte em 2027 em ${countries} países`, `${share} de ${reviews} avaliações`,
+      `${breaks} feriados prolongados e dias de ponte em 2027 em ${countries} países`, `${share} de ${reviews} avaliações`,
       `Com dados lidos em ${d} de ${PT[m - 1]} de ${y}, ${spaces} espaços de coworking estão mapeados no OpenStreetMap em ${cowork.length} cidades`,
       `${rate.replace(".", ",")} por 100.000`, `data read ${iso}`],
     cards: { "places-per-city": `${places} places across ${cities.length} cities`,
       "travel-planning-statistics": `${n} sourced travel planning figures, each linked to its publisher. ${updated}`,
-      "long-weekends-2027": `${weekends.length} long weekends and bridge days in 2027 across ${countries} countries`,
+      "long-weekends-2027": `${breaks} long weekends and bridge days in 2027 across ${countries} countries`,
       "why-people-quit": `${share} of ${reviews} low-star Google Play reviews`,
       "coworking-spaces": `${spaces} coworking spaces mapped in OpenStreetMap across ${cowork.length} nomad cities, with ${top.city} highest at ${rate} per 100,000 residents. Data read ${d} ${EN[m - 1]} ${y}` },
   };
