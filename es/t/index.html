@@ -77,6 +77,7 @@ html.ios #ios{order:-1}
   </div>
   <p class="note" id="inapp" hidden>¿No se abre el botón de App Store? Toca ... y luego Abrir en Safari.</p>
   <a class="btn btn-line" id="open" href="nomadswipe://">¿Ya tienes la app? Abrir el viaje</a>
+  <a class="btn btn-line" id="diary" href="/travel-diary/login?utm_source=trip_share&amp;utm_medium=trip&amp;utm_campaign=web-diary" hidden>¿No tienes la app? Guarda una copia en tu navegador (cuenta gratis)</a>
   <p class="note" id="note">En iPhone, vuelve a esta página después de instalar y toca “Abrir el viaje” para que aparezca en Viajes.</p>
   <button type="button" class="btn btn-line share-btn" id="share" data-copied="Enlace copiado" data-share-text="Comparte este viaje en NomadSwipe"><span>Compartir este viaje</span></button><span class="sr-only" id="share-status" role="status" aria-live="polite"></span>
 </main>
@@ -151,6 +152,12 @@ html.ios #ios{order:-1}
         'Instala NomadSwipe' + (ios ? ', vuelve aquí y toca “Abrir el viaje”' : '') + (cities ? ' para empezar en esas ciudades.' : ' para empezar a planear.') + (join ? ' Te unes a este viaje y lo planean juntos.' : '');
       $('lead').setAttribute('data-empty-trip', '');
     }
+    // iPhone and computers: the web diary claims the token from this key after sign-in, as the app does (see /t/index.html). Android keeps the app path.
+    else if (!join && !/Android/.test(navigator.userAgent)) $('diary').hidden = false;
+    $('diary').onclick = function (e) {
+      try { localStorage.setItem('nomadswipe.pendingTripShare.v1', token); }
+      catch (err) { e.preventDefault(); this.textContent = 'Este navegador no permite guardar. Abre el enlace en otro navegador.'; }
+    };
     var shown = window.nsStopMaps.render($('stop-list'), p.stops, navigator.userAgent, p.places);
     // the RPC sends at most 100 stops; place_count is the full number
     if (n > 100 && shown) { $('capped').textContent = 'Los primeros ' + shown + ' de ' + n + ' lugares.'; $('capped').hidden = false; }

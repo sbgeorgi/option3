@@ -61,7 +61,7 @@ html.ios #ios{order:-1}
 /* embed mode (?embed=1): title, map and the Powered-by line only */
 .embed body{padding:0;display:block;min-height:0;background:var(--ink)}
 .embed main{max-width:none;gap:8px;padding:12px}
-.embed .brand,.embed .card .kicker,.embed .meta,.embed .dests,.embed #lead,.embed .pair,.embed #open,.embed .note,.embed #embedbtn,.embed .embedbox,.embed .stops,.embed #share{display:none!important}
+.embed .brand,.embed .card .kicker,.embed .meta,.embed .dests,.embed #lead,.embed .pair,.embed #open,.embed #diary,.embed .note,.embed #embedbtn,.embed .embedbox,.embed .stops,.embed #share{display:none!important}
 .embed .card{padding:12px 16px;border-radius:14px}.embed h1{font-size:20px}
 .embed #map{display:block;height:calc(100vh - 150px);min-height:200px}
 .pow{display:none;font-size:13px;color:var(--muted)}.pow a{color:var(--aqua)}
@@ -88,6 +88,7 @@ html.ios #ios{order:-1}
   </div>
   <p class="note" id="inapp" hidden>App Store button not opening? Tap ... then Open in Safari.</p>
   <a class="btn btn-line" id="open" href="nomadswipe://">Already have the app? Open the trip</a>
+  <a class="btn btn-line" id="diary" href="/travel-diary/login?utm_source=trip_share&amp;utm_medium=trip&amp;utm_campaign=web-diary" hidden>No app? Save a copy in your browser (free account)</a>
   <p class="note" id="note">On iPhone, come back to this page after installing and tap “Open the trip” so it lands in your Trips.</p>
   <button type="button" class="btn btn-line share-btn" id="share" data-copied="Link copied" data-share-text="Share this trip on NomadSwipe"><span>Share this trip</span></button><span class="sr-only" id="share-status" role="status" aria-live="polite"></span>
   <div id="map" role="region" aria-label="Map of the trip destinations"></div>
@@ -212,6 +213,12 @@ html.ios #ios{order:-1}
         'Install NomadSwipe' + (ios ? ', then come back here and tap “Open the trip”' : '') + (cities ? ' to start in those cities.' : ' to start planning.') + (join ? ' You join this trip and plan it together.' : '');
       $('lead').setAttribute('data-empty-trip', '');
     }
+    // iPhone and computers: the web diary claims the token from this key after sign-in, as the app does (app: lib/tripShareLinks.ts PENDING_KEY; Bd1d8b0). Android keeps the app path.
+    else if (!join && !/Android/.test(navigator.userAgent)) $('diary').hidden = false;
+    $('diary').onclick = function (e) {
+      try { localStorage.setItem('nomadswipe.pendingTripShare.v1', token); }
+      catch (err) { e.preventDefault(); this.textContent = 'This browser blocks saving. Open the link in another browser.'; }
+    };
     // get_trip_share_preview returns stops as [{name, lat, lng}] (migration 20261219140000); without the field the section stays hidden.
     var shown = window.nsStopMaps.render($('stop-list'), p.stops, navigator.userAgent, p.places);
     // the RPC sends at most 100 stops; place_count is the full number
