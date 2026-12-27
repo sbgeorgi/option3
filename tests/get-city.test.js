@@ -28,7 +28,7 @@ test('the Play link carries the city of ?d= or of a city page slug', () => {
 
 test('the same slugs name the same city in go.js', () => {
   const pattern = src => /\/\^\(\?:\(\[a-z0-9\]\+.*?\$\//.exec(src)[0];
-  assert.equal(pattern(read('get.html')), pattern(read('netlify/edge-functions/go.js')));
+  for (const f of ['get.html', 'es/get.html', 'pt/get.html']) assert.equal(pattern(read(f)), pattern(read('netlify/edge-functions/go.js')), f);
 });
 
 test('the computer heading names a known city only', () => {
@@ -61,4 +61,25 @@ test('the browser diary link carries a known city and keeps its utm tags (B2c11a
   assert.equal(diary('rio-de-janeiro'), before.replace('?', '?city=rio-de-janeiro&'));
   assert.equal(diary('bali'), before.replace('?', '?city=denpasar&'));
   for (const c of ['', 'atlantis']) assert.equal(diary(c), before, c);
+});
+
+test('the web deck links carry a known city on /get, es and pt (B561fa1)', () => {
+  for (const file of ['get.html', 'es/get.html', 'pt/get.html']) {
+    const html = read(file), foot = scripts(html).find(s => s.includes('nsPhoneLink'));
+    const hrefs = [...html.matchAll(/href="(\/discover\?[^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&'));
+    assert.equal(hrefs.length, 2, file);
+    assert.match(html, /<script src="\/static\/ns\/dest\.js" defer>/, file);
+    const deck = search => {
+      let ready;
+      const links = hrefs.map(h => ({ href: h, getAttribute: () => h }));
+      const document = { addEventListener: (n, f) => { ready = f; }, querySelector: q => (q === '[data-handoff]' ? { addEventListener() {} } : null), querySelectorAll: q => (q === 'a[href^="/discover?"]' ? links : []), getElementById: () => ({ addEventListener() {} }) };
+      new Function('window', 'document', 'location', 'NSDest', foot)({ NSGet: get(file, search), NSDest }, document, { search: '' }, NSDest);
+      ready();
+      return links.map(a => a.href);
+    };
+    const lisbon = hrefs.map(h => h.replace('?', '?city=lisbon&'));
+    assert.deepEqual(deck('?s=lisbon-2-day-itinerary'), lisbon, file);
+    assert.deepEqual(deck('?s=blog&d=lisbon'), lisbon, file);
+    for (const search of ['', '?s=blog', '?d=atlantis']) assert.deepEqual(deck(search), hrefs, file + search);
+  }
 });

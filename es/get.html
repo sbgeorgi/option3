@@ -29,7 +29,9 @@
       f=(location.search.match(/[?&]as=(android|ios|computer)(?:&|#|$)/)||[])[1],
       d=f||(/Android/.test(ua)?"android":/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":"computer");
   var c=(location.search.match(/[?&]d=([a-z0-9]+(?:-[a-z0-9]+)*)(?=&|$)/)||[])[1]||"";
-  window.NSGet={s:s,d:d,play:"/go/play/get/es"+(c&&c.length<=64?"?d="+c:"")};
+  // the city from ?d=, else from a city page's slug in ?s=, as on /get: the web deck links open it (B561fa1)
+  var m=/^(?:([a-z0-9]+(?:-[a-z0-9]+)*)-(?:\d+|two|three)-day-itinerary|\d+-days-in-([a-z0-9-]+)-itinerary|(?:best-travel-app-for|how-to-plan-a-trip-to|best-time|how-much-is-a-week-in|what-is-closed-on-monday-in)-([a-z0-9-]+))$/.exec(s)||[];
+  window.NSGet={s:s,d:d,city:c&&c.length<=64?c:m[1]||m[2]||m[3]||"",play:"/go/play/get/es"+(c&&c.length<=64?"?d="+c:"")};
   document.documentElement.setAttribute("data-p",d);
   NSGet.go=d==="android"&&!f;
 })();
@@ -171,6 +173,9 @@ footer a:focus-visible{outline-color:var(--paper)}
   }
   /* nsPhone:end */
   document.addEventListener("DOMContentLoaded",function(){
+    // only names dest.js knows; a city without a deck gets the world deck there
+    var city=window.NSDest&&g.city?NSDest.slug(g.city):"";
+    if(city)document.querySelectorAll('a[href^="/discover?"]').forEach(function(a){a.href=a.getAttribute("href").replace("?","?city="+(city==="bali"?"denpasar":city)+"&")});
     var link=nsPhoneLink(location.search);
     if(!link)return;
     var pc=document.querySelector('#computer a[href="/go/play/pc/get"]');
@@ -189,6 +194,7 @@ footer a:focus-visible{outline-color:var(--paper)}
 })();
 </script>
 <script src="/static/vendor/qrcode-generator-2.0.4.js" defer></script>
+<script src="/static/ns/dest.js" defer></script>
 
 <!-- ns-cta:start -->
 <script defer src="/static/ns/cta.js" data-slug="get"></script>

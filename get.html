@@ -181,6 +181,8 @@ footer a:focus-visible{outline-color:var(--paper)}
     // the browser diary opens that city too (B2c11a7)
     var w=city&&document.querySelector('#computer a[href^="/travel-diary?"]');
     if(w)w.href=w.getAttribute("href").replace("?","?city="+(city==="bali"?"denpasar":city)+"&"); // the app's only "Bali" is a town in Cameroon
+    // the web deck too (B561fa1); a city without a deck gets the world deck there
+    if(city)document.querySelectorAll('a[href^="/discover?"]').forEach(function(a){a.href=a.getAttribute("href").replace("?","?city="+(city==="bali"?"denpasar":city)+"&")});
     var link=nsPhoneLink(location.search);
     if(!link)return;
     var pc=document.querySelector('#computer a[href="/go/play/pc/get"]');
