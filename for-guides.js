@@ -48,7 +48,7 @@
     $("ta-link").value = link;
     // B8d54ea: no d= in the link, so the app does not open this city after install.
     $("ta-nocity").hidden = !!deck(city);
-    $("ta-nocity").textContent = "This link opens the app's store page, not your city. Tell them to pick " + city + " in the app.";
+    $("ta-nocity").textContent = "This link opens the app's store page, not your city. If the app has " + city + ", tell them to pick it there.";
     // Same drawing as for-creators.js: qrcode-generator draws a GIF, so redraw on a canvas and the download is a real PNG.
     var qr = qrcode(0, "M"); qr.addData(link); qr.make();
     var cell = 8, m = 4, n = qr.getModuleCount(), size = (n + 2 * m) * cell;

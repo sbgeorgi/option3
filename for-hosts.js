@@ -81,7 +81,7 @@
   function fromQuery(search, cities) {
     var q = new URLSearchParams(search);
     function cut(k, n) { return Array.from((q.get(k) || "").replace(/\s+/g, " ").trim()).slice(0, n).join(""); }
-    var typed = cut("city", 60), s = slugify(typed), d = deck(typed);
+    var check = q.get("check") === "1", typed = cut("city", 60), s = slugify(typed), d = !check && deck(typed); // a reminder must redraw the printed card: "Lisboa" keeps its own link, never Lisbon's
     var city = (s && cities.filter(function (c) { return slugify(c) === s || (d && deck(c) === d); })[0]) || "";
     return { city: city, other: city ? "" : typed, name: cut("name", 40), lang: TEXT.hasOwnProperty(q.get("lang")) ? q.get("lang") : "" };
   }

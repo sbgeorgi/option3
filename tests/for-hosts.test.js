@@ -195,6 +195,10 @@ test("the 2-week reminder is a valid calendar file whose link reopens the card (
   const q = fromQuery(new URL(url).search, ["São Paulo", "Lisbon"]);
   assert.deepEqual([q.city, q.name, q.lang, new URL(url).searchParams.get("check")], ["São Paulo", "Casa; Azul, 2", "pt", "1"]);
   assert.ok(!/ssid|pass/i.test(url));
+  for (const typed of ["Lisboa", "Roma", "New York", "Canggu"]) { // the reminder must look up the link that was printed
+    const r = fromQuery(new URL(checkUrl(typed, "Casa Azul", "en")).search, ["Lisbon", "Rome", "New York City"]);
+    assert.equal(hostLink(r.city || r.other, r.name), hostLink(typed, "Casa Azul"), typed);
+  }
 });
 
 test("the four partner tools: the picker says so once the list is there, and a city with no deck link gets a note (B88bd5c, B8d54ea)", () => {
