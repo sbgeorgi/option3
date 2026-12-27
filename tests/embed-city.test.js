@@ -50,5 +50,6 @@ test("Get the app: computers go to the counted QR link, iPhones to the App Store
   assert.equal(run("Mozilla/5.0 (Windows NT 10.0; Win64; x64)"), "/go/app/embed/lisbon?d=lisbon&utm_source=trip-card&utm_medium=referral&utm_content=embed-lisbon");
   assert.equal(run("Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X)"), "https://apps.apple.com/app/id6825559595");
   assert.equal(run("Mozilla/5.0 (Linux; Android 16; Pixel 9)"), "play");
+  assert.equal(run("Mozilla/5.0 (X11; CrOS x86_64 16000.0.0)"), "play");
   assert.match(r("trip-card/index.html"), /document\.title="Top 5 places in "\+n/);
 });

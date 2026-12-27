@@ -29,11 +29,11 @@
     return "<h1>Top 5 places in " + esc(name) + "</h1><ol>" + items + "</ol>" +
       '<a class="get" href="' + esc(playUrl(slug, src)) + '" target="_blank" rel="noopener nofollow">Get the app</a>' + credit;
   }
-  function forDevice(box, slug, src) { // iPhone readers get the App Store, computers the QR page through the counted link (netlify/edge-functions/go.js); Android keeps the Play link
+  function forDevice(box, slug, src) { // iPhone readers get the App Store, computers the QR page through the counted link (netlify/edge-functions/go.js); Android and Chromebooks keep the Play link
     var get = box.querySelector(".get"), ua = root.navigator.userAgent;
     if (!get) return;
     if (/iPhone|iPad|iPod/.test(ua)) get.href = "https://apps.apple.com/app/id6825559595";
-    else if (!/Android/i.test(ua)) get.href = "/go/app/embed/" + slug + "?d=" + slug + "&utm_source=" + cleanSrc(src) + "&utm_medium=referral&utm_content=embed-" + slug;
+    else if (!/Android|CrOS/i.test(ua)) get.href = "/go/app/embed/" + slug + "?d=" + slug + "&utm_source=" + cleanSrc(src) + "&utm_medium=referral&utm_content=embed-" + slug;
   }
   var api = { slugify: slugify, findCity: findCity, playUrl: playUrl, cardHtml: cardHtml, forDevice: forDevice };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
