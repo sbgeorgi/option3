@@ -30,7 +30,10 @@
   function fill(rates) {
     var cur = Object.keys(Object.assign({ USD: 1 }, rates)).sort();
     [fromSel, toSel].forEach(function (s) { s.innerHTML = ''; cur.forEach(function (c) { s.add(new Option(c, c)); }); });
-    var q = new URLSearchParams(location.search), city = CITIES.filter(function (c) { return c[0] === q.get('c'); })[0];
+    var q = new URLSearchParams(location.search), trip = window.NSTrip && NSTrip.read();
+    // A bare visit reopens on the city of the trip saved on this device; a link that names a conversion wins.
+    var bare = !['a', 'f', 't', 'c', 'd'].some(function (k) { return q.has(k); });
+    var city = CITIES.filter(function (c) { return bare && trip ? NSTrip.slug(c[0]) === trip.city : c[0] === q.get('c'); })[0];
     fromSel.value = cur.indexOf(q.get('f')) >= 0 ? q.get('f') : 'USD';
     toSel.value = cur.indexOf(q.get('t')) >= 0 ? q.get('t') : (city ? city[1] : 'EUR');
     if (city) citySel.value = city[0];
@@ -56,7 +59,7 @@
     window.NSDest && NSDest.apply(city); // the picked city rides in the Play referrer (nsdest)
   }
 
-  function ready(d) { data = d; fill(d.rates); run(); }
+  function ready(d) { data = d; fill(d.rates); run(); if (window.NSTrip) NSTrip.row('money', out); }
   var cached = null;
   try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   if (cached && cached.rates && Date.now() - cached.at < TTL) ready(cached);
@@ -70,7 +73,7 @@
     out.innerHTML = '<p data-no-result>Today\'s rates could not be loaded. Check your connection and reload the page.</p>';
   });
 
-  citySel.onchange = function () { var c = CITIES.filter(function (x) { return x[0] === citySel.value; })[0]; if (c && data) toSel.value = c[1]; run(); };
+  citySel.onchange = function () { var c = CITIES.filter(function (x) { return x[0] === citySel.value; })[0]; if (c && data) toSel.value = c[1]; run(); if (c && window.NSTrip) { NSTrip.save({ city: NSTrip.slug(c[0]), name: c[0] }); NSTrip.row('money', out); } };
   $('cx-swap').onclick = function () { var f = fromSel.value; fromSel.value = toSel.value; toSel.value = f; run(); };
   [fromSel, toSel].forEach(function (s) { s.onchange = run; });
   amtIn.oninput = daysIn.oninput = run;

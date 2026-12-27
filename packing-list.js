@@ -61,6 +61,15 @@
   // Saved ticks for items this render does not show (no weather items when the source is down) are kept.
   function mergeTicks(saved, shown, ticked) { return saved.filter(function (s) { return shown.indexOf(s) < 0; }).concat(ticked); }
 
+  // The last list made on this device: {city, month, nights}, or null.
+  function lastList(trip) {
+    var l = null;
+    try { l = JSON.parse(window.localStorage.getItem('ns_pack_last')); } catch (e) { /* no storage */ }
+    l = l && Object.prototype.hasOwnProperty.call(CITIES, l.city) ? { city: l.city, month: l.month, nights: l.nights } : null;
+    if (!trip || !Object.prototype.hasOwnProperty.call(CITIES, trip.city) || (l && l.city === trip.city)) return l;
+    return { city: trip.city, month: String(+(trip.date || '').slice(5, 7) || '') };
+  }
+
   if (typeof module !== 'undefined') { module.exports = { mergeTicks: mergeTicks, readTicks: readTicks, writeTicks: writeTicks, buildList: buildList, climateFor: climateFor, CITIES: CITIES }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
@@ -68,6 +77,8 @@
   Object.keys(CITIES).forEach(function (k) { citySel.add(new Option(CITIES[k][0], k)); });
   MONTHS.forEach(function (m, i) { monthSel.add(new Option(m, String(i + 1))); });
   var q = new URLSearchParams(location.search);
+  // A bare visit reopens the last list, or the trip saved by another tool when that one is for another city; a link that names a city, month or nights wins.
+  if (!q.has('city') && !q.has('month') && !q.has('nights')) q = new URLSearchParams(lastList(window.NSTrip && NSTrip.read()) || {});
   citySel.value = Object.prototype.hasOwnProperty.call(CITIES, q.get('city')) ? q.get('city') : 'lisbon';
   var qm = +q.get('month'); monthSel.value = String(qm >= 1 && qm <= 12 ? qm : new Date().getMonth() + 1);
   var chose = Object.prototype.hasOwnProperty.call(CITIES, q.get('city')); // the default city is not a pick: no app link until a link or the visitor names one
@@ -85,6 +96,7 @@
     h += '<p class="pk-act"><button type="button" class="btn sec" id="pk-print">Print</button> <button type="button" class="btn sec" id="pk-share" data-share data-page-type="tool" data-share-line="' + esc(line) + '">Share this list</button></p>';
     var picked = key.split(':')[1];
     if (chose) h += '<p><a class="btn" href="/go/app/result/packing-list" rel="nofollow">' + (window.NSDest && NSDest.slug(picked) ? 'See what to do in ' + esc(CITIES[picked][0]) + ' in NomadSwipe' : 'See what to do there in NomadSwipe') + '</a></p>';
+    if (chose && window.NSDest && window.NSDest.deck && window.NSDest.deck(picked)) h += '<p><a href="/discover?city=' + window.NSDest.deck(picked) + '&amp;utm_source=nomadswipe.com&amp;utm_medium=tool&amp;utm_campaign=city-deck">Swipe ' + esc(CITIES[picked][0]) + ' places here, no install</a></p>';
     out.innerHTML = h;
     window.NSDest && NSDest.apply(chose ? picked : ''); // ?d= on the store links
     if (window.NSResultQR) window.NSResultQR(location.href);
@@ -116,6 +128,11 @@
       render(buildList(null, nights), 'The weather source did not answer, so this list has no weather items. Try again in a minute.', tickKey, 'hint', head);
     });
   }
-  form.addEventListener('submit', function (e) { e.preventDefault(); chose = true; run(); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); chose = true; run();
+    try { window.localStorage.setItem('ns_pack_last', JSON.stringify({ city: citySel.value, month: monthSel.value, nights: nightsIn.value })); } catch (err) { /* no storage */ }
+    if (window.NSTrip) { NSTrip.save({ city: citySel.value, name: CITIES[citySel.value][0].replace(/ \(.*/, '') }); NSTrip.row('pack', out); }
+  });
   run();
+  if (window.NSTrip) NSTrip.row('pack', out);
 })();

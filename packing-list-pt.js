@@ -61,6 +61,14 @@
   // Saved ticks for items this render does not show (no weather items when the source is down) are kept.
   function mergeTicks(saved, shown, ticked) { return saved.filter(function (s) { return shown.indexOf(s) < 0; }).concat(ticked); }
 
+  // The last list made on this device: {city, month, nights}, or null.
+  function lastList() {
+    var l = null;
+    try { l = JSON.parse(window.localStorage.getItem('ns_pack_last')); } catch (e) { /* no storage */ }
+    l = l && Object.prototype.hasOwnProperty.call(CITIES, l.city) ? { city: l.city, month: l.month, nights: l.nights } : null;
+    return l;
+  }
+
   if (typeof module !== 'undefined') { module.exports = { mergeTicks: mergeTicks, readTicks: readTicks, writeTicks: writeTicks, buildList: buildList, climateFor: climateFor, CITIES: CITIES }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
@@ -68,6 +76,8 @@
   Object.keys(CITIES).forEach(function (k) { citySel.add(new Option(CITIES[k][0], k)); });
   MONTHS.forEach(function (m, i) { monthSel.add(new Option(m.charAt(0).toUpperCase() + m.slice(1), String(i + 1))); });
   var q = new URLSearchParams(location.search);
+  // A bare visit reopens the last list; a link that names a city, month or nights wins.
+  if (!q.has('city') && !q.has('month') && !q.has('nights')) q = new URLSearchParams(lastList() || {});
   citySel.value = Object.prototype.hasOwnProperty.call(CITIES, q.get('city')) ? q.get('city') : 'lisbon';
   var qm = +q.get('month'); monthSel.value = String(qm >= 1 && qm <= 12 ? qm : new Date().getMonth() + 1);
   var chose = Object.prototype.hasOwnProperty.call(CITIES, q.get('city')); // the default city is not a pick: no app link until a link or the visitor names one
@@ -116,6 +126,9 @@
       render(buildList(null, nights), 'A fonte de clima não respondeu, então esta lista não tem itens de clima. Tente de novo em um minuto.', tickKey, 'hint', head);
     });
   }
-  form.addEventListener('submit', function (e) { e.preventDefault(); chose = true; run(); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); chose = true; run();
+    try { window.localStorage.setItem('ns_pack_last', JSON.stringify({ city: citySel.value, month: monthSel.value, nights: nightsIn.value })); } catch (err) { /* no storage */ }
+  });
   run();
 })();

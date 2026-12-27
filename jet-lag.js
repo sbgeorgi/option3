@@ -77,7 +77,12 @@
     fromSel.add(new Option(CITIES[k][0], k));
     toSel.add(new Option(CITIES[k][0], k));
   });
-  var q = new URLSearchParams(location.search), soon = new Date(Date.now() + 14 * 864e5);
+  var q = new URLSearchParams(location.search), soon = new Date(Date.now() + 14 * 864e5), trip = window.NSTrip && NSTrip.read();
+  // A bare visit reopens the trip saved on this device; a link that names any part of a flight wins.
+  if (trip && city(trip.city, '') && !['from', 'to', 'bed', 'wake', 'date', 'arrive'].some(function (k) { return q.has(k); })) {
+    q = new URLSearchParams({ to: trip.city });
+    ['from', 'bed', 'wake', 'date', 'arrive'].forEach(function (k) { if (trip[k]) q.set(k, trip[k]); });
+  }
   function city(k, other) { return Object.prototype.hasOwnProperty.call(CITIES, k) ? k : other; } // not ?from=constructor
   fromSel.value = city(q.get('from'), 'new-york');
   toSel.value = city(q.get('to'), 'lisbon');
@@ -162,10 +167,18 @@
   function play(city, ics) {
     return '<p class="pk-act"><button type="button" class="btn sec" id="jl-print">Print</button> <button type="button" class="btn sec" id="jl-share" data-share data-page-type="tool">Share this plan</button>' +
       (ics ? ' <button type="button" class="btn sec" id="jl-ics">Add to my calendar</button>' : '') + '</p>' +
-      '<p><a class="btn" href="/go/app/result/jet-lag" rel="nofollow">Plan what to see in ' + esc(city) + ' on NomadSwipe (Android or iPhone)</a></p>';
+      '<p><a class="btn" href="/go/app/result/jet-lag" rel="nofollow">Plan what to see in ' + esc(city) + ' on NomadSwipe (Android or iPhone)</a></p>' +
+      (chose && window.NSDest && window.NSDest.deck && window.NSDest.deck(city) ? '<p><a href="/discover?city=' + window.NSDest.deck(city) + '&amp;utm_source=nomadswipe.com&amp;utm_medium=tool&amp;utm_campaign=city-deck">Swipe ' + esc(city) + ' places here, no install</a></p>' : '');
   }
-  form.addEventListener('submit', function (e) { e.preventDefault(); chose = true; run(); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); chose = true; run();
+    if (window.NSTrip) {
+      NSTrip.save({ city: toSel.value, name: CITIES[toSel.value][0], from: fromSel.value, bed: bedIn.value, wake: wakeIn.value, date: dateIn.value, arrive: arriveIn.value });
+      NSTrip.row('jet', out);
+    }
+  });
   run();
+  if (window.NSTrip) NSTrip.row('jet', out);
 
   // Self-check (runs once, silent unless wrong): east 5 h from 23:00 shifts bed to 20:00 by the day before; 2 h left at 1 h/day.
   var t = plan(300, 1380, 420);

@@ -2,6 +2,7 @@
    (app: lib/tripShareLinks.ts parseInstallDest; it finds the city whose folded name equals the slug with dashes as spaces).
    NSDest.slug("Kraków") -> "krakow"; "" when the app has no city of that name (checked 2026-12-14 and 12-24 against global_destinations).
    NSDest.href(url, name)  Play url with nsdest added, or /go/ url with ?d= (go.js turns it into nsdest); url unchanged when the city is not known.
+   NSDest.deck(name)       the city's slug when /discover?city= has a deck for it (the list on for-hostels.html), else ""
    NSDest.apply(name, sel) rewrites every Play or /go/play|app link (or those matching sel) for that city; name unknown or empty restores the original links. */
 (function () {
   "use strict";
@@ -9,6 +10,7 @@
     "budapest krakow istanbul bangkok chiang-mai bali kuala-lumpur singapore tokyo seoul rio-de-janeiro cape-town madrid warsaw amsterdam brussels dublin " +
     "copenhagen stockholm oslo helsinki zagreb hanoi manila beijing auckland bogota lima toronto cairo dubai tel-aviv jakarta " +
     "tbilisi delhi marrakesh ho-chi-minh-city medellin sao-paulo los-angeles cancun cartagena cusco santiago florianopolis").split(" "); // not miami or valencia: the app has no Miami, and its first Valencia is Venezuela's
+  var DECKS = "amsterdam athens barcelona budapest lisbon mexico-city porto rome".split(" ");
   // site names (deck photos, jet lag, Spanish converter) -> the app's city names
   var ALIAS = { "new-york": "new-york-city", "nueva-york": "new-york-city", marrakech: "marrakesh", "bali-denpasar": "bali", "ciudad-de-mexico": "mexico-city",
     "santiago-de-chile": "santiago", lisboa: "lisbon", roma: "rome", londres: "london", tokio: "tokyo",
@@ -19,6 +21,8 @@
     s = ALIAS[s] || s;
     return KNOWN.indexOf(s) >= 0 ? s : "";
   }
+
+  function deck(name) { var s = slug(name); return DECKS.indexOf(s) >= 0 ? s : ""; }
 
   function href(url, name) {
     var s = slug(name);
@@ -34,7 +38,7 @@
     });
   }
 
-  var api = { slug: slug, href: href, apply: apply };
+  var api = { slug: slug, href: href, deck: deck, apply: apply };
   if (typeof window !== "undefined") window.NSDest = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })();
