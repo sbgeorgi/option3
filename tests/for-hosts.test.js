@@ -208,3 +208,9 @@ test("the four partner tools: the picker says so once the list is there, and a c
     assert.ok(js.includes('$("' + id + '-nocity").hidden = !!deck(city)') && h.includes('id="' + id + '-nocity" hidden'), f);
   }
 });
+
+test("the last card is remembered on all five partner pages, never the Wi-Fi name or password (B212f85)", () => {
+  for (const p of ["for-hosts", "for-guides", "for-colivings", "for-travel-agents", "for-creators"]) assert.ok(fs.readFileSync(__dirname + "/../" + p + ".js", "utf8").includes('"ns_partner_' + p + '"'), p);
+  const saved = /\bremember\((\{.*\})\);/.exec(fs.readFileSync(__dirname + "/../for-hosts.js", "utf8"))[1];
+  assert.ok(saved.includes("wifi: !!wifi.ssid }") && !/wifi\.pass|hc-pass/.test(saved));
+});

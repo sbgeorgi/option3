@@ -24,6 +24,11 @@
   if (typeof module !== "undefined") { module.exports = { slugify: slugify, kitSlug: kitSlug, kitLink: kitLink, snippet: snippet, BASE: BASE }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
+  // The last one made here comes back on the next visit (B212f85). With storage blocked or broken the form just starts empty.
+  var KEY = "ns_partner_for-creators";
+  function recall() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function remember(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function showOpens() { $("tc-form").dispatchEvent(new Event("submit", { cancelable: true })); }
   var form = $("ck-form"), out = $("ck-out");
   function copy(id, btn) {
     var t = $(id).value || $(id).textContent;
@@ -38,7 +43,8 @@
     if (!slug) { $("ck-err").textContent = "Enter a city or trip name with at least one letter or digit."; out.hidden = true; return; }
     $("ck-err").textContent = "";
     var link = kitLink(place, $("ck-tag").value);
-    $("ck-link").value = link;
+    $("ck-link").value = $("tc-link").value = link; $("tc-out").textContent = "";
+    remember({ place: place, tag: $("ck-tag").value });
     $("ck-html").value = snippet(link, "Plan " + (place || "this trip") + " in NomadSwipe");
     var qr = qrcode(0, "M"); qr.addData(link); qr.make();
     // qrcode-generator draws a GIF; redraw it on a canvas so the download is a real PNG.
@@ -53,6 +59,12 @@
   });
   $("ck-copy-link").addEventListener("click", function () { copy("ck-link", this); });
   $("ck-copy-html").addEventListener("click", function () { copy("ck-html", this); });
+  document.addEventListener("DOMContentLoaded", function () { // after the opens form below has its handler
+    var last = recall();
+    if (!last.place && !last.tag) return;
+    $("ck-place").value = last.place || ""; $("ck-tag").value = last.tag || "";
+    form.dispatchEvent(new Event("submit", { cancelable: true })); showOpens();
+  });
 })();
 
 // "How is my link doing?" (B14a92b): the 28 day opens of one pasted link, from ns_slug_taps. One number, nothing else.
@@ -77,7 +89,7 @@
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (n) {
         if (typeof n !== "number") throw 0;
-        out.textContent = "Opened " + n + (n === 1 ? " time" : " times") + " in the last 28 days.";
+        out.textContent = !n ? "Not opened yet in the last 28 days." : "Opened " + n + (n === 1 ? " time" : " times") + " in the last 28 days.";
       })
       .catch(function () { out.textContent = "The number did not load. Try again later."; });
   });
