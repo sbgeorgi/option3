@@ -117,6 +117,15 @@
     [].forEach.call(q(".cta .ns-desk,.ns-ask .ns-desk"), function (r) {
       if (r.querySelector('[data-handoff="whatsapp"]')) return;
       [].forEach.call(r.querySelectorAll("a+a"), function (x) { x.style.cssText = "grid-column:2;margin-top:8px"; }); // a second link stays out of the QR's column
+      // one door to the deck in this browser, beside the page's first QR (B1d04a5). The deck speaks these three languages; a page that links it already keeps its own link.
+      var dt = { en: "Swipe a few places here, no sign-up", pt: "Deslize alguns lugares aqui, sem cadastro", es: "Desliza unos lugares aquí, sin registrarte" }[(de.lang || "en").slice(0, 2)];
+      if (QS && dt && !q('a[href^="/discover"]').length) {
+        var dk = d.createElement("a");
+        dk.href = "/discover?utm_source=nomadswipe.com&utm_medium=article&utm_campaign=" + QS;
+        dk.style.cssText = "grid-column:2;margin-top:8px";
+        dk.textContent = dt;
+        r.appendChild(dk);
+      }
       var w = d.createElement("a");
       w.setAttribute("data-handoff", "whatsapp");
       w.href = "https://wa.me/?text=" + encodeURIComponent(T("NomadSwipe for my phone")) + "%3A%20https%3A%2F%2Fnomadswipe.com%2F" + (QS ? "go%2Fapp%2Fqr%2F" + QS : "go%2Fapp%2Fqr%2Fget");
