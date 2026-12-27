@@ -72,6 +72,7 @@ test('translated get pages: one pair of store buttons per panel, and the iPhone 
     const pc = html.slice(html.indexOf('id="computer"'), html.indexOf('id="android"'));
     assert.equal(pc.match(/href="\/go\/(?:play|ios)\//g).length, 3, l);
     assert.match(html, /id="ns-inapp" hidden>[^<]*Safari[^<]*<\/p>/, l);
+    assert.deepEqual(pc.match(/data-handoff="\w+"/g), ['data-handoff="email"', 'data-handoff="whatsapp"'], l);
     assert.match(html, /FBAN\|FBAV\|Instagram/, l);
   }
 });

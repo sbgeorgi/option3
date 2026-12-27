@@ -100,7 +100,8 @@ footer a:focus-visible{outline-color:var(--paper)}
           <span>Abre o Google Play ou a App Store</span>
         </div>
         <p>Conectado ao Google? <a href="/go/play/pc/get" rel="nofollow">O Google Play pode instalar o app no seu celular Android direto deste computador</a>.</p>
-        <a class="mail" data-handoff href="mailto:?subject=NomadSwipe%20no%20meu%20celular&amp;body=Abra%20isto%20no%20seu%20celular%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fget">Enviar o link para o meu e-mail</a>
+        <a class="mail" data-handoff="email" href="mailto:?subject=NomadSwipe%20no%20meu%20celular&amp;body=Abra%20isto%20no%20seu%20celular%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fget">Enviar o link para o meu e-mail</a><br>
+        <a class="mail" data-handoff="whatsapp" href="https://wa.me/?text=NomadSwipe%20no%20meu%20celular%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fget" target="_blank" rel="noopener">Enviar para o meu celular pelo WhatsApp</a>
       </div>
     </div>
   </section>
@@ -162,8 +163,9 @@ footer a:focus-visible{outline-color:var(--paper)}
     var src=qr.createDataURL(4,16);
     document.querySelectorAll("#computer .tile img").forEach(function(i){i.src=src});
   });
-  var h=document.querySelector("[data-handoff]");
-  h.addEventListener("click",function(){t("handoff_click",{method:"email",page_slug:"get"})});
+  document.querySelectorAll("[data-handoff]").forEach(function(h){
+    h.addEventListener("click",function(){t("handoff_click",{method:h.getAttribute("data-handoff"),page_slug:"get"})});
+  });
   t("get_open",{s:g.s,device:g.d});
 })();
 </script>
