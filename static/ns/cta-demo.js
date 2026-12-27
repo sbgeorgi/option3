@@ -29,6 +29,7 @@
     ".ns-demo__kept{grid-column:1/-1;margin:8px 0 0;font:400 14px/1.3 var(--cs,Inter,sans-serif);text-align:left;color:var(--i,#20201E)}.ns-demo__kept ul{margin:0;padding:0;list-style:none}.ns-demo__kept li{margin:0;padding:0}" +
     ".ns-demo__kept li a{display:block;padding:5px 0;color:inherit;text-decoration:underline}.ns-demo__kept p{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 0;color:var(--sb,#625E56)}" +
     ".ns-demo__kept p a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--ln,#DDD7CC);border-radius:999px;color:var(--i,#20201E);font-weight:600;text-decoration:none}" +
+    ".ns-demo__kept .ns-phone{flex:0 0 100%;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--i,#20201E);color:var(--paper,#F5F3EF);font:600 14px/1.2 var(--cs,Inter,sans-serif);cursor:pointer}.ns-demo__kept .ns-phone:disabled{opacity:.55;cursor:progress}" +
     "@media (min-width:700px){.ns-demo__kept{width:0;min-width:100%}.ns-demo__kept p span{flex-basis:100%}}" +
     "@media (prefers-reduced-motion:reduce){.ns-demo .ns-demo__stage>.ns-demo__card{transition:none}}";
 
@@ -49,7 +50,12 @@
     row.appendChild(el("span", T("Send to myself:")));
     row.appendChild(el("a", "WhatsApp", { href: "https://wa.me/?text=" + encodeURIComponent(body), target: "_blank", rel: "noopener", "data-handoff": "keep-whatsapp" }));
     row.appendChild(el("a", T("Email"), { href: "mailto:?subject=" + encodeURIComponent(head) + "&body=" + encodeURIComponent(body), "data-handoff": "keep-email" }));
-    box.textContent = ""; box.appendChild(ul); box.appendChild(row);
+    box.textContent = ""; box.classList.remove("has-qr"); box.appendChild(ul); box.appendChild(row);
+    function phone() { // the trip link button; if its script cannot load, WhatsApp and Email stay as they are
+      if (window.NSDemoTrip && row.parentNode === box) row.prepend(window.NSDemoTrip(saved.map(function (p) { return p.slug; }), { open: T("Open these on my phone"), fail: T("That did not work. Use WhatsApp or Email."), scan: T("Scan with your phone") }));
+    }
+    if (window.NSDemoTrip) return phone();
+    var js = el("script", "", { src: "/static/ns/demo-trip.js" }); js.addEventListener("load", phone); document.head.appendChild(js);
   }
   function card(p, href, slug) {
     var f = document.createElement("figure"); f.className = "ns-demo__card";

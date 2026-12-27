@@ -281,12 +281,15 @@ html[data-state] .e,html[data-state] #globe{animation:none}
 .card.end.has-keep>svg{display:none} /* no room; the same QR code stands beside the card */
 .card.end .keep{width:100%}
 .card.end .keep p{font:400 13px/1.35 var(--sans)}
-.card.end .keep .names{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.card.end .keep .names{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .card.end .keep p+p{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
 .card.end .keep span{flex-basis:100%;font-weight:600}
 .card.end .keep a{display:inline-flex;align-items:center;width:auto;min-height:36px;padding:0 11px;border:1px solid currentColor;border-radius:999px;color:inherit;font-weight:600;text-decoration:none}
+.card.end .keep button{flex-basis:100%;min-height:36px;padding:0 11px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:600 13px/1.2 var(--sans);cursor:pointer}
+.card.end .keep button:disabled{opacity:.55;cursor:progress}
+.card.end .keep.has-qr .names,.card.end .keep.has-fail .names{display:none}
 .card.end{container-type:size}
-@container (max-height:225px){.card.end.has-keep>p{font-size:16px;white-space:nowrap}.card.end .keep{width:112%}.card.end .keep .names{-webkit-line-clamp:1}.card.end .keep p+p{gap:4px;margin-top:4px}.card.end .keep a{padding:0 8px;font-size:12px}.card.end.has-keep>a{width:104px}} /* small cards (phone sideways, tablets): one line of names, both buttons in one row */
+@container (max-height:225px){.card.end.has-keep>p{font-size:16px;white-space:nowrap}.card.end .keep{width:112%}.card.end .keep .names{-webkit-line-clamp:1}.card.end .keep p+p{gap:4px;margin-top:4px}.card.end .keep a,.card.end .keep button{padding:0 8px;font-size:12px}.card.end.has-keep>a{width:104px}.card.end .keep button~a{min-height:30px}.card.end .keep button{min-height:30px}.card.end .keep:has(button) .names{display:none}} /* small cards (phone sideways, tablets): one line of names, both buttons in one row */
 .rb:disabled{opacity:.35;cursor:default}
 .card{--star:#B19166} /* app brass #9A7139 lifted 25% toward canvas #F5F3EF, for the dark scrim */
 .cat{position:absolute;left:4.6cqw;top:4.6cqw;max-width:calc(100% - 9.2cqw - 54px);display:flex;align-items:center;gap:7px;min-height:30px;padding:0 12px 0 10px;border-radius:999px;background:rgba(24,20,16,.64);border:1px solid rgba(154,113,57,.7);color:#fff;font:700 clamp(10.5px,3.7cqw,12.5px)/1 var(--sans);text-transform:uppercase;letter-spacing:.07em}
@@ -695,6 +698,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
 <div id="fl-layer"></div>
 
 <script src="/static/ns/dest.js"></script>
+<script src="/static/ns/demo-trip.js" defer></script>
 <script src="/static/ns/home/deck-core.js"></script>
 <script src="/static/ns/home/globe2.patched.js"></script>
 <script>
@@ -735,12 +739,13 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     return el;
   }
   var own = []; // what the visitor saved, without the autoplay saves
-  function keepList(el) { // Bd04151: the saves on the end card and the full list, with map links, to the visitor's phone; same text as static/ns/cta-demo.js. The site stores and sends nothing.
+  function keepList(el) { // Bd04151: the saves on the end card and the full list, with map links, to the visitor's phone; same text as static/ns/cta-demo.js. Nothing is sent unless the visitor taps the phone button (static/ns/demo-trip.js).
     if (!own.length) return;
     var body = "My saved places:" + own.map(function (p) { return "\n\n" + p.title + ", " + p.city + "\nhttps://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.title + " " + p.city); }).join("") + "\n\nNomadSwipe: https://nomadswipe.com/go/app/keep/home";
     var box = document.createElement("div"), names = document.createElement("p"), row = document.createElement("p"); box.className = "keep"; names.className = "names";
     names.textContent = own.map(function (p) { return p.title; }).join(", ");
-    row.appendChild(document.createElement("span")).textContent = "Send to my phone";
+    if (window.NSDemoTrip) row.appendChild(NSDemoTrip(own.map(function (p) { return p.slug; }), { open: "Open these on my phone", fail: "That did not work. Use WhatsApp or Email.", scan: "Scan with your phone" }));
+    else row.appendChild(document.createElement("span")).textContent = "Send to my phone";
     [["WhatsApp", "https://wa.me/?text=" + encodeURIComponent(body), "keep-whatsapp"], ["Email", "mailto:?subject=My%20saved%20places&body=" + encodeURIComponent(body), "keep-email"]].forEach(function (l) {
       var a = document.createElement("a"); a.textContent = l[0]; a.href = l[1]; if (l[0] === "WhatsApp") { a.target = "_blank"; a.rel = "noopener"; }
       a.addEventListener("click", function () { try { gtag("event", "handoff_click", { transport_type: "beacon", page_slug: "home", method: l[2] }); } catch (e) {} });
@@ -753,7 +758,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
     keepList(el);
     var had = document.activeElement === $("save") || document.activeElement === $("skip");
     $("save").disabled = $("skip").disabled = true;
-    if (had) (el.querySelector("a") || $("stack")).focus({ preventScroll: true });
+    if (had) (el.querySelector("button, a") || $("stack")).focus({ preventScroll: true });
   }
   function renderCard(p) {
     var el = document.createElement("article");
