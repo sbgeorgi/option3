@@ -17,8 +17,9 @@
     function draw() {
       var q = window.qrcode(0, 'M'), img = el('img'), cap = el('figcaption', words.scan);
       q.addData(url); q.make();
-      img.src = q.createDataURL(4, 16); img.alt = words.scan; img.width = img.height = 132;
+      img.src = q.createDataURL(4, 16); img.alt = 'QR code'; img.width = img.height = 132;
       img.style.cssText = 'display:block;width:min(132px,48cqh);height:auto;margin:0 auto 2px';
+      cap.style.paddingBottom = '4px'; // Chrome cuts the descenders of this line without it
       fig.prepend(img, cap);
     }
     if (window.qrcode) return draw();
@@ -30,7 +31,7 @@
     btn.type = 'button'; btn.className = 'ns-phone'; note.setAttribute('role', 'status');
     btn.addEventListener('click', function () {
       var row = btn.parentNode, stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 10000);
-      btn.disabled = true; note.remove();
+      btn.disabled = true; btn.setAttribute('aria-busy', 'true'); note.remove();
       try { window.gtag('event', 'handoff_click', { transport_type: 'beacon', method: 'keep-phone' }); } catch (e) {}
       fetch(API, { method: 'POST', signal: stop.signal, headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_slugs: slugs }) })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -41,8 +42,8 @@
           btn.disabled = false; // the back button brings the card back as it was
           window.NSDemoTrip.go('/t/' + token);
         })
-        .catch(function () { btn.disabled = false; row.parentNode.classList.add('has-fail'); row.after(note); })
-        .then(function () { clearTimeout(timer); });
+        .catch(function () { btn.disabled = false; row.parentNode.classList.add('has-fail'); note.textContent = ''; row.after(note); btn.focus({ preventScroll: true }); setTimeout(function () { note.textContent = words.fail; }, 60); })
+        .then(function () { clearTimeout(timer); btn.removeAttribute('aria-busy'); });
     });
     return btn;
   };
