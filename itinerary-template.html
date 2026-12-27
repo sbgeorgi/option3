@@ -467,13 +467,15 @@
     var copy = desk.appendChild(document.createElement('button'));
     copy.type = 'button';
     copy.textContent = 'Copy link';
+    copy.hidden = true;
     copy.addEventListener('click', function () {
       var link = LINK + pack(values()), manual = function () { window.prompt('Copy this link', link); };
       if (!navigator.clipboard || !navigator.clipboard.writeText) return manual();
       navigator.clipboard.writeText(link).then(function () { say.textContent = 'Link copied. Open it on your phone.'; }, manual);
     });
-    // Phones hide this row: no QR library, no redraw while typing.
-    if (!window.matchMedia || matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches) show = function () {
+    var wide = window.matchMedia && matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)');
+    show = function () {
+      if (wide && !wide.matches) return; // phones hide this row: no QR library, no redraw while typing
       var v = values(), on = filled(v), hash = on ? pack(v) : '', link = LINK + hash, fits = on && link.length <= QR_MAX;
       if (fits && !window.qrcode && !lib) {
         lib = document.createElement('script');
@@ -495,6 +497,7 @@
         : fits ? 'Copy the link to your phone'
         : 'Too long for a QR code. Copy the link to your phone.';
     };
+    if (wide && wide.addEventListener) wide.addEventListener('change', function () { show(); });
   }
 
   var ask = document.getElementById('shared-ask'), shared;

@@ -144,7 +144,7 @@ const qrcode = require("../static/vendor/qrcode-generator-2.0.4.js");
 const head = /<script>\s*(\/\/ A shared sheet[\s\S]*?)<\/script>/.exec(html);
 const BASE = "https://nomadswipe.com/itinerary-template.html#s=";
 
-function page(storage = memory(), hash = "") {
+function page(storage = memory(), hash = "", screen) {
   const on = {}, made = {}, copied = [], timers = [];
   const node = () => ({ value: "", textContent: "", hidden: false, className: "", scrollIntoView() {},
     addEventListener(e, f) { this["on" + e] = f; } });
@@ -165,6 +165,7 @@ function page(storage = memory(), hash = "") {
     navigator: { clipboard: { writeText: (t) => { copied.push(t); return Promise.resolve(); } } },
     localStorage: storage, setTimeout: (f) => timers.push(f), clearTimeout() { timers.length = 0; },
   };
+  if (screen) box.matchMedia = box.window.matchMedia = () => screen;
   vm.createContext(box);
   vm.runInContext(head[1], box);
   const cleared = location.hash;
@@ -237,6 +238,17 @@ test("over 900 characters of link there is no QR, only Copy link, and the link s
   assert.doesNotMatch(a.img.src, /^data:/);
   assert.match(a.say.textContent, /Too long for a QR code/);
   assert.deepEqual(page(memory(), new URL(a.link()).hash).values(), a.values());
+});
+
+test("a narrow screen draws no QR and offers no Copy link until the window is widened", () => {
+  const screen = { matches: false, addEventListener(e, f) { this[e] = f; } };
+  const p = typed(page(memory(), "", screen), { 6: "Belem" });
+  assert.doesNotMatch(p.img.src, /^data:/);
+  assert.equal(p.made.copy.hidden, true);
+  screen.matches = true;
+  screen.change();
+  assert.match(p.img.src, /^data:/);
+  assert.equal(p.made.copy.hidden, false);
 });
 
 test("a malformed, oversized or padded hash is ignored without an error, and text is only ever a value", () => {
