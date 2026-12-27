@@ -11,10 +11,17 @@
     var a = slugify(place), b = slugify(tag);
     return [a, b].filter(Boolean).join("-").slice(0, 80).replace(/-+$/, "");
   }
+  // ?d=<city slug>: go.js puts it in the Play referrer as nsdest=, so the app opens that city after an Android install (as in for-guides.js).
+  // "" for a trip name or a town the app does not know: the link stays plain.
+  var deck = typeof module !== "undefined" ? require("./static/ns/dest.js").slug : function (c) { return window.NSDest ? window.NSDest.slug(c) : ""; };
+  function kitLink(place, tag) {
+    var s = kitSlug(place, tag), d = deck(place);
+    return s ? BASE + s + (d ? "?d=" + d : "") : "";
+  }
   function snippet(link, label) {
     return '<a href="' + link + '" rel="nofollow" style="display:inline-block;padding:12px 18px;border-radius:6px;background:#00456B;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none">' + String(label).replace(/[&<>"]/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }) + "</a>";
   }
-  if (typeof module !== "undefined") { module.exports = { slugify: slugify, kitSlug: kitSlug, snippet: snippet, BASE: BASE }; return; }
+  if (typeof module !== "undefined") { module.exports = { slugify: slugify, kitSlug: kitSlug, kitLink: kitLink, snippet: snippet, BASE: BASE }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var form = $("ck-form"), out = $("ck-out");
@@ -30,7 +37,7 @@
     var slug = kitSlug(place, $("ck-tag").value);
     if (!slug) { $("ck-err").textContent = "Enter a city or trip name with at least one letter or digit."; out.hidden = true; return; }
     $("ck-err").textContent = "";
-    var link = BASE + slug;
+    var link = kitLink(place, $("ck-tag").value);
     $("ck-link").value = link;
     $("ck-html").value = snippet(link, "Plan " + (place || "this trip") + " in NomadSwipe");
     var qr = qrcode(0, "M"); qr.addData(link); qr.make();
