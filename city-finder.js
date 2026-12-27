@@ -14,7 +14,10 @@
     return hit.length === 1 ? { city: hit[0] } : hit.length ? { options: hit } : {};
   }
 
-  if (typeof module !== "undefined" && module.exports) module.exports = { find: find, norm: norm };
+  // The web diary takes a lower-case slug and starts a trip on that city; a name it cannot look up opens its empty start page.
+  function planUrl(city) { var s = norm(city).replace(/ /g, "-").slice(0, 64); return "/travel-diary" + (s ? "?city=" + s : ""); }
+
+  if (typeof module !== "undefined" && module.exports) module.exports = { find: find, norm: norm, planUrl: planUrl };
   if (!root.document) return;
 
   function init(f) {
@@ -25,7 +28,14 @@
       var r = find(q.value, cities);
       if (r.city) { log(method, r.city.name); root.location.href = r.city.url; return; }
       note.hidden = false;
-      note.textContent = r.options ? "Did you mean " + r.options.slice(0, 4).map(function (o) { return o.name; }).join(", ") + "?" : "No city guide for that yet. Open all guides to browse.";
+      f.classList.add("cf-said"); // on a phone the line takes the place of "All guides": the first screen has no spare row
+      note.textContent = r.options ? "Did you mean " + r.options.slice(0, 4).map(function (o) { return o.name; }).join(", ") + "?" : "No guide for that yet. ";
+      if (r.options) return;
+      var typed = q.value.trim().slice(0, 60), a = root.document.createElement("a");
+      a.href = planUrl(typed);
+      a.textContent = "Plan " + typed + " in your browser";
+      a.addEventListener("click", function () { log("city-finder-plan", typed); });
+      note.appendChild(a);
     }
     f.addEventListener("submit", function (e) { e.preventDefault(); if (q.value.trim()) go("city-finder-submit"); });
     // a datalist click fires input with no inputType (or insertReplacementText) and a value equal to an option

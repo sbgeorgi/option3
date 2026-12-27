@@ -26,7 +26,7 @@ const cities = Object.keys(found).sort().map((c) => {
 fs.writeFileSync(path.join(root, "data", "city-guides.json"), JSON.stringify({ cities }, null, 1) + "\n");
 
 const block = (page) => `<!-- cf:start -->
-<style>.cf{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0}.cf label{font-size:14px}.cf input{flex:1 1 11rem;max-width:18rem;min-height:44px;box-sizing:border-box;padding:.4rem .8rem;font:inherit;font-size:16px;color:#20201E;background:#fff;border:1px solid #8a8a85;border-radius:10px}.cf button{min-height:44px;padding:.4rem 1rem;font:inherit;font-size:16px;color:#fff;background:#00456B;border:0;border-radius:10px;cursor:pointer}.cf a{font-size:14px}.cf .cf-n{flex-basis:100%;margin:0;font-size:14px}</style>
+<style>.cf{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0}.cf label{font-size:14px}.cf input{flex:1 1 11rem;max-width:18rem;min-height:44px;box-sizing:border-box;padding:.4rem .8rem;font:inherit;font-size:16px;color:#20201E;background:#fff;border:1px solid #8a8a85;border-radius:10px}.cf button{min-height:44px;padding:.4rem 1rem;font:inherit;font-size:16px;color:#fff;background:#00456B;border:0;border-radius:10px;cursor:pointer}.cf a{font-size:14px}.cf .cf-n{flex-basis:100%;margin:0;font-size:14px}@media(max-width:640px){.cf-said>a{display:none}}</style>
 <form class="cf" data-city-finder data-page="${page}" action="/alternatives/" method="get" role="search">
   <label for="cf-q-${page}">Find your city guide</label>
   <input id="cf-q-${page}" name="q" type="search" list="cf-list-${page}" autocomplete="off" placeholder="Lisbon, Rome, Chicago" enterkeyhint="go">
