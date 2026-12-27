@@ -44,7 +44,9 @@ test('add-place.html: ?place= and ?city= fill the claim form', () => {
       const tag = src.match(new RegExp('<input id="' + id + '"[^>]*>'))[0];
       f[id] = { value: typed, maxLength: Number(tag.match(/maxlength="(\d+)"/)[1]) };
     }
+    for (const id of ['place_name', 'city']) f[id] = { value: '', maxLength: -1 }; // the add form below is filled too (B503b2d)
     require('vm').runInNewContext(script, { URLSearchParams, location: { search }, document: { getElementById: id => f[id] } });
+    if (!typed) assert.deepEqual([f.place_name.value, f.city.value], [f.claim_place_name.value, f.claim_city.value]);
     return [f.claim_place_name.value, f.claim_city.value];
   };
   assert.deepEqual(run('?place=Caf%C3%A9+%3Cb%3E&city=Lisbon'), ['Café <b>', 'Lisbon']);

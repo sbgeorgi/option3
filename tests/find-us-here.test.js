@@ -68,7 +68,7 @@ test("lang=pt and lang=es: every text of the page, the card and the messages is 
     assert.equal(el("fu-guest").href, "/for-hosts.html?lang=" + lang);
     assert.ok(read(lang === "pt" ? "pt/estabelecimentos.html" : "es/locales.html").includes(`href="/find-us-here.html?lang=${lang}"`));
     const none = await page(deck, "Zzyzx Hostel", lang);
-    assert.equal(none("fu-add").href, `/${lang}/add-place.html`);
+    assert.match(none("fu-add").href, new RegExp(`^/${lang}/add-place\\.html\\?place=.+&city=[^#]+$`));
   }
   const local = (await page(deck, "pasteis de belem", "pt&city=Lisboa"))("fu-card").textContentAll;
   assert.ok(local.includes("Lisboa") && local.includes("?d=lisbon"), "the card names the city in the language of the page");
@@ -89,6 +89,7 @@ test("a place that is not found gets the request forms, no card and no claim tha
   assert.equal(el("fu-out").hidden, true);
   assert.equal(el("fu-miss").hidden, false);
   assert.match(el("fu-status").textContent, /^We could not find “Zzyzx Hostel” in Lisbon\./);
+  assert.equal(el("fu-add").href, "/add-place.html?place=Zzyzx+Hostel&city=Lisbon#add");
   const html = read("find-us-here.html");
   for (const f of ["for-hostels", "for-cafes", "add-place"]) assert.ok(html.includes(`href="/${f}.html"`), f);
   assert.match(html, /<meta name="robots" content="noindex,follow">/);

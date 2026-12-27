@@ -7,6 +7,18 @@
   <meta name="description" content="Add, correct, claim or remove your cafe, coworking space, hostel or restaurant on NomadSwipe. Free, no account." />
   <meta name="robots" content="noindex,follow" />
   <link rel="canonical" href="https://nomadswipe.com/add-place.html" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NomadSwipe">
+<meta property="og:url" content="https://nomadswipe.com/add-place.html">
+<meta property="og:title" content="Add, Correct or Remove Your Place on NomadSwipe">
+<meta property="og:description" content="Add, correct, claim or remove your cafe, coworking space, hostel or restaurant on NomadSwipe. Free, no account.">
+<meta property="og:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Add, Correct or Remove Your Place on NomadSwipe">
+<meta name="twitter:description" content="Add, correct, claim or remove your cafe, coworking space, hostel or restaurant on NomadSwipe. Free, no account.">
+<meta name="twitter:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
   <meta name="theme-color" content="#00456B" />
   <link rel="icon" type="image/png" href="/static/adaptive-icon.png" />
   <link rel="apple-touch-icon" href="/static/adaptive-icon.png" />
@@ -63,12 +75,13 @@
 </form>
 <script>/* B04139e: a photo needs the permission tick; Netlify refuses a request over 8 MB */(function(f){var p=f.elements.photo,ok=f.elements.photo_ok;p.addEventListener("change",function(){ok.required=p.files.length>0;p.setCustomValidity(p.files[0]&&p.files[0].size>7340032?p.dataset.big:"")})})(document.querySelector('form[name="add-place-photo"]'))</script>
 <script>/* Bf635d3: the thank-you page links the finished guest card */document.querySelector('form[name="add-place-photo"]').addEventListener("submit",function(){try{sessionStorage.setItem("ns-venue",JSON.stringify({city:this.elements.city.value,name:this.elements.place_name.value}))}catch(e){}});</script>
-<script>/* B2a5444: find-us-here links here with the place already chosen */(function(q){[["place","claim_place_name"],["city","claim_city"]].forEach(function(p){var i=document.getElementById(p[1]),v=q.get(p[0]);if(v&&!i.value)i.value=v.slice(0,i.maxLength)})})(new URLSearchParams(location.search))</script>
+<script>/* B2a5444: find-us-here links here with the place already chosen */(function(q){[["place","claim_place_name"],["city","claim_city"],["place","place_name"],["city","city"]].forEach(function(p){var i=document.getElementById(p[1]),v=q.get(p[0]);if(v&&!i.value)i.value=v.slice(0,i.maxLength>0?i.maxLength:120)})})(new URLSearchParams(location.search))</script>
 </main>
 <footer><div class="wrap">
   <p>&copy; 2026 NomadSwipe</p>
   <p><a href="/accessibility.html">Accessibility</a> <a href="/licenses.html">Open-source licenses</a></p>
   <p class="ns-foot"><a href="/">NomadSwipe</a> <a href="/alternatives/">All guides</a> <a href="/support.html">Support</a> <a href="/privacypolicy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="#" onclick="window.nsConsent&&nsConsent.open();return false">Cookie settings</a></p>
 </div></footer>
+<script defer src="/static/ns/url-fix.js"></script>
 </body>
 </html>

@@ -142,6 +142,7 @@
   function notFound(city, name) {
     $("fu-choices").replaceChildren();
     say(t("miss", "We could not find “{0}” in {1}. Check the spelling, or send us the place with one of these forms.", name, city));
+    $("fu-add").href = addPlace + "?" + new URLSearchParams({ place: name, city: city }) + (lang ? "" : "#add");
     $("fu-miss").hidden = false;
   }
 
