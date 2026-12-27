@@ -85,7 +85,7 @@ function slug(s){return s.toLowerCase().normalize("NFKD").replace(/\p{M}+/gu,"")
 try{var K=JSON.parse(localStorage.getItem("ns_venue"));if(K&&!N.value&&!C.value){N.value=K.n||"";C.value=K.c||""}}catch(e){}
 function fill(){var c=C.value.trim(),sl=slug(c)&&slug(N.value+" "+c),link=sl?"https://nomadswipe.com"+(window.NSDest?NSDest.href("/go/app/venue/"+sl,c):"/go/app/venue/"+sl):BASE;
 var q=new URLSearchParams({city:c,name:N.value.trim(),lang:"es"});document.getElementById("card").href="/for-hosts.html?"+q;document.getElementById("find").href="/find-us-here.html?"+q;
-document.getElementById("tc-link").value=sl?link:"";
+document.getElementById("tc-link").value=sl?link:"";document.getElementById("tc-out").textContent="";
 document.querySelectorAll("pre[data-t]").forEach(function(p){p.textContent=p.getAttribute("data-t").replace(/\{name\}/g,function(){return N.value.trim()||D.n}).replace(/\{city\}/g,function(){return c||D.c}).replace(/\{link\}/g,link)})}
 [N,C].forEach(function(e){e.addEventListener("input",function(){fill();try{localStorage.setItem("ns_venue",JSON.stringify({n:N.value.trim(),c:C.value.trim()}))}catch(e){}})});fill();
 document.querySelectorAll("button[data-copy]").forEach(function(b){var l=b.textContent;b.addEventListener("click",function(){var t=b.previousElementSibling.textContent;

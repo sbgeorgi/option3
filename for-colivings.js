@@ -67,7 +67,7 @@
     $("ta-out").hidden = false;
   });
   function printCard(city, tag, link, qr) {
-    var card = document.createElement("div"); card.className = "ta-card";
+    var card = document.createElement("div"); card.className = city.length > 40 ? "ta-card ta-long" : "ta-card";
     function add(name, cls, text) { var e = document.createElement(name); e.className = cls; e.textContent = text; card.appendChild(e); return e; }
     if (tag) add("p", "ta-tag", tag);
     add("h3", "", city);
@@ -77,14 +77,18 @@
     add("p", "ta-url", link.replace("https://", "").split("?")[0]);
     return card;
   }
-  // The page size is set per button, as on for-hosts.html: @page has no per-element form in every browser.
+  // The page size is set per button, as on for-hosts.html: @page has no per-element form in every browser. In mm because Chrome has no A6 keyword.
   function printer(button, four) {
     $(button).addEventListener("click", function () {
       document.body.classList.add("ta-p"); document.body.classList.toggle("ta-4", four);
-      $("ta-page").textContent = "@page{size:" + (four ? "A4" : "A6") + ";margin:0}";
+      $("ta-page").textContent = "@page{size:" + (four ? "A4" : "105mm 148mm") + ";margin:0}";
       window.print();
     });
   }
+  // Without this, a later Ctrl+P would still print the cards instead of the page.
+  window.addEventListener("afterprint", function () {
+    document.body.classList.remove("ta-p", "ta-4"); $("ta-page").textContent = "";
+  });
   printer("ta-print", false);
   printer("ta-print4", true);
   $("ta-copy").addEventListener("click", function () {

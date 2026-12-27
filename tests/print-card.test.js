@@ -14,7 +14,7 @@ test("every deck city has an A6 card whose QR is the counted print link", () => 
   assert.ok(cities.length >= 10);
   for (const c of cities) {
     const s = slug(c), html = read(`print/${s}.html`);
-    assert.match(html, /@page\{size:A6;margin:0\}/, s);
+    assert.match(html, /@page\{size:105mm 148mm;margin:0\}/, s);
     const url = `https://nomadswipe.com/go/app/print/${s}` + (known.includes(s) ? `?d=${s}` : "");
     assert.ok(html.includes(`data-qr-url="${url}"`), s);
     assert.doesNotMatch(html, /opening hours|with photos/, s); // not true for every place in the decks

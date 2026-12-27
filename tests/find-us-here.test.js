@@ -98,5 +98,7 @@ test("a place that is not found gets the request forms, no card and no claim tha
 test("the opens box under the card holds the card's own link (B552493)", async () => {
   const el = await page([row("Pastéis de Belém")], "Pastéis de Belém");
   assert.equal(el("tc-link").value, venueLink("Pastéis de Belém", "Lisbon"));
+  const pt = await page([row("Pastéis de Belém")], "Pastéis de Belém", "pt&city=Lisboa"); // typed on pt/estabelecimentos.html, whose link says lisboa
+  assert.equal(pt("tc-link").value, venueLink("Pastéis de Belém", "Lisboa"));
   assert.ok(read("find-us-here.html").includes('src="/static/ns/link-opens.js"'));
 });

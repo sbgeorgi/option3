@@ -47,7 +47,7 @@ const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebK
 const DESKTOP = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 test("calendar file: iPhone browsers and computers, never Android, in-app browsers or pages with their own export (B9110ce)", () => {
   for (const ua of [IPHONE, IPHONE.replace("Version/17.0", "CriOS/131.0"), DESKTOP]) assert.equal(shouldOfferFile(ua, "/currency.html"), true, ua);
-  for (const ua of [CHROME, CHROME + " SamsungBrowser/25.0", IPHONE.replace(" Safari/604.1", ""), IPHONE + " Instagram 300.0", ""]) assert.equal(shouldOfferFile(ua, "/currency"), false, ua);
+  for (const ua of [CHROME, CHROME + " SamsungBrowser/25.0", IPHONE.replace(" Safari/604.1", ""), IPHONE + " Instagram 300.0", IPHONE + " Snapchat/13.0", ""]) assert.equal(shouldOfferFile(ua, "/currency"), false, ua);
   for (const p of ["/holidays", "/holidays.html", "/jet-lag", "/jet-lag.html"]) assert.equal(shouldOfferFile(DESKTOP, p), false, p);
 });
 

@@ -23,7 +23,7 @@
     return fetch("https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/ns_slug_taps", { method: "POST",
       headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ p_slug: slug }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (n) { if (typeof n !== "number") throw 0; out.textContent = n === 1 ? t.one : t.many.replace("{n}", n); })
+      .then(function (n) { if (typeof n !== "number") throw 0; if (linkSlug(document.getElementById("tc-link").value) === slug) out.textContent = n === 1 ? t.one : t.many.replace("{n}", n); })
       .catch(function () { out.textContent = t.fail; });
   });
 })();

@@ -18,7 +18,7 @@
 
   // The calendar file is for iPhone and computers. In-app browsers on iPhone cannot save a file; holidays and jet lag export their own.
   function shouldOfferFile(ua, path) {
-    return !!ua && !/Android/.test(ua) && !(/iPhone|iPad|iPod/.test(ua) && (!/Safari\//.test(ua) || /FBAN|FBAV|Instagram|Line\/|GSA\//.test(ua))) &&
+    return !!ua && !/Android/.test(ua) && !(/iPhone|iPad|iPod/.test(ua) && (!/Safari\//.test(ua) || /FBAN|FBAV|Instagram|Snapchat|Line\/|GSA\//.test(ua))) &&
       !/\/(holidays|jet-lag)(\.html)?$/.test(path || "");
   }
   // One event next Friday 17:00 in the reader's own time (on a Friday: a week later), alert at the start. Same shape as reminderIcs in for-hosts.js.

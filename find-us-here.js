@@ -126,8 +126,9 @@
   function say(text) { $("fu-status").textContent = text; }
 
   function showCard(place) {
-    var link = venueLink(place.name, place.city), card = $("fu-card");
+    var card = $("fu-card");
     var typed = $("fu-city").value.trim(), city = lang && dest && /^\p{Lu}/u.test(typed) && dest.slug(typed) && dest.slug(typed) === dest.slug(place.city) ? typed : place.city; // the deck names cities in English: print Lisboa, not Lisbon
+    var link = venueLink(place.name, city); // the same city words as the venue page it came from, so both count together
     var qr = qrcode(0, "M"), box = el("div", "fu-qr");
     qr.addData(link); qr.make();
     box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 16, alt: t("qr", "QR code that opens {0}", link) });
