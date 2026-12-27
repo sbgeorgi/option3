@@ -66,8 +66,9 @@
     var l = null;
     try { l = JSON.parse(window.localStorage.getItem('ns_pack_last')); } catch (e) { /* no storage */ }
     l = l && Object.prototype.hasOwnProperty.call(CITIES, l.city) ? { city: l.city, month: l.month, nights: l.nights } : null;
-    if (!trip || !Object.prototype.hasOwnProperty.call(CITIES, trip.city) || (l && l.city === trip.city)) return l;
-    return { city: trip.city, month: String(+(trip.date || '').slice(5, 7) || '') };
+    if (!trip || !Object.prototype.hasOwnProperty.call(CITIES, trip.city)) return l;
+    if (!l || l.city !== trip.city) return { city: trip.city, month: trip.month || '' };
+    return { city: l.city, month: trip.month || l.month, nights: l.nights }; // trip.month: from the last list or flight, whichever is newer
   }
 
   if (typeof module !== 'undefined') { module.exports = { mergeTicks: mergeTicks, readTicks: readTicks, writeTicks: writeTicks, buildList: buildList, climateFor: climateFor, CITIES: CITIES }; return; }
@@ -130,8 +131,9 @@
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault(); chose = true; run();
+    if (window.NSTrip) NSTrip.save({ city: citySel.value, name: CITIES[citySel.value][0].replace(/ \(.*/, ''), month: monthSel.value }); // first: it clears an ended trip and its list
     try { window.localStorage.setItem('ns_pack_last', JSON.stringify({ city: citySel.value, month: monthSel.value, nights: nightsIn.value })); } catch (err) { /* no storage */ }
-    if (window.NSTrip) { NSTrip.save({ city: citySel.value, name: CITIES[citySel.value][0].replace(/ \(.*/, '') }); NSTrip.row('pack', out); }
+    if (window.NSTrip) NSTrip.row('pack', out);
   });
   run();
   if (window.NSTrip) NSTrip.row('pack', out);

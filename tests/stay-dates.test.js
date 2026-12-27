@@ -117,7 +117,7 @@ test("analytics gets day-count's address without its query, whatever the address
   assert.equal(config(`${O}/day-count.html`), `${O}/day-count.html`);
   assert.equal(config(`${O}/day-count?s=${STAYS}`), `${O}/day-count`);
   assert.equal(config(`${O}/layover.html?hours=9`), undefined);
-  for (const page of ["holidays.html", "jet-lag.html", "daylight"]) // travel dates go, the campaign tags stay
+  for (const page of ["holidays.html", "jet-lag.html", "daylight", "packing-list.html", "pt/lista-de-mala.html"]) // travel dates go, the campaign tags stay
     assert.equal(config(`${O}/${page}?country=PT&first=2027-03-20&from=2027-03-20&utm_source=x&last=2027-04-05`), `${O}/${page}?utm_source=x`);
   // the next page's referrer is cleaned the same way
   const from = (r) => config(`${O}/layover.html`, r, "page_referrer");

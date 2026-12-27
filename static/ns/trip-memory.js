@@ -1,6 +1,7 @@
 /* NSTrip: the visitor's last trip, kept on this device only (localStorage ns_trip), so packing list, currency and jet lag reopen on it.
    Saved when a form is submitted or a city is picked, never from a shared link. Never store passport or Schengen dates here.
    NSTrip.save({city, name, ...})  adds to the trip; another city starts a new one
+   NSTrip.pick({city, name})       the same, but never replaces a trip that has a flight date
    NSTrip.read()                   the trip, or null: none, damaged, storage blocked, or over (30 days past the travel date, 120 past the last save)
    NSTrip.row(tool, el)            "Your Tokyo trip: pack, money, jet lag" with Clear, after el */
 (function () {
@@ -16,9 +17,11 @@
   function read() {
     try {
       var t = JSON.parse(window.localStorage.getItem(KEY));
-      if (!t || typeof t.city !== 'string' || typeof t.name !== 'string') return null;
+      if (!t || typeof t.city !== 'string' || typeof t.name !== 'string' || (t.date && typeof t.date !== 'string')) return null;
       var end = /^\d{4}-\d{2}-\d{2}$/.test(t.date || '') ? Date.parse(t.date) + 30 * DAY : t.at + 120 * DAY;
-      return end > Date.now() ? t : null;
+      if (end > Date.now()) return t;
+      clear(); // the trip is over: its packing list goes with it
+      return null;
     } catch (e) { return null; }
   }
   function save(part) {
@@ -27,16 +30,19 @@
     try { window.localStorage.setItem(KEY, JSON.stringify(t)); } catch (e) { /* no storage: the tools work without memory */ }
   }
   function clear() { try { window.localStorage.removeItem(KEY); window.localStorage.removeItem('ns_pack_last'); } catch (e) { /* no storage */ } }
+  // A currency pick is often just browsing: it never replaces a trip that has a flight.
+  function pick(part) { var t = read(); if (!t || !t.date || t.city === part.city) save(part); }
   function row(tool, el) {
     var t = read(), p = document.getElementById('ns-trip');
     if (p) p.remove();
     if (!t) return;
     p = document.createElement('p');
     p.id = 'ns-trip';
-    p.className = 'meta';
+    p.className = 'meta pk-act';
     p.append('Your ' + t.name + ' trip: ');
     Object.keys(TOOLS).filter(function (k) { return k === tool || TOOLS[k][2].split(' ').indexOf(t.city) < 0; }).forEach(function (k, i) {
       var a = document.createElement(k === tool ? 'strong' : 'a');
+      if (k === tool) a.setAttribute('aria-current', 'page');
       a.textContent = TOOLS[k][0];
       if (k !== tool) a.href = TOOLS[k][1];
       p.append(i ? ', ' : '', a);
@@ -47,9 +53,13 @@
     b.className = 'btn sec';
     b.textContent = 'Clear';
     b.setAttribute('aria-label', 'Clear the saved ' + t.name + ' trip');
-    b.onclick = function () { clear(); p.remove(); };
+    b.onclick = function () {
+      clear(); p.remove();
+      history.replaceState(null, '', location.pathname); // or a reload would bring the trip back from the address
+      el.tabIndex = -1; el.focus({ preventScroll: true });
+    };
     p.append(b);
     el.after(p);
   }
-  window.NSTrip = { slug: slug, read: read, save: save, row: row, TOOLS: TOOLS };
+  window.NSTrip = { slug: slug, read: read, save: save, pick: pick, row: row, TOOLS: TOOLS };
 })();

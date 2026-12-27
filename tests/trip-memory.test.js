@@ -8,6 +8,7 @@ const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 const DECKS = ["amsterdam", "athens", "barcelona", "budapest", "lisbon", "mexico-city", "porto", "rome"];
 
 const fake = () => { const m = {}; return { m, getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = v; }, removeItem: (k) => { delete m[k]; } }; };
+const flight = (city, date) => ({ city, name: city, date, month: String(+date.slice(5, 7)) });
 function load(localStorage, now = "2027-03-01T00:00:00Z") {
   const window = localStorage ? { localStorage } : { get localStorage() { throw new Error("SecurityError"); } };
   const Clock = class extends Date { static now() { return Date.parse(now); } };
@@ -36,10 +37,22 @@ test("a trip ends 30 days after its date, 120 days after its last save without o
   assert.equal(load(u, "2027-08-01T00:00:00Z").read(), null);
 });
 
+test("an ended trip takes its packing list with it; a currency pick never replaces a flight", () => {
+  const s = fake(), T = load(s);
+  T.save(flight("tokyo", "2027-04-01"));
+  T.pick({ city: "seoul", name: "Seoul" });
+  assert.equal(T.read().date, "2027-04-01");
+  s.m.ns_pack_last = "{}";
+  assert.equal(load(s, "2027-06-01T00:00:00Z").read(), null);
+  assert.deepEqual(s.m, {});
+  T.pick({ city: "seoul", name: "Seoul" });
+  assert.equal(T.read().city, "seoul");
+});
+
 test("blocked or damaged storage reads as no trip", () => {
   assert.equal(load(null).read(), null);
   assert.doesNotThrow(() => load(null).save({ city: "tokyo", name: "Tokyo" }));
-  for (const v of ["{not json", "null", "[]", '{"city":1}']) { const s = fake(); s.m.ns_trip = v; assert.equal(load(s).read(), null, v); }
+  for (const v of ["{not json", "null", "[]", '{"city":1}', '{"city":"tokyo","name":"Tokyo","date":20270401,"at":9e12}']) { const s = fake(); s.m.ns_trip = v; assert.equal(load(s).read(), null, v); }
 });
 
 test("the row leaves out exactly the tools that do not have the city", () => {
@@ -63,9 +76,13 @@ test("packing: the last list comes back, a trip to another city goes first, unkn
     assert.equal(en(null), null);
     s.m.ns_pack_last = JSON.stringify({ city: "paris", month: "5", nights: "4" });
     assert.deepEqual(plain(en(null)), { city: "paris", month: "5", nights: "4" });
+    assert.equal(pt(), null, "the Portuguese page has its own list");
+    s.m.ns_pack_last_pt = JSON.stringify({ city: "paris", month: "5", nights: "4", at: Date.now() });
     assert.deepEqual(plain(pt()), { city: "paris", month: "5", nights: "4" });
-    assert.equal(en({ city: "paris", date: "2027-09-01" }).month, "5");
-    assert.deepEqual(plain(en({ city: "tokyo", date: "2027-04-01" })), { city: "tokyo", month: "4" });
+    s.m.ns_pack_last_pt = JSON.stringify({ city: "paris", month: "5", nights: "4", at: Date.now() - 121 * 864e5 });
+    assert.equal(pt(), null);
+    assert.deepEqual(plain(en(flight("paris", "2027-09-01"))), { city: "paris", month: "9", nights: "4" }, "a newer flight moves the month");
+    assert.deepEqual(plain(en(flight("tokyo", "2027-04-01"))), { city: "tokyo", month: "4" });
     assert.equal(en({ city: "delhi" }).city, "paris");
     s.m.ns_pack_last = JSON.stringify({ city: "constructor" });
     assert.equal(en(null), null);

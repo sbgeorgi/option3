@@ -16,7 +16,7 @@
   // GA must never see sign-in tokens or one-time codes (web diary redirects): B14c294.
   var SECRET = /^(access_token|refresh_token|provider_token|provider_refresh_token|id_token|token|token_hash|code|join)$/;
   // Travel dates and typed amounts sit in these pages' addresses: only the campaign tags go to GA, as the address or as the next page's referrer.
-  var INPUTS = /^\/(day-count|holidays|jet-lag|daylight|pt\/calculadora-iof-viagem|es\/presupuesto-viaje-dolar-tarjeta)(\.html)?\/?$/;
+  var INPUTS = /^\/(day-count|holidays|jet-lag|packing-list|daylight|pt\/lista-de-mala|pt\/calculadora-iof-viagem|es\/presupuesto-viaje-dolar-tarjeta)(\.html)?\/?$/;
   function cleanUrl(u) {
     try {
       var x = new URL(u), dirty = false, inputs = INPUTS.test(x.pathname);

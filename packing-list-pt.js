@@ -61,11 +61,11 @@
   // Saved ticks for items this render does not show (no weather items when the source is down) are kept.
   function mergeTicks(saved, shown, ticked) { return saved.filter(function (s) { return shown.indexOf(s) < 0; }).concat(ticked); }
 
-  // The last list made on this device: {city, month, nights}, or null.
+  // The last list made on this device: {city, month, nights}, or null after 120 days. Own key: the English page clears its list with the trip.
   function lastList() {
     var l = null;
-    try { l = JSON.parse(window.localStorage.getItem('ns_pack_last')); } catch (e) { /* no storage */ }
-    l = l && Object.prototype.hasOwnProperty.call(CITIES, l.city) ? { city: l.city, month: l.month, nights: l.nights } : null;
+    try { l = JSON.parse(window.localStorage.getItem('ns_pack_last_pt')); } catch (e) { /* no storage */ }
+    l = l && l.at + 120 * 864e5 > Date.now() && Object.prototype.hasOwnProperty.call(CITIES, l.city) ? { city: l.city, month: l.month, nights: l.nights } : null;
     return l;
   }
 
@@ -128,7 +128,23 @@
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault(); chose = true; run();
-    try { window.localStorage.setItem('ns_pack_last', JSON.stringify({ city: citySel.value, month: monthSel.value, nights: nightsIn.value })); } catch (err) { /* no storage */ }
+    try { window.localStorage.setItem('ns_pack_last_pt', JSON.stringify({ city: citySel.value, month: monthSel.value, nights: nightsIn.value, at: Date.now() })); } catch (err) { /* no storage */ }
+    keptRow();
   });
   run();
+  var kept;
+  keptRow();
+  // Says the list is kept, with a button that forgets it (static/ns/trip-memory.js does this on the English pages).
+  function keptRow() {
+    if (kept) kept.remove();
+    if (!lastList()) return;
+    var p = kept = document.createElement('p'); p.id = 'pk-kept'; p.className = 'meta pk-act';
+    p.innerHTML = 'Sua última lista fica só neste aparelho. <button type="button" class="btn sec">Apagar</button>';
+    p.lastChild.onclick = function () {
+      try { window.localStorage.removeItem('ns_pack_last_pt'); } catch (e) { /* no storage */ }
+      p.remove(); history.replaceState(null, '', location.pathname);
+      out.tabIndex = -1; out.focus({ preventScroll: true });
+    };
+    out.after(p);
+  }
 })();

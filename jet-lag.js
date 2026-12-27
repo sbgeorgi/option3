@@ -84,7 +84,7 @@
     ['from', 'bed', 'wake', 'date', 'arrive'].forEach(function (k) { if (trip[k]) q.set(k, trip[k]); });
   }
   function city(k, other) { return Object.prototype.hasOwnProperty.call(CITIES, k) ? k : other; } // not ?from=constructor
-  fromSel.value = city(q.get('from'), 'new-york');
+  fromSel.value = city(q.get('from'), q.get('to') === 'new-york' ? 'london' : 'new-york');
   toSel.value = city(q.get('to'), 'lisbon');
   bedIn.value = mins(q.get('bed')) !== null ? q.get('bed') : '23:00';
   wakeIn.value = mins(q.get('wake')) !== null ? q.get('wake') : '07:00';
@@ -173,7 +173,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault(); chose = true; run();
     if (window.NSTrip) {
-      NSTrip.save({ city: toSel.value, name: CITIES[toSel.value][0], from: fromSel.value, bed: bedIn.value, wake: wakeIn.value, date: dateIn.value, arrive: arriveIn.value });
+      NSTrip.save({ city: toSel.value, name: CITIES[toSel.value][0], from: fromSel.value, bed: bedIn.value, wake: wakeIn.value, date: dateIn.value, arrive: arriveIn.value, month: String(+dateIn.value.slice(5, 7) || '') });
       NSTrip.row('jet', out);
     }
   });

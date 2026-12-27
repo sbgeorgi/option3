@@ -73,7 +73,7 @@
     out.innerHTML = '<p data-no-result>Today\'s rates could not be loaded. Check your connection and reload the page.</p>';
   });
 
-  citySel.onchange = function () { var c = CITIES.filter(function (x) { return x[0] === citySel.value; })[0]; if (c && data) toSel.value = c[1]; run(); if (c && window.NSTrip) { NSTrip.save({ city: NSTrip.slug(c[0]), name: c[0] }); NSTrip.row('money', out); } };
+  citySel.onchange = function () { var c = CITIES.filter(function (x) { return x[0] === citySel.value; })[0]; if (c && data) toSel.value = c[1]; run(); if (c && window.NSTrip) { NSTrip.pick({ city: NSTrip.slug(c[0]), name: c[0] }); NSTrip.row('money', out); } };
   $('cx-swap').onclick = function () { var f = fromSel.value; fromSel.value = toSel.value; toSel.value = f; run(); };
   [fromSel, toSel].forEach(function (s) { s.onchange = run; });
   amtIn.oninput = daysIn.oninput = run;
