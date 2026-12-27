@@ -1,0 +1,52 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//semana-santa-2027//ES
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Semana Santa 2027
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:2027-03-21-0@semana-santa-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Domingo de Ramos
+DESCRIPTION:Si es feriado depende del país. Feriados por país y fuentes: 
+ https://nomadswipe.com/es/semana-santa-2027.html
+URL:https://nomadswipe.com/es/semana-santa-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-25-1@semana-santa-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Jueves Santo
+DESCRIPTION:Si es feriado depende del país. Feriados por país y fuentes: 
+ https://nomadswipe.com/es/semana-santa-2027.html
+URL:https://nomadswipe.com/es/semana-santa-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-26-2@semana-santa-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Viernes Santo
+DESCRIPTION:Si es feriado depende del país. Feriados por país y fuentes: 
+ https://nomadswipe.com/es/semana-santa-2027.html
+URL:https://nomadswipe.com/es/semana-santa-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-28-3@semana-santa-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Domingo de Pascua
+DESCRIPTION:Si es feriado depende del país. Feriados por país y fuentes: 
+ https://nomadswipe.com/es/semana-santa-2027.html
+URL:https://nomadswipe.com/es/semana-santa-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,294 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NomadSwipe//libur-panjang-2027//ID
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Libur nasional dan cuti bersama 2027
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:2027-01-01-0@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Tahun Baru 2027 Masehi
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-05-1@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Isra Mikraj Nabi Muhammad SAW
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-05-2@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Cuti bersama: Tahun Baru Imlek
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-06-3@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Tahun Baru Imlek 2578 Kongzili
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-08-4@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:Hari Suci Nyepi (Tahun Baru Saka 1949)
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-09-5@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:Cuti bersama: Idul Fitri
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-10-6@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:Idul Fitri 1448 H (hari 1)
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-11-7@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:Idul Fitri 1448 H (hari 2)
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-12-8@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:Cuti bersama: Idul Fitri
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-15-9@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Cuti bersama: Idul Fitri
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-25-10@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Cuti bersama: Wafat Yesus Kristus
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-26-11@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Wafat Yesus Kristus
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-28-12@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Kebangkitan Yesus Kristus (Paskah)
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-01-13@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Hari Buruh Internasional
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-06-14@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:Kenaikan Yesus Kristus
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-17-15@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Idul Adha 1448 H
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-18-16@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:Cuti bersama: Idul Adha
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-19-17@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:Cuti bersama: Waisak
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-20-18@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Hari Raya Waisak 2571 BE
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-01-19@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Hari Lahir Pancasila
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-06-20@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270606
+DTEND;VALUE=DATE:20270607
+SUMMARY:1 Muharam\, Tahun Baru Islam 1449 H
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-15-21@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Maulid Nabi Muhammad SAW
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-17-22@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:Proklamasi Kemerdekaan
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-24-23@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20271224
+DTEND;VALUE=DATE:20271225
+SUMMARY:Cuti bersama: Kelahiran Yesus Kristus (Natal)
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-25-24@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Kelahiran Yesus Kristus (Natal)
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-26-25@libur-panjang-2027.nomadswipe.com
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20271226
+DTEND;VALUE=DATE:20271227
+SUMMARY:Isra Mikraj Nabi Muhammad SAW 1449 H
+DESCRIPTION:Cek pembaruan resmi sebelum membeli tiket. Semua libur panjang 
+ 2027: https://nomadswipe.com/id/libur-panjang-2027.html
+URL:https://nomadswipe.com/id/libur-panjang-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
