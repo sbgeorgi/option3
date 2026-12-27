@@ -61,8 +61,32 @@
     var places = (data && data[city]) || [], ol = $("ta-places"); ol.textContent = "";
     places.forEach(function (p) { var li = document.createElement("li"); li.textContent = p; ol.appendChild(li); });
     $("ta-places-h").hidden = ol.hidden = !places.length;
+    // B1bbc09: four copies of one A6 card; "Print the card" prints the first, "Print 4 cards" all of them on A4.
+    var sheet = $("ta-sheet"); sheet.textContent = "";
+    for (var i = 0; i < 4; i++) sheet.appendChild(printCard(city, $("ta-tag").value.trim(), link, qr));
     $("ta-out").hidden = false;
   });
+  function printCard(city, tag, link, qr) {
+    var card = document.createElement("div"); card.className = "ta-card";
+    function add(name, cls, text) { var e = document.createElement(name); e.className = cls; e.textContent = text; card.appendChild(e); return e; }
+    if (tag) add("p", "ta-tag", tag);
+    add("h3", "", city);
+    add("p", "ta-scan", deck(city) ? "Scan to swipe the " + city + " deck" : "Scan to get the app, then pick " + city);
+    add("div", "ta-code", "").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 16, alt: "QR code that opens " + link });
+    add("p", "", "Free in the NomadSwipe app, on Android and iPhone");
+    add("p", "ta-url", link.replace("https://", "").split("?")[0]);
+    return card;
+  }
+  // The page size is set per button, as on for-hosts.html: @page has no per-element form in every browser.
+  function printer(button, four) {
+    $(button).addEventListener("click", function () {
+      document.body.classList.add("ta-p"); document.body.classList.toggle("ta-4", four);
+      $("ta-page").textContent = "@page{size:" + (four ? "A4" : "A6") + ";margin:0}";
+      window.print();
+    });
+  }
+  printer("ta-print", false);
+  printer("ta-print4", true);
   $("ta-copy").addEventListener("click", function () {
     var btn = this, v = $("ta-link").value;
     (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(

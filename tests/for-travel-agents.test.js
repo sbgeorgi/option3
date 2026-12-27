@@ -57,7 +57,7 @@ const qrcode = require("../static/vendor/qrcode-generator-2.0.4.js");
 for (const page of ["for-travel-agents", "for-guides", "for-colivings"]) {
   test(page + ": the QR under a made link encodes that link and downloads as PNG", async () => {
     const els = {}, dark = [];
-    const mk = () => ({ options: [{}], value: "", textContent: "", hidden: true, on: {}, addEventListener(k, f) { this.on[k] = f; }, appendChild() {} });
+    const mk = () => ({ options: [{}], value: "", textContent: "", hidden: true, on: {}, addEventListener(k, f) { this.on[k] = f; }, kids: [], appendChild(k) { this.kids.push(k); } });
     const canvas = { getContext: () => ({ fillRect(x, y) { if (this.fillStyle === "#000") dark.push(x + "," + y); } }), toDataURL: () => "data:image/png;base64,QR" };
     const document = { getElementById: (id) => els[id] || (els[id] = mk()), createElement: (t) => (t === "canvas" ? canvas : mk()) };
     new Function("document", "window", "navigator", "fetch", "qrcode", fs.readFileSync(__dirname + "/../" + page + ".js", "utf8"))(
@@ -74,7 +74,14 @@ for (const page of ["for-travel-agents", "for-guides", "for-colivings"]) {
     assert.equal(els["ta-qr"].src, "data:image/png;base64,QR");
     assert.equal(els["ta-png"].href, els["ta-qr"].src);
     assert.equal(els["ta-png"].download, "nomadswipe-lisboa-old-town-qr.png");
+    // The printed card (B1bbc09): four copies, the city, the tag, the caption, the link without its tracking part.
+    const cards = els["ta-sheet"].kids, texts = cards[0].kids.map((k) => k.textContent);
+    assert.equal(cards.length, 4);
+    assert.deepEqual([texts[0], texts[1], texts[2]], ["Old Town", "Lisboa", "Scan to swipe the Lisboa deck"]);
+    assert.equal(texts[texts.length - 1], link.replace("https://", "").split("?")[0]);
+    assert.ok(cards[0].kids.some((k) => /<svg/.test(k.innerHTML || "")));
     const html = fs.readFileSync(__dirname + "/../" + page + ".html", "utf8");
+    for (const id of ["ta-print", "ta-print4", "ta-sheet", "ta-page"]) assert.ok(html.includes('id="' + id + '"'), id);
     for (const id of ["ta-qr", "ta-png"]) assert.ok(html.includes('id="' + id + '"'), id);
     assert.ok(html.indexOf("qrcode-generator") < html.indexOf(page + ".js"), "the drawing library loads first");
   });

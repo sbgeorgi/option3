@@ -56,6 +56,11 @@ Nuestra guía de la ciudad: https://nomadswipe.com/get?s=venue-es</pre><button t
 <div class="box"><b>/ruta</b><pre data-t="Para armar tu ruta por {city}: {link}
 Solo desliza los sitios y guarda los que te gusten.">Para armar tu ruta por la ciudad: https://nomadswipe.com/get?s=venue-es
 Solo desliza los sitios y guarda los que te gusten.</pre><button type="button" data-copy>Copiar</button></div><div class="box"><b>/mapa</b><pre data-t="Abre NomadSwipe y mira qué hay cerca de {name}: {link}">Abre NomadSwipe y mira qué hay cerca de nuestro local: https://nomadswipe.com/get?s=venue-es</pre><button type="button" data-copy>Copiar</button></div><div class="box"><b>/amigos</b><pre data-t="¿Viajas con amigos? Cada uno instala la app con el mismo enlace: {link}">¿Viajas con amigos? Cada uno instala la app con el mismo enlace: https://nomadswipe.com/get?s=venue-es</pre><button type="button" data-copy>Copiar</button></div>
+<form id="tc-form"><h3>¿Cuántas veces se abrió tu enlace?</h3>
+<p class="sub">Cuenta las veces que se abrió el enlace de los mensajes de arriba en los últimos 28 días, no las instalaciones. No incluye a quien pide que no lo rastreen. Sin el nombre del local, el enlace es el mismo para toda la ciudad. El botón envía solo la última parte del enlace.</p>
+<label for="tc-link">Tu enlace</label><input id="tc-link" maxlength="300" autocomplete="off">
+<p style="margin-top:12px"><button type="submit">Ver aperturas</button></p>
+<p id="tc-out" aria-live="polite"></p></form>
 <h2>3. QR para imprimir o enviar</h2>
 <p class="sub">Imprímelo para el mostrador o la recepción, o adjunta la imagen a una respuesta rápida. Quien lo escanea llega a la página de descarga de NomadSwipe.</p>
 <img class="qr" src="/static/ns/qr-venue-es.png" width="200" height="200" alt="Código QR que abre nomadswipe.com/get">
@@ -67,18 +72,22 @@ Solo desliza los sitios y guarda los que te gusten.</pre><button type="button" d
 <p><a class="btn" id="find" href="/find-us-here.html?lang=es">Buscar mi local</a></p>
 <p class="sub">¿Conoces tu barrio mejor que cualquier app? Envía tu local con el formulario. Si la tarjeta de NomadSwipe ya está en una mesa, pide también un código de un mes de Premium para un huésped (solo en Android, uno por trimestre).</p>
 <p class="row"><a class="btn" href="/es/add-place.html">Añadir mi local</a><a class="btn alt" href="/venue-codes.html?lang=es&amp;src=venue-es">Pedir código promocional</a></p>
-<p class="sub">El material es gratis; la app pide una cuenta gratuita. Los enlaces llevan la marca de tu ciudad para saber cuántos huéspedes llegaron por tu WhatsApp.</p>
+<p class="sub">El material es gratis; la app pide una cuenta gratuita. Los enlaces llevan el nombre de tu local y de tu ciudad para saber cuántos huéspedes llegaron por tu WhatsApp.</p>
 <p><a href="/pt/estabelecimentos.html" hreflang="pt-BR" lang="es">Versão em português</a></p>
 </main>
 <footer><nav><a href="/">NomadSwipe</a><a href="/support.html">Soporte</a><a href="/privacypolicy.html">Privacidad</a><a href="/terms.html">Términos</a></nav></footer>
 <script src="/static/ns/dest.js"></script>
+<script src="/static/ns/link-opens.js" defer></script>
 <script>(function(){
 var BASE="https://nomadswipe.com/get?s=venue-es",I=document.querySelectorAll("input"),N=I[0],C=I[1],D={n:"nuestro local",c:"la ciudad"};
-function slug(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)}
-function fill(){var c=C.value.trim(),sl=slug(c),link=sl?"https://nomadswipe.com"+(window.NSDest?NSDest.href("/go/app/venue/"+sl,c):"/go/app/venue/"+sl):BASE;
+// The slug rule of find-us-here.js venueLink (name + city), so the message link and the counter card count together.
+function slug(s){return s.toLowerCase().normalize("NFKD").replace(/\p{M}+/gu,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)}
+try{var K=JSON.parse(localStorage.getItem("ns_venue"));if(K&&!N.value&&!C.value){N.value=K.n||"";C.value=K.c||""}}catch(e){}
+function fill(){var c=C.value.trim(),sl=slug(c)&&slug(N.value+" "+c),link=sl?"https://nomadswipe.com"+(window.NSDest?NSDest.href("/go/app/venue/"+sl,c):"/go/app/venue/"+sl):BASE;
 var q=new URLSearchParams({city:c,name:N.value.trim(),lang:"es"});document.getElementById("card").href="/for-hosts.html?"+q;document.getElementById("find").href="/find-us-here.html?"+q;
+document.getElementById("tc-link").value=sl?link:"";
 document.querySelectorAll("pre[data-t]").forEach(function(p){p.textContent=p.getAttribute("data-t").replace(/\{name\}/g,function(){return N.value.trim()||D.n}).replace(/\{city\}/g,function(){return c||D.c}).replace(/\{link\}/g,link)})}
-[N,C].forEach(function(e){e.addEventListener("input",fill)});fill();
+[N,C].forEach(function(e){e.addEventListener("input",function(){fill();try{localStorage.setItem("ns_venue",JSON.stringify({n:N.value.trim(),c:C.value.trim()}))}catch(e){}})});fill();
 document.querySelectorAll("button[data-copy]").forEach(function(b){var l=b.textContent;b.addEventListener("click",function(){var t=b.previousElementSibling.textContent;
 (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copiado";setTimeout(function(){b.textContent=l},1500)},function(){var r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r)})})});
 })();</script>

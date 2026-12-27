@@ -86,6 +86,7 @@
   // ?lang=pt or es: pt/estabelecimentos.html and es/locales.html link here. English is the text in the page and the second argument of t().
   var T = {
     pt: {
+      opens: "Quantas vezes seu cartão foi aberto?", olink: "Link do cartão", ogo: "Ver aberturas", onote: "Conta as aberturas do link nos últimos 28 dias, não as instalações. O botão envia só a última parte do link.",
       title: "Encontre-nos aqui: cartão com QR code para o balcão | NomadSwipe", skip: "Pular para o conteúdo", h1: "Seu lugar está no NomadSwipe?",
       lead: "Para cafés, hostels e atrações. Procure seu lugar nos cartões da cidade e imprima um cartão pequeno “Encontre-nos aqui” com QR code para o balcão. O cartão é grátis; o app pede uma conta grátis.",
       h2: "Encontre seu lugar", city: "Cidade", name: "Nome do seu lugar", go: "Procurar",
@@ -97,6 +98,7 @@
       looking: "Procurando nos cartões de {0}.", error: "A busca não carregou. Tente de novo daqui a pouco."
     },
     es: {
+      opens: "¿Cuántas veces se abrió tu tarjeta?", olink: "Enlace de la tarjeta", ogo: "Ver aperturas", onote: "Cuenta las veces que se abrió el enlace en los últimos 28 días, no las instalaciones. El botón envía solo la última parte del enlace.",
       title: "Encuéntranos aquí: tarjeta con código QR para el mostrador | NomadSwipe", skip: "Saltar al contenido", h1: "¿Tu local está en NomadSwipe?",
       lead: "Para cafés, hostales y lugares de interés. Busca tu local en las tarjetas de la ciudad e imprime una tarjeta pequeña “Encuéntranos aquí” con código QR para el mostrador. La tarjeta es gratis; la app pide una cuenta gratuita.",
       h2: "Encuentra tu local", city: "Ciudad", name: "Nombre de tu local", go: "Buscar",
@@ -134,6 +136,7 @@
     card.append(el("p", "fu-kicker", t("kicker", "Find us here")), el("h2", "", place.name), el("p", "fu-city", city),
       el("p", "fu-brand", t("brand", "Find us on NomadSwipe")), box,
       el("p", "fu-scan", t("scan", "Scan with your phone. Free app for Android and iPhone.")), el("p", "fu-url", link.replace("https://", "")));
+    $("tc-link").value = link; $("tc-out").textContent = "";
     $("fu-claim").href = addPlace + "?" + new URLSearchParams({ place: place.name, city: place.city }) + "#claim";
     say(t("found", "{0} is in the {1} deck. Your card is below.", place.name, city));
     $("fu-out").hidden = false;

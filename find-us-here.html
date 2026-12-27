@@ -94,6 +94,13 @@
       <div id="fu-card" class="fu-card" aria-label="Your counter card"></div>
       <p><button type="button" class="btn sec" id="fu-print" data-t="print">Print the card</button> <span class="fu-note" data-t="paper">In the print dialog choose paper size A6, with margins off.</span></p>
       <p><a id="fu-claim" data-t="claim" href="/add-place.html#claim">Wrong or missing detail? Claim or correct this place</a> &middot; <a id="fu-guest" data-t="guest" href="/for-hosts.html">Print a free guest card</a></p>
+      <form id="tc-form">
+        <h3 data-t="opens">How often was your card opened?</h3>
+        <div class="pk-row"><label><span data-t="olink">Card link</span> <input type="text" id="tc-link" maxlength="300" autocomplete="off"></label></div>
+        <p><button type="submit" class="btn sec" data-t="ogo">Show opens</button></p>
+        <p id="tc-out" aria-live="polite"></p>
+        <p class="fu-note" data-t="onote">Counts how often the link was opened in the last 28 days, not installs. The button sends only the last part of the link.</p>
+      </form>
     </div>
   </section>
 </main>
@@ -103,5 +110,6 @@
 <script src="/static/vendor/qrcode-generator-2.0.4.js" defer></script>
 <script src="/static/ns/dest.js" defer></script>
 <script src="/find-us-here.js" defer></script>
+<script src="/static/ns/link-opens.js" defer></script>
 </body>
 </html>

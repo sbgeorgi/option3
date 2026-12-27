@@ -56,7 +56,7 @@ async function page(rows, name, lang) {
 test("lang=pt and lang=es: every text of the page, the card and the messages is translated, and the links go to that language", async () => {
   const html = read("find-us-here.html"), js = read("find-us-here.js");
   const inPage = [...html.matchAll(/data-t="(\w+)"/g)].map((m) => m[1]), inCode = [...js.matchAll(/\bt\("(\w+)"/g)].map((m) => m[1]);
-  assert.ok(inPage.length === 13 && inCode.length === 11);
+  assert.ok(inPage.length === 17 && inCode.length === 11);
   const dict = eval("(" + js.match(/var T = (\{[\s\S]*?\n  \});/)[1] + ")");
   for (const lang of ["pt", "es"]) {
     assert.deepEqual([...inPage, ...inCode, "title", "card"].filter((k) => !dict[lang][k]), [], lang);
@@ -93,4 +93,10 @@ test("a place that is not found gets the request forms, no card and no claim tha
   const html = read("find-us-here.html");
   for (const f of ["for-hostels", "for-cafes", "add-place"]) assert.ok(html.includes(`href="/${f}.html"`), f);
   assert.match(html, /<meta name="robots" content="noindex,follow">/);
+});
+
+test("the opens box under the card holds the card's own link (B552493)", async () => {
+  const el = await page([row("Pastéis de Belém")], "Pastéis de Belém");
+  assert.equal(el("tc-link").value, venueLink("Pastéis de Belém", "Lisbon"));
+  assert.ok(read("find-us-here.html").includes('src="/static/ns/link-opens.js"'));
 });
