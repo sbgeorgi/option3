@@ -18,4 +18,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/buenos-aires.md
 
 Swipe all 140 Buenos Aires places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=buenos-aires
 
-Follow new and closed places in Buenos Aires in any feed reader: https://nomadswipe.com/feeds/buenos-aires.xml
+Follow places added to the Buenos Aires deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/buenos-aires.xml

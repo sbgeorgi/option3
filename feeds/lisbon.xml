@@ -1,149 +1,149 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Lisbon: new and closed places in the NomadSwipe deck</title>
+  <title>Lisbon: places added to the NomadSwipe deck and places marked closed</title>
   <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feeds/lisbon.xml"/>
   <link rel="alternate" type="text/html" href="https://nomadswipe.com/cities/lisbon.md"/>
   <id>https://nomadswipe.com/feeds/lisbon.xml</id>
-  <updated>2026-12-24T16:28:23Z</updated>
+  <updated>2026-12-27T18:34:17Z</updated>
   <author><name>NomadSwipe</name></author>
   <entry>
-    <title>New in Lisbon: Mercado Biológico Agrobio - Campo Pequeno</title>
+    <title>Added to the Lisbon deck: Belém Tower</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
+    <id>tag:nomadswipe.com,2026:new:poi-demo-lisbon-belem-tower</id>
+    <updated>2026-12-27T18:34:17Z</updated>
+    <summary>Tower. Photo: Alvesgaspar, CC BY-SA 3.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>Added to the Lisbon deck: Jerónimos Monastery</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
+    <id>tag:nomadswipe.com,2026:new:poi-demo-lisbon-jeronimos-monastery</id>
+    <updated>2026-12-27T18:34:17Z</updated>
+    <summary>Monastery. Photo: Holger Uwe Schmitt, CC BY-SA 4.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>Added to the Lisbon deck: Time Out Market</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
+    <id>tag:nomadswipe.com,2026:new:poi-demo-lisbon-time-out-market</id>
+    <updated>2026-12-27T18:34:17Z</updated>
+    <summary>Market. Photo: Mike Peel (www.mikepeel.net), CC BY-SA 4.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>Added to the Lisbon deck: Mercado Biológico Agrobio - Campo Pequeno</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-7787aadc-b258-5434-9939-db36853d0305</id>
     <updated>2026-12-24T16:28:23Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Mercado de Campo de Ourique</title>
+    <title>Added to the Lisbon deck: Mercado de Campo de Ourique</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-181b5c9b-06b9-5947-90f7-04a06008e87a</id>
     <updated>2026-12-24T16:28:23Z</updated>
-    <summary>Tourist attraction. Tourist attraction. Photo: GualdimG, CC BY-SA 4.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+    <summary>Market. Tourist attraction. Photo: GualdimG, CC BY-SA 4.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Feira da Ladra</title>
+    <title>Added to the Lisbon deck: Feira da Ladra</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-fc98fce0-35c7-591f-98bf-a525633dad75</id>
     <updated>2026-12-24T15:39:09Z</updated>
     <summary>Market. Flea market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Feira do Relógio</title>
+    <title>Added to the Lisbon deck: Feira do Relógio</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-85f99eda-6bfa-5eee-81bb-5f6a4d673b62</id>
     <updated>2026-12-24T15:39:09Z</updated>
     <summary>Market. Flea market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Mercado Biológico Agrobio - São Vicente</title>
+    <title>Added to the Lisbon deck: Mercado Biológico Agrobio - São Vicente</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-3f199104-8725-5811-a628-59cf5775c263</id>
     <updated>2026-12-24T15:39:09Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Brunch Café</title>
+    <title>Added to the Lisbon deck: Brunch Café</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-174505f3-6c05-5097-8ce5-867dfc54c8b7</id>
     <updated>2026-12-19T17:29:06Z</updated>
     <summary>Cafe. Breakfast &amp; Brunch restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Darwin's Café</title>
+    <title>Added to the Lisbon deck: Darwin's Café</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-e5e7707e-bd03-5d68-b7a0-7ba79da46712</id>
     <updated>2026-12-19T17:29:03Z</updated>
     <summary>Cafe. Restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Weeel Frozen Yogurt - Avenida da República</title>
+    <title>Added to the Lisbon deck: Weeel Frozen Yogurt - Avenida da República</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-2675f920-ccd9-54a6-b810-54c536a33c90</id>
     <updated>2026-10-18T19:32:15Z</updated>
     <summary>Ice cream. Ice cream &amp; frozen yogurt. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Weeel Frozen Yogurt - Colombo</title>
+    <title>Added to the Lisbon deck: Weeel Frozen Yogurt - Colombo</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-db8f92e1-df68-55d6-99ef-c12cad787502</id>
     <updated>2026-10-18T19:32:15Z</updated>
     <summary>Ice cream. Ice cream &amp; frozen yogurt. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Weeel Frozen Yogurt - Torre de Belém</title>
+    <title>Added to the Lisbon deck: Weeel Frozen Yogurt - Torre de Belém</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-00f0871b-ae7d-583b-bf35-99389ccb40e2</id>
     <updated>2026-10-18T19:32:15Z</updated>
     <summary>Ice cream. Ice cream &amp; frozen yogurt. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Weeel Frozen Yogurt - Vasco da Gama</title>
+    <title>Added to the Lisbon deck: Weeel Frozen Yogurt - Vasco da Gama</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-f4065c58-4f0a-50c6-8ef1-c0e8bf3c5a42</id>
     <updated>2026-10-18T19:32:15Z</updated>
     <summary>Ice cream. Ice cream &amp; frozen yogurt. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Weeel Frozen Yogurt - Alvalade</title>
+    <title>Added to the Lisbon deck: Weeel Frozen Yogurt - Alvalade</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-8d269e13-45dd-5614-91e7-c37e474dff49</id>
     <updated>2026-10-18T19:32:14Z</updated>
     <summary>Ice cream. Ice cream &amp; frozen yogurt. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Weeel Frozen Yogurt - Iogurte Gelado</title>
+    <title>Added to the Lisbon deck: Weeel Frozen Yogurt - Iogurte Gelado</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-9f53c35f-ab29-5724-a903-b91b169090b5</id>
     <updated>2026-10-18T19:32:14Z</updated>
     <summary>Ice cream. Ice cream &amp; frozen yogurt. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Weeel Frozen Yogurt - Amoreiras Shopping</title>
+    <title>Added to the Lisbon deck: Weeel Frozen Yogurt - Amoreiras Shopping</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-ae74c860-d5d2-5995-a1f4-4bdab0ada8f4</id>
     <updated>2026-10-18T19:32:13Z</updated>
     <summary>Ice cream. Ice cream &amp; frozen yogurt. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Gelato Davvero Time Out Market</title>
+    <title>Added to the Lisbon deck: Gelato Davvero Time Out Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-9b461940-9193-52e6-a9c0-e2c1a3bcddda</id>
     <updated>2026-10-18T19:32:07Z</updated>
     <summary>Ice cream. Food. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Gelato Therapy</title>
+    <title>Added to the Lisbon deck: Gelato Therapy</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-d785040c-0c41-58dd-802c-e4eb39097f0c</id>
     <updated>2026-10-18T19:32:04Z</updated>
     <summary>Ice cream. Food. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Lisbon: Gelataria Scoop Gelato</title>
+    <title>Added to the Lisbon deck: Gelataria Scoop Gelato</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-85e53dd8-f928-5307-b400-482ae3cef501</id>
     <updated>2026-10-18T19:12:02Z</updated>
     <summary>Ice cream. Restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Lisbon: Choco &amp; Nut</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-bee6c9aa-9974-51f8-aaf3-96d688555cce</id>
-    <updated>2026-10-18T19:12:02Z</updated>
-    <summary>Ice cream. Creperie. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Lisbon: Geladaria Ice World</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-6f9749b1-c126-5b59-ad75-e41d05348f02</id>
-    <updated>2026-10-18T19:11:58Z</updated>
-    <summary>Ice cream. Cafe. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>New in Lisbon: FIB - Il Vero Gelato Italiano</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/lisbon?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-lisbon"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-357aab7f-6e63-5d9b-bce8-77a109dc9cf2</id>
-    <updated>2026-10-18T19:11:57Z</updated>
-    <summary>Ice cream. Food. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
 </feed>

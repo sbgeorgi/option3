@@ -17,4 +17,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/san-francisco.md
 
 Swipe all 224 San Francisco places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=san-francisco
 
-Follow new and closed places in San Francisco in any feed reader: https://nomadswipe.com/feeds/san-francisco.xml
+Follow places added to the San Francisco deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/san-francisco.xml

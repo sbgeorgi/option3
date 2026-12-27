@@ -17,4 +17,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/rio-de-janeiro.md
 
 Swipe all 186 Rio de Janeiro places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=rio-de-janeiro
 
-Follow new and closed places in Rio de Janeiro in any feed reader: https://nomadswipe.com/feeds/rio-de-janeiro.xml
+Follow places added to the Rio de Janeiro deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/rio-de-janeiro.xml

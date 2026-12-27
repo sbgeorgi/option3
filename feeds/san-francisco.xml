@@ -1,146 +1,146 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>San Francisco: new and closed places in the NomadSwipe deck</title>
+  <title>San Francisco: places added to the NomadSwipe deck and places marked closed</title>
   <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feeds/san-francisco.xml"/>
   <link rel="alternate" type="text/html" href="https://nomadswipe.com/cities/san-francisco.md"/>
   <id>https://nomadswipe.com/feeds/san-francisco.xml</id>
   <updated>2026-12-24T16:06:33Z</updated>
   <author><name>NomadSwipe</name></author>
   <entry>
-    <title>New in San Francisco: Alemany Farmer's Market</title>
+    <title>Added to the San Francisco deck: Alemany Farmer's Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-b22a2640-849b-53f2-9daa-414f94cd83f0</id>
     <updated>2026-12-24T16:06:33Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Alemany Flea Market</title>
+    <title>Added to the San Francisco deck: Alemany Flea Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-eaea2ee3-b6f7-5f7e-84ab-e66c10d1ae47</id>
     <updated>2026-12-24T16:06:33Z</updated>
     <summary>Market. Flea market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Castro Farmers' Market</title>
+    <title>Added to the San Francisco deck: Castro Farmers' Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-eabf5317-ac04-551f-9654-623536776e56</id>
     <updated>2026-12-24T16:06:33Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Clement Street Farmer's Market</title>
+    <title>Added to the San Francisco deck: Clement Street Farmer's Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-95088c9e-9b87-58be-9e08-00d8cbe7753d</id>
     <updated>2026-12-24T16:06:33Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Divisadero Farmers' Market</title>
+    <title>Added to the San Francisco deck: Divisadero Farmers' Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-767ca38c-004d-576e-a07f-ffd5a909f56c</id>
     <updated>2026-12-24T16:06:33Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Ferry Plaza Farmers Market</title>
+    <title>Added to the San Francisco deck: Ferry Plaza Farmers Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-effffafa-7ace-5575-a7c7-e90dba070f04</id>
     <updated>2026-12-24T16:06:33Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Fillmore Farmers' Market</title>
+    <title>Added to the San Francisco deck: Fillmore Farmers' Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-f8c59c52-fe74-58a2-8fcf-49ca4c1150d4</id>
     <updated>2026-12-24T16:06:33Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Fort Mason Center Farmers' Market</title>
+    <title>Added to the San Francisco deck: Fort Mason Center Farmers' Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-1365b616-82d2-5790-9327-3a08136fca4d</id>
     <updated>2026-12-24T16:06:33Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Heart of Richmond District Night Market</title>
+    <title>Added to the San Francisco deck: Heart of Richmond District Night Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-4c88dddc-9c92-5654-ab07-b37d484322ef</id>
     <updated>2026-12-24T16:06:33Z</updated>
     <summary>Market. Event planning. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Heart of the City Farmers' Market</title>
+    <title>Added to the San Francisco deck: Heart of the City Farmers' Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-5b9b69f1-0a7a-5334-8c53-9ea93321f8b6</id>
     <updated>2026-12-24T16:06:33Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Inner Sunset Farmers' Market</title>
+    <title>Added to the San Francisco deck: Inner Sunset Farmers' Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-eff99fd9-72c3-5d4b-a101-4b075021945f</id>
     <updated>2026-12-24T16:06:33Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Mission Community Market</title>
+    <title>Added to the San Francisco deck: Mission Community Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-72f6ad79-c15f-5b7c-acc3-35ecfe88a580</id>
     <updated>2026-12-24T16:06:33Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Noe Valley Farmers Market</title>
+    <title>Added to the San Francisco deck: Noe Valley Farmers Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-84c5c476-3646-5fbd-ab3e-e9a53d359f57</id>
     <updated>2026-12-24T16:06:33Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: North Beach Farmers Market</title>
+    <title>Added to the San Francisco deck: North Beach Farmers Market</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-4ec6fa96-ea4b-5850-a7bc-405ff19a3b5b</id>
     <updated>2026-12-24T16:06:33Z</updated>
     <summary>Market. Farmers market. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Alamo Square</title>
+    <title>Added to the San Francisco deck: Alamo Square</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-51824a53-02a7-5eb2-9c31-45ad3cecdf07</id>
     <updated>2026-12-24T07:57:28Z</updated>
     <summary>Park. Residential neighborhood and park in San Francisco, California, United States. Photo: Simon Cobb, CC0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: American Bookbinders Museum</title>
+    <title>Added to the San Francisco deck: American Bookbinders Museum</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-953f74e0-d3bf-5fd5-8ecb-c7765a0baafd</id>
     <updated>2026-12-24T07:57:28Z</updated>
     <summary>Museum. Museum in San Francisco, CA. Photo: Clyde Charles Brown, CC BY-SA 4.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Baker Beach</title>
+    <title>Added to the San Francisco deck: Baker Beach</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-4a01e5ae-be58-5310-b415-72770346960d</id>
     <updated>2026-12-24T07:57:28Z</updated>
     <summary>Beach. Beach on the peninsula of San Francisco, California, United States. Photo: Daniel Schwen, CC BY-SA 4.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Buena Vista Park</title>
+    <title>Added to the San Francisco deck: Buena Vista Park</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-4f4c7950-ed4b-5d56-a032-e5e34baa0dc9</id>
     <updated>2026-12-24T07:57:28Z</updated>
     <summary>Park. Park in San Francisco, San Francisco County, United States of America. Photo: Guliolopez, CC BY-SA 3.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Candlestick Point State Recreation Area</title>
+    <title>Added to the San Francisco deck: Candlestick Point State Recreation Area</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-6fbb9a87-0ae9-5427-96ef-9732a8e0e65b</id>
     <updated>2026-12-24T07:57:28Z</updated>
     <summary>Park. State park in San Francisco, California, United States. Photo: Eric Fredericks, CC BY-SA 2.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in San Francisco: Children's Creativity Museum</title>
+    <title>Added to the San Francisco deck: Children's Creativity Museum</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/san-francisco?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-san-francisco"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-0eeb642a-9ee0-5cfb-b620-525512944b08</id>
     <updated>2026-12-24T07:57:28Z</updated>

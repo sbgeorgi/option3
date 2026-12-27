@@ -18,4 +18,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/lisbon.md
 
 Swipe all 287 Lisbon places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=lisbon
 
-Follow new and closed places in Lisbon in any feed reader: https://nomadswipe.com/feeds/lisbon.xml
+Follow places added to the Lisbon deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/lisbon.xml

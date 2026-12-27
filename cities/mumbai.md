@@ -17,4 +17,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/mumbai.md
 
 Swipe all 319 Mumbai places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=mumbai
 
-Follow new and closed places in Mumbai in any feed reader: https://nomadswipe.com/feeds/mumbai.xml
+Follow places added to the Mumbai deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/mumbai.xml

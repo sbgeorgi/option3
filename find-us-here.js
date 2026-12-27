@@ -42,20 +42,6 @@
     return { list: same.concat(near).slice(0, 8), sure: same.length === 1 && !near.length };
   }
 
-  // The server matches words accent-sensitively, so a second ask also spells each word plain and with one accent at a time.
-  // shortcut: one accent per word, Latin accents only; an accent-folding search in the database would replace this.
-  var ACCENTS = { a: "áãâà", e: "éêè", i: "í", o: "óôõö", u: "úü", c: "ç", n: "ñ" };
-  function retryQuery(name) {
-    var out = [];
-    fold(name).split(/[^\p{L}\p{N}]+/u).forEach(function (w) {
-      if (w.length < 3) return;
-      Array.from(w).forEach(function (ch, i) {
-        Array.from(ACCENTS[ch] || "").forEach(function (x) { out.push(w.slice(0, i) + x + w.slice(i + 1)); });
-      });
-    });
-    return [name, fold(name)].concat(out.slice(0, 60)).join(" ");
-  }
-
   function ask(city, query) {
     return fetch(RPC, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
       body: JSON.stringify({ p_city: city, p_query: query, p_limit: 20 }) })
@@ -63,11 +49,7 @@
       .then(function (rows) { if (!Array.isArray(rows)) throw new Error("rows"); return rows; });
   }
   function find(search, city, name) {
-    return search(city, name).then(function (rows) {
-      var found = matchPlaces(rows, name, city);
-      if (found.sure || !rows.length) return found; // no rows at all: a city the deck does not know
-      return search(city, retryQuery(name)).then(function (more) { return matchPlaces(rows.concat(more), name, city); });
-    });
+    return search(city, name).then(function (rows) { return matchPlaces(rows, name, city); });
   }
 
   // The venue install link of pt/estabelecimentos.html and es/locales.html (counted venue, get-venue, as-venue by go.js),
@@ -78,7 +60,7 @@
     return "https://nomadswipe.com" + (dest ? dest.href(path, city) : path);
   }
 
-  if (node) { module.exports = { fold: fold, matchPlaces: matchPlaces, retryQuery: retryQuery, find: find, venueLink: venueLink }; return; }
+  if (node) { module.exports = { fold: fold, matchPlaces: matchPlaces, find: find, venueLink: venueLink }; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var latest = 0; // an answer to an older search is dropped

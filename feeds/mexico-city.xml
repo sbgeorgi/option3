@@ -1,146 +1,146 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Mexico City: new and closed places in the NomadSwipe deck</title>
+  <title>Mexico City: places added to the NomadSwipe deck and places marked closed</title>
   <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feeds/mexico-city.xml"/>
   <link rel="alternate" type="text/html" href="https://nomadswipe.com/cities/mexico-city.md"/>
   <id>https://nomadswipe.com/feeds/mexico-city.xml</id>
   <updated>2026-12-23T08:18:23Z</updated>
   <author><name>NomadSwipe</name></author>
   <entry>
-    <title>New in Mexico City: Arena Coliseo</title>
+    <title>Added to the Mexico City deck: Arena Coliseo</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-7984e5f0-13c9-5cbc-afe1-996b2f789cf4</id>
     <updated>2026-12-23T08:18:23Z</updated>
     <summary>Recreation center. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: El Bajío Polanco</title>
+    <title>Added to the Mexico City deck: El Bajío Polanco</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-ee50d346-360d-5a6e-be80-a0b44e2577d4</id>
     <updated>2026-12-23T08:18:23Z</updated>
     <summary>Mexican. Mexican restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: El Cardenal Alameda</title>
+    <title>Added to the Mexico City deck: El Cardenal Alameda</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-742a3f03-f974-5437-a042-1ca0b67bed8a</id>
     <updated>2026-12-23T08:18:23Z</updated>
     <summary>Mexican. Mexican restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: Estatua de Morelos</title>
+    <title>Added to the Mexico City deck: Estatua de Morelos</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-051eeb13-90f0-557c-ad23-b3ae28ec76a0</id>
     <updated>2026-12-23T08:18:23Z</updated>
     <summary>Monument. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: Doña Cuca Restaurante Bar</title>
+    <title>Added to the Mexico City deck: Doña Cuca Restaurante Bar</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-2049792b-40ab-51fa-b9c4-d4fc992f9648</id>
     <updated>2026-12-23T08:18:11Z</updated>
     <summary>Bar. Restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: FELINA</title>
+    <title>Added to the Mexico City deck: FELINA</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-d7501d53-ba1e-56e5-ab39-4825d11a5e35</id>
     <updated>2026-12-23T08:18:11Z</updated>
     <summary>Cocktail. Cocktail bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: Galería Urbana</title>
+    <title>Added to the Mexico City deck: Galería Urbana</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-d681cb6d-3aa6-5869-8f43-25fb222e9cf0</id>
     <updated>2026-12-23T08:18:11Z</updated>
     <summary>Art gallery. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: ICHI Restaurant</title>
+    <title>Added to the Mexico City deck: ICHI Restaurant</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-9b51ee7e-032c-511b-9f57-7d7ce1f1faa7</id>
     <updated>2026-12-23T08:18:11Z</updated>
     <summary>Japanese. Japanese restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: Los Arcos</title>
+    <title>Added to the Mexico City deck: Los Arcos</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-f79f4cdc-878b-50a9-b976-640a6e501703</id>
     <updated>2026-12-23T08:18:11Z</updated>
     <summary>Seafood. Seafood restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: Museo Casa Estudio Diego Rivera y Frida Kahlo</title>
+    <title>Added to the Mexico City deck: Museo Casa Estudio Diego Rivera y Frida Kahlo</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-18ee26ab-93dc-5e5e-ae10-c3e04ab6e6df</id>
     <updated>2026-12-23T08:18:11Z</updated>
     <summary>Museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: Museo Casa Kahlo</title>
+    <title>Added to the Mexico City deck: Museo Casa Kahlo</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-83351305-7ce3-5d0e-a1df-8aa290722e74</id>
     <updated>2026-12-23T08:18:11Z</updated>
     <summary>History museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: Museo del Axolote</title>
+    <title>Added to the Mexico City deck: Museo del Axolote</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-e0c88aff-2005-5eec-8afe-25135a598348</id>
     <updated>2026-12-23T08:18:11Z</updated>
     <summary>Museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: Museo Universitario de Ciencias y Arte, MUCA CU, UNAM.</title>
+    <title>Added to the Mexico City deck: Museo Universitario de Ciencias y Arte, MUCA CU, UNAM.</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-f8188ac5-297b-5322-b87f-648ad1a07804</id>
     <updated>2026-12-23T08:18:11Z</updated>
     <summary>Museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: Museum of Pathological Anatomy</title>
+    <title>Added to the Mexico City deck: Museum of Pathological Anatomy</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-9e40c35f-6ab0-5bf6-a968-bb9495fece4a</id>
     <updated>2026-12-23T08:18:11Z</updated>
     <summary>Museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: National Pavilion of Biodiversity UNAM</title>
+    <title>Added to the Mexico City deck: National Pavilion of Biodiversity UNAM</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-8d4ce98b-3bba-59be-93ed-6efe4ecf74c3</id>
     <updated>2026-12-23T08:18:11Z</updated>
     <summary>Museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: Plaza san Jacinto</title>
+    <title>Added to the Mexico City deck: Plaza san Jacinto</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-071ba700-4c0c-586a-8b27-f9331e685da9</id>
     <updated>2026-12-23T08:18:11Z</updated>
     <summary>State park. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: Ruben’s Hamburgers San Jerónimo</title>
+    <title>Added to the Mexico City deck: Ruben’s Hamburgers San Jerónimo</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-a7421809-fd3a-5c4b-ac4c-7d36cb760a94</id>
     <updated>2026-12-23T08:18:11Z</updated>
     <summary>Bar. Burgers restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: Talleres de Formación Visual en Fotografía</title>
+    <title>Added to the Mexico City deck: Talleres de Formación Visual en Fotografía</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-22886edd-9447-5e53-94f8-e4a29a58d903</id>
     <updated>2026-12-23T08:18:11Z</updated>
     <summary>Cultural center. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: The Roof - Insurgentes</title>
+    <title>Added to the Mexico City deck: The Roof - Insurgentes</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-1c3880a5-2bd4-55fc-8642-eb763e6a35a5</id>
     <updated>2026-12-23T08:18:11Z</updated>
     <summary>Cocktail. Cocktail bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
   <entry>
-    <title>New in Mexico City: UNAM Botanical Garden</title>
+    <title>Added to the Mexico City deck: UNAM Botanical Garden</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/mexico-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-mexico-city"/>
     <id>tag:nomadswipe.com,2026:new:poi-v2-b887ef95-f232-5d53-97ce-8db71466d3e7</id>
     <updated>2026-12-23T08:18:11Z</updated>

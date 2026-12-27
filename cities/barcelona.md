@@ -18,4 +18,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/barcelona.md
 
 Swipe all 122 Barcelona places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=barcelona
 
-Follow new and closed places in Barcelona in any feed reader: https://nomadswipe.com/feeds/barcelona.xml
+Follow places added to the Barcelona deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/barcelona.xml

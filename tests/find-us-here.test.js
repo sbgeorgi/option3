@@ -26,11 +26,11 @@ test("several matches are all offered, and another place is not a match", () => 
   assert.deepEqual(names(deck, "Cafe de Flore"), []);
 });
 
-test("an accented name the first ask misses is asked for again", async () => {
+test("one ask is enough: the search itself ignores accents (sql/mcp-search-accent-fold.sql)", async () => {
   const asked = [];
-  const found = await find(async (city, q) => { asked.push(q); return asked.length > 1 ? [row("Oceanário")] : [row("Torre de Belém")]; }, "Lisbon", "oceanario");
+  const found = await find(async (city, q) => { asked.push(q); return [row("Oceanário"), row("Torre de Belém")]; }, "Lisbon", "oceanario");
   assert.equal(found.sure, true);
-  assert.ok(asked[1].split(" ").includes("oceanário"), asked[1]);
+  assert.deepEqual(asked, ["oceanario"]);
 });
 
 test("the card's QR is the counted venue link", () => {

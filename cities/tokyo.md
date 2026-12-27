@@ -17,4 +17,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/tokyo.md
 
 Swipe all 371 Tokyo places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=tokyo
 
-Follow new and closed places in Tokyo in any feed reader: https://nomadswipe.com/feeds/tokyo.xml
+Follow places added to the Tokyo deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/tokyo.xml

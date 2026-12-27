@@ -18,4 +18,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/new-york-city.md
 
 Swipe all 359 New York City places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=new-york-city
 
-Follow new and closed places in New York City in any feed reader: https://nomadswipe.com/feeds/new-york-city.xml
+Follow places added to the New York City deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/new-york-city.xml

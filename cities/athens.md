@@ -18,4 +18,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/athens.md
 
 Swipe all 477 Athens places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=athens
 
-Follow new and closed places in Athens in any feed reader: https://nomadswipe.com/feeds/athens.xml
+Follow places added to the Athens deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/athens.xml

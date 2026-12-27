@@ -17,4 +17,4 @@ Source: NomadSwipe place deck, https://nomadswipe.com/cities/turin.md
 
 Swipe all 248 Turin places in the app, on Android or iPhone: https://nomadswipe.com/go/app/inline/city-md?d=turin
 
-Follow new and closed places in Turin in any feed reader: https://nomadswipe.com/feeds/turin.xml
+Follow places added to the Turin deck, and places marked closed, in any feed reader: https://nomadswipe.com/feeds/turin.xml
