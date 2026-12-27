@@ -253,7 +253,7 @@ html.ns-ios #ios{order:-1}
 html.ns-android #ios{display:none}
 .qr{display:none}
 footer{flex:none;height:var(--foot)}
-footer nav{height:100%;display:flex;justify-content:space-between;align-items:stretch}
+footer nav{height:100%;display:flex;justify-content:space-between;align-items:stretch}@media (max-width:699px){footer .fp{display:none}} /* no room in one line on phones: the Mais sheet has this link too */
 footer a,footer button{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font:500 14px/1 var(--sans);color:var(--paper);text-decoration:none;border-radius:8px}
 footer a:hover,footer button:hover{text-decoration:underline;text-underline-offset:4px}
 
@@ -578,7 +578,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
 
 <footer>
   <nav aria-label="Rodapé">
-    <a href="/alternatives/">Guias</a><a href="/pt/suporte.html">Suporte</a><a href="/about.html">Sobre</a><a href="/privacypolicy.html">Privacidade</a><a href="/terms.html">Termos</a><button id="more-btn" type="button">Mais</button>
+    <a href="/alternatives/">Guias</a><a href="/pt/suporte.html">Suporte</a><a href="/about.html">Sobre</a><a class="fp" href="/pt/imprensa.html">Imprensa</a><a href="/privacypolicy.html">Privacidade</a><a href="/terms.html">Termos</a><button id="more-btn" type="button">Mais</button>
   </nav>
 </footer>
 </div>
@@ -1032,7 +1032,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
       <li><a href="/itinerary-template.html">Itinerary template</a></li>
     </ul>
     <h3>Ajuda</h3>
-    <p>Dúvidas e comentários vão para o <a href="/pt/suporte.html">Suporte</a>, ou escreva para <a href="mailto:privacy@nomadswipe.com">privacy@nomadswipe.com</a>.</p>
+    <p>Dúvidas e comentários vão para o <a href="/pt/suporte.html">Suporte</a>, ou escreva para <a href="mailto:privacy@nomadswipe.com">privacy@nomadswipe.com</a>. Vai escrever sobre nós? Veja a <a href="/pt/imprensa.html">página de imprensa</a>.</p>
     <h3>Informações legais</h3>
     <ul>
       <li><a href="/privacypolicy.html">Privacidade</a></li>
