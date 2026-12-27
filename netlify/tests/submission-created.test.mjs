@@ -90,7 +90,7 @@ test("missing place or city: no fallbacks, no QR block, neutral wording", async 
 test("copy says deck only for a guide page, makes no unsourced claims, one-time footer", async () => {
   const { text } = (await run(ev("add-place", VENUE))).calls[0].body;
   assert.match(text, /The Lisbon deck: https:\/\/nomadswipe\.com\/alternatives\//);
-  assert.match(text, /The link opens NomadSwipe on Google Play\./);
+  assert.match(text, /The link opens NomadSwipe in the guest's app store, on Android or iPhone\./);
   assert.match(text, /This is a one-time reply to your request\./);
   assert.ok(!/by hand|counted|any list/.test(text));
 });

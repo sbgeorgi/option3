@@ -22,6 +22,18 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 [[headers]]
+  for = "/cards"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/home"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/map"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
   for = "/travel-diary.html"
   [headers.values]
     X-Robots-Tag = "noindex"
