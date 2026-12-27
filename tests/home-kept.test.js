@@ -10,6 +10,19 @@ for (const f of ['travel-diary', 'discover', 'swiper']) test(`${f}.html has one 
   assert.strictEqual(read(f + '.html').split('</head>')[0].split('<meta name="apple-itunes-app" content="app-id=6825559595').length, 2);
 });
 
+test('deck: fewer places than visible cards are dealt once, then the end card', () => {
+  const { JSDOM } = require('jsdom');
+  for (const [n, want] of [[0, 'end'], [1, 'a end'], [2, 'a b end'], [3, 'a b c'], [8, 'a b c']]) {
+    const w = new JSDOM('<div id="s"></div>', { runScripts: 'outside-only' }).window;
+    w.matchMedia = () => ({ matches: false });
+    w.eval(read('static/ns/home/deck-core.js'));
+    w.n = n;
+    w.eval(`var mk = t => { var e = document.createElement('article'); e.textContent = t; return e; };
+      NSDeck(document.getElementById('s'), 'abcdefgh'.slice(0, n).split('').filter(Boolean), { render: mk, renderEnd: () => mk('end') });`);
+    assert.strictEqual([...w.document.querySelectorAll('article')].reverse().map(e => e.textContent).join(' '), want);
+  }
+});
+
 function endCard(saves) {
   const { JSDOM } = require('jsdom');
   const src = read('index.html').match(/var own = \[\];[\s\S]*?(?=\n\s*function onEnd\()/)[0];
