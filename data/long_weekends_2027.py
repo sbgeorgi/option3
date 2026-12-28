@@ -22,8 +22,8 @@ MISSING = []
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 
-def fetch(code):
-    req = urllib.request.Request(API % (YEAR, code), headers={"User-Agent": "NomadSwipe-data-build/1.0 (support@nomadswipe.com)"})
+def fetch(code, year=YEAR):
+    req = urllib.request.Request(API % (year, code), headers={"User-Agent": "NomadSwipe-data-build/1.0 (support@nomadswipe.com)"})
     for attempt in range(6):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -33,6 +33,14 @@ def fetch(code):
             if attempt == 5:
                 raise RuntimeError(f"{code}: {e}")
             time.sleep(1.5 * (attempt + 1))
+
+
+def fetch_country(code):
+    code, days = fetch(code)
+    if code == "US" and days:  # 1 January 2028 is a Saturday, so the federal day off is Friday 31 December 2027 (opm.gov, 2028 table)
+        days += [dict(h, name="New Year's Day 2028 (observed)", localName="New Year's Day 2028 (observed)")
+                 for h in fetch(code, YEAR + 1)[1] or [] if h["date"].startswith(str(YEAR))]
+    return code, days
 
 
 def public_days(code, holidays):
@@ -314,6 +322,7 @@ def page(section, skin, cta_style, today, n, ncountries):
   <h2>Corrections</h2>
   <p>Spotted a wrong date? Email <a href="mailto:support@nomadswipe.com?subject=Long%20weekends%202027">support@nomadswipe.com</a> with the official source. We fix confirmed errors and update the date at the top of the page. Last built {today}.</p>
   <p>Writing about this? Images, figures and the press kit are on the <a href="/press.html">press page</a>.</p>
+  <p>27 December 2026: added Friday 31 December 2027 for the United States, the federal day off for New Year's Day 2028 (<a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/">opm.gov</a>): 105 breaks, not 104.</p>
   <p>26 December 2026: added New Year's Day, Easter Monday and the summer bank holiday for England and Wales; removed bank-only days in Belgium and Mexico, and a Friday 30 April in Mexico that is not a holiday. Files downloaded before that date hold the old rows. The totals now count two holidays inside one break once: 104 breaks, not 111. The rows did not change.</p>
 </main>
 
@@ -381,7 +390,7 @@ def selfcheck():
 
 def main():
     with ThreadPoolExecutor(len(COUNTRIES)) as ex:
-        raw = dict(ex.map(fetch, [c for c, _ in COUNTRIES]))
+        raw = dict(ex.map(fetch_country, [c for c, _ in COUNTRIES]))
     missing = [c for c, _ in COUNTRIES if not raw[c]]
     for c in missing:
         print(f"WARNING {c}: Nager.Date has no {YEAR} data (empty answer); left out of the page, CSV and ICS")

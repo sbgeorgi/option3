@@ -72,7 +72,7 @@ async function views(path, { referer, headers = {}, ua = CHROME, method = "GET",
 }
 
 test("view slug and source mapping", async () => {
-  const one = async (path, referer, what, slug, extra) => assert.deepEqual(await views(path, { referer, ...extra }), [{ p_slug: slug, p_what: what, p_device: "windows" }], path + " " + referer);
+  const one = async (path, referer, what, slug, extra) => assert.deepEqual((await views(path, { referer, ...extra })).filter((r) => !r.p_what.startsWith("se-")), [{ p_slug: slug, p_what: what, p_device: "windows" }], path + " " + referer);
   await one("/alternatives/x-y.html", "https://gemini.google.com/", "view-ai", "x-y");
   await one("/alternatives/x-y.html", "https://www.perplexity.ai/search?q=a", "view-ai", "x-y");
   await one("/alternatives/x-y.html?utm_source=chatgpt.com", "https://example.org/", "view-ai", "x-y");
@@ -96,7 +96,7 @@ test("view slug and source mapping", async () => {
 });
 
 test("tool pages, partner pages and shared trips count; a sent link counts as share", async () => {
-  const one = async (path, referer, what, slug) => assert.deepEqual(await views(path, { referer }), [{ p_slug: slug, p_what: what, p_device: "windows" }], path);
+  const one = async (path, referer, what, slug) => assert.deepEqual((await views(path, { referer })).filter((r) => !r.p_what.startsWith("se-")), [{ p_slug: slug, p_what: what, p_device: "windows" }], path);
   await one("/passport-validity.html", "https://www.google.com/", "view-search", "passport-validity");
   await one("/passport-validity.html?from=US&utm_source=share_sheet", undefined, "view-share", "passport-validity");
   await one("/tourist-tax.html?utm_source=share_sheet", "https://l.instagram.com/", "view-share", "tourist-tax");
@@ -129,8 +129,20 @@ test("every counted page exists", async () => {
   for (const p of pages) await access(new URL(`../../${p}.html`, import.meta.url));
 });
 
+test("a search visit also counts its engine; other visits do not (B568730)", async () => {
+  const kinds = async (referer) => (await views("/alternatives/x-y.html", { referer })).map((r) => r.p_what);
+  for (const [ref, se] of [["https://www.google.co.uk/", "se-google"], ["android-app://com.google.android.googlequicksearchbox/", "se-google"], ["https://www.bing.com/", "se-bing"], ["https://duckduckgo.com/", "se-ddg"], ["https://yandex.ru/", "se-other"]])
+    assert.deepEqual(await kinds(ref), ["view-search", se], ref);
+  for (const ref of [undefined, "https://gemini.google.com/", "https://example.org/", "https://nomadswipe.com/"]) assert.equal((await kinds(ref)).length, 1, String(ref));
+});
+
+test("folder pages count under one slug with or without index.html (B02a5d2)", async () => {
+  for (const [p, slug] of [["/pt/", "pt"], ["/pt/index.html", "pt"], ["/data/", "data"], ["/data/charts/", "data-charts"], ["/es/data/puentes-2027.html", "es-data-puentes-2027"], ["/press.html", "press"]])
+    assert.deepEqual((await views(p)).map((r) => r.p_slug), [slug], p);
+});
+
 test("extension-less article path is not a view", async () => {
-  for (const p of ["/alternatives/x-y", "/alternatives/index", "/alternatives/x_y.html", "/alternatives/a/b.html", "/support.html", "/go/play/early/x-y", "/api/ios-waitlist", "/privacypolicy.html"])
+  for (const p of ["/alternatives/x-y", "/alternatives/index", "/alternatives/x_y.html", "/alternatives/a/b.html", "/go/play/early/x-y", "/api/ios-waitlist", "/privacypolicy.html"])
     assert.deepEqual(await views(p, { referer: "https://google.com/" }), [], p);
 });
 
@@ -142,7 +154,7 @@ test("a human request with no agent match still counts a view", async () => {
     const pending = [];
     await handler(new Request(U, { headers: { "user-agent": CHROME, referer: "https://google.com/", ...NAVH } }), { waitUntil: (p) => pending.push(p) });
     await Promise.all(pending);
-    assert.deepEqual(sent.map((s) => s.split("/rpc/")[1]), ["ns_count"]);
+    assert.deepEqual(sent.map((s) => s.split("/rpc/")[1]), ["ns_count", "ns_count"]); // the view and its search engine
   } finally { globalThis.fetch = real; }
 });
 

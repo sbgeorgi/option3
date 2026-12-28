@@ -896,7 +896,7 @@ URL: https://nomadswipe.com/alternatives/apps-like-getyourguide.html
 
 Updated 22 December 2026. Facts checked on 16 November 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. It is not a booking marketplace, so it does a different job.
 
-Apps like GetYourGuide are other booking marketplaces for tours, skip-the-line tickets and day trips: Tiqets, [Civitatis](https://nomadswipe.com/alternatives/civitatis-alternatives.html), Klook, Musement and Headout all sell them. NomadSwipe (Android and iPhone) is not a marketplace: it helps you choose which real places to visit and sells no tickets or tours.
+Apps like GetYourGuide are other booking marketplaces; for museum and attraction tickets, start with Tiqets. Second on this page, for a different need, is NomadSwipe (Android and iPhone): it sells no tickets or tours; you swipe real places in a city, save them and see them on a map. For guided visits and day trips, see [Civitatis](https://nomadswipe.com/alternatives/civitatis-alternatives.html); Klook, Musement and Headout sell tickets too.
 
 Aquarium
 
@@ -904,7 +904,7 @@ Oceanário de Lisboa4.5Lisbon
 
 SkipSave
 
-NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
+Not a ticket marketplace: NomadSwipe lets you swipe real places in a city and see your saves on a map; book tickets elsewhere.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fapps-like-getyourguide)
 
@@ -922,7 +922,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 GetYourGuide's [about page](https://www.getyourguide.com/c/about) describes a marketplace for tours, tickets and activities, founded in 2009 and made in Zurich and Berlin, with over 150,000 experiences in 12,000 cities and over 200 million tickets sold. It promises free cancellation up to 24 hours in advance, support around the clock, and a line of "Originals by GetYourGuide" it describes as its most immersive experiences. Those are its own figures.
 
-The Google Play listing is titled "GetYourGuide: Travel & Tickets" and shows 4.9 from 385K reviews, 10M+ downloads and an update on 14 November 2026. It lists reserve now and pay later, instant confirmation, tickets you can open offline, and free cancellation up to 24 hours before for most bookings. Its Data safety section says it may share personal info and device or other IDs with third parties, and may collect personal info, financial info and three other types. I read the pages in a signed-out browser and installed no app.
+The Google Play listing is titled "GetYourGuide: Travel & Tickets" and shows 4.9 from 385K reviews, 10M+ downloads and an update on 14 November 2026. It lists reserve now and pay later, instant confirmation, tickets you can open offline, and free cancellation up to 24 hours before for most bookings. Its Data safety section says it may share personal info and device or other IDs with third parties, and may collect personal info, financial info and three other types. I read the pages in a signed-out browser.
 
 #### Why people look beyond one marketplace
 
@@ -932,9 +932,7 @@ What the pages themselves show is where a single marketplace leaves a question o
 
 - A list of things to book is not a list of things to do. Of the 24 cards I counted, none is a park, a square or a street. The nearest is a ticketed ice rink on the public Museumplein, which Wikipedia says is a public space that can hold a rink in winter.
 
-- Day trips eat the day. Four of the 24 cards are 5.5 to 8 hours long. In 48 hours, one 8-hour tour is a sixth of the whole time, before anyone sleeps.
-
-- The same ticket is sold in several places. The Van Gogh Museum's page lists
+- Day trips eat the day. Four of the 24 cards are 5.5 to 8 hours long. In 48 hours, one 8-hour tour is a sixth of
 
 ## Apps Like AllTrails: 4 Trail Apps Compared, Plus Where NomadSwipe Fits
 
@@ -952,7 +950,7 @@ Oceanário de Lisboa4.5Lisbon
 
 SkipSave
 
-NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
+Not a trail app: NomadSwipe lets you swipe real places in a city and see your saves on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Falltrails-alternatives)
 
@@ -960,25 +958,27 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 - AllTrails describes itself on Google Play as a guide to hiking, biking, running and walking with reviews from a community. Its listing says you can search over 500,000 trails, and that offline maps, wrong-turn alerts and ad removal belong to the paid Plus tier. For a verdict on the app itself, see is AllTrails good.
 
+- Different need: NomadSwipe (Android and iPhone; ours) is for the city part of a trip. You swipe real places, save them, see them on a map and build a trip. It has no trails, no activity recording and no route navigation.
+
 - Four apps cover the same job from different angles: Komoot (route planner by sport; how to use Komoot offline), Wikiloc (routes recorded by its members), Outdooractive (official routes and a national topo map catalog) and Gaia GPS (map layers for the backcountry).
 
-- AllTrails's own Plus, About and compare pages did not load for me on 15 November 2026, so this page quotes no AllTrails price and takes its tier details from the Google Play listing only.
+- This page quotes no AllTrails price and takes its tier details from the Google Play listing only.
 
-- NomadSwipe has no trails, no activity recording and no route navigation. It fits the city part of a trip.
+#### Where NomadSwipe fits (and where it does not)
+
+##### For the city part of a trip, not the trail
+
+NomadSwipe (Android and iPhone) is our app. It is not a trail app. It has no trail database, no activity recording and no route navigation, no topo maps and no downloadable maps. If your question is "which trail, and how do I follow it", use one of the four trail apps on this page.
+
+What it does is the planning around a trip. You pick a city and it deals real restaurants, sights, bars and stays one card at a time. Swipe right or tap Save to keep one, and every saved place is pinned on a travel map where you build a trip. Before saving you can look at photos, ratings, opening hours and the address, and you can filter by category, distance, rating or what is open now. The listing's sample trip is a long weekend in New York with 16 places, all picked by swiping.
+
+Offline is narrow: up to 20 saved trips are available offline after you open them online, and the offline copies expire. A workable split for a hiking trip with a town at each end is to track the trail in one of the trail apps and use NomadSwipe to choose where to eat, sleep and look around before and after. I make no claim that anything moves between the apps automatically. NomadSwipe is new, and the trail apps here are far more established. Related reading: [swipe-style travel apps](https://nomadswipe.com/alternatives/swipe-travel-apps.html), [how to save places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html) and planning a trip on a map.
+
+[Get NomadSwipe on Google Play](https://nomadswipe.com/go/play/inline/alltrails-alternatives)For Android and iPhone.
 
 #### What AllTrails actually is
 
-The [AllTrails homepage](https://www.alltrails.com/) opens with a search box for a city, park or trail name, and lists three things next to it: record your activities with live tracking, download maps for trails and parks to use without service, and build or edit your own route. Its navigation names trails, parks and points of interest as things to browse, plus print maps and a route converter under "Custom routes & maps".
-
-The Google Play listing is more specific. It calls the app a companion and guide for hiking, biking, running and walking, built around reviews and conditions from a community of trailgoers, and says it can filter for dog-friendly, kid-friendly, stroller-friendly or wheelchair-friendly trails. It lists "over 500,000 trails", turn-by-turn navigation, points of interest such as waterfalls and photo spots, and Wear OS support. It is the biggest in this comparison on Play: 4.5 from 389K reviews and 50M+ downloads, updated 11 November 2026, marked "Contains ads".
-
-The listing splits paid features into two tiers. Plus is described as offline maps, wrong-turn alerts, live sharing of your activity, weather, air quality and UV conditions along a trail, printed maps and ad removal. Peak adds creating your own route from scratch or modifying an existing trail, plus heatmaps of recent trail activity. So AllTrails is first a trail guide with reviews, and second a recorder and navigator.
-
-#### Why people look for apps like AllTrails
-
-These are the reasons the pages themselves point to.
-
-- The useful part sits behind a subscription. Per the Play listing, offline maps, wrong-turn alerts and ad removal need Plus, and route-from-scratch needs Peak (what Plus and Peak add is laid out in AllTrails paid vs free). If you only ever wanted those, you can compare how the other four tier
+The [AllTrails homepage](https://www.alltrails.com/) opens with a search
 
 ## Is Travefy Worth It? Verdict and Price, Nov 2026
 
@@ -2796,7 +2796,7 @@ URL: https://nomadswipe.com/for-hosts.html
 
 ### Guest card for rental hosts: 12 places in your city and a QR code
 
-Updated 13 December 2026. Your card is made in your browser. "Show opens" sends only the last part of your link to our counter.
+Updated 13 December 2026. Your card is made in your browser and kept there for your next visit, without the Wi-Fi. The open count sends only the last part of your link to our counter.
 
 Guests always ask what to do nearby. Pick your city, add your place's name, and print an A5 card with 12 places from the NomadSwipe city deck and a QR code that opens the app: Google Play on Android, the App Store on iPhone. The card is free to make; the app needs a free account. It works for cafes, hostels and coworking spaces too.
 
@@ -2854,7 +2854,7 @@ URL: https://nomadswipe.com/for-travel-agents.html
 
 ### City deck links for travel advisors: send clients 12 places and one app link
 
-Updated 13 December 2026. Your link is made in your browser. "Show opens" sends only the last part of your link to our counter.
+Updated 13 December 2026. Your link is made in your browser and kept there for your next visit. The open count sends only the last part of your link to our counter.
 
 Clients ask what to do once they land. Pick a city, add a client or trip tag if you like, and copy a NomadSwipe link to put in your itinerary email or PDF. The link opens NomadSwipe on Google Play on an Android phone and on the App Store on an iPhone, where your client can swipe real places in the city, keep the ones they like and see them on one map. The app is free, with a free account.
 
@@ -3000,7 +3000,7 @@ Prefer picking places by swiping? Keep the ones you like and see them on one map
 
 #### What your client sees
 
-On Android the link opens NomadSwipe on Google Play, on an iPhone the App Store, and on a computer a page with a QR code to scan
+On Android the link opens NomadSwipe on Google Play, on an iPhone the App Store, and on a computer
 
 ## Do Indian passport holders need a visa? 11 deck-city countries | NomadSwipe
 
@@ -5494,7 +5494,7 @@ URL: https://nomadswipe.com/alternatives/polarsteps-vs-wanderlog.html
 
 ### Polarsteps vs Wanderlog: Tracker or Planner?
 
-Updated 26 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Polarsteps and Wanderlog come from their own pages and Google Play listings, read on 10 December 2026 and listed under Sources. Updated 26 December 2026.
+Updated 26 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Polarsteps and Wanderlog come from their own pages and Google Play listings, read on 10 December 2026 and listed under Sources.
 
 Wanderlog vs Polarsteps: choose Wanderlog to plan a trip before you go, Polarsteps to record it as you travel. Both are free to start. NomadSwipe, our app, meets a different need: choosing what to see in a city by swiping real places and saving them to a map.
 
@@ -5564,7 +5564,7 @@ Prefer picking places by swiping? Keep the ones you like and see them on one map
 
 ##### Polarsteps
 
-Pick Polarsteps if the point is the record: it draws the route you actually took, friends and family follow each
+Pick Polarsteps if the point is the record: it draws the route you actually took, friends and family follow each step, and you can
 
 ## Layla AI Not Working? Reported Problems and Fixes
 
@@ -6302,7 +6302,7 @@ URL: https://nomadswipe.com/alternatives/apps-like-foursquare.html
 
 ### Foursquare Alternatives: 7 Options for Finding and Keeping Places, and Where NomadSwipe Fits
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Foursquare, Swarm and the other apps come from their public pages, listed under Sources. Updated 26 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Foursquare, Swarm and the other apps come from their public pages, listed under Sources. Updated 27 December 2026.
 
 The best apps like Foursquare are Swarm for check-ins, and NomadSwipe, Yelp, Tripadvisor and Mapstr for finding and saving places, because City Guide closed on 15 December 2024. NomadSwipe (Android and iPhone) is our app: it swipes real places to save and has no check-ins.
 
@@ -7128,7 +7128,7 @@ Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other ap
 
 - Mapstr: saved favourite places on one map, not a visited counter.
 
-- Wanderlog: a trip itinerary planner. Different need, like NomadSwipe.
+- Wanderlog: a trip itinerary planner ([what Wanderlog is and how to use it](https://nomadswipe.com/alternatives/how-to-use-wanderlog.html)). Different need, like NomadSwipe.
 
 #### Key facts
 
@@ -7152,7 +7152,7 @@ AppTracks whatMap viewPlatforms (as read)OfflinePrice (as read 22 Nov 2026)
 
 [NomadSwipe](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html#nomadswipe) (ours)
 
-Different needPlaces you want to go: swipe real places, save them, build a trip. No visited counter or statsEvery saved place pinned on one trip mapAndroid and iPhoneNot covered on this pageNot covered
+Different needPlaces you want to go: swipe real places, save them, build a trip. No visited counter or statsEvery saved place pinned on one trip
 
 ## Apps Like HappyCow: 5 Vegan Finders Compared (2026)
 
@@ -10330,7 +10330,7 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Flong-weekends-2027)
 
-Dated 2026-12-26. 104 long weekends and bridge days across 13 countries.
+Dated 2026-12-27. 105 long weekends and bridge days across 13 countries.
 
 #### At a glance
 
@@ -10348,7 +10348,7 @@ Dated 2026-12-26. 104 long weekends and bridge days across 13 countries.
 
 - [Belgium](https://nomadswipe.com/data/long-weekends-2027.html#be): 4 long weekends and 2 bridge days (11 public holidays)
 
-- [United States](https://nomadswipe.com/data/long-weekends-2027.html#us): 9 long weekends and 2 bridge days (11 public holidays)
+- [United States](https://nomadswipe.com/data/long-weekends-2027.html#us): 10 long weekends and 2 bridge days (12 public holidays)
 
 - [United Kingdom (England and Wales)](https://nomadswipe.com/data/long-weekends-2027.html#gb): 6 long weekends and 0 bridge days (8 public holidays)
 
@@ -12088,7 +12088,7 @@ Ten dated 2027 hooks for travel and nomad reporters. Each has one figure, the pr
 
 - 1 January 2027: Amsterdam's tourist tax goes up from 12.5% to 16%. It is charged on the overnight price excluding VAT, so a room at 100 euros a night before VAT pays 16 euros a night, 3.50 more than in 2026. Primary sources: [City of Amsterdam, tourist tax rates in 2027](https://www.amsterdam.nl/en/municipal-taxes/tourist-tax/); [the ordinance, valid from 1 January 2027 (in Dutch)](https://lokaleregelgeving.overheid.nl/CVDR703815/2). Our page: [tourist tax calculator for 11 European cities](https://nomadswipe.com/tourist-tax.html).
 
-- 26 January 2027: National Plan for Vacation Day. Of the 11 US federal holidays of 2027, 9 give a three-day weekend with no PTO; Veterans Day and Thanksgiving need one leave day each for four days off. Primary sources: [U.S. Travel Association, the day is the last Tuesday in January](https://www.ustravel.org/sites/default/files/2022-01/NPVD2022_AboutNPVD.pdf); [OPM federal holidays](https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/). Our page: [US long weekends 2027](https://nomadswipe.com/data/long-weekends-2027.html#us). Chart: [US long weekends in 2027](https://nomadswipe.com/press/media/nomadswipe-vacation-day-2027-1200x675.png) (PNG, 1200x675).
+- 26 January 2027: National Plan for Vacation Day. US federal staff get 10 three-day weekends with no PTO in 2027, and both Friday 24 December and Friday 31 December off (New Year's Day 2028 falls on a Saturday); Veterans Day and Thanksgiving need one leave day each for four days off. Primary sources: [U.S. Travel Association, the day is the last Tuesday in January](https://www.ustravel.org/sites/default/files/2022-01/NPVD2022_AboutNPVD.pdf); [OPM federal holidays](https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/). Our page: [US long weekends 2027](https://nomadswipe.com/data/long-weekends-2027.html#us). Chart: [US long weekends in 2027](https://nomadswipe.com/press/media/nomadswipe-vacation-day-2027-1200x675.png) (PNG, 1200x675).
 
 - 4 February 2027: 68th Vienna Opera Ball. Vienna holds 26 places in the NomadSwipe dataset, 42.3% with opening hours. Primary source: [Vienna State Opera calendar](https://www.wiener-staatsoper.at/en/calendar/detail/opernball). Our page: [places per city](https://nomadswipe.com/data/city-places.html).
 
@@ -12100,7 +12100,7 @@ Ten dated 2027 hooks for travel and nomad reporters. Each has one figure, the pr
 
 - 10 October 2027: Chicago Marathon. Chicago: 313 places, 72.2% with opening hours. Primary source: [Chicago Marathon](https://www.chicagomarathon.com/). Our page: [opening-hours coverage chart (PNG)](https://nomadswipe.com/data/charts/opening-hours-coverage.png).
 
-- 23 October 2027: a small cabin bag becomes free on EU flights by law. Of the 21 airlines we track, 18 publish a personal item size, and for 16 of them it is already 40
+- 23 October 2027: a small cabin bag becomes free on EU flights by law. Of the 21 airlines we track, 18
 
 ## NomadSwipe Press FAQ: 10 Answers for Reporters, Each Dated and Sourced
 
@@ -12192,7 +12192,7 @@ Each line gives its date, the page it comes from and, where that page has one, i
 
 - Updated 13 December 2026, 25 sourced travel planning figures, each linked to its publisher ([travel planning statistics 2026](https://nomadswipe.com/data/travel-planning-statistics.html)). Cite as: NomadSwipe (2026). Travel planning statistics 2026: 25 sourced figures. https://nomadswipe.com/data/travel-planning-statistics.html. CC BY 4.0. Em portugues (Brasil): [Estatisticas de viagem 2026](https://nomadswipe.com/pt/data/travel-planning-statistics.html).
 
-- Dated 26 December 2026, 104 long weekends and bridge days in 2027 across 13 countries ([long weekends 2027](https://nomadswipe.com/data/long-weekends-2027.html), with CSV and calendar downloads). Cite as: Chertkov, G. (2026). NomadSwipe long weekends and bridge days 2027. Zenodo. [https://doi.org/10.5281/zenodo.25218224](https://doi.org/10.5281/zenodo.25218224). CC-BY-4.0.
+- Dated 27 December 2026, 105 long weekends and bridge days in 2027 across 13 countries ([long weekends 2027](https://nomadswipe.com/data/long-weekends-2027.html), with CSV and calendar downloads). Cite as: Chertkov, G. (2026). NomadSwipe long weekends and bridge days 2027. Zenodo. [https://doi.org/10.5281/zenodo.25218224](https://doi.org/10.5281/zenodo.25218224). CC-BY-4.0.
 
 - Read between 14 and 26 December 2026, three of 11 European cities have published their full higher tourist tax for 2027, for three nights and two adults: Amsterdam from 75.00 to 96.00 EUR on 1 January (room at 200 EUR a night), Venice from 27.00 to 48.00 EUR on 1 April (4-star, historic centre) and Vienna from 30.00 to 48.00 EUR on 1 July (room at 200 EUR a night). Barcelona's city surcharge also rises, to 6.00 EUR per person per night on 1 April; its full rate from then is not published yet ([tourist tax in 2027](https://nomadswipe.com/tourist-tax.html#tt-2027), with CSV and official sources). Cite as: NomadSwipe (2026). Tourist tax 2027 in 11 European cities. https://nomadswipe.com/tourist-tax.html. CC BY 4.0.
 
@@ -12246,7 +12246,7 @@ The stat pictures (PNG) are our own charts: free to use with credit to NomadSwip
 
 - [Travel planning statistics: 25 figures](https://nomadswipe.com/press/media/nomadswipe-stat-travel-planning-statistics-1200x675.png) (PNG, 1200x675, with date and source line)
 
-- [Long weekends 2027: 104](https://nomadswipe.com/press/media/nomadswipe-stat-long-weekends-2027-1200x675.png) (PNG, 1200x675, with date and source line)
+- [Long weekends 2027: 105](https://nomadswipe.com/press/media/nomadswipe-stat-long-weekends-2027-1200x675.png) (PNG, 1200x675, with date and source line)
 
 - [Why people quit trip apps: 28%](https://nomadswipe.com/press/media/nomadswipe-stat-why-people-quit-1200x675.png) (PNG, 1200x675, with date and source line)
 
@@ -12330,7 +12330,7 @@ Cada linha traz a data, a página de origem e, quando a página tem, a linha de 
 
 - Atualizado em 10 de dezembro de 2026, 25 estatísticas de planejamento de viagens com fonte, cada uma com link para o publicador ([Estatísticas de viagem 2026](https://nomadswipe.com/pt/data/travel-planning-statistics.html)). Citar como: NomadSwipe (2026). Travel planning statistics 2026: 25 sourced figures. https://nomadswipe.com/data/travel-planning-statistics.html. CC BY 4.0.
 
-- Em 26 de dezembro de 2026, 104 feriados prolongados e dias de ponte em 2027 em 13 países ([long weekends 2027](https://nomadswipe.com/data/long-weekends-2027.html), em inglês, com downloads em CSV e calendário). Citar como: Chertkov, G. (2026). NomadSwipe long weekends and bridge days 2027. Zenodo. [https://doi.org/10.5281/zenodo.25218224](https://doi.org/10.5281/zenodo.25218224). CC-BY-4.0.
+- Em 27 de dezembro de 2026, 105 feriados prolongados e dias de ponte em 2027 em 13 países ([long weekends 2027](https://nomadswipe.com/data/long-weekends-2027.html), em inglês, com downloads em CSV e calendário). Citar como: Chertkov, G. (2026). NomadSwipe long weekends and bridge days 2027. Zenodo. [https://doi.org/10.5281/zenodo.25218224](https://doi.org/10.5281/zenodo.25218224). CC-BY-4.0.
 
 - Em 10 de dezembro de 2026, bugs e travamentos são o motivo mais citado para abandonar um app de viagem: 28% de 60 avaliações de poucas estrelas no Google Play de seis planejadores concorrentes ([Estatísticas de viagem 2026](https://nomadswipe.com/pt/data/travel-planning-statistics.html); método em [why people quit trip apps](https://nomadswipe.com/research/why-people-quit-trip-apps.html), em inglês). Citar como: NomadSwipe (2026). Travel planning statistics 2026: 25 sourced figures. https://nomadswipe.com/data/travel-planning-statistics.html. CC BY 4.0.
 
@@ -12382,7 +12382,7 @@ As imagens com números (PNG, em inglês) são gráficos nossos: uso livre com c
 
 - [Estatísticas de planejamento de viagens: 25 números](https://nomadswipe.com/press/media/nomadswipe-stat-travel-planning-statistics-1200x675.png) (PNG, 1200x675, com data e fonte)
 
-- [Feriados prolongados de 2027: 104](https://nomadswipe.com/press/media/nomadswipe-stat-long-weekends-2027-1200x675.png) (PNG, 1200x675, com data e fonte)
+- [Feriados prolongados de 2027: 105](https://nomadswipe.com/press/media/nomadswipe-stat-long-weekends-2027-1200x675.png) (PNG, 1200x675, com data e fonte)
 
 - [Por que as pessoas abandonam apps de viagem: 28%](https://nomadswipe.com/press/media/nomadswipe-stat-why-people-quit-1200x675.png) (PNG, 1200x675, com data e fonte)
 
@@ -13652,7 +13652,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 #### Key facts
 
-- TripIt's Copy Plan article says you can copy any travel plan into a new or existing trip on its website and Android app, edit the copy and save. It describes copying a plan, not a whole trip.
+- TripIt's Copy Plan article says you can copy any travel plan into a new or existing trip on its website and Android app, edit the copy and save. It describes copying a plan, not a whole trip. If that is not enough, see our [list of alternatives to TripIt](https://nomadswipe.com/alternatives/tripit-alternatives.html).
 
 - Wanderlog's help center documents changing a trip's dates "without messing up the order of your itinerary" and selecting several places to copy or move between lists and days. Searches there for "duplicate" and "template" returned no articles, so a duplicate-trip option is not documented on its help pages on 21 Dec 2026.
 
@@ -13676,7 +13676,7 @@ AppCopy or reuse a tripWhat it keeps for next seasonWhere we read it
 
 [Wanderlog](https://nomadswipe.com/alternatives/trip-planner-save-route-reuse-next-season.html#wanderlog)Duplicate trip or template: not documented on its help pages on 21 Dec 2026. Documented: change a trip's dates; copy or move places between lists and daysFree tier lists unlimited places; Pro Annual from $39.99 a year adds export to Google Maps[Wanderlog Help Center](https://help.wanderlog.com/hc/en-us), [wanderlog.com/pro](https://wanderlog.com/pro)
 
-[Google Maps lists](https://nomadswipe.com/alternatives/trip-planner-save-route-reuse-next-season.html#google-maps)Copy a list: not documented on the page we readSaved places findable on any computer, phone or tablet
+[Google Maps lists](https://nomadswipe.com/alternatives/trip-planner-save-route-reuse-next-season.html#google-maps)Copy a list: not documented on
 
 ## Brasileiros em Portugal: primeiras semanas em Lisboa e Porto | NomadSwipe
 

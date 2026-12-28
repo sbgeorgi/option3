@@ -52,8 +52,11 @@ const SLUG = /^[a-z0-9-]{1,80}$/;
 // Free tools and partner pages whose views are counted. A new page goes here and in NOT_ARTICLE (nomadswipe-growth/tools/funnel.py); anything else is not counted.
 const PAGES = new Set(("carry-on-size country-card currency day-count daylight distance-between-cities email-your-trip esim-data-calculator holidays how-many-days import-google-maps-list itinerary-template itinerary-to-map jet-lag layover packing-list passport-validity plug-and-voltage power-bank-check pto-stretcher schengen-calculator tourist-tax travel-diary trip-app-cost-calculator visa-for-indian-passport "
   + "for-cafes for-colivings for-coworking for-creators for-guides for-hostels for-hosts for-tourism-offices for-travel-agents "
-  + "es/calculadora-schengen es/convertidor-de-moneda es/presupuesto-viaje-dolar-tarjeta pt/calculadora-esim pt/calculadora-iof-viagem pt/calculadora-schengen pt/lista-de-mala pt/para-agentes pt/power-bank-aviao pt/preciso-de-visto pt/validade-do-passaporte id/calculadora-esim").split(" "));
-const page = (p) => { const m = p.match(/^\/(.+)\.html$/); return m && PAGES.has(m[1]) ? m[1].replace("/", "-") : null; };
+  + "es/calculadora-schengen es/convertidor-de-moneda es/presupuesto-viaje-dolar-tarjeta pt/calculadora-esim pt/calculadora-iof-viagem pt/calculadora-schengen pt/lista-de-mala pt/para-agentes pt/power-bank-aviao pt/preciso-de-visto pt/validade-do-passaporte id/calculadora-esim "
+  + "about about/how-we-check account-deletion creators mcp-docs press press/faq press/ideas support venue-codes "
+  + "data/charts/index data/city-places data/coworking-spaces-by-city data/index data/long-weekends-2027 data/travel-planning-statistics research/why-people-quit-trip-apps "
+  + "es/data/puentes-2027 es/semana-santa-2027 pt/brasileiros-em-portugal pt/carnaval-2027 pt/data/feriados-prolongados-2027 pt/data/travel-planning-statistics pt/imprensa pt/index pt/intercambio pt/suporte").split(" ")); // legal pages stay uncounted
+const page = (p) => { const m = p.replace(/\/$/, "/index.html").match(/^\/(.+)\.html$/); return m && PAGES.has(m[1]) ? m[1].replace(/\/index$/, "").replaceAll("/", "-") : null; };
 function viewOf(h, url, method) {
   if (method !== "GET" || h.get("sec-fetch-mode") !== "navigate" || h.get("sec-fetch-dest") !== "document") return null;
   if (prefetched(h) || !isHuman(h.get("user-agent")) || optedOut(h)) return null;
@@ -73,7 +76,8 @@ function viewOf(h, url, method) {
     : !host ? "direct"
     : host === u.hostname.toLowerCase().replace(/^www\./, "") ? "internal"
     : SEARCH.some((r) => r.test(host)) || host === "com.google.android.googlequicksearchbox" ? "search" : "other";
-  return { slug, what: "view-" + src };
+  const engine = src !== "search" ? null : /(^|\.)google\./.test(host) ? "se-google" : /(^|\.)bing\.com$/.test(host) ? "se-bing" : /(^|\.)duckduckgo\.com$/.test(host) ? "se-ddg" : "se-other";
+  return { slug, what: "view-" + src, engine };
 }
 
 export default async (request, context) => {
@@ -85,7 +89,7 @@ export default async (request, context) => {
       else await send(hit, context.ip);
     }
     const v = viewOf(request.headers, request.url, request.method);
-    if (v) { const job = later(context, count(v.slug, v.what, device(ua))); if (job) await job; }
+    if (v) { const d = device(ua), job = later(context, Promise.all([count(v.slug, v.what, d), v.engine && count(v.slug, v.engine, d)])); if (job) await job; }
   } catch {}
 };
 
