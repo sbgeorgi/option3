@@ -32,6 +32,7 @@ CITIES = [
   ("tucson", "Tucson", "United States", "US", 195, 2), ("buenos-aires", "Buenos Aires", "Argentina", "AR", 94, 0),
   ("mexico-city", "Mexico City", "Mexico", "MX", 164, 1), ("barcelona", "Barcelona", "Spain", "ES", 89, 2),
 ]
+OBSERVED = ("2027-06-18", "2027-12-24", "2027-12-31")  # US Fridays before a Saturday holiday: Federal Reserve Banks stay open (federalreserve.gov/aboutthefed/k8.htm, read 2026-12-27)
 FRIDAY_DAYS = ("2026-12-25", "2027-01-01")  # the two Fridays Bad037c measured
 
 
@@ -60,6 +61,9 @@ def calendar(slug, city, country, cc, n, closed):
         d, name = row.split(" ", 1)
         end = (date.fromisoformat(d) + timedelta(days=1)).strftime("%Y%m%d")
         desc = f"National public holiday in {country}: banks, offices and many shops close, and opening hours can change. Source: {src}."
+        if cc == "US" and d in OBSERVED:
+            read = src.replace("14 December", "27 December") if d == "2027-12-31" else src
+            desc = f"Federal day off in {country}, because the holiday itself is a Saturday: federal offices close, while many banks and shops stay open. Source: {read}."
         if d in FRIDAY_DAYS:
             desc += f" In NomadSwipe's stored hours for {city}, {closed} of {n} places are listed as closed on Fridays (9 December 2026)."
         desc += f" Plan {city} by swiping real places: {SITE}/go/app/ics/{slug}?d={slug}"
