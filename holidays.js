@@ -30,10 +30,11 @@
       return m;
     }, function () { return {}; });
   }
-  // Nager moves Mexico's 1 May to Friday when it is a Saturday (the law does not) and calls Brazil's Corpus Christi a public holiday.
+  // Nager moves Mexico's 1 May and 1 January to Friday when they are a Saturday (the law does not) and calls Brazil's Corpus Christi a public holiday.
   function corrected(cc, list) {
     return list.map(function (h) {
       if (cc === 'MX' && /-04-30$/.test(h.date) && h.name === 'Labour Day') return Object.assign({}, h, { date: h.date.slice(0, 4) + '-05-01' });
+      if (cc === 'MX' && /-12-31$/.test(h.date) && h.name === "New Year's Day") return Object.assign({}, h, { date: (+h.date.slice(0, 4) + 1) + '-01-01' });
       if (cc === 'BR' && h.name === 'Corpus Christi') return Object.assign({}, h, { types: ['Optional'] });
       return h;
     });

@@ -73,7 +73,7 @@
     return { c: c && Object.prototype.hasOwnProperty.call(countries, c) ? c : null, days: /^\d{1,2}$/.test(n || "") && +n >= 1 && +n <= 40 ? +n : null };
   }
 
-  var nice = function (s) { return new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); };
+  var nice = function (s) { return new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: s < "2028" ? undefined : "numeric", timeZone: "UTC" }); };
 
   var ymd = function (s) { return s.replace(/-/g, ""); };
   var dayAfter = function (s) { return iso((Date.parse(s) - Y0) / DAY + 1); };
@@ -141,7 +141,7 @@
         var c = data.countries[sel.value], wins = plan(c.holidays, +days.value), used = {};
         var total = wins.reduce(function (s, w) { return s + w.days; }, 0), cost = wins.reduce(function (s, w) { return s + w.cost; }, 0);
         if (!wins.length) return say("<p>No break fits in " + esc(days.value) + " leave days.</p>");
-        say('<p class="ok">' + cost + " leave days become " + total + " days off in " + wins.length + " break" + (wins.length > 1 ? "s" : "") + " in 2027 (" + esc(c.name) + ").</p><ol class=\"pto\">" + wins.map(function (w) {
+        say('<p class="ok">' + cost + " leave days become " + total + " days off in " + wins.length + " break" + (wins.length > 1 ? "s" : "") + " (" + esc(c.name) + ", 2027 holidays).</p><ol class=\"pto\">" + wins.map(function (w) {
           var cs = cities(w, data.cities, c.region, used, 2);
           return "<li><strong>" + nice(w.start) + " to " + nice(w.end) + ": " + w.days + " days off</strong> for " + w.cost + " leave day" + (w.cost > 1 ? "s" : "") + ".<br>Take off: " + w.leave.map(nice).join(", ") +
             (w.holidays.length ? ".<br>Holidays inside: " + w.holidays.map(function (h) { return esc(h[1]) + " (" + nice(h[0]) + ")"; }).join(", ") : "") +

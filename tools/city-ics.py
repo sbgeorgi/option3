@@ -92,6 +92,7 @@ def check(root="."):
         unfolded = t.replace("\r\n ", "").split("\r\n")
         ev = [i for i, x in enumerate(unfolded) if x == "BEGIN:VEVENT"]
         assert len(ev) == len(HOL[cc]) == unfolded.count("END:VEVENT") and len(ev) >= 8, slug
+        assert f'<th scope="row">{city}</th><td>{country}</td><td>{len(ev)}</td>' in page, f"{slug}: event count on data/city-calendars.html is stale"
         uids = [x for x in unfolded if x.startswith("UID:")]
         assert len(set(uids)) == len(uids) == len(ev), f"{slug}: UIDs unique"
         assert unfolded.count(f"DTSTAMP:{STAMP}") == len(ev)
