@@ -1,10 +1,10 @@
 // PTO stretcher: best 2027 breaks for N leave days from bundled Nager.Date holidays (data/pto-stretcher-2027.json). Runs in the browser, no key.
 (function () {
   "use strict";
-  var DAY = 864e5, Y0 = Date.UTC(2027, 0, 1), N = 365; // 2027 is not a leap year
+  var DAY = 864e5, Y0 = Date.UTC(2027, 0, 1), N = 367; // 2027 plus the weekend of 1-2 January 2028, which follows Friday 31 December
   var iso = function (i) { return new Date(Y0 + i * DAY).toISOString().slice(0, 10); };
 
-  // Off days of 2027 (weekends + the country's holidays) as a boolean array indexed by day of year. shortcut: 2027 only, so a break touching 1 Jan or 31 Dec is cut there.
+  // Off days of 2027 (weekends + the country's holidays) as a boolean array indexed by day of year. shortcut: 1 Jan 2027 to 2 Jan 2028 only, so a longer break over either new year is cut there.
   function offDays(holidays) {
     var off = [], hol = {};
     holidays.forEach(function (h) { hol[h[0]] = h[1]; });

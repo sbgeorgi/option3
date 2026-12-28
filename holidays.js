@@ -56,7 +56,9 @@
     var y1 = +from.slice(0, 4), y2 = +to.slice(0, 4);
     if (y2 - y1 > 2) return Promise.reject(new Error('Keep the trip under three calendar years.'));
     var jobs = [];
-    for (var y = y1; y <= y2; y++) jobs.push(holidays(cc, y, f, store));
+    // A Saturday New Year's Day in the US is observed on 31 December, and Nager.Date lists that day under the next year.
+    var last = cc === 'US' && to.slice(5) === '12-31' ? y2 + 1 : y2;
+    for (var y = y1; y <= last; y++) jobs.push(holidays(cc, y, f, store));
     return Promise.all(jobs).then(function (lists) {
       var seen = {}, out = [];
       [].concat.apply([], lists).forEach(function (h) {

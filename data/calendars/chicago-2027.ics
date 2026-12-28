@@ -181,4 +181,18 @@ URL:https://nomadswipe.com/go/app/ics/chicago?d=chicago
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:chicago-2027-12-31-12@nomadswipe.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Chicago: New Year's Day 2028 (observed)
+DESCRIPTION:National public holiday in United States: banks\, offices and m
+ any shops close\, and opening hours can change. Source: Nager.Date (date.n
+ ager.at)\, national holidays\, read 14 December 2026. Plan Chicago by swip
+ ing real places: https://nomadswipe.com/go/app/ics/chicago?d=chicago
+URL:https://nomadswipe.com/go/app/ics/chicago?d=chicago
+CATEGORIES:Public holiday
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR

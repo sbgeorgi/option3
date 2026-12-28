@@ -29,12 +29,12 @@ test("plan matches exhaustive search for every country and 1-12 leave days", () 
   }
 });
 
-test("breaks stay inside 2027, do not overlap, and never use more leave than given", () => {
+test("breaks stay between 1 January 2027 and 2 January 2028, do not overlap, and never use more leave than given", () => {
   for (const c of Object.values(data.countries)) for (const L of [1, 5, 10, 25]) {
     const p = plan(c.holidays, L);
     assert.ok(p.reduce((s, w) => s + w.cost, 0) <= L);
     p.forEach((w, i) => {
-      assert.ok(w.start >= "2027-01-01" && w.end <= "2027-12-31");
+      assert.ok(w.start >= "2027-01-01" && w.end <= "2028-01-02");
       assert.equal(w.leave.length, w.cost);
       if (i) assert.ok(w.start > p[i - 1].end);
     });
@@ -44,6 +44,12 @@ test("breaks stay inside 2027, do not overlap, and never use more leave than giv
 test("one leave day around a Tuesday holiday gives a 4-day break (Portugal, Carnival Tue 9 Feb 2027)", () => {
   const p = plan([["2027-02-09", "Carnival"]], 1); // only that holiday: Mon 8 Feb is the bridge day
   assert.ok(p.some((w) => w.start === "2027-02-06" && w.end === "2027-02-09" && w.days === 4 && w.leave[0] === "2027-02-08"));
+});
+
+test("US: Friday 31 December 2027 is off, so a break can run to Sunday 2 January 2028", () => {
+  const last = plan(data.countries.US.holidays, 10).at(-1);
+  assert.equal(last.end, "2028-01-02");
+  assert.ok(last.holidays.some((h) => h[0] === "2027-12-31") && !last.leave.includes("2027-12-31"));
 });
 
 test("input outside 1-40 days is rejected", () => {
