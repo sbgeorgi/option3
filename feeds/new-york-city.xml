@@ -4,15 +4,8 @@
   <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feeds/new-york-city.xml"/>
   <link rel="alternate" type="text/html" href="https://nomadswipe.com/cities/new-york-city.md"/>
   <id>https://nomadswipe.com/feeds/new-york-city.xml</id>
-  <updated>2026-12-27T10:37:29Z</updated>
+  <updated>2026-12-24T00:33:49Z</updated>
   <author><name>NomadSwipe</name></author>
-  <entry>
-    <title>Added to the New York City deck: The High Line</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
-    <id>tag:nomadswipe.com,2026:new:poi-demo-high-line</id>
-    <updated>2026-12-27T10:37:29Z</updated>
-    <summary>Park. Photo: Jakub Hałun, CC BY 4.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
   <entry>
     <title>Added to the New York City deck: Winter Village at Bryant Park</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
@@ -145,5 +138,12 @@
     <id>tag:nomadswipe.com,2026:new:poi-v2-7b080018-4969-589a-acc9-a3d166ebacf5</id>
     <updated>2026-12-23T13:49:02Z</updated>
     <summary>Museum. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>Added to the New York City deck: Madison Square Park</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/new-york-city?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-new-york-city"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-c820ce83-ea93-5257-a7d6-cc2ae64b334d</id>
+    <updated>2026-12-23T13:49:02Z</updated>
+    <summary>Park. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
 </feed>

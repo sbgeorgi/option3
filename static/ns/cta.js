@@ -147,7 +147,7 @@
   }
   // Android phones: fixed bottom Play bar (fixed, so no layout shift), counted as placement "bar" via /go/; dismissal lasts the session; the AI strip wins when both apply
   var barOff = false; try { barOff = sessionStorage.getItem("ns-bar-off") === "1"; } catch (e) {}
-  if (android && /Mobile/.test(ua) && !d.querySelector(".ns-ai") && !barOff && /^[a-z0-9-]{1,80}$/.test(slug) && slug !== "home" && slug !== "iphone") {
+  if (android && /Mobile/.test(ua) && !d.querySelector(".ns-ai") && !barOff && /^[a-z0-9-]{1,80}$/.test(slug) && slug !== "home" && slug !== "iphone" && slug !== "travel-diary") { // the diary app shows its own store buttons (B7ccefc)
     var bar = d.createElement("div");
     bar.className = "ns-bar";
     bar.innerHTML = '<a class="ns-bar__go" href="/go/play/bar/' + slug + '" rel="nofollow"><b>' + T("Free on Google Play") + '</b><span>' + T("Swipe this into a trip plan") + '</span><i>' + T("Get") + '</i></a><button type="button" aria-label="' + T("Close") + '">&times;</button>';

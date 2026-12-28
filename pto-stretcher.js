@@ -1,10 +1,10 @@
 // PTO stretcher: best 2027 breaks for N leave days from bundled Nager.Date holidays (data/pto-stretcher-2027.json). Runs in the browser, no key.
 (function () {
   "use strict";
-  var DAY = 864e5, Y0 = Date.UTC(2027, 0, 1), N = 365; // 2027 is not a leap year
+  var DAY = 864e5, Y0 = Date.UTC(2027, 0, 1), N = 368; // 2027 plus 1-3 January 2028: a weekend, then the UK's substitute New Year's Day
   var iso = function (i) { return new Date(Y0 + i * DAY).toISOString().slice(0, 10); };
 
-  // Off days of 2027 (weekends + the country's holidays) as a boolean array indexed by day of year. shortcut: 2027 only, so a break touching 1 Jan or 31 Dec is cut there.
+  // Off days of 2027 (weekends + the country's holidays) as a boolean array indexed by day of year. shortcut: 1 Jan 2027 to 3 Jan 2028 only, so a longer break over either new year is cut there.
   function offDays(holidays) {
     var off = [], hol = {};
     holidays.forEach(function (h) { hol[h[0]] = h[1]; });
@@ -73,7 +73,7 @@
     return { c: c && Object.prototype.hasOwnProperty.call(countries, c) ? c : null, days: /^\d{1,2}$/.test(n || "") && +n >= 1 && +n <= 40 ? +n : null };
   }
 
-  var nice = function (s) { return new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); };
+  var nice = function (s) { return new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: s < "2028" ? undefined : "numeric", timeZone: "UTC" }); };
 
   var ymd = function (s) { return s.replace(/-/g, ""); };
   var dayAfter = function (s) { return iso((Date.parse(s) - Y0) / DAY + 1); };
@@ -141,7 +141,7 @@
         var c = data.countries[sel.value], wins = plan(c.holidays, +days.value), used = {};
         var total = wins.reduce(function (s, w) { return s + w.days; }, 0), cost = wins.reduce(function (s, w) { return s + w.cost; }, 0);
         if (!wins.length) return say("<p>No break fits in " + esc(days.value) + " leave days.</p>");
-        say('<p class="ok">' + cost + " leave days become " + total + " days off in " + wins.length + " break" + (wins.length > 1 ? "s" : "") + " in 2027 (" + esc(c.name) + ").</p><ol class=\"pto\">" + wins.map(function (w) {
+        say('<p class="ok">' + cost + " leave days become " + total + " days off in " + wins.length + " break" + (wins.length > 1 ? "s" : "") + " (" + esc(c.name) + ", 2027 holidays).</p><ol class=\"pto\">" + wins.map(function (w) {
           var cs = cities(w, data.cities, c.region, used, 2);
           return "<li><strong>" + nice(w.start) + " to " + nice(w.end) + ": " + w.days + " days off</strong> for " + w.cost + " leave day" + (w.cost > 1 ? "s" : "") + ".<br>Take off: " + w.leave.map(nice).join(", ") +
             (w.holidays.length ? ".<br>Holidays inside: " + w.holidays.map(function (h) { return esc(h[1]) + " (" + nice(h[0]) + ")"; }).join(", ") : "") +

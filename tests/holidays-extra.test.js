@@ -41,6 +41,18 @@ test("a year the extra file does not cover returns nothing, never a wrong list",
   assert.deepEqual(await inTrip("TH", "2026-12-20", "2026-12-31", f, mem()), []);
 });
 
+test("US trip ending 31 December also reads next year's list, where the observed New Year's Day sits", async () => {
+  const g = (u) => (u.includes("/PublicHolidays/") && u.endsWith("/US")
+    ? Promise.resolve({ ok: true, json: () => Promise.resolve(u.includes("2028") ? [{ date: "2027-12-31", name: "New Year's Day" }, { date: "2028-01-17", name: "MLK" }] : [{ date: "2027-12-24", name: "Christmas Day" }]) }) : f(u));
+  assert.deepEqual((await inTrip("US", "2027-12-28", "2027-12-31", g, mem())).map((h) => h.date), ["2027-12-31"]);
+});
+
+test("Mexico keeps New Year's Day on its Saturday, 1 January 2028", async () => {
+  const g = (u) => (u.includes("/PublicHolidays/") && u.endsWith("/MX")
+    ? Promise.resolve({ ok: true, json: () => Promise.resolve(u.includes("2028") ? [{ date: "2027-12-31", name: "New Year's Day" }] : []) }) : f(u));
+  assert.deepEqual((await inTrip("MX", "2027-12-28", "2028-01-02", g, mem())).map((h) => h.date), ["2028-01-01"]);
+});
+
 test("Nager countries are unchanged and survive a failed extras load", async () => {
   const bad = (u) => (u.startsWith("/data/") ? Promise.reject(new Error("offline")) : f(u));
   for (const fx of [f, bad]) {

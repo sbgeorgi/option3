@@ -23,7 +23,7 @@ test("days when only banks close are not listed as public holidays", () => {
 
 test("the United Kingdom rows are the England and Wales bank holidays", () => {
   assert.deepEqual(csv.GB, ENGLAND_WALES);
-  assert.deepEqual(planner("GB"), ENGLAND_WALES);
+  assert.deepEqual(planner("GB"), [...ENGLAND_WALES, "2028-01-03"]);
 });
 
 test("the trip tool corrects the same two Nager rows", async () => {
