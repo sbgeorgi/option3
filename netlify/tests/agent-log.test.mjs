@@ -92,6 +92,8 @@ test("view slug and source mapping", async () => {
   await one("/get", "https://google.com/", "view-search", "get");
   await one("/get.html", undefined, "view-direct", "get");
   await one("/iphone.html", undefined, "view-direct", "iphone");
+  await one("/discover?utm_source=nomadswipe.com", "https://nomadswipe.com/", "view-internal", "discover"); // the web deck (B0f85e7)
+  await one("/swiper", undefined, "view-direct", "swiper");
   await one("/alternatives/x-y.html", undefined, "view-direct", "x-y", { ctx: false }); // no waitUntil: still counted
 });
 

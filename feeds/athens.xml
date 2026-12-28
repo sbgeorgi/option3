@@ -4,8 +4,22 @@
   <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feeds/athens.xml"/>
   <link rel="alternate" type="text/html" href="https://nomadswipe.com/cities/athens.md"/>
   <id>https://nomadswipe.com/feeds/athens.xml</id>
-  <updated>2026-12-25T22:01:09Z</updated>
+  <updated>2026-12-27T22:25:05Z</updated>
   <author><name>NomadSwipe</name></author>
+  <entry>
+    <title>Added to the Athens deck: Monastiraki</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/athens?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-athens"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-66aef38b-8fd3-550a-a3ac-527fc493ecbc</id>
+    <updated>2026-12-27T22:25:05Z</updated>
+    <summary>Tourist attraction. Square and neighborhood in Athens, Greece. Photo: George E. Koronaios, CC BY-SA 4.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>Added to the Athens deck: Odeon of Herodes Atticus</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/athens?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-athens"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-5b2b84c2-4cfa-51cf-aaa0-3312dbe1af8c</id>
+    <updated>2026-12-27T22:25:05Z</updated>
+    <summary>Historical landmark. Ancient theater in Athens Acropolis. Photo: Robert Anders from Hamburg, Germany, CC BY 2.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
   <entry>
     <title>Added to the Athens deck: Acropolis of Athens</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/athens?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-athens"/>
@@ -131,19 +145,5 @@
     <id>tag:nomadswipe.com,2026:new:poi-5aa0de24</id>
     <updated>2026-05-02T03:02:02Z</updated>
     <summary>Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>Added to the Athens deck: Spiaggia</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/athens?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-athens"/>
-    <id>tag:nomadswipe.com,2026:new:poi-64c7f0cc</id>
-    <updated>2026-05-02T03:02:02Z</updated>
-    <summary>Beach. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>Added to the Athens deck: Art Zone 42</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/athens?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-athens"/>
-    <id>tag:nomadswipe.com,2026:new:poi-734b3050</id>
-    <updated>2026-05-02T03:02:01Z</updated>
-    <summary>Artgallery. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
 </feed>

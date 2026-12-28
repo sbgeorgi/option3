@@ -13,14 +13,14 @@ const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebK
 
 // Runs the real cta.js on a page with one authored QR row (.ns-ask .ns-desk) and returns what it appended to the row.
 function run(ua, { lang = "en", slug = "barcelona-2-day-itinerary", mouse = true, rows = 1, deckLink = false } = {}) {
-  const added = [], events = [], listeners = {};
+  const added = [], events = [], inBody = [], listeners = {};
   const row = { querySelector: () => null, querySelectorAll: () => [], appendChild: (x) => added.push(x) };
   const el = () => ({ style: {}, setAttribute() {}, appendChild() {}, addEventListener() {}, querySelector: () => ({ addEventListener() {} }) });
   const doc = {
     currentScript: { getAttribute: (k) => (k === "data-slug" ? slug : null) },
     documentElement: { lang, classList: { add() {}, contains: () => false } },
     head: { appendChild() {} },
-    body: { appendChild() {}, insertBefore() {}, style: {} },
+    body: { appendChild: (x) => inBody.push(x), insertBefore() {}, style: {} },
     referrer: "",
     querySelector: () => null,
     querySelectorAll: (s) => (s.includes(".ns-ask .ns-desk") ? Array(rows).fill(row)
@@ -41,7 +41,7 @@ function run(ua, { lang = "en", slug = "barcelona-2-day-itinerary", mouse = true
   vm.runInNewContext(SRC, sandbox);
   const link = added.find((a) => String(a.href).startsWith("/go/play/remote/"));
   const click = (a) => listeners.click({ target: { closest: (s) => (s.includes("play.google.com") ? { getAttribute: (k) => (k === "href" ? a.href : null) } : null) } });
-  return { link, click, events, added };
+  return { link, click, events, added, inBody };
 }
 
 test("computer: the QR row gets the remote-install link in the page language", () => {
@@ -88,4 +88,11 @@ test("an article's first QR row gets one link to the deck in this browser, in th
   assert.equal(deck({ lang: "de" }).length, 0);
   assert.equal(deck({ slug: "" }).length, 0);
   assert.equal(deck({ deckLink: true }).length, 0);
+});
+
+test("Android phone: guide pages get the bottom Play bar, the diary app does not", () => {
+  const phone = ANDROID.includes("Mobile") ? ANDROID : ANDROID + " Mobile";
+  const bars = (slug) => run(phone, { mouse: false, slug }).inBody.filter((x) => x.className === "ns-bar").length;
+  assert.equal(bars("barcelona-2-day-itinerary"), 1);
+  assert.equal(bars("travel-diary"), 0);
 });

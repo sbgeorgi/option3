@@ -4,8 +4,36 @@
   <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feeds/rome.xml"/>
   <link rel="alternate" type="text/html" href="https://nomadswipe.com/cities/rome.md"/>
   <id>https://nomadswipe.com/feeds/rome.xml</id>
-  <updated>2026-12-23T08:14:04Z</updated>
+  <updated>2026-12-27T22:25:05Z</updated>
   <author><name>NomadSwipe</name></author>
+  <entry>
+    <title>Added to the Rome deck: Piazza del Popolo</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rome?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rome"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-b1f965dc-0aad-517e-a046-a4d28b9afb78</id>
+    <updated>2026-12-27T22:25:05Z</updated>
+    <summary>Tourist attraction. Square in Rome, Italy. Photo: Apaleutos25, CC BY-SA 4.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>Added to the Rome deck: Pincian Hill</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rome?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rome"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-82b7c5d7-2b56-58ec-8ebf-d9e2e6e24527</id>
+    <updated>2026-12-27T22:25:05Z</updated>
+    <summary>Tourist attraction. Hill in Rome, Italy. Photo: Sonse, CC BY 2.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>Added to the Rome deck: Roman Forum</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rome?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rome"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-d47dc8ed-6f6c-5aad-8317-114ca9df778c</id>
+    <updated>2026-12-27T22:25:05Z</updated>
+    <summary>Historical landmark. Ruins of the centre of ancient Rome. Photo: Wolfgang Moroder, CC BY-SA 3.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>Added to the Rome deck: Santa Maria in Trastevere</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rome?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rome"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-5ffb6ed9-4a1f-5669-9955-e51335b4d997</id>
+    <updated>2026-12-27T22:25:05Z</updated>
+    <summary>Place of worship. Church on the main square of Trastevere, Rome. Photo: NateBergin, CC BY 4.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
   <entry>
     <title>Added to the Rome deck: National Gallery of Modern and Contemporary Art</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rome?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rome"/>
@@ -117,33 +145,5 @@
     <id>tag:nomadswipe.com,2026:new:poi-v2-8c08f04f-45ad-5f00-b6e0-1f3a2353e6ed</id>
     <updated>2026-12-23T08:09:42Z</updated>
     <summary>Irish pub. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>Added to the Rome deck: TheGusto Cucina con Enoteca</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rome?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-5bab969e-2da6-5f59-8cf2-53998b80ac89</id>
-    <updated>2026-12-23T08:09:42Z</updated>
-    <summary>Italian. Italian restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>Added to the Rome deck: Chinappi Seafood Restaurant</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rome?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-febaec6f-9789-5a4a-bec7-aa1381df8fe5</id>
-    <updated>2026-12-23T07:14:54Z</updated>
-    <summary>Seafood. Seafood restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>Added to the Rome deck: Domò Sushi</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rome?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-d3541e57-801e-51e4-b857-8900a43d94ca</id>
-    <updated>2026-12-23T07:14:54Z</updated>
-    <summary>Sushi bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>Added to the Rome deck: Kilo Restaurant</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/rome?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-rome"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-4951c76e-c993-5107-9ddd-b8a979d77d65</id>
-    <updated>2026-12-23T07:14:54Z</updated>
-    <summary>Meat. Meat restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
 </feed>

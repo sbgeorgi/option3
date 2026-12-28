@@ -4,8 +4,29 @@
   <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feeds/barcelona.xml"/>
   <link rel="alternate" type="text/html" href="https://nomadswipe.com/cities/barcelona.md"/>
   <id>https://nomadswipe.com/feeds/barcelona.xml</id>
-  <updated>2026-12-25T22:01:09Z</updated>
+  <updated>2026-12-27T22:25:05Z</updated>
   <author><name>NomadSwipe</name></author>
+  <entry>
+    <title>Added to the Barcelona deck: Casa Milà</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/barcelona?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-barcelona"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-fee99b94-1527-5854-acbb-480cb767eded</id>
+    <updated>2026-12-27T22:25:05Z</updated>
+    <summary>Historical landmark. Apartment building in Barcelona, designed by Antoni Gaudí. Photo: Thomas Ledl, CC BY-SA 4.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>Added to the Barcelona deck: Parc de la Ciutadella</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/barcelona?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-barcelona"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-66c6744b-8d0e-5f2d-8203-d34e51b45e74</id>
+    <updated>2026-12-27T22:25:05Z</updated>
+    <summary>Park. Urban park in Barcelona. Photo: Bernard Gagnon, CC BY-SA 3.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
+  <entry>
+    <title>Added to the Barcelona deck: Turó de la Rovira</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/barcelona?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-barcelona"/>
+    <id>tag:nomadswipe.com,2026:new:poi-v2-5471a608-a3ab-54a8-ad33-4b63655fdf4f</id>
+    <updated>2026-12-27T22:25:05Z</updated>
+    <summary>Tourist attraction. Mountain in Spain. Photo: Canaan, CC BY-SA 3.0, Wikimedia Commons. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
+  </entry>
   <entry>
     <title>Added to the Barcelona deck: Aquarium Barcelona</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/barcelona?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-barcelona"/>
@@ -124,26 +145,5 @@
     <id>tag:nomadswipe.com,2026:new:poi-v2-fd049750-b409-5d1b-bca1-cf18cbaf0283</id>
     <updated>2026-12-23T07:14:44Z</updated>
     <summary>Art gallery. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>Added to the Barcelona deck: La Clara Restaurant</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/barcelona?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-barcelona"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-84082acd-aa3e-5d43-b0c4-31bc84c73fb3</id>
-    <updated>2026-12-23T07:14:44Z</updated>
-    <summary>Mediterranean. Mediterranean restaurant. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>Added to the Barcelona deck: Rambla De Mar</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/barcelona?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-barcelona"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-3088b062-f252-58a0-b55e-73816c3b4495</id>
-    <updated>2026-12-23T07:14:44Z</updated>
-    <summary>Tourist attraction. Attractions &amp; activities. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
-  </entry>
-  <entry>
-    <title>Added to the Barcelona deck: RAO Restaurant</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/go/app/feed/barcelona?utm_source=city-feed&amp;utm_medium=atom&amp;utm_content=city-barcelona"/>
-    <id>tag:nomadswipe.com,2026:new:poi-v2-ab491535-3f11-5d8a-99aa-a4578fc41bed</id>
-    <updated>2026-12-23T07:14:44Z</updated>
-    <summary>Tapas bar. Swipe this city in NomadSwipe, free on Android and iPhone.</summary>
   </entry>
 </feed>
