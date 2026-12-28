@@ -21,6 +21,22 @@ test("null, query dropped, long path cut", () => {
   assert.equal(classify("ClaudeBot", null, U + "?a=1").path, "/alternatives/x.html");
   assert.equal(classify("ClaudeBot", null, "https://a.com/" + "a".repeat(300)).path.length, 200);
 });
+test("feed readers and calendar apps, only on feeds and .ics; MCP clients only on POST /mcp", () => {
+  const at = (ua, path, method) => classify(ua, null, "https://nomadswipe.com" + path, method);
+  assert.deepEqual(at("Google-Calendar-Importer", "/best-time.ics"), { agent: "Google-Calendar", kind: "subscribe", path: "/best-time.ics" });
+  assert.equal(at("iOS/18.1 (22B83) dataaccessd/1.0", "/best-time.ics").agent, "Apple-Calendar");
+  assert.equal(at("Feedly/1.0 (+http://www.feedly.com/fetcher.html; 3 subscribers)", "/feeds/athens.xml").agent, "Feedly");
+  assert.equal(at("Feedly/1.0", "/data/feed.xml").kind, "subscribe");
+  assert.equal(at("Feedly/1.0", "/alternatives/x.html"), null);
+  assert.equal(at(CHROME, "/feed.xml"), null);
+  assert.equal(at("ClaudeBot/1.0", "/feed.xml").kind, "fetch");
+  assert.deepEqual(at("openai-mcp/1.0.0", "/mcp", "POST"), { agent: "openai-mcp", kind: "mcp", path: "/mcp" });
+  assert.equal(at("claude-code/2.0", "/mcp", "POST").agent, "Claude");
+  assert.equal(at("python-httpx/0.27", "/mcp", "POST").agent, "python");
+  assert.equal(at(null, "/mcp", "POST").agent, "other");
+  assert.equal(at("node", "/mcp"), null);
+  assert.ok(!config.excludedPath.includes("/*.xml"));
+});
 test("inCidr", () => {
   assert.equal(inCidr("13.65.138.115", "13.65.138.112/28"), true);
   assert.equal(inCidr("13.65.138.128", "13.65.138.112/28"), false);

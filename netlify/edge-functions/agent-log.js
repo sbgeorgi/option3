@@ -4,13 +4,20 @@ const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZi
 import { device, isHuman, optedOut, prefetched, count, later } from "../lib/ns-count.js";
 const BOTS = ["ChatGPT-User", "OAI-SearchBot", "GPTBot", "PerplexityBot", "Perplexity-User", "Claude-User", "Claude-SearchBot", "ClaudeBot", "DuckAssistBot", "MistralAI-User", "meta-externalagent", "Amazonbot", "Google-CloudVertexBot", "Bytespider", "CCBot"];
 const REFS = ["chatgpt.com", "chat.openai.com", "perplexity.ai", "claude.ai", "gemini.google.com", "copilot.microsoft.com"];
+// Calendar apps and feed readers, counted by family on the .ics files and feeds only; MCP clients on POST /mcp only (Baa05a2).
+const READERS = [["Google-Calendar", /Google-Calendar-Importer/i], ["Apple-Calendar", /dataaccessd|CalendarAgent/i], ["Outlook", /Outlook|Microsoft\.Exchange/i], ["Feedly", /feedly/i], ["Inoreader", /inoreader/i], ["NetNewsWire", /NetNewsWire/i], ["Feedbin", /feedbin/i], ["NewsBlur", /NewsBlur/i], ["Thunderbird", /Thunderbird/i]];
+const MCP = [["openai-mcp", /openai-mcp/i], ["Claude-User", /Claude-User/], ["Claude", /claude/i], ["python", /python|httpx/i], ["node", /node|undici/i]];
+const family = (list, ua) => list.find(([, r]) => r.test(ua || ""))?.[0];
 const OAI = "https://openai.com/", PPX = "https://www.perplexity.ai/", ANT = "https://claude.com/crawling/bots.json";
 const RANGE_URL = { "ChatGPT-User": OAI + "chatgpt-user.json", "OAI-SearchBot": OAI + "searchbot.json", GPTBot: OAI + "gptbot.json", PerplexityBot: PPX + "perplexitybot.json", "Perplexity-User": PPX + "perplexity-user.json", "Claude-User": ANT, "Claude-SearchBot": ANT, ClaudeBot: ANT };
 
-export function classify(ua, referer, url) {
+export function classify(ua, referer, url, method = "GET") {
   const u = new URL(url), path = u.pathname.replace(/^((\/[a-z]{2})?\/[tm]\/).+/, "$1").slice(0, 200); // a trip token or match code is a private link: never logged
+  if (path === "/mcp" && method === "POST") return { agent: family(MCP, ua) || "other", kind: "mcp", path };
   const bot = BOTS.find((b) => (ua || "").includes(b));
   if (bot) return { agent: bot, kind: "fetch", path };
+  const reader = /\.ics$|\/feed\.xml$|^\/feeds\/[^/]+\.xml$/.test(path) && family(READERS, ua);
+  if (reader) return { agent: reader, kind: "subscribe", path };
   let host = "";
   try { host = new URL(referer).hostname; } catch {}
   for (const h of [host, u.searchParams.get("utm_source") || ""]) {
@@ -83,7 +90,7 @@ function viewOf(h, url, method) {
 export default async (request, context) => {
   try {
     const ua = request.headers.get("user-agent");
-    const hit = classify(ua, request.headers.get("referer"), request.url);
+    const hit = classify(ua, request.headers.get("referer"), request.url, request.method);
     if (hit && !(hit.kind === "referral" && optedOut(request.headers))) {
       if (context.waitUntil) context.waitUntil(send(hit, context.ip));
       else await send(hit, context.ip);
@@ -96,5 +103,5 @@ export default async (request, context) => {
 export const config = {
   path: "/*",
   onError: "bypass", // fail open: an error here must never replace the page with Netlify's error page
-  excludedPath: ["/static/*", "/*.css", "/*.js", "/*.png", "/*.jpg", "/*.jpeg", "/*.webp", "/*.svg", "/*.ico", "/*.webmanifest", "/*.xml"],
+  excludedPath: ["/static/*", "/*.css", "/*.js", "/*.png", "/*.jpg", "/*.jpeg", "/*.webp", "/*.svg", "/*.ico", "/*.webmanifest", "/sitemap*.xml"],
 };
