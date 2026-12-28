@@ -26,6 +26,7 @@ test("feed readers and calendar apps, only on feeds and .ics; MCP clients only o
   assert.deepEqual(at("Google-Calendar-Importer", "/best-time.ics"), { agent: "Google-Calendar", kind: "subscribe", path: "/best-time.ics" });
   assert.equal(at("iOS/18.1 (22B83) dataaccessd/1.0", "/best-time.ics").agent, "Apple-Calendar");
   assert.equal(at("Feedly/1.0 (+http://www.feedly.com/fetcher.html; 3 subscribers)", "/feeds/athens.xml").agent, "Feedly");
+  assert.equal(at("Feedly/1.0", "/data/feed.xml").kind, "subscribe");
   assert.equal(at("Feedly/1.0", "/alternatives/x.html"), null);
   assert.equal(at(CHROME, "/feed.xml"), null);
   assert.equal(at("ClaudeBot/1.0", "/feed.xml").kind, "fetch");

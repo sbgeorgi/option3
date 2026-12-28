@@ -16,7 +16,7 @@ export function classify(ua, referer, url, method = "GET") {
   if (path === "/mcp" && method === "POST") return { agent: family(MCP, ua) || "other", kind: "mcp", path };
   const bot = BOTS.find((b) => (ua || "").includes(b));
   if (bot) return { agent: bot, kind: "fetch", path };
-  const reader = /\.ics$|^\/feed\.xml$|^\/feeds\/[^/]+\.xml$/.test(path) && family(READERS, ua);
+  const reader = /\.ics$|\/feed\.xml$|^\/feeds\/[^/]+\.xml$/.test(path) && family(READERS, ua);
   if (reader) return { agent: reader, kind: "subscribe", path };
   let host = "";
   try { host = new URL(referer).hostname; } catch {}
