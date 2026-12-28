@@ -107,7 +107,7 @@ footer a:focus-visible{outline-color:var(--paper)}
       </div>
       <div>
         <div class="act">
-          <a class="pad" data-play href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=get&amp;utm_campaign=direct&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3Ddirect"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
+          <a class="pad" data-play href="/go/play/get/direct" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
           <a class="pad as" href="/go/ios/get/get" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
           <span>Opens Google Play or the App Store</span>
         </div>
@@ -121,7 +121,7 @@ footer a:focus-visible{outline-color:var(--paper)}
   <section class="panel" id="android">
     <h1>Opening Google Play.</h1>
     <div class="act">
-      <a class="pad" data-play href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=get&amp;utm_campaign=direct&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3Ddirect"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
+      <a class="pad" data-play href="/go/play/get/direct" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
       <a class="pad as" href="/go/ios/get/get" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
     </div>
         <div class="fm" aria-label="Your first minute in NomadSwipe"><style>.fm{margin:14px 0 4px}.fm ol{display:flex;gap:10px;list-style:none;margin:0;padding:0;max-width:440px}.fm li{flex:1;min-width:0;font-size:.85rem;line-height:1.3}.fm img{display:block;width:100%;height:auto;aspect-ratio:300/420;object-fit:cover;object-position:top;border-radius:10px;border:1px solid rgba(0,0,0,.12);margin-bottom:6px}.fm p{margin:8px 0 0;font-weight:600}</style><ol><li><img src="/static/ns/shots/swipe.webp" width="300" height="420" alt="NomadSwipe card for a Lisbon place with Skip and Save buttons" loading="lazy" decoding="async">1. Swipe a city&#39;s places</li><li><img src="/static/ns/shots/place.webp" width="300" height="420" alt="A saved place with rating, address and Directions" loading="lazy" decoding="async">2. Open any place</li><li><img src="/static/ns/shots/map.webp" width="300" height="420" alt="Saved places pinned on one map of Lisbon" loading="lazy" decoding="async">3. See your trip on one map</li></ol><p>Free, no card, one minute to your first deck.</p></div>
@@ -133,7 +133,7 @@ footer a:focus-visible{outline-color:var(--paper)}
     <p><a href="/discover?utm_source=nomadswipe.com&amp;utm_medium=get&amp;utm_campaign=web-deck">Try the deck in your browser first</a></p>
     <div class="act">
       <a class="pad as" href="/go/ios/get/get" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
-      <a class="pad" data-play href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=get&amp;utm_campaign=direct&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dget%26utm_campaign%3Ddirect"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
+      <a class="pad" data-play href="/go/play/get/direct" rel="nofollow"><img src="/static/ns/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
     </div>
   </section>
   <section class="panel faq" id="faq" aria-labelledby="faq-h">
@@ -155,7 +155,7 @@ footer a:focus-visible{outline-color:var(--paper)}
 (function(){
   var g=window.NSGet,t=function(n,p){if(window.gtag)try{window.gtag("event",n,p)}catch(e){}};
   document.querySelectorAll("[data-play]").forEach(function(a){
-    a.href=g.play;
+    a.href="/go/play/get/"+g.s+(g.city?"?d="+g.city:"");  // counted by go.js
     a.addEventListener("click",function(){t("play_click",{placement:"get",campaign:g.s,page_slug:"get",transport_type:"beacon"})});
   });
   // A link that carried a source or city keeps it in the QR, email and WhatsApp that go to the phone (B2902da).

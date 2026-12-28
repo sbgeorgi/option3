@@ -670,7 +670,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
 
   <section class="action" id="action">
     <div class="pl e" style="--i:6">
-      <a id="play" href="https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&amp;utm_source=nomadswipe.com&amp;utm_medium=landing&amp;utm_campaign=hero&amp;referrer=utm_source%3Dnomadswipe.com%26utm_medium%3Dlanding%26utm_campaign%3Dhero"><img src="/static/ns/home/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
+      <a id="play" href="/go/play/hero/home?utm_medium=landing&amp;utm_campaign=hero" rel="nofollow"><img src="/static/ns/home/play-badge.png" width="188" height="56" alt="Get it on Google Play"></a>
       <a id="ios" href="/go/ios/hero/home" rel="nofollow"><img src="/static/ns/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a>
       <p class="facts">Free for 3 trips · No ads · Any city · No inbox access</p>
     </div>
@@ -1212,9 +1212,7 @@ html.ns-room #nsroom{display:block;position:fixed;inset:0 0 var(--nsr) 0;contain
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.documentElement.classList.add("ns-ios");
   if (/Android|CrOS/.test(navigator.userAgent)) document.documentElement.classList.add("ns-android");
   function playUrl(campaign) {
-    var m = "landing", c = fromSlug ? "&utm_content=" + fromSlug : "", rc = fromSlug ? "%26utm_content%3D" + fromSlug : "";  // 2026-11-29 bridge: a bridged install keeps its article
-    return "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&utm_source=nomadswipe.com&utm_medium=" + m + "&utm_campaign=" + campaign + c +
-      "&referrer=utm_source%3Dnomadswipe.com%26utm_medium%3D" + m + "%26utm_campaign%3D" + campaign + rc;
+    return "/go/play/hero/home?utm_medium=landing&utm_campaign=" + campaign + (fromSlug ? "&utm_content=" + fromSlug : "");  // counted by go.js, which writes the same utm_* into the Play referrer
   }
   var campaigns = { play: fromSlug ? "hero-art" : "hero" };
   Object.keys(campaigns).forEach(function (id) {
