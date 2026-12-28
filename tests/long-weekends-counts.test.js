@@ -27,7 +27,12 @@ for (const [file, codes, head] of [
 }
 
 test("the breaks known from official calendars", () => {
-  assert.deepEqual([total(ALL), breaks("GB", false), breaks("CO", false), breaks("AR", false)], [104, 6, 13, 8]);
+  assert.deepEqual([total(ALL), breaks("GB", false), breaks("CO", false), breaks("AR", false)], [105, 6, 13, 8]);
+});
+
+test("US rows hold Friday 31 December, the day off for New Year's Day 2028 (B2057db)", () => {
+  assert.equal(breaks("US", false), 10);
+  assert.ok(rows.some((r) => r[0] === "US" && r[2] === "2027-12-31"));
 });
 
 test("Argentina's count is marked as open to change on the Spanish page and the press page", () => {

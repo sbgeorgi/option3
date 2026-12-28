@@ -30,10 +30,11 @@
       return m;
     }, function () { return {}; });
   }
-  // Nager moves Mexico's 1 May to Friday when it is a Saturday (the law does not) and calls Brazil's Corpus Christi a public holiday.
+  // Nager moves Mexico's 1 May and 1 January to Friday when they are a Saturday (the law does not) and calls Brazil's Corpus Christi a public holiday.
   function corrected(cc, list) {
     return list.map(function (h) {
       if (cc === 'MX' && /-04-30$/.test(h.date) && h.name === 'Labour Day') return Object.assign({}, h, { date: h.date.slice(0, 4) + '-05-01' });
+      if (cc === 'MX' && /-12-31$/.test(h.date) && h.name === "New Year's Day") return Object.assign({}, h, { date: (+h.date.slice(0, 4) + 1) + '-01-01' });
       if (cc === 'BR' && h.name === 'Corpus Christi') return Object.assign({}, h, { types: ['Optional'] });
       return h;
     });
@@ -56,7 +57,9 @@
     var y1 = +from.slice(0, 4), y2 = +to.slice(0, 4);
     if (y2 - y1 > 2) return Promise.reject(new Error('Keep the trip under three calendar years.'));
     var jobs = [];
-    for (var y = y1; y <= y2; y++) jobs.push(holidays(cc, y, f, store));
+    // A Saturday New Year's Day in the US is observed on 31 December, and Nager.Date lists that day under the next year.
+    var last = cc === 'US' && to.slice(5) === '12-31' ? y2 + 1 : y2;
+    for (var y = y1; y <= last; y++) jobs.push(holidays(cc, y, f, store));
     return Promise.all(jobs).then(function (lists) {
       var seen = {}, out = [];
       [].concat.apply([], lists).forEach(function (h) {

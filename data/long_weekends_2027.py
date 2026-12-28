@@ -22,8 +22,8 @@ MISSING = []
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 
-def fetch(code):
-    req = urllib.request.Request(API % (YEAR, code), headers={"User-Agent": "NomadSwipe-data-build/1.0 (support@nomadswipe.com)"})
+def fetch(code, year=YEAR):
+    req = urllib.request.Request(API % (year, code), headers={"User-Agent": "NomadSwipe-data-build/1.0 (support@nomadswipe.com)"})
     for attempt in range(6):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -33,6 +33,14 @@ def fetch(code):
             if attempt == 5:
                 raise RuntimeError(f"{code}: {e}")
             time.sleep(1.5 * (attempt + 1))
+
+
+def fetch_country(code):
+    code, days = fetch(code)
+    if code == "US" and days:  # 1 January 2028 is a Saturday, so the federal day off is Friday 31 December 2027 (opm.gov, 2028 table)
+        days += [dict(h, name="New Year's Day 2028 (observed)", localName="New Year's Day 2028 (observed)")
+                 for h in fetch(code, YEAR + 1)[1] or [] if h["date"].startswith(str(YEAR))]
+    return code, days
 
 
 def public_days(code, holidays):
@@ -307,13 +315,14 @@ def page(section, skin, cta_style, today, n, ncountries):
 <!-- lw:section:end -->
 {SPRING_BLOCK}
   <h2>Method and source</h2>
-  <p>Source: <a href="https://date.nager.at/">Nager.Date</a> public holiday API, <code>https://date.nager.at/api/v3/PublicHolidays/{YEAR}/XX</code>, retrieved {today}. We keep nationwide public holidays, so days that apply to some regions, states or counties only are left out. The UK rows are the bank holidays of England and Wales, checked against <a href="https://www.gov.uk/bank-holidays">gov.uk</a>; Scotland and Northern Ireland differ. Days on which only banks close are left out (Good Friday and the day after Ascension in Belgium, Maundy Thursday and Good Friday in Mexico). Mexico's 1 May stays on its Saturday, because the labour law does not move it. Holidays on a Wednesday, Saturday or Sunday are not listed. The time-off window counts adjoining weekends and other nationwide holidays, and uses {YEAR} holidays only, so a window at either end of the year may run longer than shown. Dates are as the API lists them: a country that moves a holiday to another day (for example a substitute Monday) may differ, so check your employer's calendar before you book. Employers' own extra days are not counted.{missing_note}</p>
+  <p>Source: <a href="https://date.nager.at/">Nager.Date</a> public holiday API, <code>https://date.nager.at/api/v3/PublicHolidays/{YEAR}/XX</code>, retrieved {today}. We keep nationwide public holidays, so days that apply to some regions, states or counties only are left out. The UK rows are the bank holidays of England and Wales, checked against <a href="https://www.gov.uk/bank-holidays">gov.uk</a>; Scotland and Northern Ireland differ. The US rows are federal days off, which private employers do not have to give. Days on which only banks close are left out (Good Friday and the day after Ascension in Belgium, Maundy Thursday and Good Friday in Mexico). Mexico's 1 May stays on its Saturday, because the labour law does not move it. Holidays on a Wednesday, Saturday or Sunday are not listed. The time-off window counts adjoining weekends and other nationwide holidays, and uses {YEAR} holidays only (plus, for the United States, Friday 31 December, listed by the API under {YEAR+1}), so a window at either end of the year may run longer than shown. Dates are as the API lists them: a country that moves a holiday to another day (for example a substitute Monday) may differ, so check your employer's calendar before you book. Employers' own extra days are not counted.{missing_note}</p>
   <h2>Licence and reuse</h2>
   <p>Cite as: Chertkov, G. (2026). NomadSwipe long weekends and bridge days 2027. Zenodo. <a href="https://doi.org/10.5281/zenodo.25218224">https://doi.org/10.5281/zenodo.25218224</a>. License CC-BY-4.0.</p>
   <p>Free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: credit "NomadSwipe" with a link to this page. Underlying holiday data: Nager.Date. Datasets on one page: <a href="/data/">NomadSwipe data</a>.</p>
   <h2>Corrections</h2>
   <p>Spotted a wrong date? Email <a href="mailto:support@nomadswipe.com?subject=Long%20weekends%202027">support@nomadswipe.com</a> with the official source. We fix confirmed errors and update the date at the top of the page. Last built {today}.</p>
   <p>Writing about this? Images, figures and the press kit are on the <a href="/press.html">press page</a>.</p>
+  <p>27 December 2026: added Friday 31 December 2027 for the United States, the federal day off for New Year's Day 2028 (<a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/">opm.gov</a>): 105 breaks, not 104.</p>
   <p>26 December 2026: added New Year's Day, Easter Monday and the summer bank holiday for England and Wales; removed bank-only days in Belgium and Mexico, and a Friday 30 April in Mexico that is not a holiday. Files downloaded before that date hold the old rows. The totals now count two holidays inside one break once: 104 breaks, not 111. The rows did not change.</p>
 </main>
 
@@ -381,7 +390,7 @@ def selfcheck():
 
 def main():
     with ThreadPoolExecutor(len(COUNTRIES)) as ex:
-        raw = dict(ex.map(fetch, [c for c, _ in COUNTRIES]))
+        raw = dict(ex.map(fetch_country, [c for c, _ in COUNTRIES]))
     missing = [c for c, _ in COUNTRIES if not raw[c]]
     for c in missing:
         print(f"WARNING {c}: Nager.Date has no {YEAR} data (empty answer); left out of the page, CSV and ICS")
