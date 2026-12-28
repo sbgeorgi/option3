@@ -46,6 +46,8 @@ const APPSTORE = "https://apps.apple.com/app/id6825559595";
 const PPID = new Map([["venue", "96f4a65b-bb83-4544-9caa-97508dc62812"], ["coliving", "84563925-33d7-4eea-a75f-d3490704c8a3"]]);
 // A share link's utm_source-utm_medium takes the place of placement-slug in ct.
 const AS = (place, slug, inc = {}) => `${APPSTORE}?${PPID.has(place) ? `ppid=${PPID.get(place)}&` : ""}ct=${(inc.utm_source && inc.utm_medium ? `${inc.utm_source}-${inc.utm_medium}` : `${place || "go"}-${slug || "unknown"}`).toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40)}`;
+const ARTICLE = /^(top|early|mid|closing|inline)$/;
+const ownPage = (ref, host) => { try { return new URL(ref).host === host; } catch { return false; } };
 const PLACE = /^[a-z0-9]{2,12}$/, SLUG = /^[a-z0-9-]{1,80}$/, DEST = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export default async (request, context) => {
@@ -87,6 +89,9 @@ const url = new URL(request.url), d = url.searchParams.get("d") || "", dest = DE
       && !prefetched(h) && isHuman(ua) && !optedOut(h);
     const opens = ok && (place === "ics" || place === "feed") && appIntent(ua);
     const fellBack = opens && url.searchParams.get("nsweb") === "1";  // the tap was counted on the first request
+    // A tap on our own page carries our Referer (Referrer-Policy in netlify.toml). Computer hits on an article button without it are mostly programs
+    // (2,656 computer against 75 phone taps in 28 d, B16f6f0): counted apart as "ext-...", which no tap report reads as a tap.
+    if (ok && what && ARTICLE.test(place) && /^(mac|windows|linux)$/.test(device(ua)) && !ownPage(h.get("referer"), url.host)) what = "ext-" + what;
     if (ok && what && real && !fellBack) job = later(context, count(slug, what, device(ua)));
     if (loc.startsWith("https://play.google.com/") && device(ua) === "android" && IN_APP.test(ua)) loc = INTENT(loc);
     if (opens && !fellBack && loc.startsWith("https://play.google.com/")) loc = OPEN(url);

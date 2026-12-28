@@ -97,7 +97,7 @@ test("app routes android/ios/other with relative Location for site targets", asy
   r = await run("/go/app/mid/x-y", { ua: IPHONE });
   assert.equal(r.res.headers.get("location").split("?ct=")[0], APPSTORE);  // iPhone launch (c6bed0c): straight to the App Store
   assert.deepEqual(r.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "as-mid", p_device: "ios" }]);
-  r = await run("/go/app/top/x-y", { ua: MAC });
+  r = await run("/go/app/top/x-y", { ua: MAC, headers: { ...NAV, referer: "https://nomadswipe.com/x-y.html" } });
   assert.equal(r.res.headers.get("location"), "/get?s=x-y");
   assert.deepEqual(r.sent.map((s) => s.body), [{ p_slug: "x-y", p_what: "get-top", p_device: "mac" }]);
 });
@@ -186,6 +186,17 @@ test("/go/play and /go/ios are device-aware: 4 UA x route cases, desktop and tag
   // android in-app browser on /go/ios gets the intent link
   const WV = "Mozilla/5.0 (Linux; Android 14; Pixel 8; wv) AppleWebKit/537.36 Version/4.0 Chrome/120 Mobile Safari/537.36";
   assert.ok((await run("/go/ios/inline/x-y", { ua: WV })).res.headers.get("location").startsWith("intent://details?"));
+});
+
+test("a computer's article tap counts as a tap only with our own Referer; without it, as ext-<what> (B16f6f0)", async () => {
+  const what = async (path, ua, referer) => (await run(path, { ua, headers: referer ? { ...NAV, referer } : NAV })).sent.map((s) => s.body.p_what);
+  const WIN = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36";
+  assert.deepEqual(await what("/go/play/early/x-y", WIN, "https://nomadswipe.com/x-y.html"), ["early"]);
+  for (const bad of ["", "https://www.google.com/", "https://nomadswipe.com.evil.test/", "nonsense"]) assert.deepEqual(await what("/go/play/early/x-y", WIN, bad), ["ext-early"], bad);
+  assert.deepEqual(await what("/go/app/closing/x-y", WIN), ["ext-get-closing"]);
+  assert.deepEqual(await what("/go/play/early/x-y", ANDROID), ["early"]);  // phones: in-app browsers often drop the Referer
+  for (const p of ["qr", "email", "ics"]) assert.deepEqual(await what("/go/play/" + p + "/x-y", WIN), [p]);
+  assert.ok("ext-get-closing".length <= 24);  // ns_count drops longer names
 });
 
 test("config", () => { assert.deepEqual(config, { path: "/go/*", onError: "bypass" }); });
