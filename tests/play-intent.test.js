@@ -20,7 +20,7 @@ function click(ua, href) {
   return { href: a.href, window };
 }
 
-for (const file of ["index.html", "pt/index.html", "trip-card/index.html"]) {
+for (const file of ["trip-card/index.html"]) { // the home pages go through /go/, which hands off itself: netlify/tests/store-badges.test.mjs
   test(file + ": in-app Android gets the intent link with its own tags; others keep the https link", () => {
     const html = read(file), href = /href="(https:\/\/play\.google\.com\/store\/apps\/details[^"]+)"/.exec(html)[1].replace(/&amp;/g, "&");
     assert.ok(html.includes('src="/static/consent.js"'));
