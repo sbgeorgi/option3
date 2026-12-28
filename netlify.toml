@@ -135,3 +135,9 @@
   for = "/static/ns/home/photos/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+
+# web app bundle and language files carry a content hash in the name: cache for a year (Bd22bf3)
+[[headers]]
+  for = "/_expo/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
