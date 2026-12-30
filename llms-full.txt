@@ -30,7 +30,7 @@ URL: https://nomadswipe.com/privacypolicy.html
 
 ### NomadSwipe Privacy Policy
 
-Last updated December 27, 2026
+Last updated December 30, 2026
 
 This policy explains what personal data NomadSwipe collects when you use our mobile apps and our website at nomadswipe.com, why we collect it, who receives it, how long we keep it, and what rights you have. We try to use plain words. If something is unclear, email [privacy@nomadswipe.com](mailto:privacy@nomadswipe.com).
 
@@ -56,9 +56,9 @@ In this policy, "we," "us" and "our" mean NomadSwipe LLC. "App" means our mobile
 
 #### 2. Summary of key points
 
-- What we collect. Your account details, the trips and places you save, your location while the app is open, reviews and messages you write, photos you choose to upload, your subscription status, and basic technical data when a request fails.
+- What we collect. Your account details, the trips and places you save, your location while the app is open (also in the background if you turn on Trip Diary), reviews and messages you write, photos you choose to upload, your subscription status, and basic technical data when a request fails.
 
-- Location. We read your precise location only while the app is open, to show nearby places, your position on the map and trip stops. We do not collect it in the background.
+- Location. We read your precise location to show nearby places, your position on the map and trip stops. We read it only while the app is open, unless you turn on Trip Diary. Trip Diary is off by default and also uses your location in the background, even when the app is closed.
 
 - No selling, no ads. We do not sell your personal data. We do not share it for cross-context behavioral advertising. The app has no advertising SDK and does not track you across other apps or websites.
 
@@ -78,7 +78,7 @@ PurposeDataLegal basis (GDPR Art. 6)Who receives itHow long we keep it
 
 Account and sign-in Email address, password (stored only in hashed form), or the identifier from Google or Apple if you use those to sign in; account ID; username; optional bio, interests and age; country and app language; membership status Contract, Art. 6(1)(b) Supabase (database and authentication); Google or Apple if you use their sign-in; Resend (sign-in and account emails) Until you delete your account
 
-Location, to show nearby places, your map position and trip stops Precise location from your device, only while the app is open and only if you allow it. Sent to our server (Supabase) with place requests. In Discover, your phone's own location-name service (geocoder)
+Location, to show nearby places, your map position and trip stops Precise location
 
 ## Política de Privacidade do NomadSwipe: como usamos seus dados (LGPD)
 
@@ -86,7 +86,7 @@ URL: https://nomadswipe.com/pt/privacidade.html
 
 ### Política de Privacidade do NomadSwipe
 
-Última atualização da política: 27 de dezembro de 2026 (versão em inglês). Tradução para o português do Brasil publicada em 19 de dezembro de 2026.
+Última atualização da política: 30 de dezembro de 2026 (versão em inglês). Tradução para o português do Brasil publicada em 19 de dezembro de 2026.
 
 A versão em inglês prevalece. Esta página é uma tradução de cortesia da [Privacy Policy](https://nomadswipe.com/privacypolicy.html). Se houver qualquer diferença ou dúvida de interpretação entre as duas versões, vale o texto em inglês.
 
@@ -130,7 +130,7 @@ Nesta política, "nós" e "nosso" referem-se à NomadSwipe LLC. "App" significa 
 
 #### 2. Resumo dos pontos principais
 
-- O que coletamos. Os dados da sua conta, as viagens e os lugares que você salva, sua localização enquanto o app está aberto, avaliações e mensagens que você escreve, fotos que você escolhe enviar, o status da sua assinatura e dados técnicos básicos quando uma requisição falha.
+- O que coletamos. Os dados da sua conta, as viagens e os lugares que você salva, sua localização enquanto o app está aberto (e também em segundo plano, se você ativar o Diário de viagem), avaliações e mensagens que você escreve, fotos que você escolhe enviar, o
 
 ## Free Premium month for travel creators | NomadSwipe
 
@@ -10446,7 +10446,7 @@ Prefer picking places by swiping? Keep the ones you like and see them on one map
 
 #### Data handling
 
-NomadSwipe reads precise location only while the app is open and only if the user allows it, to show nearby places and the position on the map. It does not collect location in the background. NomadSwipe does not sell personal data, the app has no advertising SDK, and it does not track people across other apps or websites. Accounts can be deleted from inside the app. The full details are in the [Privacy Policy](https://nomadswipe.com/privacypolicy.html) and on the [account deletion page](https://nomadswipe.com/account-deletion.html). The short answer to whether the app is safe and free is on [Is NomadSwipe safe?](https://nomadswipe.com/about/is-nomadswipe-safe.html)
+NomadSwipe reads precise location only if the user allows it, to show nearby places and the position on the map. It reads it only while the app is open, unless the user turns on Trip Diary. Trip Diary is off by default and also uses location in the background, even when the app is closed, to save visits to saved trip places. NomadSwipe does not sell personal data, the app has no advertising SDK, and it does not track people across other apps or websites. Accounts can be deleted from inside the app. The full details are in the [Privacy Policy](https://nomadswipe.com/privacypolicy.html) and on the [account deletion page](https://nomadswipe.com/account-deletion.html). The short answer to whether the app is safe and free is on [Is NomadSwipe safe?](https://nomadswipe.com/about/is-nomadswipe-safe.html)
 
 #### Company
 
