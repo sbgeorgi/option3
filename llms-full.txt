@@ -5842,7 +5842,7 @@ URL: https://nomadswipe.com/alternatives/komoot-alternatives.html
 
 Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Komoot and the other apps come from their public pages, listed under Sources. Updated 15 November 2026.
 
-Apps like Komoot that plan hiking and cycling routes and navigate them are Outdooractive, Ride with GPS (cycling only), Gaia GPS, Mapy.com and OsmAnd. All five plan routes and navigate; per their pages, Ride with GPS, Gaia GPS, Mapy.com and OsmAnd each put full or unlimited offline maps behind a paid plan, and Outdooractive's pages did not say. NomadSwipe (Android and iPhone) does not route.
+Apps like Komoot that plan hiking and cycling routes and navigate them are Outdooractive, Ride with GPS (cycling only), Gaia GPS, Mapy.com and OsmAnd. Different need: NomadSwipe is for places, not routes. All five plan routes and navigate; per their pages, Ride with GPS, Gaia GPS, Mapy.com and OsmAnd each put full or unlimited offline maps behind a paid plan, and Outdooractive's pages did not say.
 
 Aquarium
 
@@ -5850,7 +5850,7 @@ Oceanário de Lisboa4.5Lisbon
 
 SkipSave
 
-NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
+Komoot plans routes; NomadSwipe is for choosing which city places to visit, by swiping.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fkomoot-alternatives)
 
@@ -5866,13 +5866,13 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 - NomadSwipe picks places in a city. It records no trails, draws no trail routes and gives no turn-by-turn route guidance.
 
-#### What Komoot actually is
+#### Where NomadSwipe fits (and where it does not)
 
-Komoot is an outdoor route planner and navigator. The [home page](https://www.komoot.com/) leads with planning "sport-specific routes": smooth asphalt for a road bike, singletracks for a mountain bike, peaceful trails for hiking. It lets you filter routes by distance, difficulty or public transport links, navigate with turn-by-turn voice guidance and offline maps, and share photos and tips with its community. The Play listing is titled "komoot - hike, bike & run" and adds a GPS tracker for recording activities and "Highlights", places that other users recommend, shown as red dots in the planner, from peaks and parks to singletracks and sandwich shops.
+##### Different need: for choosing where to go in a city, not how to walk or ride there
 
-The [features page](https://www.komoot.com/features) lists what the planner shows: heatmaps of popular paths, a ground-level trail view, elevation profiles, custom waypoints, a surface type breakdown and difficulty details. Navigation adds automatic re-routing if you leave the route. It names iOS and Android apps, Garmin and Wahoo integration and a standalone Apple Watch app. On the [product updates page](https://www.komoot.com/product-updates), October 2026 shows eight updates, among them a redesigned Wear OS app that navigates and records on the watch with everything working offline, and wildfire warnings that combine NASA satellite data with official fire services in Europe, the US and Canada.
+NomadSwipe is on Android and iPhone and does a different job from Komoot. Pick a city and it deals real restaurants, sights, bars and stays one card at a time. Swipe right or press Save to keep one. Your saved places are pinned on a travel map, and you can sort the list by rating, distance or A to Z. Cards show category, rating, distance and, where hours are known, whether the place is open. You can add custom pins for things the cards do not show, such as your hotel. Its Google Play listing, read on 24 December 2026, shows an example trip: a long weekend in New York with 16 places, all picked by swiping.
 
-Komoot's own numbers,
+Where it is not the right tool: it does not plan a hike or a ride, record your track, show elevation or surface type, draw trails, or give turn-by-turn route guidance. The listing says you can open a place and start directions. If your Komoot use is a mountain-bike loop or a hut-to-hut trek, NomadSwipe will not replace it. If your trip is a
 
 ## Best Yelp Alternative: Google Maps, or Tripadvisor for Trips
 
@@ -7976,7 +7976,7 @@ URL: https://nomadswipe.com/alternatives/tripit-pro-pricing-2026.html
 
 ### TripIt Pro pricing 2026: the yearly cost, and what the free plan already covers
 
-TripIt Pro pricing 2026 is $49 (about £38 / €45) a year with a 30-day free trial, per [TripIt's pricing page](https://www.tripit.com/web/pro/pricing) read on 29 November 2026. The condition that changes it: if your employer uses SAP Concur, TripIt Pro may come complimentary, so check that before you pay.
+TripIt Pro pricing 2026 is $49 (about £38 / €45) a year with a 30-day free trial, per [TripIt's pricing page](https://www.tripit.com/web/pro/pricing) read on 29 November 2026. The condition that changes it: if your employer uses SAP Concur, TripIt Pro may come complimentary, so check that before you pay. Different need: NomadSwipe (Android and iPhone) helps you choose places to visit; it does not store bookings.
 
 Aquarium
 
@@ -7984,7 +7984,7 @@ Oceanário de Lisboa4.5Lisbon
 
 SkipSave
 
-NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
+TripIt Pro keeps bookings and flight alerts; NomadSwipe does another job: swipe places, map them.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Ftripit-pro-pricing-2026)
 
@@ -8000,11 +8000,17 @@ If you areWorth paying for Pro?Why, from the sources
 
 Someone who flies often and wants alertsYesThe [pricing page](https://www.tripit.com/web/pro/pricing) lists real-time flight alerts, fare refund monitoring, a better-seat finder, alternate flights, check-in reminders and gate reminders under Pro only. At $49 that is about $4.08 (about £3.14 / €3.76) a month.
 
+Different need: someone still choosing which places to visitNoNomadSwipe (Android and iPhone) lets you swipe real places in a city, save them and see them on a map. It does not import bookings or send flight alerts.
+
 Someone who mainly wants bookings in one itineraryNo, the free plan may doThe same page lists adding plans from your inbox, one itinerary across devices and calendar sync as free.
 
 Someone who attaches many documents to each tripMaybeFree allows 3 documents per trip, Pro 25. Count what you actually upload.
 
 Someone whose employer uses SAP ConcurCheck firstTripIt's help center says a company-provided Pro subscription is activated when you link your SAP Concur and TripIt accounts, so ask before you pay.
+
+#### Different need: where NomadSwipe fits, and where it does not
+
+TripIt starts after you book: [it reads confirmation emails and organizes them](https://nomadswipe.com/alternatives/how-does-tripit-app-work.html). NomadSwipe (Android and iPhone) starts before: you swipe real places in a city, save the ones you like and see them on a map as a trip. It has no booking import, no flight alerts and no airport maps, so it will not replace TripIt Pro for a flight-heavy trip. Many travelers could use both, one for the confirmations and one for the list of places. See [swipe travel apps](https://nomadswipe.com/alternatives/swipe-travel-apps.html) for the idea in more detail.
 
 #### TripIt Pro price and cost in 2026, with the date
 
@@ -8012,21 +8018,7 @@ TripIt's [pricing page](https://www.tripit.com/web/pro/pricing) shows "$49 per y
 
 #### TripIt Pro free trial
 
-TripIt's [Pro page](https://www.tripit.com/web/pro) says "Start your free 30-day trial now, then it's just $49 for a year". The store text read the same day does not mention the 30-day trial, so check the trial on the day you sign up.
-
-Not stated on the pages read on 29 November 2026: a monthly price, a refund policy and prices outside the United States. TripIt's help center has a Pro section that lists billing articles; cancellation steps are not covered here.
-
-#### TripIt Pro features and benefits: TripIt free vs Pro
-
-The whole free-versus-Pro split sits on one page. This table restates the [TripIt pricing page](https://www.tripit.com/web/pro/pricing) as read on 29 November 2026, grouped by job.
-
-TripIt free and TripIt Pro, from TripIt's pricing page (29 November 2026)
-
-JobFreePro (paid)
-
-ItineraryOrganizes plans, builds one itinerary, access across devices, adds plans from your inboxEverything in free
-
-Calendar and sharingSyncs plans with your calendar, helps you share plans with othersUpdates people on your travel
+TripIt's [Pro page](https://www.tripit.com/web/pro) says "Start your free
 
 ## Trip Planner With Time Zones: Which Apps Handle Them
 
@@ -10784,7 +10776,7 @@ Gaia GPS is an outdoor navigation app for hiking, backpacking, off-roading and s
 
 - [OsmAnd](https://osmand.net/docs/user/purchases/android/). A free Android app on OpenStreetMap data; paid options include a $69.99 one-time purchase.
 
-- Organic Maps. Free, no ads, offline maps with contour lines, peaks and elevation profiles.
+- Organic Maps. Free, no ads, offline maps with contour lines, peaks and elevation profiles. More on it sits in our [offline map alternatives to Maps.ME](https://nomadswipe.com/alternatives/maps-me-alternatives.html).
 
 - CalTopo. A mapping site and app for route planning; its about page offers free mapping and real-time location sharing.
 
@@ -10798,9 +10790,7 @@ The hardest things to match are the layer stack and the activity maps. Premium i
 
 #### Apps like Gaia GPS, side by side
 
-Swipe the table sideways to see every column.
-
-Read on 11 December 2026 from each company’s own
+Swipe the table sideways to see
 
 ## Is Wikiloc app free? Free tier vs Premium, Dec 2026
 
@@ -12802,7 +12792,7 @@ URL: https://nomadswipe.com/pt/carnaval-2027.html
 
 Em 2027 a Páscoa cai em 28 de março, então a terça-feira de Carnaval é 9 de fevereiro, a segunda-feira é 8 de fevereiro e a Quarta-feira de Cinzas é 10 de fevereiro. Abaixo estão as datas de Rio de Janeiro, Salvador, Olinda e São Paulo com a fonte de cada uma, e o que “ponto facultativo” quer dizer para a sua folga.
 
-Atualizado em 22 de dezembro de 2026. Programações mudam: confira o site oficial da cidade perto da data. O NomadSwipe (Android e iPhone) é o nosso app.
+Atualizado em 30 de dezembro de 2026. Programações mudam: confira o site oficial da cidade perto da data. O NomadSwipe (Android e iPhone) é o nosso app.
 
 #### A conta das datas
 
@@ -12832,9 +12822,9 @@ São PauloDesfiles no Sambódromo do Anhembi: Grupo Especial sexta 5 e sábado 6
 
 - Ponto facultativo não é feriado. É uma decisão do governo sobre o expediente dos seus próprios órgãos. Em 2026, a portaria do Ministério da Gestão marcou 16 e 17 de fevereiro (Carnaval) e 18 de fevereiro, Quarta-feira de Cinzas, até as 14 horas, como ponto facultativo na administração pública federal ([Agência Gov](https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026)).
 
-- Para 2027, a portaria ainda não saiu. Não encontrei o calendário federal de 2027 em 14/12/2026. O de 2026 foi publicado no Diário Oficial da União em 30/12/2025, então o de 2027 deve sair no fim do ano.
+- Em 2027, é ponto facultativo. A Portaria MGI nº 10.334, publicada em 29/12/2026, marca segunda, 8, e terça, 9 de fevereiro, e a Quarta-feira de Cinzas, 10 de fevereiro, até as 14 horas, como ponto facultativo na administração pública federal ([Ministério da Gestão](https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2027)).
 
-- Para quem trabalha em empresa: o ponto facultativo federal, por si só, não obriga o empregador privado a dar
+- Para quem trabalha em empresa: o ponto facultativo federal, por si só, não obriga
 
 ## Preciso de visto? Guia para brasileiros em 11 países | NomadSwipe
 
