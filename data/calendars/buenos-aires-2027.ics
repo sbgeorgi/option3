@@ -11,39 +11,37 @@ REFRESH-INTERVAL;VALUE=DURATION:P7D
 X-PUBLISHED-TTL:P7D
 BEGIN:VEVENT
 UID:buenos-aires-2026-12-25-0@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Buenos Aires: Christmas Day
 DESCRIPTION:National public holiday in Argentina: banks\, offices and many 
  shops close\, and opening hours can change. Source: Nager.Date (date.nager
- .at)\, national holidays\, read 14 December 2026. In NomadSwipe's stored h
- ours for Buenos Aires\, 0 of 94 places are listed as closed on Fridays (9 
- December 2026). Plan Buenos Aires by swiping real places: https://nomadswi
- pe.com/go/app/ics/buenos-aires?d=buenos-aires
+ .at)\, national holidays\, read 14 December 2026. Plan Buenos Aires by swi
+ ping real places: https://nomadswipe.com/go/app/ics/buenos-aires?d=buenos-
+ aires
 URL:https://nomadswipe.com/go/app/ics/buenos-aires?d=buenos-aires
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-01-01-1@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Buenos Aires: New Year's Day
 DESCRIPTION:National public holiday in Argentina: banks\, offices and many 
  shops close\, and opening hours can change. Source: Nager.Date (date.nager
- .at)\, national holidays\, read 14 December 2026. In NomadSwipe's stored h
- ours for Buenos Aires\, 0 of 94 places are listed as closed on Fridays (9 
- December 2026). Plan Buenos Aires by swiping real places: https://nomadswi
- pe.com/go/app/ics/buenos-aires?d=buenos-aires
+ .at)\, national holidays\, read 14 December 2026. Plan Buenos Aires by swi
+ ping real places: https://nomadswipe.com/go/app/ics/buenos-aires?d=buenos-
+ aires
 URL:https://nomadswipe.com/go/app/ics/buenos-aires?d=buenos-aires
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-02-08-2@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270208
 DTEND;VALUE=DATE:20270209
 SUMMARY:Buenos Aires: Carnival
@@ -58,7 +56,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-02-09-3@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270209
 DTEND;VALUE=DATE:20270210
 SUMMARY:Buenos Aires: Carnival
@@ -73,7 +71,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-03-24-4@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270324
 DTEND;VALUE=DATE:20270325
 SUMMARY:Buenos Aires: Day of Remembrance for Truth and Justice
@@ -88,7 +86,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-03-26-5@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:Buenos Aires: Good Friday
@@ -103,7 +101,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-04-02-6@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270403
 SUMMARY:Buenos Aires: Day of the Veterans and Fallen of the Malvinas War
@@ -118,7 +116,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-05-01-7@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Buenos Aires: Labour Day
@@ -133,7 +131,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-05-25-8@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270525
 DTEND;VALUE=DATE:20270526
 SUMMARY:Buenos Aires: May Revolution
@@ -148,7 +146,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-06-20-9@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270620
 DTEND;VALUE=DATE:20270621
 SUMMARY:Buenos Aires: General Manuel Belgrano Memorial Day
@@ -163,7 +161,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-06-21-10@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270621
 DTEND;VALUE=DATE:20270622
 SUMMARY:Buenos Aires: Anniversary of the Passing of General Martín Miguel 
@@ -179,7 +177,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-07-09-11@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270709
 DTEND;VALUE=DATE:20270710
 SUMMARY:Buenos Aires: Independence Day
@@ -194,7 +192,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-08-16-12@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270816
 DTEND;VALUE=DATE:20270817
 SUMMARY:Buenos Aires: General José de San Martín Memorial Day
@@ -209,7 +207,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-10-11-13@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20271011
 DTEND;VALUE=DATE:20271012
 SUMMARY:Buenos Aires: Day of Respect for Cultural Diversity
@@ -224,7 +222,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-11-20-14@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
 SUMMARY:Buenos Aires: National Sovereignty Day
@@ -239,7 +237,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-12-08-15@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20271208
 DTEND;VALUE=DATE:20271209
 SUMMARY:Buenos Aires: Immaculate Conception Day
@@ -254,7 +252,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:buenos-aires-2027-12-25-16@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271226
 SUMMARY:Buenos Aires: Christmas Day

@@ -1,7 +1,7 @@
 """Writes data/calendars/<city>-2027.ics: national public holidays for the 10 deck cities, 25 Dec 2026 to 31 Dec 2027 (Bdbc7e4).
 Run `python tools/city-ics.py` from the repo root to (re)write the files, `python tools/city-ics.py --check` for the self-check.
 Holiday rows: Nager.Date national (global) holidays read 2026-12-14, the same source as the bundled long-weekend table in the app (Be6a41c);
-Thailand from OfficeHolidays "National Holiday" rows (Nager.Date has no Thailand data). Friday-closed counts: /alternatives/open-on-christmas-and-new-years-day.html (Bad037c, 9 Dec 2026).
+Thailand from OfficeHolidays "National Holiday" rows (Nager.Date has no Thailand data).
 shortcut: the table is pasted in, not fetched; refresh it by hand each December (the dates are 2027 only), and regional holidays are left out.
 Mexico corrected 2026-12-26: Maundy Thursday and Good Friday close banks only, and Labour Day stays on 1 May (B5dd623).
 United States 2027-12-31 added 2026-12-27: New Year's Day 2028 is a Saturday, so the federal day off is that Friday (B2057db)."""
@@ -10,7 +10,7 @@ from datetime import date, timedelta
 
 NAGER = "Nager.Date (date.nager.at), national holidays, read 14 December 2026"
 OFFICE = "OfficeHolidays Thailand 2027 (officeholidays.com), National Holiday rows, read 14 December 2026"
-STAMP = "20261214T000000Z"  # fixed so a rerun leaves the files byte-identical
+STAMP = "20261230T000000Z"  # fixed so a rerun leaves the files byte-identical
 SITE = "https://nomadswipe.com"
 
 HOL = {
@@ -24,16 +24,16 @@ HOL = {
   "TH": ["2027-01-01 New Year's Day", "2027-02-21 Makha Bucha", "2027-02-22 Makha Bucha (in lieu)", "2027-04-06 Chakri Day", "2027-04-13 Songkran", "2027-04-14 Songkran", "2027-04-15 Songkran", "2027-05-01 Labour Day", "2027-05-03 Labour Day (in lieu)", "2027-05-04 Coronation Day", "2027-05-20 Visakha Bucha Day", "2027-06-03 H.M. Queen's Birthday", "2027-07-19 Asahna Bucha Day", "2027-07-28 H.M. King's Birthday", "2027-08-12 H.M. Queen Mother's Birthday", "2027-10-13 The Passing of King Bhumibol", "2027-10-25 Chulalongkorn Day", "2027-12-06 King Bhumibol's Birthday", "2027-12-10 Constitution Day", "2027-12-31 New Year's Eve"],
 }
 
-# slug, city, country name, country code, stored places with hours (n) and stored as closed on Friday, from Bad037c
+# slug, city, country name, country code
 CITIES = [
-  ("porto", "Porto", "Portugal", "PT", 525, 2), ("athens", "Athens", "Greece", "GR", 240, 1),
-  ("chiang-mai", "Chiang Mai", "Thailand", "TH", 284, 3), ("new-york-city", "New York City", "United States", "US", 229, 1),
-  ("chicago", "Chicago", "United States", "US", 186, 3), ("lisbon", "Lisbon", "Portugal", "PT", 202, 0),
-  ("tucson", "Tucson", "United States", "US", 195, 2), ("buenos-aires", "Buenos Aires", "Argentina", "AR", 94, 0),
-  ("mexico-city", "Mexico City", "Mexico", "MX", 164, 1), ("barcelona", "Barcelona", "Spain", "ES", 89, 2),
+  ("porto", "Porto", "Portugal", "PT"), ("athens", "Athens", "Greece", "GR"),
+  ("chiang-mai", "Chiang Mai", "Thailand", "TH"), ("new-york-city", "New York City", "United States", "US"),
+  ("chicago", "Chicago", "United States", "US"), ("lisbon", "Lisbon", "Portugal", "PT"),
+  ("tucson", "Tucson", "United States", "US"), ("buenos-aires", "Buenos Aires", "Argentina", "AR"),
+  ("mexico-city", "Mexico City", "Mexico", "MX"), ("barcelona", "Barcelona", "Spain", "ES"),
 ]
 OBSERVED = ("2027-06-18", "2027-12-24", "2027-12-31")  # US Fridays before a Saturday holiday: Federal Reserve Banks stay open (federalreserve.gov/aboutthefed/k8.htm, read 2026-12-27)
-FRIDAY_DAYS = ("2026-12-25", "2027-01-01")  # the two Fridays Bad037c measured
+US_SHUT = ("Thanksgiving", "Christmas", "New Year")  # the US holidays on which most large stores close too (B56ff3b)
 
 
 def esc(s):  # RFC 5545 TEXT escaping
@@ -51,7 +51,7 @@ def fold(line):  # content lines are at most 75 octets, continuation lines start
     return "\r\n".join(out)
 
 
-def calendar(slug, city, country, cc, n, closed):
+def calendar(slug, city, country, cc):
     src = OFFICE if cc == "TH" else NAGER
     L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NomadSwipe//City holidays 2027//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
          f"X-WR-CALNAME:{esc(city)} holidays and closures 2027 (NomadSwipe)",
@@ -61,11 +61,11 @@ def calendar(slug, city, country, cc, n, closed):
         d, name = row.split(" ", 1)
         end = (date.fromisoformat(d) + timedelta(days=1)).strftime("%Y%m%d")
         desc = f"National public holiday in {country}: banks, offices and many shops close, and opening hours can change. Source: {src}."
+        if cc == "US" and not name.startswith(US_SHUT):
+            desc = f"Federal holiday: federal offices and most banks close; most large stores stay open. Source: {src}."
         if cc == "US" and d in OBSERVED:
             read = src.replace("14 December", "27 December") if d == "2027-12-31" else src
             desc = f"Federal day off in {country}, because the holiday itself is a Saturday: federal offices close, while many banks and shops stay open. Source: {read}."
-        if d in FRIDAY_DAYS:
-            desc += f" In NomadSwipe's stored hours for {city}, {closed} of {n} places are listed as closed on Fridays (9 December 2026)."
         desc += f" Plan {city} by swiping real places: {SITE}/go/app/ics/{slug}?d={slug}"
         L += ["BEGIN:VEVENT", f"UID:{slug}-{d}-{i}@nomadswipe.com", f"DTSTAMP:{STAMP}", f"DTSTART;VALUE=DATE:{d.replace('-', '')}", f"DTEND;VALUE=DATE:{end}",
               f"SUMMARY:{esc(city + ': ' + name)}", f"DESCRIPTION:{esc(desc)}", f"URL:{SITE}/go/app/ics/{slug}?d={slug}", "CATEGORIES:Public holiday", "TRANSP:TRANSPARENT", "END:VEVENT"]
@@ -82,9 +82,9 @@ def build(root="."):
 
 def check(root="."):
     page = open(os.path.join(root, "data", "city-calendars.html"), encoding="utf-8").read()
-    for slug, city, country, cc, n, closed in CITIES:
+    for slug, city, country, cc in CITIES:
         raw = open(os.path.join(root, "data", "calendars", f"{slug}-2027.ics"), "rb").read()
-        assert raw == calendar(slug, city, country, cc, n, closed).encode("utf-8"), f"{slug}: file is stale, rerun the script"
+        assert raw == calendar(slug, city, country, cc).encode("utf-8"), f"{slug}: file is stale, rerun the script"
         t = raw.decode("utf-8"); lines = t.split("\r\n")
         assert t.endswith("\r\n") and t.count("\n") == t.count("\r\n"), f"{slug}: every line ends CRLF"
         assert lines[0] == "BEGIN:VCALENDAR" and lines[-2] == "END:VCALENDAR" and "VERSION:2.0" in lines and any(x.startswith("PRODID:") for x in lines)
