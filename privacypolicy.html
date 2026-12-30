@@ -78,7 +78,7 @@
         <td>Precise location from your device, only if you allow it, and only while the app is open unless you turn on Trip Diary. Sent to our server (Supabase) with place requests. In Discover, your phone's own location-name service (geocoder) also receives it, to turn your position into a place name</td>
         <td>Contract, Art. 6(1)(b). You control the permission in your phone settings</td>
         <td>Supabase. On Android: Google, through the Google Maps SDK and the phone's geocoder. On iPhone: Apple, through Apple Maps and the phone's geocoder (see <a href="#recipients">section 5</a>)</td>
-        <td>Our place requests do not write your position to our database, and we keep no history of where you have been. If you add a "where you are" stop to a trip, your GPS position at that moment is saved with the trip. Places and stops you save stay until you delete them or your account</td>
+        <td>Our place requests do not write your position to our database, and we keep no history of where you have been, except the visits Trip Diary saves if you turn it on. If you add a "where you are" stop to a trip, your GPS position at that moment is saved with the trip. Places and stops you save stay until you delete them or your account</td>
       </tr>
       <tr>
         <td>Trips, saved and liked places, preferences</td>
@@ -182,7 +182,7 @@
     <li>You can withdraw permission at any time in your phone's Settings. The app keeps working without it, with fewer nearby features.</li>
     <li>On Android, the Google Maps SDK draws the map. Google receives device and usage data through that SDK under its own privacy policy. On iPhone, the map is Apple Maps, and Apple receives map requests under its own privacy policy.</li>
   </ul>
-  <p><strong>Trip Diary.</strong> Trip Diary is off until you turn it on. It asks for location access all the time ("Always" on iPhone, "Allow all the time" on Android), so it can notice when you visit a place saved in one of your trips, even when the app is closed. Your phone compares your position with your saved places. We do not save your route. When you stay at a saved place for a few minutes, we save the visit to your account on our server (Supabase): the place and its location, the date and times, how long you stayed and how accurate the GPS was. If you set a home area, we save it too (it can be your current position) and leave out places near it. Other people using the app cannot see your diary, not even people on a shared trip. You can turn Trip Diary off in Profile at any time. That does not delete past entries. They stay until you delete them, the trip or your account. The home area stays until you delete your account.</p>
+  <p><strong>Trip Diary.</strong> Trip Diary is off until you turn it on. It asks for location access all the time ("Always" on iPhone, "Allow all the time" on Android), so it can notice when you visit a place saved in one of your trips, even when the app is closed. Your phone compares your position with your saved places. We do not save your route. When you stay at a saved place for a few minutes, we save the visit to your account on our server (Supabase): the place and its location, the date and times, how long you stayed and how accurate the GPS was. If you set a home area, we save it too (it can be your current position) and leave out places within 20 km (12 miles) of it. Other people using the app cannot see your diary, not even people on a shared trip. You can turn Trip Diary off in Profile at any time. That does not delete past entries. They stay until you delete them, the trip or your account. The home area stays until you delete your account.</p>
 
   <h3>Subscriptions</h3>
   <ul>
@@ -221,7 +221,7 @@
 </div>
   <p>We may also share data in these cases:</p>
   <ul>
-    <li><strong>Other users.</strong> Your username, reviews and the trips and messages you choose to share are visible to the people you share them with, and reviews are visible to other app users. Your profile (username, and the optional bio, interests and age you add, plus your country and app language) can be seen by other signed-in users. Trip collaborators can see the trip's stops and any diary entries you mark as shared. If you create a trip share link, anyone who has the link can see a preview of that trip without signing in, until you delete the trip.</li>
+    <li><strong>Other users.</strong> Your username, reviews and the trips and messages you choose to share are visible to the people you share them with, and reviews are visible to other app users. Your profile (username, and the optional bio, interests and age you add, plus your country and app language) can be seen by other signed-in users. Trip collaborators can see the trip's stops, but not your Trip Diary. If you create a trip share link, anyone who has the link can see a preview of that trip without signing in, until you delete the trip.</li>
     <li><strong>Legal reasons.</strong> To follow the law, respond to valid legal requests, enforce our terms, or protect people's safety.</li>
     <li><strong>Business changes.</strong> If NomadSwipe LLC is part of a merger, sale or similar deal, your data may move to the new owner, which must honor this policy.</li>
   </ul>

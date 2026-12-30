@@ -11202,7 +11202,7 @@ FindPenguins is a travel diary and route tracker: you switch on its tracker, it 
 
 - [Polarsteps](https://nomadswipe.com/alternatives/polarsteps-alternatives.html#by-need). The like-for-like option: automatic route tracking, photos and stories on each step, followers, and a printed Travel Book. Its page says Plus adds 3D maps and up to 10 Travel Buddies.
 
-- NomadSwipe (Android and iPhone, ours). Different need: choosing the places for a trip, not recording one. You swipe real places in a city, save them and see them on a map. It does not track your route or keep a diary.
+- NomadSwipe (Android and iPhone, ours). Different need: choosing the places for a trip, not recording one. You swipe real places in a city, save them and see them on a map. It does not record your route; its optional Trip Diary only logs visits to places you saved.
 
 - [Journi](https://nomadswipe.com/alternatives/journi-alternatives.html). A travel diary built around photo books, from €22.99 with worldwide shipping, with Premium at €9.99 a month.
 
@@ -11218,7 +11218,7 @@ The hardest things to match are the free tracker and the archive of other people
 
 Swipe the table sideways to see every column.
 
-Read on 12 December 2026 from each company’s own
+Read on
 
 ## Organic Maps Not Working: 9 Fixes From Its Own FAQ
 
