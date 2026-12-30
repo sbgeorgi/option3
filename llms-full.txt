@@ -10298,7 +10298,7 @@ Dated 2026-12-27. 105 long weekends and bridge days across 13 countries.
 
 - [Peru](https://nomadswipe.com/data/long-weekends-2027.html#pe): 8 long weekends and 3 bridge days (17 public holidays)
 
-Two charts from this data, eight and nine countries, CC BY 4.0, source [DOI 10.5281/zenodo.25656811](https://doi.org/10.5281/zenodo.25656811): [Embed this chart: 2027 PTO ranking, days off per leave day](https://datawrapper.dwcdn.net/HdopC/4/) · [Embed this chart: long weekends and bridge days by country](https://datawrapper.dwcdn.net/jziHW/4/)
+Two charts from this data, eight and nine countries, CC BY 4.0, source [DOI 10.5281/zenodo.25787832](https://doi.org/10.5281/zenodo.25787832): [Embed this chart: 2027 PTO ranking, days off per leave day](https://datawrapper.dwcdn.net/HdopC/5/) · [Embed this chart: long weekends and bridge days by country](https://datawrapper.dwcdn.net/jziHW/5/)
 
 #### Portugal (PT) long weekends 2027
 
