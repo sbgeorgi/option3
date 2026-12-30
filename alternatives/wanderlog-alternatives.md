@@ -322,7 +322,7 @@ What we compared and how. On 10 November 2026, six days after the 4 November pas
 
 - Tripomatic publishes limits, not a price. Its site lists the free plan limits (5 days with planned activities a month, 25 places and hotels per trip, ads) and says offline maps are Premium, but shows no Premium price.
 
-- Polarsteps shows no price outside the app. Its Plus page lists what Plus adds and says to find pricing in the app settings.
+- Polarsteps gives its Plus price in an FAQ. Its Plus page lists €8.99 a month or €29.99 a year and says prices may vary by region (read 30 December 2026).
 
 Limits: the store listings are the U.S. English versions, prices differ by country and over time, and the Wanderlog help center articles are older than the listings. Treat the prices as a snapshot, and check the number the store shows you before you pay. For the wider field, see the [best trip planner apps](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html), and for Wanderlog's email import in the context of a retired app, see [what replaced Google Trips](https://nomadswipe.com/alternatives/google-trips-alternatives.html). To add places to a Wanderlog trip, see [how to add places on Wanderlog](https://nomadswipe.com/alternatives/how-to-add-places-on-wanderlog.html).
 

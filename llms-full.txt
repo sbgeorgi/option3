@@ -746,6 +746,12 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 #### Newest guides
 
+- [How to Add Airbnb to Wanderlog and Optimize Your Route](https://nomadswipe.com/alternatives/how-to-add-airbnb-to-wanderlog.html)
+
+- [How to Forward Emails to TripIt and Add It to Your Calendar](https://nomadswipe.com/alternatives/how-to-forward-emails-to-tripit.html)
+
+- [Wanderlog vs Google Maps for Trip Planning (Dec 2026)](https://nomadswipe.com/alternatives/wanderlog-vs-google-maps.html)
+
 - [Travel App Price Complaints 2026: 86 Reviews Across 4 Apps](https://nomadswipe.com/alternatives/travel-app-complaints-2026.html) · 20 Dec 2026
 
 - [Here WeGo Alternative: Android Apps and Prices (2026)](https://nomadswipe.com/alternatives/here-wego-alternatives.html)
@@ -804,13 +810,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 - [Apps Like Couchsurfing on Android: 8 Options (Dec 2026)](https://nomadswipe.com/alternatives/couchsurfing-alternatives.html)
 
-- [How to Use OsmAnd Offline Maps: Step-by-Step (2026)](https://nomadswipe.com/alternatives/how-to-use-osmand-offline-maps.html)
-
-- [How to Use Moovit Offline: What Works Without Data](https://nomadswipe.com/alternatives/how-to-use-moovit-offline.html)
-
-- [Apps Like Trivago on Android: 8 Options (Dec 2026)](https://nomadswipe.com/alternatives/trivago-alternatives.html)
-
-- [What Happened to Citymapper? Via Bought It (Dec
+- [How to Use
 
 ## What Is Closed on Monday in Budapest? 6 of 11 Sights
 
@@ -1310,7 +1310,7 @@ URL: https://nomadswipe.com/alternatives/tripit-alternatives.html
 
 ### 6 Best Alternatives to TripIt in 2026
 
-NomadSwipe wrote this page and is one of the apps compared. Updated 26 December 2026.
+NomadSwipe wrote this page and is one of the apps compared. Updated 30 December 2026.
 
 People look for alternatives to TripIt when its one itinerary per trip, built from forwarded confirmation emails, is not enough: they want free instead of Pro at $49 a year, help deciding what to do on arrival, or a tool for one kind of trip. Six are compared below; [free planners](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html) lists free tiers. Lambus users can see Lambus app alternatives.
 
@@ -4472,7 +4472,7 @@ URL: https://nomadswipe.com/alternatives/what-is-mindtrip.html
 
 ### What is Mindtrip?
 
-What is Mindtrip? It is a free AI travel planner at mindtrip.ai: you chat with a personal travel assistant that suggests places, builds a shareable itinerary and books flights, stays and things to do. It runs on the web and in an iOS app, and we found no Android app on 12 December 2026.
+What is Mindtrip? It is a free AI travel planner at mindtrip.ai: you chat with a personal travel assistant that suggests places, builds a shareable itinerary and books flights, stays and things to do. It runs on the web and in an iOS app, and we found no Android app on 12 December 2026. NomadSwipe (Android and iPhone), our app, does a different job: you swipe real places in a city and see your saves on a map.
 
 Aquarium
 
@@ -4480,7 +4480,7 @@ Oceanário de Lisboa4.5Lisbon
 
 SkipSave
 
-NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
+Mindtrip's FAQs say it is free for travelers. NomadSwipe does another job: swipe real places and see your saves on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fwhat-is-mindtrip)
 
@@ -4514,15 +4514,7 @@ For the button-by-button version, read [how to use Mindtrip in 9 steps](https://
 
 #### Is there a Mindtrip Android app?
 
-The Traveler FAQs say Mindtrip is available on the web and in the iOS app, and the About page footer has a Get iOS app link but no Google Play link. A Google Play search for Mindtrip on 12 December 2026 listed other trip planners and no Mindtrip-titled app. That does not prove none exists, so check the store on your phone before you plan around it. On Android the website is the way in.
-
-Prefer picking places by swiping? Keep the ones you like and see them on one map.
-
-[Get the app](https://nomadswipe.com/go/app/mid/what-is-mindtrip)
-
-#### Mindtrip or something lighter
-
-NomadSwipe is our app.
+The Traveler FAQs say Mindtrip is available on the web and in the iOS app, and the About page footer has a Get iOS app link but no Google Play link. A Google Play search for Mindtrip on 12 December 2026 listed other trip planners and no Mindtrip-titled app. That does not prove none exists, so check the store on your phone before you plan around it. On Android the website is the
 
 ## How to Use TripIt in 5 Steps (Checked Dec 2026)
 
@@ -9068,7 +9060,7 @@ Oceanário de Lisboa4.5Lisbon
 
 SkipSave
 
-Another way to start a trip: swipe real places in a city and watch them land on a map.
+Layla lists only vouchers and bookings as offline. NomadSwipe does another job: swipe real places and see your saves on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fhow-to-use-layla-ai-offline)
 
@@ -9098,7 +9090,7 @@ Layla does not publish offline steps, so these are precautions built from what i
 
 ##### 4. Test in airplane mode at home
 
-- Switch on airplane mode, force-close Layla, reopen it and open your trip, then a booking. What loads is what you will have in a
+- Switch on airplane mode, force-close Layla, reopen it and open your trip, then a booking. What loads is what you will
 
 ## Websites Like Atlas Obscura, Checked 7 Dec 2026
 
@@ -11202,7 +11194,7 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Ffindpenguins-alternatives)
 
-Updated 12 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps were read on that day from their own pages and store listings, listed under Sources.
+Updated 30 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps were read on 12 December 2026 from their own pages and store listings, listed under Sources.
 
 FindPenguins is a travel diary and route tracker: you switch on its tracker, it logs your route, and you add photos and stories to a map of the trip. People who search for a FindPenguins alternative usually want one of four things: a bigger community, a better printed book, a planner for the next trip, or something that does the choosing rather than the logging. This page compares five apps read on one day, says which need each one meets, and puts NomadSwipe second only because it meets the last need, not the first three.
 
@@ -11226,7 +11218,7 @@ The hardest things to match are the free tracker and the archive of other people
 
 Swipe the table sideways to see every column.
 
-Read on 12 December 2026 from each company’s own pages
+Read on 12 December 2026 from each company’s own
 
 ## Organic Maps Not Working: 9 Fixes From Its Own FAQ
 
@@ -11846,7 +11838,7 @@ Add by handAdd a Trip, then Add a Plan, on the website or in the appMeetings, ac
 
 ##### 1. Forward a confirmation email.
 
-- Forward the booking confirmation to plans@tripit.com from any email address in your TripIt account. TripIt's help says you then get a notification email telling you a new trip has been created or a plan added to an existing trip.
+- Forward the booking confirmation to plans@tripit.com from any email address in your TripIt account. TripIt's help says you then get a notification email telling you a new trip has been created or a plan added to an existing trip. More in [how to forward emails to TripIt](https://nomadswipe.com/alternatives/how-to-forward-emails-to-tripit.html).
 
 ##### 2. Or turn on Inbox Sync.
 
@@ -11872,7 +11864,7 @@ Add by handAdd a Trip, then Add a Plan, on the website or in the appMeetings, ac
 
 - Forwarding and Inbox Sync both work from confirmation emails; the manual route is for plans with no email.
 
-- Inbox Sync can be turned on from either the app
+- Inbox Sync
 
 ## Layover Planner: Can You Leave the Airport? | NomadSwipe
 
@@ -13802,9 +13794,9 @@ URL: https://nomadswipe.com/alternatives/tripit-vs-polarsteps.html
 
 ### TripIt vs Polarsteps: Organizer or Tracker?
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about TripIt and Polarsteps come from their own pricing pages, read on 18 December 2026 and listed under Sources. Updated 18 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about TripIt and Polarsteps come from their own pricing pages, read on 30 December 2026 and listed under Sources. Updated 30 December 2026.
 
-TripIt vs Polarsteps: choose TripIt to keep bookings in one itinerary and, on Pro, get flight alerts; choose Polarsteps to track the trip as you travel, share it with followers and relive it after. TripIt Pro is $49 a year; the Polarsteps Plus page now says to see pricing in the app settings. Read 18 December 2026.
+TripIt vs Polarsteps: choose TripIt to keep bookings in one itinerary and, on Pro, get flight alerts; choose Polarsteps to track the trip as you travel, share it with followers and relive it after. TripIt Pro is $49 a year; Polarsteps Plus is €29.99 a year or €8.99 a month (prices may vary by region). Read 30 December 2026.
 
 Aquarium
 
@@ -13828,15 +13820,15 @@ OptionBest forPlatforms
 
 3. [NomadSwipe](https://nomadswipe.com/alternatives/tripit-vs-polarsteps.html#nomadswipe)Choosing real places in a city by swiping, then saving them to a trip map. A third option for a different jobAndroid and iPhone
 
-#### TripIt vs Polarsteps: prices read 18 December 2026
+#### TripIt vs Polarsteps: prices read 30 December 2026
 
-Every figure below was read from the official page on 18 December 2026: [TripIt pricing](https://www.tripit.com/web/pro/pricing); [Polarsteps Plus](https://www.polarsteps.com/plus). Where a page gives no price, it says so here. Prices vary by country and change.
+Every figure below was read from the official page on 30 December 2026: [TripIt pricing](https://www.tripit.com/web/pro/pricing); [Polarsteps Plus](https://www.polarsteps.com/plus). Prices vary by country and change.
 
 TripItPolarsteps
 
 Free tierFree: itinerary from forwarded emails, calendar sync, sharing, 3 documents per tripFree: plan, track, relive and follow trips; 5 Travel Buddies
 
-Paid tierTripIt Pro: $49 a year, free trial offeredPolarsteps Plus, monthly or yearly: see their pricing page (in the app settings); no free trial
+Paid tierTripIt Pro: $49 a year, free trial offeredPolarsteps Plus: €8.99 a month or €29.99 a year (may vary by region); no free trial
 
 Paid addsReal-time flight alerts, fare-refund monitoring, seat and alternate-flight help, check-in and gate reminders, 25 documents per trip3D maps, map styles, step stats, play mode, 10 Travel Buddies, 20% off Travel Books on yearly
 
@@ -13868,7 +13860,11 @@ Pick TripIt if the point is the booking trail: forward each confirmation email, 
 
 ##### Polarsteps
 
-Pick Polarsteps if the point is the record: it tracks the trip, friends and family follow for free, and you can relive it after. Its Plus page keeps planning, tracking and following free. See [Polarsteps alternatives](https://nomadswipe.com/alternatives/polarsteps-alternatives.html) and [is Polarsteps worth
+Pick Polarsteps if the point is the record: it tracks the trip, friends and family follow for free, and you can relive it after. Its Plus page keeps planning, tracking and following free. See [Polarsteps alternatives](https://nomadswipe.com/alternatives/polarsteps-alternatives.html) and [is Polarsteps worth it](https://nomadswipe.com/alternatives/is-polarsteps-worth-it.html).
+
+##### Both
+
+The two barely overlap: TripIt
 
 ## Plug and Voltage by Country: 53 Countries, Dec 2026
 
