@@ -11,39 +11,35 @@ REFRESH-INTERVAL;VALUE=DURATION:P7D
 X-PUBLISHED-TTL:P7D
 BEGIN:VEVENT
 UID:mexico-city-2026-12-25-0@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Mexico City: Christmas Day
 DESCRIPTION:National public holiday in Mexico: banks\, offices and many sho
  ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
- )\, national holidays\, read 14 December 2026. In NomadSwipe's stored hour
- s for Mexico City\, 1 of 164 places are listed as closed on Fridays (9 Dec
- ember 2026). Plan Mexico City by swiping real places: https://nomadswipe.c
- om/go/app/ics/mexico-city?d=mexico-city
+ )\, national holidays\, read 14 December 2026. Plan Mexico City by swiping
+  real places: https://nomadswipe.com/go/app/ics/mexico-city?d=mexico-city
 URL:https://nomadswipe.com/go/app/ics/mexico-city?d=mexico-city
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mexico-city-2027-01-01-1@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Mexico City: New Year's Day
 DESCRIPTION:National public holiday in Mexico: banks\, offices and many sho
  ps close\, and opening hours can change. Source: Nager.Date (date.nager.at
- )\, national holidays\, read 14 December 2026. In NomadSwipe's stored hour
- s for Mexico City\, 1 of 164 places are listed as closed on Fridays (9 Dec
- ember 2026). Plan Mexico City by swiping real places: https://nomadswipe.c
- om/go/app/ics/mexico-city?d=mexico-city
+ )\, national holidays\, read 14 December 2026. Plan Mexico City by swiping
+  real places: https://nomadswipe.com/go/app/ics/mexico-city?d=mexico-city
 URL:https://nomadswipe.com/go/app/ics/mexico-city?d=mexico-city
 CATEGORIES:Public holiday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mexico-city-2027-02-01-2@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Mexico City: Constitution Day
@@ -57,7 +53,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mexico-city-2027-03-15-3@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:Mexico City: Benito Juárez's birthday
@@ -71,7 +67,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mexico-city-2027-05-01-4@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Mexico City: Labour Day
@@ -85,7 +81,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mexico-city-2027-09-16-5@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270916
 DTEND;VALUE=DATE:20270917
 SUMMARY:Mexico City: Independence Day
@@ -99,7 +95,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mexico-city-2027-11-15-6@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20271115
 DTEND;VALUE=DATE:20271116
 SUMMARY:Mexico City: Revolution Day
@@ -113,7 +109,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mexico-city-2027-12-25-7@nomadswipe.com
-DTSTAMP:20261214T000000Z
+DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271226
 SUMMARY:Mexico City: Christmas Day
