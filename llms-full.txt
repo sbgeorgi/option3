@@ -426,7 +426,7 @@ You promise that you have the right to post your content and that it follows the
 
 - Shared (collaborative) trips, and the trip chat on them, are visible to the people invited to them.
 
-- Chat is between friends only.
+- Trip chat includes everyone on the trip, friend or not. You start direct chats from your friends list; our support team can message you too.
 
 - Users can report chat messages, conversations and place listings in the app, and can block other users.
 
