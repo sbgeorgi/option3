@@ -130,7 +130,7 @@
   function unfold(text, keep) {
     var kept = function (l) { return keep && Object.prototype.hasOwnProperty.call(keep, l.trim()); };
     var bare = function (s) { return cityHeading(s) || TOWNLIST.indexOf(norm(s)) > -1; };
-    var parts = function (s) { return s.split(/\s*[,;]\s*/).map(function (p) { return p.replace(/^.*:\s*/, "").replace(/\.$/, "").trim(); }).filter(Boolean); };
+    var parts = function (s) { return s.split(/\s*[,;]\s*/).map(function (p) { var cut = /^(.+?)\s+[-–—]\s+(.+)$/.exec(p); if (cut && bare(cut[1])) p = cut[2]; return p.replace(/^.*:\s+/, "").replace(/\.$/, "").trim(); }).filter(Boolean); };
     var named = function (p) { return !/^\p{Ll}/u.test(p); };
     var lines = String(text || "").split(/\r?\n/).map(function (l) {
       return kept(l) ? l : l.replace(/^[\u200e\s]*\[?\d{1,4}[.\/-]\d{1,2}[.\/-]\d{1,4},?\s+\d{1,2}[:.]\d{2}(?:[:.]\d{2})?\s*(?:[ap]\.?\s?m\.?)?(?:\]|\s+-)\s*[^:]{1,40}:\s+/i, "");
@@ -139,10 +139,10 @@
     if (full.length === 1 && !kept(full[0]) && !/[\d:|()]/.test(full[0])) {
       var p = parts(full[0]);
       // shortcut: five names or more, so an address in four parts stays whole; four places on one line stay one entry
-      if (p.length > 4 && p.every(named) && !p.some(bare)) return p.join("\n");
+      if (p.length > 4 && p.every(named) && !p.some(bare) && !/stra(?:ss|ß)e$|\b(?:street|road|avenue|rue|via|calle|rua)\b/i.test(p[1])) return p.join("\n");
     }
     if (rest.length && rest.every(function (l) { return DAYLINE.test(l) && !kept(l); })) return lines.map(function (l) {
-      var m = DAYLINE.test(l) && /^\W*\p{L}+\s*\d+\s*[:\-–—]\s*(\S.*)$/u.exec(l);
+      var m = DAYLINE.test(l) && /^\W*\p{L}+\s*\d+\s*[:\-–—]\s+(\D.*)$/u.exec(l);
       return m ? [l].concat(parts(m[1]).filter(function (x) { return named(x) && !bare(x) && dayOf(x) == null && !/^(?:arriv|depart|travel|fly|flight|free|rest|relax|return|home|check|leisure|drive|transfer|train)/i.test(x); }).map(function (x) { return "- " + x; })).join("\n") : l;
     }).join("\n");
     return lines.join("\n");
@@ -378,11 +378,12 @@
     return PHOTON + encodeURIComponent(q) + (bias ? "&lat=" + bias.lat + "&lon=" + bias.lon : "");
   }
   // Photon GeoJSON -> the Open-Meteo result shape the page already reads; null when nothing was found.
-  // With the trip's city known, the best-ranked hit within about 200 km wins: Photon puts Recoleta cemetery in Asuncion first, also for Buenos Aires.
+  // Photon puts Recoleta cemetery in Asuncion first, also for Buenos Aires. With the trip's city known, a hit within about 200 km wins over a first hit abroad,
+  // but only one of the same kind: next to Paris, "Monaco" is a service road and "Colmar" a clothes shop.
   function fromPhoton(j, bias) {
-    var all = j && j.features || [], f = bias && all.filter(function (x) {
-      var c = x.geometry && x.geometry.coordinates;
-      return c && Math.abs(c[1] - bias.lat) < 2 && Math.abs(c[0] - bias.lon) < 2 / Math.max(0.2, Math.cos(bias.lat * Math.PI / 180));
+    var all = j && j.features || [], top = all[0] && all[0].properties || {}, f = bias && all.filter(function (x) {
+      var c = x.geometry && x.geometry.coordinates, pr = x.properties || {};
+      return c && pr.osm_value === top.osm_value && pr.country !== top.country && Math.abs(c[1] - bias.lat) < 2 && Math.abs(c[0] - bias.lon) < 2 / Math.max(0.2, Math.cos(bias.lat * Math.PI / 180));
     })[0] || all[0];
     if (!f || !f.geometry || !f.geometry.coordinates) return null;
     var pr = f.properties || {}, c = f.geometry.coordinates;

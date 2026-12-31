@@ -63,11 +63,13 @@ test("Photon URL carries the city bias; GeoJSON maps to the page's result shape"
   assert.ok(!photonUrl("Lisbon").includes("&lat="));
   const hit = fromPhoton({ features: [{ geometry: { coordinates: [2.1744, 41.4036] }, properties: { name: "Sagrada Família", city: "Barcelona", state: "Catalonia", country: "Spain" } }] });
   assert.deepEqual(hit, { name: "Sagrada Família", latitude: 41.4036, longitude: 2.1744, admin1: "Barcelona", country: "Spain" });
-  const at = (country, lon, lat) => ({ geometry: { coordinates: [lon, lat] }, properties: { name: "Cementerio de la Recoleta", country } });
+  const at = (country, lon, lat) => ({ geometry: { coordinates: [lon, lat] }, properties: { name: "Cementerio de la Recoleta", country, osm_value: "cemetery" } });
   const two = { features: [at("Paraguay", -57.59, -25.29), at("Argentina", -58.39, -34.59)] }, ba = { lat: "-34.61", lon: "-58.38" };
   assert.equal(fromPhoton(two, ba).country, "Argentina", "the trip's city decides");
   assert.equal(fromPhoton(two).country, "Paraguay", "no city: Photon's order");
   assert.equal(fromPhoton({ features: two.features.slice(0, 1) }, ba).country, "Paraguay", "nothing near: the first hit, as before");
+  const pub = at("Argentina", -58.39, -34.59); pub.properties.osm_value = "pub";
+  assert.equal(fromPhoton({ features: [two.features[0], pub] }, ba).country, "Paraguay", "another kind of place nearby does not win");
   assert.equal(fromPhoton({ features: [] }), null);
   assert.equal(fromPhoton(null), null);
 });
@@ -291,7 +293,9 @@ test("one line of names, a plan of only Day lines and a chat paste give their pl
   assert.deepEqual(names("Colosseum, Trevi Fountain, Pantheon, Vatican Museums, Spanish Steps"), ["Colosseum", "Trevi Fountain", "Pantheon", "Vatican Museums", "Spanish Steps"]);
   assert.deepEqual(names("Day 1: Colosseum, Roman Forum\nDay 2: Vatican Museums\nDay 3: Departure"), ["Colosseum", "Roman Forum", "Vatican Museums"]);
   assert.deepEqual(names("[12/28/26, 9:15\u202fPM] Ben: Belem Tower\n12/28/26, 21:16 - Ana: LX Factory"), ["Belem Tower", "LX Factory"]);
+  assert.deepEqual(names("Day 1: Rome – Colosseum, Pantheon\nDay 2: Vatican Museums"), ["Colosseum", "Pantheon", "Vatican Museums"]);
+  for (const odd of ["Day 1: 9:00 Colosseum", "Day 1: https://maps.app.goo.gl/x"]) assert.deepEqual(names(odd), [], "read as before");
   assert.deepEqual(names("Day 1: Centro\n- Colosseum\nDay 2: Trastevere"), ["Colosseum"], "a Day line above stops stays a heading");
-  for (const whole of ["Eiffel Tower, Champ de Mars, Paris, France", "Colosseum, Rome"]) assert.deepEqual(names(whole), [whole]);
+  for (const whole of ["Eiffel Tower, Champ de Mars, Paris, France", "Colosseum, Rome", "Schloss Neuschwanstein, Neuschwansteinstraße, Schwangau, Bavaria, Germany"]) assert.deepEqual(names(whole), [whole]);
   const pinned = "One, Two, Three, Four, Five"; assert.deepEqual(names(pinned, { [pinned]: 1 }), [pinned]);
 });
