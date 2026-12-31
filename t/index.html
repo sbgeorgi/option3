@@ -203,7 +203,7 @@ html.ios #ios{order:-1}
     method: 'POST',
     headers: { apikey: ANON_KEY, Authorization: 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify({ p_token: token })
-  }).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
+  }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (p) {
     if (!p) return notFound();
     $('title').textContent = p.trip_name || 'A NomadSwipe trip';
     var n = p.place_count || 0;
@@ -231,8 +231,8 @@ html.ios #ios{order:-1}
       var s = document.createElement('span'); s.textContent = d; $('dests').appendChild(s);
     });
     if (embed) drawMap(p.destination_names || []); else if (!join) setupEmbed();  // a plan-together link lets people edit: never offer it for a public page
-  }).catch(function () {
-    $('title').textContent = 'A NomadSwipe trip';
+  }).catch(function () {  // a failed lookup says nothing about the link
+    $('title').textContent = 'The trip could not be loaded. Please try again.';
   });
 })();
 </script>
