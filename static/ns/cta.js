@@ -104,7 +104,7 @@
         es.forEach(function (e) { var i = seen.indexOf(e.target); if (e.isIntersecting && i < 0) seen.push(e.target); if (!e.isIntersecting && i >= 0) seen.splice(i, 1); });
         side.hidden = seen.length > 0;
       });
-      [].forEach.call(q(".ns-desk,.ns-ask,.ns-close,footer"), function (x) { io.observe(x); });
+      [].forEach.call(q(".ns-desk,.ns-ask,.ns-close,.ns-strip,.ns-midcard,.ns-sp__card,footer"), function (x) { io.observe(x); });
     }
     // WhatsApp under the email link, own grid row in column 2 (the end card's .ns-desk has a fixed-height stack, so it is left out)
     [].forEach.call(q(".cta .ns-desk,.ns-ask .ns-desk"), function (r) {
