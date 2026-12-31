@@ -368,7 +368,7 @@ Terms
 
 These Terms of Use set the rules for using the NomadSwipe mobile apps and this website. By using NomadSwipe you accept them. If you do not agree, do not use NomadSwipe.
 
-Last updated: December 24, 2026
+Last updated: December 30, 2026
 
 #### Who we are
 
@@ -432,7 +432,7 @@ You promise that you have the right to post your content and that it follows the
 
 #### Moderation and how we handle reports
 
-- A person reviews every report. Before a chat message or review is posted, the app checks it against a list of banned words; if it matches, nothing is sent and you are asked to
+- A person reviews every report. Before a chat message or review is posted, the
 
 ## Delete Your NomadSwipe Account
 
@@ -1272,7 +1272,7 @@ URL: https://nomadswipe.com/alternatives/wanderlog-alternatives.html
 
 ### 5 Best Wanderlog Alternatives in 2026
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog and the other apps come from their public pages, listed under Sources, and were re-read on 20 November 2026. Updated 25 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog and the other apps come from their public pages, listed under Sources, and were re-read on 20 November 2026. Updated 30 December 2026.
 
 Five Wanderlog alternatives, with facts read on 20 November 2026: Tripomatic for day-by-day city itineraries, NomadSwipe (Different need: finding and mapping places fast, not full itineraries), TripIt for bookings, Roadtrippers for road trips and Polarsteps for tracking a trip. Wanderlog still wins on planning depth.
 
@@ -4572,7 +4572,7 @@ URL: https://nomadswipe.com/alternatives/how-to-forward-emails-to-tripit.html
 
 ### How to forward emails to TripIt and add trips to your calendar
 
-How to forward emails to TripIt: send the original confirmation email to plans@tripit.com from the address linked to your TripIt account, and TripIt builds or extends a trip and emails you when it is ready. To see the trip in Google Calendar, Apple Calendar or Outlook, turn on TripIt's calendar feed and add its URL to your calendar; the feed is read only and can take up to a day to update. You can also skip forwarding with Inbox Sync or export one trip as an .ics file.
+How to forward emails to TripIt: send the original confirmation email to plans@tripit.com from the address linked to your TripIt account, and TripIt builds or extends a trip and emails you when it is ready. To see the trip in Google Calendar, Apple Calendar or Outlook 2010 (not newer Outlook versions), turn on TripIt's calendar feed and add its URL to your calendar; the feed is read only and can take up to a day to update. You can also skip forwarding with Inbox Sync or export one trip as an .ics file.
 
 Aquarium
 
@@ -4586,7 +4586,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 Different need: NomadSwipe (Android and iPhone) plans places to visit by swiping and saving them on a map; it does not import confirmation emails or manage bookings.
 
-Disclosure: NomadSwipe is our app. Every TripIt step below comes from TripIt's own help pages, listed under Sources, read 12 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Every TripIt step below comes from TripIt's own help pages, listed under Sources, read 12 December 2026.
 
 #### Three ways to get a booking into TripIt
 
@@ -4616,7 +4616,7 @@ Add by handAdd a plan on the website or in the app.There is no confirmation emai
 
 ##### 4. If nothing arrived, look in Unfiled Items.
 
-- Anything sent to plans@tripit.com that could not be processed goes to Unfiled Items on the Trips page, and you
+- Anything sent to plans@tripit.com that could not be processed goes to
 
 ## How to Add Airbnb to Wanderlog and Optimize Your Route
 
@@ -4638,7 +4638,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 Different need: NomadSwipe (Android and iPhone) plans places to visit by swiping and saving them on a map; it does not import bookings, and its route builder only reorders up to 10 stops, nearest next.
 
-Disclosure: NomadSwipe is our app. Every Wanderlog step below comes from Wanderlog's own help pages and store listing, listed under Sources, read 12 December 2026. Updated 29 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Every Wanderlog step below comes from Wanderlog's own help pages and store listing, listed under Sources, read 12 December 2026. Updated 30 December 2026.
 
 #### Adding an Airbnb: what Wanderlog documents and what it does not
 
@@ -4668,7 +4668,7 @@ Add it as a placeAdd a place to a list or day and type what you are looking for;
 
 - Use the reservation email Airbnb sent you. Wanderlog says your reservation details are then imported into the trip plan. Check the dates and address that appear. If nothing imports, the help pages offer no troubleshooting for it, so move to the next step.
 
-##### 4. Fallback: add the
+##### 4.
 
 ## Google My Maps Alternatives: Wanderlog and 5 Trip Planners
 
@@ -5582,7 +5582,7 @@ URL: https://nomadswipe.com/alternatives/wanderlog-vs-google-maps.html
 
 ### Wanderlog vs Google Maps: Which Should Plan Your Trip?
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog and Google Maps come from their own pages, help centers and store listings, read on 12 December 2026 and listed under Sources. Updated 29 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog and Google Maps come from their own pages, help centers and store listings, read on 12 December 2026 and listed under Sources. Updated 30 December 2026.
 
 Wanderlog vs Google Maps: use Google Maps for free saved lists, offline maps and directions with up to 9 stops; use Wanderlog for a day-by-day itinerary on one map, planned live with friends, with bookings imported. Wanderlog is free to start; offline access and route optimization are in Pro at $39.99 a year.
 
@@ -5598,13 +5598,13 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 #### Wanderlog vs Google Maps at a glance
 
-Each option is best at a different job. NomadSwipe is our app; the Wanderlog and Google Maps rows come from their own pages.
+Each option is best at a different job.
 
 OptionBest forPlatforms
 
 1. WanderlogPlanning a trip day by day, places and itinerary on one map, edited live with friendsAndroid, iPhone and web
 
-2. [NomadSwipe](https://nomadswipe.com/alternatives/wanderlog-vs-google-maps.html#nomadswipe) (different need)Choosing real places in a city by swiping, then saving them to a trip map. It does not plan days or give directionsAndroid and iPhone
+2. [NomadSwipe](https://nomadswipe.com/alternatives/wanderlog-vs-google-maps.html#nomadswipe) (different need)Choosing real places in a city by swiping, then saving them to a trip map. It does not plan days; its route builder opens directions in Google Maps (on iPhone, Apple Maps or Google Maps)Android and iPhone
 
 3. Google MapsSaving places to lists, offline maps of an area and turn-by-turn directions, all freeAndroid, iPhone and web
 
@@ -5644,7 +5644,9 @@ BookingsFlight, hotel and car imports free; Gmail scanning in ProNone in the hel
 
 Moving between themPro: export places to Google Maps, updated as plans changeOpens directions from Wanderlog's next itinerary stop
 
-Swipe the table sideways to see
+Swipe the table sideways to see both columns.
+
+Prefer
 
 ## Layla AI Not Working? Reported Problems and Fixes
 
@@ -13648,7 +13650,7 @@ URL: https://nomadswipe.com/alternatives/wanderlog-vs-tripit.html
 
 ### Wanderlog vs TripIt: Planner or Organizer?
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog and TripIt come from their own pricing pages, read on 18 December 2026 and listed under Sources. Updated 18 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog and TripIt come from their own pricing pages, read on 18 December 2026 and listed under Sources. Updated 30 December 2026.
 
 Wanderlog vs TripIt: choose Wanderlog to plan what to do, with unlimited places, an itinerary and map in one view and live editing with friends on its free tier; choose TripIt to organize bookings you have already made, by forwarding confirmation emails to plans@tripit.com. Paid tiers, read 18 December 2026: Wanderlog Pro Annual from $39.99 a year, TripIt Pro $49 a year.
 
@@ -13664,15 +13666,15 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 #### Wanderlog vs TripIt at a glance
 
-Ranked by the job each does best. NomadSwipe is our app; the Wanderlog and TripIt rows come from their own pages.
+Ranked by the job each does best.
 
 OptionBest forPlatforms
 
 1. WanderlogPlanning places, days and routes on one map with friendsAndroid, iPhone and web
 
-2. TripItTurning confirmation emails into one itinerary; Pro adds flight alerts and gate remindersAndroid and iPhone (its FAQ also names Apple Watch and Android Wear)
+2. [NomadSwipe](https://nomadswipe.com/alternatives/wanderlog-vs-tripit.html#nomadswipe)Different need: choosing real places in a city by swiping, then saving them to a trip mapAndroid and iPhone
 
-3. [NomadSwipe](https://nomadswipe.com/alternatives/wanderlog-vs-tripit.html#nomadswipe)Choosing real places in a city by swiping, then saving them to a trip map. A third option for a different jobAndroid and iPhone
+3. TripItTurning confirmation emails into one itinerary; Pro adds flight alerts and gate remindersAndroid and iPhone (its FAQ also names Apple Watch and Android Wear)
 
 #### Wanderlog vs TripIt: prices read 18 December 2026
 
@@ -13714,7 +13716,7 @@ Pick Wanderlog if the trip is still being decided: its Pro page lists unlimited 
 
 ##### TripIt
 
-Pick
+Pick TripIt if the trip is booked and the job is keeping flights, hotels and cars in one itinerary: forward
 
 ## Wanderlog vs Roadtrippers: Road Trip Planners Compared Dec 2026
 
@@ -13738,15 +13740,15 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 #### Wanderlog vs Roadtrippers at a glance
 
-Ranked by the job each does best. NomadSwipe is our app; the Wanderlog and Roadtrippers rows come from their own pages.
+Ranked by the job each does best.
 
 OptionBest forPlatforms
 
 1. WanderlogRoad trips with many stops on a free tier, plus a Pro route optimizerAndroid, iPhone and web
 
-2. RoadtrippersA road-trip-first planner with stop and trip limits that rise by plan; its plan table lists navigation, RV GPS and live trafficWeb, Android and iPhone
+2. [NomadSwipe](https://nomadswipe.com/alternatives/wanderlog-vs-roadtrippers.html#nomadswipe)Different need: choosing real places in a city by swiping, then saving them to a trip mapAndroid and iPhone
 
-3. [NomadSwipe](https://nomadswipe.com/alternatives/wanderlog-vs-roadtrippers.html#nomadswipe)Choosing real places in a city by swiping, then saving them to a trip map. A third option for a different jobAndroid and iPhone
+3. RoadtrippersA road-trip-first planner with stop and trip limits that rise by plan; its plan table lists navigation, RV GPS and live trafficWeb, Android and iPhone
 
 #### Wanderlog vs Roadtrippers: prices read 18 December 2026
 
@@ -13786,7 +13788,11 @@ Prefer picking places by swiping? Keep the ones you like and see them on one map
 
 ##### Wanderlog
 
-Pick Wanderlog if the trip has many stops and you want to keep them all without paying: unlimited places and live collaboration are on its free tier, and Pro adds route optimization, offline access and export to Google Maps. See [how
+Pick Wanderlog if the trip has many stops and you want to keep them all without paying: unlimited places and live collaboration are on its free tier, and Pro adds route optimization, offline access and export to Google Maps. See [how to use Wanderlog](https://nomadswipe.com/alternatives/how-to-use-wanderlog.html) and [Wanderlog alternatives](https://nomadswipe.com/alternatives/wanderlog-alternatives.html).
+
+##### Roadtrippers
+
+Pick Roadtrippers if the trip is a drive and you want
 
 ## TripIt vs Polarsteps: Organizer or Tracker? Dec 2026
 
@@ -13810,15 +13816,15 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 #### TripIt vs Polarsteps at a glance
 
-Ranked by the job each does best. NomadSwipe is our app; the TripIt and Polarsteps rows come from their own pages.
+Ranked by the job each does best.
 
 OptionBest forPlatforms
 
 1. TripItOrganizing flights, hotels and cars into one itinerary; Pro adds flight alertsAndroid and iPhone
 
-2. PolarstepsTracking and sharing the trip as it happens, then reliving itAndroid and iPhone
+2. [NomadSwipe](https://nomadswipe.com/alternatives/tripit-vs-polarsteps.html#nomadswipe)Different need: choosing real places in a city by swiping, then saving them to a trip mapAndroid and iPhone
 
-3. [NomadSwipe](https://nomadswipe.com/alternatives/tripit-vs-polarsteps.html#nomadswipe)Choosing real places in a city by swiping, then saving them to a trip map. A third option for a different jobAndroid and iPhone
+3. PolarstepsTracking and sharing the trip as it happens, then reliving itAndroid and iPhone
 
 #### TripIt vs Polarsteps: prices read 30 December 2026
 
@@ -13864,7 +13870,7 @@ Pick Polarsteps if the point is the record: it tracks the trip, friends and fami
 
 ##### Both
 
-The two barely overlap: TripIt
+The two barely overlap: TripIt holds the bookings before and during the trip, Polarsteps records where you went. For the planner side of the
 
 ## Plug and Voltage by Country: 53 Countries, Dec 2026
 
