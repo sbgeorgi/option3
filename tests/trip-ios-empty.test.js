@@ -6,7 +6,7 @@ async function run(file, url, userAgent, preview, search = '') {
   const src = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]).find(x => x.includes("$('open').href"));
   const saved = {}, els = { saved };
   const el = id => els[id] || (els[id] = { style: {}, attrs: {}, cls: [], textContent: '', hidden: true, href: '', classList: { add(c) { els[id].cls.push(c); } },
-    setAttribute(k, v) { this.attrs[k] = v; }, appendChild() {} });
+    setAttribute(k, v) { this.attrs[k] = v; }, appendChild() {}, children: [], parentNode: { insertBefore(n, before) { saved.moved = before === els.share; } } });
   const window = { nsStopMaps: { render: (ul, stops) => stops.length, googleUrl: () => null } };
   vm.runInNewContext(src, { document: { getElementById: el, documentElement: el('root'), querySelectorAll: () => [], createElement: () => el('new') }, window, encodeURIComponent,
     localStorage: { setItem(k, v) { saved[k] = v; } }, navigator: { userAgent, maxTouchPoints: 5 }, location: { pathname: url, search, origin: 'https://nomadswipe.com' },
@@ -24,6 +24,8 @@ for (const [d, back, cities, none] of [['', 'come back here', /picked cities but
     assert.equal(i.note.style.display, 'none');
     assert.equal(i.lead.attrs['data-empty-trip'], undefined);
     assert.equal(i.capped, undefined);
+    assert.equal(i.saved.moved, undefined);
+    assert.equal((await page(IPHONE, trip(5))).saved.moved, true); // B833f30: the list past the 4th place goes below the store buttons
     const e = await page(ANDROID, trip(0));
     assert.match(e.lead.textContent, cities);
     assert.equal(e.lead.attrs['data-empty-trip'], '');
