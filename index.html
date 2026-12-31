@@ -331,7 +331,7 @@ html[data-state] .e,html[data-state] #globe{animation:none}
 @keyframes slotIn{from{opacity:0;transform:translateY(-14px) scale(.9)}to{opacity:1;transform:none}}
 .more{display:none}
 
-/* ---- Play action: Play badge + App Store badge (one pair; iPhone readers get the App Store badge first) ---- */
+/* ---- Play action: Play badge + App Store badge (one pair on a computer; a phone or iPad sees only its own store) ---- */
 .action{margin-top:6px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .pl{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:10px}
 /* the badges are one flex row in every layout: the line hangs under it and .pl reserves its height */
@@ -342,7 +342,7 @@ html[data-state] .e,html[data-state] #globe{animation:none}
 .pl a:hover{transform:translateY(-2px)}
 .pl a:active{transform:scale(.97)}
 .pl img{display:block;width:100%;height:auto}
-html.ns-ios #ios{order:-1}
+html.ns-ios #play{display:none}
 html.ns-android #ios{display:none}
 html.ns-ios .qrbox,html.ns-ios .qr .scan{display:none}
 html.ns-ios .qr p::first-letter{text-transform:uppercase}

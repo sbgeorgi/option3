@@ -44,7 +44,7 @@ test("no city photo keeps the page's own image; names are spelled, each page lan
     assert.match(metas(html, "og:title")[0], /^São Paulo/);
     assert.match(metas(html, "og:title")[0], re);
     assert.equal(metas(html, "og:description").length, 1, lang);
-    assert.deepEqual(metas(html, "og:image"), ["https://nomadswipe.com/static/og-nomadswipe.jpg"]);
+    assert.deepEqual(metas(html, "og:image"), [`https://nomadswipe.com/static/${lang === "pt" || lang === "es" ? `og/og-${lang}` : "og-nomadswipe"}.jpg`]);
   }
   assert.match((await run("?s=x&d=rio-de-janeiro")).html, /Rio de Janeiro: places/);
 });

@@ -23,14 +23,14 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="NomadSwipe: app simples de roteiro para iPhone e Android">
 <meta property="og:description" content="Deslize por lugares reais em qualquer cidade, salve os que você gostar e planeje sua viagem em um só mapa. Download grátis no iPhone e no Android.">
-<meta property="og:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
+<meta property="og:image" content="https://nomadswipe.com/static/og/og-pt.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="NomadSwipe, um app simples de roteiro para iPhone e Android, com dois cartões de lugares do app">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NomadSwipe: app simples de roteiro para iPhone e Android">
 <meta name="twitter:description" content="Deslize por lugares reais em qualquer cidade, salve os que você gostar e planeje sua viagem em um só mapa. Download grátis no iPhone e no Android.">
-<meta name="twitter:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
+<meta name="twitter:image" content="https://nomadswipe.com/static/og/og-pt.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -66,7 +66,7 @@
       "applicationCategory": "TravelApplication",
       "url": "https://nomadswipe.com/pt/",
       "installUrl": "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad",
-      "image": "https://nomadswipe.com/static/og-nomadswipe.jpg",
+      "image": "https://nomadswipe.com/static/og/og-pt.jpg",
       "screenshot": [
         "https://nomadswipe.com/static/app-discover.jpg",
         "https://nomadswipe.com/static/app-trip-map.jpg",
@@ -240,7 +240,7 @@ html[data-state] .e,html[data-state] #globe{animation:none}
 @keyframes slotIn{from{opacity:0;transform:translateY(-14px) scale(.9)}to{opacity:1;transform:none}}
 .more{display:none}
 
-/* ---- Play action: Play badge + App Store badge (one pair; iPhone readers get the App Store badge first) ---- */
+/* ---- Play action: Play badge + App Store badge (one pair on a computer; a phone or iPad sees only its own store) ---- */
 .action{margin-top:6px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .pl{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:10px}
 /* basis = natural badge width at --bh, so on a narrow phone both shrink by the same fraction: one row, equal height */
@@ -249,7 +249,7 @@ html[data-state] .e,html[data-state] #globe{animation:none}
 .pl a:hover{transform:translateY(-2px)}
 .pl a:active{transform:scale(.97)}
 .pl img{display:block;width:100%;height:auto}
-html.ns-ios #ios{order:-1}
+html.ns-ios #play{display:none}
 html.ns-android #ios{display:none}
 html.ns-ios .qrbox,html.ns-ios .qr .scan{display:none}
 .qr{display:none}
