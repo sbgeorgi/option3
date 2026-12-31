@@ -24,10 +24,10 @@
    "Dionysos Zonar's",
    "Avocado",
    "Indian Haveli (Indian Reastaurant&Bar)",
-   "Astir Beach",
-   "Amigos",
    "Lohan Nightclub",
-   "National Garden"
+   "The Clumsies",
+   "National Garden",
+   "Enorme Infinity Beach - Adults Only"
   ],
   "Chiang Mai": [
    "Dash Teak House",
@@ -37,11 +37,11 @@
    "Lumi - Italian Restaurant",
    "Baan Mae Café & Restaurant",
    "Bodhi Terrace",
-   "The UN Irish Pub & Restaurant",
-   "Renegade Craft Beer: Pizza & Burgers",
    "Museum of World Insects and Natural Wonders",
-   "O'Malley's Irish Pub and Sports Bar",
-   "The Score Sportsbar & Restaurant"
+   "Kaew Gallery",
+   "Wattana Art Gallery",
+   "La Luna Gallery",
+   "Warorot Market"
   ],
   "New York City": [
    "Empire State Building",
@@ -60,16 +60,16 @@
   "Chicago": [
    "The Art Institute of Chicago",
    "Field Museum",
-   "Cocula Restaurant Commercial",
-   "Wilma's Famous BBQ",
    "Cafe Ba-Ba-Reeba!",
    "Sunda New Asian - River North",
-   "L. Woods Tap & Pine Lodge",
    "Three Dots and a Dash",
-   "Chicago Botanic Garden",
+   "Alinea",
+   "BITES Asian Kitchen + Bar",
+   "Cafecito",
    "Chicago History Museum",
-   "Maggie Daley Park Climbing Wall",
-   "Museum Of Contemporary Art Chicago"
+   "Museum Of Contemporary Art Chicago",
+   "Medieval Torture Museum",
+   "Lincoln Park Conservatory (Reservations Required)"
   ],
   "Lisbon": [
    "Oceanário de Lisboa",
@@ -83,7 +83,7 @@
    "Game Over",
    "Come Prima",
    "Chapitô à Mesa",
-   "Bonjardim"
+   "LX Factory"
   ],
   "Tucson": [
    "Arizona-Sonora Desert Museum",
@@ -93,11 +93,11 @@
    "The Parish",
    "Brooklyn Pizza Company",
    "Cup Cafe",
-   "Tohono Chul Botanical Gardens, Galleries, and Bistro",
-   "Wildflower",
+   "Tumerico",
    "Tucson Botanical Gardens",
-   "RoadHouse Cinemas | Tucson",
-   "The Mini Time Machine Museum of Miniatures"
+   "The Mini Time Machine Museum of Miniatures",
+   "Tucson Mountain Park",
+   "Trail Dust Town"
   ],
   "Buenos Aires": [
    "Café Tortoni",
@@ -178,10 +178,10 @@
    "Trattoria Carbone",
    "Forneria Catarina Pizza Restaurant",
    "Praça XV de Novembro",
-   "Armação Beach",
    "MESC - Museu da Escola Catarinense",
    "LayBack Park",
-   "Rei de Copas Sport Bar"
+   "Espaço Cultural BRDE Governador Celso Ramos",
+   "Florianópolis Public Market"
   ],
   "London": [
    "London Eye",
@@ -204,12 +204,12 @@
    "Arc de Triomphe",
    "Basilique du Sacré-Cœur de Montmartre",
    "Musée de l'Orangerie",
-   "Asian food by BAZE Clichy",
    "Arrivederci pizzeria",
-   "Clasico",
    "Mr. Beef",
-   "Clasico Argentino Empanadas - Cotte",
-   "Madame Brasserie"
+   "Madame Brasserie",
+   "Kong",
+   "BANGCOOK Châteaudun Fast-Good Thaï",
+   "Sacrée Fleur Montmartre"
   ],
   "Tokyo": [
    "Tokyo Tower",
@@ -235,9 +235,9 @@
    "Entre Santos Cocktail Bar & Food",
    "Calle 365 Discoteca y cócteles Madrid",
    "Monumento Cervantes",
-   "QW Bar & Pub Madrid",
    "Plaza Mayor",
-   "Madrid Medieval"
+   "Madrid Medieval",
+   "Galería Échale Guindas"
   ],
   "Rome": [
    "Colosseum",
@@ -291,9 +291,9 @@
    "Thai Pothong Restaurant",
    "Nick's Seafood Restaurant",
    "Australian National Maritime Museum",
+   "WILD LIFE Sydney Zoo",
    "Rockpool Bar & Grill Sydney",
-   "Saké Restaurant & Bar, The Rocks",
-   "City Extra 24 Hour Restaurant"
+   "Sydney Observatory"
   ],
   "San Francisco": [
    "Alcatraz Island",
@@ -305,8 +305,8 @@
    "Chinatown San Francisco",
    "California Academy of Sciences",
    "Scoma's Restaurant",
-   "La Note",
    "Golden Boy Pizza",
+   "Farmhouse Kitchen Thai Cuisine",
    "Cable Car Museum"
   ],
   "Berlin": [
@@ -363,7 +363,7 @@
    "Museum Kata Kacianora",
    "Jan Karski Monument",
    "Live Bagel Museum of Kraków",
-   "Fog House Pub & Grill"
+   "Józef Mehoffer House"
   ],
   "Istanbul": [
    "Basilica Cistern",
@@ -387,11 +387,11 @@
    "Sea Circus Restaurant & Bar",
    "Ling-Ling's Bali",
    "Donna",
-   "Pistachio Restaurant Ubud",
    "Kecak & Fire Dance - Ubud Kaja at Pura Dalem Ubud",
    "Agung Rai Museum of Art",
    "Neka Art Museum",
-   "Museum Puri Lukisan"
+   "Museum Puri Lukisan",
+   "Pantai Berawa"
   ],
   "Kuala Lumpur": [
    "Menara Kuala Lumpur",
@@ -447,7 +447,7 @@
    "La Colombe Restaurant",
    "Sevruga Restaurant",
    "District Six Museum",
-   "Castle of Good Hope"
+   "Groot Constantia Museum"
   ],
   "Warsaw": [
    "Fryderyk Chopin Monument",
@@ -459,9 +459,9 @@
    "Bar Bambino",
    "Le Cedre Wola - Lebanese Restaurant",
    "Museum of Warsaw",
-   "Wilcza Okocim Grill&Bar Beer Pub",
-   "Belweder",
-   "Grand Theatre"
+   "Old Town Market Square in Warsaw",
+   "Warsaw Zoo",
+   "Łazienki Park"
   ],
   "Amsterdam": [
    "Vondelpark",
@@ -506,18 +506,18 @@
    "Restaurant Grønnegade"
   ],
   "Toronto": [
-   "Matheson Sweets & Catering - Indian Restaurant in Mississauga",
-   "WIND Japanese and Thai",
-   "KK Sushi Japanese Restaurant",
-   "Udupi Madras Cafe",
    "Nodo Junction",
-   "Stavros Greek Restaurant",
-   "Peel Art Gallery, Museum and Archives",
-   "Maple Leaf House Grill & Lounge",
-   "Museum of Contemporary Art Toronto Canada",
-   "Monaghan's Sports Pub & Grill",
-   "Oakville Museum",
-   "Benares Historic House"
+   "Don Chon Korean BBQ & Wings",
+   "Momiji Japanese Restaurant",
+   "The Bull BBQ Pit-Dundas",
+   "Bar Raval",
+   "SIP Wine Bar Restaurant & Authentic Neapolitan Pizza",
+   "BarChef",
+   "Weston BBQ & Chicken Restaurant",
+   "Mamma Martino’s Restaurant",
+   "Hoops Sports Bar & Grill",
+   "Salt Wine Bar Ltd",
+   "Museum of Contemporary Art Toronto Canada"
   ],
   "Medellín": [
    "Plaza Botero - Medellín, Antioquia",
@@ -536,16 +536,16 @@
   "Dubai": [
    "Global Village",
    "Dubai Frame",
-   "CQ French Brasserie - JLT",
    "The Tap House, Downtown",
    "Mermaids of Arabia",
    "IMG Worlds of Adventure",
    "KidZania Dubai",
    "The Banc Dubai - Restaurant & Bar",
    "Sheikh Mohammed Centre for Cultural Understanding",
-   "The Blacksmith Bar & Eatery, Dubai Marina",
    "Bice Mare Restaurant",
-   "Bliss Lounge"
+   "KIZA Restaurant & Lounge - Pan African Cuisine",
+   "Karachi Grill Restaurant",
+   "Kimuraya Authentic Japanese Restaurant - 1st Branch Business Bay"
   ],
   "Marrakesh": [
    "House of Photography in Marrakech",
@@ -559,7 +559,7 @@
    "L'mida Marrakech",
    "Bab Agnaou",
    "Musée du Parfum",
-   "Al Maaden Museum of Contemporary African Art"
+   "Majorelle Garden"
   ],
   "Hanoi": [
    "Hanoi Old Quarter",
@@ -613,23 +613,23 @@
    "Lai Restaurant",
    "Museum of Ho Chi Minh City",
    "The Cajun Cua",
+   "Phatty's Sports Restaurant",
    "HOME Saigon - HOME Vietnamese Restaurant",
-   "Acoustic Bar - Ngô Thời Nhiệm",
-   "Blanc. Restaurant Saigon"
+   "The Jackaroo Bar & Grill"
   ],
   "Los Angeles": [
    "Bottega Louie",
    "Wurstküche",
-   "Umi Hotpot Sushi & Seafood Buffet - City of Industry",
-   "Bruxie",
-   "Gangnam Station Korean BBQ - Buena Park",
-   "The Chicken Koop",
    "California Science Center",
+   "Water Grill",
+   "Bavel",
+   "Fixins Soul Kitchen",
+   "SUGARFISH by sushi nozawa",
    "The Broad",
-   "The Greek Theatre",
    "Natural History Museum of Los Angeles County",
-   "Ola Restobar",
-   "GRAMMY Museum"
+   "GRAMMY Museum",
+   "Angels Flight Railway",
+   "Gloria Molina Grand Park"
   ],
   "Cusco": [
    "Organika Restaurant",

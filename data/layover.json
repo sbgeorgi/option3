@@ -51,8 +51,8 @@
      "Taf The Art Foundation",
      37.97651,
      23.72445,
-     "museum",
-     75
+     "food and drink",
+     60
     ],
     [
      "Dionysos Zonar's",
@@ -76,20 +76,6 @@
      60
     ],
     [
-     "Astir Beach",
-     37.80995,
-     23.7738,
-     "park",
-     60
-    ],
-    [
-     "Amigos",
-     37.85937,
-     23.75603,
-     "food and drink",
-     60
-    ],
-    [
      "Lohan Nightclub",
      37.97987,
      23.71426,
@@ -97,9 +83,23 @@
      60
     ],
     [
+     "The Clumsies",
+     37.9789,
+     23.72972,
+     "food and drink",
+     60
+    ],
+    [
      "National Garden",
      37.97374,
      23.73743,
+     "park",
+     60
+    ],
+    [
+     "Enorme Infinity Beach - Adults Only",
+     38.02606,
+     23.84542,
      "park",
      60
     ]
@@ -122,8 +122,8 @@
      "Basilica of the Sagrada Familia",
      41.40366,
      2.17438,
-     "landmark",
-     45
+     "food and drink",
+     60
     ],
     [
      "Casa Batlló",
@@ -331,20 +331,6 @@
      75
     ],
     [
-     "Cocula Restaurant Commercial",
-     41.7341,
-     -87.55104,
-     "food and drink",
-     60
-    ],
-    [
-     "Wilma's Famous BBQ",
-     41.62232,
-     -87.58704,
-     "food and drink",
-     60
-    ],
-    [
      "Cafe Ba-Ba-Reeba!",
      41.91897,
      -87.6488,
@@ -359,13 +345,6 @@
      60
     ],
     [
-     "L. Woods Tap & Pine Lodge",
-     42.01015,
-     -87.73785,
-     "food and drink",
-     60
-    ],
-    [
      "Three Dots and a Dash",
      41.89029,
      -87.63078,
@@ -373,10 +352,24 @@
      60
     ],
     [
-     "Chicago Botanic Garden",
-     42.14644,
-     -87.78975,
-     "park",
+     "Alinea",
+     41.91344,
+     -87.64801,
+     "food and drink",
+     60
+    ],
+    [
+     "BITES Asian Kitchen + Bar",
+     41.94222,
+     -87.65227,
+     "food and drink",
+     60
+    ],
+    [
+     "Cafecito",
+     41.92529,
+     -87.63967,
+     "food and drink",
      60
     ],
     [
@@ -387,18 +380,25 @@
      75
     ],
     [
-     "Maggie Daley Park Climbing Wall",
-     41.88353,
-     -87.61926,
-     "activity",
-     90
-    ],
-    [
      "Museum Of Contemporary Art Chicago",
      41.89721,
      -87.62122,
      "museum",
      75
+    ],
+    [
+     "Medieval Torture Museum",
+     41.88538,
+     -87.62767,
+     "museum",
+     75
+    ],
+    [
+     "Lincoln Park Conservatory (Reservations Required)",
+     41.92387,
+     -87.63525,
+     "park",
+     60
     ]
    ]
   },
@@ -433,8 +433,8 @@
      "Tram 28",
      38.71523,
      -9.1361,
-     "activity",
-     90
+     "landmark",
+     45
     ],
     [
      "Monument to the Discoveries",
@@ -493,9 +493,9 @@
      60
     ],
     [
-     "Bonjardim",
-     38.71588,
-     -9.14061,
+     "LX Factory",
+     38.70331,
+     -9.17883,
      "food and drink",
      60
     ]
@@ -861,16 +861,9 @@
      60
     ],
     [
-     "Tohono Chul Botanical Gardens, Galleries, and Bistro",
-     32.33942,
-     -110.98165,
-     "park",
-     60
-    ],
-    [
-     "Wildflower",
-     32.33544,
-     -110.97816,
+     "Tumerico",
+     32.22764,
+     -110.93462,
      "food and drink",
      60
     ],
@@ -882,18 +875,25 @@
      60
     ],
     [
-     "RoadHouse Cinemas | Tucson",
-     32.25217,
-     -110.88985,
-     "landmark",
-     45
-    ],
-    [
      "The Mini Time Machine Museum of Miniatures",
      32.26543,
      -110.89552,
      "museum",
      75
+    ],
+    [
+     "Tucson Mountain Park",
+     32.21348,
+     -111.08834,
+     "park",
+     60
+    ],
+    [
+     "Trail Dust Town",
+     32.24745,
+     -110.85294,
+     "landmark",
+     45
     ]
    ]
   },
