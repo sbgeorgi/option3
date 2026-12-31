@@ -233,6 +233,7 @@ html.ios #ios{order:-1}
     });
     if (embed) drawMap(p.destination_names || []); else if (!join) setupEmbed();  // a plan-together link lets people edit: never offer it for a public page
   }).catch(function () {  // a failed lookup says nothing about the link
+    $('map').style.display = 'none';
     $('title').textContent = 'Não foi possível carregar a viagem. Tente novamente.';
   });
 })();
