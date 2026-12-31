@@ -211,25 +211,3 @@ test("a plan titled with a listed and an unlisted place gives no answer on a day
   for (const t of ["Barcelona and Malaga\nDay 5: Old Town (Monday)", "Malaga, 3 days, flight from Barcelona\nDay 2: Old Town"]) assert.equal(ask(t), null, t);
   for (const t of ["3 days in Barcelona with kids\nDay 2: Old Town", "Barcelona, Spain: Family Weekend\nDay 2: Old Town", "Our Barcelona Itinerary, May 2027\nDay 1", "Barcelona and Rome\nDay 2", "Things to do in Barcelona\nDay 2: Old Town", "Top Sights in Barcelona\nDay 2: Old Town", "The Ultimate Guide to Barcelona\nDay 2: Old Town", "Road Trip to Barcelona\nDay 2: Old Town", "Visit to Barcelona\nDay 2: Old Town", "Day Trips from Barcelona\nDay 2: Old Town", "Food and Wine in Barcelona\nDay 2: Old Town", "Palau Guell, Barcelona\nSagrada Familia and Park Guell, Barcelona"]) assert.equal(ask(t) && ask(t).n, "Picasso Museum", t);
 });
-
-test("the plan's own title, bare links, table and template lines are not places", () => {
-  const { parseStops } = require("../static/itinerary-map.js");
-  const names = (t) => parseStops(t, 40, null).map((s) => s.name), day = "\nDay 1: Old Town\n- Colosseum\n- Pantheon";
-  for (const t of ["Rome 3 days", "Rome and Florence", "3 days in Rome", "rome trip!!", "Lisbon long weekend", "Rome, Florence, Venice"])
-    assert.deepEqual(names(t + day), ["Colosseum", "Pantheon"], t);
-  for (const t of ["Paris Las Vegas", "London Bridge", "Colosseum Tower", "City Park"]) assert.equal(names(t + day)[0], t); // real places on line 1 stay
-  // a day heading, a list of cities and a name in another script are no title and no bare link
-  const one = parseStops("Day 1: Rome\n- Colosseum", 40, 1)[0];
-  assert.deepEqual([one.weekday, one.city], [1, ["Rome"]]);
-  for (const t of ["1. Rome\n2. Florence", "- Rome\n- Paris", "Rome (3 nights)\nFlorence (2 nights)", "9:00 Rome\n10:00 Florence"]) assert.equal(names(t).length, 2, t);
-  assert.match(names("コロッセオ https://maps.app.goo.gl/abc")[0], /^コロッセオ/);
-  assert.deepEqual(names("Rome 3 days"), ["Rome 3 days"]); // nothing else pasted: keep it
-  assert.deepEqual(names("City: Rome\nDates: 3-5 May\n\nDay 1 - Centro\n- 09:00 | Colosseum | metro B\n- 13:00 | Trevi Fountain\n\nMade with https://nomadswipe.com/itinerary-template.html"), ["Colosseum", "Trevi Fountain"]);
-  assert.deepEqual(names("| Time | Place |\n|---|---|\n| 09:00 | Colosseum | x |\n| 10:00 - 11:30 | Rome | Pantheon |\n| 14:00 | 1 hour | Trevi Fountain |"), ["Colosseum", "Pantheon", "Trevi Fountain"]);
-  // tables led by a city or weekday keep one stop per row, and the first town of a route with nights stays
-  for (const t of ["| Rome | Colosseum |\n| Rome | Pantheon |\n| Paris | Louvre Museum |", "| Monday | Colosseum |\n| Monday | Pantheon |\n| Tuesday | Trevi Fountain |", "Lisbon - 3 nights\nSintra - 1 night\nPorto - 2 nights", "Tokyo (4 nights)\nHakone (1 night)\nKyoto (3 nights)", "Tokyo 5 days\nHakone\nKyoto 3 days", "Madrid (2 days)\nToledo (1 day)\nPrado", "| 9 AM | 1 hour | Colosseum |\n| 11 AM | 1 hour | Pantheon |\n| 2 PM | 1 hour | Trevi Fountain |"]) assert.equal(names(t).length, 3, t);
-  assert.equal(parseStops("| 09:00 | Colosseum |", 40, null)[0].min, 540);
-  assert.deepEqual(names("https://maps.app.goo.gl/8Zk3\nhttps://www.google.com/maps/place/Trevi+Fountain/@41.9,12.4,17z\nLouvre Museum"), ["Trevi Fountain", "Louvre Museum"]);
-  assert.deepEqual(names("Colosseum | museum | Rome"), ["Colosseum, Rome"]);
-  assert.deepEqual(parseStops("Rome 3 days\nPantheon", 40, null, { "Rome 3 days": 1 }).map((s) => s.name), ["Rome 3 days", "Pantheon"]); // a pinned line stays
-});

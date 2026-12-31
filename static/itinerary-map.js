@@ -27,23 +27,9 @@
   // One entry per useful line, in order, de-duplicated, at most `max`: {name, weekday (0=Sunday), min (minutes after midnight)}; weekday and min are null when the plan gives none.
   // Free text is a guess: the user can edit the box and rerun. `start` is the weekday of Day 1 when the user knows it.
   function scan(text, max, start, keep) {
-    var seen = {}, out = [], day = null, headWd = null, headCity = null, first = true;
-    String(text || "").split(/\r?\n/).forEach(function (raw, i, lines) {
+    var seen = {}, out = [], day = null, headWd = null, headCity = null;
+    String(text || "").split(/\r?\n/).forEach(function (raw) {
       if (out.length >= (max || MAX_LINES)) return;
-      if (!(keep && Object.prototype.hasOwnProperty.call(keep, raw.trim()))) {
-        var title = first && raw.trim() !== "";
-        if (title) first = false;
-        var next = title && lines.slice(i + 1).filter(function (l) { return l.trim(); })[0];
-        // "Rome 3 days" with "Florence 2 days" further down, or in a list, is a stop of the route, and so is a line with nights ("Lisbon - 3 nights")
-        if (next && !/^\s*(?:[-*•·+]|\d+[.)])\s/.test(raw) && planTitle(raw) && !planTitle(next) && !/\bnights?\b/i.test(raw) && !(/\d/.test(raw) && lines.slice(i + 1, i + 60).some(function (l) { return /^\D{2,40}\d+\s*(?:days?|nights?|weeks?)\b/i.test(l) || (/\d/.test(l) && planTitle(l)); }))) { if (cityHeading(raw)) headCity = known(raw); return; }
-        var link = /^[\s<(*_>•·+-]*(?:\d+[.)]\s*)?(https?:\/\/\S+)\s*$/i.exec(raw), named = link && /\/maps\/place\/([^\/@?]+)/.exec(link[1]);
-        if (link && !named) return; // a bare link names no place
-        if (named) try { raw = decodeURIComponent(named[1].replace(/\+/g, " ")); } catch (e) { return; }
-        if (/^[\s*]*dates?\s*:/i.test(raw) || /^\W*made with\b.*nomadswipe\.com/i.test(raw)) return; // our template's Copy text
-        if (/^[\s*]*city\s*:/i.test(raw)) { headCity = known(raw); return; }
-        var rule = lines[i + 1] || ""; // the row above |---|---| is the table's header, unless it carries the day or a time
-        if (raw.indexOf("|") > -1 && /^[\s|:-]+$/.test(rule) && rule.indexOf("--") > -1 && rule.indexOf("|") > -1 && !/^\W*day\s*\d/i.test(raw) && dayOf(raw) == null && timeOf(raw.replace(/^[\s|*]+/, "")) == null) { if (cityHeading(raw)) headCity = known(raw); return; }
-      }
       var dm = /^\W*day\s*(\d+)/i.exec(raw);
       if (dm) { day = +dm[1]; headWd = dayOf(raw); headCity = headingCity(raw, text); return; } // "Day 2: ..." lines are headings, not places
       if (cityHeading(raw)) headCity = known(raw);
@@ -54,15 +40,6 @@
         .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")      // markdown links keep their text
         .replace(/[*_`#>~]+/g, " ")
         .replace(/^\s*(?:[-•·+]|\d+[.)])\s+/, "");
-      // "| 9:00 | Colosseum |" (cut at the colon it would name nothing) and our template's lines: the place is the first cell that is no time, date, number or bare city.
-      // shortcut: other tables ("| Monday | Colosseum |", "| 9 AM | Colosseum |") stay one long line; read the header row when a real plan needs it.
-      var cells = /^\s*\|\s*\d+:/.test(s) || (s.indexOf("|") > -1 && /nomadswipe\.com\/itinerary-template/i.test(text)) ? s.split("|").map(function (c) { return c.trim(); }).filter(Boolean) : [], rowCity = null;
-      if (CLOCK.test(cells[0]) && timeOf(cells[0]) != null) {
-        var spots = cells.slice(1).filter(function (c) { return !CLOCK.test(c) && !SPAN.test(c) && norm(c).split(" ").some(function (w) { return !NOTPLACE.test(w); }) && /\p{L}/u.test(c); });
-        var town = spots.filter(function (c) { return cityHeading(c) || ("|" + TOWNS + "|").indexOf("|" + norm(c) + "|") > -1; })[0];
-        var spot = spots.filter(function (c) { return c !== town; })[0] || town;
-        if (spot) { s = cells[0] + " " + spot; if (town && town !== spot) rowCity = known(town); }
-      }
       var min = timeOf(s);
       s = s.replace(/^\s*\d{1,2}(?::\d{2}\s*(?:am|pm)?|\s*(?:am|pm))(?:\s*(?:-|–|—|to)\s*\d{1,2}(?::\d{2})?\s*(?:am|pm)?)?\s*[:\-–—]?\s*/i, "")
         .trim();
@@ -78,7 +55,7 @@
       var wd = dayOf(raw);
       if (wd == null) wd = headWd != null ? headWd : (day != null && start != null ? (start + day - 1) % 7 : null);
       var stop = { name: s, weekday: wd, min: min };
-      if (rowCity || headCity) stop.city = rowCity || headCity;
+      if (headCity) stop.city = headCity;
       out.push(stop);
     });
     return out;
@@ -190,17 +167,6 @@
     "osaka|hiroshima|nagoya|fukuoka|sapporo|kanazawa|seoul|busan|taipei|hong kong|singapore|kuala lumpur|hanoi|ho chi minh city|da nang|hoi an|siem reap|phnom penh|luang prabang|phuket|krabi|koh samui|pai|bali|ubud|" +
     "boston|philadelphia|miami|orlando|new orleans|nashville|austin|dallas|houston|denver|seattle|los angeles|san diego|las vegas|phoenix|washington dc|toronto|montreal|quebec city|vancouver|" +
     "cancun|tulum|oaxaca|guadalajara|puebla|merida|bogota|medellin|cartagena|lima|cusco|quito|santiago|mendoza|montevideo|iguazu|bariloche|rio de janeiro|sao paulo|florianopolis|salvador";
-  // "Rome 3 days", "3 days in Rome", "Rome and Florence": the plan's own title, not a place. "Rome" alone and "Paris Las Vegas" (a hotel) stay.
-  var TRIP = /^(?:\d+|an?|the|my|our|in|to|and|for|of|with|trip|trips|itinerary|plan|guide|travel|holiday|holidays|vacation|getaway|break|city|long|weekend|days?|nights?|weeks?|spring|summer|autumn|fall|winter)$/;
-  var SPAN = /^[~\u2248]?\s*\d[\d.,\s\u2013-]*(?:h|hrs?|hours?|m|mins?|minutes?)\b[\s\d]*(?:m|mins?|minutes?)?$/i, CLOCK = /^\d[\d:.\s\u2013\u2014-]*(?:[ap]m)?(?:\s*(?:[\u2013\u2014-]|to)\s*\d[\d:.]*\s*(?:[ap]m)?)?$/i;
-  function planTitle(raw) {
-    if (/^\W*(?:day|week)\s*\d/i.test(raw) || timeOf(raw) != null) return false;
-    var t = " " + norm(String(raw).replace(/[,+\/\u2192\u2013\u2014-]/g, " and ")).replace(/ /g, "  ") + " ", had = t;
-    BASE.concat(MORE, Object.keys(ALIAS)).map(norm).concat(TOWNS.split("|")).sort(function (a, b) { return b.length - a.length; })
-      .forEach(function (c) { t = t.split(" " + c.replace(/ /g, "  ") + " ").join(" "); });
-    var rest = t.trim().split(/\s+/);
-    return t !== had && rest[0] !== "" && rest.every(function (w) { return TRIP.test(w); });
-  }
   function mixedPlan(text) {
     var lines = String(text).split("\n"), city = "\\b(?:" + BASE.concat(MORE, Object.keys(ALIAS)).join("|") + ")\\b", town = "\\b(?:" + TOWNS + ")\\b";
     for (var i = 0; i < lines.length; i++) {
