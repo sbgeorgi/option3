@@ -87,9 +87,9 @@ const url = new URL(request.url), d = url.searchParams.get("d") || "", dest = DE
     const user = h.get("sec-fetch-user") === "?1" || (webkit && !h.has("sec-fetch-user") && h.get("sec-fetch-dest") === "document");
     const real = request.method === "GET" && user && h.get("sec-fetch-mode") === "navigate"
       && !prefetched(h) && isHuman(ua) && !optedOut(h);
-    // /get opens Play by script on Android, which is no tap; the page reports it here just before it leaves (B66374e). Same counters, same opt-outs.
+    // /get opens Play by script on Android, which is no tap; the page reports it here just before it leaves (B66374e). Same counters, same opt-outs; the hyphen keeps it out of every tap count.
     if (request.method === "POST") {
-      if (kind === "play" && place === "get" && slug === "auto" && !extra.length && h.get("sec-fetch-site") === "same-origin" && device(ua) === "android" && isHuman(ua) && !optedOut(h)) await later(context, count("auto", "get", "android"));
+      if (kind === "play" && place === "get" && slug === "auto" && !extra.length && h.get("sec-fetch-site") === "same-origin" && device(ua) === "android" && isHuman(ua) && !optedOut(h)) await later(context, count("get", "auto-get", "android"));
       return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
     }
     const opens = ok && (place === "ics" || place === "feed") && appIntent(ua);

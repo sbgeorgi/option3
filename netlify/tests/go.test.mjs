@@ -297,7 +297,7 @@ test("/get on Android reports its script-opened Play visit once, without a tap; 
   const beacon = { "sec-fetch-site": "same-origin", "sec-fetch-mode": "no-cors" }, post = (o = {}) => run("/go/play/get/auto", { method: "POST", headers: beacon, ...o });
   const { res, sent } = await post();
   assert.equal(res.status, 204);
-  assert.deepEqual(sent.map((s) => s.body), [{ p_slug: "auto", p_what: "get", p_device: "android" }]);
+  assert.deepEqual(sent.map((s) => s.body), [{ p_slug: "get", p_what: "auto-get", p_device: "android" }]);
   for (const o of [{ headers: { ...beacon, "sec-gpc": "1" } }, { headers: { "sec-fetch-site": "cross-site" } }, { ua: IPHONE }, { ua: MAC }, { ua: "Googlebot/2.1 Android (+http://www.google.com/bot.html)" }]) assert.equal((await post(o)).sent.length, 0, JSON.stringify(o));
   assert.equal((await run("/go/play/early/x-y", { method: "POST", headers: beacon })).sent.length, 0);
   for (const f of ["get", "de/get", "es/get", "fr/get", "id/get", "it/get", "pt/get"])

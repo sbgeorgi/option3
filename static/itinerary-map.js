@@ -166,7 +166,9 @@
     (cities || []).concat(cities ? Object.keys(ALIAS) : []).forEach(function (c) { t = t.split(" " + norm(c) + " ").join(" "); });
     return t.trim().split(" ").some(function (w) { return w && !NOTPLACE.test(w) && !TITLEWORD.test(w); });
   }
-  function unlisted(p) { return !!p && /^[A-Z\u00C0-\u00DE]/.test(p) && !known(p) && leftover(p); }
+  // "Complete Guide to Porto", "Road Trip to Porto": what stands before "to" names the plan, not a place.
+  var PLANNAME = /\b(?:guides?|trips?|visits?|tours?|escapes?|journeys?|introduction|intro|welcome|things|itinerary|plan|weekend|getaway|break|holidays?|vacation|honeymoon|adventure)\b/i;
+  function unlisted(p) { return !!p && !PLANNAME.test(p) && /^[A-Z\u00C0-\u00DE]/.test(p) && !known(p) && leftover(p); }
   function mixedPlan(text) {
     var lines = String(text).split("\n");
     for (var i = 0; i < lines.length; i++) {
