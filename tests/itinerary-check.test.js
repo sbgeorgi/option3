@@ -123,3 +123,11 @@ test("every stored hours string in the snapshots parses to 7 days", () => {
     assert.ok(Object.values(H).every((d) => d.ok), p.n);
   }
 });
+
+test("New York City, New York and NYC are one city, so its places match as before", () => {
+  const names = snap(MAIN).filter((p) => p.k === "New York City").map((p) => p.n);
+  for (const city of ["New York City", "New York (NYC)"]) {
+    const n = names.filter((x) => { const t = `Day 1: ${city}, Monday\n8:00 AM: ${x}`, s = parseStops(t, 40)[0]; return s && matchDeck(s.name, loaded(t), t, s.city); }).length;
+    assert.ok(n > names.length * 0.9, `${city}: ${n} of ${names.length}`);
+  }
+});

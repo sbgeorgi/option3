@@ -74,7 +74,8 @@
     var t = " " + norm(text) + " ", seen = {}, out = [];
     places.forEach(function (p) { seen[p.k] = 1; });
     Object.keys(seen).concat(Object.keys(ALIAS)).forEach(function (c) {
-      if (t.indexOf(" " + norm(c) + " ") > -1) out.push(ALIAS[c] || c);
+      var city = ALIAS[c] || c; // "New York City" also holds "new york": one city, once
+      if (t.indexOf(" " + norm(c) + " ") > -1 && out.indexOf(city) < 0) out.push(city);
     });
     return out.length ? out : null;
   }
