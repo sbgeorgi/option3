@@ -48,6 +48,7 @@
       out.push(Object.assign({}, h, { date: real }), Object.assign({}, h, { name: h.name + ', day off', localName: h.localName === h.name ? h.name + ', day off' : h.localName }));
     });
     if (cc === 'JP' && list.some(function (h) { return h.date === '2027-03-21'; })) out.push(Object.assign({}, list[0], { date: '2027-03-22', name: 'Vernal Equinox Day, day off', localName: '休日' })); // cao.go.jp list
+    if (cc === 'GB') list.forEach(function (h) { if (h.date === '2027-01-02') out.push(Object.assign({}, h, { date: '2027-01-04', name: '2 January, day off', localName: '2 January, day off' })); }); // Scotland, gov.uk list
     if (cc === 'KR') list.forEach(function (h) { if (h.date === '2027-02-08' && h.name === 'Lunar New Year') out.push(Object.assign({}, h, { date: '2027-02-07' })); }); // the day itself is a Sunday, the 9th is the day off for it
     return out;
   }
@@ -131,7 +132,8 @@
       var tail = ex ? (miss ? '<p><strong>Only ' + esc(ex.years.join(', ')) + ' is listed for ' + esc(name) + '.</strong> Holidays in other years of your trip are not shown.</p>' : '') +
         '<p class="meta">' + esc(ex.note) + ' Source: <a href="' + esc(ex.source) + '" rel="noopener">' + esc(ex.sourceName) + '</a>.</p>' : '';
       if (!list.length) { say('<h3' + (miss ? ' data-no-result' : '') + '>' + (miss ? 'No dates listed for ' : 'No public holidays in ') + esc(name) + '</h3>' + (miss ? '' : '<p>None fall between ' + esc(span) + '.</p>') + tail); return; }
-      var h = '<h3>' + list.length + ' public holiday' + (list.length > 1 ? 's' : '') + ' in ' + esc(name) + '</h3><p>Between ' + esc(span) + '. Banks, offices and some shops may close on these days, and public transport often runs a weekend or holiday timetable.</p><ul class="pk-list">';
+      var count = list.length + ' public holiday' + (list.length > 1 ? 's' : '') + (list.length > 1 && list.some(function (x) { return / day off$/.test(x.name); }) ? ' and days off' : '');
+      var h = '<h3>' + count + ' in ' + esc(name) + '</h3><p>Between ' + esc(span) + '. Banks, offices and some shops may close on these days, and public transport often runs a weekend or holiday timetable.</p><ul class="pk-list">';
       list.forEach(function (x) {
         var tags = [];
         if (x.global === false) tags.push('only some regions');
@@ -142,7 +144,7 @@
       say(h + '</ul>' + tail);
       if (window.FormURL) { // the link of the list on screen, even if a field is changed afterwards
         share.setAttribute('data-share-url', link);
-        share.setAttribute('data-share-line', list.length + ' public holiday' + (list.length > 1 ? 's' : '') + ' in ' + name + ', ' + span);
+        share.setAttribute('data-share-line', count + ' in ' + name + ', ' + span);
         shareRow.hidden = false;
         qr(link);
       }
