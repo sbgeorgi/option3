@@ -288,9 +288,11 @@ Yes. Inviting a friend to view a trip is free. To let friends edit the trip's de
 
 ##### Can I forward a booking confirmation to my trip?
 
-Not yet: a personal address for this is planned for an app update. See [how emailing your trip will work](https://nomadswipe.com/email-your-trip.html).
+No. NomadSwipe does not read email. See [how to get a booking onto a trip map today](https://nomadswipe.com/email-your-trip.html).
 
-##### Can my AI assistant search
+##### Can my AI assistant search NomadSwipe places?
+
+Yes,
 
 ## Suporte e ajuda do NomadSwipe
 
@@ -3492,9 +3494,9 @@ URL: https://nomadswipe.com/email-your-trip.html
 
 ### Email Your Trip
 
-Updated 14 December 2026. The personal address is coming in the next app update.
+Updated 30 December 2026.
 
-Booked a hotel or a tour by email? Forward the confirmation to your own NomadSwipe address and the places in it land on a trip map in the app, with no typing.
+Booked a hotel or a tour by email? Copy the place names from the confirmation, see them on a map in your browser, and add the booking to your trip in the app.
 
 Aquarium
 
@@ -3506,21 +3508,17 @@ NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Femail-your-trip)
 
-#### How it works
+#### How it works today
 
-- Open NomadSwipe and copy your personal plans address. It is yours alone.
+- Open the booking email and copy the hotel, tour or ticket names, one per line.
 
-- Forward a booking confirmation from your email app to that address. Hotels, tours and tickets work best, especially mail that carries the booking details in a machine-readable form.
+- Paste them into the [itinerary-to-map tool](https://nomadswipe.com/itinerary-to-map.html). It finds the places on a map in your browser and gives you a KML file for Google My Maps and a CSV.
 
-- NomadSwipe reads the hotel and attraction names and addresses, matches them to places it already knows, creates a trip and emails you the link to open it.
+- In the NomadSwipe app, open your trip and add the flight, train, stay or tour by hand. The ones you add are grouped by day.
 
-#### What is read, and what is not
+#### What NomadSwipe does not do
 
-Only mail you forward to your own address is processed. Mail sent to an address that is not yours, or with an unknown code, is dropped without a reply. Places that cannot be matched are listed in the reply so you can add them by hand.
-
-#### Availability
-
-The personal address is coming in the next app update. Until then, [paste your itinerary into the itinerary-to-map tool](https://nomadswipe.com/itinerary-to-map.html) to see places on a map in your browser.
+It does not read your inbox, and there is no address to forward a booking to. If you want an app that builds a plan from forwarded emails, [TripIt does that](https://nomadswipe.com/alternatives/how-does-tripit-app-work.html).
 
 ## Lisbon Itinerary 2 to 4 Days: 29 Real Places on a Map
 
