@@ -105,6 +105,7 @@
     $('pk-print').onclick = function () { window.print(); };
   }
 
+  var asked = 0;
   function run() {
     var key = citySel.value, c = CITIES[key], month = +monthSel.value;
     var nights = Math.min(90, Math.max(1, Math.round(+nightsIn.value) || 7));
@@ -117,12 +118,15 @@
     var y = new Date().getFullYear();
     var url = 'https://archive-api.open-meteo.com/v1/archive?latitude=' + c[1] + '&longitude=' + c[2] + '&start_date=' + (y - 3) +
       '-01-01&end_date=' + (y - 1) + '-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto';
+    var mine = ++asked; // only the newest answer may draw: a slow one for the month before came last and won
     fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      if (mine !== asked) return;
       var cl = climateFor(d.daily, month);
       if (!cl) throw new Error('no days');
       render(buildList(cl, nights), c[0] + ', ' + MONTHS[month - 1] + ', média de ' + (y - 3) + '–' + (y - 1) + ': máximas de ' + Math.round(cl.hi) +
         ' °C, mínimas de ' + Math.round(cl.lo) + ' °C, chuva em ' + Math.round(cl.rainShare * 100) + '% dos dias.', tickKey, '', head + ' (médias: máximas de ' + Math.round(cl.hi) + ' °C, mínimas de ' + Math.round(cl.lo) + ' °C, chuva em ' + Math.round(cl.rainShare * 100) + '% dos dias)');
     }).catch(function () {
+      if (mine !== asked) return;
       render(buildList(null, nights), 'A fonte de clima não respondeu, então esta lista não tem itens de clima. Tente de novo em um minuto.', tickKey, 'hint', head);
     });
   }
