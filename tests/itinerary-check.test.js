@@ -93,6 +93,14 @@ test("day headings say the city; an unsaid name in two cities matches nothing", 
   }
 });
 
+test("a place that is not a known city gets only the old matches; dates and times are not places", () => {
+  assert.equal(found("Picasso Museum, Malaga", "Barcelona, Monday\n- Picasso Museum, Malaga"), null);
+  assert.equal(found("Picasso Museum", "Day 1: Barcelona\n- Park Guell\nDay 2: Malaga, Monday\n10:00 AM: Picasso Museum"), null);
+  assert.equal(found("Natural History Museum, Vienna", "Day 1: London\n6:00 PM: Natural History Museum, Vienna"), null);
+  assert.equal(found("Pantheon, morning", "Day 1: Rome, arrival\n- Pantheon, morning"), "Pantheon [Rome]");
+  assert.equal(found("Eiffel Tower, Paris, France", "Day 1: Monday, March 3\n- Eiffel Tower, Paris, France"), "Eiffel Tower [Paris]");
+});
+
 test("holiday-week hours are left out: matched, never flagged; closed titles are dropped", () => {
   for (const [name, city] of [["Louvre Museum", "Paris"], ["National Gallery", "London"]]) {
     const p = matchDeck(name, loaded(city), city);

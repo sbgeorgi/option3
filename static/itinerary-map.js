@@ -31,7 +31,7 @@
     String(text || "").split(/\r?\n/).forEach(function (raw) {
       if (out.length >= (max || MAX_LINES)) return;
       var dm = /^\W*day\s*(\d+)/i.exec(raw);
-      if (dm) { day = +dm[1]; headWd = dayOf(raw); headCity = known(raw); return; } // "Day 2: ..." lines are headings, not places
+      if (dm) { day = +dm[1]; headWd = dayOf(raw); headCity = headingCity(raw); return; } // "Day 2: ..." lines are headings, not places
       if (cityHeading(raw)) headCity = known(raw);
       if (/^\W*week\s*\d+/i.test(raw)) return;
       if (/nomadswipe\.com\/itinerary-to-map/i.test(raw)) return; // the prompt pack's closing map link is not a place
@@ -111,9 +111,27 @@
   var MORE = ["Bangkok", "Barcelona", "Kyoto", "London", "Madrid", "Munich", "Paris", "Rome", "San Francisco", "Tokyo"];
   function known(text) { return citiesIn(text, BASE.concat(MORE).map(function (k) { return { k: k }; })); }
   var isBase = function (c) { return BASE.indexOf(c) > -1; };
-  // The city a line names after a comma ("Pantheon, Rome"); null when none.
+  // Words that are not places: dates, times, parts of a day or plan, and the countries and states of the known cities.
+  var NOTPLACE = /^(?:\d+(?:st|nd|rd|th|am|pm|h)?|am|pm|noon|midnight|(?:mon|tues|wednes|thurs|fri|satur|sun)days?|mon|tue|wed|thu|fri|sat|sun|january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec|days?|nights?|morning|afternoon|evening|arrival|arrive|arriving|departure|depart|departing|check|in|out|at|on|the|a|an|of|and|or|to|from|for|with|near|then|optional|free|rest|explore|exploring|sightseeing|highlights|tour|trip|walk|walking|lunch|dinner|breakfast|brunch|drinks|coffee|museums?|art|history|culture|food|markets?|shopping|parks|old|town|city|center|centre|first|last|final|welcome|back|home|flight|travel|relax|leisure|france|uk|united|kingdom|england|japan|italy|usa|us|states|america|spain|germany|thailand|greece|argentina|mexico|portugal|ny|il|az|ca)$/;
+  function elsewhere(s) {
+    var t = " " + norm(s) + " ";
+    (known(s) || []).concat(Object.keys(ALIAS)).forEach(function (c) { t = t.split(" " + norm(c) + " ").join(" "); });
+    return t.trim().split(" ").some(function (w) { return w && !NOTPLACE.test(w); });
+  }
+  // A day heading's cities; [] when it names a place that is not a known city (also "London to Oxford"), null when it names none.
+  function headingCity(raw) {
+    var cities = known(raw);
+    return elsewhere(raw) && (!cities || /\b(?:to|day trip)\b/i.test(raw)) ? [] : cities;
+  }
+  // The city the last place after a comma names ("Pantheon, Rome"); [] when that place is not a known city, null when none.
   function lineCity(line) {
-    return String(line).split(",").slice(1).reverse().map(known).filter(Boolean)[0] || null;
+    var parts = String(line).split(",").slice(1);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var cities = known(parts[i]);
+      if (cities) return cities;
+      if (elsewhere(parts[i])) return [];
+    }
+    return null;
   }
   // A line that only titles a part of the plan with a city: "Rome", "## Paris", "Paris - Day 1", "Monday in Porto:".
   function cityHeading(raw) {
@@ -130,6 +148,11 @@
   // stands: dropping their city from names would send a Paris plan's "Picasso Museum" to Barcelona.
   function matchDeck(line, places, text, head) {
     var said = lineCity(line) || head, scope = said || known(text), hit;
+    // A place we do not know: only what the tool matched before the newer files (the first snapshot, names as they stand).
+    if (said && !said.length) {
+      var old = (known(text) || []).filter(isBase);
+      return matchPlace(line, places.filter(function (p) { return !p._x; }), old.length ? old : null, true);
+    }
     if (scope && scope.length > 1) {
       var hits = scope.map(function (c) { return matchPlace(line, places, [c]); }).filter(Boolean);
       if (hits.length > 1) return null;
@@ -486,7 +509,7 @@
     if ($("deck-cards")) $("deck-cards").hidden = true;
     // The first snapshot is large: after a new-city plan it is fetched only if a line without a city of its own is still unmatched.
     var first = "/data/place-status-2026-12.json";
-    if (snap && files.indexOf(first) < 0 && stops.some(function (x) { return !x.city && !lineCity(x.name) && !matchPlace(x.name, snap.places, cities); })) snap = await loadDeck(files.concat(first));
+    if (snap && files.indexOf(first) < 0 && stops.some(function (x) { var said = lineCity(x.name) || x.city; return said ? !said.length : !matchPlace(x.name, snap.places, cities); })) snap = await loadDeck(files.concat(first));
     try {
       if (cities && !lines.every(pinOf)) { var bc = await meteo(cities[0]).catch(function () { return null; }); if (bc) bias = { lat: bc.latitude.toFixed(2), lon: bc.longitude.toFixed(2) }; }
       for (var i = 0; i < lines.length; i++) {
