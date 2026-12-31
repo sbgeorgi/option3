@@ -45,7 +45,7 @@
 })();
 </script>
 <script src="/static/consent.js"></script>
-<script>if(NSGet.go)location.replace(window.nsPlayHref?nsPlayHref(NSGet.play,navigator.userAgent||""):NSGet.play);</script>
+<script>if(NSGet.go){try{navigator.sendBeacon("/go/play/get/auto")}catch(e){}location.replace(window.nsPlayHref?nsPlayHref(NSGet.play,navigator.userAgent||""):NSGet.play)}</script>
 <link rel="stylesheet" href="/static/ns/fonts/fonts.css">
 <style>
 :root{--ink:#20201E;--paper:#F5F3EF;--go:#B82845;--ground:#00456B;--ground-lo:#003252}

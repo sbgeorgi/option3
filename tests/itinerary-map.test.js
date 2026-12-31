@@ -204,3 +204,10 @@ test("map_places pins: our names are placed as they are, uncut; junk pins are ig
   assert.equal(hashParam(hash, "text"), text);
   assert.equal(hashParam(hash, "pins"), "41.38,2.17;");
 });
+
+test("a plan titled with a listed and an unlisted place gives no answer on a day that names no city (Bf7b5c6)", () => {
+  const { matchDeck } = require("../static/itinerary-map.js");
+  const places = [{ n: "Picasso Museum", k: "Barcelona" }], ask = (t) => matchDeck("Picasso Museum", places, t, null);
+  for (const t of ["Barcelona and Malaga\nDay 5: Old Town (Monday)", "Malaga, 3 days, flight from Barcelona\nDay 2: Old Town"]) assert.equal(ask(t), null, t);
+  for (const t of ["3 days in Barcelona with kids\nDay 2: Old Town", "Barcelona, Spain: Family Weekend\nDay 2: Old Town", "Our Barcelona Itinerary, May 2027\nDay 1", "Barcelona and Rome\nDay 2"]) assert.equal(ask(t) && ask(t).n, "Picasso Museum", t);
+});

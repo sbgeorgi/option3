@@ -292,3 +292,14 @@ test("a city feed link on a computer opens that city's web deck; phones and citi
   const list = readFileSync(new URL("../../static/ns/dest.js", import.meta.url), "utf8").match(/var DECKS = ("[^"]+")/)[1];
   assert.ok(readFileSync(new URL("../edge-functions/go.js", import.meta.url), "utf8").includes(`const DECKS = ${list}.split`));  // one list, two files
 });
+
+test("/get on Android reports its script-opened Play visit once, without a tap; opt-outs, bots and other pages do not count (B66374e)", async () => {
+  const beacon = { "sec-fetch-site": "same-origin", "sec-fetch-mode": "no-cors" }, post = (o = {}) => run("/go/play/get/auto", { method: "POST", headers: beacon, ...o });
+  const { res, sent } = await post();
+  assert.equal(res.status, 204);
+  assert.deepEqual(sent.map((s) => s.body), [{ p_slug: "auto", p_what: "get", p_device: "android" }]);
+  for (const o of [{ headers: { ...beacon, "sec-gpc": "1" } }, { headers: { "sec-fetch-site": "cross-site" } }, { ua: IPHONE }, { ua: MAC }, { ua: "Googlebot/2.1 Android (+http://www.google.com/bot.html)" }]) assert.equal((await post(o)).sent.length, 0, JSON.stringify(o));
+  assert.equal((await run("/go/play/early/x-y", { method: "POST", headers: beacon })).sent.length, 0);
+  for (const f of ["get", "de/get", "es/get", "fr/get", "id/get", "it/get", "pt/get"])
+    assert.match(readFileSync(new URL(`../../${f}.html`, import.meta.url), "utf8"), /if\(NSGet\.go\)\{try\{navigator\.sendBeacon\("\/go\/play\/get\/auto"\)\}catch\(e\)\{\}location\.replace\(/, f);
+});

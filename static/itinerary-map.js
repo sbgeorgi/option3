@@ -155,12 +155,29 @@
     cities.concat(Object.keys(ALIAS)).forEach(function (c) { t = t.split(" " + norm(c) + " ").join(" "); });
     return t.trim().split(" ").every(function (w) { return /^(?:|\d+(?:st|nd|rd|th)?|days?|nights?|in|and|to|trip|(?:mon|tues|wednes|thurs|fri|satur|sun)day|january|february|march|april|may|june|july|august|september|october|november|december)$/.test(w); });
   }
+  // The plan's own title or intro (the lines before its first day or time) puts an unlisted place beside a listed one: "Barcelona and
+  // Malaga", "Malaga, 3 days, flight from Barcelona". Then the listed city says nothing about a day that names no city.
+  // shortcut: the other place must start with a capital; a title in lower case keeps the old answer.
+  var TITLEWORD = /^(?:itinerary|plan|guide|weekend|getaway|break|holidays?|vacation|honeymoon|birthday|anniversary|adventure|family|kids?|couples?|friends|solo|budget|our|my|your|spring|summer|autumn|fall|winter|easter|christmas|new|year|years|eve|early|late|mid|total|people|adults?|children|catalonia|bavaria|lazio|attica|illinois|arizona|california|bc|df|cdmx|\d+)$/;
+  function mixedPlan(text) {
+    var lines = String(text).split("\n");
+    for (var i = 0; i < lines.length; i++) {
+      if (/\bday\s*\d|\b\d{1,2}(?::\d{2}|\s*[ap]m\b)/i.test(lines[i])) return false;
+      if (!known(lines[i])) continue;
+      var parts = lines[i].replace(/^\W+/, "").split(/\s*(?:[,;:&+\/()|]|→|->|\s[-–—]\s|\b(?:and|to|then|from|via|in)\b)\s*/i);
+      if (parts.some(function (p) {
+        return p && /^[A-Z\u00C0-\u00DE]/.test(p) && !known(p) && norm(p).split(" ").some(function (w) { return w && !NOTPLACE.test(w) && !TITLEWORD.test(w); });
+      })) return true;
+    }
+    return false;
+  }
   // Which city's card a line means: the line's own city, else its heading's (`head`), else the plan's only city. With two or
   // more to choose from, a name found in more than one matches nothing. When neither line nor heading says a city and none of
   // the first ten is named, those ten are searched too ("Cafe Paris" must not hide the Acropolis Museum), by the name as it
   // stands: dropping their city from names would send a Paris plan's "Picasso Museum" to Barcelona.
   function matchDeck(line, places, text, head) {
     var said = lineCity(line) || head, scope = said || known(text), hit;
+    if (!said && mixedPlan(text)) return null;
     // A place we do not know: only what the tool matched before the newer files (the first snapshot, names as they stand).
     if (said && !said.length) {
       var old = (known(text) || []).filter(isBase);
