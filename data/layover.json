@@ -51,8 +51,8 @@
      "Taf The Art Foundation",
      37.97651,
      23.72445,
-     "food and drink",
-     60
+     "museum",
+     75
     ],
     [
      "Dionysos Zonar's",
@@ -76,13 +76,6 @@
      60
     ],
     [
-     "Lohan Nightclub",
-     37.97987,
-     23.71426,
-     "food and drink",
-     60
-    ],
-    [
      "The Clumsies",
      37.9789,
      23.72972,
@@ -90,18 +83,25 @@
      60
     ],
     [
-     "National Garden",
-     37.97374,
-     23.73743,
-     "park",
+     "Skyfall Cocktail & Food Bar",
+     37.96791,
+     23.73756,
+     "food and drink",
      60
     ],
     [
-     "Enorme Infinity Beach - Adults Only",
-     38.02606,
-     23.84542,
-     "park",
-     60
+     "Parthenon",
+     37.97152,
+     23.72672,
+     "landmark",
+     45
+    ],
+    [
+     "Temple of Olympian Zeus",
+     37.96929,
+     23.7331,
+     "landmark",
+     45
     ]
    ]
   },
@@ -122,8 +122,8 @@
      "Basilica of the Sagrada Familia",
      41.40366,
      2.17438,
-     "food and drink",
-     60
+     "landmark",
+     45
     ],
     [
      "Casa Batlló",
@@ -143,8 +143,8 @@
      "Palau de la Música Catalana",
      41.38757,
      2.17531,
-     "landmark",
-     45
+     "activity",
+     90
     ],
     [
      "Picasso Museum Barcelona",
@@ -419,8 +419,8 @@
      "Oceanário de Lisboa",
      38.76354,
      -9.09373,
-     "museum",
-     75
+     "activity",
+     90
     ],
     [
      "Torre de Belém",
@@ -433,8 +433,8 @@
      "Tram 28",
      38.71523,
      -9.1361,
-     "landmark",
-     45
+     "activity",
+     90
     ],
     [
      "Monument to the Discoveries",
@@ -496,8 +496,8 @@
      "LX Factory",
      38.70331,
      -9.17883,
-     "food and drink",
-     60
+     "landmark",
+     45
     ]
    ]
   },

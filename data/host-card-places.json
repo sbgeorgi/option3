@@ -24,10 +24,10 @@
    "Dionysos Zonar's",
    "Avocado",
    "Indian Haveli (Indian Reastaurant&Bar)",
-   "Lohan Nightclub",
    "The Clumsies",
-   "National Garden",
-   "Enorme Infinity Beach - Adults Only"
+   "Skyfall Cocktail & Food Bar",
+   "Parthenon",
+   "Temple of Olympian Zeus"
   ],
   "Chiang Mai": [
    "Dash Teak House",
@@ -195,7 +195,7 @@
    "The London Dungeon",
    "OXO Restaurant",
    "Darwin Brasserie",
-   "CheeMc Elephant and Castle"
+   "Simply Smashed - Quality Smash Burgers"
   ],
   "Paris": [
    "Louvre Museum",
@@ -205,11 +205,11 @@
    "Basilique du Sacré-Cœur de Montmartre",
    "Musée de l'Orangerie",
    "Arrivederci pizzeria",
-   "Mr. Beef",
    "Madame Brasserie",
    "Kong",
-   "BANGCOOK Châteaudun Fast-Good Thaï",
-   "Sacrée Fleur Montmartre"
+   "Sacrée Fleur Montmartre",
+   "Mamagaya Pizza",
+   "Pastamore"
   ],
   "Tokyo": [
    "Tokyo Tower",
@@ -507,17 +507,17 @@
   ],
   "Toronto": [
    "Nodo Junction",
-   "Don Chon Korean BBQ & Wings",
-   "Momiji Japanese Restaurant",
-   "The Bull BBQ Pit-Dundas",
-   "Bar Raval",
-   "SIP Wine Bar Restaurant & Authentic Neapolitan Pizza",
-   "BarChef",
-   "Weston BBQ & Chicken Restaurant",
-   "Mamma Martino’s Restaurant",
+   "Museum of Contemporary Art Toronto Canada",
    "Hoops Sports Bar & Grill",
+   "Bar Raval",
+   "Momiji Japanese Restaurant",
    "Salt Wine Bar Ltd",
-   "Museum of Contemporary Art Toronto Canada"
+   "SIP Wine Bar Restaurant & Authentic Neapolitan Pizza",
+   "The Bull BBQ Pit-Dundas",
+   "BarChef",
+   "Ladybug Wine Bar",
+   "Reposado Bar & Lounge",
+   "Corks Beer & Wine Bar"
   ],
   "Medellín": [
    "Plaza Botero - Medellín, Antioquia",
@@ -624,7 +624,7 @@
    "Water Grill",
    "Bavel",
    "Fixins Soul Kitchen",
-   "SUGARFISH by sushi nozawa",
+   "BROKEN MOUTH | Lee's Homestyle",
    "The Broad",
    "Natural History Museum of Los Angeles County",
    "GRAMMY Museum",
