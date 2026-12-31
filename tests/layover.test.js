@@ -35,6 +35,13 @@ test("places fit only when two hops plus the visit fit the window, nearest first
   assert.deepEqual(plan(d, "X", 8, 90).places.map((p) => p.name), ["near"]);        // window 150: far needs 177
 });
 
+test("with a landing time, indoor places need a visit between 08:00 and 23:00", () => {
+  const names = (h, land) => plan(data, "Lisbon", h, 60, land).places;
+  assert.ok(names(8, "23:30").every((p) => ["landmark", "park"].includes(p.kind)));
+  assert.equal(names(8, "09:00").length, names(8).length);
+  assert.ok(names(16, "23:30").some((p) => p.kind === "museum"), "a long stop reaches the next morning");
+});
+
 test("clock rolls past midnight", () => {
   assert.equal(clock("22:00", 180), "01:00 (+1 day)");
 });

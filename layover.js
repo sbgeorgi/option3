@@ -11,17 +11,24 @@
 
   // hours between landing and next boarding; clearMin = minutes from landing to leaving the airport (immigration, bags, exit).
   // Timeline in minutes after landing: leave airport = clearMin; in the centre = clearMin + T; leave centre = L - buffer - T; back at the airport = L - buffer.
-  function plan(d, city, hours, clearMin) {
+  // landing ("HH:MM", optional): museums, activities and food count only when the visit fits between 08:00 and 23:00.
+  function plan(d, city, hours, clearMin, landing) {
     var c = d.cities[city], L = Math.round(hours * 60), T = c.minutes;
     var out = { layover: L, travel: T, leaveAirport: clearMin, inCentre: clearMin + T, backAtAirport: L - d.buffer_min };
     out.leaveCentre = out.backAtAirport - T;
     out.window = out.leaveCentre - out.inCentre;
     out.ok = out.window >= d.min_window_min;
     out.places = [];
+    var at = landing ? landing.slice(0, 2) * 60 + +landing.slice(3, 5) : null;
+    function open(p, hop) {
+      if (at == null || p[3] === "landmark" || p[3] === "park") return true;
+      for (var day = 0; day <= 3 * 1440; day += 1440) if (Math.max(at + out.inCentre + hop, day + 480) + p[4] <= Math.min(at + out.leaveCentre - hop, day + 1380)) return true;
+      return false;
+    }
     if (out.ok) {
       c.places.forEach(function (p) {
         var dist = km([c.lat, c.lon], [p[1], p[2]]), hop = Math.max(d.min_hop_min, Math.ceil(dist * d.hop_min_per_km));
-        if (2 * hop + p[4] <= out.window) out.places.push({ name: p[0], kind: p[3], visit: p[4], km: dist, hop: hop });
+        if (2 * hop + p[4] <= out.window && open(p, hop)) out.places.push({ name: p[0], kind: p[3], visit: p[4], km: dist, hop: hop });
       });
       out.places.sort(function (x, y) { return x.km - y.km; });
     }
@@ -61,15 +68,15 @@
       shareLine(""); // no stale line after a bad entry
       if (window.NSResultQR) NSResultQR(null);
       if (!(hours >= 1 && hours <= 48)) { res.appendChild(el("p", "Enter a layover between 1 and 48 hours.", "err")).setAttribute("data-no-result", ""); return; }
-      var r = plan(data, city, hours, parseInt(clr.value, 10)), ul = el("ul", null, "pk-list");
+      var r = plan(data, city, hours, parseInt(clr.value, 10), land.value), ul = el("ul", null, "pk-list");
       shareLine(hours + " h layover in " + city + " (" + c.airport + "): " + (r.ok ? dur(r.window) + " in the city" : "not enough time to leave the airport"));
-      [["Leave the airport by", when(r.leaveAirport)],
+      if (r.ok) [["Leave the airport by", when(r.leaveAirport)],
        ["In the centre (" + c.arrive + ")", when(r.inCentre)],
        ["Leave the centre by", when(r.leaveCentre)],
        ["Be back at " + c.airport + " by", when(r.backAtAirport) + ", 3 h before boarding"]].forEach(function (row) {
         var li = el("li"); li.appendChild(el("strong", row[0] + ": ")); li.appendChild(document.createTextNode(row[1])); ul.appendChild(li);
       });
-      res.appendChild(ul);
+      if (r.ok) res.appendChild(ul);
       if (window.NSResultQR) NSResultQR(window.FormURL ? FormURL.url({ city: sel, hours: hrs, clear: clr, landing: land }) : location.href);
       if (!r.ok) {
         res.appendChild(el("p", "Not enough time to leave safely. After the 3 h buffer, immigration and two trips of about " + dur(r.travel) + " you would have " + dur(Math.max(0, r.window)) + " in the city, and we only suggest leaving with at least " + dur(data.min_window_min) + ". Stay airside.", "err"));
@@ -87,10 +94,10 @@
           var img = document.createElement("img"); img.src = ios ? "/static/ns/app-store-badge.svg" : "/static/ns/play-badge.png"; img.width = ios ? 168 : 188; img.height = 56; img.alt = "Keep these places in NomadSwipe: get it on " + (ios ? "the App Store" : "Google Play");
           a.appendChild(img);
           var p = el("p"); p.appendChild(el("strong", "Keep these places on your phone. ")); p.appendChild(a); res.appendChild(p);
-        } else res.appendChild(el("p", "None of the city's twelve deck places fit this window once the trips there and back are counted."));
+        } else res.appendChild(el("p", "None of the city's twelve deck places fit this window" + (land.value ? " between 08:00 and 23:00" : "") + " once the trips there and back are counted. Stay airside."));
       }
       res.appendChild(el("h3", "Immigration"));
-      var imm = el("p", "Leaving the airport means passing passport control for " + (basics ? basics[0] : c.country) + ", even for a few hours, so the time above includes " + dur(r.leaveAirport) + " for it and your bags. Entry rules depend on your passport; a visa or an entry authorisation may be needed. Check the official government page and your airline before you book. ");
+      var imm = el("p", "Leaving the airport means passing passport control for " + (basics ? basics[0] : c.country) + ", even for a few hours, so the plan above counts " + dur(r.leaveAirport) + " for it and your bags. Entry rules depend on your passport; a visa or an entry authorisation may be needed. Check the official government page and your airline before you book. ");
       [["passport-validity.html", "Passport validity checker"], ["schengen-calculator.html", "Schengen calculator"], ["country-card.html", "Country card"]].forEach(function (l, i) {
         var a = document.createElement("a"); a.href = l[0]; a.textContent = l[1]; if (i) imm.appendChild(document.createTextNode(" · ")); imm.appendChild(a);
       });
