@@ -69,6 +69,15 @@ test("Venice: 4-star with a child at the reduced rate, 5-night cap, January rate
   assert.deepEqual(["2026-12-31", "2027-01-15", "2027-02-01"].map((d) => periodOn("venice", d)), ["high", "low", "high"]);
 });
 
+test("Venice from 1 April 2027: the city's new table, one rental rate, no January discount", () => {
+  assert.deepEqual(["2027-03-31", "2027-04-01", "2028-01-15"].map((d) => periodOn("venice", d)), ["high", "apr27", "apr27"]);
+  // 1 adult + 1 child for 1 night, cents: [full, reduced] per lodging type
+  const want = { h1: [400, 200], h2: [500, 250], h3: [700, 350], h4: [800, 400], h5: [950, 470], r1: [750, 370], r2: [750, 370], r3: [750, 370] };
+  for (const [band, [full, half]] of Object.entries(want)) assert.equal(calc("venice", { nights: 1, guests: 1, half: 1, band, period: "apr27" }).totalCents, full + half, band);
+  assert.equal(calc("venice", { nights: 3, guests: 2, band: "h4", period: "apr27" }).totalCents, 4800);
+  assert.equal(calc("venice", { nights: 7, guests: 2, band: "h4", period: "apr27" }).taxedNights, 5);
+});
+
 test("invalid input throws a message the page can show", () => {
   assert.throws(() => calc("rome", { nights: 0, guests: 2, band: "h3" }), /Nights/);
   assert.throws(() => calc("rome", { nights: 2, guests: 2, band: "x" }), /type of lodging/);
