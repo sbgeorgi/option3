@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-14",
- "places_as_of": "2026-12-07",
+ "places_as_of": "2026-12-30",
  "buffer_min": 180,
  "min_window_min": 60,
  "hop_min_per_km": 5,
@@ -34,16 +34,30 @@
      75
     ],
     [
-     "Dionysos Zonar's",
-     37.96945,
-     23.72243,
+     "360 Cocktail Bar",
+     37.97625,
+     23.72557,
      "food and drink",
      60
     ],
     [
-     "360 Cocktail Bar",
-     37.97625,
-     23.72557,
+     "National Archaeological Museum",
+     37.98909,
+     23.73253,
+     "museum",
+     75
+    ],
+    [
+     "Taf The Art Foundation",
+     37.97651,
+     23.72445,
+     "museum",
+     75
+    ],
+    [
+     "Dionysos Zonar's",
+     37.96945,
+     23.72243,
      "food and drink",
      60
     ],
@@ -88,20 +102,6 @@
      23.73144,
      "food and drink",
      60
-    ],
-    [
-     "Temple of Olympian Zeus",
-     37.96929,
-     23.7331,
-     "landmark",
-     45
-    ],
-    [
-     "Kotili Cafe - Restaurant",
-     37.97578,
-     23.72507,
-     "food and drink",
-     60
     ]
    ]
   },
@@ -119,9 +119,30 @@
    "note": "",
    "places": [
     [
-     "La Pedrera - Casa Milà",
-     41.39521,
-     2.16186,
+     "Basilica of the Sagrada Familia",
+     41.40366,
+     2.17438,
+     "landmark",
+     45
+    ],
+    [
+     "Casa Batlló",
+     41.39179,
+     2.16488,
+     "landmark",
+     45
+    ],
+    [
+     "Magic Fountain of Montjuïc",
+     41.37114,
+     2.15174,
+     "landmark",
+     45
+    ],
+    [
+     "Palau de la Música Catalana",
+     41.38757,
+     2.17531,
      "landmark",
      45
     ],
@@ -131,13 +152,6 @@
      2.18083,
      "museum",
      75
-    ],
-    [
-     "Ciutadella Park",
-     41.38813,
-     2.186,
-     "park",
-     60
     ],
     [
      "Arcano Restaurant cave",
@@ -154,25 +168,11 @@
      60
     ],
     [
-     "Palau de la Música Catalana",
-     41.38757,
-     2.17531,
-     "landmark",
-     45
-    ],
-    [
      "Museu Nacional d'Art de Catalunya",
      41.36847,
      2.15354,
      "museum",
      75
-    ],
-    [
-     "Billy Brunch & Park",
-     41.3879,
-     2.17881,
-     "food and drink",
-     60
     ],
     [
      "Viana Barcelona",
@@ -182,25 +182,25 @@
      60
     ],
     [
-     "Bellesguard",
-     41.40955,
-     2.12679,
-     "landmark",
-     45
-    ],
-    [
-     "Right Side Coffee Bar",
-     41.3826,
-     2.17525,
-     "food and drink",
-     60
-    ],
-    [
      "Moco Museum Barcelona",
      41.38469,
      2.18154,
      "museum",
      75
+    ],
+    [
+     "Tibidabo Amusement Park",
+     41.42165,
+     2.11944,
+     "park",
+     60
+    ],
+    [
+     "Güell Tapas Restaurant",
+     41.37862,
+     2.17364,
+     "food and drink",
+     60
     ]
    ]
   },
@@ -230,6 +230,27 @@
      -58.39284,
      "museum",
      75
+    ],
+    [
+     "Don Julio Parrilla",
+     -34.58623,
+     -58.42435,
+     "food and drink",
+     60
+    ],
+    [
+     "Cabaña Las Lilas",
+     -34.60373,
+     -58.36707,
+     "food and drink",
+     60
+    ],
+    [
+     "La Cabrera",
+     -34.58906,
+     -58.43322,
+     "food and drink",
+     60
     ],
     [
      "Parque Lezama",
@@ -279,27 +300,6 @@
      -58.38699,
      "food and drink",
      60
-    ],
-    [
-     "Don Julio Parrilla",
-     -34.58623,
-     -58.42435,
-     "food and drink",
-     60
-    ],
-    [
-     "Museo de los Niños",
-     -34.60354,
-     -58.41088,
-     "museum",
-     75
-    ],
-    [
-     "O'live",
-     -34.61271,
-     -58.37904,
-     "food and drink",
-     60
     ]
    ]
   },
@@ -324,11 +324,11 @@
      75
     ],
     [
-     "Maggie Daley Park Climbing Wall",
-     41.88353,
-     -87.61926,
-     "activity",
-     90
+     "Field Museum",
+     41.86625,
+     -87.61698,
+     "museum",
+     75
     ],
     [
      "Cafe Ba-Ba-Reeba!",
@@ -338,17 +338,31 @@
      60
     ],
     [
-     "Three Dots and a Dash",
-     41.89029,
-     -87.63078,
+     "Sunda New Asian - River North",
+     41.89096,
+     -87.63174,
      "food and drink",
      60
     ],
     [
-     "Oz Park",
-     41.92089,
-     -87.64565,
-     "park",
+     "L. Woods Tap & Pine Lodge",
+     42.01015,
+     -87.73785,
+     "food and drink",
+     60
+    ],
+    [
+     "Maggie Daley Park Climbing Wall",
+     41.88353,
+     -87.61926,
+     "activity",
+     90
+    ],
+    [
+     "Three Dots and a Dash",
+     41.89029,
+     -87.63078,
+     "food and drink",
      60
     ],
     [
@@ -359,23 +373,9 @@
      60
     ],
     [
-     "Field Museum",
-     41.86625,
-     -87.61698,
-     "museum",
-     75
-    ],
-    [
      "Fatpour Wicker Park: Ultimate Chicago Sports Bar",
      41.90294,
      -87.67763,
-     "food and drink",
-     60
-    ],
-    [
-     "Sunda New Asian - River North",
-     41.89096,
-     -87.63174,
      "food and drink",
      60
     ],
@@ -423,18 +423,25 @@
      75
     ],
     [
-     "Calouste Gulbenkian Museum",
-     38.7378,
-     -9.15355,
-     "museum",
-     75
+     "Torre de Belém",
+     38.69158,
+     -9.21594,
+     "landmark",
+     45
     ],
     [
-     "Eduardo VII Park",
-     38.7283,
-     -9.15268,
-     "park",
-     60
+     "Tram 28",
+     38.71523,
+     -9.1361,
+     "activity",
+     90
+    ],
+    [
+     "Monument to the Discoveries",
+     38.69358,
+     -9.2057,
+     "landmark",
+     45
     ],
     [
      "Restaurant - Cervejaria Ramiro",
@@ -465,20 +472,6 @@
      60
     ],
     [
-     "Chapitô à Mesa",
-     38.71162,
-     -9.13395,
-     "food and drink",
-     60
-    ],
-    [
-     "Belém Tower",
-     38.69158,
-     -9.21594,
-     "landmark",
-     45
-    ],
-    [
      "Museu Nacional do Azulejo",
      38.72503,
      -9.11351,
@@ -496,6 +489,13 @@
      "Las Gringas",
      38.73178,
      -9.10534,
+     "food and drink",
+     60
+    ],
+    [
+     "Chapitô à Mesa",
+     38.71162,
+     -9.13395,
      "food and drink",
      60
     ]
@@ -522,32 +522,39 @@
      75
     ],
     [
+     "Palacio de Bellas Artes",
+     19.43521,
+     -99.14118,
+     "landmark",
+     45
+    ],
+    [
+     "Chapultepec Castle",
+     19.42046,
+     -99.18194,
+     "landmark",
+     45
+    ],
+    [
+     "Frida Kahlo Museum",
+     19.3552,
+     -99.16245,
+     "museum",
+     75
+    ],
+    [
+     "Rosa Negra",
+     19.43135,
+     -99.19327,
+     "landmark",
+     45
+    ],
+    [
      "Palacio Postal",
      19.43557,
      -99.14021,
      "museum",
      75
-    ],
-    [
-     "Parker & Lenox",
-     19.43089,
-     -99.15653,
-     "food and drink",
-     60
-    ],
-    [
-     "Bosque de Chapultepec",
-     19.41948,
-     -99.18942,
-     "park",
-     60
-    ],
-    [
-     "Estatua Ecuestre de Carlos IV",
-     19.43623,
-     -99.13964,
-     "landmark",
-     45
     ],
     [
      "Mora Mora Market Roma Norte",
@@ -557,32 +564,18 @@
      60
     ],
     [
-     "Ripley's Believe It or Not!",
-     19.42872,
-     -99.15686,
-     "museum",
-     75
-    ],
-    [
-     "Taquería Brasil Copacabana (Vértiz)",
-     19.36796,
-     -99.15589,
-     "food and drink",
-     60
-    ],
-    [
-     "Monumento, Acueducto de Chapultepec",
-     19.42265,
-     -99.16758,
-     "landmark",
-     45
-    ],
-    [
      "Interactive Museum of Economics, MIDE",
      19.43565,
      -99.13823,
      "museum",
      75
+    ],
+    [
+     "Bosque de Chapultepec",
+     19.41948,
+     -99.18942,
+     "park",
+     60
     ],
     [
      "Bellini Restaurante Giratorio",
@@ -595,6 +588,13 @@
      "Cityzen",
      19.42844,
      -99.16593,
+     "food and drink",
+     60
+    ],
+    [
+     "Café Vegetal",
+     19.39623,
+     -99.15884,
      "food and drink",
      60
     ]
@@ -614,6 +614,34 @@
    "note": "Add the AirTrain leg and the walk; subway routes are slower than the Long Island Rail Road.",
    "places": [
     [
+     "Empire State Building",
+     40.74845,
+     -73.98569,
+     "landmark",
+     45
+    ],
+    [
+     "Top of The Rock",
+     40.75932,
+     -73.97942,
+     "landmark",
+     45
+    ],
+    [
+     "Statue of Liberty",
+     40.68924,
+     -74.04447,
+     "landmark",
+     45
+    ],
+    [
+     "Rockefeller Center",
+     40.75874,
+     -73.97869,
+     "landmark",
+     45
+    ],
+    [
      "Thai Villa",
      40.73901,
      -73.99065,
@@ -626,13 +654,6 @@
      -73.94695,
      "museum",
      75
-    ],
-    [
-     "Empire State Building",
-     40.74845,
-     -73.98569,
-     "landmark",
-     45
     ],
     [
      "Carmine's - 44th Street - NYC",
@@ -656,24 +677,10 @@
      45
     ],
     [
-     "The Museum of Modern Art",
-     40.7616,
-     -73.97762,
-     "museum",
-     75
-    ],
-    [
      "Up Thai",
      40.76994,
      -73.95792,
      "food and drink",
-     60
-    ],
-    [
-     "Washington Square Park",
-     40.7309,
-     -73.9973,
-     "park",
      60
     ],
     [
@@ -687,13 +694,6 @@
      "Adrienne's Pizzabar",
      40.70425,
      -74.01012,
-     "food and drink",
-     60
-    ],
-    [
-     "BK Seafood Market",
-     40.63235,
-     -74.01099,
      "food and drink",
      60
     ]
@@ -713,9 +713,37 @@
    "note": "",
    "places": [
     [
-     "Luís I Bridge",
+     "Ponte de D. Luís",
      41.13995,
      -8.60945,
+     "landmark",
+     45
+    ],
+    [
+     "Livraria Lello",
+     41.14682,
+     -8.61488,
+     "landmark",
+     45
+    ],
+    [
+     "O Mundo na Brasa",
+     41.19008,
+     -8.63208,
+     "food and drink",
+     60
+    ],
+    [
+     "Majestic Café",
+     41.14719,
+     -8.60662,
+     "food and drink",
+     60
+    ],
+    [
+     "Sandeman Porto",
+     41.13768,
+     -8.61244,
      "landmark",
      45
     ],
@@ -734,23 +762,9 @@
      60
     ],
     [
-     "World of Discoveries",
-     41.14348,
-     -8.6208,
-     "museum",
-     75
-    ],
-    [
      "Palácio da Bolsa",
      41.14133,
      -8.61546,
-     "landmark",
-     45
-    ],
-    [
-     "Livraria Lello",
-     41.14682,
-     -8.61488,
      "landmark",
      45
     ],
@@ -781,20 +795,6 @@
      -8.61134,
      "landmark",
      45
-    ],
-    [
-     "O Grande Museu das Casinhas de Bonecas- Experiência Turística no Porto",
-     41.15236,
-     -8.61077,
-     "museum",
-     75
-    ],
-    [
-     "Muu Steakhouse",
-     41.14759,
-     -8.6122,
-     "food and drink",
-     60
     ]
    ]
   },
@@ -840,6 +840,13 @@
      60
     ],
     [
+     "The Parish",
+     32.32451,
+     -110.97587,
+     "food and drink",
+     60
+    ],
+    [
      "Midtown Vegan Deli & Market",
      32.22925,
      -110.88437,
@@ -865,13 +872,6 @@
      32.21348,
      -111.08834,
      "park",
-     60
-    ],
-    [
-     "Frog & Firkin",
-     32.23138,
-     -110.95829,
-     "food and drink",
      60
     ],
     [
