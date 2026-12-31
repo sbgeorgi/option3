@@ -31,7 +31,7 @@
     String(text || "").split(/\r?\n/).forEach(function (raw) {
       if (out.length >= (max || MAX_LINES)) return;
       var dm = /^\W*day\s*(\d+)/i.exec(raw);
-      if (dm) { day = +dm[1]; headWd = dayOf(raw); headCity = headingCity(raw); return; } // "Day 2: ..." lines are headings, not places
+      if (dm) { day = +dm[1]; headWd = dayOf(raw); headCity = headingCity(raw, text); return; } // "Day 2: ..." lines are headings, not places
       if (cityHeading(raw)) headCity = known(raw);
       if (/^\W*week\s*\d+/i.test(raw)) return;
       if (/nomadswipe\.com\/itinerary-to-map/i.test(raw)) return; // the prompt pack's closing map link is not a place
@@ -119,10 +119,19 @@
     (known(s) || []).concat(Object.keys(ALIAS)).forEach(function (c) { t = t.split(" " + norm(c) + " ").join(" "); });
     return t.trim().split(" ").some(function (w) { return w && !NOTPLACE.test(w); });
   }
+  // A title of areas ("Montmartre & Le Marais", "Gothic Quarter"), not a lone name: that may be another town ("Malaga, Monday").
+  function areaTitle(raw) {
+    var parts = raw.split(/&|\+|\band\b/i);
+    return /\b(?:quarter|district|bank|neighbou?rhood)\b/i.test(raw) || (parts.length > 1 && parts.every(elsewhere));
+  }
   // A day heading's cities; [] when it names a place that is not a known city (also "London to Oxford"), null when it names none.
-  function headingCity(raw) {
+  // An area title keeps the city of a text that names only one, unless it reads as travel.
+  function headingCity(raw, text) {
     var cities = known(raw);
-    return elsewhere(raw) && (!cities || /\b(?:to|day trip)\b/i.test(raw)) ? [] : cities;
+    if (!elsewhere(raw)) return cities;
+    if (cities) return /\b(?:to|day trip)\b/i.test(raw) ? [] : cities;
+    var all = known(text);
+    return all && all.length === 1 && areaTitle(raw) && !/\b(?:to|from|transfer|excursion|(?:day|side)[ -]?trips?)\b|→|->/i.test(raw) ? all : [];
   }
   // The city the last place after a comma names ("Pantheon, Rome"); [] when that place is not a known city, null when none.
   function lineCity(line) {
@@ -536,7 +545,7 @@
           fl.className = "flag";
           fl.innerHTML = "<strong></strong> <span></span><small></small>";
           fl.firstChild.textContent = chk.flag ? "Check this stop:" : "Hours fit:";
-          fl.children[1].textContent = chk.flag ? chk.reason : "matched \"" + deckHit.n + "\" in the deck.";
+          fl.children[1].textContent = "matched \"" + deckHit.n + "\" (" + deckHit.k + ")" + (chk.flag ? ". " + chk.reason : " in the deck.");
           fl.lastChild.textContent = SRC + deckHit._d;
           li.appendChild(fl);
           if (chk.flag) flagged++;

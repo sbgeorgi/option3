@@ -101,6 +101,16 @@ test("a place that is not a known city gets only the old matches; dates and time
   assert.equal(found("Eiffel Tower, Paris, France", "Day 1: Monday, March 3\n- Eiffel Tower, Paris, France"), "Eiffel Tower [Paris]");
 });
 
+test("an area day title keeps the only city; travel days, lone names and two-city texts do not", () => {
+  const plan = (head, city = "Paris") => `5-Day ${city} Itinerary\n${head}\n10:00 AM: Musee d'Orsay`;
+  for (const head of ["Day 2: Montmartre & Le Marais (Monday)", "Day 2: Latin Quarter"])
+    assert.equal(found("Musee d'Orsay", plan(head)), "Mus\u00e9e d'Orsay [Paris]", head);
+  for (const head of ["Day 3: day trip to Versailles", "Day 3: Versailles & Giverny day-trip", "Day 3: from Giverny and Vernon", "Day 3: Versailles", "Day 3: Arrive in Versailles and check in"])
+    assert.equal(found("Musee d'Orsay", plan(head)), null, head);
+  assert.equal(parseStops(plan("Day 4: Paris to Rome"), 40).pop().city.join(), "Paris,Rome");
+  assert.equal(found("Musee d'Orsay", plan("Day 2: Montmartre & Le Marais", "Paris and Rome")), null);
+});
+
 test("holiday-week hours are left out: matched, never flagged; closed titles are dropped", () => {
   for (const [name, city] of [["Louvre Museum", "Paris"], ["National Gallery", "London"]]) {
     const p = matchDeck(name, loaded(city), city);
