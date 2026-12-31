@@ -87,7 +87,7 @@
         return;
       }
       if (!row && cityHeading(raw)) headCity = known(raw);
-      else if (!row && townHeading(raw)) headCity = townIn(raw);
+      else if (!row && townHeading(raw) && townIn(raw)) headCity = townIn(raw);
       if (!row && /^\W*week\s*\d+/i.test(raw)) return;
       if (/nomadswipe\.com\/itinerary-to-map/i.test(raw)) return; // the prompt pack's closing map link is not a place
       if (/^[\W_]*(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday)[\W_]*$/i.test(raw)) { headWd = dayOf(raw); return; }
@@ -235,10 +235,12 @@
     "boston|philadelphia|miami|orlando|new orleans|nashville|austin|dallas|houston|denver|seattle|los angeles|san diego|las vegas|phoenix|washington dc|toronto|montreal|quebec city|vancouver|" +
     "cancun|tulum|oaxaca|guadalajara|puebla|merida|bogota|medellin|cartagena|lima|cusco|quito|santiago|mendoza|montevideo|iguazu|bariloche|rio de janeiro|sao paulo|florianopolis|salvador";
   var TOWNLIST = TOWNS.split("|");
+  // The geocoder's first answer for these is, or may be, another town (Bali in India, Lagos in Nigeria; Palermo is also in Buenos Aires): they never steer.
+  var SHARED = /^(?:bali|cartagena|cordoba|guadalajara|iguazu|lagos|marrakech|merida|milano|napoli|pai|palermo|quebec city|salvador|san sebastian|santiago|valencia|washington dc)$/;
   // The one town a line names, as a list like known(): ["Florence"]; null for none or several. These have no deck, so they only steer the map search.
   function townIn(raw) {
     var t = " " + norm(raw) + " ", hit = TOWNLIST.filter(function (c) { return t.indexOf(" " + c + " ") > -1; });
-    return hit.length === 1 ? [hit[0].replace(/(^| )[a-z]/g, function (c) { return c.toUpperCase(); })] : null;
+    return hit.length === 1 && !SHARED.test(hit[0]) ? [hit[0].replace(/(^| )[a-z]/g, function (c) { return c.toUpperCase(); })] : null;
   }
   // "Day 2: Florence", "to Florence", "Florence: Uffizi": the town stands alone; "Piazza Venezia" and "Liverpool Street" are places elsewhere.
   function townAlone(raw) {
