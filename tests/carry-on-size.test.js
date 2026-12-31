@@ -96,3 +96,13 @@ test("a US browser starts on inches and pounds, everyone else on cm, a refilled 
   assert.equal(run("en-US", "50"), "50 40 20 cm kg");
   assert.equal(run("en-US", "55", "back_forward"), "55 40 20 cm kg");
 });
+
+test("a bag at the inch size the airline prints passes; a real overshoot still fails", () => {
+  const inch = (...d) => ({ dims: d, unit: "in", weight: null, wunit: "lb" }), st = (id, k, ...d) => fit(inch(...d), by(id)[k]).status;
+  assert.equal(st("finnair", "cabin", 21.7, 15.7, 9.1), "pass-size-only");
+  assert.equal(st("finnair", "cabin", 21.8, 15.7, 9.1), "size");
+  assert.equal(st("qatar", "cabin", 20, 15, 10), "pass-size-only");
+  assert.equal(st("tap", "cabin", 22, 16, 10), "pass-size-only");
+  assert.equal(st("tap", "cabin", 22.1, 16, 10), "size");
+  assert.equal(fit(cm([55.1, 40, 23]), by("finnair").cabin).status, "size");
+});

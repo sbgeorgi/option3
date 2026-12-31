@@ -60,3 +60,17 @@ test("Nager countries are unchanged and survive a failed extras load", async () 
     assert.deepEqual(r.map((h) => h.date), ["2027-01-01"]);
   }
 });
+
+test("a holiday that falls on a weekend shows on its own date and on the weekday off", async () => {
+  const day = (date, name, localName = name) => ({ date, name, localName, global: true, types: ["Public"] });
+  const N = { US: [day("2027-06-18", "Juneteenth National Independence Day"), day("2027-07-05", "Independence Day"), day("2027-12-24", "Christmas Day")], GB: [day("2027-12-27", "Christmas Day"), day("2027-12-28", "St. Stephen's Day")],
+    KR: [day("2027-08-16", "Liberation Day", "광복절")], TR: [day("2027-03-10", "Eid al-Fitr First Day"), day("2027-03-12", "Eid al-Fitr Third Day")], JP: [day("2027-03-21", "Vernal Equinox Day")] };
+  const g = (u) => { const m = u.match(/PublicHolidays\/(\d+)\/(\w\w)$/); return m ? Promise.resolve({ ok: true, json: () => Promise.resolve(m[1] === "2027" ? N[m[2]] : m[2] === "US" ? [day("2027-12-31", "New Year's Day")] : []) }) : f(u); };
+  const got = async (cc, a, b) => (await inTrip(cc, a, b, g, mem())).map((h) => h.date + " " + h.name);
+  assert.deepEqual(await got("US", "2027-07-01", "2027-07-06"), ["2027-07-04 Independence Day", "2027-07-05 Independence Day, day off"]);
+  assert.deepEqual(await got("US", "2027-12-24", "2028-01-02"), ["2027-12-24 Christmas Day, day off", "2027-12-25 Christmas Day", "2027-12-31 New Year's Day, day off", "2028-01-01 New Year's Day"]);
+  assert.deepEqual(await got("GB", "2027-12-24", "2027-12-26"), ["2027-12-25 Christmas Day", "2027-12-26 St. Stephen's Day"]);
+  assert.deepEqual(await got("KR", "2027-08-15", "2027-08-15"), ["2027-08-15 Liberation Day"]);
+  assert.deepEqual(await got("TR", "2027-03-08", "2027-03-12"), ["2027-03-09 Eid al-Fitr First Day", "2027-03-11 Eid al-Fitr Third Day"]);
+  assert.deepEqual(await got("JP", "2027-03-22", "2027-03-22"), ["2027-03-22 Vernal Equinox Day, day off"]);
+});

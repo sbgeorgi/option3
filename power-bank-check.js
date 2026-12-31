@@ -1,5 +1,5 @@
 // Carry-on tiers from IATA Passengers Travelling with Lithium Batteries (revised for the 2026 Regulations):
-// up to 100 Wh carry-on; over 100 up to 160 Wh needs operator approval; over 160 Wh is not passenger baggage.
+// up to 100 Wh carry-on; over 100 up to 160 Wh: power banks forbidden, other spares need operator approval; over 160 Wh is not passenger baggage.
 (function () {
   var LIMIT_OK = 100, LIMIT_APPROVAL = 160;
 
@@ -19,13 +19,13 @@
 
   function verdict(wh) {
     if (wh <= LIMIT_OK) return { tier: "ok", label: "Carry-on OK" };
-    if (wh <= LIMIT_APPROVAL) return { tier: "approval", label: "Needs airline approval" };
+    if (wh <= LIMIT_APPROVAL) return { tier: "approval", label: "Power bank: not allowed. Other spare battery: ask the airline" };
     return { tier: "no", label: "Not allowed as passenger baggage" };
   }
 
   var MSG = {
     ok: "For power banks, IATA limits you to two not exceeding 100 Wh. Do not recharge them from the aircraft.",
-    approval: "Spare batteries in this range are carry-on only, two per device, with operator approval. IATA lists power banks in this range as forbidden, so check with your airline.",
+    approval: "IATA forbids power banks over 100 Wh. Other spare batteries in this range are carry-on only, two per device, with airline approval.",
     no: "Over 160 Wh must be prepared and carried as cargo under the IATA Dangerous Goods Regulations."
   };
 
@@ -36,7 +36,7 @@
     document.addEventListener("DOMContentLoaded", function () {
       // Optional per-language strings: the pt-BR page sets window.POWERBANK_I18N before this script runs.
       var T = Object.assign({
-        labels: { ok: "Carry-on OK", approval: "Needs airline approval", no: "Not allowed as passenger baggage" },
+        labels: { ok: "Carry-on OK", approval: "Power bank: not allowed. Other spare battery: ask the airline", no: "Not allowed as passenger baggage" },
         msg: MSG,
         errs: {},
         empty: "Enter a Wh rating, or mAh and volts, to check it.",

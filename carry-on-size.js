@@ -15,8 +15,8 @@
   // status: "pass" | "size" (a side or the sum is too big) | "weight" | "pass-size-only" (limit has a weight, none entered) | "none" (no limit published)
   function fit(bag, limit) {
     if (!limit) return { status: "none" };
-    var r = core(bag, limit); // limit.alt: the same size as the airline also prints it in cm; a bag that fits either way passes
-    if (r.status === "size" && limit.alt) r = core(bag, Object.assign({}, limit, { d: limit.alt, u: "cm", sum: null }));
+    var r = core(bag, limit); // limit.alt: the same size as the airline also prints it in the other unit (altu, cm when absent); a bag that fits either way passes
+    if (r.status === "size" && limit.alt) r = core(bag, Object.assign({}, limit, { d: limit.alt, u: limit.altu || "cm", sum: null }));
     return r;
   }
 
@@ -24,7 +24,9 @@
     var dims = bag.dims.map(function (v) { return toUnit(v, bag.unit, limit.u); }).sort(function (a, b) { return b - a; });
     if (limit.d) {
       var lim = limit.d.slice().sort(function (a, b) { return b - a; });
-      for (var i = 0; i < 3; i++) if (dims[i] > lim[i] + EPS) return { status: "size" };
+      // Airlines round their inch figures to 0.1 in (55 cm is sold as 21.7 in), so an inch bag may use the rounded limit.
+      var slack = function (v) { return bag.unit === "in" && limit.u === "cm" ? Math.max(v, r6(Math.round(v / CM_PER_IN * 10) / 10 * CM_PER_IN)) : v; };
+      for (var i = 0; i < 3; i++) if (dims[i] > slack(lim[i]) + EPS) return { status: "size" };
     }
     if (limit.sum != null && r6(dims[0] + dims[1] + dims[2]) > limit.sum + EPS) return { status: "size" };
     if (limit.w != null) {
@@ -35,7 +37,7 @@
   }
 
   function fmt(l) {
-    var s = l.d ? l.d.join(" x ") + " " + l.u + (l.alt ? " (" + l.alt.join(" x ") + " cm)" : "") : "length + width + height up to " + l.sum + " " + l.u;
+    var s = l.d ? l.d.join(" x ") + " " + l.u + (l.alt ? " (" + l.alt.join(" x ") + " " + (l.altu || "cm") + ")" : "") : "length + width + height up to " + l.sum + " " + l.u;
     if (l.d && l.sum != null) s += ", sum up to " + l.sum + " " + l.u;
     return s + (l.w != null ? ", " + l.w + " " + l.wu : "");
   }

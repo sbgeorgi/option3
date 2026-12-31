@@ -8,7 +8,7 @@ const path = require("node:path");
 const PAGE = path.join(__dirname, "..", "carry-on-size.html");
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "carry-on-limits.json"), "utf8"));
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-const size = (l) => (l.d ? `${l.d.join(" x ")} ${l.u}` : `${l.sum} ${l.u} in total`) + (l.alt ? ` (${l.alt.join(" x ")} cm)` : "");
+const size = (l) => (l.d ? `${l.d.join(" x ")} ${l.u}` : `${l.sum} ${l.u} in total`) + (l.alt ? ` (${l.alt.join(" x ")} ${l.altu || "cm"})` : "");
 const limit = (l) => (l ? size(l) + (l.w ? `, ${l.w} ${l.wu}` : "") + (l.note ? `<span class="co-l">${esc(l.note)}</span>` : "") : "No size published");
 const rows = data.airlines.map((a) => `<tr><th scope="row">${esc(a.name)}</th><td>${limit(a.cabin)}</td><td>${limit(a.personal)}</td><td><a href="${esc(a.url)}" rel="noopener">Official page</a><span class="co-l">${a.verified}</span></td></tr>`).join("\n");
 

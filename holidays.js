@@ -31,8 +31,28 @@
     }, function () { return {}; });
   }
   // Nager moves Mexico's 1 May and 1 January to Friday when they are a Saturday (the law does not) and calls Brazil's Corpus Christi a public holiday.
+  // It also lists only the weekday off when a holiday falls on a weekend: keep that row as 'day off' and add the holiday on its own date.
+  var XMAS = { "New Year's Day": '01-01', 'Christmas Day': '12-25', "St. Stephen's Day": '12-26' };
+  var FIXED = {
+    US: { "New Year's Day": '01-01', 'Juneteenth National Independence Day': '06-19', 'Independence Day': '07-04', 'Veterans Day': '11-11', 'Christmas Day': '12-25' },
+    GB: Object.assign({ '2 January': '01-02' }, XMAS),
+    AU: XMAS,
+    KR: { 'Labour Day': '05-01', 'Constitution Day': '07-17', 'Liberation Day': '08-15', 'National Foundation Day': '10-03', 'Hangul Day': '10-09', 'Christmas Day': '12-25' },
+    ZA: { 'Human Rights Day': '03-21', "National Women's Day": '08-09', 'Heritage Day': '09-24', 'Day of Goodwill': '12-26' }
+  };
+  function weekends(cc, list) {
+    var out = [];
+    list.forEach(function (h) {
+      var md = FIXED[cc] && FIXED[cc][h.name], y = +h.date.slice(0, 4), real = md && (md === '01-01' && h.date.slice(5, 7) === '12' ? y + 1 : y) + '-' + md;
+      if (!md || real === h.date) return out.push(h);
+      out.push(Object.assign({}, h, { date: real }), Object.assign({}, h, { name: h.name + ', day off', localName: h.localName === h.name ? h.name + ', day off' : h.localName }));
+    });
+    if (cc === 'JP' && list.some(function (h) { return h.date === '2027-03-21'; })) out.push(Object.assign({}, list[0], { date: '2027-03-22', name: 'Vernal Equinox Day, day off', localName: '休日' })); // cao.go.jp list
+    return out;
+  }
   function corrected(cc, list) {
-    return list.map(function (h) {
+    return weekends(cc, list).map(function (h) {
+      if (cc === 'TR' && /^2027-03-1[0-2]$/.test(h.date) && /^Eid al-Fitr/.test(h.name)) return Object.assign({}, h, { date: '2027-03-' + ('0' + (+h.date.slice(8) - 1)).slice(-2) }); // Diyanet: 9 to 11 March
       if (cc === 'MX' && /-04-30$/.test(h.date) && h.name === 'Labour Day') return Object.assign({}, h, { date: h.date.slice(0, 4) + '-05-01' });
       if (cc === 'MX' && /-12-31$/.test(h.date) && h.name === "New Year's Day") return Object.assign({}, h, { date: (+h.date.slice(0, 4) + 1) + '-01-01' });
       if (cc === 'BR' && h.name === 'Corpus Christi') return Object.assign({}, h, { types: ['Optional'] });

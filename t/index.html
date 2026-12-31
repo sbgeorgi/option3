@@ -222,6 +222,14 @@ html.ios #ios{order:-1}
     };
     // get_trip_share_preview returns stops as [{name, lat, lng}] (migration 20261219140000); without the field the section stays hidden.
     var shown = window.nsStopMaps.render($('stop-list'), p.stops, navigator.userAgent, p.places);
+    // A long list would push the store buttons many screens down: they come after the 4th place, the rest of the list after them (B833f30).
+    if (shown > 4) {
+      var rest = document.createElement('section'), ul = document.createElement('ul');
+      rest.className = 'stops';
+      [].slice.call($('stop-list').children, 4).forEach(function (li) { ul.appendChild(li); });
+      rest.appendChild(ul); rest.appendChild($('copy-list'));
+      $('share').parentNode.insertBefore(rest, $('share'));
+    }
     // the RPC sends at most 100 stops; place_count is the full number
     if (n > 100 && shown) { $('capped').textContent = 'First ' + shown + ' of ' + n + ' places.'; $('capped').hidden = false; }
     // share.js copies this as one plain text; the section (and button) stays hidden without stops.
