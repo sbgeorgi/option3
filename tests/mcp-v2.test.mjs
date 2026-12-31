@@ -50,3 +50,20 @@ test("map_places adds one pin slot per place for our own cards, and none when th
     for (const rows of [null, [], [{ name: "Nowhere", lat: "1", lon: 2 }]]) assert.ok(!(await url(rows)).includes("pins"));
   } finally { globalThis.fetch = before; }
 });
+
+test("get_city_summary counts a city outside the snapshot (Tokyo) live, dated today, and keeps the old answer when the count fails", async () => {
+  const before = globalThis.fetch;
+  const ask = async (city, rows, status = 200) => {
+    globalThis.fetch = async (u) => String(u).includes("/rpc/mcp_city_place_count") ? new Response(JSON.stringify(rows), { status }) : new Response(snap);
+    return JSON.parse((await rpc("tools/call", { name: "get_city_summary", arguments: { city } })).result.content[0].text);
+  };
+  try {
+    const tokyo = await ask("Tokyo", [{ city: "Tokyo", places: 123 }]);
+    assert.deepEqual([tokyo.place_count, tokyo.radius_km, tokyo.as_of], [123, 10, new Date().toISOString().slice(0, 10)]);
+    assert.equal(tokyo.page_url, "https://nomadswipe.com/cities/tokyo.md");
+    assert.equal((await ask("Florianopolis", [{ city: "Florian\u00f3polis", places: 45 }])).page_url, "https://nomadswipe.com/cities/florianopolis.md");
+    assert.equal((await ask("Tokyo", [], 404)).place_count, null);
+    assert.equal((await ask("Tokyo", [])).place_count, null);
+    assert.equal((await ask("Lisbon", {}, 500)).as_of, JSON.parse(snap).as_of);
+  } finally { globalThis.fetch = before; }
+});
