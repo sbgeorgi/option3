@@ -1,4 +1,4 @@
-// NomadSwipe five-place city card (Bda3938). Runs inside /embed/city.html?city=<slug>; data: /data/host-card-places.json (12 most-reviewed deck places per city, top 5 shown).
+// NomadSwipe five-place city card (Bda3938). Runs inside /embed/city.html?city=<slug>; data: /data/host-card-places.json (12 most-reviewed sights and places to eat and drink per city, top 5 shown).
 (function (root) {
   "use strict";
   var PLAY = "https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad";
