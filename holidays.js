@@ -121,19 +121,26 @@
     say('<p role="alert" data-no-result><strong>The holiday list could not be loaded.</strong> The data service did not answer, so no country list is available right now. Check your connection and reload the page, or try again later.</p>');
   });
 
+  // Eid days joined to Nager's list: name their source, and say which years of the trip have none.
+  function eidNote(ex, name, from, to, list) {
+    var none = [];
+    for (var y = +from.slice(0, 4); y <= +to.slice(0, 4); y++) if (ex.years.indexOf(y) < 0) none.push(y);
+    return (none.length ? '<p><strong>Eid days in ' + esc(name) + ' are listed for ' + esc(ex.years.join(', ')) + ' only.</strong> Check them yourself for ' + esc(none.join(', ')) + '.</p>' : '') +
+      (list.some(function (h) { return h.tentative; }) ? '<p class="meta">Eid days: <a href="' + esc(ex.source) + '" rel="noopener">timeanddate.com</a>. Other days: Nager.Date.</p>' : '');
+  }
   function run() {
     var cc = sel.value, from = $('hl-from').value, to = $('hl-to').value;
     if (!cc) { say('<p role="alert" data-no-result>Choose a country first.</p>'); return; }
     var link = window.FormURL && FormURL.url(fields);
     say('<p data-no-result>Checking holidays&hellip;</p>');
     datedLinks(from, to);
-    inTrip(cc, from, to, fetchJSON, store).then(function (list) {
+    extras(fetchJSON, store).then(function (m) { xmap = m; return inTrip(cc, from, to, fetchJSON, store); }).then(function (list) {
       var name = sel.options[sel.selectedIndex].text, span = nice(from) + ' to ' + nice(to);
-      var ex = xmap[cc], miss = false;
+      var ex = xmap[cc], miss = false, eid = ex && ex.over === 'add' ? eidNote(ex, name, from, to, list) : '';
       if (ex && (ex.over ? ex.over === 'add' || !ex.years.some(function (y) { return y >= +from.slice(0, 4) && y <= +to.slice(0, 4); }) : skip[cc])) ex = null; // the list came from Nager
       if (ex && !ex.over) for (var y = +from.slice(0, 4); y <= +to.slice(0, 4); y++) if (ex.years.indexOf(y) < 0) miss = true;
       var tail = ex ? (miss ? '<p><strong>Only ' + esc(ex.years.join(', ')) + ' is listed for ' + esc(name) + '.</strong> Holidays in other years of your trip are not shown.</p>' : '') +
-        '<p class="meta">' + esc(ex.note) + ' Source: <a href="' + esc(ex.source) + '" rel="noopener">' + esc(ex.sourceName) + '</a>.</p>' : '';
+        '<p class="meta">' + esc(ex.note) + ' Source: <a href="' + esc(ex.source) + '" rel="noopener">' + esc(ex.sourceName) + '</a>.</p>' : eid;
       if (!list.length) { say('<h3' + (miss ? ' data-no-result' : '') + '>' + (miss ? 'No dates listed for ' : 'No public holidays in ') + esc(name) + '</h3>' + (miss ? '' : '<p>None fall between ' + esc(span) + '.</p>') + tail); return; }
       var count = list.length + ' public holiday' + (list.length > 1 ? 's' : '') + (list.length > 1 && list.some(function (x) { return / day off$/.test(x.name); }) ? ' and days off' : '');
       var h = '<h3>' + count + ' in ' + esc(name) + '</h3><p>Between ' + esc(span) + '. Banks, offices and some shops may close on these days, and public transport often runs a weekend or holiday timetable.</p><ul class="pk-list">';
