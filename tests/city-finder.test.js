@@ -20,7 +20,8 @@ test("unique prefix opens, ambiguous prefix lists, unknown is empty", () => {
 });
 test("LA is not Las Vegas; native names and a trailing country find the guide", () => {
   assert.deepEqual(find("LA", cities), {});
-  for (const [q, name] of [["Lisboa", "Lisbon"], ["Roma", "Rome"], ["lisbon portugal", "Lisbon"], ["Ciudad de México", "Mexico City"], ["España", "Spain"], ["ny", "New York City"]]) assert.equal(find(q, cities).city.name, name, q);
+  for (const q of ["Athens Georgia", "athens ga", "Rome Georgia", "Barcelona Venezuela"]) assert.deepEqual(find(q, cities), {}, q);
+  for (const [q, name] of [["li", "Lisbon"], ["Lisboa Portugal", "Lisbon"], ["Roma Italia", "Rome"], ["nyc usa", "New York City"], ["Lisboa", "Lisbon"], ["Roma", "Rome"], ["lisbon portugal", "Lisbon"], ["Ciudad de México", "Mexico City"], ["España", "Spain"], ["ny", "New York City"]]) assert.equal(find(q, cities).city.name, name, q);
 });
 test("every city url is a real guide page; pages carry the finder and the no-JS fallback", () => {
   assert.ok(cities.length >= 10);
