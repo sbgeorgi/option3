@@ -1666,7 +1666,7 @@ The short version by need: Gmail reservations and an automatic itinerary belong 
 
 - [Google Maps](https://nomadswipe.com/alternatives/google-trips-alternatives.html#google-maps): the closest for saved places and offline map areas.
 
-- [NomadSwipe](https://nomadswipe.com/alternatives/google-trips-alternatives.html#nomadswipe). Different need: choosing places, not building a booked trip. It is for Android and iPhone; you swipe real places into a trip and see them on a map, with no bookings and no email import.
+- [NomadSwipe](https://nomadswipe.com/alternatives/google-trips-alternatives.html#nomadswipe). Different need: choosing places, not building a booked trip. It is for Android and iPhone; you swipe real places into a trip, see them on a map and add bookings by hand, with no email import.
 
 - [Wanderlog](https://nomadswipe.com/alternatives/google-trips-alternatives.html#wanderlog): builds an itinerary from forwarded confirmation emails.
 
@@ -1690,7 +1690,7 @@ Google MapsSaved lists of places and offline map areasNot stated on the help pag
 
 WanderlogItineraries with email forwardingNo price on the homepage readForward emails to add bookings to a trip[Read](https://nomadswipe.com/alternatives/google-trips-alternatives.html#wanderlog)
 
-TripomaticDay-by-day city itineraries with offline maps on PremiumFree plan with
+TripomaticDay-by-day city itineraries with offline maps on PremiumFree plan
 
 ## Layla Alternatives 2026: 6 Apps Incl. Wanderlog, Prices
 
