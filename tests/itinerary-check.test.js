@@ -73,13 +73,24 @@ test("a named city loads its own file; extra city and filler words are tolerated
 const MAIN = "/data/place-status-2026-12.json";
 // Loads the way the page does: the text's files plus the first snapshot.
 const loaded = (text) => [...new Set([...deckFiles(text), MAIN])].flatMap((u) => snap(u).map((p) => ({ ...p, _x: u !== MAIN })));
-const found = (line, text) => { const p = matchDeck(line, loaded(text), text); return p && p.n + " [" + p.k + "]"; };
+const found = (line, text) => { const s = parseStops(text, 40).find((x) => x.name === line) || {}; const p = matchDeck(line, loaded(text), text, s.city); return p && p.n + " [" + p.k + "]"; };
 
 test("review cases: the line's city wins, areas and bare cities match nothing, the old ten still match", () => {
   assert.equal(found("Pantheon, Rome", "Rome and Paris"), "Pantheon [Rome]");
   assert.ok(!/Tokyo/.test(found("Imperial Palace, Kyoto", "Tokyo and Kyoto")));
   for (const area of ["Covent Garden", "Notting Hill", "Westminster", "London"]) assert.equal(found(area, "London"), null, area);
   assert.equal(found("Acropolis Museum", "Acropolis Museum\nCafe Paris"), "Acropolis Museum [Athens]");
+});
+
+test("day headings say the city; an unsaid name in two cities matches nothing", () => {
+  assert.equal(found("Pantheon", "Day 1: Rome, Monday\n9:00 AM: Pantheon\nDay 2: Paris"), "Pantheon [Rome]");
+  assert.equal(found("Imperial Palace", "Day 1: Tokyo\n- Tokyo Tower\nDay 2: Kyoto, Sunday\n10:00 AM: Imperial Palace"), null);
+  assert.equal(found("Pantheon", "Rome\n- Pantheon\nParis"), "Pantheon [Rome]");
+  assert.equal(found("Pantheon", "Rome and Paris\n- Pantheon"), null);
+  for (const name of ["Picasso Museum", "Art Institute", "Sky Bar"]) {
+    assert.equal(found(name, "Day 1: Paris, Tuesday\n9:30 AM: " + name), null, name);
+    assert.ok(!/Barcelona|Chicago/.test(found(name, "A week in Paris\n- " + name)), name);
+  }
 });
 
 test("holiday-week hours are left out: matched, never flagged; closed titles are dropped", () => {

@@ -27,11 +27,12 @@
   // One entry per useful line, in order, de-duplicated, at most `max`: {name, weekday (0=Sunday), min (minutes after midnight)}; weekday and min are null when the plan gives none.
   // Free text is a guess: the user can edit the box and rerun. `start` is the weekday of Day 1 when the user knows it.
   function scan(text, max, start, keep) {
-    var seen = {}, out = [], day = null, headWd = null;
+    var seen = {}, out = [], day = null, headWd = null, headCity = null;
     String(text || "").split(/\r?\n/).forEach(function (raw) {
       if (out.length >= (max || MAX_LINES)) return;
       var dm = /^\W*day\s*(\d+)/i.exec(raw);
-      if (dm) { day = +dm[1]; headWd = dayOf(raw); return; } // "Day 2: ..." lines are headings, not places
+      if (dm) { day = +dm[1]; headWd = dayOf(raw); headCity = known(raw); return; } // "Day 2: ..." lines are headings, not places
+      if (cityHeading(raw)) headCity = known(raw);
       if (/^\W*week\s*\d+/i.test(raw)) return;
       if (/nomadswipe\.com\/itinerary-to-map/i.test(raw)) return; // the prompt pack's closing map link is not a place
       if (/^[\W_]*(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday)[\W_]*$/i.test(raw)) { headWd = dayOf(raw); return; }
@@ -53,7 +54,9 @@
       seen[key] = 1;
       var wd = dayOf(raw);
       if (wd == null) wd = headWd != null ? headWd : (day != null && start != null ? (start + day - 1) % 7 : null);
-      out.push({ name: s, weekday: wd, min: min });
+      var stop = { name: s, weekday: wd, min: min };
+      if (headCity) stop.city = headCity;
+      out.push(stop);
     });
     return out;
   }
@@ -86,7 +89,7 @@
   }
 
   // Exact name wins, then the same name once the city and filler words are dropped from both; otherwise the shortest deck name that contains the whole query as words (query at least 60% of it, so "Sagrada Família" does not land on a café named after it). Containment only in the first snapshot: in the newer files an area name ("Covent Garden") would land on a venue. shortcut: no fuzzy spelling or translation, upgrade if misses pile up.
-  function matchPlace(name, places, cities) {
+  function matchPlace(name, places, cities, asIs) {
     var q = norm(String(name).split(",")[0]);
     if (q.length < 5) return null;
     var best = null, bs = 0;
@@ -97,7 +100,7 @@
       if (n === q) return p;
       var qk = key(q, p.k);
       if (qk.every(function (w) { return KIND.test(w); })) continue;
-      var score = qk.join(" ") === key(n, p.k).join(" ") ? 1 + 1 / n.length : !p._x && BASE.indexOf(p.k) > -1 && (" " + n + " ").indexOf(" " + q + " ") > -1 && q.length / n.length >= 0.6 ? q.length / n.length : 0;
+      var score = !asIs && qk.join(" ") === key(n, p.k).join(" ") ? 1 + 1 / n.length : !p._x && BASE.indexOf(p.k) > -1 && (" " + n + " ").indexOf(" " + q + " ") > -1 && q.length / n.length >= 0.6 ? q.length / n.length : 0;
       if (score > bs) { best = p; bs = score; }
     }
     return best;
@@ -112,13 +115,27 @@
   function lineCity(line) {
     return String(line).split(",").slice(1).reverse().map(known).filter(Boolean)[0] || null;
   }
-  // The line's own city wins. Otherwise the cities the text names; when none of the first ten is among them, those ten are
-  // searched too, as before the newer files ("Cafe Paris" must not hide the Acropolis Museum).
-  function matchDeck(line, places, text) {
-    var own = lineCity(line);
-    if (own) return matchPlace(line, places, own);
-    var named = known(text), hit = matchPlace(line, places, named);
-    return hit || (named && named.some(isBase)) ? hit : matchPlace(line, places, BASE);
+  // A line that only titles a part of the plan with a city: "Rome", "## Paris", "Paris - Day 1", "Monday in Porto:".
+  function cityHeading(raw) {
+    var cities = known(raw);
+    if (!cities) return false;
+    if (/^\s*#|:\W*$/.test(raw)) return true;
+    var t = " " + norm(raw) + " ";
+    cities.concat(Object.keys(ALIAS)).forEach(function (c) { t = t.split(" " + norm(c) + " ").join(" "); });
+    return t.trim().split(" ").every(function (w) { return /^(?:|\d+(?:st|nd|rd|th)?|days?|nights?|in|and|to|trip|(?:mon|tues|wednes|thurs|fri|satur|sun)day|january|february|march|april|may|june|july|august|september|october|november|december)$/.test(w); });
+  }
+  // Which city's card a line means: the line's own city, else its heading's (`head`), else the plan's only city. With two or
+  // more to choose from, a name found in more than one matches nothing. When neither line nor heading says a city and none of
+  // the first ten is named, those ten are searched too ("Cafe Paris" must not hide the Acropolis Museum), by the name as it
+  // stands: dropping their city from names would send a Paris plan's "Picasso Museum" to Barcelona.
+  function matchDeck(line, places, text, head) {
+    var said = lineCity(line) || head, scope = said || known(text), hit;
+    if (scope && scope.length > 1) {
+      var hits = scope.map(function (c) { return matchPlace(line, places, [c]); }).filter(Boolean);
+      if (hits.length > 1) return null;
+      hit = hits[0] || null;
+    } else hit = matchPlace(line, places, scope);
+    return hit || said || !scope || scope.some(isBase) ? hit : matchPlace(line, places, BASE, true);
   }
   function deckFiles(text) {
     var named = known(text) || [];
@@ -469,7 +486,7 @@
     if ($("deck-cards")) $("deck-cards").hidden = true;
     // The first snapshot is large: after a new-city plan it is fetched only if a line without a city of its own is still unmatched.
     var first = "/data/place-status-2026-12.json";
-    if (snap && files.indexOf(first) < 0 && lines.some(function (l) { return !lineCity(l) && !matchPlace(l, snap.places, cities); })) snap = await loadDeck(files.concat(first));
+    if (snap && files.indexOf(first) < 0 && stops.some(function (x) { return !x.city && !lineCity(x.name) && !matchPlace(x.name, snap.places, cities); })) snap = await loadDeck(files.concat(first));
     try {
       if (cities && !lines.every(pinOf)) { var bc = await meteo(cities[0]).catch(function () { return null; }); if (bc) bias = { lat: bc.latitude.toFixed(2), lon: bc.longitude.toFixed(2) }; }
       for (var i = 0; i < lines.length; i++) {
@@ -487,7 +504,7 @@
           li.textContent = lines[i] + " → " + (hit.name || hit.latitude.toFixed(5) + ", " + hit.longitude.toFixed(5)) + (where ? ", " + where : "") + (approx ? " (approximate)" : "");
         } else li.textContent = lines[i] + " → not found";
         if (hit) li.appendChild(mapLinks(found[found.length - 1]));
-        var deckHit = snap && matchDeck(lines[i], snap.places, all), chk = deckHit && checkStop(stops[i], deckHit);
+        var deckHit = snap && matchDeck(lines[i], snap.places, all, stops[i].city), chk = deckHit && checkStop(stops[i], deckHit);
         hits.push(deckHit);
         if (hit) placed.push(deckHit);
         if (chk) {
