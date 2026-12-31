@@ -155,32 +155,27 @@
     cities.concat(Object.keys(ALIAS)).forEach(function (c) { t = t.split(" " + norm(c) + " ").join(" "); });
     return t.trim().split(" ").every(function (w) { return /^(?:|\d+(?:st|nd|rd|th)?|days?|nights?|in|and|to|trip|(?:mon|tues|wednes|thurs|fri|satur|sun)day|january|february|march|april|may|june|july|august|september|october|november|december)$/.test(w); });
   }
-  // The plan's own title or intro (the lines before its first day or time) puts an unlisted place beside a listed one: "Barcelona and
-  // Malaga", "Malaga, 3 days, flight from Barcelona". Then the listed city says nothing about a day that names no city.
-  // shortcut: the other place must start with a capital; a title in lower case keeps the old answer.
-  var TITLEWORD = /^(?:itinerary|plan|guide|weekend|getaway|break|holidays?|vacation|honeymoon|birthday|anniversary|adventure|family|kids?|couples?|friends|solo|budget|our|my|your|spring|summer|autumn|fall|winter|easter|christmas|new|year|years|eve|early|late|mid|total|people|adults?|children|catalonia|bavaria|lazio|attica|illinois|arizona|california|bc|df|cdmx|\d+)$/;
-  var JOINS = /^(?:[&+\/→]|->|and|to|then|from|via)$/i;
-  // Words of a title part that are neither a title word nor one of the given cities.
-  function leftover(p, cities) {
-    var t = " " + norm(p) + " ";
-    (cities || []).concat(cities ? Object.keys(ALIAS) : []).forEach(function (c) { t = t.split(" " + norm(c) + " ").join(" "); });
-    return t.trim().split(" ").some(function (w) { return w && !NOTPLACE.test(w) && !TITLEWORD.test(w); });
-  }
-  // "Complete Guide to Porto", "Road Trip to Porto": what stands before "to" names the plan, not a place.
-  var PLANNAME = /\b(?:guides?|trips?|visits?|tours?|escapes?|journeys?|introduction|intro|welcome|things|itinerary|plan|weekend|getaway|break|holidays?|vacation|honeymoon|adventure)\b/i;
-  function unlisted(p) { return !!p && !PLANNAME.test(p) && /^[A-Z\u00C0-\u00DE]/.test(p) && !known(p) && leftover(p); }
+  // The plan's title joins a listed city to another overnight city: "Barcelona and Malaga", "Malaga, flight from Barcelona". Then
+  // the listed city says nothing about a day that names no city. Only the cities below count: any other word ("Rome & Vatican",
+  // "Flying to Rome", "Paris and Beyond") keeps the listed city's answer.
+  // shortcut: day-trip towns and names that are also words (Nice, Split, Cork, Bath) are left out; add a city here when a real plan needs it.
+  var TOWNS = "malaga|seville|sevilla|granada|valencia|bilbao|san sebastian|cordoba|palma|ibiza|coimbra|faro|lagos|madeira|marseille|lyon|bordeaux|strasbourg|toulouse|" +
+    "florence|firenze|venice|venezia|milan|milano|naples|napoli|turin|bologna|verona|palermo|catania|bari|berlin|hamburg|cologne|frankfurt|dresden|nuremberg|stuttgart|" +
+    "vienna|salzburg|innsbruck|zurich|geneva|lucerne|prague|budapest|krakow|warsaw|bratislava|ljubljana|zagreb|dubrovnik|belgrade|sofia|bucharest|istanbul|" +
+    "amsterdam|rotterdam|brussels|bruges|antwerp|ghent|copenhagen|stockholm|oslo|helsinki|reykjavik|tallinn|riga|vilnius|edinburgh|glasgow|manchester|liverpool|dublin|belfast|galway|" +
+    "santorini|mykonos|crete|heraklion|chania|naxos|paros|rhodes|corfu|thessaloniki|marrakech|marrakesh|fez|casablanca|cairo|dubai|tel aviv|jerusalem|" +
+    "osaka|hiroshima|nagoya|fukuoka|sapporo|kanazawa|seoul|busan|taipei|hong kong|singapore|kuala lumpur|hanoi|ho chi minh city|da nang|hoi an|siem reap|phnom penh|luang prabang|phuket|krabi|koh samui|pai|bali|ubud|" +
+    "boston|philadelphia|miami|orlando|new orleans|nashville|austin|dallas|houston|denver|seattle|los angeles|san diego|las vegas|phoenix|washington dc|toronto|montreal|quebec city|vancouver|" +
+    "cancun|tulum|oaxaca|guadalajara|puebla|merida|bogota|medellin|cartagena|lima|cusco|quito|santiago|mendoza|montevideo|iguazu|bariloche|rio de janeiro|sao paulo|florianopolis|salvador";
   function mixedPlan(text) {
-    var lines = String(text).split("\n");
+    var lines = String(text).split("\n"), city = "\\b(?:" + BASE.concat(MORE, Object.keys(ALIAS)).join("|") + ")\\b", town = "\\b(?:" + TOWNS + ")\\b";
     for (var i = 0; i < lines.length; i++) {
-      if (/\bday\s*\d|\b\d{1,2}(?::\d{2}|\s*[ap]m\b)/i.test(lines[i])) return false;
+      if (/^\s*(?:[-*\u2022]|\d+[.)])\s|\bday\s*\d|\b\d{1,2}(?::\d{2}|\s*[ap]m\b)/i.test(lines[i])) return false;
       if (!known(lines[i])) continue;
-      // Only a route word joins two places ("A and B", "A to B", "B from A"); after a comma or "in" stands a stop or a title.
-      var parts = lines[i].replace(/^\W+/, "").split(/\s*([,;:()|]|\s[-–—]\s|[&+\/→]|->|\b(?:and|to|then|from|via|in)\b)\s*/i);
-      for (var j = 0; j < parts.length; j += 2) {
-        if (!known(parts[j]) || leftover(parts[j], known(parts[j]))) continue;
-        if (JOINS.test(parts[j - 1] || "") && unlisted(parts[j - 2]) || JOINS.test(parts[j + 1] || "") && unlisted(parts[j + 2])) return true;
-        if (/^from$/i.test(parts[j - 1] || "") && parts.some(function (p, k) { return k % 2 === 0 && unlisted(p); })) return true;
-      }
+      // Where the trip starts is no stop: "Flying from Dublin to Rome" is a Rome plan.
+      var t = lines[i].normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(new RegExp("\\b(?:from|via)\\s+" + town, "gi"), "");
+      var join = "\\s*(?:,|(?:,\\s*)?(?:&|\\+|\\/|\u2192|->|\\b(?:and|to|then)\\b))\\s*";
+      return new RegExp(city + join + town + "|" + town + join + city, "i").test(t) || new RegExp("\\bfrom\\s+" + city, "i").test(t) && new RegExp(town, "i").test(t);
     }
     return false;
   }

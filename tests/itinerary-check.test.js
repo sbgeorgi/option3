@@ -185,3 +185,11 @@ test("New York City, New York and NYC are one city, so its places match as befor
     assert.ok(n > names.length * 0.9, `${city}: ${n} of ${names.length}`);
   }
 });
+
+test("only a real second city in the title silences the listed one", () => {
+  const at = (title, name) => found(name, `${title}\nDay 1\n${name}`);
+  for (const t of ["Flying to Rome", "Flying from Dublin to Rome", "Flying to Rome from Manchester", "Rome & Vatican", "Rome and Beyond", "Tom and Rome", "The Ultimate Guide to Rome"])
+    assert.match(at(t, "Colosseum") || "", /\[Rome\]/, t);
+  for (const t of ["Rome, Florence and Venice", "Naples to Rome", "Rome & N\u00e1poli, Milan"]) assert.equal(at(t, "Colosseum"), null, t);
+  assert.match(found("Pantheon", "- Colosseum in Rome\n- Train from Rome to Florence\n- Pantheon") || "", /\[Rome\]/);
+});
