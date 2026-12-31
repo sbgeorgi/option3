@@ -50,11 +50,16 @@ test("a failed or refused request keeps the last rates, else says so", async () 
 
 test("a typed amount reads with a comma or a point; a negative or empty one says so", async () => {
   for (const file of ["currency.js", "es/convertidor-de-moneda.js"]) {
-    const body = fs.readFileSync(path.join(__dirname, "..", file), "utf8").replace(/\r/g, "").match(/  function num\(s\) \{[\s\S]*?\n  \}\n/)[0];
+    const body = fs.readFileSync(path.join(__dirname, "..", file), "utf8").replace(/\r/g, "").match(/  function num\(s, cur\) \{[\s\S]*?\n  \}\n/)[0];
     const num = vm.runInNewContext("(" + body.trim() + ")");
-    for (const [typed, want] of [["1500,50", 1500.5], ["1.500,50", 1500.5], ["1,500.50", 1500.5], ["1,500", 1500], ["1.500", 1500], ["1,50,000", 150000], ["1.234.567", 1234567], ["0.125", 0.125], ["1500,", 1500], ["$ 1 500", 1500], ["12345.678", 12345.678], ["-50", null], ["", null], ["abc", null]])
+    for (const [typed, want] of [["1500,50", 1500.5], ["1.500,50", 1500.5], ["1,500.50", 1500.5], ["1,500", 1500], ["1.500", 1500], ["1,50,000", 150000], ["1.234.567", 1234567], ["0.125", 0.125], ["1500,", 1500], ["$ 1 500", 1500], ["12345.678", 12345.678], ["Rs. 500", 500], ["S/. 1.500,50", 1500.5], ["1e3", null], ["\u221250", null], ["-50", null], ["", null], ["abc", null]])
       assert.equal(num(typed), want, file + " " + typed);
   }
+  const omr = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ result: "success", time_last_update_unix: 1798070400, rates: { USD: 1, EUR: 0.9, OMR: 0.385 } }) });
+  const o = await open("?a=1&f=OMR&t=USD", omr);
+  o.el("cx-amt").value = "2.500"; o.el("cx-amt").oninput();
+  assert.ok(o.el("result").innerHTML.includes("$6.49"), "three-decimal currency: " + o.el("result").innerHTML);
+  assert.ok((await open("?a=2.125&f=USD&t=EUR", omr)).out.includes("€1.91"), "a link's point is a decimal");
   const p = await open("?a=100&f=USD&t=EUR", ok);
   p.el("cx-amt").value = "-50"; p.el("cx-amt").oninput();
   assert.ok(p.el("result").innerHTML.includes("Enter an amount"));

@@ -18,13 +18,15 @@
     return amt / r[from] * r[to];
   }
   // "1500,50", "1.500,50" and "1,500.50" all read as 1500.5, "1,500" as 1500; null for a negative or no number.
-  function num(s) {
-    s = String(s).replace(/[^\d.,-]/g, '');
+  function num(s, cur) {
+    s = String(s).replace(/\u2212/g, '-');
+    if (/\d\s*\p{L}+\s*\d/u.test(s)) return null;
+    s = s.replace(/[\p{L}\/]+\.?/gu, '').replace(/[^\d.,-]/g, ''); // "Rs. 500", "S/. 500"
     if (!/\d/.test(s) || /-/.test(s)) return null;
     var i = Math.max(s.lastIndexOf('.'), s.lastIndexOf(','));
     if (i < 0) return +s;
     var a = s.slice(0, i), b = s.slice(i + 1), other = s[i] === ',' ? '.' : ',';
-    var group = b.length === 3 && /^[1-9]/.test(a) && a.indexOf(other) < 0 && (a.length <= 3 || a.indexOf(s[i]) > 0);
+    var group = b.length === 3 && !(s[i] === '.' && a.indexOf('.') < 0 && /^(?:BHD|IQD|JOD|KWD|LYD|OMR|TND)$/.test(cur)) && /^[1-9]/.test(a) && a.indexOf(other) < 0 && (a.length <= 3 || a.indexOf(s[i]) > 0);
     return +(a.replace(/[.,]/g, '') + (group ? '' : '.') + b);
   }
   function money(v, cur) {
@@ -47,13 +49,13 @@
     fromSel.value = cur.indexOf(q.get('f')) >= 0 ? q.get('f') : 'USD';
     toSel.value = cur.indexOf(q.get('t')) >= 0 ? q.get('t') : (city ? city[1] : 'EUR');
     if (city) citySel.value = city[0];
-    if (+q.get('a') >= 0 && q.get('a')) amtIn.value = +q.get('a');
+    if (+q.get('a') >= 0 && q.get('a')) amtIn.value = String(+q.get('a')).replace(/^(\d+\.\d{3})$/, '$10'); // a link's point is always a decimal: 2.125 shows as 2.1250
     if (+q.get('d') >= 1) daysIn.value = Math.min(3650, Math.floor(+q.get('d')));
   }
 
   function run() {
     if (!data) return;
-    var amt = num(amtIn.value), from = fromSel.value, to = toSel.value, days = Math.floor(+daysIn.value || 0), city = citySel.value;
+    var from = fromSel.value, amt = num(amtIn.value, from), to = toSel.value, days = Math.floor(+daysIn.value || 0), city = citySel.value;
     if (amt === null) { if (window.NSResultQR) NSResultQR(null); out.innerHTML = '<p data-no-result>Enter an amount, such as 1500 or 1,500.50.</p>'; return; }
     var v = conv(amt, from, to, data.rates);
     history.replaceState(null, '', '?a=' + amt + '&f=' + from + '&t=' + to + (city ? '&c=' + encodeURIComponent(city) : '') + (days >= 1 ? '&d=' + days : ''));
