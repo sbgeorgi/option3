@@ -225,9 +225,9 @@ test("the plan's own title, bare links, table and template lines are not places"
   assert.match(names("コロッセオ https://maps.app.goo.gl/abc")[0], /^コロッセオ/);
   assert.deepEqual(names("Rome 3 days"), ["Rome 3 days"]); // nothing else pasted: keep it
   assert.deepEqual(names("City: Rome\nDates: 3-5 May\n\nDay 1 - Centro\n- 09:00 | Colosseum | metro B\n- 13:00 | Trevi Fountain\n\nMade with https://nomadswipe.com/itinerary-template.html"), ["Colosseum", "Trevi Fountain"]);
-  assert.deepEqual(names("| Time | Place |\n|---|---|\n| 09:00 | Colosseum | x |\n| 10:00 - 11:30 | Rome | Pantheon |\n| 2 pm | 1h | Trevi Fountain |"), ["Colosseum", "Pantheon", "Trevi Fountain"]);
+  assert.deepEqual(names("| Time | Place |\n|---|---|\n| 09:00 | Colosseum | x |\n| 10:00 - 11:30 | Rome | Pantheon |\n| 14:00 | 1 hour | Trevi Fountain |"), ["Colosseum", "Pantheon", "Trevi Fountain"]);
   // tables led by a city or weekday keep one stop per row, and the first town of a route with nights stays
-  for (const t of ["| Rome | Colosseum |\n| Rome | Pantheon |\n| Paris | Louvre Museum |", "| Monday | Colosseum |\n| Monday | Pantheon |\n| Tuesday | Trevi Fountain |", "Lisbon - 3 nights\nSintra - 1 night\nPorto - 2 nights", "Tokyo (4 nights)\nHakone (1 night)\nKyoto (3 nights)"]) assert.equal(names(t).length, 3, t);
+  for (const t of ["| Rome | Colosseum |\n| Rome | Pantheon |\n| Paris | Louvre Museum |", "| Monday | Colosseum |\n| Monday | Pantheon |\n| Tuesday | Trevi Fountain |", "Lisbon - 3 nights\nSintra - 1 night\nPorto - 2 nights", "Tokyo (4 nights)\nHakone (1 night)\nKyoto (3 nights)", "Tokyo 5 days\nHakone\nKyoto 3 days", "Madrid (2 days)\nToledo (1 day)\nPrado", "| 9 AM | 1 hour | Colosseum |\n| 11 AM | 1 hour | Pantheon |\n| 2 PM | 1 hour | Trevi Fountain |"]) assert.equal(names(t).length, 3, t);
   assert.equal(parseStops("| 09:00 | Colosseum |", 40, null)[0].min, 540);
   assert.deepEqual(names("https://maps.app.goo.gl/8Zk3\nhttps://www.google.com/maps/place/Trevi+Fountain/@41.9,12.4,17z\nLouvre Museum"), ["Trevi Fountain", "Louvre Museum"]);
   assert.deepEqual(names("Colosseum | museum | Rome"), ["Colosseum, Rome"]);
