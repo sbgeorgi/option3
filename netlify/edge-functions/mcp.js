@@ -82,8 +82,8 @@ const pageUrl = (c) => DECKS.includes(slug(c)) ? `https://nomadswipe.com/cities/
 // d= follows the user's city text, not the card's label: Versailles and Rio (Greece) cards can say Paris or Rio de Janeiro.
 const card = (r, asked) => { const d = appCity(asked);
   return { id: r.id, name: r.name, city: r.city, category: r.category, description: r.description, page_url: pageUrl(r.city), play_link: go("play", d), app_store_link: go("ios", d) }; };
-const rpc = async (fn, body) => {
-  const r = await fetch(RPC + fn, { method: "POST", signal: AbortSignal.timeout(5000),
+const rpc = async (fn, body, ms = 5000) => {
+  const r = await fetch(RPC + fn, { method: "POST", signal: AbortSignal.timeout(ms),
     headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) });
   if (!r.ok) throw new Error("upstream " + r.status);
   return r.json();
@@ -94,11 +94,15 @@ const reply = (id, result, error, status = 200, extra = {}, data) =>
 const text = (obj, isError) => ({ content: [{ type: "text", text: JSON.stringify(obj) }], isError: !!isError });
 // The RPCs match city names; these two short forms are not in the database.
 const rpcCity = (c) => ["nyc", "rio"].includes(rawSlug(c)) ? slug(c).replace(/-/g, " ") : c;
+// The two number RPCs read only the name before a comma, so "Athens, GA" would mean Greece: a qualified city gets no numbers, except D.C.
+const plainCity = (c) => /^washington[\s,]*d\.?\s?c\.?$/i.test(c.trim()) ? "Washington" : c.includes(",") ? "" : rpcCity(c);
+const EXTRA_MS = 1500; // these numbers are a bonus: never hold the answer for them
 // "&pins=lat,lon;;lat,lon", one slot per place, for the names that are our own cards in that city. Any failure: no pins.
 async function pinsFor(city, places) {
-  if (!city) return "";
+  const p_city = plainCity(city);
+  if (!p_city) return "";
   try {
-    const at = new Map((await rpc("mcp_place_coords", { p_city: rpcCity(city), p_names: places })).map((r) => [r.name, r]));
+    const at = new Map((await rpc("mcp_place_coords", { p_city, p_names: places }, EXTRA_MS)).map((r) => [r.name, r]));
     const list = places.map((n) => { const r = at.get(n); return r && Number.isFinite(r.lat) && Number.isFinite(r.lon) ? r.lat.toFixed(5) + "," + r.lon.toFixed(5) : ""; });
     return list.some(Boolean) ? "&pins=" + encodeURIComponent(list.join(";")) : "";
   } catch { return ""; }
@@ -118,7 +122,7 @@ async function call(name, a) {
     if (!city) return text({ error: "city is required" }, true);
     const found = (name, places, as_of, radius_km) => text({ city: name, place_count: places, as_of, radius_km, page_url: pageUrl(fold(name)), get_the_app: go("app", appCity(name)), app_store_link: go("ios", appCity(name)) });
     try {
-      const [live] = await rpc("mcp_city_place_count", { p_city: rpcCity(city) });
+      const p_city = plainCity(city), [live] = p_city ? await rpc("mcp_city_place_count", { p_city }, EXTRA_MS) : [];
       if (Number.isInteger(live?.places)) return found(live.city, live.places, new Date().toISOString().slice(0, 10), 10);
     } catch {} // the monthly snapshot below answers instead
     const snap = await (await fetch("https://nomadswipe.com/data/city-places-2026-12.json", { signal: AbortSignal.timeout(5000) })).json();

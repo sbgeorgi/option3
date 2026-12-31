@@ -65,5 +65,8 @@ test("get_city_summary counts a city outside the snapshot (Tokyo) live, dated to
     assert.equal((await ask("Tokyo", [], 404)).place_count, null);
     assert.equal((await ask("Tokyo", [])).place_count, null);
     assert.equal((await ask("Lisbon", {}, 500)).as_of, JSON.parse(snap).as_of);
+    // the count reads only the name before a comma: "Athens, GA" must not get the figure for Greece
+    assert.equal((await ask("Athens, GA", [{ city: "Athens", places: 900 }])).place_count, null);
+    assert.equal((await ask("Washington, D.C.", [{ city: "Washington, D.C.", places: 90 }])).place_count, 90);
   } finally { globalThis.fetch = before; }
 });
