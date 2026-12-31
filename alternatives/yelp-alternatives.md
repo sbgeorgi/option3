@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/yelp-alternatives.html
 
 ### Yelp Alternatives: Review Sites and Apps for Finding Places
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Yelp and the other apps come from their public pages, listed under Sources. Updated 15 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Yelp and the other apps come from their public pages, listed under Sources. Updated 26 December 2026.
 
 Instead of Yelp, people use Google Maps reviews, Tripadvisor, Foursquare, Nextdoor or Facebook recommendations. Visiting an unfamiliar city and would rather pick places than read reviews? The [table below](https://nomadswipe.com/alternatives/yelp-alternatives.html#compare) compares Google Maps, Tripadvisor, Swarm by Foursquare and NomadSwipe, which has no reviews.
 
@@ -235,6 +235,18 @@ Sources for the two business-side sections (Yelp competitors, Yelp Ads alternati
 - Tripadvisor for owners: [https://www.tripadvisor.com/Owners](https://www.tripadvisor.com/Owners). Supported the free owner products.
 
 - Nextdoor for business: [https://business.nextdoor.com/en-us/](https://business.nextdoor.com/en-us/). Supported the Business Page, Ads Manager, targeting and the 4.1 million claim.
+
+#### Other alternatives
+
+- [Mindtrip alternatives](https://nomadswipe.com/alternatives/mindtrip-alternatives.html)
+
+- [Inspirock alternatives](https://nomadswipe.com/alternatives/inspirock-alternatives.html)
+
+- [Google My Maps alternatives](https://nomadswipe.com/alternatives/google-my-maps-alternatives.html)
+
+- [Is Sygic better than Google Maps?](https://nomadswipe.com/alternatives/is-sygic-better-than-google-maps.html)
+
+- [Wanderlog alternatives](https://nomadswipe.com/alternatives/wanderlog-alternatives.html)
 
 See also: [Apps like Tripadvisor](https://nomadswipe.com/alternatives/tripadvisor-alternatives.html) · [Tripadvisor vs Google Maps](https://nomadswipe.com/alternatives/tripadvisor-vs-google-maps.html) · [Swipe travel apps](https://nomadswipe.com/alternatives/swipe-travel-apps.html) · Plan a trip on a map · [Save places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html) · [Is Foursquare free?](https://nomadswipe.com/alternatives/is-foursquare-free.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/)
 

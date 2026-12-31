@@ -26,7 +26,7 @@
 
   // One entry per useful line, in order, de-duplicated, at most `max`: {name, weekday (0=Sunday), min (minutes after midnight)}; weekday and min are null when the plan gives none.
   // Free text is a guess: the user can edit the box and rerun. `start` is the weekday of Day 1 when the user knows it.
-  function scan(text, max, start) {
+  function scan(text, max, start, keep) {
     var seen = {}, out = [], day = null, headWd = null;
     String(text || "").split(/\r?\n/).forEach(function (raw) {
       if (out.length >= (max || MAX_LINES)) return;
@@ -46,6 +46,7 @@
       s = s.replace(/^([^|]+?)\s*\|[^|]*\|\s*(.+)$/, "$1, $2"); // "Place | category | area" (the prompt-pack format) -> "Place, area"; the area gives the city fallback
       s = s.replace(/(^|,\s*)(St|Ste|Mt|Ft|Dr|Av)\.\s+(?=\S)/g, "$1$2 "); // "St. Peter's Basilica" is one name, not a sentence end
       s = s.split(/\s[-–—]\s|:|\(|\.\s/)[0].replace(/[\s,;]+$/, "").trim();
+      if (keep && Object.prototype.hasOwnProperty.call(keep, raw.trim())) s = raw.trim(); // a pinned line is our own place name: never cut it
       if (s.length < 2 || s.length > 80 || !/[A-Za-zÀ-￿]/.test(s)) return;
       var key = s.toLowerCase();
       if (seen[key]) return;
@@ -57,7 +58,7 @@
     return out;
   }
   function splitLines(text, max) { return scan(text, max).map(function (x) { return x.name; }); }
-  function parseStops(text, max, start) { return scan(text, max, start); }
+  function parseStops(text, max, start, keep) { return scan(text, max, start, keep); }
 
   // ---- Reality check: match stops to the deck snapshot (data/place-status-*.json) and test stored hours against the planned day and time.
   var norm = function (s) {
@@ -244,6 +245,15 @@
   function openedHash(l, h) { return l.hash || (h && h.state && h.state.hash) || ""; }
   function hashParam(h, k) { return new URLSearchParams(String(h).replace(/^#/, "")).get(k) || ""; }
   function textFromHash(h) { return hashParam(h, "text"); }
+  // #pins=lat,lon;;lat,lon (map_places): one slot per line of #text. Anyone can write a link, so only plain in-range numbers count.
+  function pinsFromHash(h) {
+    var pins = hashParam(h, "pins").split(";"), out = Object.create(null);
+    textFromHash(h).slice(0, TEXT_MAX).split("\n").forEach(function (l, i) {
+      var m = /^(-?\d{1,3}(?:\.\d{1,8})?),(-?\d{1,3}(?:\.\d{1,8})?)$/.exec(pins[i] || ""), k = l.trim();
+      if (m && k && Math.abs(+m[1]) <= 90 && Math.abs(+m[2]) <= 180) out[k] = { latitude: +m[1], longitude: +m[2] };
+    });
+    return out;
+  }
   // #city=<town> comes with the map_places MCP tool: a name that lacks the town is looked up in it, then the town itself.
   function queriesIn(line, city) {
     var plain = function (s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[.\s]+/g, " ").trim(); };
@@ -255,23 +265,26 @@
   // Both links pass /go so phone opens are counted (qr / copy). The list stays in the hash: it never reaches a server, and the 302 keeps it.
   // The shared link is tagged inside ?to= (go.js redirects to that value and drops the rest of the query); the QR stays short.
   var SITE = "https://nomadswipe.com/go/app/", TO = "/itinerary-to-map?to=/itinerary-to-map.html#", TEXT_MAX = 4000, QR_MAX = 1200; // above this a phone camera struggles with the QR
-  function mapLink(names, city) {
+  function mapLink(names, city, pins) {
     var list = names.map(function (n) { return String(n || "").replace(/\s+/g, " ").trim(); }).filter(Boolean).slice(0, MAX_LINES);
     while (list.join("\n").length > TEXT_MAX) list.pop(); // the opening page reads no more than this
     var q = { text: list.join("\n") };
     if (city) q.city = city;
+    var at = list.map(function (n) { var p = pins && pins[n]; return p ? p.latitude + "," + p.longitude : ""; });
+    if (at.join("")) q.pins = at.join(";");
     var hash = String(new URLSearchParams(q)), url = SITE + "copy" + TO.replace("#", "?utm_source=share_sheet#") + hash, qrUrl = SITE + "qr" + TO + hash;
     return { url: url, qrUrl: qrUrl, qr: qrUrl.length <= QR_MAX, n: list.length };
   }
 
-  var api = { mapLink: mapLink, parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, hashParam: hashParam, openedHash: openedHash, queriesIn: queriesIn, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
+  var api = { pinsFromHash: pinsFromHash, mapLink: mapLink, parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, hashParam: hashParam, openedHash: openedHash, queriesIn: queriesIn, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
     queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, photonUrl: photonUrl, fromPhoton: fromPhoton, deckSummary: deckSummary, MAX_LINES: MAX_LINES };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var linkHash = openedHash(location, typeof history === "undefined" ? null : history);
-  var found = [], map, layer, deck, linked = [], preset = {}; // preset: line -> {latitude, longitude} from .ics GEO, skips the geocoder
+  var found = [], map, layer, deck, linked = [], preset = {}, fromLink; // preset: line -> {latitude, longitude} from .ics GEO or the link's pins, skips the geocoder
+  var pinOf = function (l) { return Object.prototype.hasOwnProperty.call(preset, l) ? preset[l] : null; };
   var SRC = "Source: NomadSwipe deck, hours as of ";
 
   // The snapshot is fetched once; a failure only turns the reality check off.
@@ -369,12 +382,12 @@
   }
 
   // The link lives only in the QR pixels, the clipboard and the share sheet: names never reach the address bar or an event.
-  function sendMap(city, town) {
+  function sendMap(city, town, pins) {
     var box = $("send-map");
     if (!box) return;
     box.hidden = !found.length;
     if (!found.length) return;
-    var link = mapLink(found.map(function (p) { return p.name; }), city), ua = navigator.userAgent;
+    var link = mapLink(found.map(function (p) { return p.name; }), city, pins), ua = navigator.userAgent;
     var phone = /Android|iPhone|iPad|iPod|Mobile/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
     var share = phone && !!navigator.share, qrBox = $("send-qr"), btn = $("send-copy"), note = $("send-note");
     qrBox.textContent = "";
@@ -401,7 +414,7 @@
 
   async function run() {
     var status = $("status"), list = $("results"), go = $("go");
-    var sd = $("start-day").value, stops = parseStops($("text").value, MAX_LINES, sd === "" ? null : +sd);
+    var sd = $("start-day").value, stops = parseStops($("text").value, MAX_LINES, sd === "" ? null : +sd, preset);
     var lines = stops.map(function (x) { return x.name; }), flagged = 0, snap = await loadDeck();
     // The link's city counts while any line of the link is still in the box; after that the box is the user's own list.
     var kept = $("text").value.split("\n").some(function (l) { return l.trim() && linked.indexOf(l) > -1; });
@@ -416,10 +429,10 @@
     go.disabled = true;
     if ($("deck-cards")) $("deck-cards").hidden = true;
     try {
-      if (cities) { var bc = await meteo(cities[0]).catch(function () { return null; }); if (bc) bias = { lat: bc.latitude.toFixed(2), lon: bc.longitude.toFixed(2) }; }
+      if (cities && !lines.every(pinOf)) { var bc = await meteo(cities[0]).catch(function () { return null; }); if (bc) bias = { lat: bc.latitude.toFixed(2), lon: bc.longitude.toFixed(2) }; }
       for (var i = 0; i < lines.length; i++) {
         status.textContent = "Looking up " + (i + 1) + " of " + lines.length + ": " + lines[i];
-        var qs = queriesIn(lines[i], city), hit = preset[lines[i]] || null, approx = false;
+        var qs = queriesIn(lines[i], city), hit = pinOf(lines[i]), approx = false;
         for (var k = 0; k < qs.length && !hit; k++) {
           if (k || i) await sleep(1000); // Photon asks for at most 1 request a second
           hit = await lookup(qs[k], bias); approx = k > 0;
@@ -429,7 +442,7 @@
           var where = [hit.admin1, hit.country].filter(Boolean).join(", ");
           var note = approx ? "Approximate: placed at " + hit.name + (where ? ", " + where : "") : where;
           found.push({ name: lines[i], lat: hit.latitude, lon: hit.longitude, note: note });
-          li.textContent = lines[i] + " → " + hit.name + (where ? ", " + where : "") + (approx ? " (approximate)" : "");
+          li.textContent = lines[i] + " → " + (hit.name || hit.latitude.toFixed(5) + ", " + hit.longitude.toFixed(5)) + (where ? ", " + where : "") + (approx ? " (approximate)" : "");
         } else li.textContent = lines[i] + " → not found";
         if (hit) li.appendChild(mapLinks(found[found.length - 1]));
         var deckHit = snap && matchPlace(lines[i], snap.places, cities), chk = deckHit && checkStop(stops[i], deckHit);
@@ -458,7 +471,8 @@
       // The share text's town: the link's while the list is only the link's own lines, else the one deck city that the text names and most placed stops are in.
       // The link's town is free text that goes into the visitor's message, so only a short plain name counts (no comma, dot, slash or digit).
       var in1 = deckSummary(placed), town = own && /^[\p{L}\p{M}'’ ()-]{1,30}$/u.test(city) ? city : (cities && in1.length === 1 && cities.indexOf(in1[0].city) > -1 && in1[0].n * 2 > found.length ? in1[0].city : "");
-      if (!lines.some(function (l) { return preset[l]; })) sendMap(city, town);
+      // .ics coordinates come from a private calendar: no link. Pins that came in a link may travel on in one.
+      if (preset === fromLink || !lines.some(pinOf)) sendMap(city, town, preset === fromLink ? preset : null);
     } catch (e) {
       status.textContent = e.message || "Lookup failed. Check your connection and try again.";
     }
@@ -511,7 +525,7 @@
         });
       };
       var pre = textFromHash(linkHash);
-      if (pre) { $("text").value = pre.slice(0, TEXT_MAX); linked = $("text").value.split("\n"); run(); }
+      if (pre) { preset = fromLink = pinsFromHash(linkHash); $("text").value = pre.slice(0, TEXT_MAX); linked = $("text").value.split("\n"); run(); }
       draw();
       $("kml").onclick = function () { download("itinerary.kml", "application/vnd.google-earth.kml+xml", buildKml(found)); };
       $("csv").onclick = function () { download("itinerary.csv", "text/csv", buildCsv(found)); };

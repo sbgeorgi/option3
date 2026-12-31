@@ -1,7 +1,7 @@
 // Partner forms (add a place, claim a place, venue codes, creator codes) post to their thank-you page. Netlify's form
 // detection is off, so such a POST answered 404 and the request was lost (Bb30670). This saves it with the same RPC and field
 // map as functions/submission-created.js (tests/form-save.test.js holds the two together), then shows the thank-you page.
-// The photo is not kept: #no-photo on the thank-you page says so. #not-saved says a request did not reach us, #not-new that it was a duplicate or over the limit.
+// The forms ask for no photo; a cached page may still send one, it is not kept (#no-photo jumps to the line that says where to email it). #not-saved says a request did not reach us, #not-new that it was a duplicate or over the limit.
 const RPC = "https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/submit_venue_request";
 const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0aHh1aW5uYnVkbGR3a2x4bHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNzEzMDIsImV4cCI6MjA0ODc0NzMwMn0.N0cETuqoMl0GGiEKdwpb-R2zXxU1wLE5BVoa0zocMuU"; // public by design, same key as mcp.js
 const FORMS = { "add-place": "add-place", "add-place-photo": "add-place", "add-place-list": "add-place", "claim-place": "claim-place", "venue-codes": "venue-codes", "creator-codes": "creator-codes" };

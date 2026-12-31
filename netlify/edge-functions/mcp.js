@@ -1,5 +1,5 @@
 // Public read-only MCP server (Streamable HTTP, JSON-RPC over POST) for NomadSwipe place cards. Bc18b16.
-// Data: two anon-callable RPCs (sql/mcp-public-places.sql). Anon key is public by design.
+// Data: anon-callable RPCs (sql/mcp-*.sql). Anon key is public by design.
 const RPC = "https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/";
 const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0aHh1aW5uYnVkbGR3a2x4bHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNzEzMDIsImV4cCI6MjA0ODc0NzMwMn0.N0cETuqoMl0GGiEKdwpb-R2zXxU1wLE5BVoa0zocMuU";
 // App links go through /go (edge-functions/go.js): the tap is counted and d= puts the city into the Play install referrer.
@@ -52,7 +52,7 @@ const TOOLS = [
     inputSchema: { type: "object", properties: { city: { type: "string", description: "City name, e.g. Lisbon" },
       query: { type: "string", description: "Optional text to match in name, category or description" },
       limit: { type: "integer", minimum: 1, maximum: 20, description: "Max results, default 10" } }, required: ["city"] } },
-  { name: "get_city_summary", title: "Get city summary", description: "Place count for a NomadSwipe city deck (10 km around the centre, monthly snapshot). Read-only.",
+  { name: "get_city_summary", title: "Get city summary", description: "Place count for a city in NomadSwipe (10 km around the centre). Read-only.",
     annotations: { title: "Get city summary", readOnlyHint: true },
     inputSchema: { type: "object", properties: { city: { type: "string", description: "City name, e.g. Lisbon" } }, required: ["city"] } },
   { name: "get_place", title: "Get place card", description: "Get one NomadSwipe place card by id (an id returned by search_city_places), with Google Play and App Store links. Read-only.",
@@ -82,8 +82,8 @@ const pageUrl = (c) => DECKS.includes(slug(c)) ? `https://nomadswipe.com/cities/
 // d= follows the user's city text, not the card's label: Versailles and Rio (Greece) cards can say Paris or Rio de Janeiro.
 const card = (r, asked) => { const d = appCity(asked);
   return { id: r.id, name: r.name, city: r.city, category: r.category, description: r.description, page_url: pageUrl(r.city), play_link: go("play", d), app_store_link: go("ios", d) }; };
-const rpc = async (fn, body) => {
-  const r = await fetch(RPC + fn, { method: "POST", signal: AbortSignal.timeout(5000),
+const rpc = async (fn, body, ms = 5000) => {
+  const r = await fetch(RPC + fn, { method: "POST", signal: AbortSignal.timeout(ms),
     headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) });
   if (!r.ok) throw new Error("upstream " + r.status);
   return r.json();
@@ -92,6 +92,21 @@ const reply = (id, result, error, status = 200, extra = {}, data) =>
   new Response(JSON.stringify(error ? { jsonrpc: "2.0", id, error: { code: error[0], message: error[1], ...(data && { data }) } } : { jsonrpc: "2.0", id, result }),
     { status, headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "no-store", ...extra } });
 const text = (obj, isError) => ({ content: [{ type: "text", text: JSON.stringify(obj) }], isError: !!isError });
+// The RPCs match city names; these two short forms are not in the database.
+const rpcCity = (c) => ["nyc", "rio"].includes(rawSlug(c)) ? slug(c).replace(/-/g, " ") : c;
+// The two number RPCs read only the name before a comma, so "Athens, GA" would mean Greece: a qualified city gets no numbers, except D.C.
+const plainCity = (c) => /^washington[\s,]*d\.?\s?c\.?$/i.test(c.trim()) ? "Washington" : c.includes(",") ? "" : rpcCity(c);
+const EXTRA_MS = 1500; // these numbers are a bonus: never hold the answer for them
+// "&pins=lat,lon;;lat,lon", one slot per place, for the names that are our own cards in that city. Any failure: no pins.
+async function pinsFor(city, places) {
+  const p_city = plainCity(city);
+  if (!p_city) return "";
+  try {
+    const at = new Map((await rpc("mcp_place_coords", { p_city, p_names: places }, EXTRA_MS)).map((r) => [r.name, r]));
+    const list = places.map((n) => { const r = at.get(n); return r && Number.isFinite(r.lat) && Number.isFinite(r.lon) ? r.lat.toFixed(5) + "," + r.lon.toFixed(5) : ""; });
+    return list.some(Boolean) ? "&pins=" + encodeURIComponent(list.join(";")) : "";
+  } catch { return ""; }
+}
 
 async function call(name, a) {
   if (name === "search_city_places") {
@@ -105,10 +120,14 @@ async function call(name, a) {
   if (name === "get_city_summary") {
     const city = typeof a.city === "string" ? a.city.trim().slice(0, 80) : "";
     if (!city) return text({ error: "city is required" }, true);
-    // shortcut: counts come from the static monthly snapshot; no category or best-month data exists in the site tree, so those fields are omitted.
+    const found = (name, places, as_of, radius_km) => text({ city: name, place_count: places, as_of, radius_km, page_url: pageUrl(fold(name)), get_the_app: go("app", appCity(name)), app_store_link: go("ios", appCity(name)) });
+    try {
+      const p_city = plainCity(city), [live] = p_city ? await rpc("mcp_city_place_count", { p_city }, EXTRA_MS) : [];
+      if (Number.isInteger(live?.places)) return found(live.city, live.places, new Date().toISOString().slice(0, 10), 10);
+    } catch {} // the monthly snapshot below answers instead
     const snap = await (await fetch("https://nomadswipe.com/data/city-places-2026-12.json", { signal: AbortSignal.timeout(5000) })).json();
     const row = snap.cities.find((c) => slug(c.city) === slug(city));
-    return row ? text({ city: row.city, place_count: row.places, as_of: snap.as_of, radius_km: snap.radius_km, page_url: pageUrl(row.city), get_the_app: go("app", appCity(row.city)), app_store_link: go("ios", appCity(row.city)) })
+    return row ? found(row.city, row.places, snap.as_of, snap.radius_km)
       : text({ city, place_count: null, page_url: pageUrl(city), note: "No monthly count for this city. Use search_city_places to list its places; NomadSwipe works in any city.", get_the_app: go("app", appCity(city)), app_store_link: go("ios", appCity(city)) });
   }
   if (name === "get_place") {
@@ -133,7 +152,7 @@ async function call(name, a) {
     if (city.length > 80) return bad("city must be at most 80 characters");
     const s = fold(city);
     // The page adds the city to each lookup itself (queriesIn in static/itinerary-map.js): on the line, its reader could cut it off.
-    return text({ map_url: "https://nomadswipe.com/itinerary-to-map.html?utm_source=mcp#text=" + encodeURIComponent(places.join("\n")) + (city ? "&city=" + encodeURIComponent(city) : ""),
+    return text({ map_url: "https://nomadswipe.com/itinerary-to-map.html?utm_source=mcp#text=" + encodeURIComponent(places.join("\n")) + (city ? "&city=" + encodeURIComponent(city) : "") + await pinsFor(city, places),
       city_url: DECKS.includes(s) ? "https://nomadswipe.com/cities/" + s + ".md" : null });
   }
   return null;

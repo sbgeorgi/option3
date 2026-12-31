@@ -37,3 +37,36 @@ test("get_city_summary answers every deck city, common spellings and unknown cit
   assert.equal((await ask("Rio")).page_url, "https://nomadswipe.com/cities/rio-de-janeiro.md");
   assert.equal("page_url" in (await ask("Constructor")), false);
 });
+
+test("map_places adds one pin slot per place for our own cards, and none when the lookup fails or returns junk", async () => {
+  const before = globalThis.fetch;
+  const url = async (rows) => {
+    globalThis.fetch = async () => new Response(JSON.stringify(rows), { status: rows ? 200 : 404 });
+    const { result } = await rpc("tools/call", { name: "map_places", arguments: { city: "Barcelona", places: ["Cafe Uno - Gothic", "Nowhere"] } });
+    return new URL(JSON.parse(result.content[0].text).map_url).hash;
+  };
+  try {
+    assert.equal(new URLSearchParams((await url([{ name: "Cafe Uno - Gothic", lat: 41.38, lon: 2.17 }])).slice(1)).get("pins"), "41.38000,2.17000;");
+    for (const rows of [null, [], [{ name: "Nowhere", lat: "1", lon: 2 }]]) assert.ok(!(await url(rows)).includes("pins"));
+  } finally { globalThis.fetch = before; }
+});
+
+test("get_city_summary counts a city outside the snapshot (Tokyo) live, dated today, and keeps the old answer when the count fails", async () => {
+  const before = globalThis.fetch;
+  const ask = async (city, rows, status = 200) => {
+    globalThis.fetch = async (u) => String(u).includes("/rpc/mcp_city_place_count") ? new Response(JSON.stringify(rows), { status }) : new Response(snap);
+    return JSON.parse((await rpc("tools/call", { name: "get_city_summary", arguments: { city } })).result.content[0].text);
+  };
+  try {
+    const tokyo = await ask("Tokyo", [{ city: "Tokyo", places: 123 }]);
+    assert.deepEqual([tokyo.place_count, tokyo.radius_km, tokyo.as_of], [123, 10, new Date().toISOString().slice(0, 10)]);
+    assert.equal(tokyo.page_url, "https://nomadswipe.com/cities/tokyo.md");
+    assert.equal((await ask("Florianopolis", [{ city: "Florian\u00f3polis", places: 45 }])).page_url, "https://nomadswipe.com/cities/florianopolis.md");
+    assert.equal((await ask("Tokyo", [], 404)).place_count, null);
+    assert.equal((await ask("Tokyo", [])).place_count, null);
+    assert.equal((await ask("Lisbon", {}, 500)).as_of, JSON.parse(snap).as_of);
+    // the count reads only the name before a comma: "Athens, GA" must not get the figure for Greece
+    assert.equal((await ask("Athens, GA", [{ city: "Athens", places: 900 }])).place_count, null);
+    assert.equal((await ask("Washington, D.C.", [{ city: "Washington, D.C.", places: 90 }])).place_count, 90);
+  } finally { globalThis.fetch = before; }
+});

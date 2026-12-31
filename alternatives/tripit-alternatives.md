@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/tripit-alternatives.html
 
 ### 6 Best Alternatives to TripIt in 2026
 
-NomadSwipe wrote this page and is one of the apps compared. Updated 26 December 2026.
+NomadSwipe wrote this page and is one of the apps compared. Updated 30 December 2026.
 
 People look for alternatives to TripIt when its one itinerary per trip, built from forwarded confirmation emails, is not enough: they want free instead of Pro at $49 a year, help deciding what to do on arrival, or a tool for one kind of trip. Six are compared below; [free planners](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html) lists free tiers. Lambus users can see Lambus app alternatives.
 
@@ -162,13 +162,13 @@ Pricing: free to install; Premium is paid and starts with a free trial, see the 
 
 ##### Best for: tracking a trip as it happens
 
-Polarsteps describes itself as a travel tracker and trip planner for the countries and U.S. states you have been to. Its paid Plus tier adds 3D maps, step stats and map styles. For a tracker that counts countries, [Visited alternatives](https://nomadswipe.com/alternatives/visited-alternatives.html) compares four.
+Polarsteps describes itself as a travel tracker and trip planner for the countries and U.S. states you have been to. Its paid Plus tier adds 3D maps, step stats and map styles. For a tracker that counts countries, [Visited alternatives](https://nomadswipe.com/alternatives/visited-alternatives.html) compares four. Side by side: [TripIt vs Polarsteps](https://nomadswipe.com/alternatives/tripit-vs-polarsteps.html).
 
 - Strength: a good fit if the record of the trip matters as much as the plan.
 
 - Weakness: the pages we read do not mention booking import, so it does not replace TripIt's itinerary from emails.
 
-Pricing: free; [Plus is paid](https://nomadswipe.com/alternatives/is-polarsteps-worth-it.html), and Polarsteps' Plus page says pricing is shown in the app's settings menu, so check it there.
+Pricing: free; [Plus is paid](https://nomadswipe.com/alternatives/is-polarsteps-worth-it.html), and the FAQ on Polarsteps' Plus page puts it at €8.99 a month or €29.99 a year (prices may vary by region; read 30 December 2026).
 
 #### 6. Roadtrippers
 

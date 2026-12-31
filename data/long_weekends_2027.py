@@ -119,9 +119,9 @@ def table_html(rows):
 
 
 # Public Datawrapper charts drawn from this CSV: redraw and republish both when the rows change, then raise the version in the links.
-CHARTS = ('<p class="chart-embeds">Two charts from this data, eight and nine countries, CC BY 4.0, source <a href="https://doi.org/10.5281/zenodo.25656811">DOI 10.5281/zenodo.25656811</a>: '
-          '<a href="https://datawrapper.dwcdn.net/HdopC/4/" rel="noopener">Embed this chart: 2027 PTO ranking, days off per leave day</a>'
-          ' · <a href="https://datawrapper.dwcdn.net/jziHW/4/" rel="noopener">Embed this chart: long weekends and bridge days by country</a></p>')
+CHARTS = ('<p class="chart-embeds">Two charts from this data, eight and nine countries, CC BY 4.0, source <a href="https://doi.org/10.5281/zenodo.25787832">DOI 10.5281/zenodo.25787832</a>: '
+          '<a href="https://datawrapper.dwcdn.net/HdopC/5/" rel="noopener">Embed this chart: 2027 PTO ranking, days off per leave day</a>'
+          ' · <a href="https://datawrapper.dwcdn.net/jziHW/5/" rel="noopener">Embed this chart: long weekends and bridge days by country</a></p>')
 
 
 def subscribe_html(code, name):

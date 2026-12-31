@@ -5,13 +5,35 @@
   // An iPad can report itself as a Mac, but has touch.
   if (!box || box.style.display === 'none' || /Android|iPhone|iPad|iPod|Mobile/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1)) return;
   var qr = qrcode(0, 'M');
-  qr.addData((box.dataset && box.dataset.link) || location.href);
+  var link = (box.dataset && box.dataset.link) || location.href;
+  if (/^\/t\//.test(location.pathname)) {  // shared trip: mark the link so a scan can be counted (below)
+    var u = new URL(link);
+    u.searchParams.set('src', 't-desk-qr');
+    link = u.toString();
+  }
+  qr.addData(link);
   qr.make();
   var img = box.querySelector('img');
   img.src = qr.createDataURL(4, 16);
   img.setAttribute('data-link-qr', '');
   [].forEach.call(document.querySelectorAll('.pair, .ns-ask__get'), function (el) { el.style.display = 'none'; });
   box.hidden = false;
+})();
+
+// Phone, trip page opened from the computer's QR: count the scan once, then drop the mark, so a reload or "Share this trip" is not counted again.
+// A phone with the app installed opens the app directly and is not counted.
+(function () {
+  var ua = navigator.userAgent, ipad = /Mac/.test(ua) && navigator.maxTouchPoints > 1;
+  if (!(ipad || /Android|iPhone|iPad|iPod|Mobile/.test(ua)) || !/^\/t\//.test(location.pathname) || !/[?&]src=t-desk-qr(&|$)/.test(location.search)) return;
+  var u = new URL(location.href);
+  u.searchParams.delete('src');
+  history.replaceState(null, '', u.toString());
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  var device = /Android/.test(ua) ? 'android' : ipad || /iPhone|iPad|iPod/.test(ua) ? 'ios' : 'other';
+  var key = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0aHh1aW5uYnVkbGR3a2x4bHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNzEzMDIsImV4cCI6MjA0ODc0NzMwMn0.N0cETuqoMl0GGiEKdwpb-R2zXxU1wLE5BVoa0zocMuU';  // public by design, same as ns-count.js
+  fetch('https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/ns_count', { method: 'POST', keepalive: true,
+    headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_slug: 'share', p_what: 'deskqr', p_device: device }) }).catch(function () {});
 })();
 
 // Android, trip or match link: both store badges go to Play with the nsshare/nsmatch referrer, and a tap adds one to the

@@ -8,7 +8,7 @@ Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Layla and th
 
 Layla is an AI trip planner for iPhone and Android, now part of Expedia Group. Alternatives: Wanderlog for itineraries, Mindtrip for an AI assistant that also books, Tripomatic for day-by-day plans, and NomadSwipe for a lighter shortlist of real places. Prices below were checked 9 November 2026.
 
-The best Layla alternatives depend on the job: NomadSwipe for a lighter shortlist of real places on Android and iPhone, Wanderlog for itineraries, Mindtrip for an AI assistant that books, and Tripomatic for day-by-day plans. Layla Premium was $9.99 (about £7.68 / €9.20) a month or $49.99 (about £38 / €46) a year on the [App Store](https://apps.apple.com/app/id6758730467), but its terms (read 14 November 2026) say new subscribers cannot get it as of August 2026.
+The best Layla alternatives depend on the job: NomadSwipe for a lighter shortlist of real places on Android and iPhone, Wanderlog for itineraries, Mindtrip for an AI assistant that books, and Tripomatic for day-by-day plans. Layla Premium was $9.99 (about £7.68 / €9.20) a month or $49.99 (about £38 / €46) a year on the [App Store](https://apps.apple.com/app/id6758730467) in November 2026; the listing shows no price now (read 30 December), and its terms (read 14 November 2026) say new subscribers cannot get it as of August 2026.
 
 Pound and euro figures use the ECB rate of 10 December 2026 ($1 = £0.77 = €0.92); stores charge their own local prices, which can differ.
 
@@ -16,7 +16,7 @@ Layla has iPhone and Android apps and is now part of Expedia Group, per Travolut
 
 What changed, last checked 9 November 2026.
 
-- Layla's price is no longer "reported inconsistently": [its App Store listing](https://apps.apple.com/app/id6758730467) shows $9.99 monthly and $49.99 yearly, which matches the $49 (about £38 / €45) a year Pilot quotes.
+- Layla's price is no longer "reported inconsistently": [its App Store listing](https://apps.apple.com/app/id6758730467) showed $9.99 monthly and $49.99 yearly on 9 November 2026, which matched the $49 (about £38 / €45) a year Pilot quotes. On 30 December it shows no price.
 
 - Layla's Google Play app (10K+ downloads, updated 5 November 2026) is now confirmed from its own listing, alongside the App Store one. The last version of this page said only "mobile apps, according to Pilot".
 
@@ -32,7 +32,7 @@ What changed, last checked 9 November 2026.
 
 - Minimum budget. Layla recommends at least €100 per person per night for its tailor-made trips.
 
-- Premium price. The [App Store listing](https://apps.apple.com/app/id6758730467) shows $9.99 a month or $49.99 a year, and Pilot, a competitor, quotes about $49 a year. The Google Play listing I read shows no price, so check your store.
+- Premium price. The [App Store listing](https://apps.apple.com/app/id6758730467) showed $9.99 a month or $49.99 a year on 9 November 2026 and shows no price on 30 December; Pilot, a competitor, quotes about $49 a year. The Google Play listing I read shows no price, so check your store.
 
 - Platforms. iPhone and iPad (iOS 16.6 or later) on the App Store, and Android on Google Play. Google Play shows 10K+ downloads.
 
@@ -46,7 +46,7 @@ None of this makes Layla a bad choice. It is a different kind of tool: a plannin
 
 | App | Best for | Starting price | Key difference | Jump |
 
-| Layla (for reference) | AI-planned, advisor-booked trips | Planning free; [App Store](https://apps.apple.com/app/id6758730467) Premium $9.99 a month or $49.99 a year | Chat, advisors and bookings; iPhone and Android | [Read](https://nomadswipe.com/alternatives/layla-alternatives.html#layla-head-to-head) |
+| Layla (for reference) | AI-planned, advisor-booked trips | Planning free; Premium price not shown on the [App Store](https://apps.apple.com/app/id6758730467) now ($9.99 a month or $49.99 a year in November) | Chat, advisors and bookings; iPhone and Android | [Read](https://nomadswipe.com/alternatives/layla-alternatives.html#layla-head-to-head) |
 
 | NomadSwipe | Shortlisting real places in a city and seeing them on a map | Free; optional Premium (Monthly or Lifetime) | Swipe to save, with no AI chat or booking step | [Read](https://nomadswipe.com/alternatives/layla-alternatives.html#nomadswipe) |
 
@@ -80,7 +80,7 @@ A sample Lisbon trip: saved places on the map.
 
 ##### Where it does not
 
-- It does not write an itinerary from a conversation, and the Play listing describes no hotel or flight booking.
+- It does not write an itinerary from a conversation, and it books no hotels or flights. You can add ones you booked elsewhere.
 
 - It has no advisor and no customer care line on the pages we read.
 
@@ -96,7 +96,7 @@ Free to download, with no card needed. Premium is optional, comes as Monthly or 
 
 | Core idea | Swipe real places, save, see them on a map | Chat with an AI, get a draft plan, optional advisor |
 
-| Price | Free download; optional Premium (Monthly or Lifetime) | Planning free per its site; you pay for bookings; [App Store](https://apps.apple.com/app/id6758730467) Premium $9.99 a month or $49.99 a year |
+| Price | Free download; optional Premium (Monthly or Lifetime) | Planning free per its site; you pay for bookings; Premium price not shown on the [App Store](https://apps.apple.com/app/id6758730467) now ($9.99 a month or $49.99 a year in November) |
 
 | Bookings | Not described in the Play listing | Flights, hotels, activities, transfers and car hire, booked in the app or by the team after you approve |
 
@@ -194,11 +194,11 @@ Related comparisons: [Layla AI not working? Reported problems and fixes](https:/
 
 Is Layla free?
 
-Layla's site (layla.ai) says planning a trip is free, with no subscription or planning fee, and you pay for the travel arrangements in your booking. The Layla app is also free to download, and its App Store listing shows optional Premium subscriptions at $9.99 a month or $49.99 a year (read 9 November 2026, [source](https://apps.apple.com/app/id6758730467)).
+Layla's site (layla.ai) says planning a trip is free, with no subscription or planning fee, and you pay for the travel arrangements in your booking. The Layla app is also free to download, and its App Store listing mentions an optional Premium subscription without a price (read 30 December 2026; it showed $9.99 a month or $49.99 a year on 9 November, [source](https://apps.apple.com/app/id6758730467)).
 
 How much does Layla Premium cost?
 
-On the App Store listing read on 9 November 2026, Layla lists a monthly subscription at $9.99 and a yearly one at $49.99 ([source](https://apps.apple.com/app/id6758730467)). The Google Play listing I read shows no prices, so check the in-app screen for your store and region. Layla's own terms page, read on 14 November 2026, says that as of August 2026 Premium is no longer offered to new subscribers.
+Its App Store listing shows no price now (read 30 December 2026). On 9 November 2026 it listed $9.99 a month and $49.99 a year ([source](https://apps.apple.com/app/id6758730467)). The Google Play listing I read shows no prices, so check the in-app screen for your store and region. Layla's own terms page, read on 14 November 2026, says that as of August 2026 Premium is no longer offered to new subscribers.
 
 Does Layla have an Android app?
 
@@ -226,7 +226,7 @@ No. NomadSwipe deals real places one card at a time. You save the ones you want 
 
 Can NomadSwipe book hotels or flights?
 
-The Google Play listing does not describe bookings. From a place's page you can get directions, visit its website or call ahead.
+No. NomadSwipe books nothing itself. You can add flights, trains, stays and tours you booked elsewhere to a trip, grouped by day. From a place's page you can get directions, visit its website or call ahead.
 
 Is NomadSwipe on iPhone?
 
@@ -240,9 +240,9 @@ Up to 20 saved trips are available offline for up to 30 days after you open them
 
 Sample and method. On 9 November 2026 I re-read 15 public pages for this update. They were the Layla site, its App Store and Google Play listings, Travolution's report, Trustpilot, Pilot's comparison, the official pages of Wanderlog, Mindtrip, Tripomatic, Polarsteps and TripIt Pro, the App Store listings of Wanderlog and Tripomatic, and layla.eco. Prices are the ones each page showed that day, in the currency it showed. Every competitor figure is a claim made on those pages. Pages that returned an error (Layla's FAQ, About and blog pages returned HTTP 429) are not used for any fact.
 
-- Layla: free to download on the App Store and Google Play, with [App Store](https://apps.apple.com/app/id6758730467) subscriptions at $9.99 a month and $49.99 a year, 4.6 from 216 App Store ratings, 10K+ Google Play downloads, 4.3 from 98 Trustpilot reviews (links in Sources below).
+- Layla: free to download on the App Store and Google Play, with [App Store](https://apps.apple.com/app/id6758730467) subscriptions at $9.99 a month and $49.99 a year on 9 November 2026 (no price shown on 30 December), 4.6 from 216 App Store ratings, 10K+ Google Play downloads, 4.3 from 98 Trustpilot reviews (links in Sources below).
 
-- The $49.99 App Store price matches the $49 a year [Pilot](https://www.pilotplans.com/compare/layla-ai-alternative-feature-comparison), a competitor, quotes, so the earlier gap in Layla's price came from older pages.
+- The $49.99 App Store price from November matches the $49 a year [Pilot](https://www.pilotplans.com/compare/layla-ai-alternative-feature-comparison), a competitor, quotes, so the earlier gap in Layla's price came from older pages.
 
 - Of the 6 alternatives, only Polarsteps (€8.99 monthly, €29.99 yearly) and [TripIt Pro](https://www.tripit.com/web/pro) ($49 yearly) state a price on the official page I read. Wanderlog and Tripomatic show prices only in App Store listings, and Mindtrip shows none.
 

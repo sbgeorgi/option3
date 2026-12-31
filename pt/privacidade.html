@@ -35,7 +35,7 @@
       "name": "Política de Privacidade do NomadSwipe: como usamos seus dados (LGPD)",
       "description": "Tradução para o português do Brasil da política de privacidade do NomadSwipe, com resumo da LGPD: controlador, direitos do art. 18, exclusão de conta e contato. A versão em inglês prevalece.",
       "inLanguage": "pt-BR",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-30",
       "isPartOf": {"@id": "https://nomadswipe.com/#website"},
       "about": {"@id": "https://nomadswipe.com/#app"}
     },
@@ -66,7 +66,7 @@
   <div class="ns-mast">
     <h1>Política de Privacidade do NomadSwipe</h1>
   </div>
-  <p class="meta">Última atualização da política: 27 de dezembro de 2026 (versão em inglês). Tradução para o português do Brasil publicada em 19 de dezembro de 2026.</p>
+  <p class="meta">Última atualização da política: 30 de dezembro de 2026 (versão em inglês). Tradução para o português do Brasil publicada em 19 de dezembro de 2026.</p>
   <p><strong>A versão em inglês prevalece.</strong> Esta página é uma tradução de cortesia da <a href="/privacypolicy.html" hreflang="en" lang="en">Privacy Policy</a>. Se houver qualquer diferença ou dúvida de interpretação entre as duas versões, vale o texto em inglês.</p>
 
   <p>Esta política explica quais dados pessoais o NomadSwipe coleta quando você usa nossos aplicativos móveis e o nosso site nomadswipe.com, por que os coletamos, quem os recebe, por quanto tempo os guardamos e quais direitos você tem. Tentamos usar palavras simples. Se algo não ficar claro, escreva para <a href="mailto:privacy@nomadswipe.com">privacy@nomadswipe.com</a>.</p>
@@ -95,8 +95,8 @@
 
   <h2 id="summary">2. Resumo dos pontos principais</h2>
   <ul>
-    <li><strong>O que coletamos.</strong> Os dados da sua conta, as viagens e os lugares que você salva, sua localização enquanto o app está aberto, avaliações e mensagens que você escreve, fotos que você escolhe enviar, o status da sua assinatura e dados técnicos básicos quando uma requisição falha.</li>
-    <li><strong>Localização.</strong> Lemos sua localização precisa somente enquanto o app está aberto, para mostrar lugares próximos, sua posição no mapa e as paradas da viagem. Não a coletamos em segundo plano.</li>
+    <li><strong>O que coletamos.</strong> Os dados da sua conta, as viagens e os lugares que você salva, sua localização enquanto o app está aberto (e também em segundo plano, se você ativar o Diário de viagem), avaliações e mensagens que você escreve, fotos que você escolhe enviar, o status da sua assinatura e dados técnicos básicos quando uma requisição falha.</li>
+    <li><strong>Localização.</strong> Lemos sua localização precisa para mostrar lugares próximos, sua posição no mapa e as paradas da viagem. Só a lemos com o app aberto, a menos que você ative o Diário de viagem. Ele vem desligado e também usa sua localização em segundo plano, mesmo com o app fechado.</li>
     <li><strong>Sem venda, sem anúncios.</strong> Não vendemos seus dados pessoais. Não os compartilhamos para publicidade comportamental entre contextos. O app não tem SDK de publicidade e não rastreia você em outros apps ou sites.</li>
     <li><strong>Quem nos ajuda.</strong> Um pequeno grupo de fornecedores hospeda nosso serviço, envia e-mails, cuida das assinaturas e desenha o mapa. Eles estão listados na <a href="#recipients">seção 5</a>.</li>
     <li><strong>Seus direitos.</strong> Você pode ver, corrigir, exportar ou excluir seus dados. Pode excluir sua conta no app. Veja a <a href="#rights">seção 9</a>.</li>
@@ -121,10 +121,10 @@
       </tr>
       <tr>
         <td>Localização, para mostrar lugares próximos, sua posição no mapa e as paradas da viagem</td>
-        <td>Localização precisa do seu aparelho, somente enquanto o app está aberto e somente se você permitir. É enviada ao nosso servidor (Supabase) junto com as buscas de lugares. No Discover, o serviço de nome de local do seu próprio celular (geocodificador) também a recebe, para transformar sua posição em um nome de lugar</td>
+        <td>Localização precisa do seu aparelho, somente se você permitir, e só com o app aberto, a menos que você ative o Diário de viagem. É enviada ao nosso servidor (Supabase) junto com as buscas de lugares. No Discover, o serviço de nome de local do seu próprio celular (geocodificador) também a recebe, para transformar sua posição em um nome de lugar</td>
         <td>Contrato, art. 6(1)(b). Você controla a permissão nas configurações do celular</td>
         <td>Supabase. No Android: Google, pelo SDK do Google Maps e pelo geocodificador do celular. No iPhone: Apple, pelo Apple Maps e pelo geocodificador do celular (veja a <a href="#recipients">seção 5</a>)</td>
-        <td>Nossas buscas de lugares não gravam sua posição no nosso banco de dados, e não guardamos histórico de onde você esteve. Se você adicionar uma parada "onde você está" a uma viagem, sua posição de GPS naquele momento é salva com a viagem. Lugares e paradas que você salva ficam até você excluí-los ou excluir a conta</td>
+        <td>Nossas buscas de lugares não gravam sua posição no nosso banco de dados, e não guardamos histórico de onde você esteve, exceto as visitas que o Diário de viagem salva, se você o ativar. Se você adicionar uma parada "onde você está" a uma viagem, sua posição de GPS naquele momento é salva com a viagem. Lugares e paradas que você salva ficam até você excluí-los ou excluir a conta</td>
       </tr>
       <tr>
         <td>Viagens, lugares salvos e curtidos, preferências</td>
@@ -135,16 +135,16 @@
       </tr>
       <tr>
         <td>Amigos e chat</td>
-        <td>Pedidos de amizade, mensagens enviadas a amigos, mensagens do chat da viagem, marcadores de leitura. O chat é somente entre amigos</td>
+        <td>Pedidos de amizade, mensagens diretas (você as inicia pela sua lista de amigos; nossa equipe de suporte também pode escrever para você), mensagens do chat da viagem, marcadores de leitura. O chat da viagem inclui todos na viagem, amigos ou não</td>
         <td>Contrato, art. 6(1)(b)</td>
-        <td>Supabase. Os amigos com quem você conversa</td>
+        <td>Supabase. As pessoas com quem você conversa diretamente e, no chat da viagem, todos na viagem</td>
         <td>Até você ou sua conta serem excluídos. Excluir a conta remove os chats dos dois lados</td>
       </tr>
       <tr>
         <td>Fotos e envios</td>
-        <td>Fotos que você escolhe na sua galeria e anexa a uma mensagem para nossa equipe de suporte ou adiciona a uma página de empresa. Não acessamos a câmera, o microfone nem os contatos</td>
+        <td>Sua foto de perfil, se você adicionar uma, e fotos que você escolhe na sua galeria e anexa a uma mensagem para nossa equipe de suporte ou adiciona a uma página de empresa. Não acessamos a câmera, o microfone nem os contatos</td>
         <td>Contrato, art. 6(1)(b)</td>
-        <td>Supabase (armazenamento de arquivos). Nossos moderadores e a equipe de suporte</td>
+        <td>Supabase (armazenamento de arquivos). Nossos moderadores e a equipe de suporte. Sua foto de perfil também é exibida a outros usuários (veja a <a href="#recipients">seção 5</a>)</td>
         <td>Até você excluí-las ou excluir a conta</td>
       </tr>
       <tr>
@@ -221,13 +221,14 @@
   <h2 id="location">4. Mais detalhes: localização, assinaturas e moderação</h2>
   <h3>Localização</h3>
   <ul>
-    <li>Lemos sua localização precisa somente enquanto o app está aberto e somente depois que você a permite no celular. Não a coletamos em segundo plano.</li>
+    <li>Lemos sua localização precisa somente depois que você a permite no celular. Só a lemos com o app aberto, a menos que você ative o Diário de viagem (veja abaixo).</li>
     <li>Usamos a localização para mostrar lugares perto de você, sua posição no mapa, distâncias e paradas de viagem que começam de onde você está.</li>
     <li>Ela é enviada ao nosso servidor (Supabase) para que o servidor possa responder à busca de lugares. No Discover, sua posição precisa também é enviada ao serviço de nome de local do seu celular (geocodificador) para achar o nome do lugar: Google no Android, Apple no iPhone. Quando o Discover carrega lugares perto de você, seu celular também envia sua posição precisa, com os termos de busca e o seu endereço IP, diretamente ao Microsoft Bing Maps (bing.com) para encontrar lugares próximos. Quando você navega por um destino, ele envia as coordenadas desse destino. Não a compartilhamos com anunciantes nem a vendemos, e não a usamos para anúncios.</li>
     <li>As paradas de viagem e os lugares salvos contêm a localização dos lugares que você escolheu salvar. Se você adicionar uma parada "onde você está", a parada contém sua posição de GPS atual. Elas ficam guardadas com a sua viagem até você excluí-las.</li>
     <li>Você pode retirar a permissão a qualquer momento nas Configurações do celular. O app continua funcionando sem ela, com menos recursos de lugares próximos.</li>
     <li>No Android, o SDK do Google Maps desenha o mapa. O Google recebe dados do aparelho e de uso por esse SDK, conforme a política de privacidade dele. No iPhone, o mapa é o Apple Maps, e a Apple recebe as requisições de mapa conforme a política de privacidade dela.</li>
   </ul>
+  <p><strong>Diário de viagem.</strong> O Diário de viagem fica desligado até você ativar. Ele pede acesso à localização o tempo todo ("Sempre" no iPhone, "Permitir o tempo todo" no Android) para perceber quando você visita um lugar salvo em uma das suas viagens, mesmo com o app fechado. Seu celular compara sua posição com os seus lugares salvos. Não salvamos o seu trajeto. Quando você fica alguns minutos em um lugar salvo, guardamos a visita na sua conta, no nosso servidor (Supabase): o lugar e a localização dele, a data e os horários, quanto tempo você ficou e a precisão do GPS. Se você definir a área da sua casa, ela também é salva (pode ser a sua posição atual), e os lugares a até 20 km dela ficam de fora. Outras pessoas que usam o app não veem o seu diário, nem quem divide uma viagem com você. Você pode desativar o Diário de viagem no Perfil quando quiser. Isso não apaga os registros antigos. Eles ficam até você excluí-los, excluir a viagem ou excluir a conta. A área da casa fica até você excluir a conta.</p>
 
   <h3>Assinaturas</h3>
   <ul>
@@ -266,7 +267,7 @@
 </div>
   <p>Também podemos compartilhar dados nestes casos:</p>
   <ul>
-    <li><strong>Outros usuários.</strong> Seu nome de usuário, suas avaliações e as viagens e mensagens que você escolhe compartilhar ficam visíveis para as pessoas com quem você compartilha, e as avaliações ficam visíveis para outros usuários do app. Seu perfil (nome de usuário e a bio, os interesses e a idade opcionais que você adicionar, mais seu país e o idioma do app) pode ser visto por outros usuários conectados. Colaboradores da viagem veem as paradas da viagem e as entradas de diário que você marcar como compartilhadas. Se você criar um link de compartilhamento de viagem, qualquer pessoa com o link vê uma prévia da viagem sem precisar entrar, até você excluir a viagem.</li>
+    <li><strong>Outros usuários.</strong> Seu nome de usuário, suas avaliações e as viagens e mensagens que você escolhe compartilhar ficam visíveis para as pessoas com quem você compartilha, e as avaliações ficam visíveis para outros usuários do app. Seu perfil (nome de usuário, foto de perfil, a bio, os interesses e a idade opcionais que você adicionar, seu país e o idioma do app, status de assinante e preferências de lugares) pode ser lido pelos seus amigos, pelas pessoas a quem você enviou um pedido de amizade ou um convite de viagem, por quem está em uma viagem com você e por quem recebeu mensagens suas, a menos que um de vocês tenha bloqueado o outro. Usuários conectados que buscam seu nome de usuário também veem seu nome e sua foto; se você deixar o perfil privado, só quem já tem com você uma amizade ou um pedido de amizade consegue. Quem sabe o e-mail do seu cadastro ainda pode enviar um pedido de amizade. Sua foto de perfil fica em um endereço da web que abre sem login. O chat da viagem inclui todos na viagem, amigos ou não, inclusive quem entrou pelo seu link de convite, e essas pessoas podem ler mensagens anteriores. Colaboradores da viagem veem o nome da viagem, as paradas (uma parada &ldquo;onde você está&rdquo; mostra sua posição), os lugares que cada pessoa da viagem salvou ou dispensou nela e as marcações de cor, mas não as suas notas privadas sobre lugares nem o seu Diário de viagem. Se você criar um link de compartilhamento de viagem, qualquer pessoa com o link vê uma prévia da viagem, com o seu nome de usuário, sem precisar entrar, até você excluir a viagem.</li>
     <li><strong>Motivos legais.</strong> Para cumprir a lei, responder a solicitações legais válidas, fazer cumprir nossos termos ou proteger a segurança das pessoas.</li>
     <li><strong>Mudanças societárias.</strong> Se a NomadSwipe LLC participar de uma fusão, venda ou operação semelhante, seus dados podem passar ao novo proprietário, que deverá respeitar esta política.</li>
   </ul>
@@ -352,7 +353,7 @@
       <tr><td>Idade (campo opcional do perfil)</td><td>Idade que você informa no perfil</td><td>Você</td><td>Mostrar no seu perfil</td><td>Supabase</td></tr>
       <tr><td>Informações comerciais</td><td>Status e datas da assinatura Premium ou da compra vitalícia</td><td>Google Play ou Apple, pelo RevenueCat</td><td>Liberar os recursos Premium</td><td>RevenueCat, Supabase</td></tr>
       <tr><td>Atividade na internet e no app</td><td>Deslizes, curtidas, lugares salvos, buscas no app, interações com o app, diagnósticos de requisições com falha, análise do site (com consentimento)</td><td>Você; seu aparelho</td><td>Ordenar lugares para você, operar o app, corrigir falhas, entender o uso do site</td><td>Supabase; Google (análise do site, com consentimento)</td></tr>
-      <tr><td>Geolocalização (sensível)</td><td>Localização precisa enquanto o app está aberto; lugares que você salva em viagens; sua posição de GPS se você adicionar uma parada "onde você está"</td><td>Seu aparelho</td><td>Mostrar lugares próximos, sua posição no mapa e as paradas da viagem</td><td>Supabase; Google (SDK do Maps e consulta de nome de local no Android); Apple (Apple Maps e consulta de nome de local no iPhone); Microsoft (Bing Maps, quando o Discover carrega lugares perto de você)</td></tr>
+      <tr><td>Geolocalização (sensível)</td><td>Localização precisa enquanto o app está aberto (e também em segundo plano, se você ativar o Diário de viagem); lugares que você salva em viagens; sua posição de GPS se você adicionar uma parada "onde você está"</td><td>Seu aparelho</td><td>Mostrar lugares próximos, sua posição no mapa e as paradas da viagem</td><td>Supabase; Google (SDK do Maps e consulta de nome de local no Android); Apple (Apple Maps e consulta de nome de local no iPhone); Microsoft (Bing Maps, quando o Discover carrega lugares perto de você)</td></tr>
       <tr><td>Fotos e outros arquivos</td><td>Fotos que você envia ao chat de suporte, a reivindicações de empresas e a páginas de empresas</td><td>Você</td><td>Suporte, verificação, páginas de empresas</td><td>Supabase</td></tr>
       <tr><td>Informações profissionais</td><td>Nome da empresa e local em reivindicações de empresas</td><td>Você</td><td>Verificar reivindicações de empresas</td><td>Supabase</td></tr>
       <tr><td>Inferências</td><td>Interesses de viagem e classificação de categorias a partir dos seus deslizes e escolhas</td><td>Sua atividade no app</td><td>Personalizar o seu baralho</td><td>Supabase</td></tr>

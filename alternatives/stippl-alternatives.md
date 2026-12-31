@@ -38,7 +38,7 @@ The list view, sorted by rating, distance or A to Z.
 
 - Strength: a quick shortlist of places you chose yourself, before you have a plan.
 
-- Limit: it does not build a day-by-day itinerary or generate one with AI. You plan each day yourself around the map.
+- Limit: it does not split saved places into days or generate an itinerary with AI. Flights, trains, stays and tours you add are grouped by day.
 
 The base plan includes 3 trips, plus 2 destination searches and 2 custom pins a month, with a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline for up to 30 days after you open them online.
 

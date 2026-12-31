@@ -7,7 +7,7 @@ const vm = require('node:vm');
 
 const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 
-async function run(url, { found = true, copies = true } = {}) {
+async function run(url, { found = true, copies = true, up = true } = {}) {
   const els = {}, head = [], cls = [];
   const el = () => ({ style: {}, classList: { add: c => cls.push(c) }, addEventListener() {}, querySelector: () => ({}), appendChild() {}, setAttribute() {}, hidden: true });
   const get = id => (els[id] = els[id] || el());
@@ -16,7 +16,7 @@ async function run(url, { found = true, copies = true } = {}) {
   const ctx = {
     document: doc, navigator: { userAgent: 'Windows', maxTouchPoints: 0 }, location: loc, localStorage: { getItem: () => null, setItem() {} }, URL, URLSearchParams,
     nsStopMaps: { render: () => 0, googleUrl: () => '' },
-    fetch: async () => ({ ok: found, json: async () => ({ title: 'Trip', place_count: 1, destination_names: ['Lisbon'], stops: [] }) }),
+    fetch: async () => ({ ok: up, json: async () => found && ({ title: 'Trip', place_count: 1, destination_names: ['Lisbon'], stops: [] }) }),
   };
   ctx.window = ctx;
   vm.createContext(ctx);
@@ -41,7 +41,8 @@ test('?embed=1 shows the map and no button', async () => {
   assert.equal(r.pow, '/t/SECRETtoken1?utm_source=embed_trip&utm_medium=embed');
 });
 test('an expired embed hides the empty map', async () => {
-  assert.equal((await run('/t/SECRETtoken1?embed=1', { found: false })).mapShown, false);
+  assert.equal((await run('/t/SECRETtoken1?embed=1', { found: null })).mapShown, false);
+  assert.equal((await run('/t/SECRETtoken1?embed=1', { up: false })).mapShown, false);
   assert.equal((await run('/t/SECRETtoken1?embed=1')).mapShown, true);
 });
 test('says Copied only when the copy went through', async () => {

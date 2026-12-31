@@ -42,6 +42,7 @@
   <p class="lead">For cafes, coworking spaces, hostels, restaurants and tourism offices. Free, and you do not need an account or the app. NomadSwipe is a <a href="/go/app/inline/add-place">trip planner app</a>.</p>
   <p><a href="#claim">Correct, claim or remove a place</a> &middot; <a href="#add">Add a place</a></p>
 <h2 id="claim">Already on NomadSwipe? Correct, claim or remove it</h2>
+  <p>Already in the deck? <a href="/find-us-here.html">Print your "Find us here" card</a> for the counter.</p>
   <p>Tell us which place is yours to fix its hours or website, say it has closed, or ask us to remove it. We confirm by email before we change anything.</p>
   <form class="ns-req" name="claim-place" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks-claim-place.html">
   <input type="hidden" name="form-name" value="claim-place">
@@ -67,13 +68,10 @@
   <label for="venue_type">Type of place</label><select id="venue_type" name="venue_type"><option value="cafe">Cafe</option><option value="coworking">Coworking</option><option value="hostel">Hostel</option><option value="coliving">Coliving</option><option value="restaurant">Restaurant</option><option value="tourism-office">Tourism office</option><option value="other">Other</option></select>
   <label for="maps_url">Google Maps link (optional)</label><input id="maps_url" name="maps_url" type="url">
   <label for="add_hours">Opening hours (optional)</label><input id="add_hours" name="hours" type="text" maxlength="160" placeholder="Mon-Fri 8:00-17:00">
-  <label for="photo">Photo of the place (optional; JPG, PNG or WebP, up to 7 MB)</label><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" data-big="This photo is over 7 MB. Please choose a smaller one.">
-  <label><input name="photo_ok" type="checkbox" value="yes" style="width:auto"> You may show this photo</label>
   <label for="email">Email (optional, so we can say your card is live)</label><input id="email" name="email" type="email">
   <label for="message">Message (optional)</label><textarea id="message" name="message" rows="4"></textarea>
   <button type="submit">Send request</button>
 </form>
-<script>/* B04139e: a photo needs the permission tick; Netlify refuses a request over 8 MB */(function(f){var p=f.elements.photo,ok=f.elements.photo_ok;p.addEventListener("change",function(){ok.required=p.files.length>0;p.setCustomValidity(p.files[0]&&p.files[0].size>7340032?p.dataset.big:"")})})(document.querySelector('form[name="add-place-photo"]'))</script>
 <script>/* Bf635d3: the thank-you page links the finished guest card */document.querySelector('form[name="add-place-photo"]').addEventListener("submit",function(){try{sessionStorage.setItem("ns-venue",JSON.stringify({city:this.elements.city.value,name:this.elements.place_name.value}))}catch(e){}});</script>
 <script>/* B2a5444: find-us-here links here with the place already chosen */(function(q){[["place","claim_place_name"],["city","claim_city"],["place","place_name"],["city","city"]].forEach(function(p){var i=document.getElementById(p[1]),v=q.get(p[0]);if(v&&!i.value)i.value=v.slice(0,i.maxLength>0?i.maxLength:120)})})(new URLSearchParams(location.search))</script>
 </main>

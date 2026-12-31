@@ -146,6 +146,18 @@ Partly. NomadSwipe lets you swipe real places, save them, see them on a map and 
 
 Want to shortlist real places in a city? NomadSwipe lets you swipe through them on Android and iPhone.
 
+#### Other alternatives
+
+- [Mindtrip alternatives](https://nomadswipe.com/alternatives/mindtrip-alternatives.html)
+
+- [Inspirock alternatives](https://nomadswipe.com/alternatives/inspirock-alternatives.html)
+
+- [Google My Maps alternatives](https://nomadswipe.com/alternatives/google-my-maps-alternatives.html)
+
+- [Is Sygic better than Google Maps?](https://nomadswipe.com/alternatives/is-sygic-better-than-google-maps.html)
+
+- [Wanderlog alternatives](https://nomadswipe.com/alternatives/wanderlog-alternatives.html)
+
 See also: [Trip planner apps compared](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html) · [A travel swipe app](https://nomadswipe.com/alternatives/swipe-travel-apps.html) · [A Wanderlog alternative](https://nomadswipe.com/alternatives/wanderlog-alternatives.html) · [Apps like Polarsteps](https://nomadswipe.com/alternatives/polarsteps-alternatives.html) · [A TripIt alternative](https://nomadswipe.com/alternatives/tripit-alternatives.html) · [Apps like Expedia](https://nomadswipe.com/alternatives/expedia-alternatives.html) · [Apps like trivago](https://nomadswipe.com/alternatives/trivago-alternatives.html) · [Is Foursquare free?](https://nomadswipe.com/alternatives/is-foursquare-free.html) · [Apps like Omio](https://nomadswipe.com/alternatives/omio-alternatives.html) · [Apps like Skyscanner](https://nomadswipe.com/alternatives/skyscanner-alternatives.html) · [NomadSwipe home](https://nomadswipe.com/) · [All comparisons](https://nomadswipe.com/alternatives/) · [what happened to Culture Trip](https://nomadswipe.com/alternatives/what-happened-to-culture-trip.html)
 
 Get NomadSwipe on Google Play: https://play.google.com/store/apps/details?id=com.gchertkov.SwipeNomad&referrer=utm_source%3Dmd%26utm_medium%3Dgeo%26utm_campaign%3Dmd-twin

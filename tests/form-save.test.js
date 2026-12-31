@@ -115,6 +115,6 @@ test("every form that posts to a thank-you page is covered, and that page has it
     const page = fs.readFileSync(path.join(root, p), "utf8");
     assert.match(page, /<p id="not-saved" class="ns-note">/, p);
     assert.match(page, /<p id="not-new" class="ns-note">/, p);
-    if (p.includes("add-place")) assert.match(page, /<p id="no-photo" class="ns-note">/, p);
+    if (p.includes("add-place")) assert.match(page, /<p id="no-photo">/, p);
   }
 });

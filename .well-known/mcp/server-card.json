@@ -33,7 +33,7 @@
     },
     {
       "name": "get_city_summary",
-      "description": "Place count for a NomadSwipe city deck (10 km around the centre, monthly snapshot). Read-only.",
+      "description": "Place count for a city in NomadSwipe (10 km around the centre). Read-only.",
       "inputSchema": {
         "type": "object",
         "properties": {
