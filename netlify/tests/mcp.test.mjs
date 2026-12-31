@@ -35,6 +35,14 @@ test("map_places returns map and city urls", async () => {
   assert.equal(d.city_url, "https://nomadswipe.com/cities/lisbon.md");
   assert.equal((await call({ places: ["x"], city: "Atlantis" })).city_url, null);
   assert.equal((await call({ places: ["x"] })).city_url, null); });
+test("a city written with its own country or in its own language keeps its page; another country's does not", async () => {
+  const url = async (city) => (await call({ places: ["x"], city })).city_url;
+  for (const c of ["Rome, Italy", "Roma", "Roma, Italy"]) assert.equal(await url(c), "https://nomadswipe.com/cities/rome.md", c);
+  assert.equal(await url("New York, USA"), "https://nomadswipe.com/cities/new-york-city.md");
+  for (const c of ["Athens, GA", "Naples, Florida", "Rome, Georgia, USA"]) assert.equal(await url(c), null, c);
+  const real = globalThis.fetch, asked = []; globalThis.fetch = async (u, o) => { asked.push(JSON.parse(o.body)); return { ok: true, json: async () => [] }; };
+  try { await call({ places: ["Colosseum"], city: "Rome, Italy" }); await call({ places: ["Parthenon"], city: "Athens, GA" }); } finally { globalThis.fetch = real; }
+  assert.deepEqual(asked.map((x) => x.p_city), ["Rome"], "pins only for the real Rome"); });
 test("map_places: the page looks up every place in its city", async () => {
   const { textFromHash, hashParam, queriesIn, splitLines, parseStops } = (await import("../../static/itinerary-map.js")).default;
   const hash = async (places, city) => (await call({ places, city })).map_url.split("#")[1];

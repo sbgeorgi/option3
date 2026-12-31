@@ -77,8 +77,14 @@ const APP_CITIES = ("lisbon new-york-city london sydney buenos-aires san-francis
 const APP_ALIAS = { ...ALIAS, "nueva-york": "new-york-city", marrakech: "marrakesh", "bali-denpasar": "bali", "ciudad-de-mexico": "mexico-city",
   "santiago-de-chile": "santiago", lisboa: "lisbon", roma: "rome", londres: "london", tokio: "tokyo" };
 const fold = (c) => String(c || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const appCity = (c) => { const f = fold(c), s = Object.hasOwn(APP_ALIAS, f) ? APP_ALIAS[f] : f; return APP_CITIES.includes(s) ? s : ""; };
-const pageUrl = (c) => DECKS.includes(slug(c)) ? `https://nomadswipe.com/cities/${slug(c)}.md` : undefined; // undefined drops out of JSON
+const native = (c) => { const f = fold(c); return Object.hasOwn(APP_ALIAS, f) ? APP_ALIAS[f] : f; };
+// "Rome, Italy" is Rome: the tail drops only when it is that city's own country, so "Athens, GA" stays as written.
+const COUNTRY = { athens: "greece", barcelona: "spain", bologna: "italy", budapest: "hungary", "buenos-aires": "argentina", "cape-town": "south-africa", chicago: "usa", florianopolis: "brazil",
+  lisbon: "portugal", "mexico-city": "mexico", mumbai: "india", naples: "italy", "new-york-city": "usa", osaka: "japan", "rio-de-janeiro": "brazil", rome: "italy", "san-francisco": "usa", sydney: "australia", tokyo: "japan", turin: "italy" };
+const bare = (c) => { const [name, tail, more] = String(c || "").split(","); if (!tail || more !== undefined) return c;
+  const t = fold(tail).replace(/^(us|united-states|united-states-of-america)$/, "usa"), n = native(name); return Object.hasOwn(COUNTRY, n) && COUNTRY[n] === t ? name.trim() : c; };
+const appCity = (c) => { const s = native(bare(c)); return APP_CITIES.includes(s) ? s : ""; };
+const pageUrl = (c) => { const s = native(bare(c)); return DECKS.includes(s) ? `https://nomadswipe.com/cities/${s}.md` : undefined; }; // undefined drops out of JSON
 // d= follows the user's city text, not the card's label: Versailles and Rio (Greece) cards can say Paris or Rio de Janeiro.
 const card = (r, asked) => { const d = appCity(asked);
   return { id: r.id, name: r.name, city: r.city, category: r.category, description: r.description, page_url: pageUrl(r.city), play_link: go("play", d), app_store_link: go("ios", d) }; };
@@ -94,8 +100,8 @@ const reply = (id, result, error, status = 200, extra = {}, data) =>
 const text = (obj, isError) => ({ content: [{ type: "text", text: JSON.stringify(obj) }], isError: !!isError });
 // The RPCs match city names; these two short forms are not in the database.
 const rpcCity = (c) => ["nyc", "rio"].includes(rawSlug(c)) ? slug(c).replace(/-/g, " ") : c;
-// The two number RPCs read only the name before a comma, so "Athens, GA" would mean Greece: a qualified city gets no numbers, except D.C.
-const plainCity = (c) => /^washington[\s,]*d\.?\s?c\.?$/i.test(c.trim()) ? "Washington" : c.includes(",") ? "" : rpcCity(c);
+// The two number RPCs read only the name before a comma, so "Athens, GA" would mean Greece: a qualified city gets no numbers, except D.C. and a city with its own country.
+const plainCity = (q) => { const c = bare(q); return /^washington[\s,]*d\.?\s?c\.?$/i.test(c.trim()) ? "Washington" : c.includes(",") ? "" : rpcCity(c); };
 const EXTRA_MS = 1500; // these numbers are a bonus: never hold the answer for them
 // "&pins=lat,lon;;lat,lon", one slot per place, for the names that are our own cards in that city. Any failure: no pins.
 async function pinsFor(city, places) {
@@ -126,7 +132,7 @@ async function call(name, a) {
       if (Number.isInteger(live?.places)) return found(live.city, live.places, new Date().toISOString().slice(0, 10), 10);
     } catch {} // the monthly snapshot below answers instead
     const snap = await (await fetch("https://nomadswipe.com/data/city-places-2026-12.json", { signal: AbortSignal.timeout(5000) })).json();
-    const row = snap.cities.find((c) => slug(c.city) === slug(city));
+    const row = snap.cities.find((c) => fold(c.city) === native(bare(city)) || slug(c.city) === slug(city));
     return row ? found(row.city, row.places, snap.as_of, snap.radius_km)
       : text({ city, place_count: null, page_url: pageUrl(city), note: "No monthly count for this city. Use search_city_places to list its places; NomadSwipe works in any city.", get_the_app: go("app", appCity(city)), app_store_link: go("ios", appCity(city)) });
   }
@@ -150,10 +156,9 @@ async function call(name, a) {
     if (a.city !== undefined && typeof a.city !== "string") return bad("city must be a string");
     const city = (a.city || "").trim();
     if (city.length > 80) return bad("city must be at most 80 characters");
-    const s = fold(city);
     // The page adds the city to each lookup itself (queriesIn in static/itinerary-map.js): on the line, its reader could cut it off.
     return text({ map_url: "https://nomadswipe.com/itinerary-to-map.html?utm_source=mcp#text=" + encodeURIComponent(places.join("\n")) + (city ? "&city=" + encodeURIComponent(city) : "") + await pinsFor(city, places),
-      city_url: DECKS.includes(s) ? "https://nomadswipe.com/cities/" + s + ".md" : null });
+      city_url: pageUrl(city) || null });
   }
   return null;
 }
