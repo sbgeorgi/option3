@@ -236,7 +236,7 @@
     "cancun|tulum|oaxaca|guadalajara|puebla|merida|bogota|medellin|cartagena|lima|cusco|quito|santiago|mendoza|montevideo|iguazu|bariloche|rio de janeiro|sao paulo|florianopolis|salvador";
   var TOWNLIST = TOWNS.split("|");
   // The geocoder's first answer for these is, or may be, another town (Bali in India, Lagos in Nigeria; Palermo is also in Buenos Aires): they never steer.
-  var SHARED = /^(?:bali|cartagena|cordoba|guadalajara|iguazu|lagos|marrakech|merida|milano|napoli|pai|palermo|quebec city|salvador|san sebastian|santiago|valencia|washington dc)$/;
+  var SHARED = /^(?:bali|cartagena|cordoba|guadalajara|iguazu|lagos|marrakech|merida|milano|napoli|pai|palermo|quebec city|salvador|san sebastian|santiago|valencia|venezia|washington dc)$/;
   // The one town a line names, as a list like known(): ["Florence"]; null for none or several. These have no deck, so they only steer the map search.
   function townIn(raw) {
     var t = " " + norm(raw) + " ", hit = TOWNLIST.filter(function (c) { return t.indexOf(" " + c + " ") > -1; });
