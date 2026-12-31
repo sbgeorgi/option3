@@ -25,3 +25,10 @@ test("toObject maps fields by position and lines lists the six facts", () => {
   assert.equal(lines(c).length, 6);
   assert.deepEqual(lines(c)[4], ["Driving side", "Drive on the right"]);
 });
+
+// gov.uk travel advice ("Emergency services in ..."), read 2026-12-31; Gambia: travel.gc.ca
+test("emergency numbers name the right service in countries that were wrong before", () => {
+  const want = { CU: "106 police, 104 ambulance, 105 fire", BN: "993 police, 991 ambulance, 995 fire", CV: "132 police, 130 ambulance, 131 fire", CI: "110 or 111 police, 185 ambulance, 180 fire", PG: "112 police, 111 ambulance, 110 fire", GM: "117 police, 116 ambulance, 118 fire", JO: "911", OM: "9999" };
+  for (const [code, text] of Object.entries(want)) assert.equal(countries[code][4], text, code);
+  assert.equal(countries.CV[5], "right");
+});
