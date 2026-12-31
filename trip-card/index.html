@@ -46,7 +46,7 @@
 }
 </script>
 <script src="/static/consent.js"></script>
-<script>if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.documentElement.classList.add("ios");</script>
+<script>if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add("ios");</script>
 <script src="/embed/city.js"></script>
 <style>
 :root{--ink:#10222e;--blue:#00456B;--bg:#f4f8fb}

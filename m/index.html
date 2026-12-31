@@ -68,7 +68,7 @@ html.ios #ios{order:-1}
   var m = location.pathname.match(/^\/m\/([0-9a-fA-F]{10})\/?$/);
   var $ = function (id) { return document.getElementById(id); };
   var ua = navigator.userAgent;
-  if (/iPhone|iPad|iPod/.test(ua)) document.documentElement.classList.add('ios');
+  if (/iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('ios');
   // An iPhone in-app browser can swallow the App Store link (same test as get.html).
   $('inapp').hidden = !(/iPhone/.test(ua) && /FBAN|FBAV|Instagram/.test(ua));
   // A computer has no app to open (an iPad can report itself as a Mac, but has touch).

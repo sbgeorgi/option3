@@ -119,7 +119,7 @@ html.ios #ios{order:-1}
     document.documentElement.classList.add('embed');
     $('pow').href = location.pathname + '?utm_source=embed_trip&utm_medium=embed';  // the full trip page: its store buttons carry the trip
   }
-  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.documentElement.classList.add('ios');  // App Store badge first on iPhone
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('ios');  // App Store badge first on iPhone
   // An iPhone in-app browser can swallow the App Store link (same test as get.html).
   $('inapp').hidden = !(/iPhone/.test(navigator.userAgent) && /FBAN|FBAV|Instagram/.test(navigator.userAgent));
   function notFound() {
