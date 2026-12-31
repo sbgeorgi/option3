@@ -9768,7 +9768,7 @@ OptionWhat it does with costTypePrice and plan limits, as statedPlatforms and Pl
 
 [Tripomatic](https://nomadswipe.com/alternatives/trip-planner-with-cost.html#tripomatic)Add a cost to any stop, route or day; totals in your home currency; Premium AI assistant estimates each day’s cost, and you replace an estimate with the real price once you bookEstimate and trackerFree: 5 trip days a month, 25 places per trip, limited AI, ads. Premium $29.99 a year after a 7-day trialWeb, iOS, Android; Play listing 1M+ downloads, updated 28 Nov 2026
 
-[NomadSwipe](https://nomadswipe.com/alternatives/trip-planner-with-cost.html#nomadswipe) (different need)None: no prices, no budget, no booking. Picks and maps placesPlace picker3 trips, 2 destination searches a month, 2 custom
+[NomadSwipe](https://nomadswipe.com/alternatives/trip-planner-with-cost.html#nomadswipe) (different need)None: no prices, no budget, no booking. Picks and maps placesPlace picker3 trips of up to 4 destinations each, 2 destination searches a month, 2 custom
 
 ## Android and Price: Apps Like Hostelworld (2026)
 
