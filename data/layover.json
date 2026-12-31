@@ -62,34 +62,6 @@
      60
     ],
     [
-     "Parthenon",
-     37.97152,
-     23.72672,
-     "landmark",
-     45
-    ],
-    [
-     "Fish Market",
-     37.98325,
-     23.75571,
-     "food and drink",
-     60
-    ],
-    [
-     "Tazza",
-     37.97552,
-     23.73181,
-     "food and drink",
-     60
-    ],
-    [
-     "Palmie Bistro Village Park Renti",
-     37.97561,
-     23.66729,
-     "food and drink",
-     60
-    ],
-    [
      "Avocado",
      37.97393,
      23.733,
@@ -101,6 +73,34 @@
      37.96852,
      23.73144,
      "food and drink",
+     60
+    ],
+    [
+     "Astir Beach",
+     37.80995,
+     23.7738,
+     "park",
+     60
+    ],
+    [
+     "Amigos",
+     37.85937,
+     23.75603,
+     "food and drink",
+     60
+    ],
+    [
+     "Lohan Nightclub",
+     37.97987,
+     23.71426,
+     "food and drink",
+     60
+    ],
+    [
+     "National Garden",
+     37.97374,
+     23.73743,
+     "park",
      60
     ]
    ]
@@ -154,25 +154,25 @@
      75
     ],
     [
+     "Tibidabo Amusement Park",
+     41.42165,
+     2.11944,
+     "park",
+     60
+    ],
+    [
+     "Restaurant Italià Rossini",
+     41.37988,
+     2.17568,
+     "food and drink",
+     60
+    ],
+    [
      "Arcano Restaurant cave",
      41.38498,
      2.17865,
      "food and drink",
      60
-    ],
-    [
-     "Estruch Cafe-Restaurant",
-     41.38464,
-     2.17537,
-     "food and drink",
-     60
-    ],
-    [
-     "Museu Nacional d'Art de Catalunya",
-     41.36847,
-     2.15354,
-     "museum",
-     75
     ],
     [
      "Viana Barcelona",
@@ -182,23 +182,23 @@
      60
     ],
     [
-     "Moco Museum Barcelona",
-     41.38469,
-     2.18154,
-     "museum",
-     75
-    ],
-    [
-     "Tibidabo Amusement Park",
-     41.42165,
-     2.11944,
-     "park",
+     "Arume Restaurant",
+     41.37895,
+     2.16592,
+     "food and drink",
      60
     ],
     [
-     "Güell Tapas Restaurant",
-     41.37862,
-     2.17364,
+     "Los Caracoles",
+     41.37968,
+     2.17646,
+     "food and drink",
+     60
+    ],
+    [
+     "Cera 23",
+     41.37892,
+     2.16623,
      "food and drink",
      60
     ]
@@ -253,27 +253,6 @@
      60
     ],
     [
-     "Parque Lezama",
-     -34.62651,
-     -58.36963,
-     "park",
-     60
-    ],
-    [
-     "D'Oro Italian Bar",
-     -34.60972,
-     -58.375,
-     "food and drink",
-     60
-    ],
-    [
-     "Trade Skybar",
-     -34.60331,
-     -58.37053,
-     "food and drink",
-     60
-    ],
-    [
      "MALBA",
      -34.5773,
      -58.40389,
@@ -281,9 +260,16 @@
      75
     ],
     [
-     "Restaurante Palacio Espanol",
-     -34.61037,
-     -58.38048,
+     "Calden del soho Grill",
+     -34.59062,
+     -58.42713,
+     "food and drink",
+     60
+    ],
+    [
+     "Fogón Asado",
+     -34.5887,
+     -58.43365,
      "food and drink",
      60
     ],
@@ -295,11 +281,25 @@
      75
     ],
     [
-     "Maria Fedele",
-     -34.61115,
-     -58.38699,
-     "food and drink",
-     60
+     "Museo de los Niños",
+     -34.60354,
+     -58.41088,
+     "museum",
+     75
+    ],
+    [
+     "Palacio Libertad, Domingo F. Sarmiento",
+     -34.6036,
+     -58.3697,
+     "landmark",
+     45
+    ],
+    [
+     "National Museum of Decorative Arts, Buenos Aires",
+     -34.58267,
+     -58.40064,
+     "museum",
+     75
     ]
    ]
   },
@@ -331,6 +331,20 @@
      75
     ],
     [
+     "Cocula Restaurant Commercial",
+     41.7341,
+     -87.55104,
+     "food and drink",
+     60
+    ],
+    [
+     "Wilma's Famous BBQ",
+     41.62232,
+     -87.58704,
+     "food and drink",
+     60
+    ],
+    [
      "Cafe Ba-Ba-Reeba!",
      41.91897,
      -87.6488,
@@ -352,13 +366,6 @@
      60
     ],
     [
-     "Maggie Daley Park Climbing Wall",
-     41.88353,
-     -87.61926,
-     "activity",
-     90
-    ],
-    [
      "Three Dots and a Dash",
      41.89029,
      -87.63078,
@@ -366,39 +373,32 @@
      60
     ],
     [
-     "Haymarket Pub & Brewery",
-     41.88407,
-     -87.64717,
-     "food and drink",
+     "Chicago Botanic Garden",
+     42.14644,
+     -87.78975,
+     "park",
      60
     ],
     [
-     "Fatpour Wicker Park: Ultimate Chicago Sports Bar",
-     41.90294,
-     -87.67763,
-     "food and drink",
-     60
+     "Chicago History Museum",
+     41.91172,
+     -87.63167,
+     "museum",
+     75
     ],
     [
-     "BITES Asian Kitchen + Bar",
-     41.94222,
-     -87.65227,
-     "food and drink",
-     60
+     "Maggie Daley Park Climbing Wall",
+     41.88353,
+     -87.61926,
+     "activity",
+     90
     ],
     [
-     "Tuscan Market & Wine Shop",
-     42.08351,
-     -87.98547,
-     "food and drink",
-     60
-    ],
-    [
-     "Cafecito",
-     41.92529,
-     -87.63967,
-     "food and drink",
-     60
+     "Museum Of Contemporary Art Chicago",
+     41.89721,
+     -87.62122,
+     "museum",
+     75
     ]
    ]
   },
@@ -451,38 +451,17 @@
      60
     ],
     [
-     "Jam Club",
-     38.71272,
-     -9.14623,
-     "food and drink",
-     60
-    ],
-    [
-     "Praça Dom Pedro IV",
-     38.71379,
-     -9.13934,
-     "landmark",
-     45
-    ],
-    [
-     "Gelato Davvero Time Out Market",
-     38.70704,
-     -9.14581,
-     "food and drink",
-     60
-    ],
-    [
-     "Museu Nacional do Azulejo",
-     38.72503,
-     -9.11351,
+     "Museu Calouste Gulbenkian",
+     38.7378,
+     -9.15355,
      "museum",
      75
     ],
     [
-     "Jardim da Estrela",
-     38.71477,
-     -9.15926,
-     "park",
+     "Chile Cake Factory",
+     38.73316,
+     -9.13444,
+     "food and drink",
      60
     ],
     [
@@ -493,9 +472,30 @@
      60
     ],
     [
+     "Game Over",
+     38.71146,
+     -9.14719,
+     "activity",
+     90
+    ],
+    [
+     "Come Prima",
+     38.70485,
+     -9.16639,
+     "food and drink",
+     60
+    ],
+    [
      "Chapitô à Mesa",
      38.71162,
      -9.13395,
+     "food and drink",
+     60
+    ],
+    [
+     "Bonjardim",
+     38.71588,
+     -9.14061,
      "food and drink",
      60
     ]
@@ -546,41 +546,34 @@
      "Rosa Negra",
      19.43135,
      -99.19327,
-     "landmark",
-     45
-    ],
-    [
-     "Palacio Postal",
-     19.43557,
-     -99.14021,
-     "museum",
-     75
-    ],
-    [
-     "Mora Mora Market Roma Norte",
-     19.41942,
-     -99.16254,
      "food and drink",
      60
     ],
     [
-     "Interactive Museum of Economics, MIDE",
-     19.43565,
-     -99.13823,
+     "Templo Mayor Museum",
+     19.43458,
+     -99.13191,
      "museum",
      75
     ],
     [
-     "Bosque de Chapultepec",
-     19.41948,
-     -99.18942,
-     "park",
+     "Porfirio's Masaryk",
+     19.43134,
+     -99.19003,
+     "food and drink",
      60
     ],
     [
-     "Bellini Restaurante Giratorio",
-     19.3946,
-     -99.17418,
+     "Máximo",
+     19.41894,
+     -99.15807,
+     "food and drink",
+     60
+    ],
+    [
+     "Nonna",
+     19.41064,
+     -99.16816,
      "food and drink",
      60
     ],
@@ -592,10 +585,17 @@
      60
     ],
     [
-     "Café Vegetal",
-     19.39623,
-     -99.15884,
+     "Taboo",
+     19.43132,
+     -99.19321,
      "food and drink",
+     60
+    ],
+    [
+     "Bosque de Chapultepec",
+     19.41948,
+     -99.18942,
+     "park",
      60
     ]
    ]
@@ -649,11 +649,11 @@
      60
     ],
     [
-     "MoMA PS1",
-     40.74559,
-     -73.94695,
-     "museum",
-     75
+     "Up Thai",
+     40.76994,
+     -73.95792,
+     "food and drink",
+     60
     ],
     [
      "Carmine's - 44th Street - NYC",
@@ -663,23 +663,23 @@
      60
     ],
     [
-     "At Nine Restaurant & Bar",
-     40.75874,
-     -73.99211,
+     "The Museum of Modern Art",
+     40.7616,
+     -73.97762,
+     "museum",
+     75
+    ],
+    [
+     "Nourish Thai",
+     40.67798,
+     -73.96853,
      "food and drink",
      60
     ],
     [
-     "Time Out Market New York",
-     40.70345,
-     -73.9921,
-     "landmark",
-     45
-    ],
-    [
-     "Up Thai",
-     40.76994,
-     -73.95792,
+     "Amy Thai Bistro",
+     40.66075,
+     -73.96042,
      "food and drink",
      60
     ],
@@ -691,11 +691,11 @@
      60
     ],
     [
-     "Adrienne's Pizzabar",
-     40.70425,
-     -74.01012,
-     "food and drink",
-     60
+     "Intrepid Museum",
+     40.7649,
+     -74.00085,
+     "museum",
+     75
     ]
    ]
   },
@@ -748,16 +748,16 @@
      45
     ],
     [
-     "MMIPO - Museu da Misericórdia do Porto",
-     41.14357,
-     -8.61442,
-     "museum",
-     75
+     "Tapabento S.Bento",
+     41.14578,
+     -8.61013,
+     "food and drink",
+     60
     ],
     [
-     "Buga Ramen Clérigos",
-     41.14547,
-     -8.61344,
+     "Zenith - Brunch & Cocktails Bar",
+     41.1485,
+     -8.6154,
      "food and drink",
      60
     ],
@@ -769,25 +769,25 @@
      45
     ],
     [
-     "3D Fun Art Museum Porto",
-     41.16349,
-     -8.60639,
-     "museum",
-     75
-    ],
-    [
-     "Ramen Kuma Bento São Bento",
-     41.14596,
-     -8.60983,
+     "Café Santiago",
+     41.14654,
+     -8.60491,
      "food and drink",
      60
     ],
     [
-     "Bar Américain",
-     41.14841,
-     -8.61147,
-     "food and drink",
-     60
+     "Sé do Porto",
+     41.14284,
+     -8.61112,
+     "landmark",
+     45
+    ],
+    [
+     "Casa da Música",
+     41.15883,
+     -8.63074,
+     "activity",
+     90
     ],
     [
      "Praça da Liberdade",
@@ -847,9 +847,9 @@
      60
     ],
     [
-     "Midtown Vegan Deli & Market",
-     32.22925,
-     -110.88437,
+     "Brooklyn Pizza Company",
+     32.22868,
+     -110.96526,
      "food and drink",
      60
     ],
@@ -861,37 +861,37 @@
      60
     ],
     [
-     "The Mini Time Machine Museum of Miniatures",
-     32.26543,
-     -110.89552,
-     "museum",
-     75
-    ],
-    [
-     "Tucson Mountain Park",
-     32.21348,
-     -111.08834,
+     "Tohono Chul Botanical Gardens, Galleries, and Bistro",
+     32.33942,
+     -110.98165,
      "park",
      60
     ],
     [
-     "Guadalajara's Grill & Tequila Bar",
-     32.23056,
-     -110.84045,
+     "Wildflower",
+     32.33544,
+     -110.97816,
      "food and drink",
      60
     ],
     [
-     "Savaya Coffee Market - Synergy Plaza",
-     32.26121,
-     -110.89281,
-     "food and drink",
+     "Tucson Botanical Gardens",
+     32.2486,
+     -110.90862,
+     "park",
      60
     ],
     [
-     "Franklin Auto Museum",
-     32.26944,
-     -110.94997,
+     "RoadHouse Cinemas | Tucson",
+     32.25217,
+     -110.88985,
+     "landmark",
+     45
+    ],
+    [
+     "The Mini Time Machine Museum of Miniatures",
+     32.26543,
+     -110.89552,
      "museum",
      75
     ]
