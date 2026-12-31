@@ -25,3 +25,15 @@ test("each tier renders the packing list link under the verdict", () => {
     assert.ok(!verdict("", i18n).includes(href), "no verdict, no link");
   }
 });
+
+test("20000 mAh alone reads 74 Wh: both pages start the volts box at 3.7, and an untouched page shows no error", () => {
+  for (const p of ["power-bank-check.html", "pt/power-bank-aviao.html"]) assert.match(read(p), /id="volt"[^>]*value="3\.7"/, p);
+  const run = (mah) => {
+    const els = {}, on = {}, el = (i) => els[i] || (els[i] = { value: { mah, volt: "3.7", wh: "" }[i], innerHTML: "", addEventListener() {} });
+    const ctx = vm.createContext({ window: {}, document: { getElementById: el, addEventListener: (e, f) => { on[e] = f; } } });
+    vm.runInContext(read("power-bank-check.js"), ctx); on.DOMContentLoaded();
+    return el("result").innerHTML;
+  };
+  assert.match(run("20000"), /(?<!\d)74 Wh/);
+  assert.doesNotMatch(run(""), /Enter both|err/);
+});

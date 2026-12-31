@@ -82,6 +82,10 @@
       res.appendChild(tbl);
     }
 
+    // A US visitor types 22, 14, 9: start on inches and pounds there. A box the browser already refilled stays.
+    if (navigator.language === "en-US" && $("co-l").value === "55" && $("co-w").value === "40" && $("co-h").value === "20" && $("co-u").value === "cm") {
+      $("co-l").value = 22; $("co-w").value = 14; $("co-h").value = 9; $("co-u").value = "in"; $("co-wu").value = "lb";
+    }
     ["co-l", "co-w", "co-h", "co-kg", "co-u", "co-wu"].forEach(function (i) { $(i).addEventListener("input", render); });
     fetch("/data/carry-on-limits.json").then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (j) { data = j; render(); }).catch(function () { res.innerHTML = "<span data-no-result>The airline data did not load. Reload the page to try again.</span>"; });

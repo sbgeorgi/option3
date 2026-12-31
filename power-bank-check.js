@@ -11,7 +11,7 @@
       if (!(isFinite(w) && w > 0)) throw new Error("Enter a Wh rating above 0.");
       return w;
     }
-    if (mah === "" && volt === "") return null;
+    if (mah === "") return null; // the volts box starts filled in
     var m = Number(mah), v = Number(volt);
     if (!(m > 0 && v > 0 && isFinite(m) && isFinite(v))) throw new Error("Enter both mAh and volts above 0, or enter Wh.");
     return m * v / 1000;

@@ -27,9 +27,20 @@
   // One entry per useful line, in order, de-duplicated, at most `max`: {name, weekday (0=Sunday), min (minutes after midnight)}; weekday and min are null when the plan gives none.
   // Free text is a guess: the user can edit the box and rerun. `start` is the weekday of Day 1 when the user knows it.
   function scan(text, max, start, keep) {
-    var seen = {}, out = [], day = null, headWd = null, headCity = null;
-    String(text || "").split(/\r?\n/).forEach(function (raw) {
+    var seen = {}, out = [], day = null, headWd = null, headCity = null, first = true;
+    String(text || "").split(/\r?\n/).forEach(function (raw, i, lines) {
       if (out.length >= (max || MAX_LINES)) return;
+      if (!(keep && Object.prototype.hasOwnProperty.call(keep, raw.trim()))) {
+        var title = first && raw.trim() !== "";
+        if (title) first = false;
+        if (title && planTitle(raw) && lines.slice(i + 1).join("").trim()) return;
+        var link = /^\W*(https?:\/\/\S+)\s*$/i.exec(raw), named = link && /\/maps\/place\/([^\/@?]+)/.exec(link[1]);
+        if (link && !named) return; // a bare link names no place
+        if (named) try { raw = decodeURIComponent(named[1].replace(/\+/g, " ")); } catch (e) { return; }
+        if (/^\W*dates?\s*:/i.test(raw) || /^\W*made with\b.*nomadswipe\.com/i.test(raw)) return; // our template's Copy text
+        if (/^\W*city\s*:/i.test(raw)) { headCity = known(raw); return; }
+        if (raw.indexOf("|") > -1 && /^[\s|:-]*-[\s|:-]*$/.test(lines[i + 1] || "") && lines[i + 1].indexOf("|") > -1) return; // a table's header row
+      }
       var dm = /^\W*day\s*(\d+)/i.exec(raw);
       if (dm) { day = +dm[1]; headWd = dayOf(raw); headCity = headingCity(raw, text); return; } // "Day 2: ..." lines are headings, not places
       if (cityHeading(raw)) headCity = known(raw);
@@ -40,9 +51,12 @@
         .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")      // markdown links keep their text
         .replace(/[*_`#>~]+/g, " ")
         .replace(/^\s*(?:[-•·+]|\d+[.)])\s+/, "");
+      var row = /^\s*\|/.test(s); // a table row: the place is its first cell that is no number or time
+      if (row) s = s.replace(/^[\s|]+/, "").replace(/^\d+\s*\|\s*/, "");
       var min = timeOf(s);
       s = s.replace(/^\s*\d{1,2}(?::\d{2}\s*(?:am|pm)?|\s*(?:am|pm))(?:\s*(?:-|–|—|to)\s*\d{1,2}(?::\d{2})?\s*(?:am|pm)?)?\s*[:\-–—]?\s*/i, "")
         .trim();
+      if (row || s.charAt(0) === "|") s = s.replace(/^[\s|]+/, "").split("|")[0].trim();
       s = s.replace(LEAD, "").replace(LEAD, "").replace(/^the\s+/i, "");
       s = s.replace(/^([^|]+?)\s*\|[^|]*\|\s*(.+)$/, "$1, $2"); // "Place | category | area" (the prompt-pack format) -> "Place, area"; the area gives the city fallback
       s = s.replace(/(^|,\s*)(St|Ste|Mt|Ft|Dr|Av)\.\s+(?=\S)/g, "$1$2 "); // "St. Peter's Basilica" is one name, not a sentence end
@@ -167,6 +181,15 @@
     "osaka|hiroshima|nagoya|fukuoka|sapporo|kanazawa|seoul|busan|taipei|hong kong|singapore|kuala lumpur|hanoi|ho chi minh city|da nang|hoi an|siem reap|phnom penh|luang prabang|phuket|krabi|koh samui|pai|bali|ubud|" +
     "boston|philadelphia|miami|orlando|new orleans|nashville|austin|dallas|houston|denver|seattle|los angeles|san diego|las vegas|phoenix|washington dc|toronto|montreal|quebec city|vancouver|" +
     "cancun|tulum|oaxaca|guadalajara|puebla|merida|bogota|medellin|cartagena|lima|cusco|quito|santiago|mendoza|montevideo|iguazu|bariloche|rio de janeiro|sao paulo|florianopolis|salvador";
+  // "Rome 3 days", "3 days in Rome", "Rome and Florence": the plan's own title, not a place. "Rome" alone and "Paris Las Vegas" (a hotel) stay.
+  var TRIP = /^(?:\d+|an?|the|my|our|in|to|and|for|of|with|trip|trips|itinerary|plan|guide|travel|holiday|holidays|vacation|getaway|break|city|long|weekend|days?|nights?|weeks?|spring|summer|autumn|fall|winter)$/;
+  function planTitle(raw) {
+    var t = " " + norm(String(raw).replace(/[,+\/\u2192\u2013\u2014-]/g, " and ")).replace(/ /g, "  ") + " ", had = t;
+    BASE.concat(MORE, Object.keys(ALIAS)).map(norm).concat(TOWNS.split("|")).sort(function (a, b) { return b.length - a.length; })
+      .forEach(function (c) { t = t.split(" " + c.replace(/ /g, "  ") + " ").join(" "); });
+    var rest = t.trim().split(/\s+/);
+    return t !== had && rest[0] !== "" && rest.every(function (w) { return TRIP.test(w); });
+  }
   function mixedPlan(text) {
     var lines = String(text).split("\n"), city = "\\b(?:" + BASE.concat(MORE, Object.keys(ALIAS)).join("|") + ")\\b", town = "\\b(?:" + TOWNS + ")\\b";
     for (var i = 0; i < lines.length; i++) {
