@@ -105,4 +105,5 @@ test("a bag at the inch size the airline prints passes; a real overshoot still f
   assert.equal(st("tap", "cabin", 22, 16, 10), "pass-size-only");
   assert.equal(st("tap", "cabin", 22.1, 16, 10), "size");
   assert.equal(fit(cm([55.1, 40, 23]), by("finnair").cabin).status, "size");
+  assert.equal(st("american", "cabin", 22, 14.2, 9.1), "size"); // the airline prints 14 x 9 in itself
 });

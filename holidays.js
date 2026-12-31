@@ -48,11 +48,14 @@
       out.push(Object.assign({}, h, { date: real }), Object.assign({}, h, { name: h.name + ', day off', localName: h.localName === h.name ? h.name + ', day off' : h.localName }));
     });
     if (cc === 'JP' && list.some(function (h) { return h.date === '2027-03-21'; })) out.push(Object.assign({}, list[0], { date: '2027-03-22', name: 'Vernal Equinox Day, day off', localName: '休日' })); // cao.go.jp list
+    if (cc === 'KR') list.forEach(function (h) { if (h.date === '2027-02-08' && h.name === 'Lunar New Year') out.push(Object.assign({}, h, { date: '2027-02-07' })); }); // the day itself is a Sunday, the 9th is the day off for it
     return out;
   }
   function corrected(cc, list) {
     return weekends(cc, list).map(function (h) {
       if (cc === 'TR' && /^2027-03-1[0-2]$/.test(h.date) && /^Eid al-Fitr/.test(h.name)) return Object.assign({}, h, { date: '2027-03-' + ('0' + (+h.date.slice(8) - 1)).slice(-2) }); // Diyanet: 9 to 11 March
+      if (cc === 'KR' && h.date === '2027-02-09' && h.name === 'Lunar New Year') return Object.assign({}, h, { name: 'Lunar New Year, day off' });
+      if (cc === 'AU' && h.name === 'Anzac Day') return Object.assign({}, h, /-04-25$/.test(h.date) ? { global: true, counties: null } : { name: 'Anzac Day, day off' }); // 25 April is a holiday in every state
       if (cc === 'MX' && /-04-30$/.test(h.date) && h.name === 'Labour Day') return Object.assign({}, h, { date: h.date.slice(0, 4) + '-05-01' });
       if (cc === 'MX' && /-12-31$/.test(h.date) && h.name === "New Year's Day") return Object.assign({}, h, { date: (+h.date.slice(0, 4) + 1) + '-01-01' });
       if (cc === 'BR' && h.name === 'Corpus Christi') return Object.assign({}, h, { types: ['Optional'] });
