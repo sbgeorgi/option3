@@ -111,7 +111,7 @@
       periods: [
         { id: "high", label: "Nights to 31 March 2027, except January" },
         { id: "low", label: "Nights in January 2027 (low season)", month: "01" },
-        { id: "apr27", label: "Nights from 1 April 2027", from: "2027-04-01", asOf: "2026-12-31" }
+        { id: "apr27", label: "Nights from 1 April 2027 (historic centre, Giudecca and islands only)", from: "2027-04-01", asOf: "2026-12-31" }
       ],
       bands: [
         { id: "h1", label: "1-star hotel, historic centre", cents: 100, halfCents: 50, lowCents: 70, lowHalfCents: 30, aprCents: 400, aprHalfCents: 200 },
@@ -124,7 +124,7 @@
         { id: "r3", label: "Tourist rental, A/4, A/5", cents: 300, halfCents: 150, lowCents: 210, lowHalfCents: 100, aprCents: 750, aprHalfCents: 370 }
       ],
       rule: "Overnight tax per person per night, for up to 5 consecutive nights. Hotels in the historic centre, Giudecca and the main hotel islands. Stays to 31 March 2027, January excepted: 1 star 1.00; 2 stars 2.00; 3 stars 3.50; 4 stars 4.50; 5 stars 5.00; tourist rentals anywhere in the municipality 5.00, 4.00 or 3.00 by cadastral category; January rates are lower. From 1 April 2027: 1 star 4.00; 2 stars 5.00; 3 stars 7.00; 4 stars 8.00; 5 stars 9.50; tourist rentals in the historic centre, Giudecca and the islands 7.50, whatever the category. Children under 10 are exempt and those aged 10 to 16 pay a reduced rate.",
-      notes: ["The city's day-visitor access fee is a different charge and is not calculated here.", "Other lodging types and the lower rates for the mainland and for the Lido and other lagoon islands (from April 2027 in October to March) are not offered here.", "A stay that crosses 31 December 2026, 1 February 2027 or 1 April 2027 has nights in two periods: work out each part on its own."],
+      notes: ["The city's day-visitor access fee is a different charge and is not calculated here.", "Other lodging types and the lower rates for the mainland and for the Lido and other lagoon islands (from April 2027 in October to March) are not offered here.", "A stay that crosses 31 December 2026, 1 February 2027 or 1 April 2027 has nights in two periods: work out each part on its own, and count at most 5 nights in all."],
       source: "https://www.comune.venezia.it/it/content/tariffe-ids-dal-19052020", sourceLabel: "Comune di Venezia: Tariffe IDS (in Italian)"
     },
     vienna: {
