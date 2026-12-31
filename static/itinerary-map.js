@@ -3,7 +3,7 @@
   var MAX_LINES = 40;
   var GEO = "https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=";
   // Open-Meteo knows towns, not venues (a 12-name probe placed 4 and put Sagrada Familia in Chile); Photon searches OSM POIs, biased to the trip's city.
-  var PHOTON = "https://photon.komoot.io/api/?limit=1&lang=en&q=";
+  var PHOTON = "https://photon.komoot.io/api/?limit=5&lang=en&q=";
   // Verbs and meal words that start an itinerary line but are not part of the place name.
   var LEAD = /^(?:(?:morning|noon|afternoon|evening|night|lunch|dinner|breakfast|brunch|mañana|mediodía|tarde|noche|desayuno|almuerzo|comida|cena|manhã|noite|almoço|jantar|café da manhã|matin|midi|après-midi|soir|soirée|petit[- ]déjeuner|déjeuner|dîner|morgens?|vormittags?|mittags?|nachmittags?|abends?|frühstück|mittagessen|abendessen)\s*[:\-–—]\s*|(?:desayuno|almuerzo|comida|cena|almoço|jantar|café da manhã|petit[- ]déjeuner|déjeuner|dîner|frühstück|mittagessen|abendessen|visita|visite|besuch)\s+(?:en el|en la|en|al|a la|a|no|na|em|ao|à la|à|au|chez|du|de la|des|der|im|in der|in|am|bei)\s+|(?:visit|explore|see|walk to|walk through|stop at|check out|check in at|lunch at|dinner at|breakfast at|drinks at|head to|go to|arrive in|arrive at|tour(?!\s+(?:eiffel|montparnasse|de|du|saint)\b)|stroll through|stroll along)\s+)/i;
 
@@ -126,8 +126,29 @@
     });
     return out;
   }
+  // Three shapes the scanner alone reads as nothing: chat lines ("[12/28/26, 9:15 PM] Ben: Belem Tower"), a plan of only "Day 1: A, B" lines, one line of names.
+  function unfold(text, keep) {
+    var kept = function (l) { return keep && Object.prototype.hasOwnProperty.call(keep, l.trim()); };
+    var bare = function (s) { return cityHeading(s) || TOWNLIST.indexOf(norm(s)) > -1; };
+    var parts = function (s) { return s.split(/\s*[,;]\s*/).map(function (p) { return p.replace(/^.*:\s*/, "").replace(/\.$/, "").trim(); }).filter(Boolean); };
+    var named = function (p) { return !/^\p{Ll}/u.test(p); };
+    var lines = String(text || "").split(/\r?\n/).map(function (l) {
+      return kept(l) ? l : l.replace(/^[\u200e\s]*\[?\d{1,4}[.\/-]\d{1,2}[.\/-]\d{1,4},?\s+\d{1,2}[:.]\d{2}(?:[:.]\d{2})?\s*(?:[ap]\.?\s?m\.?)?(?:\]|\s+-)\s*[^:]{1,40}:\s+/i, "");
+    });
+    var full = lines.filter(function (l) { return l.trim(); }), rest = DAYLINE.test(full[0]) ? full : full.slice(1);
+    if (full.length === 1 && !kept(full[0]) && !/[\d:|()]/.test(full[0])) {
+      var p = parts(full[0]);
+      // shortcut: five names or more, so an address in four parts stays whole; four places on one line stay one entry
+      if (p.length > 4 && p.every(named) && !p.some(bare)) return p.join("\n");
+    }
+    if (rest.length && rest.every(function (l) { return DAYLINE.test(l) && !kept(l); })) return lines.map(function (l) {
+      var m = DAYLINE.test(l) && /^\W*\p{L}+\s*\d+\s*[:\-–—]\s*(\S.*)$/u.exec(l);
+      return m ? [l].concat(parts(m[1]).filter(function (x) { return named(x) && !bare(x) && dayOf(x) == null && !/^(?:arriv|depart|travel|fly|flight|free|rest|relax|return|home|check|leisure|drive|transfer|train)/i.test(x); }).map(function (x) { return "- " + x; })).join("\n") : l;
+    }).join("\n");
+    return lines.join("\n");
+  }
   function splitLines(text, max) { return scan(text, max).map(function (x) { return x.name; }); }
-  function parseStops(text, max, start, keep) { return scan(text, max, start, keep); }
+  function parseStops(text, max, start, keep) { return scan(unfold(text, keep), max, start, keep); }
 
   // ---- Reality check: match stops to the deck snapshot (data/place-status-*.json) and test stored hours against the planned day and time.
   var norm = function (s) {
@@ -357,8 +378,12 @@
     return PHOTON + encodeURIComponent(q) + (bias ? "&lat=" + bias.lat + "&lon=" + bias.lon : "");
   }
   // Photon GeoJSON -> the Open-Meteo result shape the page already reads; null when nothing was found.
-  function fromPhoton(j) {
-    var f = j && j.features && j.features[0];
+  // With the trip's city known, the best-ranked hit within about 200 km wins: Photon puts Recoleta cemetery in Asuncion first, also for Buenos Aires.
+  function fromPhoton(j, bias) {
+    var all = j && j.features || [], f = bias && all.filter(function (x) {
+      var c = x.geometry && x.geometry.coordinates;
+      return c && Math.abs(c[1] - bias.lat) < 2 && Math.abs(c[0] - bias.lon) < 2 / Math.max(0.2, Math.cos(bias.lat * Math.PI / 180));
+    })[0] || all[0];
     if (!f || !f.geometry || !f.geometry.coordinates) return null;
     var pr = f.properties || {}, c = f.geometry.coordinates;
     return { name: pr.name || pr.city || pr.street || "", latitude: c[1], longitude: c[0],
@@ -518,7 +543,7 @@
         if (t) await sleep(1500);
         var r = await fetch(photonUrl(q, bias));
         if (r.status === 503) continue;
-        hit = r.ok ? fromPhoton(await r.json()) : null;
+        hit = r.ok ? fromPhoton(await r.json(), bias) : null;
         break;
       } catch (e) { break; }
     }
