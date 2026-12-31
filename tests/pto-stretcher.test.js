@@ -25,7 +25,9 @@ function brute(holidays, L) {
 test("plan matches exhaustive search for every country and 1-12 leave days", () => {
   for (const [cc, c] of Object.entries(data.countries)) for (let L = 1; L <= 12; L++) {
     const p = plan(c.holidays, L);
-    assert.equal(p.reduce((s, w) => s + w.days, 0), brute(c.holidays, L), `${cc} L=${L}`);
+    const best = brute(c.holidays, L); // 0 = no off-to-off break fits: plan() then extends one, tested below
+    if (best) assert.equal(p.reduce((s, w) => s + w.days, 0), best, `${cc} L=${L}`);
+    else assert.ok(cc === "GB" && L <= 2 && p.length, `${cc} L=${L}`);
   }
 });
 
@@ -55,6 +57,12 @@ test("US: Friday 31 December 2027 is off, so a break can run to Sunday 2 January
 test("UK: 3 leave days give 10 days off, up to the substitute bank holiday on Monday 3 January 2028", () => {
   const p = plan(data.countries.GB.holidays, 3);
   assert.deepEqual(p.map((w) => [w.start, w.end, w.days]), [["2027-12-25", "2028-01-03", 10]]);
+});
+
+test("UK: 1 or 2 leave days, too few to bridge, are added beside the Easter and Christmas bank holidays", () => {
+  const got = (L) => plan(data.countries.GB.holidays, L).map((w) => [w.start, w.end, w.days, w.leave.join()]);
+  assert.deepEqual(got(1), [["2027-03-25", "2027-03-29", 5, "2027-03-25"]]);
+  assert.deepEqual(got(2), [["2027-03-25", "2027-03-29", 5, "2027-03-25"], ["2027-12-24", "2027-12-28", 5, "2027-12-24"]]);
 });
 
 test("input outside 1-40 days is rejected", () => {

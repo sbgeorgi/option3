@@ -13,16 +13,17 @@
   }
 
   // Maximal windows [a,b] that start and end on an off day, are bounded by working days, and cost 1..L leave days.
-  function windows(off, L) {
+  // With `edge`, a window may also start or end on a leave day next to its off days.
+  function windows(off, L, edge) {
     var pre = [0], out = [];
     for (var i = 0; i < N; i++) pre.push(pre[i] + (off[i] ? 0 : 1));
     for (var a = 0; a < N; a++) {
-      if (!off[a] || (a > 0 && off[a - 1])) continue;
+      if ((!edge && !off[a]) || (a > 0 && off[a - 1])) continue;
       for (var b = a; b < N; b++) {
-        if (!off[b] || (b < N - 1 && off[b + 1])) continue;
+        if ((!edge && !off[b]) || (b < N - 1 && off[b + 1])) continue;
         var c = pre[b + 1] - pre[a];
         if (c > L) break;
-        if (c >= 1) out.push({ a: a, b: b, cost: c, len: b - a + 1 });
+        if (c >= 1 && b - a + 1 > c) out.push({ a: a, b: b, cost: c, len: b - a + 1 });
       }
     }
     return out;
@@ -33,6 +34,7 @@
     L = Math.floor(L);
     if (!(L >= 1 && L <= 40)) throw new Error("Enter between 1 and 40 leave days.");
     var d = offDays(holidays), ws = windows(d.off, L), byEnd = {};
+    if (!ws.length) ws = windows(d.off, L, true); // too little leave to bridge two days off (UK, 1-2 days): extend one
     ws.forEach(function (w) { (byEnd[w.b] = byEnd[w.b] || []).push(w); });
     var f = [], pick = [], i, l;
     for (i = 0; i <= N; i++) { f.push(new Array(L + 1).fill(0)); pick.push(new Array(L + 1).fill(null)); }
@@ -140,8 +142,8 @@
       try {
         var c = data.countries[sel.value], wins = plan(c.holidays, +days.value), used = {};
         var total = wins.reduce(function (s, w) { return s + w.days; }, 0), cost = wins.reduce(function (s, w) { return s + w.cost; }, 0);
-        if (!wins.length) return say("<p>No break fits in " + esc(days.value) + " leave days.</p>");
-        say('<p class="ok">' + cost + " leave days become " + total + " days off in " + wins.length + " break" + (wins.length > 1 ? "s" : "") + " (" + esc(c.name) + ", 2027 holidays).</p><ol class=\"pto\">" + wins.map(function (w) {
+        if (!wins.length) return say("<p>No break fits in " + esc(days.value) + " leave day" + (+days.value > 1 ? "s" : "") + ".</p>");
+        say('<p class="ok">' + cost + (cost > 1 ? " leave days become " : " leave day becomes ") + total + " days off in " + wins.length + " break" + (wins.length > 1 ? "s" : "") + " (" + esc(c.name) + ", 2027 holidays).</p><ol class=\"pto\">" + wins.map(function (w) {
           var cs = cities(w, data.cities, c.region, used, 2);
           return "<li><strong>" + nice(w.start) + " to " + nice(w.end) + ": " + w.days + " days off</strong> for " + w.cost + " leave day" + (w.cost > 1 ? "s" : "") + ".<br>Take off: " + w.leave.map(nice).join(", ") +
             (w.holidays.length ? ".<br>Holidays inside: " + w.holidays.map(function (h) { return esc(h[1]) + " (" + nice(h[0]) + ")"; }).join(", ") : "") +
