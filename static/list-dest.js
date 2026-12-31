@@ -1,8 +1,9 @@
 // Points the page's Play/app links at the deck city a pasted or imported list names most: /go/...?d=<slug> puts nsdest=<slug> in the
-// Play install referrer, and the app opens its first deck on that city. shortcut: the 10 cities of data/place-status-*.json; add a city when the deck grows.
+// Play install referrer, and the app opens its first deck on that city. shortcut: the cities of data/place-status-*.json; add a city when the deck grows.
 (function (root) {
   var CITIES = { "athens": "athens", "barcelona": "barcelona", "buenos aires": "buenos-aires", "chiang mai": "chiang-mai", "chicago": "chicago", "lisbon": "lisbon",
-    "mexico city": "mexico-city", "new york city": "new-york-city", "new york": "new-york-city", "nyc": "new-york-city", "porto": "porto", "tucson": "tucson" };
+    "mexico city": "mexico-city", "new york city": "new-york-city", "new york": "new-york-city", "nyc": "new-york-city", "porto": "porto", "tucson": "tucson",
+    "bangkok": "bangkok", "london": "london", "madrid": "madrid", "paris": "paris", "rome": "rome", "san francisco": "san-francisco", "tokyo": "tokyo" };
   var norm = function (s) { return " " + String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " "; };
   // City slug named most often in the text (ties: first listed); "" when none.
   function destFor(text) {

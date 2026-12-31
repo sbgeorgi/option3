@@ -27,11 +27,12 @@
   // One entry per useful line, in order, de-duplicated, at most `max`: {name, weekday (0=Sunday), min (minutes after midnight)}; weekday and min are null when the plan gives none.
   // Free text is a guess: the user can edit the box and rerun. `start` is the weekday of Day 1 when the user knows it.
   function scan(text, max, start, keep) {
-    var seen = {}, out = [], day = null, headWd = null;
+    var seen = {}, out = [], day = null, headWd = null, headCity = null;
     String(text || "").split(/\r?\n/).forEach(function (raw) {
       if (out.length >= (max || MAX_LINES)) return;
       var dm = /^\W*day\s*(\d+)/i.exec(raw);
-      if (dm) { day = +dm[1]; headWd = dayOf(raw); return; } // "Day 2: ..." lines are headings, not places
+      if (dm) { day = +dm[1]; headWd = dayOf(raw); headCity = headingCity(raw); return; } // "Day 2: ..." lines are headings, not places
+      if (cityHeading(raw)) headCity = known(raw);
       if (/^\W*week\s*\d+/i.test(raw)) return;
       if (/nomadswipe\.com\/itinerary-to-map/i.test(raw)) return; // the prompt pack's closing map link is not a place
       if (/^[\W_]*(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday)[\W_]*$/i.test(raw)) { headWd = dayOf(raw); return; }
@@ -53,7 +54,9 @@
       seen[key] = 1;
       var wd = dayOf(raw);
       if (wd == null) wd = headWd != null ? headWd : (day != null && start != null ? (start + day - 1) % 7 : null);
-      out.push({ name: s, weekday: wd, min: min });
+      var stop = { name: s, weekday: wd, min: min };
+      if (headCity) stop.city = headCity;
+      out.push(stop);
     });
     return out;
   }
@@ -76,8 +79,17 @@
     return out.length ? out : null;
   }
 
-  // Exact name wins; otherwise the shortest deck name that contains the whole query as words (query at least 60% of it, so "Sagrada Família" does not land on a café named after it). shortcut: no fuzzy spelling, upgrade if misses pile up.
-  function matchPlace(name, places, cities) {
+  // Words a name may carry or lack without meaning another place; KIND words alone never identify a place.
+  var EXTRA = /^(?:the|a|an|of|de|del|da|di|do|la|le|les|el|du|des|y|and|basilica)$/;
+  var KIND = /^(?:museum|basilica|cathedral|church|temple|park|tower|market|palace|castle|gallery|garden|gardens|square|station|bridge|beach|cafe|coffee|bar|restaurant|hotel|house|hall|center|centre|central|street|old|new|city|town|national|royal|art|modern|food)$/;
+  function key(n, city) {
+    var t = " " + n + " ";
+    Object.keys(ALIAS).filter(function (a) { return ALIAS[a] === city; }).concat(city).forEach(function (c) { t = t.split(" " + norm(c) + " ").join(" "); });
+    return t.trim().split(" ").filter(function (w) { return w && !EXTRA.test(w); });
+  }
+
+  // Exact name wins, then the same name once the city and filler words are dropped from both; otherwise the shortest deck name that contains the whole query as words (query at least 60% of it, so "Sagrada Família" does not land on a café named after it). Containment only in the first snapshot: in the newer files an area name ("Covent Garden") would land on a venue. shortcut: no fuzzy spelling or translation, upgrade if misses pile up.
+  function matchPlace(name, places, cities, asIs) {
     var q = norm(String(name).split(",")[0]);
     if (q.length < 5) return null;
     var best = null, bs = 0;
@@ -86,9 +98,73 @@
       if (cities && cities.indexOf(p.k) < 0) continue;
       var n = p._n || (p._n = norm(p.n));
       if (n === q) return p;
-      if ((" " + n + " ").indexOf(" " + q + " ") > -1 && q.length / n.length >= 0.6 && q.length / n.length > bs) { best = p; bs = q.length / n.length; }
+      var qk = key(q, p.k);
+      if (qk.every(function (w) { return KIND.test(w); })) continue;
+      var score = !asIs && qk.join(" ") === key(n, p.k).join(" ") ? 1 + 1 / n.length : !p._x && BASE.indexOf(p.k) > -1 && (" " + n + " ").indexOf(" " + q + " ") > -1 && q.length / n.length >= 0.6 ? q.length / n.length : 0;
+      if (score > bs) { best = p; bs = score; }
     }
     return best;
+  }
+
+  // The first snapshot holds BASE; MORE files (new cities, plus Barcelona cards added since) are fetched only when the text names the city (the first one is already 480 KB).
+  var BASE = ["Athens", "Barcelona", "Buenos Aires", "Chiang Mai", "Chicago", "Lisbon", "Mexico City", "New York City", "Porto", "Tucson"];
+  var MORE = ["Bangkok", "Barcelona", "Kyoto", "London", "Madrid", "Munich", "Paris", "Rome", "San Francisco", "Tokyo"];
+  function known(text) { return citiesIn(text, BASE.concat(MORE).map(function (k) { return { k: k }; })); }
+  var isBase = function (c) { return BASE.indexOf(c) > -1; };
+  // Words that are not places: dates, times, parts of a day or plan, and the countries and states of the known cities.
+  var NOTPLACE = /^(?:\d+(?:st|nd|rd|th|am|pm|h)?|am|pm|noon|midnight|(?:mon|tues|wednes|thurs|fri|satur|sun)days?|mon|tue|wed|thu|fri|sat|sun|january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec|days?|nights?|morning|afternoon|evening|arrival|arrive|arriving|departure|depart|departing|check|in|out|at|on|the|a|an|of|and|or|to|from|for|with|near|then|optional|free|rest|explore|exploring|sightseeing|highlights|tour|trip|walk|walking|lunch|dinner|breakfast|brunch|drinks|coffee|museums?|art|history|culture|food|markets?|shopping|parks|old|town|city|center|centre|first|last|final|welcome|back|home|flight|travel|relax|leisure|france|uk|united|kingdom|england|japan|italy|usa|us|states|america|spain|germany|thailand|greece|argentina|mexico|portugal|ny|il|az|ca)$/;
+  function elsewhere(s) {
+    var t = " " + norm(s) + " ";
+    (known(s) || []).concat(Object.keys(ALIAS)).forEach(function (c) { t = t.split(" " + norm(c) + " ").join(" "); });
+    return t.trim().split(" ").some(function (w) { return w && !NOTPLACE.test(w); });
+  }
+  // A day heading's cities; [] when it names a place that is not a known city (also "London to Oxford"), null when it names none.
+  function headingCity(raw) {
+    var cities = known(raw);
+    return elsewhere(raw) && (!cities || /\b(?:to|day trip)\b/i.test(raw)) ? [] : cities;
+  }
+  // The city the last place after a comma names ("Pantheon, Rome"); [] when that place is not a known city, null when none.
+  function lineCity(line) {
+    var parts = String(line).split(",").slice(1);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var cities = known(parts[i]);
+      if (cities) return cities;
+      if (elsewhere(parts[i])) return [];
+    }
+    return null;
+  }
+  // A line that only titles a part of the plan with a city: "Rome", "## Paris", "Paris - Day 1", "Monday in Porto:".
+  function cityHeading(raw) {
+    var cities = known(raw);
+    if (!cities) return false;
+    if (/^\s*#|:\W*$/.test(raw)) return true;
+    var t = " " + norm(raw) + " ";
+    cities.concat(Object.keys(ALIAS)).forEach(function (c) { t = t.split(" " + norm(c) + " ").join(" "); });
+    return t.trim().split(" ").every(function (w) { return /^(?:|\d+(?:st|nd|rd|th)?|days?|nights?|in|and|to|trip|(?:mon|tues|wednes|thurs|fri|satur|sun)day|january|february|march|april|may|june|july|august|september|october|november|december)$/.test(w); });
+  }
+  // Which city's card a line means: the line's own city, else its heading's (`head`), else the plan's only city. With two or
+  // more to choose from, a name found in more than one matches nothing. When neither line nor heading says a city and none of
+  // the first ten is named, those ten are searched too ("Cafe Paris" must not hide the Acropolis Museum), by the name as it
+  // stands: dropping their city from names would send a Paris plan's "Picasso Museum" to Barcelona.
+  function matchDeck(line, places, text, head) {
+    var said = lineCity(line) || head, scope = said || known(text), hit;
+    // A place we do not know: only what the tool matched before the newer files (the first snapshot, names as they stand).
+    if (said && !said.length) {
+      var old = (known(text) || []).filter(isBase);
+      return matchPlace(line, places.filter(function (p) { return !p._x; }), old.length ? old : null, true);
+    }
+    if (scope && scope.length > 1) {
+      var hits = scope.map(function (c) { return matchPlace(line, places, [c]); }).filter(Boolean);
+      if (hits.length > 1) return null;
+      hit = hits[0] || null;
+    } else hit = matchPlace(line, places, scope);
+    return hit || said || !scope || scope.some(isBase) ? hit : matchPlace(line, places, BASE, true);
+  }
+  function deckFiles(text) {
+    var named = known(text) || [];
+    var files = MORE.filter(function (c) { return named.indexOf(c) > -1; }).map(function (c) { return "/data/place-status-2026-12-" + norm(c).replace(/ /g, "-") + ".json"; });
+    if (!files.length || named.some(isBase)) files.unshift("/data/place-status-2026-12.json");
+    return files;
   }
 
   // Stored hours "Mo 9 AM - 5 PM;Tu Closed;We Noon - 2:30 PM 7 PM - 10:30 PM" -> {0..6: {r: [[start, end]], text, ok}}; end past 1440 spills into the next day.
@@ -277,20 +353,22 @@
   }
 
   var api = { pinsFromHash: pinsFromHash, mapLink: mapLink, parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, hashParam: hashParam, openedHash: openedHash, queriesIn: queriesIn, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
-    queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, photonUrl: photonUrl, fromPhoton: fromPhoton, deckSummary: deckSummary, MAX_LINES: MAX_LINES };
+    queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, photonUrl: photonUrl, fromPhoton: fromPhoton, deckSummary: deckSummary, deckFiles: deckFiles, matchDeck: matchDeck, MAX_LINES: MAX_LINES };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var linkHash = openedHash(location, typeof history === "undefined" ? null : history);
-  var found = [], map, layer, deck, linked = [], preset = {}, fromLink; // preset: line -> {latitude, longitude} from .ics GEO or the link's pins, skips the geocoder
+  var found = [], map, layer, snaps = {}, linked = [], preset = {}, fromLink; // preset: line -> {latitude, longitude} from .ics GEO or the link's pins, skips the geocoder
   var pinOf = function (l) { return Object.prototype.hasOwnProperty.call(preset, l) ? preset[l] : null; };
   var SRC = "Source: NomadSwipe deck, hours as of ";
 
-  // The snapshot is fetched once; a failure only turns the reality check off.
-  function loadDeck() {
-    deck = deck || fetch("/data/place-status-2026-12.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return null; });
-    return deck;
+  // Each snapshot file is fetched once; a failure only turns the reality check off for its cities.
+  function loadDeck(files) {
+    return Promise.all(files.map(function (url) {
+      return snaps[url] = snaps[url] || fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (d) { d.places.forEach(function (p) { p._d = d.as_of; p._x = url !== "/data/place-status-2026-12.json"; }); return d.places; }).catch(function () { return []; });
+    })).then(function (parts) { var all = [].concat.apply([], parts); return all.length ? { places: all } : null; });
   }
 
   function meteo(q) {
@@ -326,7 +404,8 @@
       var p = document.createElement("p"), a = document.createElement("a");
       p.className = "deck-card";
       p.textContent = c.n + " of your " + total + " places are in our " + c.city + " deck. ";
-      a.href = "/go/app/deckcard/itinerary-to-map-" + c.slug + "?d=" + c.slug; // go.js puts it in the Play referrer, the app opens that deck
+      var d = window.nsListDest ? nsListDest.destFor(c.city) : ""; // only cities the app knows get ?d=
+      a.href = "/go/app/deckcard/itinerary-to-map-" + c.slug + (d ? "?d=" + d : ""); // go.js puts it in the Play referrer, the app opens that deck
       a.rel = "nofollow";
       a.textContent = "Swipe them in NomadSwipe";
       p.appendChild(a);
@@ -415,12 +494,12 @@
   async function run() {
     var status = $("status"), list = $("results"), go = $("go");
     var sd = $("start-day").value, stops = parseStops($("text").value, MAX_LINES, sd === "" ? null : +sd, preset);
-    var lines = stops.map(function (x) { return x.name; }), flagged = 0, snap = await loadDeck();
+    var lines = stops.map(function (x) { return x.name; }), flagged = 0;
     // The link's city counts while any line of the link is still in the box; after that the box is the user's own list.
     var kept = $("text").value.split("\n").some(function (l) { return l.trim() && linked.indexOf(l) > -1; });
     var own = $("text").value.split("\n").every(function (l) { return !l.trim() || linked.indexOf(l) > -1; });
     var city = kept ? hashParam(linkHash, "city").replace(/\s+/g, " ").trim().slice(0, 80) : "", all = $("text").value + "\n" + city;
-    var cities = snap ? citiesIn(all, snap.places) : null, hits = [], placed = [], bias = null;
+    var files = deckFiles(all), snap = await loadDeck(files), cities = snap ? citiesIn(all, snap.places) : null, hits = [], placed = [], bias = null;
     var dest = window.nsListDest && nsListDest.tag(all); // Play links carry the city the list names (nsdest)
     list.innerHTML = ""; found = [];
     $("exports").hidden = true; $("fix").hidden = true;
@@ -428,6 +507,9 @@
     if (!lines.length) { status.textContent = "Paste some text with place names first."; return; }
     go.disabled = true;
     if ($("deck-cards")) $("deck-cards").hidden = true;
+    // The first snapshot is large: after a new-city plan it is fetched only if a line without a city of its own is still unmatched.
+    var first = "/data/place-status-2026-12.json";
+    if (snap && files.indexOf(first) < 0 && stops.some(function (x) { var said = lineCity(x.name) || x.city; return said ? !said.length : !matchPlace(x.name, snap.places, cities); })) snap = await loadDeck(files.concat(first));
     try {
       if (cities && !lines.every(pinOf)) { var bc = await meteo(cities[0]).catch(function () { return null; }); if (bc) bias = { lat: bc.latitude.toFixed(2), lon: bc.longitude.toFixed(2) }; }
       for (var i = 0; i < lines.length; i++) {
@@ -445,7 +527,7 @@
           li.textContent = lines[i] + " → " + (hit.name || hit.latitude.toFixed(5) + ", " + hit.longitude.toFixed(5)) + (where ? ", " + where : "") + (approx ? " (approximate)" : "");
         } else li.textContent = lines[i] + " → not found";
         if (hit) li.appendChild(mapLinks(found[found.length - 1]));
-        var deckHit = snap && matchPlace(lines[i], snap.places, cities), chk = deckHit && checkStop(stops[i], deckHit);
+        var deckHit = snap && matchDeck(lines[i], snap.places, all, stops[i].city), chk = deckHit && checkStop(stops[i], deckHit);
         hits.push(deckHit);
         if (hit) placed.push(deckHit);
         if (chk) {
@@ -454,7 +536,7 @@
           fl.innerHTML = "<strong></strong> <span></span><small></small>";
           fl.firstChild.textContent = chk.flag ? "Check this stop:" : "Hours fit:";
           fl.children[1].textContent = chk.flag ? chk.reason : "matched \"" + deckHit.n + "\" in the deck.";
-          fl.lastChild.textContent = SRC + snap.as_of;
+          fl.lastChild.textContent = SRC + deckHit._d;
           li.appendChild(fl);
           if (chk.flag) flagged++;
         }
