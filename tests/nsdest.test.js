@@ -52,7 +52,7 @@ test("apply rewrites from the original href each time and restores it for an unk
 function page(file, search) {
   const made = {}, links = [];
   const el = (id) => made[id] || (made[id] = {
-    value: "", options: [], on: {},
+    value: id === "cx-amt" ? "1000" : "", options: [], on: {},
     add(o) { this.options.push(o); if (this.options.length === 1) this.value = o.value; },
     addEventListener(e, f) { this.on[e] = f; },
     set innerHTML(html) {
