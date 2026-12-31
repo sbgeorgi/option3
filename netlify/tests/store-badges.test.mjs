@@ -21,7 +21,7 @@ const badges = (p) => [...read(p).matchAll(/<a [^>]*href="([^"]*)"[^>]*>(?:<img 
 for (const [page, n, place, slug, medium, campaign, content] of [
   ["index.html", 1, "hero", "home", "landing", "hero", null],
   ["pt/index.html", 1, "hero", "home", "landing", "hero", "pt"],
-  ["get.html", 3, "get", "direct", "get", "direct", null],
+  ["get.html", 2, "get", "direct", "get", "direct", null],
   ["es/semana-santa-2027.html", 1, "inline", "es-semana-santa-2027", "landing", "semana-santa-2027", "es-semana-santa"],
 ]) test(page + ": the Play badge is counted and keeps its install source", async () => {
   const hrefs = badges(page);

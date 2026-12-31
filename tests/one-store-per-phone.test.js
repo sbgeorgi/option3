@@ -14,7 +14,7 @@ for (const f of ["index.html", "pt/index.html"]) {
     assert.ok(t.includes("html.ns-android #ios{display:none}"));
   });
 }
-for (const f of ["get.html", "es/get.html", "pt/get.html"]) {
+for (const f of ["get.html", "es/get.html", "pt/get.html", "de/get.html", "fr/get.html", "it/get.html", "id/get.html"]) {
   test(`${f} offers one store per phone, both on a computer`, () => {
     const t = read(f);
     const stores = (id) => [/\/go\/ios\//.test(panel(t, id)), /\/go\/play\//.test(panel(t, id))];
