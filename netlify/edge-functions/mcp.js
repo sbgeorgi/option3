@@ -1,5 +1,5 @@
 // Public read-only MCP server (Streamable HTTP, JSON-RPC over POST) for NomadSwipe place cards. Bc18b16.
-// Data: two anon-callable RPCs (sql/mcp-public-places.sql). Anon key is public by design.
+// Data: anon-callable RPCs (sql/mcp-*.sql). Anon key is public by design.
 const RPC = "https://xthxuinnbudldwklxlyr.supabase.co/rest/v1/rpc/";
 const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0aHh1aW5uYnVkbGR3a2x4bHlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNzEzMDIsImV4cCI6MjA0ODc0NzMwMn0.N0cETuqoMl0GGiEKdwpb-R2zXxU1wLE5BVoa0zocMuU";
 // App links go through /go (edge-functions/go.js): the tap is counted and d= puts the city into the Play install referrer.
@@ -92,6 +92,17 @@ const reply = (id, result, error, status = 200, extra = {}, data) =>
   new Response(JSON.stringify(error ? { jsonrpc: "2.0", id, error: { code: error[0], message: error[1], ...(data && { data }) } } : { jsonrpc: "2.0", id, result }),
     { status, headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "no-store", ...extra } });
 const text = (obj, isError) => ({ content: [{ type: "text", text: JSON.stringify(obj) }], isError: !!isError });
+// The RPCs match city names; these two short forms are not in the database.
+const rpcCity = (c) => ["nyc", "rio"].includes(rawSlug(c)) ? slug(c).replace(/-/g, " ") : c;
+// "&pins=lat,lon;;lat,lon", one slot per place, for the names that are our own cards in that city. Any failure: no pins.
+async function pinsFor(city, places) {
+  if (!city) return "";
+  try {
+    const at = new Map((await rpc("mcp_place_coords", { p_city: rpcCity(city), p_names: places })).map((r) => [r.name, r]));
+    const list = places.map((n) => { const r = at.get(n); return r && Number.isFinite(r.lat) && Number.isFinite(r.lon) ? r.lat.toFixed(5) + "," + r.lon.toFixed(5) : ""; });
+    return list.some(Boolean) ? "&pins=" + encodeURIComponent(list.join(";")) : "";
+  } catch { return ""; }
+}
 
 async function call(name, a) {
   if (name === "search_city_places") {
@@ -133,7 +144,7 @@ async function call(name, a) {
     if (city.length > 80) return bad("city must be at most 80 characters");
     const s = fold(city);
     // The page adds the city to each lookup itself (queriesIn in static/itinerary-map.js): on the line, its reader could cut it off.
-    return text({ map_url: "https://nomadswipe.com/itinerary-to-map.html?utm_source=mcp#text=" + encodeURIComponent(places.join("\n")) + (city ? "&city=" + encodeURIComponent(city) : ""),
+    return text({ map_url: "https://nomadswipe.com/itinerary-to-map.html?utm_source=mcp#text=" + encodeURIComponent(places.join("\n")) + (city ? "&city=" + encodeURIComponent(city) : "") + await pinsFor(city, places),
       city_url: DECKS.includes(s) ? "https://nomadswipe.com/cities/" + s + ".md" : null });
   }
   return null;

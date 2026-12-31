@@ -93,11 +93,11 @@ test("send-map link round-trips names and city through hashParam, and drops the 
 });
 
 // The whole page script on a fake DOM: a list arrives in the hash, gets placed, then #send-copy is clicked.
-async function sendPage({ text, city, ua = "Mozilla/5.0 (Linux; Android 14) Mobile", share, clipboard, deck = [], missing }) {
+async function sendPage({ text, city, ua = "Mozilla/5.0 (Linux; Android 14) Mobile", share, clipboard, deck = [], missing, pins, onGeo }) {
   const fs = require("fs"), path = require("path"), vm = require("vm");
   const els = {}, events = [], out = { events, els, shared: [], copied: [] };
   let init;
-  const el = () => { const e = { style: {}, value: "", children: [], appendChild(c) { e.firstChild = e.firstChild || c; } }; return e; };
+  const el = () => { const e = { style: {}, value: "", children: [], items: [], appendChild(c) { e.firstChild = e.firstChild || c; e.items.push(c); } }; return e; };
   const layer = { addTo: () => layer, clearLayers() {}, bindPopup: () => layer, getBounds: () => ({ pad() {} }) };
   const map = { setView: () => map, invalidateSize() {}, fitBounds() {} };
   const navigator = { userAgent: ua, maxTouchPoints: 0 };
@@ -105,9 +105,9 @@ async function sendPage({ text, city, ua = "Mozilla/5.0 (Linux; Android 14) Mobi
   if (clipboard) navigator.clipboard = { writeText: (t) => { out.copied.push(t); return clipboard(); } };
   const ctx = { navigator, URLSearchParams, AbortSignal, setTimeout: (f) => setTimeout(f, 0), prompt() {}, sessionStorage: { getItem: () => null },
     gtag: (...a) => events.push(a),
-    location: { hash: "#" + new URLSearchParams(city ? { text, city } : { text }) },
+    location: { hash: "#" + new URLSearchParams({ text, ...(city && { city }), ...(pins && { pins }) }) },
     document: { addEventListener: (n, f) => { if (n === "DOMContentLoaded") init = f; }, createElement: el, getElementById: (id) => (els[id] = els[id] || el()) },
-    fetch: async (u) => ({ ok: true, status: 200, json: async () => String(u).startsWith("/data/") ? { places: deck, as_of: "2026-12-14" }
+    fetch: async (u) => (onGeo && !String(u).startsWith("/data/") && onGeo(String(u)), { ok: true, status: 200, json: async () => String(u).startsWith("/data/") ? { places: deck, as_of: "2026-12-14" }
       : { features: missing && missing.test(decodeURIComponent(u)) ? [] : [{ geometry: { coordinates: [-9.1, 38.7] }, properties: { name: "Spot" } }] } }),
     L: { map: () => map, tileLayer: () => layer, layerGroup: () => layer, featureGroup: () => layer, marker: () => layer } };
   ctx.window = ctx;
@@ -186,4 +186,21 @@ test("/go sends the shared link to the tagged page and still counts it as copy o
     const res = await go(new Request(url.split("#")[0]), {});
     assert.equal(res.headers.get("location"), to);
   }
+});
+
+test("map_places pins: our names are placed as they are, uncut; junk pins are ignored; names stay text", async () => {
+  const { pinsFromHash, hashParam, openedHash } = require("../static/itinerary-map.js");
+  const h = "#" + new URLSearchParams({ text: "a\nb\nc\nd\ne", pins: "41.4,2.17;;91,0;1e1,2;<img>,1" });
+  assert.deepEqual(Object.keys(pinsFromHash(h)), ["a"]);
+  assert.deepEqual(Object.keys(pinsFromHash("#text=a")), []);
+  const text = "Cafe Uno - Gothic <b>\nZzyzx Tower", geocoded = [];
+  const p = await sendPage({ text, city: "Barcelona", pins: "41.38,2.17;", share: ok, onGeo: (u) => geocoded.push(u) });
+  const [mine, other] = p.els.results.items;
+  assert.equal(mine.textContent, "Cafe Uno - Gothic <b> → 41.38000, 2.17000");
+  assert.match(other.textContent, /^Zzyzx Tower → Spot/);
+  assert.ok(!geocoded.some((u) => /Cafe/.test(decodeURIComponent(u))));
+  await p.tap();
+  const hash = openedHash(new URL(p.shared[0].url), null);
+  assert.equal(hashParam(hash, "text"), text);
+  assert.equal(hashParam(hash, "pins"), "41.38,2.17;");
 });

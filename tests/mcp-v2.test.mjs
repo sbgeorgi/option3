@@ -37,3 +37,16 @@ test("get_city_summary answers every deck city, common spellings and unknown cit
   assert.equal((await ask("Rio")).page_url, "https://nomadswipe.com/cities/rio-de-janeiro.md");
   assert.equal("page_url" in (await ask("Constructor")), false);
 });
+
+test("map_places adds one pin slot per place for our own cards, and none when the lookup fails or returns junk", async () => {
+  const before = globalThis.fetch;
+  const url = async (rows) => {
+    globalThis.fetch = async () => new Response(JSON.stringify(rows), { status: rows ? 200 : 404 });
+    const { result } = await rpc("tools/call", { name: "map_places", arguments: { city: "Barcelona", places: ["Cafe Uno - Gothic", "Nowhere"] } });
+    return new URL(JSON.parse(result.content[0].text).map_url).hash;
+  };
+  try {
+    assert.equal(new URLSearchParams((await url([{ name: "Cafe Uno - Gothic", lat: 41.38, lon: 2.17 }])).slice(1)).get("pins"), "41.38000,2.17000;");
+    for (const rows of [null, [], [{ name: "Nowhere", lat: "1", lon: 2 }]]) assert.ok(!(await url(rows)).includes("pins"));
+  } finally { globalThis.fetch = before; }
+});
