@@ -5,11 +5,30 @@
   // Open-Meteo knows towns, not venues (a 12-name probe placed 4 and put Sagrada Familia in Chile); Photon searches OSM POIs, biased to the trip's city.
   var PHOTON = "https://photon.komoot.io/api/?limit=1&lang=en&q=";
   // Verbs and meal words that start an itinerary line but are not part of the place name.
-  var LEAD = /^(?:(?:morning|afternoon|evening|lunch|dinner|breakfast|brunch)\s*[:\-–—]\s*|(?:visit|explore|see|walk to|walk through|stop at|check out|check in at|lunch at|dinner at|breakfast at|drinks at|head to|go to|arrive in|arrive at|tour|stroll through|stroll along)\s+)/i;
+  var LEAD = /^(?:(?:morning|noon|afternoon|evening|night|lunch|dinner|breakfast|brunch|mañana|mediodía|tarde|noche|desayuno|almuerzo|comida|cena|manhã|noite|almoço|jantar|café da manhã|matin|midi|après-midi|soir|soirée|petit[- ]déjeuner|déjeuner|dîner|morgens?|vormittags?|mittags?|nachmittags?|abends?|frühstück|mittagessen|abendessen)\s*[:\-–—]\s*|(?:desayuno|almuerzo|comida|cena|almoço|jantar|café da manhã|petit[- ]déjeuner|déjeuner|dîner|frühstück|mittagessen|abendessen|visita|visite|besuch)\s+(?:en el|en la|en|al|a la|a|no|na|em|ao|à la|à|au|chez|du|de la|des|der|im|in der|in|am|bei)\s+|(?:visit|explore|see|walk to|walk through|stop at|check out|check in at|lunch at|dinner at|breakfast at|drinks at|head to|go to|arrive in|arrive at|tour(?!\s+(?:eiffel|montparnasse|de|du|saint)\b)|stroll through|stroll along)\s+)/i;
 
   var WEEK = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
   var WD = /\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday)s?\b/i;
   var dayOf = function (s) { var m = WD.exec(s); return m ? WEEK.indexOf(m[1].toLowerCase()) : null; };
+
+  // "Day 2", and the same heading in Spanish, Portuguese, French and German plans.
+  var DAYLINE = /^\W*(?:day|d[ií]a|jour|tag)\s*(\d+)/i;
+  // "10h00", "9h30", and "10h" from 7 to 23: "2h" and "24h in Rome" are lengths.
+  var HCLOCK = /^\s*(\d{1,2})\s?h(?:(\d{2})(?!\d)|(?![\p{L}\d])(?!\s+(?:in|en|em|à)\s))/iu;
+  function hTime(s) { var m = HCLOCK.exec(s); return m && (m[2] ? m[1] < 24 && m[2] < 60 : m[1] > 6 && m[1] < 24) ? m[1] * 60 + +(m[2] || 0) : null; }
+  // Table headers whose column holds the place, what is done there, the city, the time or the day.
+  var COLS = {
+    place: /^(?:places?|attractions?|sights?|venues?|where|location|stop|lugar|lugares|sitio|local|ort|lieu)\b/,
+    act: /^(?:activity|activities|what|actividad|actividades|atividade|atividades|aktivitat|activite|activites)\b/,
+    city: /^(?:city|town|ciudad|cidade|stadt|ville)\b/, time: /^(?:time|hour|hora|horario|uhrzeit|zeit|heure)\b/, day: /^(?:day|weekday|dia|tag|jour)\b/
+  };
+  var cellsOf = function (row) { return row.trim().replace(/^\||\|$/g, "").split("|").map(function (c) { return c.replace(/[*_`]+/g, "").trim(); }); };
+  function columns(header) {
+    var at = { place: [], act: [], city: [], time: [], day: [] }, head = cellsOf(header);
+    at.n = head.length;
+    head.forEach(function (c, i) { for (var k in COLS) if (COLS[k].test(norm(c))) return void at[k].push(i); });
+    return at.place.length || at.act.length ? at : null;
+  }
 
   // Clock time to minutes after midnight. shortcut: a bare "2:00" reads as afternoon (1-6 -> PM), 13+ as 24h; upgrade if real plans say otherwise.
   function toMin(h, m, ap) {
@@ -20,6 +39,8 @@
     return h * 60 + m;
   }
   function timeOf(s) {
+    var h = hTime(s);
+    if (h != null) return h;
     var m = /^\s*(\d{1,2})(?::(\d{2})\s*(am|pm)?|\s*(am|pm))\b/i.exec(s) || /\b(?:at|@)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i.exec(s);
     return m ? toMin(m[1], m[2], m[3] || m[4]) : null;
   }
@@ -27,43 +48,65 @@
   // One entry per useful line, in order, de-duplicated, at most `max`: {name, weekday (0=Sunday), min (minutes after midnight)}; weekday and min are null when the plan gives none.
   // Free text is a guess: the user can edit the box and rerun. `start` is the weekday of Day 1 when the user knows it.
   function scan(text, max, start, keep) {
-    var seen = {}, out = [], day = null, headWd = null, headCity = null, first = true;
+    var seen = {}, out = [], day = null, headWd = null, headCity = null, first = true, cols = null, before = null;
     String(text || "").split(/\r?\n/).forEach(function (raw, i, lines) {
       if (out.length >= (max || MAX_LINES)) return;
+      var row = null, rowCity = null, s0 = raw;
+      if (cols && raw.indexOf("|") < 0) { if (cols.city.length) headCity = before; cols = null; }
       if (!(keep && Object.prototype.hasOwnProperty.call(keep, raw.trim()))) {
         var title = first && raw.trim() !== "";
         if (title) first = false;
         var next = title && lines.slice(i + 1).filter(function (l) { return l.trim(); })[0];
-        // "Rome 3 days" with "Florence 2 days" further down, or in a list, is a stop of the route, and so is a line with nights ("Lisbon - 3 nights")
-        if (next && !/^\s*(?:[-*•·+]|\d+[.)])\s/.test(raw) && planTitle(raw) && !planTitle(next) && !/\bnights?\b/i.test(raw) && !(/\d/.test(raw) && lines.slice(i + 1, i + 60).some(function (l) { return /(?:\d|\ban?)\s*(?:days?|nights?|weeks?)\b/i.test(l) || (/\d/.test(l) && planTitle(l)); }))) { if (cityHeading(raw)) headCity = known(raw); return; }
+        // Only a plan with "Day 1" headings has a title: without them "Rome 3 days" may be a stop of a route, as a line with nights always may.
+        if (next && !/^\s*(?:[-*•·+]|\d+[.)])\s/.test(raw) && planTitle(raw) && !planTitle(next) && !/\bnights?\b/i.test(raw) && lines.slice(i + 1).some(function (l) { return DAYLINE.test(l); })) { if (cityHeading(raw)) headCity = known(raw); return; }
         var link = /^[\s<(*_>•·+-]*(?:\d+[.)]\s*)?(https?:\/\/\S+)\s*$/i.exec(raw), named = link && /\/maps\/place\/([^\/@?]+)/.exec(link[1]);
         if (link && !named) return; // a bare link names no place
         if (named) try { raw = decodeURIComponent(named[1].replace(/\+/g, " ")); } catch (e) { return; }
         if (/^[\s*]*dates?\s*:/i.test(raw) || /^\W*made with\b.*nomadswipe\.com/i.test(raw)) return; // our template's Copy text
         if (/^[\s*]*city\s*:/i.test(raw)) { headCity = known(raw); return; }
         var rule = lines[i + 1] || ""; // the row above |---|---| is the table's header, unless it carries the day or a time
-        if (raw.indexOf("|") > -1 && /^[\s|:-]+$/.test(rule) && rule.indexOf("--") > -1 && rule.indexOf("|") > -1 && !/^\W*day\s*\d/i.test(raw) && dayOf(raw) == null && timeOf(raw.replace(/^[\s|*]+/, "")) == null) { if (cityHeading(raw)) headCity = known(raw); return; }
+        if (raw.indexOf("|") > -1 && /^[\s|:-]+$/.test(rule) && rule.indexOf("--") > -1 && rule.indexOf("|") > -1 && !DAYLINE.test(raw) && dayOf(raw) == null && timeOf(raw.replace(/^[\s|*]+/, "")) == null) { if (cityHeading(raw)) headCity = known(raw); cols = columns(raw); before = headCity; return; }
+        if (cols && !/^[\s|:-]+$/.test(raw)) row = cellsOf(raw);
       }
-      var dm = /^\W*day\s*(\d+)/i.exec(raw);
-      if (dm) { day = +dm[1]; headWd = dayOf(raw); headCity = headingCity(raw, text); return; } // "Day 2: ..." lines are headings, not places
-      if (cityHeading(raw)) headCity = known(raw);
-      if (/^\W*week\s*\d+/i.test(raw)) return;
+      var said = function (at) { return cols[at].map(function (c) { return row[c] || ""; }).filter(Boolean); };
+      if (row) { // a table whose header names its columns
+        var dc = said("day")[0] || "", dn = DAYLINE.exec(dc) || /^\W*(\d{1,2})\W*$/.exec(dc), cc = said("city")[0];
+        if (dn) { day = +dn[1]; headWd = null; }
+        if (dayOf(dc) != null) headWd = dayOf(dc);
+        if (cc) headCity = known(cc) || townIn(cc) || [];
+        var names = said("place").concat(said("act"), row.slice(cols.n)).filter(function (c) { return /\p{L}/u.test(c) && !CLOCK.test(c) && !SPAN.test(c); });
+        var bare = function (c) { return cityHeading(c) || TOWNLIST.indexOf(norm(c)) > -1; }, pick = names.filter(function (c) { return !bare(c); })[0];
+        if (!names.length) return;
+        if (pick && !cc && names[0] !== pick) rowCity = known(names[0]) || townIn(names[0]);
+        s0 = pick || names[0];
+      }
+      var dm = !row && DAYLINE.exec(raw);
+      if (dm) { // "Day 2: ..." lines are headings, not places
+        day = +dm[1]; headWd = dayOf(raw); headCity = headingCity(raw, text);
+        if (headCity && !headCity.length && !/^\W*day/i.test(raw)) headCity = null; // "Lisboa", "Roma": a name we do not read says nothing about the city
+        return;
+      }
+      if (!row && cityHeading(raw)) headCity = known(raw);
+      else if (!row && townHeading(raw)) headCity = townIn(raw);
+      if (!row && /^\W*week\s*\d+/i.test(raw)) return;
       if (/nomadswipe\.com\/itinerary-to-map/i.test(raw)) return; // the prompt pack's closing map link is not a place
       if (/^[\W_]*(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday)[\W_]*$/i.test(raw)) { headWd = dayOf(raw); return; }
-      var s = raw
+      var s = (row ? s0 : raw)
         .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")      // markdown links keep their text
         .replace(/[*_`#>~]+/g, " ")
-        .replace(/^\s*(?:[-•·+]|\d+[.)])\s+/, "");
+        .replace(/^\s*(?:[-•·+]|\d+[.)])\s+/, "")
+        .replace(/^(?:\s|\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}]|\uFE0F|\u200D)+/u, "");
       // "| 9:00 | Colosseum |" (cut at the colon it would name nothing) and our template's lines: the place is the first cell that is no time, date, number or bare city.
-      // shortcut: other tables ("| Monday | Colosseum |", "| 9 AM | Colosseum |") stay one long line; read the header row when a real plan needs it.
-      var cells = /^\s*\|\s*\d+:/.test(s) || (s.indexOf("|") > -1 && /nomadswipe\.com\/itinerary-template/i.test(text)) ? s.split("|").map(function (c) { return c.trim(); }).filter(Boolean) : [], rowCity = null;
+      // shortcut: a table without a header row ("| Monday | Colosseum |") stays one long line.
+      var cells = /^\s*\|\s*\d+:/.test(s) || (s.indexOf("|") > -1 && /nomadswipe\.com\/itinerary-template/i.test(text)) ? s.split("|").map(function (c) { return c.trim(); }).filter(Boolean) : [];
       if (CLOCK.test(cells[0]) && timeOf(cells[0]) != null) {
         var spots = cells.slice(1).filter(function (c) { return !CLOCK.test(c) && !SPAN.test(c) && norm(c).split(" ").some(function (w) { return !NOTPLACE.test(w); }) && /\p{L}/u.test(c); });
         var town = spots.filter(function (c) { return cityHeading(c) || ("|" + TOWNS + "|").indexOf("|" + norm(c) + "|") > -1; })[0];
         var spot = spots.filter(function (c) { return c !== town; })[0] || town;
         if (spot) { s = cells[0] + " " + spot; if (town && town !== spot) rowCity = known(town); }
       }
-      var min = timeOf(s);
+      var min = row && said("time").length ? timeOf(said("time")[0]) : timeOf(s);
+      if (hTime(s) != null) s = s.replace(/^\s*\d{1,2}\s?h(?:\d{2})?(?:\s*(?:-|–|—|to|à|a|às|bis)\s*\d{1,2}\s?h(?:\d{2})?)?\s*[:\-–—]?\s*/i, "");
       s = s.replace(/^\s*\d{1,2}(?::\d{2}\s*(?:am|pm)?|\s*(?:am|pm))(?:\s*(?:-|–|—|to)\s*\d{1,2}(?::\d{2})?\s*(?:am|pm)?)?\s*[:\-–—]?\s*/i, "")
         .trim();
       s = s.replace(LEAD, "").replace(LEAD, "").replace(/^the\s+/i, "");
@@ -75,7 +118,7 @@
       var key = s.toLowerCase();
       if (seen[key]) return;
       seen[key] = 1;
-      var wd = dayOf(raw);
+      var wd = row ? null : dayOf(raw);
       if (wd == null) wd = headWd != null ? headWd : (day != null && start != null ? (start + day - 1) % 7 : null);
       var stop = { name: s, weekday: wd, min: min };
       if (rowCity || headCity) stop.city = rowCity || headCity;
@@ -155,6 +198,7 @@
   function headingCity(raw, text) {
     var cities = known(raw);
     if (!elsewhere(raw)) return cities;
+    if (!cities && townIn(raw)) return townIn(raw);
     if (cities) return /\b(?:to|day trip)\b/i.test(raw) ? [] : cities;
     var all = known(text);
     return all && all.length === 1 && areaTitle(raw, all[0]) && !/\b(?:to|from|transfer|excursion|(?:day|side)[ -]?trips?)\b|→|->/i.test(raw) ? all : [];
@@ -190,13 +234,22 @@
     "osaka|hiroshima|nagoya|fukuoka|sapporo|kanazawa|seoul|busan|taipei|hong kong|singapore|kuala lumpur|hanoi|ho chi minh city|da nang|hoi an|siem reap|phnom penh|luang prabang|phuket|krabi|koh samui|pai|bali|ubud|" +
     "boston|philadelphia|miami|orlando|new orleans|nashville|austin|dallas|houston|denver|seattle|los angeles|san diego|las vegas|phoenix|washington dc|toronto|montreal|quebec city|vancouver|" +
     "cancun|tulum|oaxaca|guadalajara|puebla|merida|bogota|medellin|cartagena|lima|cusco|quito|santiago|mendoza|montevideo|iguazu|bariloche|rio de janeiro|sao paulo|florianopolis|salvador";
+  var TOWNLIST = TOWNS.split("|");
+  // The one town a line names, as a list like known(): ["Florence"]; null for none or several. These have no deck, so they only steer the map search.
+  function townIn(raw) {
+    var t = " " + norm(raw) + " ", hit = TOWNLIST.filter(function (c) { return t.indexOf(" " + c + " ") > -1; });
+    return hit.length === 1 ? [hit[0].replace(/(^| )[a-z]/g, function (c) { return c.toUpperCase(); })] : null;
+  }
+  // "Florence", "## Florence", "Florence:": a line that is only a town heads the lines below it, as a deck city does.
+  function townHeading(raw) { return !/^\s*(?:[-*•·+]|\d+[.)])\s/.test(raw) && TOWNLIST.indexOf(norm(raw)) > -1; }
+  var decked = function (cities) { return cities && cities.filter(function (c) { return BASE.concat(MORE).indexOf(c) > -1; }); };
   // "Rome 3 days", "3 days in Rome", "Rome and Florence": the plan's own title, not a place. "Rome" alone and "Paris Las Vegas" (a hotel) stay.
   var TRIP = /^(?:\d+|an?|the|my|our|in|to|and|for|of|with|trip|trips|itinerary|plan|guide|travel|holiday|holidays|vacation|getaway|break|city|long|weekend|days?|nights?|weeks?|spring|summer|autumn|fall|winter)$/;
   var SPAN = /^[~\u2248]?\s*\d[\d.,\s\u2013-]*(?:h|hrs?|hours?|m|mins?|minutes?)\b[\s\d]*(?:m|mins?|minutes?)?$/i, CLOCK = /^\d[\d:.\s\u2013\u2014-]*(?:[ap]m)?(?:\s*(?:[\u2013\u2014-]|to)\s*\d[\d:.]*\s*(?:[ap]m)?)?$/i;
   function planTitle(raw) {
-    if (/^\W*(?:day|week)\s*\d/i.test(raw) || timeOf(raw) != null) return false;
+    if (DAYLINE.test(raw) || /^\W*week\s*\d/i.test(raw) || timeOf(raw) != null) return false;
     var t = " " + norm(String(raw).replace(/[,+\/\u2192\u2013\u2014-]/g, " and ")).replace(/ /g, "  ") + " ", had = t;
-    BASE.concat(MORE, Object.keys(ALIAS)).map(norm).concat(TOWNS.split("|")).sort(function (a, b) { return b.length - a.length; })
+    BASE.concat(MORE, Object.keys(ALIAS)).map(norm).concat(TOWNLIST).sort(function (a, b) { return b.length - a.length; })
       .forEach(function (c) { t = t.split(" " + c.replace(/ /g, "  ") + " ").join(" "); });
     var rest = t.trim().split(/\s+/);
     return t !== had && rest[0] !== "" && rest.every(function (w) { return TRIP.test(w); });
@@ -204,7 +257,7 @@
   function mixedPlan(text) {
     var lines = String(text).split("\n"), city = "\\b(?:" + BASE.concat(MORE, Object.keys(ALIAS)).join("|") + ")\\b", town = "\\b(?:" + TOWNS + ")\\b";
     for (var i = 0; i < lines.length; i++) {
-      if (/^\s*(?:[-*\u2022]|\d+[.)])\s|\bday\s*\d|\b\d{1,2}(?::\d{2}|\s*[ap]m\b)/i.test(lines[i])) return false;
+      if (/^\s*(?:[-*\u2022]|\d+[.)])\s|\b(?:day|d[ií]a|jour|tag)\s*\d|\b\d{1,2}(?::\d{2}|\s*[ap]m\b)/i.test(lines[i])) return false;
       if (!known(lines[i])) continue;
       // Where the trip starts is no stop: "Flying from Dublin to Rome" is a Rome plan.
       var t = lines[i].normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(new RegExp("\\b(?:from|via)\\s+" + town, "gi"), "");
@@ -218,7 +271,7 @@
   // the first ten is named, those ten are searched too ("Cafe Paris" must not hide the Acropolis Museum), by the name as it
   // stands: dropping their city from names would send a Paris plan's "Picasso Museum" to Barcelona.
   function matchDeck(line, places, text, head) {
-    var said = lineCity(line) || head, scope = said || known(text), hit;
+    var said = lineCity(line) || decked(head), scope = said || known(text), hit;
     if (!said && mixedPlan(text)) return null;
     // A place we do not know: only what the tool matched before the newer files (the first snapshot, names as they stand).
     if (said && !said.length) {
@@ -581,15 +634,21 @@
     if ($("deck-cards")) $("deck-cards").hidden = true;
     // The first snapshot is large: after a new-city plan it is fetched only if a line without a city of its own is still unmatched.
     var first = "/data/place-status-2026-12.json";
-    if (snap && files.indexOf(first) < 0 && stops.some(function (x) { var said = lineCity(x.name) || x.city; return said ? !said.length : !matchPlace(x.name, snap.places, cities); })) snap = await loadDeck(files.concat(first));
+    if (snap && files.indexOf(first) < 0 && stops.some(function (x) { var said = lineCity(x.name) || decked(x.city); return said ? !said.length : !matchPlace(x.name, snap.places, cities); })) snap = await loadDeck(files.concat(first));
     try {
       if (cities && !lines.every(pinOf)) { var bc = await meteo(cities[0]).catch(function () { return null; }); if (bc) bias = { lat: bc.latitude.toFixed(2), lon: bc.longitude.toFixed(2) }; }
+      // A stop under "Day 2: Florence" is looked up around Florence, not around the plan's first city.
+      var near = {}, around = async function (c) {
+        if (!near[c]) { var t = await meteo(c).catch(function () { return null; }); near[c] = t ? { lat: t.latitude.toFixed(2), lon: t.longitude.toFixed(2) } : bias; }
+        return near[c];
+      };
       for (var i = 0; i < lines.length; i++) {
         status.textContent = "Looking up " + (i + 1) + " of " + lines.length + ": " + lines[i];
-        var qs = queriesIn(lines[i], city), hit = pinOf(lines[i]), approx = false;
+        var qs = queriesIn(lines[i], city), hit = pinOf(lines[i]), approx = false, own1 = stops[i].city;
+        var here = !hit && !city && own1 && own1.length === 1 && !lineCity(lines[i]) ? await around(own1[0]) : bias;
         for (var k = 0; k < qs.length && !hit; k++) {
           if (k || i) await sleep(1000); // Photon asks for at most 1 request a second
-          hit = await lookup(qs[k], bias); approx = k > 0;
+          hit = await lookup(qs[k], here); approx = k > 0;
         }
         var li = document.createElement("li");
         if (hit) {

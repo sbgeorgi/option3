@@ -233,3 +233,38 @@ test("the plan's own title, bare links, table and template lines are not places"
   assert.deepEqual(names("Colosseum | museum | Rome"), ["Colosseum, Rome"]);
   assert.deepEqual(parseStops("Rome 3 days\nPantheon", 40, null, { "Rome 3 days": 1 }).map((s) => s.name), ["Rome 3 days", "Pantheon"]); // a pinned line stays
 });
+
+test("the first city of a route without Day headings stays (review of B02838d)", () => {
+  for (const t of ["Rome (5/3-5/6)\nTuscany (5/6-5/9)", "Reykjavik 7/1\nVik 7/2\nHofn 7/3", "Ubud (3)\nGili Air (2)\nCanggu (4)", "Paris, 4 days\nVersailles, half day", "Florence day trip\nPompeii day trip\nVatican Museums"])
+    assert.equal(splitLines(t).length, t.split("\n").length, t);
+});
+
+test("a table with named columns gives place, city, day and time (B5c72e9)", () => {
+  const { parseStops } = require("../static/itinerary-map.js");
+  const rows = (t) => parseStops(t, 40, 1).map((s) => [s.name, s.weekday, s.min, s.city ? s.city[0] : null]);
+  assert.deepEqual(rows("| City | Place |\n|---|---|\n| Rome | Colosseum |\n| Florence | Uffizi Gallery |"), [["Colosseum", null, null, "Rome"], ["Uffizi Gallery", null, null, "Florence"]]);
+  assert.deepEqual(rows("| Day | Time | Activity |\n|---|---|---|\n| 1 | 9:00 AM | Visit the Colosseum |\n| | 1:00 PM | Pantheon |\n| Day 2 | 10:00 | Trevi Fountain |"), [["Colosseum", 1, 540, null], ["Pantheon", 1, 780, null], ["Trevi Fountain", 2, 600, null]]);
+  assert.deepEqual(rows("| Date | Time | Place |\n|---|---|---|\n| 3 May | 9:00 | Colosseum |"), [["Colosseum", null, 540, null]]);
+  assert.deepEqual(rows("| Day | Place | Activity |\n|---|---|---|\n| Monday | Rome | Colosseum |\n\n- Pantheon"), [["Colosseum", 1, null, "Rome"], ["Pantheon", 1, null, null]]);
+  assert.deepEqual(rows("| Tag | Uhrzeit | Ort |\n|---|---|---|\n| 1 | 10:00 | Brandenburger Tor |"), [["Brandenburger Tor", 1, 600, null]]);
+});
+
+test("a day in a town without a deck keeps its own city, and the hours check does not change (B12a61a)", () => {
+  const { parseStops, matchDeck } = require("../static/itinerary-map.js");
+  const plan = "Rome and Florence\nDay 1: Rome\n- Colosseum\nDay 2: Florence\n- Uffizi Gallery";
+  assert.deepEqual(parseStops(plan, 40, 1).map((s) => s.city), [["Rome"], ["Florence"]]);
+  assert.deepEqual(parseStops("# Rome\n- Colosseum\n# Florence\n- Uffizi Gallery", 40, 1).filter((s) => s.name === "Uffizi Gallery")[0].city, ["Florence"]);
+  const places = [{ n: "Picasso Museum", k: "Barcelona" }];
+  for (const head of [["Florence"], []]) assert.equal(matchDeck("Picasso Museum", places, "Florence", head).n, "Picasso Museum");
+});
+
+test("Spanish, Portuguese, French and German plans give their places (B5388c9)", () => {
+  const { parseStops } = require("../static/itinerary-map.js");
+  const rows = (t) => parseStops(t, 40, 1).map((s) => [s.name, s.min]);
+  assert.deepEqual(rows("Día 1\n- Mañana: Coliseo\n- 🍝 Noche: cena en Trastevere"), [["Coliseo", null], ["Trastevere", null]]);
+  assert.deepEqual(rows("Dia 1 - Lisboa\nManhã: Torre de Belém\n10h00 Mosteiro dos Jerónimos\nAlmoço no Time Out Market"), [["Torre de Belém", null], ["Mosteiro dos Jerónimos", 600], ["Time Out Market", null]]);
+  assert.deepEqual(rows("Jour 1\nMatin : Tour Eiffel\n9h30 - Musée du Louvre\n14h-16h : Panthéon"), [["Tour Eiffel", null], ["Musée du Louvre", 570], ["Panthéon", 840]]);
+  assert.deepEqual(rows("Tag 1\nVormittag: Brandenburger Tor"), [["Brandenburger Tor", null]]);
+  assert.deepEqual(rows("2h walk in Trastevere\n24h in Rome"), [["2h walk in Trastevere", null], ["24h in Rome", null]]); // lengths, not times
+  assert.deepEqual(rows("Tardelli Bar\nSoirée Club\nVisita Guggenheim\nDia Beacon\nTag Heuer Boutique").map((x) => x[0]), ["Tardelli Bar", "Soirée Club", "Visita Guggenheim", "Dia Beacon", "Tag Heuer Boutique"]);
+});
