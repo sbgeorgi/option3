@@ -70,6 +70,7 @@ test("Photon URL carries the city bias; GeoJSON maps to the page's result shape"
   assert.equal(fromPhoton({ features: two.features.slice(0, 1) }, ba).country, "Paraguay", "nothing near: the first hit, as before");
   const pub = at("Argentina", -58.39, -34.59); pub.properties.osm_value = "pub";
   assert.equal(fromPhoton({ features: [two.features[0], pub] }, ba).country, "Paraguay", "another kind of place nearby does not win");
+  assert.equal(fromPhoton({ features: [at("Uruguay", -57.84, -34.47), two.features[1]] }, ba).country, "Uruguay", "a first hit near the city stays");
   assert.equal(fromPhoton({ features: [] }), null);
   assert.equal(fromPhoton(null), null);
 });
