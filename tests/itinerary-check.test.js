@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { parseStops, parseHours, matchPlace, citiesIn, checkStop, deckFiles } = require("../static/itinerary-map.js");
+const { parseStops, parseHours, matchPlace, citiesIn, checkStop, deckFiles, matchDeck } = require("../static/itinerary-map.js");
 const deck = require("../data/place-status-2026-12.json");
 
 // Reality check against the real snapshot: Palacio da Bolsa stores 9 AM - 6:30 PM every day, Livraria Lello 9 AM - 7:30 PM.
@@ -70,11 +70,35 @@ test("a named city loads its own file; extra city and filler words are tolerated
   assert.equal(matchPlace("Museum", [{ n: "War Museum", k: "London" }], null), null);
 });
 
+const MAIN = "/data/place-status-2026-12.json";
+// Loads the way the page does: the text's files plus the first snapshot.
+const loaded = (text) => [...new Set([...deckFiles(text), MAIN])].flatMap((u) => snap(u).map((p) => ({ ...p, _x: u !== MAIN })));
+const found = (line, text) => { const p = matchDeck(line, loaded(text), text); return p && p.n + " [" + p.k + "]"; };
+
+test("review cases: the line's city wins, areas and bare cities match nothing, the old ten still match", () => {
+  assert.equal(found("Pantheon, Rome", "Rome and Paris"), "Pantheon [Rome]");
+  assert.ok(!/Tokyo/.test(found("Imperial Palace, Kyoto", "Tokyo and Kyoto")));
+  for (const area of ["Covent Garden", "Notting Hill", "Westminster", "London"]) assert.equal(found(area, "London"), null, area);
+  assert.equal(found("Acropolis Museum", "Acropolis Museum\nCafe Paris"), "Acropolis Museum [Athens]");
+});
+
+test("holiday-week hours are left out: matched, never flagged; closed titles are dropped", () => {
+  for (const [name, city] of [["Louvre Museum", "Paris"], ["National Gallery", "London"]]) {
+    const p = matchDeck(name, loaded(city), city);
+    assert.ok(p, name);
+    assert.equal(checkStop({ weekday: 5, min: 600 }, p), null, name);
+    assert.equal(checkStop({ weekday: 5, min: null }, p), null, name);
+    assert.equal(checkStop({ weekday: null, min: 600 }, p), null, name);
+  }
+  assert.ok(!loaded("London").some((p) => /closed/i.test(p.n)));
+});
+
 test("every stored hours string in the snapshots parses to 7 days", () => {
   assert.ok(deck.places.length > 2000);
   const more = require("node:fs").readdirSync(__dirname + "/../data").filter((f) => /^place-status-2026-12-[a-z-]+\.json$/.test(f));
   assert.equal(more.length, 10);
   for (const p of deck.places.concat(more.flatMap((f) => snap("/data/" + f)))) {
+    if (!p.h) continue; // left out: holiday week
     const H = parseHours(p.h);
     assert.equal(Object.keys(H).length, 7, p.n);
     assert.ok(Object.values(H).every((d) => d.ok), p.n);

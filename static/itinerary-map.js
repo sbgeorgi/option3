@@ -77,15 +77,15 @@
   }
 
   // Words a name may carry or lack without meaning another place; KIND words alone never identify a place.
-  var EXTRA = /^(?:the|a|an|of|de|del|da|di|do|la|le|les|el|du|des|y|and|basilica|cathedral)$/;
-  var KIND = /^(?:museum|church|temple|park|tower|market|palace|castle|gallery|garden|gardens|square|station|bridge|beach|cafe|coffee|bar|restaurant|hotel|house|hall|center|centre|central|street|old|new|city|town|national|royal|art|modern|food)$/;
+  var EXTRA = /^(?:the|a|an|of|de|del|da|di|do|la|le|les|el|du|des|y|and|basilica)$/;
+  var KIND = /^(?:museum|basilica|cathedral|church|temple|park|tower|market|palace|castle|gallery|garden|gardens|square|station|bridge|beach|cafe|coffee|bar|restaurant|hotel|house|hall|center|centre|central|street|old|new|city|town|national|royal|art|modern|food)$/;
   function key(n, city) {
     var t = " " + n + " ";
     Object.keys(ALIAS).filter(function (a) { return ALIAS[a] === city; }).concat(city).forEach(function (c) { t = t.split(" " + norm(c) + " ").join(" "); });
-    return t.trim().split(" ").filter(function (w) { return !EXTRA.test(w); });
+    return t.trim().split(" ").filter(function (w) { return w && !EXTRA.test(w); });
   }
 
-  // Exact name wins, then the same name once the city and filler words are dropped from both; otherwise the shortest deck name that contains the whole query as words (query at least 60% of it, so "Sagrada Família" does not land on a café named after it). shortcut: no fuzzy spelling or translation, upgrade if misses pile up.
+  // Exact name wins, then the same name once the city and filler words are dropped from both; otherwise the shortest deck name that contains the whole query as words (query at least 60% of it, so "Sagrada Família" does not land on a café named after it). Containment only in the first snapshot: in the newer files an area name ("Covent Garden") would land on a venue. shortcut: no fuzzy spelling or translation, upgrade if misses pile up.
   function matchPlace(name, places, cities) {
     var q = norm(String(name).split(",")[0]);
     if (q.length < 5) return null;
@@ -97,7 +97,7 @@
       if (n === q) return p;
       var qk = key(q, p.k);
       if (qk.every(function (w) { return KIND.test(w); })) continue;
-      var score = qk.join(" ") === key(n, p.k).join(" ") ? 1 + 1 / n.length : (" " + n + " ").indexOf(" " + q + " ") > -1 && q.length / n.length >= 0.6 ? q.length / n.length : 0;
+      var score = qk.join(" ") === key(n, p.k).join(" ") ? 1 + 1 / n.length : !p._x && BASE.indexOf(p.k) > -1 && (" " + n + " ").indexOf(" " + q + " ") > -1 && q.length / n.length >= 0.6 ? q.length / n.length : 0;
       if (score > bs) { best = p; bs = score; }
     }
     return best;
@@ -106,10 +106,24 @@
   // The first snapshot holds BASE; MORE files (new cities, plus Barcelona cards added since) are fetched only when the text names the city (the first one is already 480 KB).
   var BASE = ["Athens", "Barcelona", "Buenos Aires", "Chiang Mai", "Chicago", "Lisbon", "Mexico City", "New York City", "Porto", "Tucson"];
   var MORE = ["Bangkok", "Barcelona", "Kyoto", "London", "Madrid", "Munich", "Paris", "Rome", "San Francisco", "Tokyo"];
+  function known(text) { return citiesIn(text, BASE.concat(MORE).map(function (k) { return { k: k }; })); }
+  var isBase = function (c) { return BASE.indexOf(c) > -1; };
+  // The city a line names after a comma ("Pantheon, Rome"); null when none.
+  function lineCity(line) {
+    return String(line).split(",").slice(1).reverse().map(known).filter(Boolean)[0] || null;
+  }
+  // The line's own city wins. Otherwise the cities the text names; when none of the first ten is among them, those ten are
+  // searched too, as before the newer files ("Cafe Paris" must not hide the Acropolis Museum).
+  function matchDeck(line, places, text) {
+    var own = lineCity(line);
+    if (own) return matchPlace(line, places, own);
+    var named = known(text), hit = matchPlace(line, places, named);
+    return hit || (named && named.some(isBase)) ? hit : matchPlace(line, places, BASE);
+  }
   function deckFiles(text) {
-    var named = citiesIn(text, BASE.concat(MORE).map(function (k) { return { k: k }; })) || [];
+    var named = known(text) || [];
     var files = MORE.filter(function (c) { return named.indexOf(c) > -1; }).map(function (c) { return "/data/place-status-2026-12-" + norm(c).replace(/ /g, "-") + ".json"; });
-    if (!files.length || named.some(function (c) { return BASE.indexOf(c) > -1; })) files.unshift("/data/place-status-2026-12.json");
+    if (!files.length || named.some(isBase)) files.unshift("/data/place-status-2026-12.json");
     return files;
   }
 
@@ -299,7 +313,7 @@
   }
 
   var api = { pinsFromHash: pinsFromHash, mapLink: mapLink, parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, hashParam: hashParam, openedHash: openedHash, queriesIn: queriesIn, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
-    queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, photonUrl: photonUrl, fromPhoton: fromPhoton, deckSummary: deckSummary, deckFiles: deckFiles, MAX_LINES: MAX_LINES };
+    queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, photonUrl: photonUrl, fromPhoton: fromPhoton, deckSummary: deckSummary, deckFiles: deckFiles, matchDeck: matchDeck, MAX_LINES: MAX_LINES };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var $ = function (id) { return document.getElementById(id); };
@@ -310,10 +324,10 @@
   var SRC = "Source: NomadSwipe deck, hours as of ";
 
   // Each snapshot file is fetched once; a failure only turns the reality check off for its cities.
-  function loadDeck(text) {
-    return Promise.all(deckFiles(text).map(function (url) {
+  function loadDeck(files) {
+    return Promise.all(files.map(function (url) {
       return snaps[url] = snaps[url] || fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); })
-        .then(function (d) { d.places.forEach(function (p) { p._d = d.as_of; }); return d.places; }).catch(function () { return []; });
+        .then(function (d) { d.places.forEach(function (p) { p._d = d.as_of; p._x = url !== "/data/place-status-2026-12.json"; }); return d.places; }).catch(function () { return []; });
     })).then(function (parts) { var all = [].concat.apply([], parts); return all.length ? { places: all } : null; });
   }
 
@@ -350,7 +364,8 @@
       var p = document.createElement("p"), a = document.createElement("a");
       p.className = "deck-card";
       p.textContent = c.n + " of your " + total + " places are in our " + c.city + " deck. ";
-      a.href = "/go/app/deckcard/itinerary-to-map-" + c.slug + "?d=" + c.slug; // go.js puts it in the Play referrer, the app opens that deck
+      var d = window.nsListDest ? nsListDest.destFor(c.city) : ""; // only cities the app knows get ?d=
+      a.href = "/go/app/deckcard/itinerary-to-map-" + c.slug + (d ? "?d=" + d : ""); // go.js puts it in the Play referrer, the app opens that deck
       a.rel = "nofollow";
       a.textContent = "Swipe them in NomadSwipe";
       p.appendChild(a);
@@ -444,7 +459,7 @@
     var kept = $("text").value.split("\n").some(function (l) { return l.trim() && linked.indexOf(l) > -1; });
     var own = $("text").value.split("\n").every(function (l) { return !l.trim() || linked.indexOf(l) > -1; });
     var city = kept ? hashParam(linkHash, "city").replace(/\s+/g, " ").trim().slice(0, 80) : "", all = $("text").value + "\n" + city;
-    var snap = await loadDeck(all), cities = snap ? citiesIn(all, snap.places) : null, hits = [], placed = [], bias = null;
+    var files = deckFiles(all), snap = await loadDeck(files), cities = snap ? citiesIn(all, snap.places) : null, hits = [], placed = [], bias = null;
     var dest = window.nsListDest && nsListDest.tag(all); // Play links carry the city the list names (nsdest)
     list.innerHTML = ""; found = [];
     $("exports").hidden = true; $("fix").hidden = true;
@@ -452,6 +467,9 @@
     if (!lines.length) { status.textContent = "Paste some text with place names first."; return; }
     go.disabled = true;
     if ($("deck-cards")) $("deck-cards").hidden = true;
+    // The first snapshot is large: after a new-city plan it is fetched only if a line without a city of its own is still unmatched.
+    var first = "/data/place-status-2026-12.json";
+    if (snap && files.indexOf(first) < 0 && lines.some(function (l) { return !lineCity(l) && !matchPlace(l, snap.places, cities); })) snap = await loadDeck(files.concat(first));
     try {
       if (cities && !lines.every(pinOf)) { var bc = await meteo(cities[0]).catch(function () { return null; }); if (bc) bias = { lat: bc.latitude.toFixed(2), lon: bc.longitude.toFixed(2) }; }
       for (var i = 0; i < lines.length; i++) {
@@ -469,7 +487,7 @@
           li.textContent = lines[i] + " → " + (hit.name || hit.latitude.toFixed(5) + ", " + hit.longitude.toFixed(5)) + (where ? ", " + where : "") + (approx ? " (approximate)" : "");
         } else li.textContent = lines[i] + " → not found";
         if (hit) li.appendChild(mapLinks(found[found.length - 1]));
-        var deckHit = snap && matchPlace(lines[i], snap.places, cities), chk = deckHit && checkStop(stops[i], deckHit);
+        var deckHit = snap && matchDeck(lines[i], snap.places, all), chk = deckHit && checkStop(stops[i], deckHit);
         hits.push(deckHit);
         if (hit) placed.push(deckHit);
         if (chk) {

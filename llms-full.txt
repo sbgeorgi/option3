@@ -3468,9 +3468,9 @@ Copy link
 
 #### What the reality check covers
 
-The check uses a snapshot of the NomadSwipe deck, with hours as of 2026-12-14: 2,303 places with stored hours in Porto, Athens, Chiang Mai, New York City, Chicago, Lisbon, Tucson, Buenos Aires, Mexico City and Barcelona. A stop is flagged when its stored hours show it closed at the time you planned, or closed all day on the weekday you planned. Put a time on the line (“8:00 PM: ...”) and a weekday on the day heading, or pick the weekday of Day 1; with a time but no weekday, a stop is flagged only if it is open on no day at that time.
+The check uses a snapshot of the NomadSwipe deck, with hours as of 2026-12-14: 2,303 places with stored hours in Porto, Athens, Chiang Mai, New York City, Chicago, Lisbon, Tucson, Buenos Aires, Mexico City and Barcelona, and as of 2026-12-30 also places in London, Paris, Tokyo, San Francisco, Munich, Kyoto, Rome, Madrid and Bangkok (name the city in your text). A stop is flagged when its stored hours show it closed at the time you planned, or closed all day on the weekday you planned. Put a time on the line (“8:00 PM: ...”) and a weekday on the day heading, or pick the weekday of Day 1; with a time but no weekday, a stop is flagged only if it is open on no day at that time.
 
-Stored hours can be out of date, so confirm before you go. The deck holds no closed or moved reports yet, so the check cannot say a place has shut down or moved. Places that are not in the deck are mapped but not checked.
+Stored hours can be out of date, so confirm before you go. The snapshot carries no closed or moved flags, so the check cannot say a place has shut down or moved. Some places are matched without stored hours and are not checked. Places that are not in the deck are mapped but not checked.
 
 Build this trip your way: swipe real places and keep the ones you like.
 

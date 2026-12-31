@@ -9,4 +9,5 @@ test("most-named deck city wins, aliases and accents fold, none gives empty", ()
   assert.equal(destFor("Café, Mexico City"), "mexico-city");
   assert.equal(destFor("Eiffel Tower, Paris"), "paris");
   assert.equal(destFor("Sagrada Familia"), "");
+  assert.equal(destFor("Kyoto and Munich"), ""); // not in the app-city list (static/ns/dest.js KNOWN)
 });
