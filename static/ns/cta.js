@@ -183,6 +183,14 @@
   }
   // send-to-phone form under the email link (B7a92b2): a separate small file, only where the link exists
   if (q('a[data-handoff="email"]').length) { var hf = d.createElement("script"); hf.src = "/static/ns/handoff.js"; d.head.appendChild(hf); }
+  // id-free human signal (B75cb0d): one beacon on the first scroll or pointer; sends the path only (plus the one campaign that decides a count), stores nothing
+  if (navigator.sendBeacon && !navigator.globalPrivacyControl && navigator.doNotTrack !== "1" && !navigator.webdriver) {
+    var HE = ["scroll", "pointerdown", "pointermove", "touchstart"], seen = function () {
+      HE.forEach(function (n) { removeEventListener(n, seen, true); });
+      navigator.sendBeacon("/ns/human?p=" + encodeURIComponent(location.pathname + (/[?&]utm_campaign=city-diary(&|$)/.test(location.search) ? "?utm_campaign=city-diary" : "")));
+    };
+    HE.forEach(function (n) { addEventListener(n, seen, { capture: true, passive: true }); });
+  }
   // demo: load the deck script once the card is near the screen
   var demo = d.querySelector("[data-ns-demo]");
   if (demo && "IntersectionObserver" in window) {
