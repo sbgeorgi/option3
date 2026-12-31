@@ -82,8 +82,9 @@
       res.appendChild(tbl);
     }
 
-    // A US visitor types 22, 14, 9: start on inches and pounds there. A box the browser already refilled stays.
-    if (navigator.language === "en-US" && $("co-l").value === "55" && $("co-w").value === "40" && $("co-h").value === "20" && $("co-u").value === "cm") {
+    // A US visitor types 22, 14, 9: start on inches and pounds there. A box the browser refilled, or may refill (Back), stays.
+    var nav = performance.getEntriesByType("navigation")[0];
+    if (!(nav && nav.type === "back_forward") && navigator.language === "en-US" && $("co-l").value === "55" && $("co-w").value === "40" && $("co-h").value === "20" && $("co-u").value === "cm") {
       $("co-l").value = 22; $("co-w").value = 14; $("co-h").value = 9; $("co-u").value = "in"; $("co-wu").value = "lb";
     }
     ["co-l", "co-w", "co-h", "co-kg", "co-u", "co-wu"].forEach(function (i) { $(i).addEventListener("input", render); });

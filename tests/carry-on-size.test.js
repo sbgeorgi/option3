@@ -83,15 +83,16 @@ test("data: 20+ airlines, each with an https page, a verified date and a match s
 });
 
 test("a US browser starts on inches and pounds, everyone else on cm, a refilled box stays", () => {
-  const run = (language, l) => {
+  const run = (language, l, type = "navigate") => {
     const els = {}, on = {}, val = { "co-l": l, "co-w": "40", "co-h": "20", "co-u": "cm", "co-kg": "", "co-wu": "kg" };
     const el = (i) => els[i] || (els[i] = { value: val[i], addEventListener() {} });
     const src = fs.readFileSync(require.resolve("../carry-on-size.js"), "utf8");
-    new Function("document", "navigator", "fetch", "module", src)({ getElementById: el, addEventListener: (e, f) => { on[e] = f; } }, { language }, () => new Promise(() => {}), undefined);
+    new Function("document", "navigator", "fetch", "performance", "module", src)({ getElementById: el, addEventListener: (e, f) => { on[e] = f; } }, { language }, () => new Promise(() => {}), { getEntriesByType: () => [{ type }] }, undefined);
     on.DOMContentLoaded();
     return ["co-l", "co-w", "co-h", "co-u", "co-wu"].map((i) => String(el(i).value)).join(" ");
   };
   assert.equal(run("en-US", "55"), "22 14 9 in lb");
   assert.equal(run("de-DE", "55"), "55 40 20 cm kg");
   assert.equal(run("en-US", "50"), "50 40 20 cm kg");
+  assert.equal(run("en-US", "55", "back_forward"), "55 40 20 cm kg");
 });
