@@ -360,7 +360,7 @@ Terms
 
 These Terms of Use set the rules for using the NomadSwipe mobile apps and this website. By using NomadSwipe you accept them. If you do not agree, do not use NomadSwipe.
 
-Last updated: December 30, 2026
+Last updated: December 31, 2026
 
 #### Who we are
 
@@ -1248,13 +1248,13 @@ KDE Itinerary's page (https://apps.kde.org/itinerary/) calls it a digital travel
 
 It also searches journeys from your current location, offers alternative connections when a train is cancelled, shows live delays and vehicle status on supported trains and long-distance buses, includes a currency converter and has indoor maps of stations and airports based on
 
-## Wanderlog Alternatives: 5 Apps Compared, Prices Nov 2026
+## Wanderlog Alternatives (2027): 5 Apps and Their Prices
 
 URL: https://nomadswipe.com/alternatives/wanderlog-alternatives.html
 
-### 5 Best Wanderlog Alternatives in 2026
+### 5 Best Wanderlog Alternatives in 2027
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog and the other apps come from their public pages, listed under Sources, and were re-read on 20 November 2026. Updated 30 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog and the other apps come from their public pages, listed under Sources, and were re-read on 20 November 2026. Updated 31 December 2026.
 
 Five Wanderlog alternatives, with facts read on 20 November 2026: Tripomatic for day-by-day city itineraries, NomadSwipe (Different need: finding and mapping places fast, not splitting them into days), TripIt for bookings, Roadtrippers for road trips and Polarsteps for tracking a trip. Wanderlog still wins on planning depth.
 
@@ -1292,7 +1292,7 @@ URL: https://nomadswipe.com/alternatives/tripit-alternatives.html
 
 ### 6 Best Alternatives to TripIt in 2026
 
-NomadSwipe wrote this page and is one of the apps compared. Updated 30 December 2026.
+NomadSwipe wrote this page and is one of the apps compared. Updated 31 December 2026.
 
 People look for alternatives to TripIt when its one itinerary per trip, built from forwarded confirmation emails, is not enough: they want free instead of Pro at $49 a year, help deciding what to do on arrival, or a tool for one kind of trip. Six are compared below; [free planners](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html) lists free tiers. Lambus users can see Lambus app alternatives.
 
@@ -4204,7 +4204,7 @@ Vienna0no museum or gallery has stored hoursnone
 
 In 12 of the 14 ranked cities at least 36% of the stored museums and galleries are closed on Monday, and
 
-## How to Use Wanderlog: Step-by-Step Guide for 2026
+## How to Use Wanderlog: Step-by-Step Guide for 2027
 
 URL: https://nomadswipe.com/alternatives/how-to-use-wanderlog.html
 
@@ -4226,7 +4226,7 @@ Only need to save places and see them on a map? [Swipe real places in NomadSwipe
 
 Paste your Wanderlog list to see every stop on one map, with KML and CSV export. [Open it full page](https://nomadswipe.com/itinerary-to-map.html).
 
-Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog come from its public pages, listed under Sources.
+Updated 31 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog come from its public pages, listed under Sources.
 
 Switch in 2 minutes
 
@@ -6958,7 +6958,7 @@ If you want a ready list of other apps rather than the explainer, see [Google Tr
 
 - 1 May 2023. A notice on
 
-## How to Export a Wanderlog Itinerary: 5 Ways (Dec 2026)
+## How to Export a Wanderlog Itinerary: 5 Ways (2027)
 
 URL: https://nomadswipe.com/alternatives/how-to-export-wanderlog-itinerary.html
 
@@ -7154,7 +7154,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 Planning what to see, not how to drive? [Swipe real places in NomadSwipe on Google Play](https://nomadswipe.com/go/play/early/is-sygic-better-than-google-maps) and see the ones you keep on one map.
 
-Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Sygic and Google Maps come from their public pages, listed under Sources.
+Updated 31 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Sygic and Google Maps come from their public pages, listed under Sources.
 
 #### Which Sygic app, and what each one does
 
