@@ -1,5 +1,6 @@
 // Public holidays in a trip: Nager.Date (MIT, no key) fetched in the browser, cached in localStorage per country+year for 1 day.
-// Countries Nager lacks (India, Malaysia, Thailand, Pakistan) come from /data/holidays-extra.json (government lists, 2027).
+// Countries Nager lacks (India, Malaysia, Thailand, Pakistan) come from /data/holidays-extra.json (2027).
+// An entry there with over: 'replace' beats Nager in the years it lists; over: 'add' only adds its days (Eid) to Nager's list.
 (function () {
   'use strict';
   var API = 'https://date.nager.at/api/v3/', EXTRA = '/data/holidays-extra.json', TTL = 864e5, DAY = 864e5;
@@ -66,10 +67,11 @@
   function holidays(cc, year, f, store) {
     return extras(f, store).then(function (m) {
       var c = m[cc];
-      if (!c || skip[cc]) return getJSON('PublicHolidays/' + year + '/' + cc, 'ns-hol-' + cc + '-' + year, f, store).then(function (d) { return corrected(cc, d); });
-      return c.holidays.filter(function (h) { return h.date.slice(0, 4) === String(year); }).map(function (h) {
+      var own = !c || (skip[cc] && !c.over) ? [] : c.holidays.filter(function (h) { return h.date.slice(0, 4) === String(year); }).map(function (h) {
         return { date: h.date, localName: h.localName, name: h.name, countryCode: cc, global: true, types: ['Public'], tentative: h.tentative };
       });
+      if (c && (c.over === 'replace' ? own.length : !c.over && !skip[cc])) return own;
+      return getJSON('PublicHolidays/' + year + '/' + cc, 'ns-hol-' + cc + '-' + year, f, store).then(function (d) { return corrected(cc, d).concat(own); });
     });
   }
 
@@ -127,8 +129,9 @@
     datedLinks(from, to);
     inTrip(cc, from, to, fetchJSON, store).then(function (list) {
       var name = sel.options[sel.selectedIndex].text, span = nice(from) + ' to ' + nice(to);
-      var ex = xmap[cc] && !skip[cc] ? xmap[cc] : null, miss = false;
-      if (ex) for (var y = +from.slice(0, 4); y <= +to.slice(0, 4); y++) if (ex.years.indexOf(y) < 0) miss = true;
+      var ex = xmap[cc], miss = false;
+      if (ex && (ex.over ? ex.over === 'add' || !ex.years.some(function (y) { return y >= +from.slice(0, 4) && y <= +to.slice(0, 4); }) : skip[cc])) ex = null; // the list came from Nager
+      if (ex && !ex.over) for (var y = +from.slice(0, 4); y <= +to.slice(0, 4); y++) if (ex.years.indexOf(y) < 0) miss = true;
       var tail = ex ? (miss ? '<p><strong>Only ' + esc(ex.years.join(', ')) + ' is listed for ' + esc(name) + '.</strong> Holidays in other years of your trip are not shown.</p>' : '') +
         '<p class="meta">' + esc(ex.note) + ' Source: <a href="' + esc(ex.source) + '" rel="noopener">' + esc(ex.sourceName) + '</a>.</p>' : '';
       if (!list.length) { say('<h3' + (miss ? ' data-no-result' : '') + '>' + (miss ? 'No dates listed for ' : 'No public holidays in ') + esc(name) + '</h3>' + (miss ? '' : '<p>None fall between ' + esc(span) + '.</p>') + tail); return; }

@@ -16,10 +16,13 @@ const f = (u) => {
   return Promise.resolve({ ok: false, status: 404 });
 };
 
-test("4 countries x >=10 valid 2027 dates, each with an official-source URL", () => {
-  assert.deepEqual(data.map((c) => c.countryCode).sort(), ["IN", "MY", "PK", "TH"]);
+test("8 full countries x >=10 valid 2027 dates and 26 with Eid only, each with a source URL", () => {
+  const full = data.filter((c) => c.over !== "add");
+  assert.deepEqual(full.map((c) => c.countryCode).sort(), ["CN", "EG", "IN", "MA", "MY", "PK", "TH", "VN"]);
+  assert.equal(data.length - full.length, 26);
   for (const c of data) {
-    assert.ok(c.holidays.length >= 10, c.countryCode);
+    assert.ok(c.holidays.length >= (c.over === "add" ? 2 : 10), c.countryCode);
+    if (c.over === "add") assert.ok(c.holidays.every((h) => h.tentative && /^2027-0[35]-/.test(h.date)), c.countryCode);
     assert.match(c.source, /^https:\/\//);
     for (const h of c.holidays) {
       assert.match(h.date, /^2027-\d{2}-\d{2}$/);
@@ -77,4 +80,13 @@ test("a holiday that falls on a weekend shows on its own date and on the weekday
   assert.deepEqual((await inTrip("AU", "2027-04-24", "2027-04-27", g, mem())).map((h) => [h.date, h.name, h.global]), [["2027-04-25", "Anzac Day", true], ["2027-04-26", "Anzac Day, day off", false]]);
   assert.deepEqual(await got("TR", "2027-03-08", "2027-03-12"), ["2027-03-09 Eid al-Fitr First Day", "2027-03-11 Eid al-Fitr Third Day"]);
   assert.deepEqual(await got("JP", "2027-03-22", "2027-03-22"), ["2027-03-22 Vernal Equinox Day, day off"]);
+});
+
+test("a replace entry beats Nager in its year and leaves other years to Nager; an add entry joins Nager's days", async () => {
+  const nager = (rows) => (u) => (u.startsWith("/data/") ? f(u) : reply(rows.filter((h) => u.includes("/" + h.date.slice(0, 4) + "/"))));
+  const vn = nager([{ date: "2027-02-20", name: "Wrong" }, { date: "2028-01-26", name: "Tet 2028" }]);
+  assert.deepEqual((await inTrip("VN", "2027-02-06", "2027-02-20", vn, mem())).map((h) => h.date), ["2027-02-06", "2027-02-07", "2027-02-08", "2027-02-09", "2027-02-10"]);
+  assert.deepEqual((await inTrip("VN", "2028-01-20", "2028-01-30", vn, mem())).map((h) => h.name), ["Tet 2028"]);
+  const tn = nager([{ date: "2027-03-20", name: "Independence Day" }]);
+  assert.deepEqual((await inTrip("TN", "2027-03-01", "2027-03-31", tn, mem())).map((h) => [h.date, !!h.tentative]), [["2027-03-09", true], ["2027-03-10", true], ["2027-03-11", true], ["2027-03-20", false]]);
 });

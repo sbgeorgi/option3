@@ -385,5 +385,1335 @@
     "name": "Quaid-e-Azam Day and Christmas Day"
    }
   ]
+ },
+ {
+  "countryCode": "VN",
+  "name": "Vietnam",
+  "years": [
+   2027
+  ],
+  "over": "replace",
+  "source": "https://cafef.vn/chi-tiet-lich-nghi-tet-nghi-le-trong-nam-2027-theo-quy-dinh-moi-nhat-188261126151629235.chn",
+  "sourceName": "2027 public holidays under the Labour Code as amended on 21 November 2026, reported by CafeF",
+  "note": "Tet days are the state calendar, 4 to 10 February; private firms may choose slightly different days.",
+  "holidays": [
+   {
+    "date": "2027-01-01",
+    "localName": "Tết Dương lịch",
+    "name": "New Year's Day"
+   },
+   {
+    "date": "2027-02-04",
+    "localName": "Tết Nguyên đán",
+    "name": "Tet (Lunar New Year)"
+   },
+   {
+    "date": "2027-02-05",
+    "localName": "Tết Nguyên đán",
+    "name": "Tet (Lunar New Year)"
+   },
+   {
+    "date": "2027-02-06",
+    "localName": "Tết Nguyên đán",
+    "name": "Tet (Lunar New Year)"
+   },
+   {
+    "date": "2027-02-07",
+    "localName": "Tết Nguyên đán",
+    "name": "Tet (Lunar New Year)"
+   },
+   {
+    "date": "2027-02-08",
+    "localName": "Tết Nguyên đán",
+    "name": "Tet (Lunar New Year)"
+   },
+   {
+    "date": "2027-02-09",
+    "localName": "Tết Nguyên đán",
+    "name": "Tet (Lunar New Year)"
+   },
+   {
+    "date": "2027-02-10",
+    "localName": "Tết Nguyên đán",
+    "name": "Tet (Lunar New Year)"
+   },
+   {
+    "date": "2027-04-16",
+    "localName": "Giỗ Tổ Hùng Vương",
+    "name": "Hung Kings Commemoration Day"
+   },
+   {
+    "date": "2027-04-30",
+    "localName": "Ngày Giải phóng miền Nam",
+    "name": "Reunification Day"
+   },
+   {
+    "date": "2027-05-01",
+    "localName": "Ngày Quốc tế Lao động",
+    "name": "International Labour Day"
+   },
+   {
+    "date": "2027-05-03",
+    "localName": "Nghỉ bù",
+    "name": "International Labour Day, day off"
+   },
+   {
+    "date": "2027-07-27",
+    "localName": "Ngày Thương binh, Liệt sĩ",
+    "name": "War Invalids and Martyrs Day"
+   },
+   {
+    "date": "2027-09-02",
+    "localName": "Quốc khánh",
+    "name": "National Day"
+   },
+   {
+    "date": "2027-09-03",
+    "localName": "Quốc khánh",
+    "name": "National Day holiday"
+   },
+   {
+    "date": "2027-11-24",
+    "localName": "Ngày Văn hóa Việt Nam",
+    "name": "Vietnam Culture Day"
+   }
+  ]
+ },
+ {
+  "countryCode": "CN",
+  "name": "China",
+  "years": [
+   2027
+  ],
+  "over": "replace",
+  "source": "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
+  "sourceName": "State Council General Office notice on 2027 holidays, 5 November 2026",
+  "note": "Days off as the State Council set them, weekends inside each holiday included.",
+  "holidays": [
+   {
+    "date": "2027-01-01",
+    "localName": "元旦",
+    "name": "New Year's Day"
+   },
+   {
+    "date": "2027-01-02",
+    "localName": "元旦",
+    "name": "New Year's Day"
+   },
+   {
+    "date": "2027-01-03",
+    "localName": "元旦",
+    "name": "New Year's Day"
+   },
+   {
+    "date": "2027-02-05",
+    "localName": "春节",
+    "name": "Spring Festival (Chinese New Year)"
+   },
+   {
+    "date": "2027-02-06",
+    "localName": "春节",
+    "name": "Spring Festival (Chinese New Year)"
+   },
+   {
+    "date": "2027-02-07",
+    "localName": "春节",
+    "name": "Spring Festival (Chinese New Year)"
+   },
+   {
+    "date": "2027-02-08",
+    "localName": "春节",
+    "name": "Spring Festival (Chinese New Year)"
+   },
+   {
+    "date": "2027-02-09",
+    "localName": "春节",
+    "name": "Spring Festival (Chinese New Year)"
+   },
+   {
+    "date": "2027-02-10",
+    "localName": "春节",
+    "name": "Spring Festival (Chinese New Year)"
+   },
+   {
+    "date": "2027-02-11",
+    "localName": "春节",
+    "name": "Spring Festival (Chinese New Year)"
+   },
+   {
+    "date": "2027-02-12",
+    "localName": "春节",
+    "name": "Spring Festival (Chinese New Year)"
+   },
+   {
+    "date": "2027-02-13",
+    "localName": "春节",
+    "name": "Spring Festival (Chinese New Year)"
+   },
+   {
+    "date": "2027-04-03",
+    "localName": "清明节",
+    "name": "Qingming Festival"
+   },
+   {
+    "date": "2027-04-04",
+    "localName": "清明节",
+    "name": "Qingming Festival"
+   },
+   {
+    "date": "2027-04-05",
+    "localName": "清明节",
+    "name": "Qingming Festival"
+   },
+   {
+    "date": "2027-05-01",
+    "localName": "劳动节",
+    "name": "Labour Day"
+   },
+   {
+    "date": "2027-05-02",
+    "localName": "劳动节",
+    "name": "Labour Day"
+   },
+   {
+    "date": "2027-05-03",
+    "localName": "劳动节",
+    "name": "Labour Day"
+   },
+   {
+    "date": "2027-05-04",
+    "localName": "劳动节",
+    "name": "Labour Day"
+   },
+   {
+    "date": "2027-05-05",
+    "localName": "劳动节",
+    "name": "Labour Day"
+   },
+   {
+    "date": "2027-06-09",
+    "localName": "端午节",
+    "name": "Dragon Boat Festival"
+   },
+   {
+    "date": "2027-09-15",
+    "localName": "中秋节",
+    "name": "Mid-Autumn Festival"
+   },
+   {
+    "date": "2027-10-01",
+    "localName": "国庆节",
+    "name": "National Day"
+   },
+   {
+    "date": "2027-10-02",
+    "localName": "国庆节",
+    "name": "National Day"
+   },
+   {
+    "date": "2027-10-03",
+    "localName": "国庆节",
+    "name": "National Day"
+   },
+   {
+    "date": "2027-10-04",
+    "localName": "国庆节",
+    "name": "National Day"
+   },
+   {
+    "date": "2027-10-05",
+    "localName": "国庆节",
+    "name": "National Day"
+   },
+   {
+    "date": "2027-10-06",
+    "localName": "国庆节",
+    "name": "National Day"
+   },
+   {
+    "date": "2027-10-07",
+    "localName": "国庆节",
+    "name": "National Day"
+   }
+  ]
+ },
+ {
+  "countryCode": "EG",
+  "name": "Egypt",
+  "years": [
+   2027
+  ],
+  "over": "replace",
+  "source": "https://www.timeanddate.com/holidays/egypt/2027",
+  "sourceName": "timeanddate.com, public holidays in Egypt 2027",
+  "note": "Islamic holidays are expected dates until the moon is sighted. The government can move a midweek holiday to another day.",
+  "holidays": [
+   {
+    "date": "2027-01-07",
+    "localName": "Coptic Christmas Day",
+    "name": "Coptic Christmas Day"
+   },
+   {
+    "date": "2027-01-25",
+    "localName": "Revolution Day (25 January)",
+    "name": "Revolution Day (25 January)"
+   },
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-11",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-12",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-04-25",
+    "localName": "Sinai Liberation Day",
+    "name": "Sinai Liberation Day"
+   },
+   {
+    "date": "2027-05-01",
+    "localName": "Labour Day",
+    "name": "Labour Day"
+   },
+   {
+    "date": "2027-05-03",
+    "localName": "Sham el-Nessim (Spring Festival)",
+    "name": "Sham el-Nessim (Spring Festival)"
+   },
+   {
+    "date": "2027-05-16",
+    "localName": "Arafat Day",
+    "name": "Arafat Day",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-18",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-19",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-06-07",
+    "localName": "Islamic New Year",
+    "name": "Islamic New Year",
+    "tentative": true
+   },
+   {
+    "date": "2027-06-30",
+    "localName": "30 June Revolution",
+    "name": "30 June Revolution"
+   },
+   {
+    "date": "2027-07-23",
+    "localName": "Revolution Day (23 July)",
+    "name": "Revolution Day (23 July)"
+   },
+   {
+    "date": "2027-08-15",
+    "localName": "Prophet Muhammad's Birthday",
+    "name": "Prophet Muhammad's Birthday",
+    "tentative": true
+   },
+   {
+    "date": "2027-10-06",
+    "localName": "Armed Forces Day",
+    "name": "Armed Forces Day"
+   }
+  ]
+ },
+ {
+  "countryCode": "MA",
+  "name": "Morocco",
+  "years": [
+   2027
+  ],
+  "over": "replace",
+  "source": "https://www.timeanddate.com/holidays/morocco/2027",
+  "sourceName": "timeanddate.com, public holidays in Morocco 2027",
+  "note": "Islamic holidays are expected dates until the moon is sighted.",
+  "holidays": [
+   {
+    "date": "2027-01-01",
+    "localName": "New Year's Day",
+    "name": "New Year's Day"
+   },
+   {
+    "date": "2027-01-11",
+    "localName": "Independence Manifesto Day",
+    "name": "Independence Manifesto Day"
+   },
+   {
+    "date": "2027-01-14",
+    "localName": "Amazigh New Year",
+    "name": "Amazigh New Year"
+   },
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-11",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-01",
+    "localName": "Labour Day",
+    "name": "Labour Day"
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-18",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-06-06",
+    "localName": "Islamic New Year",
+    "name": "Islamic New Year",
+    "tentative": true
+   },
+   {
+    "date": "2027-07-30",
+    "localName": "Throne Day",
+    "name": "Throne Day"
+   },
+   {
+    "date": "2027-08-14",
+    "localName": "Oued Ed-Dahab Day",
+    "name": "Oued Ed-Dahab Day"
+   },
+   {
+    "date": "2027-08-15",
+    "localName": "Prophet Muhammad's Birthday",
+    "name": "Prophet Muhammad's Birthday",
+    "tentative": true
+   },
+   {
+    "date": "2027-08-16",
+    "localName": "Prophet Muhammad's Birthday holiday",
+    "name": "Prophet Muhammad's Birthday holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-08-20",
+    "localName": "Revolution of the King and the People",
+    "name": "Revolution of the King and the People"
+   },
+   {
+    "date": "2027-08-21",
+    "localName": "Youth Day",
+    "name": "Youth Day"
+   },
+   {
+    "date": "2027-10-31",
+    "localName": "Unity Day",
+    "name": "Unity Day"
+   },
+   {
+    "date": "2027-11-06",
+    "localName": "Green March Day",
+    "name": "Green March Day"
+   },
+   {
+    "date": "2027-11-18",
+    "localName": "Independence Day",
+    "name": "Independence Day"
+   }
+  ]
+ },
+ {
+  "countryCode": "AL",
+  "name": "Albania",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/albania/2027",
+  "holidays": [
+   {
+    "date": "2027-03-09",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-16",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "BD",
+  "name": "Bangladesh",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/bangladesh/2027",
+  "holidays": [
+   {
+    "date": "2027-03-08",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-09",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-11",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-12",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-15",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-16",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-18",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-19",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-20",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "CM",
+  "name": "Cameroon",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/cameroon/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "BH",
+  "name": "Bahrain",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/bahrain/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-11",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-12",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-16",
+    "localName": "Arafat Day",
+    "name": "Arafat Day",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-18",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-19",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "DJ",
+  "name": "Djibouti",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/djibouti/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-11",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-16",
+    "localName": "Arafat Day",
+    "name": "Arafat Day",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-18",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "DZ",
+  "name": "Algeria",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/algeria/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-11",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-12",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-18",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "ER",
+  "name": "Eritrea",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/eritrea/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "ET",
+  "name": "Ethiopia",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/ethiopia/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "GH",
+  "name": "Ghana",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/ghana/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "GM",
+  "name": "Gambia",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/gambia/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "GN",
+  "name": "Guinea",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/guinea/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-18",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "IQ",
+  "name": "Iraq",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/iraq/2027",
+  "holidays": [
+   {
+    "date": "2027-03-09",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-11",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-16",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-18",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-19",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "LY",
+  "name": "Libya",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/libya/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-11",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-12",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-16",
+    "localName": "Arafat Day",
+    "name": "Arafat Day",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-18",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-19",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "MR",
+  "name": "Mauritania",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/mauritania/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "NE",
+  "name": "Niger",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/niger/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-11",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-18",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "SL",
+  "name": "Sierra Leone",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/sierra-leone/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "SN",
+  "name": "Senegal",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/senegal/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "SO",
+  "name": "Somalia",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/somalia/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "SY",
+  "name": "Syria",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/syria/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-16",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "TD",
+  "name": "Chad",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/chad/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "TG",
+  "name": "Togo",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/togo/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "TN",
+  "name": "Tunisia",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/tunisia/2027",
+  "holidays": [
+   {
+    "date": "2027-03-09",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-11",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-16",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "TZ",
+  "name": "Tanzania",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/tanzania/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-11",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "UG",
+  "name": "Uganda",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/uganda/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "UZ",
+  "name": "Uzbekistan",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/uzbekistan/2027",
+  "holidays": [
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   }
+  ]
+ },
+ {
+  "countryCode": "YE",
+  "name": "Yemen",
+  "years": [
+   2027
+  ],
+  "over": "add",
+  "source": "https://www.timeanddate.com/holidays/yemen/2027",
+  "holidays": [
+   {
+    "date": "2027-03-08",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-09",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-10",
+    "localName": "Eid al-Fitr",
+    "name": "Eid al-Fitr",
+    "tentative": true
+   },
+   {
+    "date": "2027-03-11",
+    "localName": "Eid al-Fitr holiday",
+    "name": "Eid al-Fitr holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-16",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-17",
+    "localName": "Eid al-Adha",
+    "name": "Eid al-Adha",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-18",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-19",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   },
+   {
+    "date": "2027-05-20",
+    "localName": "Eid al-Adha holiday",
+    "name": "Eid al-Adha holiday",
+    "tentative": true
+   }
+  ]
  }
 ]
