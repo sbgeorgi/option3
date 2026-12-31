@@ -1,4 +1,4 @@
-// Tourist tax by city. Every rate below was read from the linked official page on 2026-12-14 (AS_OF; Florence, Prague and Venice 2026-12-24; Amsterdam 2027: city ordinance https://lokaleregelgeving.overheid.nl/CVDR703815/2, read 2026-12-24); none is from memory.
+// Tourist tax by city. Every rate below was read from the linked official page on 2026-12-14 (AS_OF; Florence, Prague and Venice 2026-12-24; Amsterdam 2027: city ordinance https://lokaleregelgeving.overheid.nl/CVDR703815/2, read 2026-12-24; Venice from April 2027: https://www.comune.venezia.it/sites/comune.venezia.it/files/documenti/Tributi/ids/TARIFFE%20IDS%20in%20vigore%20dal%2001.04.2027.pdf, read 2026-12-31); none is from memory.
 // Money is integer cents; percentages are basis points (1250 = 12.5%). Per night = total / nights entered.
 (function () {
   var AS_OF = "2026-12-14";
@@ -109,21 +109,22 @@
     venice: {
       name: "Venice", kind: "person", cap: 5, asOf: "2026-12-24", guestsLabel: "Guests aged 17 and over", halfLabel: "Children aged 10 to 16 (reduced rate)",
       periods: [
-        { id: "high", label: "Nights from 1 February to 31 December" },
-        { id: "low", label: "Nights in January (low season)", month: "01" }
+        { id: "high", label: "Nights to 31 March 2027, except January" },
+        { id: "low", label: "Nights in January 2027 (low season)", month: "01" },
+        { id: "apr27", label: "Nights from 1 April 2027 (historic centre, Giudecca and islands only)", from: "2027-04-01", asOf: "2026-12-31" }
       ],
       bands: [
-        { id: "h1", label: "1-star hotel, historic centre", cents: 100, halfCents: 50, lowCents: 70, lowHalfCents: 30 },
-        { id: "h2", label: "2-star hotel, historic centre", cents: 200, halfCents: 100, lowCents: 140, lowHalfCents: 70 },
-        { id: "h3", label: "3-star hotel, historic centre", cents: 350, halfCents: 170, lowCents: 240, lowHalfCents: 120 },
-        { id: "h4", label: "4-star hotel, historic centre", cents: 450, halfCents: 220, lowCents: 310, lowHalfCents: 160 },
-        { id: "h5", label: "5-star hotel, historic centre", cents: 500, halfCents: 250, lowCents: 350, lowHalfCents: 170 },
-        { id: "r1", label: "Tourist rental, cadastral category A/1, A/8, A/9", cents: 500, halfCents: 250, lowCents: 350, lowHalfCents: 170 },
-        { id: "r2", label: "Tourist rental, A/2, A/3, A/6, A/7, A/11", cents: 400, halfCents: 200, lowCents: 280, lowHalfCents: 140 },
-        { id: "r3", label: "Tourist rental, A/4, A/5", cents: 300, halfCents: 150, lowCents: 210, lowHalfCents: 100 }
+        { id: "h1", label: "1-star hotel, historic centre", cents: 100, halfCents: 50, lowCents: 70, lowHalfCents: 30, aprCents: 400, aprHalfCents: 200 },
+        { id: "h2", label: "2-star hotel, historic centre", cents: 200, halfCents: 100, lowCents: 140, lowHalfCents: 70, aprCents: 500, aprHalfCents: 250 },
+        { id: "h3", label: "3-star hotel, historic centre", cents: 350, halfCents: 170, lowCents: 240, lowHalfCents: 120, aprCents: 700, aprHalfCents: 350 },
+        { id: "h4", label: "4-star hotel, historic centre", cents: 450, halfCents: 220, lowCents: 310, lowHalfCents: 160, aprCents: 800, aprHalfCents: 400 },
+        { id: "h5", label: "5-star hotel, historic centre", cents: 500, halfCents: 250, lowCents: 350, lowHalfCents: 170, aprCents: 950, aprHalfCents: 470 },
+        { id: "r1", label: "Tourist rental, cadastral category A/1, A/8, A/9", cents: 500, halfCents: 250, lowCents: 350, lowHalfCents: 170, aprCents: 750, aprHalfCents: 370 },
+        { id: "r2", label: "Tourist rental, A/2, A/3, A/6, A/7, A/11", cents: 400, halfCents: 200, lowCents: 280, lowHalfCents: 140, aprCents: 750, aprHalfCents: 370 },
+        { id: "r3", label: "Tourist rental, A/4, A/5", cents: 300, halfCents: 150, lowCents: 210, lowHalfCents: 100, aprCents: 750, aprHalfCents: 370 }
       ],
-      rule: "Overnight tax per person per night, for up to 5 consecutive nights. Hotels in the historic centre, Giudecca and the main hotel islands, 1 February to 31 December: 1 star 1.00; 2 stars 2.00; 3 stars 3.50; 4 stars 4.50; 5 stars 5.00. Tourist rentals anywhere in the municipality: 5.00, 4.00 or 3.00 by cadastral category. January rates are lower. Children under 10 are exempt and those aged 10 to 16 pay a reduced rate. Rates for stays to 31 March 2027.",
-      notes: ["The city's day-visitor access fee is a different charge and is not calculated here.", "New rates apply from 1 April 2027 (4-star hotel in the historic centre: 8.00); the calculator does not use them yet.", "Other lodging types and the lower hotel rates for the Lido, the other lagoon islands and the mainland are not offered here. A stay that crosses 1 February or 31 December has nights in two seasons: work out each part on its own."],
+      rule: "Overnight tax per person per night, for up to 5 consecutive nights. Hotels in the historic centre, Giudecca and the main hotel islands. Stays to 31 March 2027, January excepted: 1 star 1.00; 2 stars 2.00; 3 stars 3.50; 4 stars 4.50; 5 stars 5.00; tourist rentals anywhere in the municipality 5.00, 4.00 or 3.00 by cadastral category; January rates are lower. From 1 April 2027: 1 star 4.00; 2 stars 5.00; 3 stars 7.00; 4 stars 8.00; 5 stars 9.50; tourist rentals in the historic centre, Giudecca and the islands 7.50, whatever the category. Children under 10 are exempt and those aged 10 to 16 pay a reduced rate.",
+      notes: ["The city's day-visitor access fee is a different charge and is not calculated here.", "Other lodging types and the lower rates for the mainland and for the Lido and other lagoon islands (from April 2027 in October to March) are not offered here.", "A stay that crosses 31 December 2026, 1 February 2027 or 1 April 2027 has nights in two periods: work out each part on its own, and count at most 5 nights in all."],
       source: "https://www.comune.venezia.it/it/content/tariffe-ids-dal-19052020", sourceLabel: "Comune di Venezia: Tariffe IDS (in Italian)"
     },
     vienna: {
@@ -161,8 +162,8 @@
       if (c.exemptOverNights && nights > c.exemptOverNights) { taxed = 0; total = 0; detail = "stays of more than " + c.exemptOverNights + " nights pay no tax"; }
       else {
         if (c.cap) taxed = Math.min(nights, c.cap);
-        var low = !!c.periods && o.period === "low"; // Venice January; the hidden select keeps its value across cities
-        var per = band ? (low ? band.lowCents : band.cents) : c.cents;
+        var low = !!c.periods && o.period === "low", apr = !!c.periods && o.period === "apr27"; // Venice; the hidden select keeps its value across cities
+        var per = band ? (apr ? band.aprCents : low ? band.lowCents : band.cents) : c.cents;
         if (band && band.pctBp) {
           var pp = Math.round(o.priceCents);
           if (!isFinite(pp) || pp < 0) throw new Error("Enter the nightly price as a number, 0 or more.");
@@ -172,7 +173,7 @@
         detail = unit + (c.kind === "room" ? " room" : " guest") + (unit > 1 ? "s" : "") + " x " + taxed + " night" + (taxed > 1 ? "s" : "") + " x " + eur(per, c.currency);
         var half = c.halfLabel && o.half ? whole(o.half, "Children", 0, 50) : 0;
         if (half) {
-          var perHalf = low ? band.lowHalfCents : band.halfCents;
+          var perHalf = apr ? band.aprHalfCents : low ? band.lowHalfCents : band.halfCents;
           total += perHalf * half * taxed;
           detail += " + " + half + " at the reduced rate x " + taxed + " night" + (taxed > 1 ? "s" : "") + " x " + eur(perHalf);
         }
@@ -225,7 +226,7 @@
           p.textContent = "Total tourist tax: " + eur(r.totalCents, c.currency) + ". Per night: " + eur(r.perNightCents, c.currency) + " (total divided by the " + (+nights.value) + " nights entered).";
           out.appendChild(p);
           shareLine("Tourist tax in " + c.name + ": " + eur(r.totalCents, c.currency) + " (" + r.detail + ")");
-          var d = document.createElement("p"); d.className = "meta"; d.textContent = r.detail + ". Rates as of " + (CITIES[city.value].asOf || AS_OF) + "."; out.appendChild(d);
+          var d = document.createElement("p"); d.className = "meta"; d.textContent = r.detail + ". Rates as of " + ((c.periods && c.periods.filter(function (x) { return x.id === period.value; })[0] || {}).asOf || c.asOf || AS_OF) + "."; out.appendChild(d);
           if (chose) {
             var a = document.createElement("a");
             a.className = "btn"; a.href = "/go/app/result/tourist-tax"; a.rel = "nofollow";

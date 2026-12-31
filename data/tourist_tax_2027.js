@@ -5,11 +5,11 @@ const { calc, eur, CITIES, periodOn } = require("../tourist-tax.js");
 const ROOT = path.join(__dirname, "..");
 const STAYS = [["December 2026", "2026-12-10"], ["February 2027", "2027-02-10"], ["July 2027", "2027-07-10"]];
 const BAND = { barcelona: "h4", brussels: "std", florence: "h4", paris: "s4", rome: "h4", venice: "h4" };
-// Published changes the calculator does not hold yet. perGuest null = the official page gives no rate for that date.
-const LATER = {
-  barcelona: { from: "2027-04-01", perGuest: null },
-  venice: { from: "2027-04-01", perGuest: 800, read: "2026-12-26",
-    source: "https://www.comune.venezia.it/sites/comune.venezia.it/files/documenti/Tributi/ids/TARIFFE%20IDS%20in%20vigore%20dal%2001.04.2027.pdf" }
+// Published changes with no rate yet, so the calculator cannot hold them: no figure from that date.
+const UNPUBLISHED = { barcelona: "2027-04-01" };
+// second official document behind a city's later period: [address, date read]
+const LATER_SOURCE = {
+  venice: ["https://www.comune.venezia.it/sites/comune.venezia.it/files/documenti/Tributi/ids/TARIFFE%20IDS%20in%20vigore%20dal%2001.04.2027.pdf", "2026-12-31"]
 };
 const NOTE = {
   amsterdam: "12.5% becomes 16% on 1 January 2027",
@@ -25,14 +25,13 @@ const NOTE = {
 const NIGHTS = 3, ADULTS = 2, PRICE = 20000;
 
 function cost(k, day) {
-  const l = LATER[k];
-  if (l && day >= l.from) return l.perGuest === null ? null : l.perGuest * ADULTS * NIGHTS;
+  if (day >= UNPUBLISHED[k]) return null;
   return calc(k, { nights: NIGHTS, guests: ADULTS, rooms: 1, band: BAND[k], period: CITIES[k].periods && periodOn(k, day), priceCents: PRICE }).totalCents;
 }
 const rows = Object.keys(CITIES).map((k) => {
-  const c = CITIES[k], l = LATER[k] || {};
+  const c = CITIES[k];
   return { name: c.name, cur: c.currency || "EUR", costs: STAYS.map((s) => cost(k, s[1])), note: NOTE[k] || "No 2027 change stated on the official page",
-    links: [[c.source, c.asOf || "2026-12-14"]].concat(l.source ? [[l.source, l.read]] : []) };
+    links: [[c.source, c.asOf || "2026-12-14"]].concat(LATER_SOURCE[k] ? [LATER_SOURCE[k]] : []) };
 });
 
 const day = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
