@@ -15,7 +15,7 @@ language sql stable set search_path = public as $$
   select g.name, st_setsrid(st_makepoint(g.longitude, g.latitude), 4326)::geography from global_destinations g
   where g.type in ('city', 'map_city') and city_name_key(g.name) in (select k from keys) and g.latitude is not null and g.longitude is not null
     and not exists (select 1 from k where k = 'bali')
-    and (not exists (select 1 from land) or g.country in (select iso3 from land))
+    and (not exists (select 1 from land) or (g.country in (select iso3 from land) and city_name_key(g.name) in (select x from k, unnest(array[k, k || ' city']) x)))  -- not an alias: 'Peru' is not Lima
   order by g.popularity_score desc nulls last, g.id limit 1
 $$;
 
