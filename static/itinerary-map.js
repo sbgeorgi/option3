@@ -159,15 +159,26 @@
   // Malaga", "Malaga, 3 days, flight from Barcelona". Then the listed city says nothing about a day that names no city.
   // shortcut: the other place must start with a capital; a title in lower case keeps the old answer.
   var TITLEWORD = /^(?:itinerary|plan|guide|weekend|getaway|break|holidays?|vacation|honeymoon|birthday|anniversary|adventure|family|kids?|couples?|friends|solo|budget|our|my|your|spring|summer|autumn|fall|winter|easter|christmas|new|year|years|eve|early|late|mid|total|people|adults?|children|catalonia|bavaria|lazio|attica|illinois|arizona|california|bc|df|cdmx|\d+)$/;
+  var JOINS = /^(?:[&+\/→]|->|and|to|then|from|via)$/i;
+  // Words of a title part that are neither a title word nor one of the given cities.
+  function leftover(p, cities) {
+    var t = " " + norm(p) + " ";
+    (cities || []).concat(cities ? Object.keys(ALIAS) : []).forEach(function (c) { t = t.split(" " + norm(c) + " ").join(" "); });
+    return t.trim().split(" ").some(function (w) { return w && !NOTPLACE.test(w) && !TITLEWORD.test(w); });
+  }
+  function unlisted(p) { return !!p && /^[A-Z\u00C0-\u00DE]/.test(p) && !known(p) && leftover(p); }
   function mixedPlan(text) {
     var lines = String(text).split("\n");
     for (var i = 0; i < lines.length; i++) {
       if (/\bday\s*\d|\b\d{1,2}(?::\d{2}|\s*[ap]m\b)/i.test(lines[i])) return false;
       if (!known(lines[i])) continue;
-      var parts = lines[i].replace(/^\W+/, "").split(/\s*(?:[,;:&+\/()|]|→|->|\s[-–—]\s|\b(?:and|to|then|from|via|in)\b)\s*/i);
-      if (parts.some(function (p) {
-        return p && /^[A-Z\u00C0-\u00DE]/.test(p) && !known(p) && norm(p).split(" ").some(function (w) { return w && !NOTPLACE.test(w) && !TITLEWORD.test(w); });
-      })) return true;
+      // Only a route word joins two places ("A and B", "A to B", "B from A"); after a comma or "in" stands a stop or a title.
+      var parts = lines[i].replace(/^\W+/, "").split(/\s*([,;:()|]|\s[-–—]\s|[&+\/→]|->|\b(?:and|to|then|from|via|in)\b)\s*/i);
+      for (var j = 0; j < parts.length; j += 2) {
+        if (!known(parts[j]) || leftover(parts[j], known(parts[j]))) continue;
+        if (JOINS.test(parts[j - 1] || "") && unlisted(parts[j - 2]) || JOINS.test(parts[j + 1] || "") && unlisted(parts[j + 2])) return true;
+        if (/^from$/i.test(parts[j - 1] || "") && parts.some(function (p, k) { return k % 2 === 0 && unlisted(p); })) return true;
+      }
     }
     return false;
   }

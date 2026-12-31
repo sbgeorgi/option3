@@ -209,5 +209,5 @@ test("a plan titled with a listed and an unlisted place gives no answer on a day
   const { matchDeck } = require("../static/itinerary-map.js");
   const places = [{ n: "Picasso Museum", k: "Barcelona" }], ask = (t) => matchDeck("Picasso Museum", places, t, null);
   for (const t of ["Barcelona and Malaga\nDay 5: Old Town (Monday)", "Malaga, 3 days, flight from Barcelona\nDay 2: Old Town"]) assert.equal(ask(t), null, t);
-  for (const t of ["3 days in Barcelona with kids\nDay 2: Old Town", "Barcelona, Spain: Family Weekend\nDay 2: Old Town", "Our Barcelona Itinerary, May 2027\nDay 1", "Barcelona and Rome\nDay 2"]) assert.equal(ask(t) && ask(t).n, "Picasso Museum", t);
+  for (const t of ["3 days in Barcelona with kids\nDay 2: Old Town", "Barcelona, Spain: Family Weekend\nDay 2: Old Town", "Our Barcelona Itinerary, May 2027\nDay 1", "Barcelona and Rome\nDay 2", "Things to do in Barcelona\nDay 2: Old Town", "Top Sights in Barcelona\nDay 2: Old Town", "Food and Wine in Barcelona\nDay 2: Old Town", "Palau Guell, Barcelona\nSagrada Familia and Park Guell, Barcelona"]) assert.equal(ask(t) && ask(t).n, "Picasso Museum", t);
 });
