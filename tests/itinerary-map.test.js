@@ -218,6 +218,11 @@ test("the plan's own title, bare links, table and template lines are not places"
   for (const t of ["Rome 3 days", "Rome and Florence", "3 days in Rome", "rome trip!!", "Lisbon long weekend", "Rome, Florence, Venice"])
     assert.deepEqual(names(t + day), ["Colosseum", "Pantheon"], t);
   for (const t of ["Paris Las Vegas", "London Bridge", "Colosseum Tower", "City Park"]) assert.equal(names(t + day)[0], t); // real places on line 1 stay
+  // a day heading, a list of cities and a name in another script are no title and no bare link
+  const one = parseStops("Day 1: Rome\n- Colosseum", 40, 1)[0];
+  assert.deepEqual([one.weekday, one.city], [1, ["Rome"]]);
+  for (const t of ["1. Rome\n2. Florence", "- Rome\n- Paris", "Rome (3 nights)\nFlorence (2 nights)", "9:00 Rome\n10:00 Florence"]) assert.equal(names(t).length, 2, t);
+  assert.match(names("コロッセオ https://maps.app.goo.gl/abc")[0], /^コロッセオ/);
   assert.deepEqual(names("Rome 3 days"), ["Rome 3 days"]); // nothing else pasted: keep it
   assert.deepEqual(names("City: Rome\nDates: 3-5 May\n\nDay 1 - Centro\n- 09:00 | Colosseum | metro B\n- 13:00 | Trevi Fountain\n\nMade with https://nomadswipe.com/itinerary-template.html"), ["Colosseum", "Trevi Fountain"]);
   assert.deepEqual(names("| Time | Place |\n|---|---|\n| 09:00 | Colosseum | x |\n| 2 | Pantheon |"), ["Colosseum", "Pantheon"]);

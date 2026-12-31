@@ -33,13 +33,16 @@
       if (!(keep && Object.prototype.hasOwnProperty.call(keep, raw.trim()))) {
         var title = first && raw.trim() !== "";
         if (title) first = false;
-        if (title && planTitle(raw) && lines.slice(i + 1).join("").trim()) return;
-        var link = /^\W*(https?:\/\/\S+)\s*$/i.exec(raw), named = link && /\/maps\/place\/([^\/@?]+)/.exec(link[1]);
+        var next = title && lines.slice(i + 1).filter(function (l) { return l.trim(); })[0];
+        // "Rome 3 days" over "Florence 2 days", or in a list, is a stop of the route
+        if (next && !/^\s*(?:[-*•·+]|\d+[.)])\s/.test(raw) && planTitle(raw) && !planTitle(next)) { if (cityHeading(raw)) headCity = known(raw); return; }
+        var link = /^[\s<(*_>•·+-]*(?:\d+[.)]\s*)?(https?:\/\/\S+)\s*$/i.exec(raw), named = link && /\/maps\/place\/([^\/@?]+)/.exec(link[1]);
         if (link && !named) return; // a bare link names no place
         if (named) try { raw = decodeURIComponent(named[1].replace(/\+/g, " ")); } catch (e) { return; }
         if (/^\W*dates?\s*:/i.test(raw) || /^\W*made with\b.*nomadswipe\.com/i.test(raw)) return; // our template's Copy text
         if (/^\W*city\s*:/i.test(raw)) { headCity = known(raw); return; }
-        if (raw.indexOf("|") > -1 && /^[\s|:-]*-[\s|:-]*$/.test(lines[i + 1] || "") && lines[i + 1].indexOf("|") > -1) return; // a table's header row
+        var rule = lines[i + 1] || ""; // the row above |---|---| is the table's header, unless it carries the day or a time
+        if (raw.indexOf("|") > -1 && /^[\s|:-]+$/.test(rule) && rule.indexOf("-") > -1 && rule.indexOf("|") > -1 && !/^\W*day\s*\d/i.test(raw) && dayOf(raw) == null && timeOf(raw.replace(/^[\s|*]+/, "")) == null) return;
       }
       var dm = /^\W*day\s*(\d+)/i.exec(raw);
       if (dm) { day = +dm[1]; headWd = dayOf(raw); headCity = headingCity(raw, text); return; } // "Day 2: ..." lines are headings, not places
@@ -184,6 +187,7 @@
   // "Rome 3 days", "3 days in Rome", "Rome and Florence": the plan's own title, not a place. "Rome" alone and "Paris Las Vegas" (a hotel) stay.
   var TRIP = /^(?:\d+|an?|the|my|our|in|to|and|for|of|with|trip|trips|itinerary|plan|guide|travel|holiday|holidays|vacation|getaway|break|city|long|weekend|days?|nights?|weeks?|spring|summer|autumn|fall|winter)$/;
   function planTitle(raw) {
+    if (/^\W*(?:day|week)\s*\d/i.test(raw) || timeOf(raw) != null) return false;
     var t = " " + norm(String(raw).replace(/[,+\/\u2192\u2013\u2014-]/g, " and ")).replace(/ /g, "  ") + " ", had = t;
     BASE.concat(MORE, Object.keys(ALIAS)).map(norm).concat(TOWNS.split("|")).sort(function (a, b) { return b.length - a.length; })
       .forEach(function (c) { t = t.split(" " + c.replace(/ /g, "  ") + " ").join(" "); });
