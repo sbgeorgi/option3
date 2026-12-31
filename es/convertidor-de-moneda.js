@@ -17,6 +17,16 @@
     if (!(from in r) || !(to in r)) return null;
     return amt / r[from] * r[to];
   }
+  // "1500,50", "1.500,50" y "1,500.50" son 1500.5 y "1,500" es 1500; null si es negativo o no hay número.
+  function num(s) {
+    s = String(s).replace(/[^\d.,-]/g, '');
+    if (!/\d/.test(s) || /-/.test(s)) return null;
+    var i = Math.max(s.lastIndexOf('.'), s.lastIndexOf(','));
+    if (i < 0) return +s;
+    var a = s.slice(0, i), b = s.slice(i + 1), other = s[i] === ',' ? '.' : ',';
+    var group = b.length === 3 && /^[1-9]/.test(a) && a.indexOf(other) < 0 && (a.length <= 3 || a.indexOf(s[i]) > 0);
+    return +(a.replace(/[.,]/g, '') + (group ? '' : '.') + b);
+  }
   function money(v, cur) {
     try { return new Intl.NumberFormat('es-419', { style: 'currency', currency: cur, maximumFractionDigits: v >= 1000 ? 0 : 2 }).format(v); }
     catch (e) { return v.toFixed(2) + ' ' + cur; }
@@ -39,19 +49,20 @@
     fromSel.value = cur.indexOf(q.get('f')) >= 0 ? q.get('f') : (cur.indexOf(h) >= 0 ? h : 'USD');
     toSel.value = cur.indexOf(q.get('t')) >= 0 ? q.get('t') : (city ? city[1] : (fromSel.value === 'EUR' ? 'USD' : 'EUR'));
     if (city) citySel.value = city[0];
-    if (+q.get('a') >= 0 && q.get('a')) amtIn.value = q.get('a');
+    if (+q.get('a') >= 0 && q.get('a')) amtIn.value = +q.get('a');
     if (+q.get('d') >= 1) daysIn.value = Math.min(3650, Math.floor(+q.get('d')));
   }
 
   function run() {
     if (!data) return;
-    var amt = Math.max(0, +amtIn.value || 0), from = fromSel.value, to = toSel.value, days = Math.floor(+daysIn.value || 0), city = citySel.value;
+    var amt = num(amtIn.value), from = fromSel.value, to = toSel.value, days = Math.floor(+daysIn.value || 0), city = citySel.value;
+    if (amt === null) { if (window.NSResultQR) NSResultQR(null); out.innerHTML = '<p data-no-result>Escribe un monto, por ejemplo 1500 o 1,500.50.</p>'; return; }
     var v = conv(amt, from, to, data.rates);
     history.replaceState(null, '', '?a=' + amt + '&f=' + from + '&t=' + to + (city ? '&c=' + encodeURIComponent(city) : '') + (days >= 1 ? '&d=' + days : ''));
     if (window.NSResultQR) NSResultQR(v === null ? null : location.href);
     if (v === null) { out.innerHTML = '<p data-no-result>Esa moneda no está en las tasas de hoy.</p>'; return; }
     var html = '<p class="dc-big"' + (amt > 0 ? '' : ' data-no-result') + '><strong>' + esc(money(amt, from)) + ' = ' + esc(money(v, to)) + '</strong></p>';
-    html += '<p class="meta">1 ' + from + ' = ' + esc(new Intl.NumberFormat('es', { maximumSignificantDigits: 5 }).format(conv(1, from, to, data.rates))) + ' ' + to + ' &middot; tasa de mercado del ' + esc(data.date) + '. Las tarjetas y casas de cambio agregan su margen.' + (from === 'ARS' || to === 'ARS' ? ' Peso argentino: solo tasa oficial.' : '') + '</p>';
+    html += '<p class="meta">1 ' + from + ' = ' + esc(new Intl.NumberFormat('es-419', { maximumSignificantDigits: 5 }).format(conv(1, from, to, data.rates))) + ' ' + to + ' &middot; tasa de mercado del ' + esc(data.date) + '. Las tarjetas y casas de cambio agregan su margen.' + (from === 'ARS' || to === 'ARS' ? ' Peso argentino: solo tasa oficial.' : '') + '</p>';
     if (days >= 1 && amt > 0) {
       html += '<p>Tu presupuesto por día' + (city ? ' en ' + esc(city) : '') + ': <strong>' + esc(money(v / days, to)) + '</strong> al día durante ' + days + (days === 1 ? ' día' : ' días') + '.</p>';
     }

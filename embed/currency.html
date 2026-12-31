@@ -13,7 +13,7 @@ h1{font-size:18px;margin:0 0 8px}
 .pk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-block:8px}
 label{display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:600}
 .pk-row label{flex:1 1 130px}
-select,input[type=number]{min-height:40px;padding:6px 8px;border:1px solid #10222e;border-radius:2px;font:inherit;background:#fff;color:#10222e}
+select,input[type=number],#cx-amt{min-height:40px;padding:6px 8px;border:1px solid #10222e;border-radius:2px;font:inherit;background:#fff;color:#10222e}
 button,.btn{min-height:40px;padding:6px 12px;border:1px solid #00456B;border-radius:2px;background:#fff;color:#00456B;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #10222e;outline-offset:2px}
 .dc-big{font-size:20px;margin:8px 0}.meta{color:#4a5b66;font-size:14px}
@@ -25,7 +25,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 <form id="cx-form">
   <div class="pk-row">
     <label>Going to <select id="cx-city"></select></label>
-    <label>Amount <input type="number" id="cx-amt" min="0" step="any" inputmode="decimal" value="1000"></label>
+    <label>Amount <input type="text" id="cx-amt" inputmode="decimal" autocomplete="off" value="1000"></label>
   </div>
   <div class="pk-row">
     <label>From <select id="cx-from"></select></label>

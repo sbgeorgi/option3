@@ -17,6 +17,16 @@
     if (!(from in r) || !(to in r)) return null;
     return amt / r[from] * r[to];
   }
+  // "1500,50", "1.500,50" and "1,500.50" all read as 1500.5, "1,500" as 1500; null for a negative or no number.
+  function num(s) {
+    s = String(s).replace(/[^\d.,-]/g, '');
+    if (!/\d/.test(s) || /-/.test(s)) return null;
+    var i = Math.max(s.lastIndexOf('.'), s.lastIndexOf(','));
+    if (i < 0) return +s;
+    var a = s.slice(0, i), b = s.slice(i + 1), other = s[i] === ',' ? '.' : ',';
+    var group = b.length === 3 && /^[1-9]/.test(a) && a.indexOf(other) < 0 && (a.length <= 3 || a.indexOf(s[i]) > 0);
+    return +(a.replace(/[.,]/g, '') + (group ? '' : '.') + b);
+  }
   function money(v, cur) {
     try { return new Intl.NumberFormat('en', { style: 'currency', currency: cur, maximumFractionDigits: v >= 1000 ? 0 : 2 }).format(v); }
     catch (e) { return v.toFixed(2) + ' ' + cur; }
@@ -37,13 +47,14 @@
     fromSel.value = cur.indexOf(q.get('f')) >= 0 ? q.get('f') : 'USD';
     toSel.value = cur.indexOf(q.get('t')) >= 0 ? q.get('t') : (city ? city[1] : 'EUR');
     if (city) citySel.value = city[0];
-    if (+q.get('a') >= 0 && q.get('a')) amtIn.value = q.get('a');
+    if (+q.get('a') >= 0 && q.get('a')) amtIn.value = +q.get('a');
     if (+q.get('d') >= 1) daysIn.value = Math.min(3650, Math.floor(+q.get('d')));
   }
 
   function run() {
     if (!data) return;
-    var amt = Math.max(0, +amtIn.value || 0), from = fromSel.value, to = toSel.value, days = Math.floor(+daysIn.value || 0), city = citySel.value;
+    var amt = num(amtIn.value), from = fromSel.value, to = toSel.value, days = Math.floor(+daysIn.value || 0), city = citySel.value;
+    if (amt === null) { if (window.NSResultQR) NSResultQR(null); out.innerHTML = '<p data-no-result>Enter an amount, such as 1500 or 1,500.50.</p>'; return; }
     var v = conv(amt, from, to, data.rates);
     history.replaceState(null, '', '?a=' + amt + '&f=' + from + '&t=' + to + (city ? '&c=' + encodeURIComponent(city) : '') + (days >= 1 ? '&d=' + days : ''));
     if (window.NSResultQR) NSResultQR(v === null ? null : location.href);

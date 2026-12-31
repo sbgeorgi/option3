@@ -131,7 +131,7 @@
 .pk-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-block:12px}
 .tool label{display:flex;flex-direction:column;gap:4px;font-size:16px;font-weight:600}
 .pk-row label{flex:1 1 140px}
-.tool select,.tool input[type=number]{min-height:44px;padding:8px 10px;border:1px solid var(--ink);border-radius:2px;background:var(--paper);color:var(--ink);font:400 17px/1.3 var(--serif)}
+.tool select,.tool input[type=number],.tool #cx-amt{min-height:44px;padding:8px 10px;border:1px solid var(--ink);border-radius:2px;background:var(--paper);color:var(--ink);font:400 17px/1.3 var(--serif)}
 .tool select:focus-visible,.tool input:focus-visible,.btn.sec:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .btn.sec{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:2px;background:var(--paper);color:var(--ink);font:600 16px/1.2 var(--serif);cursor:pointer}
 .btn.sec:hover{background:var(--ink);color:var(--paper)}
@@ -167,7 +167,7 @@
     <form id="cx-form">
       <div class="pk-row">
         <label>Voy a <select id="cx-city"></select></label>
-        <label>Monto <input type="number" id="cx-amt" min="0" step="any" inputmode="decimal" value="1000"></label>
+        <label>Monto <input type="text" id="cx-amt" inputmode="decimal" autocomplete="off" value="1000"></label>
       </div>
       <div class="pk-row">
         <label>De <select id="cx-from"></select></label>

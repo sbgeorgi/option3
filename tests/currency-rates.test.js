@@ -47,3 +47,15 @@ test("a failed or refused request keeps the last rates, else says so", async () 
     assert.match((await open("", fail)).out, /could not be loaded/);
   }
 });
+
+test("a typed amount reads with a comma or a point; a negative or empty one says so", async () => {
+  for (const file of ["currency.js", "es/convertidor-de-moneda.js"]) {
+    const body = fs.readFileSync(path.join(__dirname, "..", file), "utf8").replace(/\r/g, "").match(/  function num\(s\) \{[\s\S]*?\n  \}\n/)[0];
+    const num = vm.runInNewContext("(" + body.trim() + ")");
+    for (const [typed, want] of [["1500,50", 1500.5], ["1.500,50", 1500.5], ["1,500.50", 1500.5], ["1,500", 1500], ["1.500", 1500], ["1,50,000", 150000], ["1.234.567", 1234567], ["0.125", 0.125], ["1500,", 1500], ["$ 1 500", 1500], ["12345.678", 12345.678], ["-50", null], ["", null], ["abc", null]])
+      assert.equal(num(typed), want, file + " " + typed);
+  }
+  const p = await open("?a=100&f=USD&t=EUR", ok);
+  p.el("cx-amt").value = "-50"; p.el("cx-amt").oninput();
+  assert.ok(p.el("result").innerHTML.includes("Enter an amount"));
+});
