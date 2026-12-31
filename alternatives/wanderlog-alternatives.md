@@ -36,7 +36,7 @@ Pound and euro figures use the ECB rate of 10 December 2026 ($1 = £0.77 = €0.
 
 | Tripomatic | Day-by-day city itineraries with AI planning | Free to use, no credit card needed ([Tripomatic's site](https://www.tripomatic.com/)); Premium adds offline maps and walking navigation (Play listing) | Web, iOS and Android; offline maps need Premium | [Read](https://nomadswipe.com/alternatives/wanderlog-alternatives.html#tripomatic) |
 
-| NomadSwipe | Different need: finding places fast and seeing them on a map | Optional Premium (Monthly or Lifetime); limits without it | Android and iPhone; route of up to 10 ordered stops in Google Maps; 3 trips without Premium | [Read](https://nomadswipe.com/alternatives/wanderlog-alternatives.html#nomadswipe) |
+| NomadSwipe | Different need: finding places fast and seeing them on a map | Optional Premium (Monthly or Lifetime); limits without it | Android and iPhone; route of up to 10 ordered stops in Google Maps; 3 trips of up to 4 destinations each without Premium | [Read](https://nomadswipe.com/alternatives/wanderlog-alternatives.html#nomadswipe) |
 
 | TripIt | Organizing bookings into one itinerary | Free to start; Pro $49 a year after a 30-day trial ([TripIt Pro page](https://www.tripit.com/web/pro)) | Built around organizing trips you have already booked | [Read](https://nomadswipe.com/alternatives/wanderlog-alternatives.html#tripit) |
 
@@ -72,7 +72,7 @@ A sample Lisbon trip: saved places on the map.
 
 - It is an Android and iPhone app, and its Google Play listing shows no trip import from other apps.
 
-- The free plan is limited: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves.
+- The free plan is limited: 3 trips of up to 4 destinations each, 2 destination searches a month, 2 custom pins a month and a daily limit on saves.
 
 ##### Pricing
 
@@ -110,7 +110,7 @@ Every Wanderlog statement here is what its own pages said when I read them on 10
 
 - Drives. Wanderlog lists unlimited road-trip stops for free, times and distances between places, a route optimizer (a Pro feature per its help center) and export to Google Maps. You can put up to 10 stops in order and open the route in Google Maps (on iPhone, Apple Maps or Google Maps).
 
-- No trip cap on the free plan. Its help center says it will never restrict the number of trips you plan. NomadSwipe's plan without Premium stops at 3 trips.
+- No trip cap on the free plan. Its help center says it will never restrict the number of trips you plan. NomadSwipe's plan without Premium stops at 3 trips of up to 4 destinations each.
 
 - Track record. Wanderlog's Play listing shows 1M+ downloads and a 4.8 rating from 38.1K reviews (read 20 November 2026), and its [App Store listing](https://apps.apple.com/app/id1476732439) shows 4.9 from 36,349 ratings. NomadSwipe is a small, new app with no track record to compare.
 
@@ -136,7 +136,7 @@ Every Wanderlog statement here is what its own pages said when I read them on 10
 
 | Limit | Wanderlog (own pages) | NomadSwipe (Play listing) |
 
-| Trips | No cap stated; help center says free for as many trips as you want to plan | 3 trips |
+| Trips | No cap stated; help center says free for as many trips as you want to plan | 3 trips of up to 4 destinations each |
 
 | Saving places | Unlimited road-trip stops for free; no other save limit stated | 2 destination searches a month and a daily limit on saves |
 
@@ -254,7 +254,7 @@ NomadSwipe keeps up to 20 saved trips available offline after you open them onli
 
 #### What are NomadSwipe's free limits?
 
-The free plan allows 3 trips, 2 destination searches and 2 custom pins a month, with a daily limit on saves. Premium, Monthly or Lifetime, bought in the app, lifts the limits; its price is set in the store.
+The free plan allows 3 trips of up to 4 destinations each, 2 destination searches and 2 custom pins a month, with a daily limit on saves. Premium, Monthly or Lifetime, bought in the app, lifts the limits; its price is set in the store.
 
 #### FAQ
 

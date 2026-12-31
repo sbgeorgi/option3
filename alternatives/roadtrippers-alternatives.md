@@ -60,7 +60,7 @@ A sample Lisbon trip: saved places on the map.
 
 - Each place shows its photos, directions, website and phone number, and you can sort saved places by rating, distance or A to Z.
 
-- The free plan covers 3 trips, and up to 20 saved trips are available offline for up to 30 days after you open them online.
+- The free plan covers 3 trips of up to 4 destinations each, and up to 20 saved trips are available offline for up to 30 days after you open them online.
 
 ##### Where it does not
 
@@ -70,7 +70,7 @@ A sample Lisbon trip: saved places on the map.
 
 ##### Pricing
 
-The free plan includes 3 trips, 2 destination searches a month, 2 custom pins a month, and a daily limit on saves. Premium is optional and comes as Monthly or Lifetime. Google Play shows the current price before you pay.
+The free plan includes 3 trips of up to 4 destinations each, 2 destination searches a month, 2 custom pins a month, and a daily limit on saves. Premium is optional and comes as Monthly or Lifetime. Google Play shows the current price before you pay.
 
 For a worked example of the swipe method, see the [Lisbon in 2 days plan built from the sample trip](https://nomadswipe.com/alternatives/lisbon-2-day-itinerary.html), or print a [travel itinerary template](https://nomadswipe.com/itinerary-template.html).
 

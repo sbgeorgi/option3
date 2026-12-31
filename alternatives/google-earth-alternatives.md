@@ -58,7 +58,7 @@ A place card with Skip and Save.
 
 - Limit: it has no satellite imagery and no Street View, and its 3D globe only shows your trips, so it does not replace Google Earth for looking at the planet.
 
-- Limit: Without Premium the plan holds 3 trips, with 2 destination searches a month and a daily limit on saves.
+- Limit: Without Premium the plan holds 3 trips of up to 4 destinations each, with 2 destination searches a month and a daily limit on saves.
 
 #### Apps like Google Earth you can open today
 

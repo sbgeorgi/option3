@@ -20,7 +20,7 @@ Once you have a list of places, see how to turn saved places into a day-by-day i
 
 | [NomadSwipe](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html#nomadswipe)
 
-| Different need: choosing places, not keeping a list | Free plan: 3 trips, 2 destination searches a month, 2 custom pins a month, a daily limit on saves; Premium removes the limits | Not a feature I describe here | Not a feature I describe here | Up to 20 saved trips are available offline for up to 30 days after you open them online | Trip map plus a list that sorts by rating, distance or A to Z | Android and iPhone |
+| Different need: choosing places, not keeping a list | Free plan: 3 trips of up to 4 destinations each, 2 destination searches a month, 2 custom pins a month, a daily limit on saves; Premium removes the limits | Not a feature I describe here | Not a feature I describe here | Up to 20 saved trips are available offline for up to 30 days after you open them online | Trip map plus a list that sorts by rating, distance or A to Z | Android and iPhone |
 
 | [Mapstr](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html#mapstr) | None stated on its homepage | Private or public map; shared editing; follow other users' maps | Comments and custom tags | Not mentioned on its homepage | Interactive map with proximity alerts | iPhone, Android and web |
 
@@ -40,7 +40,7 @@ Different need: NomadSwipe does not replace a Google Maps list. Best for: starti
 
 NomadSwipe is an app for Android and iPhone. You pick a city and it shows real places one card at a time. Each card shows the category, rating, distance and whether the place is open. The places you keep are pinned on a map for that trip, and the list view sorts by rating, distance or A to Z. The sample trip in the store screenshots is a long weekend in New York with 16 places, all picked by swiping. You can also add custom pins and search for a destination.
 
-The free plan covers 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium, Monthly or Lifetime, removes those limits. Separately, up to 20 saved trips are available offline for up to 30 days after you open them online, and offline copies expire, so open a trip online again to refresh it.
+The free plan covers 3 trips of up to 4 destinations each, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium, Monthly or Lifetime, removes those limits. Separately, up to 20 saved trips are available offline for up to 30 days after you open them online, and offline copies expire, so open a trip online again to refresh it.
 
 The trip map of a Lisbon sample trip, from the app.
 
@@ -78,7 +78,7 @@ For scale, using the stop counts earlier on this page (6 to 10 stops makes a ful
 
 - Too many entries, same purpose: keep Google Maps and split the list, one per city or per trip. Export first with [Google Takeout](https://takeout.google.com/) (leave Saved ticked) so you hold a copy.
 
-- Different need: you have a trip coming and no list yet, and you are on Android or iPhone: NomadSwipe. You swipe through real places in a city, keep the ones you like and see them on a trip map. It does not import a Google Maps list, and its free plan covers 3 trips, so it is not a place to move a 500-entry list.
+- Different need: you have a trip coming and no list yet, and you are on Android or iPhone: NomadSwipe. You swipe through real places in a city, keep the ones you like and see them on a trip map. It does not import a Google Maps list, and its free plan covers 3 trips of up to 4 destinations each, so it is not a place to move a 500-entry list.
 
 - You still want to share one list by link or use offline map areas: stay in Google Maps. No other app on this page claims both.
 

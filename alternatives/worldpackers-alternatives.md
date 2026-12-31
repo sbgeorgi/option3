@@ -78,7 +78,7 @@ A place card with Skip and Save.
 
 - Limit: it has no hosts, no listings, no membership and no messaging. Use one of the other sites for the exchange itself.
 
-- Limit: Without Premium the plan holds 3 trips, with 2 destination searches a month and a daily limit on saves.
+- Limit: Without Premium the plan holds 3 trips of up to 4 destinations each, with 2 destination searches a month and a daily limit on saves.
 
 #### Workaway
 

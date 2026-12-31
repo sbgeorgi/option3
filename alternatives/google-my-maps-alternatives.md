@@ -74,7 +74,7 @@ The sample Lisbon trip on the map.
 
 - Limit: it does not draft a day-by-day schedule; you decide the order of your days around the map.
 
-- Limit: the base plan covers 3 trips, and Premium (Monthly or Lifetime) removes the base limits. It is on Android and iPhone.
+- Limit: the base plan covers 3 trips of up to 4 destinations each, and Premium (Monthly or Lifetime) removes the base limits. It is on Android and iPhone.
 
 #### Google My Maps: what it does and what it does not
 

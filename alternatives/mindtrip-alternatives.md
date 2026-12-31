@@ -20,7 +20,7 @@ Yes: Mindtrip's own page says it is completely free for consumers, and its iPhon
 
 | App Store listing | Price shown as Free; the description calls the app “totally free”. The page I read mentions no in-app purchases or subscriptions. |
 
-| NomadSwipe (ours), a different need | Not a Mindtrip source. For a shortlist of real places on Android and iPhone: the download costs nothing, the starting plan is limited to 3 trips, and an optional Premium removes the limits. |
+| NomadSwipe (ours), a different need | Not a Mindtrip source. For a shortlist of real places on Android and iPhone: the download costs nothing, the starting plan is limited to 3 trips of up to 4 destinations each, and an optional Premium removes the limits. |
 
 | mindtrip.ai/how-we-make-money (read 11 December 2026) | “Mindtrip is completely free for consumers, with no subscription fees or paid features.” Revenue comes from booking commissions and Mindtrip for Business subscriptions; no advertising, sponsored results or paid placement. |
 
@@ -38,13 +38,13 @@ Bookings. Mindtrip's Terms say reservations are made with a third-party booking 
 
 - Whether any paid tier exists. Mindtrip's how-we-make-money page, read 11 December 2026, lists no subscription fees or paid features for consumers and says revenue comes from booking commissions. Third-party directory pages that turned up in a search disagree with each other about Mindtrip's pricing and none is official, so they are left out.
 
-- Different need, on Android and iPhone: NomadSwipe is for a shortlist of real places on a map, not an assistant that books. The download costs nothing, and the starting plan is limited to 3 trips, 2 destination searches a month and 2 custom pins a month. [Read the NomadSwipe entry](https://nomadswipe.com/alternatives/mindtrip-alternatives.html#nomadswipe).
+- Different need, on Android and iPhone: NomadSwipe is for a shortlist of real places on a map, not an assistant that books. The download costs nothing, and the starting plan is limited to 3 trips of up to 4 destinations each, 2 destination searches a month and 2 custom pins a month. [Read the NomadSwipe entry](https://nomadswipe.com/alternatives/mindtrip-alternatives.html#nomadswipe).
 
 - Android. mindtrip.ai links only to the App Store, and its pages do not mention Android. A Google Play search for Mindtrip showed no Mindtrip-titled app in the part of the results that loaded, which does not prove none exists.
 
 - Which iPhones. The App Store listing says iPhone only and requires iOS 26.0 or later, so older iPhones may not run it.
 
-Mindtrip is the better fit if you want an assistant that books and watches prices. For a different kind of tool, NomadSwipe (Android and iPhone) is our app: the download costs nothing, the starting plan is limited to 3 trips, 2 destination searches a month and 2 custom pins a month, and an optional Premium removes the limits.
+Mindtrip is the better fit if you want an assistant that books and watches prices. For a different kind of tool, NomadSwipe (Android and iPhone) is our app: the download costs nothing, the starting plan is limited to 3 trips of up to 4 destinations each, 2 destination searches a month and 2 custom pins a month, and an optional Premium removes the limits.
 
 #### 1. NomadSwipe: for choosing places, not building a booked trip
 
@@ -68,7 +68,7 @@ A sample Lisbon trip: saved places on the map.
 
 - It does not write an itinerary from a conversation, does not watch prices and does not book flights or hotels. You can add ones you booked elsewhere.
 
-- The starting plan is limited to 3 trips, 2 destination searches a month and 2 custom pins a month; optional Premium lifts the limits.
+- The starting plan is limited to 3 trips of up to 4 destinations each, 2 destination searches a month and 2 custom pins a month; optional Premium lifts the limits.
 
 ##### Pricing
 

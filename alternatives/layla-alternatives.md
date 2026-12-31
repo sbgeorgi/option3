@@ -84,7 +84,7 @@ A sample Lisbon trip: saved places on the map.
 
 - It has no advisor and no customer care line on the pages we read.
 
-- It is on Android and iPhone. The free plan is limited to 3 trips, 2 destination searches and 2 custom pins a month, plus a daily limit on saves.
+- It is on Android and iPhone. The free plan is limited to 3 trips of up to 4 destinations each, 2 destination searches and 2 custom pins a month, plus a daily limit on saves.
 
 ##### Pricing
 

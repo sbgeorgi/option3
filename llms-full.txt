@@ -10,7 +10,7 @@ URL: https://nomadswipe.com/
 
 ### Swipe to plan your trip. Watch it build on a map.
 
-A simple itinerary app for iPhone, iPad and Android. Places, flights, stays and tours in one trip, day by day. Send friends a copy with a link. Premium can be bought once (Lifetime).Trip planner, free for 3 trips. No ads.
+A simple itinerary app for iPhone, iPad and Android. Places, flights, stays and tours in one trip, day by day. Send friends a copy with a link. Premium can be bought once (Lifetime).Trip planner, free for 3 trips of up to 4 destinations each. No ads.
 
 Your map: 0 places
 
@@ -18,7 +18,7 @@ Skip Save
 
 Swipe or drag the card, or use the left and right arrow keys. Tap a pin on the globe to open it.
 
-Free for 3 trips · No ads · Any city · No inbox access
+Free for 3 trips of up to 4 destinations each · No ads · Any city · No inbox access
 
 Scan to get it on your phone, or [try 5 cards here, no sign-up](https://nomadswipe.com/discover?utm_source=nomadswipe.com&utm_medium=home&utm_campaign=web-deck)
 
@@ -314,7 +314,7 @@ Você pode entrar com o Google, com e-mail e senha ou, no iPhone, com a Apple. U
 
 ##### É grátis? Quanto custa?
 
-Baixar o app não custa nada. O plano gratuito inclui 3 viagens, 2 buscas de destino e 2 pins personalizados por mês, além de um número limitado de swipes. O Premium é opcional e remove esses limites, em plano mensal ou em uma compra única Vitalícia. O preço atual aparece antes de você pagar.
+Baixar o app não custa nada. O plano gratuito inclui 3 viagens de até 4 destinos cada, 2 buscas de destino e 2 pins personalizados por mês, além de um número limitado de swipes. O Premium é opcional e remove esses limites, em plano mensal ou em uma compra única Vitalícia. O preço atual aparece antes de você pagar.
 
 ##### O app tem português?
 
@@ -1258,7 +1258,7 @@ The list view, sorted by rating, distance or A to Z.
 
 - Limit: its listed features do not include booking import, delay alerts or ticket storage, so it does not replace KDE Itinerary for trains and flights.
 
-The free plan includes 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline for up to 30 days after you open them online.
+The free plan includes 3 trips of up to 4 destinations each, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline for up to 30 days after you open them online.
 
 #### KDE Itinerary
 
@@ -1400,7 +1400,7 @@ Source I readWhat it says about cost
 
 App Store listingPrice shown as Free; the description calls the app “totally free”. The page I read mentions no in-app purchases or subscriptions.
 
-NomadSwipe (ours), a different needNot a Mindtrip source. For a shortlist of real places on Android and iPhone: the download costs nothing, the starting plan is limited to 3 trips, and an optional Premium removes the limits.
+NomadSwipe (ours), a different needNot a Mindtrip source. For a shortlist of real places on Android and iPhone: the download costs nothing, the starting plan is limited to 3 trips of up to 4 destinations each, and an optional Premium removes the limits.
 
 mindtrip.ai/how-we-make-money (read 11 December 2026)“Mindtrip is completely free for consumers, with no subscription fees or paid features.” Revenue comes from booking commissions and Mindtrip for Business subscriptions; no advertising, sponsored results or paid placement.
 
@@ -1518,7 +1518,7 @@ The list view, sorted by rating, distance or A to Z.
 
 - Limit: it does not split saved places into days or generate an itinerary with AI. Flights, trains, stays and tours you add are grouped by day.
 
-The base plan includes 3 trips, plus 2 destination searches and 2 custom pins a month, with a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline for up to 30 days after you open them online.
+The base plan includes 3 trips of up to 4 destinations each, plus 2 destination searches and 2 custom pins a month, with a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline for up to 30 days after you open them online.
 
 #### Stippl
 
@@ -1892,7 +1892,7 @@ A sample Lisbon trip on the map.
 
 - Limit: it does not split saved places into days for you. Flights, trains, stays and tours you add are grouped by day.
 
-The free plan includes 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline for up to 30 days after you open them online.
+The free plan includes 3 trips of up to 4 destinations each, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium (Monthly or Lifetime, bought in the app) removes those limits. Up to 20 saved trips are available offline for up to 30 days after you open them online.
 
 #### Swipe to Discover
 
@@ -2866,7 +2866,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 #### Send clients your own picks as a trip link
 
-- Make a trip and save your places. In the NomadSwipe app (Android or iPhone, free account, 3 trips on the free plan), start a trip for your city and save the places you picked for this client from its cards. Only those go with the link. Google Maps lists cannot be imported: [open yours in the browser](https://nomadswipe.com/import-google-maps-list.html) and use it as a checklist.
+- Make a trip and save your places. In the NomadSwipe app (Android or iPhone, free account, 3 trips of up to 4 destinations each on the free plan), start a trip for your city and save the places you picked for this client from its cards. Only those go with the link. Google Maps lists cannot be imported: [open yours in the browser](https://nomadswipe.com/import-google-maps-list.html) and use it as a checklist.
 
 - Share its trip link. Open the trip's menu in Trips, tap “Share trip”, then “Share a link”. You get a nomadswipe.com/t/ address to send with your itinerary. Leave “Let them edit” off: each client who adds the trip gets their own copy. Places you save later are added when they open the link again; places you remove stay in their copy.
 
@@ -3936,7 +3936,7 @@ OptionList limitsSharingNotesOfflineMap viewPlatforms
 
 [NomadSwipe](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html#nomadswipe)
 
-Different need: choosing places, not keeping a listFree plan: 3 trips, 2 destination searches a month, 2 custom pins a month, a daily limit on saves; Premium removes the limitsNot a feature I describe hereNot a feature I describe hereUp to 20 saved trips are available offline for up to 30 days after you open them onlineTrip map plus a list that sorts by rating, distance or A to ZAndroid and iPhone
+Different need: choosing places, not keeping a listFree plan: 3 trips of up to 4 destinations each, 2 destination searches a month, 2 custom pins a month, a daily limit on saves; Premium removes the limitsNot a feature I describe hereNot a feature I describe hereUp to 20 saved trips are available offline for up to 30 days after you open them onlineTrip map plus a list that sorts by rating, distance or A to ZAndroid and iPhone
 
 [Mapstr](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html#mapstr)None stated on its homepagePrivate or public map; shared editing; follow other users' mapsComments and custom tagsNot mentioned on its homepageInteractive map with proximity alertsiPhone, Android and web
 
@@ -3986,7 +3986,7 @@ OptionGood forPlatforms and priceWhere it falls shortWhat I could verify
 
 WanderlogFull itineraries on a map: places color-coded by day or category, time and distance between stops, route optimization and real-time collaboration.Web, iOS and Android. A free app; Pro adds offline access, unlimited attachments and export to Google Maps. Pro starts at $39.99 a year (Pro page, read 23 December 2026).Built around a day-by-day itinerary. Offline access and the Google Maps export need Pro.[Wanderlog travel maps](https://wanderlog.com/travel-maps), [Wanderlog Pro page](https://wanderlog.com/pro), [MakeUseOf review](https://www.makeuseof.com/travel-planning-apps-live-maps-trip-itinerary/), read 20 November 2026.
 
-NomadSwipeDeciding before saving: you swipe through real places in any city, the cards show category, rating, distance and opening status where known, and the places you save go to a trip with a trip map and a list sortable by rating, distance or A to Z. Custom pins cover anything the cards miss.Android and iPhone. Free plan: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium is $4.99 monthly or $49.99 lifetime.Android and iPhone, with the free-plan limits shown, and saved places are not split into days, so grouping them is still your job.From the Google Play listing, checked 2 and 3 November 2026.
+NomadSwipeDeciding before saving: you swipe through real places in any city, the cards show category, rating, distance and opening status where known, and the places you save go to a trip with a trip map and a list sortable by rating, distance or A to Z. Custom pins cover anything the cards miss.Android and iPhone. Free plan: 3 trips of up to 4 destinations each, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium is $4.99 monthly or $49.99 lifetime.Android and iPhone, with the free-plan limits shown, and saved places are not split into days, so grouping them is still your job.From the Google Play listing, checked 2 and 3 November 2026.
 
 Pin DropOne map for a whole trip: save places from links, screenshots and photos, tag them
 
@@ -4060,7 +4060,7 @@ Two jobs get mixed up under "offline". A map download lets you see streets and n
 
 ToolWhat the official pages say works offlineCatchesCost, as stated
 
-NomadSwipe (Android and iPhone, ours)Up to 20 saved trips are available offline for up to 30 days after you open them online.Offline copies expire, so open a trip online again to refresh it. The listing describes no offline map download, so use a map app for navigation.The plan without payment has 3 trips, 2 destination searches and 2 custom pins a month. Premium is Monthly or Lifetime, bought in the app.
+NomadSwipe (Android and iPhone, ours)Up to 20 saved trips are available offline for up to 30 days after you open them online.Offline copies expire, so open a trip online again to refresh it. The listing describes no offline map download, so use a map app for navigation.The plan without payment has 3 trips of up to 4 destinations each, 2 destination searches and 2 custom pins a month. Premium is Monthly or Lifetime, bought in the app.
 
 Google MapsDownload an area and use the app as normal. Navigation works if the entire route is inside the downloaded area.Transit, bicycling and walking directions are unavailable offline. Maps expire and must be updated. Some countries and regions cannot be downloaded. The saved-lists help page does not mention offline use.Not stated on the pages read. A Wanderlog blog post lists it as free.
 
@@ -5094,7 +5094,7 @@ Star ratings are the figures Google Play showed on 11 November 2026 for the U.S.
 
 NomadSwipe is our app. It is an app on Android and iPhone: pick a city and it deals real places one card at a time, swipe right or tap Save to keep one, and your saved places are pinned on a trip map. It does not download map regions, and its route builder hands directions to Google Maps and it does not navigate itself, so it is not a Maps.ME alternative for getting around with no signal.
 
-Its offline support is narrow: the Play listing says up to 20 saved trips are available offline for up to 30 days after you open them online, and the copies expire until you open the trip online again. The plan without payment has 3 trips, 2 destination searches and 2 custom pins a month, plus a daily limit on saves. Premium is optional, and Google Play shows the price before you pay.
+Its offline support is narrow: the Play listing says up to 20 saved trips are available offline for up to 30 days after you open them online, and the copies expire until you open the trip online again. The plan without payment has 3 trips of up to 4 destinations each, 2 destination searches and 2 custom pins a month, plus a daily limit on saves. Premium is optional, and Google Play shows the price before you pay.
 
 A workable split: decide what to see in NomadSwipe, then download the city in Organic Maps or CoMaps before you fly.
 
@@ -6258,7 +6258,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 NomadSwipe is our app. It is a trip planner for Android and iPhone that works in any city worldwide. You pick a city and it deals real places, one card at a time: swipe right or press Save to keep one, swipe left or press Skip to pass. The Play listing says each card shows the category, the rating, the distance and, where hours are known, whether the place is open. Every saved place is pinned on a travel map inside a trip, and you can sort the list by rating, distance or A to Z. Custom pins cover anything the cards do not show, such as your hotel.
 
-For a query about GPS apps, the limits matter most. NomadSwipe is not a navigator. The listing says you can open a place and start directions, but it does not replace a navigation app. Its listing describes no export and no import. It also lists limits that Premium removes: 3 trips, 2 destination searches a month and 2 custom pins a month. It is a small, new app, also on the App Store for iPhone.
+For a query about GPS apps, the limits matter most. NomadSwipe is not a navigator. The listing says you can open a place and start directions, but it does not replace a navigation app. Its listing describes no export and no import. It also lists limits that Premium removes: 3 trips of up to 4 destinations each, 2 destination searches a month and 2 custom pins a month. It is a small, new app, also on the App Store for iPhone.
 
 #### What "GPS app" means on this page
 
@@ -6384,7 +6384,7 @@ AppWhat it is for, in its own wordsPlatforms, per its store or help pagesHow you
 
 Swarm (the check-in app)"The original check-in and travel app"; location history, social map, travel journalAndroid; iPhone, Apple Watch, iMessageCheck in, or bookmark into custom listsApple shows Free; Play shows 4.2 from 420K reviews and 10M+ downloadsPlay, [Apple](https://apps.apple.com/app/id870161082)
 
-[NomadSwipe](https://nomadswipe.com/alternatives/apps-like-foursquare.html#nomadswipe)Swipe through real places in a city and pin the keepers on a trip mapAndroid (Google Play) and iPhone (App Store)Swipe right or tap Save; a shortlist per trip; custom pins; a list sorted by rating, distance or A to ZFree plan with limits: 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves; Premium is optional. 100+ downloads on Google PlayIts Google Play listing
+[NomadSwipe](https://nomadswipe.com/alternatives/apps-like-foursquare.html#nomadswipe)Swipe through real places in a city and pin the keepers on a trip mapAndroid (Google Play) and iPhone (App Store)Swipe right or tap Save; a shortlist per trip; custom pins; a list sorted by rating, distance or A to ZFree plan with limits: 3 trips of up to 4 destinations each, 2 destination searches a month, 2 custom pins a month and a daily limit on saves; Premium is optional. 100+ downloads on Google PlayIts Google Play listing
 
 [Yelp](https://nomadswipe.com/alternatives/apps-like-foursquare.html#yelp)Local businesses, reviews, food delivery and reservationsiOS and Android (lists in the U.S. and Canada); lists viewable on desktopMy Lists: built-in "Been Here" and "Want to Go", plus your own listsPlay shows "Contains ads", 4.6 from 660K reviews, 50M+ downloads[Yelp article](https://www.yelp.com/article/my-lists-save-rank-and-share-restaurants-businesses), Play
 
@@ -6944,7 +6944,7 @@ What you can get out of TripIt, in what format, and which plan the page says it 
 
 What comes outFormatWherePlan needed
 
-NomadSwipe (Android and iPhone). Different need: swiping real places, not exporting bookingsNothing comes out of TripIt and nothing goes in. You swipe real places in a city, save them and see them on a mapAndroid and iPhone apps, on Google Play and the App StoreThe base plan covers 3 trips; Premium (monthly or lifetime) is optional
+NomadSwipe (Android and iPhone). Different need: swiping real places, not exporting bookingsNothing comes out of TripIt and nothing goes in. You swipe real places in a city, save them and see them on a mapAndroid and iPhone apps, on Google Play and the App StoreThe base plan covers 3 trips of up to 4 destinations each; Premium (monthly or lifetime) is optional
 
 All trips, kept up to dateCalendar feed URL (read-only), trips from the last 90 daysApp or website, in SettingsNone named in the help article; the pricing page lists calendar sync on the free plan
 
@@ -7744,7 +7744,7 @@ If you areWorth it?Why, from the sources
 
 #### Where NomadSwipe fits, and where it does not
 
-NomadSwipe serves a different need from Tripsy: it is for a traveler on Android and iPhone who wants to choose places in a city by swiping real cards, save the ones they like and see them on a map as a trip. It has a free plan with limits (3 trips), and Premium is optional. It does not keep confirmation emails or flight alerts, so it is no substitute for Tripsy or TripIt; the two jobs sit side by side. See [swipe travel apps](https://nomadswipe.com/alternatives/swipe-travel-apps.html) and [how to save places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html).
+NomadSwipe serves a different need from Tripsy: it is for a traveler on Android and iPhone who wants to choose places in a city by swiping real cards, save the ones they like and see them on a map as a trip. It has a free plan with limits (3 trips of up to 4 destinations each), and Premium is optional. It does not keep confirmation emails or flight alerts, so it is no substitute for Tripsy or TripIt; the two jobs sit side by side. See [swipe travel apps](https://nomadswipe.com/alternatives/swipe-travel-apps.html) and [how to save places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html).
 
 #### What Tripsy costs, and what is free
 
@@ -10438,7 +10438,7 @@ NomadSwipe is on Google Play for Android and on the App Store for iPhone. There 
 
 #### Price
 
-The app costs nothing to download. The free plan includes 3 trips, 2 destination searches and 2 custom pins a month, plus a daily limit on saves. Premium removes those limits, as a monthly plan or a one-time Lifetime purchase; Google Play or the App Store shows the current price before you pay.
+The app costs nothing to download. The free plan includes 3 trips of up to 4 destinations each, 2 destination searches and 2 custom pins a month, plus a daily limit on saves. Premium removes those limits, as a monthly plan or a one-time Lifetime purchase; Google Play or the App Store shows the current price before you pay.
 
 Prefer picking places by swiping? Keep the ones you like and see them on one map.
 
@@ -10780,7 +10780,7 @@ AppPrice shownWhat it is forSource
 
 Wikiloc, free and PremiumFree to install (Google Play: Install, no price, "In-app purchases"). Premium: $9.99 a year, $0.83 a month billed annually.Finding, recording and following outdoor trails. Free: discover, record, follow your own and Wikiloc ORG trails, offline maps. Premium: route planner, 3D maps, live tracking, send to GPS, weather.[wikiloc.com/premium](https://www.wikiloc.com/premium), [Wikiloc help](https://help.wikiloc.com/article/582-free-app-what-can-do), Google Play
 
-NomadSwipe (Android and iPhone). Different need: choosing the places for a trip, not recording trailsFree plan with limits (3 trips on the Google Play listing); Premium is optional. See the listing for current terms.Swipe through real places in a city, save the ones you like, see them on a map and build a trip. It does not record trails or use GPX.[Google Play listing](https://nomadswipe.com/go/app/top/is-wikiloc-free)
+NomadSwipe (Android and iPhone). Different need: choosing the places for a trip, not recording trailsFree plan with limits (3 trips of up to 4 destinations each on the Google Play listing); Premium is optional. See the listing for current terms.Swipe through real places in a city, save the ones you like, see them on a map and build a trip. It does not record trails or use GPX.[Google Play listing](https://nomadswipe.com/go/app/top/is-wikiloc-free)
 
 AllTrails Plus7 days free, then $29.99 a year.Plus lists unlimited map downloads, trail conditions, wrong-turn alerts, Garmin and COROS sync, Live Share.[alltrails.com/plans](https://www.alltrails.com/plans)
 
@@ -13078,7 +13078,7 @@ Free to download from the App Store. Reading this on a computer? [nomadswipe.com
 
 #### Free plan and Premium
 
-The free plan includes 3 trips, 2 destination searches and 2 custom pins a month, plus a daily limit on saves. Premium removes those limits, as a monthly plan or a one-time Lifetime purchase. The App Store shows the current price before you pay.
+The free plan includes 3 trips of up to 4 destinations each, 2 destination searches and 2 custom pins a month, plus a daily limit on saves. Premium removes those limits, as a monthly plan or a one-time Lifetime purchase. The App Store shows the current price before you pay.
 
 #### Questions iPhone users ask
 
@@ -14212,7 +14212,7 @@ AppDoes it write the itinerary?Where it runsFree part and priceSource
 
 1. StipplYes: day-by-day AI plan you can editiOS, Android, web2 free AI itineraries per account; Stippl Pro makes them unlimited[AI planner page](https://www.stippl.io/ai-travel-planner)
 
-2. NomadSwipe (different need)No. You pick the places by swiping and build the tripAndroid and iPhoneFree plan with up to 3 trips; Premium is optionalOur app; see the disclosure
+2. NomadSwipe (different need)No. You pick the places by swiping and build the tripAndroid and iPhoneFree plan with up to 3 trips of up to 4 destinations each; Premium is optionalOur app; see the disclosure
 
 3. LaylaYes: itinerary built by chat with AIWeb; Android app on Google PlayPlanning free, no planning fee; bookings are paid[FAQ](https://layla.ai/faq)
 

@@ -54,7 +54,7 @@ The sample Lisbon trip on the map. Screenshot taken 26 Dec 2026.
 
 - Limit: it does not import saves from Instagram, TikTok or other apps. Its listed features are swipe, save, map and go.
 
-The free plan includes 3 trips, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium comes as Monthly or Lifetime. Up to 20 saved trips are available offline for up to 30 days after you open them online, per NomadSwipe's Play listing (Offline section); offline copies expire.
+The free plan includes 3 trips of up to 4 destinations each, 2 destination searches a month, 2 custom pins a month and a daily limit on saves. Premium comes as Monthly or Lifetime. Up to 20 saved trips are available offline for up to 30 days after you open them online, per NomadSwipe's Play listing (Offline section); offline copies expire.
 
 #### GPSmyCity against NomadSwipe
 

@@ -50,7 +50,7 @@ A place card with Skip and Save.
 
 - Limit: no timetables, live arrivals, transit routes or tickets. It is a place-picking app, not a transit app.
 
-- Limit: Without Premium the plan holds 3 trips, with 2 destination searches a month and a daily limit on saves.
+- Limit: Without Premium the plan holds 3 trips of up to 4 destinations each, with 2 destination searches a month and a daily limit on saves.
 
 #### Google Maps
 
