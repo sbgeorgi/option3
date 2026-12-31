@@ -111,6 +111,50 @@ test("an area day title keeps the only city; travel days, lone names and two-cit
   assert.equal(found("Musee d'Orsay", plan("Day 2: Montmartre & Le Marais", "Paris and Rome")), null);
 });
 
+// Each case is a heading that names a place outside the plan's one known city: no card, so no "closed".
+const quiet = (cases) => { for (const [intro, head, name] of cases) assert.equal(found(name, `${intro}\n${head}\n10:00 AM: ${name}`), null, `${intro} / ${head}`); };
+
+test("a second city with no deck: its district days do not get the known city's hours", () => {
+  quiet([
+    ["Barcelona and Malaga, one week", "Day 5: Alcazaba & Gibralfaro (Monday)", "Picasso Museum"],
+    ["Munich and Berlin in a week", "Day 5: Kreuzberg & Friedrichshain (Monday)", "Jewish Museum"],
+    ["London and Glasgow in a week", "Day 5: West End & Kelvingrove (Monday)", "Hunterian Museum"],
+    ["Munich and Prague, 6 days", "Day 5: Jewish Quarter (Monday)", "Jewish Museum"],
+    ["10 days in Italy: Rome, Florence and Venice", "Day 8: San Marco & Dorsoduro (Monday)", "San Marco"],
+  ]);
+});
+
+test("paired day-trip towns are not an area title", () => {
+  quiet([
+    ["5 days in Munich", "Day 4: Nuremberg & Bamberg (Monday)", "Toy Museum"],
+    ["5 days in Munich", "Day 4: Nuremberg Old Town and Castle (Monday)", "Toy Museum"],
+    ["5 days in London", "Day 4: Windsor & Bath (Monday)", "Guildhall"],
+    ["5 days in London", "Day 5: Oxford & the Cotswolds (Monday)", "Natural History Museum"],
+    ["5 days in Rome", "Day 4: Florence & Siena (Monday)", "San Marco"],
+  ]);
+});
+
+test("a city named only as an origin or onward stop does not get another city's districts", () => {
+  quiet([
+    ["3 days in Vienna, flying from London", "Day 2: Ringstrasse & Museum Quarter (Tuesday)", "Natural History Museum"],
+    ["4 days in Berlin, then the train to Munich", "Day 2: Mitte & Kreuzberg (Monday)", "Jewish Museum"],
+    ["Malaga, 3 days, flight from Barcelona", "Day 2: Old Town & Soho district (Monday)", "Picasso Museum"],
+  ]);
+});
+
+test("another town's quarter and unlisted travel words stay quiet", () => {
+  quiet([
+    ["5 days in Barcelona", "Day 4: Girona's Jewish Quarter (Monday)", "Picasso Museum"],
+    ["5 days in Barcelona", "Day 4: Girona's Gothic Quarter (Monday)", "Picasso Museum"],
+    ["5 days in Barcelona", "Day 4: Excursión: Girona & Figueres (Monday)", "Picasso Museum"],
+    ["5 days in Munich", "Day 4: Augsburg's Jewish Quarter (Tuesday)", "Jewish Museum"],
+    ["5 days in Munich", "Day 4: Excursions: Nuremberg & Bamberg (Monday)", "Toy Museum"],
+    ["5 days in Munich", "Day 4: Full-day tour of Nuremberg and Bamberg", "Toy Museum"],
+  ]);
+  for (const [city, head, name] of [["London", "Day 1: Westminster and South Bank", "Borough Market"], ["Barcelona", "Day 2: Gothic Quarter", "Sagrada Familia"]])
+    assert.ok(found(name, `${city}, 4 days\n${head}\n- ${name}`), head);
+});
+
 test("holiday-week hours are left out: matched, never flagged; closed titles are dropped", () => {
   for (const [name, city] of [["Louvre Museum", "Paris"], ["National Gallery", "London"]]) {
     const p = matchDeck(name, loaded(city), city);

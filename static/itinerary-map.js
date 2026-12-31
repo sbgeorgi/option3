@@ -119,10 +119,13 @@
     (known(s) || []).concat(Object.keys(ALIAS)).forEach(function (c) { t = t.split(" " + norm(c) + " ").join(" "); });
     return t.trim().split(" ").some(function (w) { return w && !NOTPLACE.test(w); });
   }
-  // A title of areas ("Montmartre & Le Marais", "Gothic Quarter"), not a lone name: that may be another town ("Malaga, Monday").
-  function areaTitle(raw) {
-    var parts = raw.split(/&|\+|\band\b/i);
-    return /\b(?:quarter|district|bank|neighbou?rhood)\b/i.test(raw) || (parts.length > 1 && parts.every(elsewhere));
+  // Districts of one city. A title of nothing but these keeps that city; any other word may be another town ("Nuremberg & Bamberg",
+  // "Girona's Jewish Quarter"), so names many towns share ("Old Town", "Jewish Quarter") stay off. shortcut: three cities, add as themed titles miss.
+  var AREAS = { Paris: ["montmartre", "le marais", "marais", "latin quarter"], London: ["westminster", "south bank"], Barcelona: ["gothic quarter", "el born"] };
+  function areaTitle(raw, city) {
+    var had = " " + norm(raw) + " ", t = had;
+    (AREAS[city] || []).forEach(function (a) { t = t.split(" " + a + " ").join(" "); });
+    return t !== had && !elsewhere(t);
   }
   // A day heading's cities; [] when it names a place that is not a known city (also "London to Oxford"), null when it names none.
   // An area title keeps the city of a text that names only one, unless it reads as travel.
@@ -131,7 +134,7 @@
     if (!elsewhere(raw)) return cities;
     if (cities) return /\b(?:to|day trip)\b/i.test(raw) ? [] : cities;
     var all = known(text);
-    return all && all.length === 1 && areaTitle(raw) && !/\b(?:to|from|transfer|excursion|(?:day|side)[ -]?trips?)\b|→|->/i.test(raw) ? all : [];
+    return all && all.length === 1 && areaTitle(raw, all[0]) && !/\b(?:to|from|transfer|excursion|(?:day|side)[ -]?trips?)\b|→|->/i.test(raw) ? all : [];
   }
   // The city the last place after a comma names ("Pantheon, Rome"); [] when that place is not a known city, null when none.
   function lineCity(line) {
