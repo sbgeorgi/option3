@@ -284,13 +284,11 @@ Tap a place for its photos, rating and opening hours, then use the buttons for d
 
 ##### Can I plan a trip together with friends?
 
-Yes. Inviting a friend to view a trip is free. To let friends edit the trip's destinations, the trip owner needs Premium; the friends you invite can use the free plan. Trip chat with friends on shared trips is part of Premium.
+Yes, and it is free. You can invite a friend to view a trip, or to plan it with you: they can edit the trip's destinations and chat in the trip. A trip holds up to 12 people in total, and no one needs Premium for this.
 
 ##### Can I forward a booking confirmation to my trip?
 
-No. NomadSwipe does not read email. See [how to get a booking onto a trip map today](https://nomadswipe.com/email-your-trip.html).
-
-##### Can my
+No. NomadSwipe does not read email. See [how to get a booking onto a trip
 
 ## Suporte e ajuda do NomadSwipe
 
@@ -346,13 +344,11 @@ Toque em um lugar para ver fotos, avaliação e horário de funcionamento; os bo
 
 ##### Posso planejar uma viagem com amigos?
 
-Sim. Convidar um amigo para ver uma viagem é grátis. Para planejarem juntos, você e o convidado precisam ter Premium: os colaboradores podem editar os destinos da viagem, e o chat da viagem com amigos em viagens compartilhadas faz parte do Premium.
+Sim, e é grátis. Você pode convidar um amigo para ver uma viagem ou para planejar com você: ele pode editar os destinos da viagem e conversar no chat da viagem. Uma viagem tem até 12 pessoas no total, e ninguém precisa de Premium para isso.
 
 ##### Como denuncio ou bloqueio um usuário ou conteúdo?
 
-No app, você pode denunciar uma mensagem de chat, uma conversa direta ou de viagem, ou a ficha de um lugar ou a foto dele. Você também pode bloquear um usuário, o que oculta as mensagens dele nos chats de viagens compartilhadas. Analisamos as denúncias e podemos remover conteúdo ou suspender contas. Para outros casos, escreva para support@nomadswipe.com.
-
-####
+No app, você pode denunciar uma mensagem de chat, uma conversa direta ou de viagem, ou a ficha de um lugar ou a foto dele. Você também pode bloquear um usuário, o que oculta as mensagens dele nos chats de viagens compartilhadas. Analisamos as denúncias e podemos remover conteúdo ou suspender contas. Para outros casos,
 
 ## Terms of Use for the NomadSwipe App
 
@@ -1078,7 +1074,7 @@ AppGoogle Play on 12 Nov 2026: rating, downloads, updatedHow the trip gets built
 
 [Lambus](https://nomadswipe.com/alternatives/lambus-alternatives.html#lambus)4.4 from 2,317 ratings, 100K+, updated 19 Aug 2026Stops on an interactive map, a browser extension, GPX import, a route plannerReal-time updates, push notifications and chat for groupsDocuments offline; whole-trip Offline Mode is a PRO featureFree to download; Lambus PRO and in-app purchases
 
-[NomadSwipe](https://nomadswipe.com/alternatives/lambus-alternatives.html#nomadswipe)Too few ratings to quoteSwipe real places one card at a time, save them, see them on a mapNo (not its job)Up to 20 saved trips offline after opening them onlineOptional Premium; limits on the plan without payment
+[NomadSwipe](https://nomadswipe.com/alternatives/lambus-alternatives.html#nomadswipe)Too few ratings to quoteSwipe real places one card at a time, save them, see them on a mapLink sharing; friends can edit a trip and chat on the free plan, up to 12 peopleUp to 20 saved trips offline after opening them onlineOptional Premium; limits on the plan without payment
 
 [Wanderlog](https://nomadswipe.com/alternatives/lambus-alternatives.html#wanderlog)4.7 from 37,919 ratings, 1M+, updated 2 Nov 2026Places added from guides in one click; reservations by forwarded email or GmailLive syncing and collaborative editingListing says offline access is Pro, and elsewhere says plans are stored offlineListing calls it completely free; in-app purchases $1.99 to $79.99 per item
 
@@ -1090,9 +1086,7 @@ Ratings are the figures Google Play showed for the U.S. English listing on 12 No
 
 #### What Lambus is today
 
-Lambus is a trip planner from Lambus GmbH. Its Google Play description covers stops on an itinerary, GPX route import from devices such as Garmin, a route planner, travel documents "even offline", expense splitting, notes, a Discover section and ticket booking. The [Lambus site](https://lambus.com/) adds a browser extension that adds stops from any website, an AI connector for ChatGPT, Claude and Gemini, and booking partners GetYourGuide and Omio ([apps like GetYourGuide](https://nomadswipe.com/alternatives/apps-like-getyourguide.html) and [GetYourGuide alternatives](https://nomadswipe.com/alternatives/apps-like-viator.html) compare ticket sellers). The Play listing says Lambus is a Tourlane company, and shows 100K+ downloads.
-
-##### What sits
+Lambus is a trip planner from Lambus GmbH. Its Google Play description covers stops on an itinerary, GPX route import from devices such as Garmin, a route planner, travel documents "even offline", expense splitting, notes, a Discover section and ticket booking. The [Lambus site](https://lambus.com/) adds a browser extension that adds stops from any website, an AI connector for ChatGPT, Claude and Gemini, and booking partners GetYourGuide and Omio ([apps like GetYourGuide](https://nomadswipe.com/alternatives/apps-like-getyourguide.html) and [GetYourGuide alternatives](https://nomadswipe.com/alternatives/apps-like-viator.html) compare ticket sellers). The Play listing
 
 ## 1 Day Tour Itinerary Example: Rome, Hour by Hour
 
@@ -3164,7 +3158,7 @@ URL: https://nomadswipe.com/tourist-tax.html
 
 Runs in your browser. Nothing you enter is sent to any server.
 
-Pick a city, enter your nights and guests, and see the tourist tax for the stay: the total and the cost per night. Each city has its own formula, and every rate comes from the official page linked below, read on 2026-12-14. Florence, Prague, Venice and Amsterdam's 2027 rate were read on 2026-12-24.
+Pick a city, enter your nights and guests, and see the tourist tax for the stay: the total and the cost per night. Each city has its own formula, and every rate comes from the official page linked below, read on 2026-12-14. Florence, Prague, Venice and Amsterdam's 2027 rate were read on 2026-12-24, Venice's rates from April 2027 on 2026-12-31.
 
 [Get the NomadSwipe app for iPhone or Android](https://nomadswipe.com/go/app/inline/tourist-tax)
 
@@ -3230,9 +3224,7 @@ Prague300.00 CZK300.00 CZK300.00 CZKSame for every type of lodging, in koruna; n
 
 Rome45.00 EUR45.00 EUR45.00 EURNo 2027 change stated on the official page[Official page](https://www.comune.roma.it/web-resources/cms/documents/Nuove_tariffe_contributo_di_soggiorno_dal_01.10.2023_logo.pdf) read 14 Dec 2026
 
-Venice27.00 EUR27.00 EUR48.00 EUR4-star hotel in the historic centre: 4.50 becomes 8.00 per person per night on 1 April 2027[Official page](https://www.comune.venezia.it/it/content/tariffe-ids-dal-19052020) read 24 Dec 2026
-
-[Rates from 1
+Venice27.00 EUR27.00 EUR48.00 EUR4-star hotel in the historic centre: 4.50 becomes 8.00 per person per night on 1 April 2027[Official page](https://www.comune.venezia.it/it/content/tariffe-ids-dal-19052020)
 
 ## Carry-On Size Checker for 21 Airlines | NomadSwipe
 
@@ -4134,7 +4126,7 @@ Oceanário de Lisboa4.5Lisbon
 
 SkipSave
 
-NomadSwipe plans by swiping. Try a few real places and watch them land on a map.
+Monday is the usual closing day. Save the museums you want and see them on one map before you pick days.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fwhich-day-are-museums-closed)
 
@@ -4210,7 +4202,7 @@ Buenos Aires (under 10)31 of 33 of 3
 
 Vienna0no museum or gallery has stored hoursnone
 
-In 12 of the 14 ranked cities at least 36% of the stored museums and galleries are closed on Monday, and in Tallahassee, Mobile and New
+In 12 of the 14 ranked cities at least 36% of the stored museums and galleries are closed on Monday, and
 
 ## How to Use Wanderlog: Step-by-Step Guide for 2026
 
@@ -6930,7 +6922,7 @@ URL: https://nomadswipe.com/alternatives/how-does-google-trips-work.html
 
 Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google Trips and Google Maps come from their public pages, listed under Sources.
 
-Google Trips no longer works: Google ended support for the app on 5 August 2019. While it ran, it found your flight, hotel, car and restaurant reservations from Gmail and put them with day guides and things to do for your destination. Today those jobs are split between Google Maps lists, google.com/travel and other apps, and the table below shows which feature went where.
+Google Trips no longer works: Google ended support for the app on 5 August 2019. While it ran, it found your flight, hotel, car and restaurant reservations from Gmail and put them with day guides and things to do for your destination. Today those jobs are split between Google Maps lists, google.com/travel and other apps, and the table below shows which feature went where. For choosing the places yourself, NomadSwipe, our app for Android and iPhone, lets you swipe real places in a city and see your saves on a map; it does not read Gmail.
 
 Aquarium
 
@@ -6938,7 +6930,7 @@ Oceanário de Lisboa4.5Lisbon
 
 SkipSave
 
-Another way to start a trip: swipe real places in a city and watch them land on a map.
+Google Trips ended in 2019. To choose things to do, swipe real places and see your saves on a map.
 
 Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20my%20phone&body=Open%20this%20on%20your%20phone%3A%20https%3A%2F%2Fnomadswipe.com%2Fgo%2Fapp%2Fqr%2Fhow-does-google-trips-work)
 
@@ -6964,9 +6956,7 @@ If you want a ready list of other apps rather than the explainer, see [Google Tr
 
 - 8 August 2019. Google said Maps would show flight and hotel reservations in one place under Your Places, then Reservations, and that you could open them offline.
 
-- 1 May 2023. A notice on google.com/travel, quoted by 9to5Google, said trip summaries would no longer be available beginning 1 May, “though your travel reservations may still appear in other Google services”.
-
-#### Google Trips features vs where each
+- 1 May 2023. A notice on
 
 ## How to Export a Wanderlog Itinerary: 5 Ways (Dec 2026)
 
@@ -9346,7 +9336,7 @@ AppPhonesPriceOfflinePlan together
 
 [Wanderlog](https://nomadswipe.com/alternatives/wanderlog-alternatives.html)Android, iPhone, webFree plan; Pro $39.99 a year (2 Dec 2026)Pro onlyReal-time collaboration
 
-[NomadSwipe](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html)Android, iPhoneFree plan (3 trips of up to 4 destinations each); PremiumUp to 20 trips after opening them onlineNot stated
+[NomadSwipe](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html)Android, iPhoneFree plan (3 trips of up to 4 destinations each); PremiumUp to 20 trips after opening them onlineEdit and chat on the free plan, up to 12 people
 
 [Google Maps (saved lists)](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html)Phone and computerFreeOffline map areas; lists not statedShare a list by link to view or edit
 
@@ -11166,15 +11156,13 @@ Android Auto does not show itAndroid below 11, or not installed from a trusted s
 
 Each step names the FAQ page it comes from, read on 12 December 2026. Menu names vary by phone maker, as the FAQ itself notes.
 
-- Check the phone and the app version. The FAQ says you need at least iOS 15 or Android 5, and that Android devices must support OpenGL ES 3.0 or higher, or the Vulkan API. Then update: the F-Droid page lists release 2026.12.02-5, added on 7 December 2026, with notes that name "Improved track recording and GPS recovery" and "Android Auto fixes".
+- Check the phone and the app version. The FAQ says you need at least iOS 15 or Android 5, and that Android devices must support OpenGL ES 3.0 or higher, or the Vulkan API. Then update: the F-Droid page, read on 31 December 2026, lists release 2026.12.26-2, added on 30 December 2026, with notes that name "Follow tracks on Android Auto while driving" and "Fixed routing failures and long detours near dead ends and disconnected roads".
 
 - Source: FAQ: [which versions are supported](https://organicmaps.app/faq/app/which-ios-and-android-versions-are-supported/); [F-Droid listing](https://f-droid.org/packages/app.organicmaps/)
 
 - If it stops or crashes on Android, look at the SD card. If you store maps on an SD card, the FAQ says the most likely cause is a faulty card. Its options: delete all maps and re-download them to the card, delete them and choose Internal device storage, format the card and re-download, or buy a new card (recommended). If it still crashes, use Report a bug in the About screen, after turning on log recording in the app settings.
 
-- Source: FAQ: [what to do if the app has stopped or crashed](https://organicmaps.app/faq/app/crash/)
-
-- For Android Auto,
+- Source:
 
 ## Apps Like GuruWalk: 4 Options Compared (2026)
 
@@ -12558,7 +12546,7 @@ Published 15 December 2026. Planning the trip itself, with children's ages and n
 
 - Wanderlog: one itinerary the whole family can open, with places on a map, reservations and a shared budget. Best for a trip planned in detail by more than one person.
 
-- NomadSwipe (ours). Different need: best for deciding what the family does, by swiping real restaurants, sights and stays in any city and seeing the saved ones on one trip map. Its strength is choosing places; for one plan several adults edit freely, Wanderlog is built for that.
+- NomadSwipe (ours). Different need: best for deciding what the family does, by swiping real restaurants, sights and stays in any city and seeing the saved ones on one trip map. Its strength is choosing places; family can also edit the trip and chat in it on the free plan, up to 12 people.
 
 - Google Maps: lists of places you can share by link or let others edit, plus navigation and "how busy is it" information.
 
@@ -12580,13 +12568,11 @@ AppPrice tier (as read 15 Dec 2026)What it does for a familyLimit
 
 [NomadSwipe](https://nomadswipe.com/alternatives/best-planning-app-for-family.html#nomadswipe) (ours)
 
-Different needNot covered on this page; see the Play listingSwipe real places, save them, see them on one trip map; rate a saved place with a note; filter by labelStrength is choosing places, not group editing; no kid-friendly filter
+Different needNot covered on this page; see the Play listingSwipe real places, save them, see them on one trip map; rate a saved place with a note; filter by labelStrength is choosing places; family can edit the trip and chat in it on the free plan, up to 12 people; no kid-friendly filter
 
 [Google Maps](https://nomadswipe.com/alternatives/best-planning-app-for-family.html#google-maps)Play lists "Contains ads"; no price statedLists shared by link or opened to editing; see how busy a place is; preview parking and entrances in Street ViewA list is a pile of places, not a day schedule; starred places cannot be shared
 
-[TripIt](https://nomadswipe.com/alternatives/best-planning-app-for-family.html#tripit)Free sign-up; Pro $49 a year on the site, $48.99 a year on PlayForwarded bookings become one itinerary you can share with anyone you chooseOrganises bookings only; flight alerts and refund notices are Pro
-
-[Tripadvisor](https://nomadswipe.com/alternatives/best-planning-app-for-family.html#tripadvisor)Free to join; Play lists "Contains
+[TripIt](https://nomadswipe.com/alternatives/best-planning-app-for-family.html#tripit)Free sign-up; Pro $49 a year on the site, $48.99 a year on PlayForwarded bookings become one itinerary you can
 
 ## Carnaval 2027: 9 de fevereiro, datas por cidade | NomadSwipe
 
@@ -13064,7 +13050,7 @@ TravelSpend is a travel expense tracker from Ori App Studio GmbH. People who wan
 
 - Tricount: shared costs. Its home page says "Split expenses with friends, on trips or at home. Free. No ads. No limits." and "more than 20 million people" use it.
 
-- NomadSwipe (Android and iPhone, ours), a different need: not an expense tracker. It saves and maps the places you want to visit and builds the trip, so it sits next to a cost app, not in place of one.
+- NomadSwipe (Android and iPhone, ours), a different need: not an expense tracker. It saves and maps the [places you want to visit](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html) and builds the trip, so it sits next to a cost app, not in place of one.
 
 - WanderSpend: a travel budget with split costs, a currency calculator, a Trip Map, documents and a timeline in one trip space. Its site says Free, Ad-free and Privacy-first.
 
@@ -13448,7 +13434,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 - The free method needs no app: a shared document for the list and day plan, a shared spreadsheet for costs, and a shared map such as a Google My Maps map for the places.
 
-- NomadSwipe (Android and iPhone) covers the list and map steps and shares a trip by link or invites a friend by @username as a viewer; letting friends edit needs the trip owner’s Premium. It does not split costs.
+- NomadSwipe (Android and iPhone) covers the list and map steps and shares a trip by link. Friends you invite by @username can edit the trip and chat in it without Premium, up to 12 people in total. It does not split costs.
 
 #### The four steps
 
@@ -13466,7 +13452,7 @@ Scan with your phone [Email myself the link](mailto:?subject=NomadSwipe%20for%20
 
 ##### A split-cost sheet.
 
-- Make a spreadsheet with one row per spend: date, what, who paid, amount, who shares it. Add a column per person and a total row, then settle once at the end instead of after every coffee. Agree before the trip whether big items such as the stay are split evenly or by person. NomadSwipe does not have an expense splitter yet,
+- Make a spreadsheet with one row per spend: date, what, who paid, amount, who shares it. Add a column per person and a total row, then settle once at the end instead of after every coffee. Agree before the trip whether big items such as the stay are split evenly or by person. NomadSwipe does not have
 
 ## Save a route, reuse it next season: 6 apps checked
 

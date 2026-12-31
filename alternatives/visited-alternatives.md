@@ -162,7 +162,7 @@ No. NomadSwipe (Android and iPhone) is our app. It has no been-to map, no countr
 
 Does NomadSwipe have shared maps or friend comparison like Visited?
 
-NomadSwipe (Android and iPhone) is our app. You can share a trip with a friend by a link or an @username, and editing the same trip together needs Premium. I do not compare that with Visited's shared maps or friend comparison.
+NomadSwipe (Android and iPhone) is our app. You can share a trip with a friend by a link or an @username, and you can edit the same trip together and chat in it on the free plan, up to 12 people. I do not compare that with Visited's shared maps or friend comparison.
 
 Is NomadSwipe on iPhone?
 
