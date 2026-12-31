@@ -5,6 +5,7 @@ assert(/<script src="\/schengen-calculator\.js"/.test(e), "embed loads calculato
 assert(fs.existsSync(path.join(__dirname, "..", "schengen-calculator.js")));
 for (const id of ["trips", "result", "asof", "add-trip"]) assert(e.includes('id="' + id + '"'), id);
 assert(/noindex/.test(e) && e.includes('rel="canonical" href="https://nomadswipe.com/schengen-calculator.html"'));
+assert(!/ns-ask|cta\.js|\/go\//.test(e), "no app ad in the partner frame: it pushed the answer below the 520px frame");
 assert(e.includes("https://nomadswipe.com/schengen-calculator.html?utm_source=embed&amp;utm_medium=widget"));
 const m = /<textarea id="embed-code"[^>]*>([^<]*)<\/textarea>/.exec(r("schengen-calculator.html"));
 assert(m, "snippet box");

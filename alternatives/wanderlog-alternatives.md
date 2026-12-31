@@ -6,7 +6,7 @@ Source: https://nomadswipe.com/alternatives/wanderlog-alternatives.html
 
 Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog and the other apps come from their public pages, listed under Sources, and were re-read on 20 November 2026. Updated 25 December 2026.
 
-Five Wanderlog alternatives, with facts read on 20 November 2026: Tripomatic for day-by-day city itineraries, NomadSwipe (Different need: finding and mapping places fast, not full itineraries), TripIt for bookings, Roadtrippers for road trips and Polarsteps for tracking a trip. Wanderlog still wins on planning depth.
+Five Wanderlog alternatives, with facts read on 20 November 2026: Tripomatic for day-by-day city itineraries, NomadSwipe (Different need: finding and mapping places fast, not splitting them into days), TripIt for bookings, Roadtrippers for road trips and Polarsteps for tracking a trip. Wanderlog still wins on planning depth.
 
 Want places on a map without building a full itinerary? [Swipe real places in NomadSwipe on Google Play](https://nomadswipe.com/go/play/early/wanderlog-alternatives) and keep the ones you like on one map.
 

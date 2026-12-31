@@ -80,7 +80,7 @@ A sample Lisbon trip: saved places on the map.
 
 ##### Where it does not
 
-- It does not write an itinerary from a conversation, and the Play listing describes no hotel or flight booking.
+- It does not write an itinerary from a conversation, and it books no hotels or flights. You can add ones you booked elsewhere.
 
 - It has no advisor and no customer care line on the pages we read.
 
@@ -226,7 +226,7 @@ No. NomadSwipe deals real places one card at a time. You save the ones you want 
 
 Can NomadSwipe book hotels or flights?
 
-The Google Play listing does not describe bookings. From a place's page you can get directions, visit its website or call ahead.
+No. NomadSwipe books nothing itself. You can add flights, trains, stays and tours you booked elsewhere to a trip, grouped by day. From a place's page you can get directions, visit its website or call ahead.
 
 Is NomadSwipe on iPhone?
 
