@@ -1,9 +1,11 @@
 // City finder: type a city, open its guide. Pure matcher (tests/city-finder.test.js) + form wiring. No dependency.
 (function (root) {
-  var ALIAS = { nyc: "New York City", "new york": "New York City", ny: "New York City", vegas: "Las Vegas", bsas: "Buenos Aires", cdmx: "Mexico City", nz: "New Zealand" };
+  var ALIAS = { nyc: "New York City", "new york": "New York City", ny: "New York City", vegas: "Las Vegas", bsas: "Buenos Aires", cdmx: "Mexico City", nz: "New Zealand",
+    lisboa: "Lisbon", lisbonne: "Lisbon", lissabon: "Lisbon", roma: "Rome", rom: "Rome", atenas: "Athens", athen: "Athens", barcelone: "Barcelona", budapeste: "Budapest",
+    "ciudad de mexico": "Mexico City", "cidade do mexico": "Mexico City", "nueva york": "New York City", "nova york": "New York City", "nova iorque": "New York City", espana: "Spain", espanha: "Spain" };
   function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
 
-  // cities: [{name, url}]. Returns {city} for one answer, {options} for several, {} for none.
+  // One or two letters open only an exact name or alias ("LA" is not Las Vegas). cities: [{name, url}]. Returns {city} for one answer, {options} for several, {} for none.
   function find(q, cities) {
     var n = norm(q);
     if (!n) return {};
@@ -11,7 +13,8 @@
     for (i = 0; i < cities.length; i++) if (norm(cities[i].name) === want) return { city: cities[i] };
     for (i = 0; i < cities.length; i++) if (norm(cities[i].name).indexOf(want) === 0) hit.push(cities[i]);
     if (!hit.length) for (i = 0; i < cities.length; i++) if (norm(cities[i].name).indexOf(want) > -1) hit.push(cities[i]);
-    return hit.length === 1 ? { city: hit[0] } : hit.length ? { options: hit } : {};
+    if (!hit.length) for (i = 0; i < cities.length; i++) if (n.indexOf(norm(cities[i].name) + " ") === 0) return { city: cities[i] }; // "lisbon portugal"
+    return hit.length > 1 ? { options: hit } : hit.length && want.length > 2 ? { city: hit[0] } : {};
   }
 
   // The web diary starts a trip from a lower-case city slug. "Tokyo, Japan" counts as Tokyo; a name the slug would mangle (東京, Tromsø) gets none.

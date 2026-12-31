@@ -18,6 +18,10 @@ test("unique prefix opens, ambiguous prefix lists, unknown is empty", () => {
   assert.deepEqual(find("zzzz", cities), {});
   assert.deepEqual(find("", cities), {});
 });
+test("LA is not Las Vegas; native names and a trailing country find the guide", () => {
+  assert.deepEqual(find("LA", cities), {});
+  for (const [q, name] of [["Lisboa", "Lisbon"], ["Roma", "Rome"], ["lisbon portugal", "Lisbon"], ["Ciudad de México", "Mexico City"], ["España", "Spain"], ["ny", "New York City"]]) assert.equal(find(q, cities).city.name, name, q);
+});
 test("every city url is a real guide page; pages carry the finder and the no-JS fallback", () => {
   assert.ok(cities.length >= 10);
   for (const c of cities) assert.ok(fs.existsSync(root + c.url.slice(1)), c.url);
