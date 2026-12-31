@@ -268,3 +268,13 @@ test("Spanish, Portuguese, French and German plans give their places (B5388c9)",
   assert.deepEqual(rows("2h walk in Trastevere\n24h in Rome"), [["2h walk in Trastevere", null], ["24h in Rome", null]]); // lengths, not times
   assert.deepEqual(rows("Tardelli Bar\nSoirée Club\nVisita Guggenheim\nDia Beacon\nTag Heuer Boutique").map((x) => x[0]), ["Tardelli Bar", "Soirée Club", "Visita Guggenheim", "Dia Beacon", "Tag Heuer Boutique"]);
 });
+
+test("a street or square named after a town does not move the search; a route above the days stays", () => {
+  const { parseStops } = require("../static/itinerary-map.js");
+  const city = (h) => (parseStops("4 days in Rome\nDay 1\nColosseum\n" + h + "\nSanta Maria Maggiore", 40).slice(-1)[0].city || []).join();
+  for (const h of ["Day 2: Piazza Venezia & Capitoline Hill", "Day 2: Liverpool Street", "Day 2: Santiago Bernabéu", "Day 2: Houston Street"]) assert.ok(!/Ven|Liv|San|Hou/.test(city(h)), h + " " + city(h));
+  for (const h of ["Day 2: Florence", "Day 2: Florence: Uffizi", "Day 2: Train to Florence", "Day 2: Florence & Uffizi", "Day 2 Florence"]) assert.equal(city(h), "Florence", h);
+  assert.deepEqual(parseStops("Reykjavik 7/1\nVik 7/2\nHofn 7/3\n\nDay 1\nBlue Lagoon", 40).map((s) => s.name)[0], "Reykjavik 7/1");
+  assert.ok(parseStops("Lisbon (3 days)\nSintra\nPorto\nDay 1\nBelem Tower", 40)[0].name.startsWith("Lisbon"));
+  assert.equal(parseStops("2h30 Colosseum tour", 40)[0].min, null);
+});

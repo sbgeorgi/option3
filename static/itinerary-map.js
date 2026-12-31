@@ -15,7 +15,7 @@
   var DAYLINE = /^\W*(?:day|d[ií]a|jour|tag)\s*(\d+)/i;
   // "10h00", "9h30", and "10h" from 7 to 23: "2h" and "24h in Rome" are lengths.
   var HCLOCK = /^\s*(\d{1,2})\s?h(?:(\d{2})(?!\d)|(?![\p{L}\d])(?!\s+(?:in|en|em|à)\s))/iu;
-  function hTime(s) { var m = HCLOCK.exec(s); return m && (m[2] ? m[1] < 24 && m[2] < 60 : m[1] > 6 && m[1] < 24) ? m[1] * 60 + +(m[2] || 0) : null; }
+  function hTime(s) { var m = HCLOCK.exec(s); return m && (m[1] > (m[2] ? 4 : 6) && m[1] < 24 && !(m[2] > 59)) ? m[1] * 60 + +(m[2] || 0) : null; }
   // Table headers whose column holds the place, what is done there, the city, the time or the day.
   var COLS = {
     place: /^(?:places?|attractions?|sights?|venues?|where|location|stop|lugar|lugares|sitio|local|ort|lieu)\b/,
@@ -57,8 +57,8 @@
         var title = first && raw.trim() !== "";
         if (title) first = false;
         var next = title && lines.slice(i + 1).filter(function (l) { return l.trim(); })[0];
-        // Only a plan with "Day 1" headings has a title: without them "Rome 3 days" may be a stop of a route, as a line with nights always may.
-        if (next && !/^\s*(?:[-*•·+]|\d+[.)])\s/.test(raw) && planTitle(raw) && !planTitle(next) && !/\bnights?\b/i.test(raw) && lines.slice(i + 1).some(function (l) { return DAYLINE.test(l); })) { if (cityHeading(raw)) headCity = known(raw); return; }
+        // Only a line right above "Day 1" is a title: elsewhere "Rome 3 days" may be a stop of a route, as a line with nights always may.
+        if (next && !/^\s*(?:[-*•·+]|\d+[.)])\s/.test(raw) && planTitle(raw) && DAYLINE.test(next) && !/\bnights?\b/i.test(raw)) { if (cityHeading(raw)) headCity = known(raw); return; }
         var link = /^[\s<(*_>•·+-]*(?:\d+[.)]\s*)?(https?:\/\/\S+)\s*$/i.exec(raw), named = link && /\/maps\/place\/([^\/@?]+)/.exec(link[1]);
         if (link && !named) return; // a bare link names no place
         if (named) try { raw = decodeURIComponent(named[1].replace(/\+/g, " ")); } catch (e) { return; }
@@ -198,7 +198,7 @@
   function headingCity(raw, text) {
     var cities = known(raw);
     if (!elsewhere(raw)) return cities;
-    if (!cities && townIn(raw)) return townIn(raw);
+    if (!cities && townAlone(raw)) return townIn(raw);
     if (cities) return /\b(?:to|day trip)\b/i.test(raw) ? [] : cities;
     var all = known(text);
     return all && all.length === 1 && areaTitle(raw, all[0]) && !/\b(?:to|from|transfer|excursion|(?:day|side)[ -]?trips?)\b|→|->/i.test(raw) ? all : [];
@@ -239,6 +239,11 @@
   function townIn(raw) {
     var t = " " + norm(raw) + " ", hit = TOWNLIST.filter(function (c) { return t.indexOf(" " + c + " ") > -1; });
     return hit.length === 1 ? [hit[0].replace(/(^| )[a-z]/g, function (c) { return c.toUpperCase(); })] : null;
+  }
+  // "Day 2: Florence", "to Florence", "Florence: Uffizi": the town stands alone; "Piazza Venezia" and "Liverpool Street" are places elsewhere.
+  function townAlone(raw) {
+    var t = townIn(raw), n = t && norm(t[0]);
+    return !!t && raw.replace(DAYLINE, "").split(/[^\p{L}\s.'’]+|(?:^|\s)(?:to|in|and|à|a|en|em|nach|et|y|e|und)(?=\s)/iu).some(function (x) { return norm(x) === n; });
   }
   // "Florence", "## Florence", "Florence:": a line that is only a town heads the lines below it, as a deck city does.
   function townHeading(raw) { return !/^\s*(?:[-*•·+]|\d+[.)])\s/.test(raw) && TOWNLIST.indexOf(norm(raw)) > -1; }
