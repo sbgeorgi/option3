@@ -95,9 +95,11 @@ def page(slug, name, guide, rows, today, shell):
     tr = "\n".join(
         f'      <tr{ME[m in best]}><th scope="row">{MON[m]}{" (best)" if m in best else ""}</th>'
         f'<td>{r["hi"]:g} C / {f(r["hi"])} F</td><td>{r["rain_days"]:g}</td><td>{r["rain_mm"]} mm</td></tr>' for m, r in enumerate(rows))
+    card = f"static/og/cities/{slug}.jpg"  # tools/gen_locale_city_og.py
+    og = "https://nomadswipe.com/" + (card if (Path(__file__).resolve().parents[1] / card).exists() else "static/og-nomadswipe.jpg")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "@id": url + "#article", "headline": title, "description": desc,
-         "image": "https://nomadswipe.com/static/og-nomadswipe.jpg", "datePublished": today, "dateModified": today, "inLanguage": "en",
+         "image": og, "datePublished": today, "dateModified": today, "inLanguage": "en",
          "mainEntityOfPage": url, "author": {"@type": "Organization", "name": "NomadSwipe", "url": "https://nomadswipe.com/"},
          "publisher": {"@type": "Organization", "name": "NomadSwipe", "url": "https://nomadswipe.com/",
                        "logo": {"@type": "ImageObject", "url": "https://nomadswipe.com/static/icon-512.png"}}},
@@ -122,13 +124,13 @@ def page(slug, name, guide, rows, today, shell):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
+<meta property="og:image" content="{og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{html.escape(title)}">
 <meta name="twitter:description" content="{html.escape(desc)}">
-<meta name="twitter:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
+<meta name="twitter:image" content="{og}">
 <script type="application/ld+json">
 {json.dumps(ld, indent=2)}
 </script>

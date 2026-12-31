@@ -146,7 +146,7 @@ def build(key, rows_all, today, skin):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(L['title'])}">
 <meta property="og:description" content="{e(L['desc'])}">
-<meta property="og:image" content="https://nomadswipe.com/static/og-nomadswipe.jpg">
+<meta property="og:image" content="https://nomadswipe.com/static/og/og-{L['out'][:2]}.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
