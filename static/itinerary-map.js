@@ -378,12 +378,12 @@
     return PHOTON + encodeURIComponent(q) + (bias ? "&lat=" + bias.lat + "&lon=" + bias.lon : "");
   }
   // Photon GeoJSON -> the Open-Meteo result shape the page already reads; null when nothing was found.
-  // Photon puts Recoleta cemetery in Asuncion first, also for Buenos Aires. With the trip's city known, a hit within about 200 km wins over a far first hit in another country,
+  // Photon puts Recoleta cemetery in Asuncion first, also for Buenos Aires. With the trip's city known, a hit within about 100 km wins over a far first hit in another country,
   // but only one of the same kind: next to Paris, "Monaco" is a service road and "Colmar" a clothes shop.
   function fromPhoton(j, bias) {
     var all = j && j.features || [], top = all[0] && all[0].properties || {}, near = function (x) {
       var c = x && x.geometry && x.geometry.coordinates;
-      return c && Math.abs(c[1] - bias.lat) < 2 && Math.abs(c[0] - bias.lon) < 2 / Math.max(0.2, Math.cos(bias.lat * Math.PI / 180));
+      return c && Math.abs(c[1] - bias.lat) < 1 && Math.abs(c[0] - bias.lon) < 1 / Math.max(0.2, Math.cos(bias.lat * Math.PI / 180));
     }, f = bias && !near(all[0]) && all.filter(function (x) {
       var pr = x.properties || {};
       return near(x) && pr.osm_value === top.osm_value && pr.country !== top.country;
