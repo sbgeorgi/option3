@@ -76,7 +76,16 @@
     return out.length ? out : null;
   }
 
-  // Exact name wins; otherwise the shortest deck name that contains the whole query as words (query at least 60% of it, so "Sagrada Família" does not land on a café named after it). shortcut: no fuzzy spelling, upgrade if misses pile up.
+  // Words a name may carry or lack without meaning another place; KIND words alone never identify a place.
+  var EXTRA = /^(?:the|a|an|of|de|del|da|di|do|la|le|les|el|du|des|y|and|basilica|cathedral)$/;
+  var KIND = /^(?:museum|church|temple|park|tower|market|palace|castle|gallery|garden|gardens|square|station|bridge|beach|cafe|coffee|bar|restaurant|hotel|house|hall|center|centre|central|street|old|new|city|town|national|royal|art|modern|food)$/;
+  function key(n, city) {
+    var t = " " + n + " ";
+    Object.keys(ALIAS).filter(function (a) { return ALIAS[a] === city; }).concat(city).forEach(function (c) { t = t.split(" " + norm(c) + " ").join(" "); });
+    return t.trim().split(" ").filter(function (w) { return !EXTRA.test(w); });
+  }
+
+  // Exact name wins, then the same name once the city and filler words are dropped from both; otherwise the shortest deck name that contains the whole query as words (query at least 60% of it, so "Sagrada Família" does not land on a café named after it). shortcut: no fuzzy spelling or translation, upgrade if misses pile up.
   function matchPlace(name, places, cities) {
     var q = norm(String(name).split(",")[0]);
     if (q.length < 5) return null;
@@ -86,9 +95,22 @@
       if (cities && cities.indexOf(p.k) < 0) continue;
       var n = p._n || (p._n = norm(p.n));
       if (n === q) return p;
-      if ((" " + n + " ").indexOf(" " + q + " ") > -1 && q.length / n.length >= 0.6 && q.length / n.length > bs) { best = p; bs = q.length / n.length; }
+      var qk = key(q, p.k);
+      if (qk.every(function (w) { return KIND.test(w); })) continue;
+      var score = qk.join(" ") === key(n, p.k).join(" ") ? 1 + 1 / n.length : (" " + n + " ").indexOf(" " + q + " ") > -1 && q.length / n.length >= 0.6 ? q.length / n.length : 0;
+      if (score > bs) { best = p; bs = score; }
     }
     return best;
+  }
+
+  // The first snapshot holds BASE; MORE files (new cities, plus Barcelona cards added since) are fetched only when the text names the city (the first one is already 480 KB).
+  var BASE = ["Athens", "Barcelona", "Buenos Aires", "Chiang Mai", "Chicago", "Lisbon", "Mexico City", "New York City", "Porto", "Tucson"];
+  var MORE = ["Bangkok", "Barcelona", "Kyoto", "London", "Madrid", "Munich", "Paris", "Rome", "San Francisco", "Tokyo"];
+  function deckFiles(text) {
+    var named = citiesIn(text, BASE.concat(MORE).map(function (k) { return { k: k }; })) || [];
+    var files = MORE.filter(function (c) { return named.indexOf(c) > -1; }).map(function (c) { return "/data/place-status-2026-12-" + norm(c).replace(/ /g, "-") + ".json"; });
+    if (!files.length || named.some(function (c) { return BASE.indexOf(c) > -1; })) files.unshift("/data/place-status-2026-12.json");
+    return files;
   }
 
   // Stored hours "Mo 9 AM - 5 PM;Tu Closed;We Noon - 2:30 PM 7 PM - 10:30 PM" -> {0..6: {r: [[start, end]], text, ok}}; end past 1440 spills into the next day.
@@ -277,20 +299,22 @@
   }
 
   var api = { pinsFromHash: pinsFromHash, mapLink: mapLink, parseIcs: parseIcs, icsText: icsText, textFromHash: textFromHash, hashParam: hashParam, openedHash: openedHash, queriesIn: queriesIn, splitLines: splitLines, parseStops: parseStops, parseHours: parseHours, matchPlace: matchPlace, citiesIn: citiesIn, checkStop: checkStop,
-    queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, photonUrl: photonUrl, fromPhoton: fromPhoton, deckSummary: deckSummary, MAX_LINES: MAX_LINES };
+    queriesFor: queriesFor, buildKml: buildKml, buildCsv: buildCsv, photonUrl: photonUrl, fromPhoton: fromPhoton, deckSummary: deckSummary, deckFiles: deckFiles, MAX_LINES: MAX_LINES };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var $ = function (id) { return document.getElementById(id); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var linkHash = openedHash(location, typeof history === "undefined" ? null : history);
-  var found = [], map, layer, deck, linked = [], preset = {}, fromLink; // preset: line -> {latitude, longitude} from .ics GEO or the link's pins, skips the geocoder
+  var found = [], map, layer, snaps = {}, linked = [], preset = {}, fromLink; // preset: line -> {latitude, longitude} from .ics GEO or the link's pins, skips the geocoder
   var pinOf = function (l) { return Object.prototype.hasOwnProperty.call(preset, l) ? preset[l] : null; };
   var SRC = "Source: NomadSwipe deck, hours as of ";
 
-  // The snapshot is fetched once; a failure only turns the reality check off.
-  function loadDeck() {
-    deck = deck || fetch("/data/place-status-2026-12.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return null; });
-    return deck;
+  // Each snapshot file is fetched once; a failure only turns the reality check off for its cities.
+  function loadDeck(text) {
+    return Promise.all(deckFiles(text).map(function (url) {
+      return snaps[url] = snaps[url] || fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (d) { d.places.forEach(function (p) { p._d = d.as_of; }); return d.places; }).catch(function () { return []; });
+    })).then(function (parts) { var all = [].concat.apply([], parts); return all.length ? { places: all } : null; });
   }
 
   function meteo(q) {
@@ -415,12 +439,12 @@
   async function run() {
     var status = $("status"), list = $("results"), go = $("go");
     var sd = $("start-day").value, stops = parseStops($("text").value, MAX_LINES, sd === "" ? null : +sd, preset);
-    var lines = stops.map(function (x) { return x.name; }), flagged = 0, snap = await loadDeck();
+    var lines = stops.map(function (x) { return x.name; }), flagged = 0;
     // The link's city counts while any line of the link is still in the box; after that the box is the user's own list.
     var kept = $("text").value.split("\n").some(function (l) { return l.trim() && linked.indexOf(l) > -1; });
     var own = $("text").value.split("\n").every(function (l) { return !l.trim() || linked.indexOf(l) > -1; });
     var city = kept ? hashParam(linkHash, "city").replace(/\s+/g, " ").trim().slice(0, 80) : "", all = $("text").value + "\n" + city;
-    var cities = snap ? citiesIn(all, snap.places) : null, hits = [], placed = [], bias = null;
+    var snap = await loadDeck(all), cities = snap ? citiesIn(all, snap.places) : null, hits = [], placed = [], bias = null;
     var dest = window.nsListDest && nsListDest.tag(all); // Play links carry the city the list names (nsdest)
     list.innerHTML = ""; found = [];
     $("exports").hidden = true; $("fix").hidden = true;
@@ -454,7 +478,7 @@
           fl.innerHTML = "<strong></strong> <span></span><small></small>";
           fl.firstChild.textContent = chk.flag ? "Check this stop:" : "Hours fit:";
           fl.children[1].textContent = chk.flag ? chk.reason : "matched \"" + deckHit.n + "\" in the deck.";
-          fl.lastChild.textContent = SRC + snap.as_of;
+          fl.lastChild.textContent = SRC + deckHit._d;
           li.appendChild(fl);
           if (chk.flag) flagged++;
         }
