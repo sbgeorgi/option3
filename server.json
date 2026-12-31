@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.nomadswipe/city-places",
+  "title": "NomadSwipe City Places",
+  "description": "Search city places (restaurants, sights, bars) and map a list of places. Read-only.",
+  "version": "1.0.1",
+  "websiteUrl": "https://nomadswipe.com/mcp-docs.html",
+  "remotes": [{ "type": "streamable-http", "url": "https://nomadswipe.com/mcp" }]
+}
