@@ -35,7 +35,7 @@
         if (title) first = false;
         var next = title && lines.slice(i + 1).filter(function (l) { return l.trim(); })[0];
         // "Rome 3 days" with "Florence 2 days" further down, or in a list, is a stop of the route, and so is a line with nights ("Lisbon - 3 nights")
-        if (next && !/^\s*(?:[-*•·+]|\d+[.)])\s/.test(raw) && planTitle(raw) && !planTitle(next) && !/\bnights?\b/i.test(raw) && !(/\d/.test(raw) && lines.slice(i + 1, i + 60).some(function (l) { return /^\D{2,40}\d+\s*(?:days?|nights?|weeks?)\b/i.test(l) || (/\d/.test(l) && planTitle(l)); }))) { if (cityHeading(raw)) headCity = known(raw); return; }
+        if (next && !/^\s*(?:[-*•·+]|\d+[.)])\s/.test(raw) && planTitle(raw) && !planTitle(next) && !/\bnights?\b/i.test(raw) && !(/\d/.test(raw) && lines.slice(i + 1, i + 60).some(function (l) { return /(?:\d|\ban?)\s*(?:days?|nights?|weeks?)\b/i.test(l) || (/\d/.test(l) && planTitle(l)); }))) { if (cityHeading(raw)) headCity = known(raw); return; }
         var link = /^[\s<(*_>•·+-]*(?:\d+[.)]\s*)?(https?:\/\/\S+)\s*$/i.exec(raw), named = link && /\/maps\/place\/([^\/@?]+)/.exec(link[1]);
         if (link && !named) return; // a bare link names no place
         if (named) try { raw = decodeURIComponent(named[1].replace(/\+/g, " ")); } catch (e) { return; }
