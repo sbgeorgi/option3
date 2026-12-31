@@ -1,4 +1,4 @@
-/* NomadSwipe install asks: events (play_click, handoff_click, home_click, ios_waitlist), reader device classes, QR row for authored .cta blocks, iPhone notify form, lazy demo loader. data-slug on the tag = page slug.
+/* NomadSwipe install asks: events (play_click, handoff_click, home_click), reader device classes, QR row for authored .cta blocks, lazy demo loader. data-slug on the tag = page slug.
    /go/ links are plain links: this file never prevents their default and never navigates by script, so the tap itself is the navigation (the redirect counts it and keeps the Play hand-off). */
 (function () {
   var d = document, de = d.documentElement, sc = d.currentScript || d.querySelector("script[data-slug]"), slug = (sc && sc.getAttribute("data-slug")) || "";
@@ -181,32 +181,6 @@
     bar.querySelector("button").addEventListener("click", function () { gone = true; sh(); });
     sh();
   }
-  // iPhone notify form: /iphone.html?src=<page> tells the list where the reader came from; the fetch answer fills the status line
-  var SRC = /^[a-z0-9-]{1,80}$/, MSG = {
-    ok: "You are on the list. One email on launch day.", left: "Your address is removed.", invalid: "That address does not look right.",
-    full: "The list is full for today. Try again tomorrow.", error: "That did not go through. Try again in a minute."
-  };
-  var sm = /[?&]src=([^&#]*)/.exec(location.search);
-  if (sm && SRC.test(sm[1])) [].forEach.call(q('form[action="/api/ios-waitlist"] input[name=src]'), function (i) { i.value = sm[1]; });
-  d.addEventListener("submit", function (e) {
-    var f = e.target;
-    if (!f.matches || !f.matches('form[action="/api/ios-waitlist"]') || !window.fetch || !window.URLSearchParams) return;
-    e.preventDefault();
-    var msg = f.querySelector(".ns-wait__msg"), go = f.querySelector('button[type=submit]'), box = f.closest("[data-wait]"), place = box ? box.getAttribute("data-wait") : "page";
-    if (!msg) { msg = d.createElement("p"); msg.className = "ns-wait__msg"; msg.setAttribute("role", "status"); f.appendChild(msg); }
-    if (go) go.disabled = true;
-    fetch(f.getAttribute("action"), { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(f)), credentials: "same-origin" })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (j && j.status === "live") { location.href = "/iphone.html"; return; }
-        var s = j && MSG[j.status] ? j.status : "error";
-        msg.textContent = MSG[s]; msg.setAttribute("data-s", s === "ok" || s === "left" ? "ok" : "bad");
-        if (s === "ok" || s === "left") f.querySelector("input[type=email]").value = "";
-        ev("ios_waitlist", { placement: place, status: s });
-      })
-      .catch(function () { HTMLFormElement.prototype.submit.call(f); })  // the call itself failed: send the form the old way, the page shows the answer
-      .then(function () { if (go) go.disabled = false; });
-  });
   // send-to-phone form under the email link (B7a92b2): a separate small file, only where the link exists
   if (q('a[data-handoff="email"]').length) { var hf = d.createElement("script"); hf.src = "/static/ns/handoff.js"; d.head.appendChild(hf); }
   // demo: load the deck script once the card is near the screen
