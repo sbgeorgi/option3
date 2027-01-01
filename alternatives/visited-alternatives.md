@@ -20,7 +20,7 @@ Which Visited? This page is about the travel-map app from Arriving In High Heels
 
 - Pin Traveler, been and Countries Been are the closest matches. Polarsteps is the one that records a route automatically.
 
-- NomadSwipe has no been-to map, no counter and no stats. It plans where to go next: swipe real places in a city, save them, see them on a map.
+- NomadSwipe has no country scratch map, no country counter and no country stats. It plans where to go next: swipe real places in a city, save them, see them on a map.
 
 #### What Visited is and what it does
 
@@ -32,7 +32,7 @@ The Google Play listing is titled "Visited: Travel Map with Lists", shows "Conta
 
 ##### For choosing where to go next, not for keeping score
 
-NomadSwipe (Android and iPhone) is our app. It is not a country tracker. There is no been-to map, no country or city counter, no stats and no themed travel lists to tick off, and it does not log your route. It is a place-discovery and trip-building app, not a review site or a booking platform.
+NomadSwipe (Android and iPhone) is our app. It is not a country tracker. There is no country scratch map, no country or city counter, no country stats and no themed travel lists to tick off, and it does not log your route. It is a place-discovery and trip-building app, not a review site or a booking platform.
 
 What it does: pick a city and it deals real restaurants, sights, bars and stays one card at a time. Swipe right or tap Save to keep one, swipe left or tap Skip to pass. Cards show the category, the rating, how far away the place is and, where hours are known, whether it is open. Saved places are pinned on a trip map, with a list view sorted by rating, distance or A to Z, and a custom pin for anything the cards miss, such as your hotel. The listing's sample trip is a long weekend in New York with 16 places, all picked by swiping. Visited has shared maps and friend comparison; I do not compare NomadSwipe on either.
 
@@ -158,7 +158,7 @@ Polarsteps. Its Google Play listing lists automatic route tracking on a digital 
 
 Is NomadSwipe a travel tracker like Visited?
 
-No. NomadSwipe (Android and iPhone) is our app. It has no been-to map, no country counter, no stats and no themed travel lists to tick off. It is for deciding where to go next: pick a city, swipe real places, save the ones you like and see them pinned on a trip map.
+No. NomadSwipe (Android and iPhone) is our app. It has no country scratch map, no country counter, no country stats and no themed travel lists to tick off. It is for deciding where to go next: pick a city, swipe real places, save the ones you like and see them pinned on a trip map.
 
 Does NomadSwipe have shared maps or friend comparison like Visited?
 

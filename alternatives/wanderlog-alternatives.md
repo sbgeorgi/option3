@@ -8,7 +8,7 @@ Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog an
 
 Five Wanderlog alternatives, with facts read on 20 November 2026: Tripomatic for day-by-day city itineraries, NomadSwipe (Different need: finding and mapping places fast, not splitting them into days), TripIt for bookings, Roadtrippers for road trips and Polarsteps for tracking a trip. Wanderlog still wins on planning depth.
 
-Want places on a map without building a full itinerary? [Swipe real places in NomadSwipe on Google Play](https://nomadswipe.com/go/play/early/wanderlog-alternatives) and keep the ones you like on one map.
+Want places on a map without building a full itinerary? [Swipe real places in NomadSwipe](https://nomadswipe.com/go/play/early/wanderlog-alternatives) and keep the ones you like on one map.
 
 NomadSwipe is an Android and iPhone trip planner. You pick a city and it deals real places one card at a time. Swipe right or tap Save to keep a place, swipe left or tap Skip to pass. Each card shows the category, rating, distance and, where hours are known, whether the place is open. Everything you save lands in your trip and is pinned on a map.
 
@@ -88,7 +88,7 @@ The free plan has the limits above. Premium is optional, comes as Monthly or Lif
 
 | Offline | Up to 20 saved trips offline for up to 30 days after you open them online | Help center and the Play feature list say Pro; the Play description and App Store listing also describe plans as stored offline, so the wording is mixed |
 
-| Reservations and budgets | On Android, add flights, trains, stays and tours by day; no email import or budgets listed | Email forwarding or Gmail connection, budgets, expense tracking (the App Store listing says linking Gmail is a Pro feature) |
+| Reservations and budgets | Add flights, trains, stays and tours by day; no email import or budgets listed | Email forwarding or Gmail connection, budgets, expense tracking (the App Store listing says linking Gmail is a Pro feature) |
 
 | Road-trip tools | Not listed | Unlimited stops are free; the help center says the route optimizer is Pro; the Play listing mentions export to Google Maps without a Pro marker while the App Store listing ties it to Pro |
 

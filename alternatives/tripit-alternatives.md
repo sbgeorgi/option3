@@ -62,7 +62,7 @@ A sample Lisbon trip: saved places on the map.
 
 ##### Where it does not
 
-- It does not read confirmation emails; on Android you add flights, trains, stays and tours yourself, and it sends no flight alerts.
+- It does not read confirmation emails; you add flights, trains, stays and tours yourself, and it sends no flight alerts.
 
 - It is an Android and iPhone app, and its Google Play listing shows no trip import from other apps.
 
@@ -82,7 +82,7 @@ Free to download. Premium is optional, comes as Monthly or Lifetime, and removes
 
 | Finding places to visit | The main feature | Not the focus; it offers help finding food near the airport or hotel |
 
-| Bookings and flight alerts | On Android, add flights, trains, stays and tours yourself; no flight alerts | Email import; Pro adds flight alerts, Seat Tracker and Fare Tracker |
+| Bookings and flight alerts | Add flights, trains, stays and tours yourself; no flight alerts | Email import; Pro adds flight alerts, Seat Tracker and Fare Tracker |
 
 | Offline | Up to 20 already opened trips, for up to 30 days | Itinerary available offline |
 

@@ -20,7 +20,7 @@ A free TripCase alternative exists: TripIt's free tier turns forwarded confirmat
 
 #### Quick comparison
 
-The first row is TripCase, the baseline. NomadSwipe sits second because it does a different job: choosing what to see once you are there, not storing bookings. The organizers follow.
+The first row is TripCase, the baseline. NomadSwipe sits second because it does a different job: choosing what to see once you are there, not importing bookings. The organizers follow.
 
 | App | Cost, per its own pages | How trips get in | Android, per Google Play on 13 Nov 2026 | Where the free side stops |
 
@@ -28,7 +28,7 @@ The first row is TripCase, the baseline. NomadSwipe sits second because it does 
 
 | [NomadSwipe](https://nomadswipe.com/alternatives/tripcase-alternatives.html#nomadswipe)
 
-| Different need: picking what to see once you are there | Plan without payment with limits; optional Premium | Not its job: it does not take bookings. You swipe real places and save them | Android and iPhone; any city worldwide; small, new app | No booking storage and no flight alerts: not its job |
+| Different need: picking what to see once you are there | Plan without payment with limits; optional Premium | Not its job: it does not take bookings. You swipe real places and save them | Android and iPhone; any city worldwide; small, new app | Bookings added by hand only; no email import and no flight alerts |
 
 | [TripIt](https://nomadswipe.com/alternatives/tripcase-alternatives.html#tripit) | Free tier; TripIt Pro $49 a year | Forward emails to plans@tripit.com, or Inbox Sync | 4.7 from 96,762 ratings, 5M+ downloads | 3 documents a trip on free; flight alerts and gate reminders are Pro |
 
@@ -66,7 +66,7 @@ Partly, with a paid side. [AlternativeTo](https://alternativeto.net/software/tri
 
 #### What replaces TripCase?
 
-A TripCase replacement is another itinerary organizer, and the app that names itself as one is TripIt. [TripIt's page for former TripCase users](https://www.tripit.com/web/tripcase), which I read on 12 December 2026, opens with "the news of TripCase shutting down on April 1, 2025" and calls TripIt "your ideal TripCase alternative". [AlternativeTo](https://alternativeto.net/software/tripcase/about/) quotes the official site: "The TripCase app will sunset on April 1, 2025." The same day, tripcase.com redirected to a Sabre "unavailable" page. TripIt lists what carries over: one place for your trips, email import, directions and calendar updates, with gate information, real-time flight alerts and alternative flights marked "(TripIt Pro)". Tripsy has a [TripCase import page](https://tripsy.app/tripcase) for a JSON file, and says it can no longer retrieve the data from TripCase itself. If you only want to choose places to see in a city, NomadSwipe (ours) is a separate kind of replacement: it holds no bookings. The comparison table above sets all of them side by side.
+A TripCase replacement is another itinerary organizer, and the app that names itself as one is TripIt. [TripIt's page for former TripCase users](https://www.tripit.com/web/tripcase), which I read on 12 December 2026, opens with "the news of TripCase shutting down on April 1, 2025" and calls TripIt "your ideal TripCase alternative". [AlternativeTo](https://alternativeto.net/software/tripcase/about/) quotes the official site: "The TripCase app will sunset on April 1, 2025." The same day, tripcase.com redirected to a Sabre "unavailable" page. TripIt lists what carries over: one place for your trips, email import, directions and calendar updates, with gate information, real-time flight alerts and alternative flights marked "(TripIt Pro)". Tripsy has a [TripCase import page](https://tripsy.app/tripcase) for a JSON file, and says it can no longer retrieve the data from TripCase itself. If you only want to choose places to see in a city, NomadSwipe (ours) is a separate kind of replacement: it does not read booking emails; you can only add bookings by hand. The comparison table above sets all of them side by side.
 
 #### TripCase features, checked against TripIt's free and Pro lists
 
@@ -150,7 +150,7 @@ Tripsy's [home page](https://tripsy.app/) positions the app as a modern alternat
 
 - Real-time flight alerts are the feature most likely to sit behind a paywall: [TripIt marks them Pro at $49 a year](https://www.tripit.com/web/pro/pricing).
 
-- NomadSwipe is on Android and iPhone, does not store bookings or send alerts, and only up to 20 saved trips are available offline, for up to 30 days after you open them online.
+- NomadSwipe is on Android and iPhone, does not import bookings or send alerts, and only up to 20 saved trips are available offline, for up to 30 days after you open them online.
 
 Related comparisons: Travefy vs Travel Joy for travel advisors, [TripCase vs TripIt compared](https://nomadswipe.com/alternatives/tripcase-vs-tripit.html).
 
@@ -180,7 +180,7 @@ It depends on the page you believe. TripIt lists real-time flight alerts under T
 
 Is there a free TripCase alternative for Android?
 
-TripIt, Wanderlog and Stippl each have a Google Play listing, and the pricing for all three is mixed: a free start plus paid parts. Tripsy has no native Android app; its Android page offers a browser view and a waitlist. NomadSwipe is an Android and iPhone app for choosing places, not for storing bookings.
+TripIt, Wanderlog and Stippl each have a Google Play listing, and the pricing for all three is mixed: a free start plus paid parts. Tripsy has no native Android app; its Android page offers a browser view and a waitlist. NomadSwipe is an Android and iPhone app for choosing places; you can add bookings to a trip by hand, but it does not read booking emails.
 
 Is NomadSwipe a TripCase alternative?
 

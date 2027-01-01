@@ -8,11 +8,11 @@ Roadtrippers' Free plan allows 1 saved trip and 3 stops, and its Basic plan cost
 
 Revised 11 December 2026 (first published 26 October). Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Roadtrippers and the other apps come from their public pages, listed under Sources.
 
-The best Roadtrippers alternative depends on what you hit: Furkot for a longer multi-stop car route, Google Maps for quick drives, NomadSwipe (not a route planner) for a shortlist of real places in a city. Roadtrippers' free plan is 1 saved trip and 3 stops; Basic is $35.99 a year (pricing page, December 2026). Checked 11 December 2026.
+The best Roadtrippers alternative depends on what you hit: Furkot for a longer multi-stop car route, Google Maps for quick drives, NomadSwipe (not a road trip planner) for a shortlist of real places in a city. Roadtrippers' free plan is 1 saved trip and 3 stops; Basic is $35.99 a year (pricing page, December 2026). Checked 11 December 2026.
 
 - A car route planned for you: [Furkot](https://nomadswipe.com/alternatives/roadtrippers-alternatives.html#furkot).
 
-- A shortlist of real places in a city, on Android and iPhone: [NomadSwipe](https://nomadswipe.com/alternatives/roadtrippers-alternatives.html#nomadswipe), which is not a route planner.
+- A shortlist of real places in a city, on Android and iPhone: [NomadSwipe](https://nomadswipe.com/alternatives/roadtrippers-alternatives.html#nomadswipe), which is not a road trip planner.
 
 - Directions and offline maps in an app you already have: [Google Maps](https://nomadswipe.com/alternatives/roadtrippers-alternatives.html#google-maps).
 
@@ -26,13 +26,13 @@ The tables below turn that into a decision by situation, with the reason from ea
 
 #### Which road trip planning apps offer the best route and stop recommendations?
 
-Furkot is the pick on this page for a car route planned for you, and Tripomatic for a multi-stop trip as a day-by-day plan. Roadtrippers stays the pick for RV GPS and overnight RV parking on Premium, while NomadSwipe is not a route planner and suits a shortlist of real places in a city.
+Furkot is the pick on this page for a car route planned for you, and Tripomatic for a multi-stop trip as a day-by-day plan. Roadtrippers stays the pick for RV GPS and overnight RV parking on Premium, while NomadSwipe is not a road trip planner and suits a shortlist of real places in a city.
 
 #### Quick comparison
 
 | App | Best for | Starting price | Key difference | Jump |
 
-| NomadSwipe | A shortlist of real places in a city, seen on a map | Google Play and App Store download; optional Premium (Monthly or Lifetime) | Swipe to save; not a route planner | [Read](https://nomadswipe.com/alternatives/roadtrippers-alternatives.html#nomadswipe) |
+| NomadSwipe | A shortlist of real places in a city, seen on a map | Google Play and App Store download; optional Premium (Monthly or Lifetime) | Swipe to save; not a road trip planner | [Read](https://nomadswipe.com/alternatives/roadtrippers-alternatives.html#nomadswipe) |
 
 | Furkot | Planning a road trip route by car | No price stated on the homepage read | Plans a route “in the most efficient way” | [Read](https://nomadswipe.com/alternatives/roadtrippers-alternatives.html#furkot) |
 
@@ -64,7 +64,7 @@ A sample Lisbon trip: saved places on the map.
 
 ##### Where it does not
 
-- It does not plan a driving route between stops. Roadtrippers plans routes and offers RV GPS and overnight RV parking on its Premium plan.
+- Its route builder takes up to 10 stops and opens directions in Google Maps (Apple Maps too on iPhone), but it is not a road trip planner. Roadtrippers plans routes and offers RV GPS and overnight RV parking on its Premium plan.
 
 - It is on Android and iPhone, and the Google Play listing does not describe trip export or live traffic.
 
@@ -82,7 +82,7 @@ For a worked example of the swipe method, see the [Lisbon in 2 days plan built f
 
 | Price | Google Play and App Store download; optional Premium (Monthly or Lifetime) | Free plan (1 saved trip, 3 stops); paid plans from $11.99 (about £9 / €11) a month or $35.99 a year |
 
-| Routing | Not a route planner | Stops along a route; Autopilot itinerary (newest Premium feature) |
+| Routing | Up to 10 stops, opened in Google or Apple Maps; not a road trip planner | Stops along a route; Autopilot itinerary (newest Premium feature) |
 
 | Navigation | Directions to a place from its page | Navigation on Pro and Premium |
 
@@ -90,7 +90,7 @@ For a worked example of the swipe method, see the [Lisbon in 2 days plan built f
 
 | Platforms | Android (Google Play) and iPhone (App Store) | Web planner plus Apple and Google Play apps; plans sync between them |
 
-The two apps solve different problems. Roadtrippers is built to route a trip with stops along the way. NomadSwipe gives you a shortlist of places you chose yourself, on Android and iPhone, with no route planning. If your trip is a route, choose Roadtrippers or Furkot below.
+The two apps solve different problems. Roadtrippers is built to route a trip with stops along the way. NomadSwipe gives you a shortlist of places you chose yourself, on Android and iPhone, with no road trip routing (its route builder takes up to 10 stops and opens them in Google or Apple Maps). If your trip is a route, choose Roadtrippers or Furkot below.
 
 #### Which Roadtrippers alternative fits your situation
 
@@ -98,7 +98,7 @@ The two apps solve different problems. Roadtrippers is built to route a trip wit
 
 | You hit the 3-stop cap on the free plan and want a route | Furkot, or Roadtrippers Basic ($35.99 (about £28 / €33) a year, 20 stops) | Furkot's homepage says it plans a route in the most efficient way and states no price; Roadtrippers Basic raises the cap to 20 stops |
 
-| You are in a city and want a shortlist of places you chose | NomadSwipe (Android and iPhone) | You swipe real places and see the saved ones on a map; it does not plan a driving route |
+| You are in a city and want a shortlist of places you chose | NomadSwipe (Android and iPhone) | You swipe real places and see the saved ones on a map; it is not a road trip planner |
 
 | You want navigation without paying for Pro ($49.99 (about £38 / €46) a year) | Google Maps | Its page describes driving routes and skipping tolls for a scenic path; it states no price, and Roadtrippers navigation starts on Pro |
 
@@ -122,7 +122,7 @@ A Roadtrippers alternative is worth a look if its plan caps your trip: on 14 Dec
 
 - Furkot, for a route by car. Its homepage says it attempts to plan the most efficient route and suggests overnight stops from the daily driving time you set.
 
-- NomadSwipe (Android and iPhone), different need: choosing places in a city, not routing a road trip. You swipe real places, save the ones you like and see them on a trip map; the sample trip has 16 places. It does not plan a driving route.
+- NomadSwipe (Android and iPhone), different need: choosing places in a city, not routing a road trip. You swipe real places, save the ones you like and see them on a trip map; the sample trip has 16 places. Its route builder takes up to 10 stops, but it is not a road trip planner.
 
 - Wanderlog, for a mixed plan. Its homepage lists route optimizing for road trips and offline access to downloaded plans.
 
@@ -202,7 +202,7 @@ NomadSwipe is a city-places swipe app for Android and iPhone, not a road-trip ro
 
 - A road trip organised by day, with places and hotels: [Tripomatic](https://nomadswipe.com/alternatives/roadtrippers-alternatives.html#tripomatic), whose free plan allows 5 planned days a month and up to 25 places and hotels per trip.
 
-- City days on foot or by transit, where you pick the places: [NomadSwipe](https://nomadswipe.com/alternatives/roadtrippers-alternatives.html#nomadswipe). You swipe real places, save them and see them on a map. It does not plan a driving route, and it is on Android and iPhone.
+- City days on foot or by transit, where you pick the places: [NomadSwipe](https://nomadswipe.com/alternatives/roadtrippers-alternatives.html#nomadswipe). You swipe real places, save them and see them on a map. It is not a road trip planner, and it is on Android and iPhone.
 
 - A road trip that ends in a city: use a route planner for the drive and NomadSwipe for the days after you park. A single city day with more than 3 places already exceeds the Roadtrippers free plan's stop cap, which is why a place shortlist and a route planner are different tools.
 
@@ -282,7 +282,7 @@ Partly. Checked on 10 November 2026, Roadtrippers has a free plan at $0 a year, 
 
 What is the best alternative to Roadtrippers?
 
-It depends on your situation. If you hit the 3-stop cap on the free plan and want a route, the pages we read point to Furkot or Roadtrippers Basic ($35.99 a year, 20 stops). For navigation without paying for Pro, Google Maps. For a day-by-day plan with several stops, Tripomatic. For a shortlist of places in a city, NomadSwipe for Android and iPhone, which does not plan a driving route. If you need RV GPS or live traffic, stay on Roadtrippers Premium.
+It depends on your situation. If you hit the 3-stop cap on the free plan and want a route, the pages we read point to Furkot or Roadtrippers Basic ($35.99 a year, 20 stops). For navigation without paying for Pro, Google Maps. For a day-by-day plan with several stops, Tripomatic. For a shortlist of places in a city, NomadSwipe for Android and iPhone, which is not a road trip planner. If you need RV GPS or live traffic, stay on Roadtrippers Premium.
 
 Why do people look for a Roadtrippers alternative?
 
@@ -302,7 +302,7 @@ Its Google Play listing says the app is designed for discovering and planning ro
 
 Does NomadSwipe plan a driving route?
 
-No. NomadSwipe is our app, and it deals real places one card at a time and pins the ones you save on a map of your trip. It does not plan a driving route between stops, so for a road trip route use Roadtrippers or Furkot.
+Not for a road trip. NomadSwipe is our app, and it deals real places one card at a time and pins the ones you save on a map of your trip. Its route builder takes up to 10 stops and opens directions in Google Maps (Apple Maps too on iPhone), but it is not a road trip planner, so for a long road trip use Roadtrippers or Furkot.
 
 Want a shortlist of real places for your next city? NomadSwipe lets you swipe through a city on Android and iPhone.
 

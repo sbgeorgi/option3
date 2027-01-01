@@ -8,7 +8,7 @@ Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app
 
 Good Google My Maps alternatives for trips are Wanderlog or Stippl for day-by-day plans, Mapstr for saved addresses, Polarsteps for trip tracking and Roadtrippers for road trips. My Maps itself holds up to 10,000 places and 10 layers per map, according to Google. NomadSwipe adds swiping to the same idea. If you would rather start from a spreadsheet, see how to use Travel Mapper.
 
-Tired of dropping pins by hand? [Swipe real places in NomadSwipe on Google Play](https://nomadswipe.com/go/play/early/google-my-maps-alternatives) and see the ones you keep on one map.
+Tired of dropping pins by hand? [Swipe real places in NomadSwipe](https://nomadswipe.com/go/play/early/google-my-maps-alternatives) and see the ones you keep on one map.
 
 Paste your My Maps list to see every stop on one map, with KML and CSV export. [Open it full page](https://nomadswipe.com/itinerary-to-map.html).
 
