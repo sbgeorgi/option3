@@ -110,7 +110,7 @@ For a wider list, see [trip planner apps compared](https://nomadswipe.com/altern
 
 #### The short version
 
-Apps like Tripadvisor replace one job each, and none of the six here replaces its traveler reviews. NomadSwipe is for the narrower job of swiping through real places in a city on Android and iPhone and saving them to a map. For a map-first itinerary use Wanderlog, for bookings use TripIt, for a trip diary use Polarsteps, and for AI planning use Stippl or Mindtrip.
+Apps like Tripadvisor replace one job each, and none of the six here replaces its traveler reviews. NomadSwipe is for the narrower job of swiping through real places in a city on Android and iPhone and saving them to a map. For a map-first itinerary use Wanderlog, for bookings use TripIt, for a trip diary use Polarsteps, and for AI planning use Stippl or Mindtrip. You can also check [travel app ratings on both stores](https://nomadswipe.com/data/travel-app-ratings.html).
 
 Related comparisons: [Places.travel vs Atlas Obscura for travel planning](https://nomadswipe.com/alternatives/places-travel-vs-atlas-obscura-for-travel-planning.html), [Atlas Obscura alternatives](https://nomadswipe.com/alternatives/atlas-obscura-alternatives.html), [Tripadvisor vs Google Maps for trip planning](https://nomadswipe.com/alternatives/tripadvisor-vs-google-maps.html), [Apps like Yelp for finding places in a city](https://nomadswipe.com/alternatives/yelp-alternatives.html), [Apps like Foursquare for finding places](https://nomadswipe.com/alternatives/apps-like-foursquare.html).
 

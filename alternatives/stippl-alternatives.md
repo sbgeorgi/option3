@@ -4,11 +4,11 @@ Source: https://nomadswipe.com/alternatives/stippl-alternatives.html
 
 ### 4 Stippl Alternatives Compared in 2026
 
-Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app and one of the options compared here.
+Updated 30 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app and one of the options compared here.
 
 Stippl turns a prompt into a day-by-day itinerary with budgets, journals and packing lists; its Pro price depends on your country and where you subscribe. NomadSwipe does a smaller job on Android and iPhone: swipe through real places in one city and save the ones you like onto a map. See [is Stippl worth it](https://nomadswipe.com/alternatives/is-stippl-worth-it.html) for a verdict on the paid plan.
 
-People look past Stippl for three reasons: they want a simpler way to choose places before planning anything, they want a different price model, or they hit the bugs and usability complaints that show up in its App Store reviews. This page covers four alternatives whose public pages we read on this date, and says where Stippl or another app is the better pick. If you are coming from Travefy instead, see Travefy alternatives free.
+People look past Stippl for three reasons: they want a simpler way to choose places before planning anything, they want a different price model, or they hit the bugs and usability complaints that show up in its App Store reviews. This page covers four alternatives whose public pages we read on this date, and says where Stippl or another app is the better pick. If you are coming from Travefy instead, see Travefy alternatives free. Scores are side by side in [trip planner app ratings](https://nomadswipe.com/data/trip-planner-ratings.html).
 
 #### At a glance
 
@@ -60,7 +60,7 @@ Store ratings differ by platform. The App Store listing shows 4.58 from 486 rati
 
 ##### Best for: an itinerary with a map in one view
 
-Wanderlog's homepage describes one app for all travel planning: your itinerary and your map in one view, with bookings in the same place. It says you can plan with friends in real time, with live syncing and collaborative editing. Check its site for its price before you decide.
+Wanderlog's homepage describes one app for all travel planning: your itinerary and your map in one view, with bookings in the same place. It says you can plan with friends in real time, with live syncing and collaborative editing. Check its site for its price before you decide. To see [what Wanderlog is in practice](https://nomadswipe.com/alternatives/how-to-use-wanderlog.html), follow our nine steps.
 
 - Strength: the itinerary and the map sit in one view, and collaborative editing is listed.
 

@@ -4,7 +4,7 @@ Source: https://nomadswipe.com/alternatives/google-my-maps-alternatives.html
 
 ### Google My Maps Alternatives: 6 Options for Planning a Trip
 
-Updated 25 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google My Maps and the other apps come from their public pages, listed under Sources, and were read on 10 November 2026.
+Updated 30 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Google My Maps and the other apps come from their public pages, listed under Sources, and were read on 10 November 2026.
 
 Good Google My Maps alternatives for trips are Wanderlog or Stippl for day-by-day plans, Mapstr for saved addresses, Polarsteps for trip tracking and Roadtrippers for road trips. My Maps itself holds up to 10,000 places and 10 layers per map, according to Google. NomadSwipe adds swiping to the same idea. If you would rather start from a spreadsheet, see how to use Travel Mapper.
 
@@ -26,7 +26,7 @@ The best Google My Maps alternative depends on the job: on 9 December 2026, pick
 
 - Sharing: link sharing for specific people, or a public map anyone can find; [export](https://nomadswipe.com/alternatives/how-to-export-locations-from-google-maps.html) a map to KML/KMZ and a single layer to CSV, but not a whole map to CSV ([Share, download, or print your map](https://support.google.com/mymaps/answer/3109452?hl=en)).
 
-So stay with My Maps if you are at a computer and want to draw every pin and route. Move to an app if you plan on your phone, since the My Maps pages describe viewing a finished map on a phone, not building one. For apps that save and export locations, the [best GPS app to save locations](https://nomadswipe.com/alternatives/best-gps-app-to-save-locations.html) compares six.
+So stay with My Maps if you are at a computer and want to draw every pin and route. Move to an app if you plan on your phone, since the My Maps pages describe viewing a finished map on a phone, not building one. For apps that save and export locations, the [best GPS app to save locations](https://nomadswipe.com/alternatives/best-gps-app-to-save-locations.html) compares six. If the list matters more than the map layers, pick an [app to save the places you want to visit](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html).
 
 #### Google My Maps alternatives at a glance
 
@@ -72,7 +72,7 @@ The sample Lisbon trip on the map.
 
 - Limit: it does not import a My Maps file and has no layers or drawn routes. Use My Maps for that.
 
-- Limit: it does not draft a day-by-day schedule; you decide the order of your days around the map.
+- Limit: it does not split saved places into days for you; you decide their order around the map.
 
 - Limit: the base plan covers 3 trips of up to 4 destinations each, and Premium (Monthly or Lifetime) removes the base limits. It is on Android and iPhone.
 
@@ -188,7 +188,7 @@ The [Roadtrippers homepage](https://www.roadtrippers.com/) describes Autopilot, 
 
 - You are driving and want stops along the way: Roadtrippers.
 
-For a wider list, see [trip planner apps for Android](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html), the steps to plan a trip on a map, and [alternatives to Google Maps lists](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html), which covers the saved lists inside Google Maps instead of My Maps. For My Maps with no signal, see [does Google My Maps work offline](https://nomadswipe.com/alternatives/does-google-my-maps-work-offline.html). To switch to a downloaded map app instead, see our guide to [Pocket Earth alternatives](https://nomadswipe.com/alternatives/pocket-earth-alternatives.html), which covers Organic Maps and OsmAnd.
+For a wider list, see [trip planner apps for Android](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html), the steps to plan a trip on a map, and [alternatives to Google Maps lists](https://nomadswipe.com/alternatives/google-maps-lists-alternative.html), which covers the saved lists inside Google Maps instead of My Maps. For My Maps with no signal, see [does Google My Maps work offline](https://nomadswipe.com/alternatives/does-google-my-maps-work-offline.html). To switch to a downloaded map app instead, see our guide to [Pocket Earth alternatives](https://nomadswipe.com/alternatives/pocket-earth-alternatives.html), which covers Organic Maps and OsmAnd. For the second, here is [OsmAnd offline navigation, step by step](https://nomadswipe.com/alternatives/how-to-use-osmand-offline-maps.html).
 
 #### Bottom line
 

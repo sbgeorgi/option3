@@ -1,10 +1,10 @@
-# Wanderlog Alternatives: 5 Apps Compared, Prices Nov 2026
+# Wanderlog Alternatives (2027): 5 Apps and Their Prices
 
 Source: https://nomadswipe.com/alternatives/wanderlog-alternatives.html
 
-### 5 Best Wanderlog Alternatives in 2026
+### 5 Best Wanderlog Alternatives in 2027
 
-Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog and the other apps come from their public pages, listed under Sources, and were re-read on 20 November 2026. Updated 25 December 2026.
+Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about Wanderlog and the other apps come from their public pages, listed under Sources, and were re-read on 20 November 2026. Updated 31 December 2026.
 
 Five Wanderlog alternatives, with facts read on 20 November 2026: Tripomatic for day-by-day city itineraries, NomadSwipe (Different need: finding and mapping places fast, not splitting them into days), TripIt for bookings, Roadtrippers for road trips and Polarsteps for tracking a trip. Wanderlog still wins on planning depth.
 
@@ -46,7 +46,7 @@ Pound and euro figures use the ECB rate of 10 December 2026 ($1 = £0.77 = €0.
 
 | Wanderlog (reference) | Full itineraries and bookings | Free; Pro Annual from $39.99 a year ([wanderlog.com/pro](https://wanderlog.com/pro)) | Offline access, route optimizer and Gmail scanning are Pro | [Compare](https://nomadswipe.com/alternatives/wanderlog-alternatives.html#wanderlog-vs-nomadswipe) |
 
-One number: Polarsteps says [23M+ explorers](https://www.polarsteps.com/plus) use it, and Tripomatic says it is trusted by [over 3 million travelers](https://www.tripomatic.com/). NomadSwipe is a small, new app: the reason to pick it is the job it does, not its track record.
+One number: Polarsteps says [24M+ explorers](https://www.polarsteps.com/plus) use it, and Tripomatic says it is trusted by [over 3 million travelers](https://www.tripomatic.com/). NomadSwipe is a small, new app: the reason to pick it is the job it does, not its track record.
 
 #### 1. NomadSwipe: the lighter, swipe-first option
 
@@ -112,7 +112,7 @@ Every Wanderlog statement here is what its own pages said when I read them on 10
 
 - No trip cap on the free plan. Its help center says it will never restrict the number of trips you plan. NomadSwipe's plan without Premium stops at 3 trips of up to 4 destinations each.
 
-- Track record. Wanderlog's Play listing shows 1M+ downloads and a 4.8 rating from 38.1K reviews (read 20 November 2026), and its [App Store listing](https://apps.apple.com/app/id1476732439) shows 4.9 from 36,349 ratings. NomadSwipe is a small, new app with no track record to compare.
+- Track record. Wanderlog's Play listing shows 1M+ downloads and a 4.8 rating from 38.1K reviews (read 20 November 2026), and its [App Store listing](https://apps.apple.com/app/id1476732439) shows 4.9 from 36,349 ratings. NomadSwipe is a small, new app with no track record to compare. Also see [store ratings for 15 trip planner apps](https://nomadswipe.com/data/travel-app-ratings.html).
 
 - Platforms. Wanderlog runs on Android, iOS and the web. NomadSwipe is on Android and iPhone.
 

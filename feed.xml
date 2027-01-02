@@ -4,8 +4,64 @@
   <link rel="self" type="application/atom+xml" href="https://nomadswipe.com/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://nomadswipe.com/"/>
   <id>https://nomadswipe.com/feed.xml</id>
-  <updated>2026-12-31T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <author><name>NomadSwipe</name></author>
+  <entry>
+    <title>Atlas Obscura Alternatives: 6 Apps for Odd Places (2027)</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/atlas-obscura-alternatives.html"/>
+    <id>https://nomadswipe.com/alternatives/atlas-obscura-alternatives.html</id>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Apps like Atlas Obscura, compared from their own pages: Roadside America, Geocaching, Mapstr, Google Maps lists, Wanderlog and NomadSwipe.</summary>
+  </entry>
+  <entry>
+    <title>Google Earth Replacement: Options Read 2 Jan 2027</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/google-earth-alternatives.html"/>
+    <id>https://nomadswipe.com/alternatives/google-earth-alternatives.html</id>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>Google Earth replacement options read 2 Jan 2027: Google Maps, NASA Worldview, Apple Maps, Cesium, Mapbox, plus where NomadSwipe fits.</summary>
+  </entry>
+  <entry>
+    <title>How to Export TripIt Data: 5 Ways (Checked Jan 2027)</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/how-to-export-tripit-data.html"/>
+    <id>https://nomadswipe.com/alternatives/how-to-export-tripit-data.html</id>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>How to export TripIt data: calendar feed, .ics file, print, share link and CSV or JSON via third-party tools, with the plan each needs.</summary>
+  </entry>
+  <entry>
+    <title>How to Use Wanderlog: Step-by-Step Guide for 2027</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/how-to-use-wanderlog.html"/>
+    <id>https://nomadswipe.com/alternatives/how-to-use-wanderlog.html</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>How does Wanderlog work? Nine steps from new trip to map, itinerary and offline, plus what needs Pro, from its help pages (31 Dec 2026).</summary>
+  </entry>
+  <entry>
+    <title>Is Sygic Better Than Google Maps? 2027 Review</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/is-sygic-better-than-google-maps.html"/>
+    <id>https://nomadswipe.com/alternatives/is-sygic-better-than-google-maps.html</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Sygic review: a good pick for offline car navigation if you accept Premium+ for voice guidance. Google Maps wins for walking, transit and saved lists.</summary>
+  </entry>
+  <entry>
+    <title>Is Sygic Worth It? Verdict by Traveler Type</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/is-sygic-worth-it.html"/>
+    <id>https://nomadswipe.com/alternatives/is-sygic-worth-it.html</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Is Sygic worth it? Sygic Travel is now Tripomatic: free plan limits, what Premium adds, who it suits and who should look elsewhere. Read 23 Nov 2026</summary>
+  </entry>
+  <entry>
+    <title>Is Travefy Worth It? Verdict and Price, Nov 2026</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/is-travefy-worth-it.html"/>
+    <id>https://nomadswipe.com/alternatives/is-travefy-worth-it.html</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Is Travefy worth it? Yes for travel advisors, no for planning your own trip. Price, 10-day trial and who it fits, read 26 Nov 2026.</summary>
+  </entry>
+  <entry>
+    <title>Alternatives to TripIt (2027): 6 Apps vs TripIt Pro</title>
+    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/tripit-alternatives.html"/>
+    <id>https://nomadswipe.com/alternatives/tripit-alternatives.html</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>Alternatives to TripIt: 6 apps compared with TripIt Pro, plus what TripIt still does better. Re-checked 31 December 2026.</summary>
+  </entry>
   <entry>
     <title>How to Export a Wanderlog Itinerary: 5 Ways (2027)</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/how-to-export-wanderlog-itinerary.html"/>
@@ -14,25 +70,11 @@
     <summary>How to export a Wanderlog itinerary: print or save as PDF, share a link, or use Pro's Export to Google Maps. Steps and plans from Wanderlog's own pages.</summary>
   </entry>
   <entry>
-    <title>Is Sygic Better Than Google Maps? 2026 Review</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/is-sygic-better-than-google-maps.html"/>
-    <id>https://nomadswipe.com/alternatives/is-sygic-better-than-google-maps.html</id>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <summary>Sygic review: a good pick for offline car navigation if you accept Premium+ for voice guidance. Google Maps wins for walking, transit and saved lists.</summary>
-  </entry>
-  <entry>
     <title>Organic Maps Not Working: 9 Fixes From Its Own FAQ</title>
     <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/organic-maps-not-working.html"/>
     <id>https://nomadswipe.com/alternatives/organic-maps-not-working.html</id>
     <updated>2026-12-31T00:00:00Z</updated>
     <summary>Organic Maps not working? Its official FAQ covers location, search, map downloads, voice, battery limits, SD cards and Android Auto. Checked 12 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>Alternatives to TripIt (2026): 6 Apps vs TripIt Pro</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/tripit-alternatives.html"/>
-    <id>https://nomadswipe.com/alternatives/tripit-alternatives.html</id>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <summary>Alternatives to TripIt: 6 apps compared with TripIt Pro, plus what TripIt still does better. Re-checked 10 November 2026.</summary>
   </entry>
   <entry>
     <title>Wanderlog Alternatives (2027): 5 Apps and Their Prices</title>
@@ -173,47 +215,5 @@
     <id>https://nomadswipe.com/alternatives/tripit-vs-polarsteps.html</id>
     <updated>2026-12-30T00:00:00Z</updated>
     <summary>TripIt vs Polarsteps from their own pages: TripIt organizes bookings, Polarsteps tracks and shares the trip.</summary>
-  </entry>
-  <entry>
-    <title>Wanderlog vs Google Maps for Trip Planning (Dec 2026)</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/wanderlog-vs-google-maps.html"/>
-    <id>https://nomadswipe.com/alternatives/wanderlog-vs-google-maps.html</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <summary>Wanderlog vs Google Maps for planning a trip: a day-by-day itinerary or free lists and offline maps. Prices, offline, sharing and limits, read 12 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>Wanderlog vs TripIt: Planner or Organizer? Dec 2026</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/wanderlog-vs-tripit.html"/>
-    <id>https://nomadswipe.com/alternatives/wanderlog-vs-tripit.html</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <summary>Wanderlog vs TripIt from their own pricing pages: Wanderlog plans places on a map, TripIt organizes bookings you already made. Prices read 18 Dec 2026.</summary>
-  </entry>
-  <entry>
-    <title>Which trip planner fits you? 4 questions, 8 apps ranked | NomadSwipe</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/which-trip-planner-fits-you.html"/>
-    <id>https://nomadswipe.com/alternatives/which-trip-planner-fits-you.html</id>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <summary>Answer four questions (phone, price, offline, solo or group) and see the three trip planner apps that fit, from Wanderlog, TripIt, Google Maps, Polarsteps and more, rivals included.</summary>
-  </entry>
-  <entry>
-    <title>Viator Alternatives: 5 Apps Like Viator Compared (2026)</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/apps-like-viator.html"/>
-    <id>https://nomadswipe.com/alternatives/apps-like-viator.html</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <summary>Apps like Viator: GetYourGuide, Klook, Tiqets, Civitatis and Airbnb compared from their own pages, plus where NomadSwipe fits. Read 16 Nov 2026.</summary>
-  </entry>
-  <entry>
-    <title>Here WeGo Alternative: Android Apps and Prices (2026)</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/here-wego-alternatives.html"/>
-    <id>https://nomadswipe.com/alternatives/here-wego-alternatives.html</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <summary>Here WeGo alternative on Android, read 14 Dec 2026: Google Maps, Organic Maps, OsmAnd, Magic Earth, Maps.me and Sygic compared, plus where NomadSwipe fits.</summary>
-  </entry>
-  <entry>
-    <title>How to Plan a Route on Sygic GPS Navigation (Checked Dec 2026)</title>
-    <link rel="alternate" type="text/html" href="https://nomadswipe.com/alternatives/how-to-plan-a-route-on-sygic.html"/>
-    <id>https://nomadswipe.com/alternatives/how-to-plan-a-route-on-sygic.html</id>
-    <updated>2026-12-29T00:00:00Z</updated>
-    <summary>How to plan a route on Sygic GPS Navigation: search or tap a destination, check the route screen, change the start or waypoints, preview, then start. From Sygic's help.</summary>
   </entry>
 </feed>

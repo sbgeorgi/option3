@@ -146,7 +146,7 @@ Tripomatic lets you organise your trip into days with drag-and-drop scheduling, 
 
 - Weakness: the free plan allows up to 5 days with planned activities per calendar month across all trips, and the site states no Premium price.
 
-Pricing: free plan with the monthly limit above and up to 25 places and hotels per trip; Premium removes the limits and the ads. The US [App Store listing](https://apps.apple.com/app/id519058033) shows Premium Yearly at $23.99, Monthly at $3.99, 3 Months at $14.99 (about £12 / €14) and an AI Assistant Upgrade at $19.99 (about £15 / €18), with a 4.6 rating from 3.3K ratings. The site lists web, iOS and Android. To compare the free tiers side by side, see [free itinerary planner tiers compared](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html).
+Pricing: free plan with the monthly limit above and up to 25 places and hotels per trip; Premium removes the limits and the ads. The US [App Store listing](https://apps.apple.com/app/id519058033) shows Premium Yearly at $23.99, Monthly at $3.99, 3 Months at $14.99 (about £12 / €14) and an AI Assistant Upgrade at $19.99 (about £15 / €18), with a 4.6 rating from 3.3K ratings. The site lists web, iOS and Android. To compare the free tiers side by side, see [free itinerary planner tiers compared](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html). Ratings from Google Play, the App Store and Trustpilot are [listed for 12 trip planners](https://nomadswipe.com/data/trip-planner-ratings.html).
 
 #### 5. Polarsteps
 

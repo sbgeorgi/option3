@@ -1,10 +1,10 @@
-# Alternatives to TripIt (2026): 6 Apps vs TripIt Pro
+# Alternatives to TripIt (2027): 6 Apps vs TripIt Pro
 
 Source: https://nomadswipe.com/alternatives/tripit-alternatives.html
 
-### 6 Best Alternatives to TripIt in 2026
+### 6 Best Alternatives to TripIt in 2027
 
-NomadSwipe wrote this page and is one of the apps compared. Updated 30 December 2026.
+NomadSwipe wrote this page and is one of the apps compared. Updated 1 January 2027.
 
 People look for alternatives to TripIt when its one itinerary per trip, built from forwarded confirmation emails, is not enough: they want free instead of Pro at $49 a year, help deciding what to do on arrival, or a tool for one kind of trip. Six are compared below; [free planners](https://nomadswipe.com/alternatives/free-itinerary-planner-apps.html) lists free tiers. Lambus users can see Lambus app alternatives.
 
@@ -44,7 +44,7 @@ Keep email import and flight updates: Tineo or KAYAK Trips. Add place ideas: Wan
 
 ##### Best for: travellers who have booked the trip and now need a plan for the city
 
-NomadSwipe is an Android and iPhone trip planner. You pick a city and it deals real places one card at a time. Swipe right or tap Save to keep a place, swipe left or tap Skip to pass. Each card shows the category, rating, distance and whether the place is open. Everything you save lands in your trip and is pinned on a map.
+NomadSwipe is an Android and iPhone trip planner. You pick a city and it deals real places one card at a time. Swipe right or tap Save to keep a place, swipe left or tap Skip to pass. Each card shows the category, rating, distance and whether the place is open. Everything you save lands in your trip and is pinned on a map. Before you choose, you can compare [trip planner ratings across three review sources](https://nomadswipe.com/data/trip-planner-ratings.html).
 
 A place card with Skip and Save.
 
@@ -184,7 +184,7 @@ Pricing: free plan; Basic $35.99 a year or $11.99 a month, Pro $49.99 a year or 
 
 #### Triply and TripExpert: which one you mean
 
-Checked 2 November 2026 from each official page or store listing. Triply (triplypro.com) compares and books airport parking, so it is not a trip planner or a TripIt alternative, and this page does not compare parking sites. TripExpert AI is a travel planner on the App Store, by Andreas Bardram. It creates a plan from your dates, location and interests, where NomadSwipe has you choose each place by swiping. Tripexpert.com is a review aggregator for hotels, restaurants and attractions, not an app for organizing a trip. For apps that fill the review-site role, see [apps similar to Tripadvisor](https://nomadswipe.com/alternatives/tripadvisor-alternatives.html). See [TripIt-style time zones in a trip planner](https://nomadswipe.com/alternatives/which-trip-planner-with-time-zones.html) for how the others compare.
+Checked 2 November 2026 from each official page or store listing. Triply (triplypro.com) compares and books airport parking, so it is not a trip planner or a TripIt alternative, and this page does not compare parking sites. TripExpert AI, by Andreas Bardram, was listed on the App Store as a planner that creates a plan from your dates, location and interests; its listing page returned page-not-found when we checked on 31 December 2026. Tripexpert.com is a review aggregator for hotels, restaurants and attractions, not an app for organizing a trip. For apps that fill the review-site role, see [apps similar to Tripadvisor](https://nomadswipe.com/alternatives/tripadvisor-alternatives.html). See [TripIt-style time zones in a trip planner](https://nomadswipe.com/alternatives/which-trip-planner-with-time-zones.html) for how the others compare.
 
 #### Match the app to the problem you have
 
@@ -240,7 +240,7 @@ It depends on how often you fly. Pro adds real-time flight alerts, Seat Tracker,
 
 What are Triply and TripExpert?
 
-Triply (triplypro.com) is an airport parking comparison and booking site, not a TripIt alternative. TripExpert AI is an App Store travel planner that creates a plan from your dates and interests. Tripexpert.com is a hotel and restaurant review aggregator.
+Triply (triplypro.com) is an airport parking comparison and booking site, not a TripIt alternative. TripExpert AI was an App Store travel planner; its listing page returned page-not-found when we checked on 31 December 2026. Tripexpert.com is a hotel and restaurant review aggregator.
 
 What is the best free TripIt alternative?
 

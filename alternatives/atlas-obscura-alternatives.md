@@ -1,10 +1,10 @@
-# Atlas Obscura Alternatives: 6 Apps for Odd Places (2026)
+# Atlas Obscura Alternatives: 6 Apps for Odd Places (2027)
 
 Source: https://nomadswipe.com/alternatives/atlas-obscura-alternatives.html
 
 ### Apps like Atlas Obscura: 6 ways to find odd and hidden places
 
-Updated 22 December 2026. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from their public pages, linked where they are used.
+Updated 2 January 2027. Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other apps come from their public pages, linked where they are used.
 
 For an odd atlas of strange places, the closest match is [Atlas Obscura](https://www.atlasobscura.com/about) itself. Different need: NomadSwipe, where you swipe real places in a city and save them to a map; it is not an odd-places database. Other apps like it: Roadside America (US and Canada oddities), Geocaching (treasure hunts), Mapstr or Google Maps lists (keeping finds).
 
@@ -12,17 +12,17 @@ For an odd atlas of strange places, the closest match is [Atlas Obscura](https:/
 
 The table lists Atlas Obscura as the baseline, then NomadSwipe in the second row because it does a different job (picking the places to see in a city, not an odd-places database), then five other tools people use to find odd, hidden or off-beat places. "Source" links the page each row was read from.
 
-Atlas Obscura and six alternatives, as their own pages describe them (read 22 December 2026)
+Atlas Obscura and six alternatives, as their own pages describe them (read 2 January 2027)
 
 | Tool | What it is | Where it works | Platforms | Source |
 
-| Atlas Obscura (baseline) | A community database of "the world's most wondrous places and foods", 33,923 at the time of reading; each place has a backstory, photos and community tips | Worldwide | Website; iPhone and Android apps | [About page](https://www.atlasobscura.com/about), [homepage](https://www.atlasobscura.com/) |
+| Atlas Obscura (baseline) | A community database of "the world's most wondrous places and foods", 33,955 at the time of reading; each place has a backstory, photos and community tips | Worldwide | Website; iPhone and Android apps | [About page](https://www.atlasobscura.com/about), [homepage](https://www.atlasobscura.com/) |
 
 | [NomadSwipe](https://nomadswipe.com/alternatives/atlas-obscura-alternatives.html#nomadswipe) | Different need: city trip planner: swipe real places one card at a time, save them, see them on a map | Any city worldwide; not an odd-places database | Android and iPhone | [Google Play listing](https://nomadswipe.com/go/play/inline/atlas-obscura-alternatives) and [App Store listing](https://nomadswipe.com/go/ios/inline/atlas-obscura-alternatives), nomadswipe.com |
 
 | [Roadside America](https://nomadswipe.com/alternatives/atlas-obscura-alternatives.html#roadside) | "Your Online Guide to Offbeat Tourist Attractions" | US and Canada, with Mexico and Other options in its menu | Website; an app for iPhone and iPad with on-route maps | [Homepage](https://www.roadsideamerica.com/) |
 
-| [Geocaching](https://nomadswipe.com/alternatives/atlas-obscura-alternatives.html#geocaching) | A treasure hunt for hidden containers; 3,492,232 geocaches around the world at the time of reading | Worldwide | iOS and Android app, or a GPS device | [Homepage](https://www.geocaching.com/) |
+| [Geocaching](https://nomadswipe.com/alternatives/atlas-obscura-alternatives.html#geocaching) | A treasure hunt for hidden containers; 3,494,184 geocaches around the world at the time of reading | Worldwide | iOS and Android app, or a GPS device | [Homepage](https://www.geocaching.com/) |
 
 | [Mapstr](https://nomadswipe.com/alternatives/atlas-obscura-alternatives.html#mapstr) | Saves addresses and organizes them on an interactive map, with tags, comments and imports from Google Maps and Foursquare | Wherever you add places; it holds your finds, not a list of odd places | iOS, Android and web | [Homepage](https://mapstr.com/) (in French) |
 
@@ -32,7 +32,7 @@ Atlas Obscura and six alternatives, as their own pages describe them (read 22 De
 
 #### What Atlas Obscura does, so you know what you are replacing
 
-Atlas Obscura's [about page](https://www.atlasobscura.com/about) calls it "a global community of explorers" that has built a database of 33,923 places and foods, "contributed by our community so far". Its Apple listing description lists four things: the whole database plotted on one map, a backstory for each entry, custom lists plus a "Been There" tracker, and browsing by interest such as history, architecture, art and natural wonders. Its homepage also shows a members tier with a monthly newsletter, recordings of virtual events and trip ideas, and its about page says it takes small groups of travelers on trips.
+Atlas Obscura's [about page](https://www.atlasobscura.com/about) calls it "a global community of explorers" that has built a database of 33,955 places and foods, "contributed by our community so far". Its Apple listing description lists four things: the whole database plotted on one map, a backstory for each entry, custom lists plus a "Been There" tracker, and browsing by interest such as history, architecture, art and natural wonders. Its homepage also shows a members tier with a monthly newsletter, recordings of virtual events and trip ideas, and its about page says it takes small groups of travelers on trips.
 
 That is the reason no single app replaces it: the value is a large set of curated odd places with stories, written by a community. The alternatives below either cover a narrower set of places or help you keep and plan the places you find elsewhere.
 
@@ -64,7 +64,7 @@ The [Roadside America homepage](https://www.roadsideamerica.com/) describes itse
 
 ##### Geocaching: finding hidden containers outdoors
 
-The [Geocaching homepage](https://www.geocaching.com/) calls it "the world's largest treasure hunt": you use the official app or a GPS device to find a geocache, sign the logbook inside, return it to where it was and log the find online. It states 3,492,232 geocaches around the world, and says the app is on iOS and Android.
+The [Geocaching homepage](https://www.geocaching.com/) calls it "the world's largest treasure hunt": you use the official app or a GPS device to find a geocache, sign the logbook inside, return it to where it was and log the find online. It states 3,494,184 geocaches around the world, and says the app is on iOS and Android.
 
 - Strength: a very large number of hidden spots, with a game on top.
 
@@ -98,17 +98,17 @@ Google's [help page](https://support.google.com/maps/answer/7280933) says "In Go
 
 This table is built only from the sources above. It answers one question per row: if you want X, which tool's own page describes it?
 
-Jobs and the tool whose page describes them (read 22 December 2026)
+Jobs and the tool whose page describes them (read 2 January 2027)
 
 | If you want to... | Tool | What its page says |
 
-| Browse a worldwide set of curated odd places with stories | Atlas Obscura | Database of 33,923 places and foods; each entry has a backstory, photos and community tips |
+| Browse a worldwide set of curated odd places with stories | Atlas Obscura | Database of 33,955 places and foods; each entry has a backstory, photos and community tips |
 
 | Different need: swipe through real places in one city and save a shortlist on Android and iPhone | NomadSwipe (ours) | Swipe cards, Save or Skip, saved places on a trip map |
 
 | Find offbeat attractions along a North American road trip | Roadside America | US and Canada menu; iPhone and iPad app with on-route maps |
 
-| Hunt for hidden containers outdoors | Geocaching | 3,492,232 geocaches; iOS and Android app or a GPS device |
+| Hunt for hidden containers outdoors | Geocaching | 3,494,184 geocaches; iOS and Android app or a GPS device |
 
 | Keep the odd places you found, with tags and comments | Mapstr | Save addresses on a map; custom tags; import from Google Maps and Foursquare |
 
@@ -118,7 +118,7 @@ Jobs and the tool whose page describes them (read 22 December 2026)
 
 #### Bottom line
 
-Atlas Obscura has no single replacement among the tools read for this page: its 33,923 community-written places and foods are the product. To shortlist the places to see in a city on Android or iPhone, use NomadSwipe (ours), for odd places in the US and Canada use Roadside America, for hidden containers use Geocaching, and to keep what you find use Mapstr or a Google Maps list. Prices and counts change, so check each page before you rely on a number.
+Atlas Obscura has no single replacement among the tools read for this page: its 33,955 community-written places and foods are the product. To shortlist the places to see in a city on Android or iPhone, use NomadSwipe (ours), for odd places in the US and Canada use Roadside America, for hidden containers use Geocaching, and to keep what you find use Mapstr or a Google Maps list. Prices and counts change, so check each page before you rely on a number.
 
 Related comparisons: [Places.travel vs Atlas Obscura for travel planning](https://nomadswipe.com/alternatives/places-travel-vs-atlas-obscura-for-travel-planning.html).
 
@@ -128,11 +128,11 @@ Related guides: [what happened to Atlas Obscura Trips](https://nomadswipe.com/al
 
 Is there an app exactly like Atlas Obscura?
 
-Not among the tools read for this page. Atlas Obscura says its database holds 33,923 places and foods contributed by its community. The alternatives here cover part of the job: Roadside America for offbeat attractions in the US and Canada, Geocaching for hidden containers, and Mapstr or Google Maps lists for keeping the odd places you find.
+Not among the tools read for this page. Atlas Obscura says its database holds 33,955 places and foods contributed by its community. The alternatives here cover part of the job: Roadside America for offbeat attractions in the US and Canada, Geocaching for hidden containers, and Mapstr or Google Maps lists for keeping the odd places you find.
 
 Does Atlas Obscura have an app for Android and iPhone?
 
-Yes. Its Apple listing shows an app called Atlas Obscura Travel Guide, and its website also links to an Android app on Google Play (both read 22 December 2026).
+Yes. Its Apple listing shows an app called Atlas Obscura Travel Guide, and its website also links to an Android app on Google Play (both read 2 January 2027).
 
 Is Roadside America an Atlas Obscura alternative?
 

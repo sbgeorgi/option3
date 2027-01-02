@@ -36,7 +36,7 @@ For a trip the cap rarely matters. My own 2-day city plans hold 15 to 17 stops, 
 
 #### NomadSwipe
 
-Different need: NomadSwipe does not replace a Google Maps list. Best for: starting a city's list from nothing, by swiping through real places and keeping the ones you like.
+Different need: NomadSwipe does not replace a Google Maps list. Best for: starting a city's list from nothing, by swiping through real places and keeping the ones you like. There is also a wider look at [apps for saving places you want to go](https://nomadswipe.com/alternatives/best-app-to-keep-track-of-places-visited.html).
 
 NomadSwipe is an app for Android and iPhone. You pick a city and it shows real places one card at a time. Each card shows the category, rating, distance and whether the place is open. The places you keep are pinned on a map for that trip, and the list view sorts by rating, distance or A to Z. The sample trip in the store screenshots is a long weekend in New York with 16 places, all picked by swiping. You can also add custom pins and search for a destination.
 

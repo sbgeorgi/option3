@@ -1,18 +1,18 @@
-# Google Earth Replacement: Options Read 6 Dec 2026
+# Google Earth Replacement: Options Read 2 Jan 2027
 
 Source: https://nomadswipe.com/alternatives/google-earth-alternatives.html
 
-### Google Earth Replacement: 7 Options Read on 6 December 2026
+### Google Earth Replacement: 7 Options Read on 2 January 2027
 
-Updated 26 December 2026 (facts checked on 2026-12-06). Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other products come from their own public pages and store listings, read that day and listed under Sources.
+Updated 2 January 2027 (facts checked on 2027-01-02). Disclosure: NomadSwipe (Android and iPhone) is our app. Facts about the other products come from their own public pages and store listings, read that day and listed under Sources.
 
-Google Earth replacement: on 6 December 2026 the closest ready-made satellite view is Google Maps, NASA Worldview gives daily satellite imagery, and Cesium or Mapbox are for building your own 3D globe. Google Earth itself is still live; only the Pro desktop download ends on 25 June 2027. NomadSwipe, an Android and iPhone app, is a different need: swiping real places into a trip map.
+Google Earth replacement: on 2 January 2027 the closest ready-made satellite view is Google Maps, NASA Worldview gives daily satellite imagery, and Cesium or Mapbox are for building your own 3D globe. Google Earth itself is still live; only the Pro desktop download ends on 25 June 2027. NomadSwipe, an Android and iPhone app, is a different need: swiping real places into a trip map.
 
 "Google Earth replacement" can mean three different things: a place to look at satellite pictures, a 3D globe you can fly around, or a tool you can build your own map viewer with. This page sorts the options by what each one does, using the product's own pages. Planning a trip rather than viewing the planet? Our [Google Trips alternatives](https://nomadswipe.com/alternatives/google-trips-alternatives.html) and [Google My Maps alternatives](https://nomadswipe.com/alternatives/google-my-maps-alternatives.html) pages start from those products instead.
 
 #### Google Earth replacement, side by side
 
-Read on 6 December 2026 from each product's own pages. Access and limits change, so check the current page before you switch.
+Read on 2 January 2027 from each product's own pages. Access and limits change, so check the current page before you switch.
 
 | Option | What it does that Google Earth did | Where it runs, as stated | Main limit |
 
@@ -38,7 +38,7 @@ Read on 6 December 2026 from each product's own pages. Access and limits change,
 
 ##### The baseline: still live, with one desktop download ending
 
-Google's Earth pages (https://www.google.com/earth/about/ and https://www.google.com/earth/about/versions/) describe satellite imagery back to 1984, aerial imagery from the 1930s, a photorealistic 3D model across 2,500 cities and 49 countries, Street View and import of Shapefiles and GeoJSON. They list three versions: Earth on the web, Earth on mobile and Earth Pro on desktop. A banner on the versions page says Google Earth Pro on desktop will no longer be available for download beginning June 25, 2027. The Google Play listing (https://play.google.com/store/apps/details?id=com.google.earth) showed 500M+ downloads and an update on December 1, 2026, so the app is still being maintained.
+Google's Earth pages (https://www.google.com/earth/about/ and https://www.google.com/earth/about/versions/) describe satellite imagery back to 1984, aerial imagery from the 1930s, a photorealistic 3D model across 2,500 cities and 49 countries, Street View and import of Shapefiles and GeoJSON. They list three versions: Earth on the web, Earth on mobile and Earth Pro on desktop. A banner on the versions page says Google Earth Pro on desktop will no longer be available for download beginning June 25, 2027. The Google Play listing (https://play.google.com/store/apps/details?id=com.google.earth) showed 500M+ downloads and an update on December 14, 2026, so the app is still being maintained.
 
 - Strength: imagery history, 3D cities and Street View in one place.
 
@@ -68,7 +68,7 @@ Google Maps' help page on layers (https://support.google.com/maps/answer/3092439
 
 ##### NASA Worldview
 
-NASA Worldview (https://worldview.earthdata.nasa.gov/) opened on 6 December 2026 with its timeline set to that day and base layers such as Corrected Reflectance (True Color) from Terra and Aqua (MODIS), NOAA-20 and NOAA-21 (VIIRS) and PACE. Its own welcome text describes exploring the past and present of the planet from a satellite's perspective, with stories on events such as hurricanes, wildfires and dust storms. It has a comparison tool and place-label layers, but this page read showed no 3D buildings or Street View, so it suits weather, fires and land change rather than checking a street.
+NASA Worldview (https://worldview.earthdata.nasa.gov/) opened on 2 January 2027 with its timeline set to that day and base layers such as Corrected Reflectance (True Color) from Terra and Aqua (MODIS), NOAA-20 and NOAA-21 (VIIRS) and PACE. Its own welcome text describes exploring the past and present of the planet from a satellite's perspective, with stories on events such as hurricanes, wildfires and dust storms. It has a comparison tool and place-label layers, but this page read showed no 3D buildings or Street View, so it suits weather, fires and land change rather than checking a street.
 
 ##### Apple Maps Flyover
 
@@ -80,7 +80,7 @@ Copernicus Browser (https://browser.dataspace.copernicus.eu/) is a map in the br
 
 ##### Wikimapia
 
-Wikimapia (https://wikimapia.org/) showed a world map with a count of 33,076,889 places on 6 December 2026, with Add place, Edit map and Categories controls, and a CC-BY-SA licence line. It is a community place directory in the spirit of Earth's placemarks, not a source of imagery or 3D, so pair it with one of the viewers above.
+Wikimapia (https://wikimapia.org/) showed a world map with a count of 33,105,728 places on 2 January 2027, with Add place, Edit map and Categories controls, and a CC-BY-SA licence line. It is a community place directory in the spirit of Earth's placemarks, not a source of imagery or 3D, so pair it with one of the viewers above.
 
 #### Better alternatives to Google Earth if you build your own globe
 
@@ -94,7 +94,7 @@ Mapbox's Maps page (https://www.mapbox.com/maps) says its Standard style can ena
 
 #### Google Earth alternative on Android
 
-On Android, the practical options are Google Maps with its Satellite layer and the Google Earth app itself, still updated on 1 December 2026 per its Play listing. Apple Maps Flyover does not apply. NomadSwipe is on Android and iPhone too, but it answers a different question: which real places to visit, not what the planet looks like from above.
+On Android, the practical options are Google Maps with its Satellite layer and the Google Earth app itself, still updated on 14 December 2026 per its Play listing. Apple Maps Flyover does not apply. NomadSwipe is on Android and iPhone too, but it answers a different question: which real places to visit, not what the planet looks like from above.
 
 #### Which one to pick
 
@@ -118,27 +118,27 @@ Three things decide it. First, imagery date: Earth quotes history back to 1984, 
 
 What is a good Google Earth replacement?
 
-It depends on the job. Google Maps has a Satellite layer, NASA Worldview shows daily satellite imagery in a browser, Copernicus Browser reads Sentinel imagery, and Cesium and Mapbox are developer tools for 3D globes. On 6 December 2026 Google Earth itself was still live.
+It depends on the job. Google Maps has a Satellite layer, NASA Worldview shows daily satellite imagery in a browser, Copernicus Browser reads Sentinel imagery, and Cesium and Mapbox are developer tools for 3D globes. On 2 January 2027 Google Earth itself was still live.
 
 Is there a Google Earth alternative for Android?
 
-Google Maps on Android has the Satellite layer, and the Google Earth app itself was updated on 1 December 2026. Apple Maps Flyover is an Apple-device feature, so it does not help on Android. NomadSwipe is an Android and iPhone app, but for choosing places, not for viewing a globe.
+Google Maps on Android has the Satellite layer, and the Google Earth app itself was updated on 14 December 2026. Apple Maps Flyover is an Apple-device feature, so it does not help on Android. NomadSwipe is an Android and iPhone app, but for choosing places, not for viewing a globe.
 
 What replaces Google Earth Pro on desktop?
 
-Google's page said on 6 December 2026 that Earth Pro will no longer be available for download beginning 25 June 2027. Google Earth on the web and mobile stays. For imagery in a browser use NASA Worldview or Copernicus Browser; to build a 3D viewer use CesiumJS or Mapbox.
+Google's page said on 2 January 2027 that Earth Pro will no longer be available for download beginning 25 June 2027. Google Earth on the web and mobile stays. For imagery in a browser use NASA Worldview or Copernicus Browser; to build a 3D viewer use CesiumJS or Mapbox.
 
 What about a Google Maps or Google Trips replacement for planning a trip?
 
 NomadSwipe is the planning-side option here: swipe real places in a city, save them and see them on a map for the trip. It has no satellite imagery, and its 3D globe only shows your trips. Our [Google Trips](https://nomadswipe.com/alternatives/how-does-google-trips-work.html) and Google My Maps pages cover that need in more depth.
 
-#### The short answer, as of 6 December 2026
+#### The short answer, as of 2 January 2027
 
-For satellite pictures on a phone or computer, use Google Maps; for daily imagery, NASA Worldview; to build a 3D globe, CesiumJS or Mapbox. Google Earth is still live, and only its Pro desktop download ends on 25 June 2027. Apple Maps Flyover is Apple-device only. NomadSwipe, an Android and iPhone app, does a different job: it turns real places you swipe on into a map for your trip. Everything above was read on 6 December 2026, so check the current page before you switch.
+For satellite pictures on a phone or computer, use Google Maps; for daily imagery, NASA Worldview; to build a 3D globe, CesiumJS or Mapbox. Google Earth is still live, and only its Pro desktop download ends on 25 June 2027. Apple Maps Flyover is Apple-device only. NomadSwipe, an Android and iPhone app, does a different job: it turns real places you swipe on into a map for your trip. Everything above was read on 2 January 2027, so check the current page before you switch.
 
 Want to choose places in a city by swiping? Try NomadSwipe on Android and iPhone.
 
-Sources read on 6 December 2026 (headless, signed out, English): Google Earth [about](https://www.google.com/earth/about/) and [versions](https://www.google.com/earth/about/versions/) pages and its Google Play listing; Google Maps [layers help](https://support.google.com/maps/answer/3092439) and [About page](https://www.google.com/maps/about/); [NASA Worldview](https://worldview.earthdata.nasa.gov/); Apple [Maps](https://www.apple.com/maps/) and [feature availability](https://www.apple.com/ios/feature-availability/); [Copernicus Browser](https://browser.dataspace.copernicus.eu/) and the [EO Browser notice](https://apps.sentinel-hub.com/eo-browser/); [Wikimapia](https://wikimapia.org/); [CesiumJS](https://cesium.com/platform/cesiumjs/); [Mapbox Maps](https://www.mapbox.com/maps). NomadSwipe facts come from its Google Play listing.
+Sources read on 2 January 2027 (headless, signed out, English): Google Earth [about](https://www.google.com/earth/about/) and [versions](https://www.google.com/earth/about/versions/) pages and its Google Play listing; Google Maps [layers help](https://support.google.com/maps/answer/3092439) and [About page](https://www.google.com/maps/about/); [NASA Worldview](https://worldview.earthdata.nasa.gov/); Apple [Maps](https://www.apple.com/maps/) and [feature availability](https://www.apple.com/ios/feature-availability/); [Copernicus Browser](https://browser.dataspace.copernicus.eu/) and the [EO Browser notice](https://apps.sentinel-hub.com/eo-browser/); [Wikimapia](https://wikimapia.org/); [CesiumJS](https://cesium.com/platform/cesiumjs/); [Mapbox Maps](https://www.mapbox.com/maps). NomadSwipe facts come from its Google Play listing.
 
 See also: [Google Trips alternatives](https://nomadswipe.com/alternatives/google-trips-alternatives.html) · [Google My Maps alternatives](https://nomadswipe.com/alternatives/google-my-maps-alternatives.html) · [Best trip planner apps 2026](https://nomadswipe.com/alternatives/best-trip-planner-apps-2026.html) · [Save places for a trip](https://nomadswipe.com/alternatives/save-places-for-a-trip.html) · [All comparisons](https://nomadswipe.com/alternatives/)
 
